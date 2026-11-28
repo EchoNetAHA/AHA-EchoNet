@@ -2291,6 +2291,7 @@
       ctx.save(); ctx.globalCompositeOperation="source-over"; ctx.globalAlpha=stroke.settings.opacity;
       ctx.drawImage(stroke.ink,0,0); ctx.restore();
       changed();
+      renderLayerList();
     }
     draw();
   }
@@ -2713,7 +2714,7 @@
       shapeDraft = null;
       pointerId = null; pointerStart = null; paintPrevious = null;
       renderShapePreview();
-      if (painted) { draw(); status(tool === "gradient" ? "Gradient lagt til" : "Figur lagt til på valgt lag"); }
+      if (painted) { draw(); renderLayerList(); status(tool === "gradient" ? "Gradient lagt til" : "Figur lagt til på valgt lag"); }
       return;
     }
     const changedArtwork = tool !== "hand" && tool !== "select" && tool !== "lasso";
@@ -2733,6 +2734,7 @@
     if (changedArtwork) {
       changed();
       draw();
+      renderLayerList();
     }
   }
 
@@ -4472,7 +4474,9 @@
   function bindStudio(){
     $("kv2-studio-layout").addEventListener("click",()=>setStudioLayout($("main").dataset.studioLayout!=="compact"));
     document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>{
-      if(pointerId!==null||busy)return;
+      // Panel navigation is view-only. Opening a saved project may decode
+      // asynchronously; do not drop a tab click during that operation.
+      if(pointerId!==null||(busy&&(focusMode||freeTransform||photoDetail||photoPerspective)))return;
       const main=$("main"),same=main.dataset.studioPanel===b.dataset.studioTab&&main.dataset.studioInspectorOpen==="true";
       if(same&&!studioDocked()){cancelFreeTransform();selectStudioPanel(b.dataset.studioTab,false);}
       else selectStudioPanel(b.dataset.studioTab,true);

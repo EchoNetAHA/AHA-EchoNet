@@ -72,9 +72,9 @@ jobs:
       - name: Verify all ten feature tests and contextual visibility in both browser projects
         run: |
           set -euo pipefail
-          npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs --config=playwright.config.cjs --grep '10\.(0[a-f]|1[abcd])|8\.1 contextual tool settings' --list | tee /tmp/kr10-tests.txt
-          grep -Fx 'Total: 22 tests in 1 file' /tmp/kr10-tests.txt
-          npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs --config=playwright.config.cjs --grep '10\.(0[a-f]|1[abcd])|8\.1 contextual tool settings'
+          npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs tests/browser/aha-kunstrommet.spec.cjs --config=playwright.config.cjs --grep '10\.(0[a-f]|1[abcd])|8\.1 contextual tool settings|saved artwork links to collection and opens from mindmap' --list | tee /tmp/kr10-tests.txt
+          grep -Fx 'Total: 24 tests in 2 files' /tmp/kr10-tests.txt
+          npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs tests/browser/aha-kunstrommet.spec.cjs --config=playwright.config.cjs --grep '10\.(0[a-f]|1[abcd])|8\.1 contextual tool settings|saved artwork links to collection and opens from mindmap'
       - name: Compact studio screenshots (synthetic artwork)
         if: always()
         uses: actions/upload-artifact@v4

@@ -4053,6 +4053,8 @@ test("10.1d visual layer panel shows local thumbnails and reversible visibility 
  expect(await alpha()).toBe(false);
  await page.locator("#kv2-size").evaluate(el=>{el.value="60";el.dispatchEvent(new Event("input",{bubbles:true}));});
  await stroke(page);await expect.poll(alpha).toBe(true);
+ await page.locator("#kv2-undo").click();await expect.poll(alpha).toBe(false);
+ await page.locator("#kv2-redo").click();await expect.poll(alpha).toBe(true);
  const before=await jsonBackup(page);
  const visibility=first.locator(".kv2-layer-visibility"),lock=first.locator(".kv2-layer-lock");
  await expect(visibility.locator("svg")).toBeVisible();await expect(lock.locator("svg")).toBeVisible();

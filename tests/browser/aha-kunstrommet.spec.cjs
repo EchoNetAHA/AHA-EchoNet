@@ -215,6 +215,7 @@ test.describe("Kunstrommet – personal, local-only atelier", () => {
     if(await page.locator("#main").getAttribute("data-studio-layout")==="compact")await page.locator("#kv2-studio-project").click();
     await expect(page.locator("#kv2-title")).toHaveValue("Maleri med rødt");
     await expect(page.locator("#kv2-note")).toHaveValue("Personlig, ikke delt");
+    await expect(page.locator("#kv2-unlink-aha")).toBeVisible();
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#kv2-unlink-aha").click();
     await expect(page.locator("#kv2-link-state")).toContainText("Fjernet 1 lokale koblinger");
