@@ -4379,6 +4379,19 @@
       }
     }
   }
+  function studioDocked(){
+    return typeof global.matchMedia==="function" ? global.matchMedia("(min-width:1000px) and (orientation:landscape)").matches : global.innerWidth>=1000 && global.innerWidth>global.innerHeight;
+  }
+  function syncStudioDock(){
+    const main=$("main");if(main.dataset.studioLayout!=="compact")return;
+    const docked=studioDocked(),was=main.dataset.studioDocked==="true";
+    main.dataset.studioDocked=String(docked);
+    if(was===docked)return;
+    // Rotation is view-only: never cancel a live preview or clear editing state.
+    const open=docked||(main.dataset.studioInspectorOpen==="true"&&(main.dataset.studioPanel!=="layers"||busy||pointerId!==null||!!freeTransform||!!photoDetail||!!photoPerspective));
+    main.dataset.studioInspectorOpen=String(open);
+    document.querySelectorAll("[data-studio-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.studioTab===main.dataset.studioPanel&&open)));
+  }
   function selectStudioPanel(name,open=true){
     const main=$("main");
     if(main.dataset.studioLayout!=="compact")return;
@@ -4400,7 +4413,7 @@
     $("kv2-studio-layout").setAttribute("aria-label",compact?"Utvidet oversikt":"Kompakt arbeidsflate");
     $("kv2-studio-layout").title=compact?"Utvidet oversikt":"Kompakt arbeidsflate";
     $("kv2-studio-layout").querySelector("span").textContent=compact?"Oversikt":"Arbeidsflate";
-    if(compact){selectStudioPanel("layers",global.innerWidth>=760);const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=false;}
+    if(compact){main.dataset.studioDocked=String(studioDocked());selectStudioPanel("layers",studioDocked());const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=false;}
     else{const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=true;}
     main.style.setProperty("--kv2-aspect",String(WIDTH/HEIGHT));
     global.scrollTo(0,0);
@@ -4410,10 +4423,11 @@
     document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>{
       if(pointerId!==null||busy)return;
       const main=$("main"),same=main.dataset.studioPanel===b.dataset.studioTab&&main.dataset.studioInspectorOpen==="true";
-      if(same&&global.innerWidth<760){cancelFreeTransform();selectStudioPanel(b.dataset.studioTab,false);}
+      if(same&&!studioDocked()){cancelFreeTransform();selectStudioPanel(b.dataset.studioTab,false);}
       else selectStudioPanel(b.dataset.studioTab,true);
     }));
     $("kv2-studio-close").addEventListener("click",()=>{if(pointerId!==null||busy)return;cancelFreeTransform();selectStudioPanel($("main").dataset.studioPanel,false);});
+    global.addEventListener("resize",syncStudioDock);
     setStudioLayout(new URLSearchParams(global.location.search).get("studio")!=="overview");
   }
   function toggleStudioFocus() {
@@ -4463,7 +4477,7 @@
       $("kv2-brush-advanced").scrollIntoView?.({block:"start"});
     });
     $("kv2-back-to-canvas").addEventListener("click", () => {
-      if($("main").dataset.studioLayout==="compact"&&global.innerWidth<760)selectStudioPanel("brush",false);
+      if($("main").dataset.studioLayout==="compact"&&!studioDocked())selectStudioPanel("brush",false);
       $("kv2-paper").scrollIntoView?.({block:"start"});
       $("kv2-paper").focus?.({preventScroll:true});
     });

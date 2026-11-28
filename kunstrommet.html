@@ -117,7 +117,7 @@
               <option value="outline">Omriss</option>
             </select>
           </label>
-          <label id="kv2-context-brush" for="kv2-brush-preset">Penseltype
+          <label id="kv2-context-brush" for="kv2-brush-preset"><span class="kv2-context-caption">Penseltype</span>
             <select id="kv2-brush-preset" aria-label="Penseltype">
               <option value="normal">Vanlig</option>
               <option value="blyant">Blyant</option>
@@ -126,8 +126,8 @@
               <option value="advanced">Avansert pensel</option>
             </select>
           </label>
-          <button id="kv2-brush-settings-jump" type="button" hidden aria-controls="kv2-brush-advanced">Penselinnstillinger ↓</button>
-          <label>Farge <input id="kv2-color" type="color" value="#23242c" /></label>
+          <button id="kv2-brush-settings-jump" type="button" hidden aria-controls="kv2-brush-advanced" aria-label="Penselinnstillinger" title="Penselinnstillinger"><svg class="kv2-mobile-settings-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6"/></svg><span>Penselinnstillinger ↓</span></button>
+          <label><span class="kv2-context-caption">Farge</span> <input id="kv2-color" aria-label="Farge" type="color" value="#23242c" /></label>
           <div class="kv2-palette" role="group" aria-label="Hurtigpalett">
             <button type="button" class="kv2-swatch" id="kv2-swatch-blekk" style="--kv2-swatch:#23242c" aria-label="Blekk" aria-pressed="true"></button>
             <button type="button" class="kv2-swatch" id="kv2-swatch-skog" style="--kv2-swatch:#2c6557" aria-label="Skoggrønn" aria-pressed="false"></button>
@@ -138,7 +138,7 @@
             <button type="button" class="kv2-swatch" id="kv2-swatch-krem" style="--kv2-swatch:#f4e8d3" aria-label="Krem" aria-pressed="false"></button>
             <button type="button" class="kv2-swatch" id="kv2-swatch-hvit" style="--kv2-swatch:#ffffff" aria-label="Hvit" aria-pressed="false"></button>
           </div>
-          <label id="kv2-context-size">Størrelse <input id="kv2-size" type="range" min="1" max="60" value="6" />
+          <label id="kv2-context-size"><span class="kv2-context-caption">Størrelse</span> <input id="kv2-size" aria-label="Penselstørrelse" type="range" min="1" max="60" value="6" />
             <output id="kv2-size-value">6</output></label>
           <button id="kv2-undo" type="button" class="kv2-icon-tool" aria-label="Angre" title="Angre"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6"/></svg><span aria-hidden="true">Angre</span></button>
           <button id="kv2-redo" type="button" class="kv2-icon-tool" aria-label="Gjør om" title="Gjør om"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6"/></svg><span aria-hidden="true">Gjør om</span></button>
