@@ -4041,3 +4041,37 @@ test("10.1c adaptive iPad inspector preserves artwork and frees portrait canvas"
   await page.screenshot({path:testInfo.outputPath("studio-mobile-"+width+".png"),animations:"disabled"});
  }
 });
+
+test("10.1d visual layer panel shows local thumbnails and reversible visibility and lock icons",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});
+ await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const rows=page.locator("#kv2-layers .kv2-layer"),first=rows.first();
+ await expect(rows).toHaveCount(1);
+ const thumb=first.locator("canvas.kv2-layer-thumb");
+ await expect(thumb).toBeVisible();
+ const alpha=()=>thumb.evaluate(c=>{const a=c.getContext("2d").getImageData(0,0,c.width,c.height).data;return a.some((v,i)=>i%4===3&&v>0);});
+ expect(await alpha()).toBe(false);
+ await page.locator("#kv2-size").evaluate(el=>{el.value="60";el.dispatchEvent(new Event("input",{bubbles:true}));});
+ await stroke(page);await expect.poll(alpha).toBe(true);
+ const before=await jsonBackup(page);
+ const visibility=first.locator(".kv2-layer-visibility"),lock=first.locator(".kv2-layer-lock");
+ await expect(visibility.locator("svg")).toBeVisible();await expect(lock.locator("svg")).toBeVisible();
+ await visibility.click();await expect(visibility).toHaveAttribute("data-layer-state","false");expect(await alpha()).toBe(true);
+ await page.locator("#kv2-undo").click();await expect(visibility).toHaveAttribute("data-layer-state","true");
+ await lock.click();await expect(lock).toHaveAttribute("data-layer-state","true");
+ await page.locator("#kv2-undo").click();await expect(lock).toHaveAttribute("data-layer-state","false");
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ await page.locator("#kv2-add-layer").click();await expect(rows).toHaveCount(2);
+ expect(await alpha()).toBe(false);
+ await rows.last().locator(".kv2-layer-name").click();await expect(rows.last()).toHaveClass(/kv2-selected/);
+ await page.locator("#kv2-add-adjustment").click();await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(first.locator("canvas")).toHaveCount(0);
+ await page.screenshot({path:testInfo.outputPath("studio-layers-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});
+ if(!await page.locator(".kv2-sidebar").isVisible())await page.locator("#kv2-studio-layers").click();
+ await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath("studio-layers-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click();
+ await page.locator("#kv2-studio-layout").click();await expect(first.locator(".kv2-layer-action-text").first()).toBeVisible();
+ await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
+});
