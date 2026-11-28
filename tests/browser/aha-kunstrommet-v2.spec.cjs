@@ -4089,3 +4089,31 @@ test("10.1d visual layer panel shows local thumbnails and reversible visibility 
  await page.locator("#kv2-studio-layout").click();await expect(first.locator(".kv2-layer-action-text").first()).toBeVisible();
  await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
 });
+
+test("10.1e brush inspector keeps everyday settings visible and technical options on demand",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ await page.locator("#kv2-brush-preset").selectOption("advanced");
+ await page.locator("#kv2-brush-settings-jump").click();
+ await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
+ await expect(page.locator("#kv2-brush-technical")).not.toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-library-detail")).not.toHaveAttribute("open","");
+ for(const key of ["hardness","opacity","flow","spacing"])await expect(page.locator("#kv2-brush-"+key)).toBeVisible();
+ await expect(page.locator("#kv2-brush-texture")).toBeHidden();
+ await page.locator("#kv2-studio-brush-charcoal").click();
+ const texture=await page.locator("#kv2-brush-texture").inputValue();
+ expect(texture).toBe("charcoal");
+ await page.locator("#kv2-brush-technical summary").click();await expect(page.locator("#kv2-brush-texture")).toBeVisible();
+ await page.locator("#kv2-brush-technical summary").click();
+ await page.locator("#kv2-color-library-panel summary").click();await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
+ await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.screenshot({path:testInfo.outputPath("studio-brush-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
+ await expect(page.locator("#kv2-brush-texture")).toHaveValue(texture);
+ await page.screenshot({path:testInfo.outputPath("studio-brush-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layout").click();
+ await expect(page.locator("#kv2-brush-technical")).toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-library-detail")).toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-texture")).toHaveValue(texture);
+});
