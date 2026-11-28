@@ -496,3 +496,31 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
 }
 /* Keep focus mode spanning the whole workspace even after the desktop grid refinement. */
 .kv2[data-studio-layout="compact"][data-studio-focus="true"] .kv2-workspace{grid-template-columns:minmax(0,1fr);}
+
+/* 10.1c — portrait and narrow tablet: keep the full-width drawing surface.
+   Same predicate as studioDocked(); no artwork is resized or reloaded. */
+.kv2-mobile-settings-icon{display:none;}
+@media (min-width:760px) and (max-width:999px), (min-width:760px) and (orientation:portrait){
+ .kv2[data-studio-layout="compact"] .kv2-workspace{grid-template-columns:minmax(0,1fr);}
+ .kv2[data-studio-layout="compact"] .kv2-sidebar{display:none;position:absolute;inset:0 0 0 auto;width:min(360px,90%);z-index:15;box-sizing:border-box;padding:5px;box-shadow:-5px 0 20px #0006;}
+ .kv2[data-studio-layout="compact"][data-studio-inspector-open="true"]:not([data-studio-focus="true"]) .kv2-sidebar{display:block;}
+ .kv2[data-studio-layout="compact"] #kv2-studio-close{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0 0 4px auto;}
+ .kv2[data-studio-layout="compact"] .kv2-studio-tabs button span{display:none;}
+}
+.kv2[data-studio-layout="compact"] #kv2-studio-close{position:sticky;top:0;z-index:2;background:var(--studio-panel);}
+.kv2[data-studio-layout="compact"] .kv2-paper{align-content:safe center;}
+.kv2[data-studio-layout="compact"] .kv2-context-bar select{max-width:100%;min-width:0;}
+@media(max-width:759px){
+ .kv2[data-studio-layout="compact"] .kv2-context-bar .kv2-context-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+ .kv2[data-studio-layout="compact"] #kv2-context-brush{min-width:0;flex:1 1 112px;}
+ .kv2[data-studio-layout="compact"] #kv2-brush-preset{width:100%;min-width:0;max-width:160px;font-size:.8rem;padding:5px;}
+ .kv2[data-studio-layout="compact"] #kv2-context-size{min-width:0;flex:0 1 92px;flex-wrap:nowrap;}
+ .kv2[data-studio-layout="compact"] #kv2-context-size input{width:64px;min-width:35px;max-width:100%;flex:1 1 auto;min-height:44px;}
+ .kv2[data-studio-layout="compact"] #kv2-size-value{min-width:18px;text-align:right;}
+ .kv2[data-studio-layout="compact"] #kv2-color{width:44px;height:44px;min-width:44px;}
+ .kv2[data-studio-layout="compact"] #kv2-brush-settings-jump:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;min-width:44px;padding:4px;}
+ .kv2[data-studio-layout="compact"] #kv2-brush-settings-jump .kv2-mobile-settings-icon{display:block;}
+ .kv2[data-studio-layout="compact"] #kv2-brush-settings-jump span{display:none;}
+ .kv2[data-studio-layout="compact"] .kv2-context-bar:has(#kv2-brush-settings-jump:not([hidden])){flex-wrap:wrap;max-height:100px;overflow-y:auto;}
+ .kv2[data-studio-layout="compact"] .kv2-context-bar label{min-width:0;}
+}

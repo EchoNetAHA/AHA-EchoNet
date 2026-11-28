@@ -3956,14 +3956,14 @@ test("10.1a compact workspace keeps canvas, tools and selected inspector on one 
   expect(layout.overflow).toBe(false);expect(layout.mainHeight).toBeLessThanOrEqual(height);
   expect(layout.canvasWidth).toBeGreaterThan(180);expect(layout.canvasHeight).toBeGreaterThan(100);
   expect(layout.actionsBottom).toBeLessThanOrEqual(layout.mainBottom+2);expect(new Set(layout.ids).size).toBe(layout.ids.length);
-  if(width<760){await expect(page.locator(".kv2-sidebar")).toBeHidden();await page.locator("#kv2-studio-layers").click();}
+  if(width<1000||height>=width){await expect(page.locator(".kv2-sidebar")).toBeHidden();await page.locator("#kv2-studio-layers").click();}
   await expect(page.locator("#kv2-add-layer")).toBeVisible();
   await page.locator("#kv2-studio-photo").click();
   await expect(page.locator("#kv2-photo-detail")).toBeVisible();await expect(page.locator("#kv2-add-layer")).toBeHidden();
   await page.locator("#kv2-photo-detail").click();await expect(page.locator("#kv2-photo-detail-panel")).toBeVisible();
   await page.locator("#kv2-studio-mask").click();await expect(page.locator("#kv2-photo-detail-panel")).toBeHidden();await expect(page.locator("#kv2-mask-add")).toBeVisible();
   await page.locator("#kv2-studio-project").click();await expect(page.locator("#kv2-title")).toBeVisible();
-  if(width<760)await page.locator("#kv2-studio-close").click();
+  if(width<1000||height>=width)await page.locator("#kv2-studio-close").click();
   await stroke(page);const before=await jsonBackup(page);
   await page.locator("#kv2-studio-layout").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-layout","overview");
   await expect(page.locator("#kv2-add-layer")).toBeVisible();expect((await jsonBackup(page)).layers).toEqual(before.layers);
@@ -3991,12 +3991,53 @@ test("10.1b compact studio keeps history and zoom fixed, palette accessible, and
   }
   await expect(page.locator("#kv2-swatch-korall")).toBeHidden();
   await page.locator("#kv2-studio-brush").click();await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
-  if(width<760)await page.locator("#kv2-studio-close").click();else await page.locator("#kv2-studio-layers").click();
+  if(width<1000||height>=width)await page.locator("#kv2-studio-close").click();else await page.locator("#kv2-studio-layers").click();
   await stroke(page);expect((await pixel(page)).slice(0,3)).toEqual([209,92,77]);
   await page.locator("#kv2-undo").click();await expect.poll(()=>pixel(page)).toEqual([255,255,255,255]);
   await page.locator("#kv2-redo").click();await expect.poll(()=>pixel(page)).toEqual([209,92,77,255]);
   await page.locator("#kv2-zoom-in").click();await page.locator("#kv2-zoom-reset").click();await expect(page.locator("#kv2-zoom-value")).toHaveText("100%");
   await page.screenshot({path:testInfo.outputPath("studio-"+width+"x"+height+".png"),animations:"disabled"});
   await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-swatch-korall")).toBeVisible();await expect(page.locator("#kv2-undo")).toBeVisible();
+ }
+});
+
+test("10.1c adaptive iPad inspector preserves artwork and frees portrait canvas",async({page},testInfo)=>{
+ await page.setViewportSize({width:834,height:1180});
+ await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ const canvasWidth=()=>page.locator("#kv2-canvas").evaluate(c=>c.getBoundingClientRect().width);
+ const portrait=await canvasWidth();expect(portrait).toBeGreaterThan(690);
+ await page.locator("#kv2-studio-layers").click();await expect(page.locator("#kv2-add-layer")).toBeVisible();
+ expect(Math.abs(await canvasWidth()-portrait)).toBeLessThan(2);
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await stroke(page);const before=await jsonBackup(page);
+ await page.setViewportSize({width:1180,height:834});
+ await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","true");
+ await expect(page.locator("#kv2-add-layer")).toBeVisible();
+ await expect(page.locator("#kv2-studio-close")).toBeHidden();
+ await page.setViewportSize({width:834,height:1180});
+ await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ await page.screenshot({path:testInfo.outputPath("studio-portrait-full.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-photo").click();await page.locator("#kv2-photo-detail").click();
+ await expect(page.locator("#kv2-photo-detail-panel")).toBeVisible();
+ await page.setViewportSize({width:1180,height:834});
+ await expect(page.locator("#kv2-photo-detail-panel")).toBeVisible();
+ await page.setViewportSize({width:834,height:1180});
+ await expect(page.locator("#kv2-photo-detail-panel")).toBeVisible();
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ for(const width of [320,390]){
+  await page.setViewportSize({width,height:844});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+  for(const id of ["kv2-brush-preset","kv2-color","kv2-size"]){
+   const bounds=await page.locator("#"+id).boundingBox();expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);
+  }
+  await page.locator("#kv2-brush-preset").selectOption("advanced");
+  await expect(page.locator("#kv2-brush-settings-jump")).toBeVisible();
+  await page.locator("#kv2-brush-settings-jump").click();await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
+  await page.locator("#kv2-back-to-canvas").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+  await page.screenshot({path:testInfo.outputPath("studio-mobile-"+width+".png"),animations:"disabled"});
  }
 });
