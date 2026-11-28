@@ -4419,7 +4419,7 @@
       mask:[".kv2-mask-panel"],
       brush:[".kv2-palette","#kv2-brush-advanced","#kv2-color-library-panel"],
       footer:["#kv2-undo","#kv2-redo",".kv2-zoom-controls"],
-      layerActions:[".kv2-layer-actions"],
+      layerActions:['[data-studio-panel="layers"] .kv2-layer-actions'],
       guides:[".kv2-guide-panel",".kv2-symmetry-panel"],
       project:[".kv2-document-heading",".kv2-document-notes",".kv2-size-panel",'[aria-labelledby="kv2-library-title"]','[aria-labelledby="kv2-legacy-title"]','[aria-labelledby="kv2-gallery-title"]','[aria-labelledby="kv2-aha-title"]'],
       help:[".kv2-workspace-help"],

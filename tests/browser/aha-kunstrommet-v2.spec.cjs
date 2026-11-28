@@ -4066,14 +4066,20 @@ test("10.1d visual layer panel shows local thumbnails and reversible visibility 
  await page.locator("#kv2-add-layer").click();await expect(rows).toHaveCount(2);
  expect(await alpha()).toBe(false);
  await rows.last().locator(".kv2-layer-name").click();await expect(rows.last()).toHaveClass(/kv2-selected/);
- await page.locator("#kv2-add-adjustment").click();await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
- await expect(first.locator("canvas")).toHaveCount(0);
+ // Insertion is immediately above the active (bottom) layer, not necessarily at the top.
+ await page.locator("#kv2-add-adjustment").click();await expect(rows).toHaveCount(3);
+ const adjustment=rows.nth(1);
+ await expect(adjustment).toHaveClass(/kv2-selected/);
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(adjustment.locator("canvas")).toHaveCount(0);
+ await expect(first.locator("canvas.kv2-layer-thumb")).toBeVisible();
+ await expect(rows.last().locator("canvas.kv2-layer-thumb")).toBeVisible();
  await page.screenshot({path:testInfo.outputPath("studio-layers-landscape.png"),animations:"disabled"});
  await page.setViewportSize({width:834,height:1180});
  if(!await page.locator(".kv2-sidebar").isVisible())await page.locator("#kv2-studio-layers").click();
- await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
  await page.screenshot({path:testInfo.outputPath("studio-layers-portrait.png"),animations:"disabled"});
  await page.locator("#kv2-studio-close").click();
  await page.locator("#kv2-studio-layout").click();await expect(first.locator(".kv2-layer-action-text").first()).toBeVisible();
- await expect(first.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
 });
