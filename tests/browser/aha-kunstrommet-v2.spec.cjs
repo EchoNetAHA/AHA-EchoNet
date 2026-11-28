@@ -4076,10 +4076,16 @@ test("10.1d visual layer panel shows local thumbnails and reversible visibility 
  await expect(rows.last().locator("canvas.kv2-layer-thumb")).toBeVisible();
  await page.screenshot({path:testInfo.outputPath("studio-layers-landscape.png"),animations:"disabled"});
  await page.setViewportSize({width:834,height:1180});
- if(!await page.locator(".kv2-sidebar").isVisible())await page.locator("#kv2-studio-layers").click();
+ // WebKit delivers resize asynchronously. Observe the actual dock state
+ // before inspecting or opening the drawer, just as in the 10.1c test.
+ await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layers").click();
  await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(page.locator("#kv2-studio-close")).toBeVisible();
  await page.screenshot({path:testInfo.outputPath("studio-layers-portrait.png"),animations:"disabled"});
- await page.locator("#kv2-studio-close").click();
+ await page.locator("#kv2-studio-close").click({timeout:15000});
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
  await page.locator("#kv2-studio-layout").click();await expect(first.locator(".kv2-layer-action-text").first()).toBeVisible();
  await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
 });
