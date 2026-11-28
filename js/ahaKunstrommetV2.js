@@ -1319,6 +1319,50 @@
     return button;
   }
 
+  // UI-only thumbnails: bounded to 44×44, local raw pixels, never serialized.
+  let layerThumbProject=null, layerThumbRevision=-1;
+  const layerThumbs=new Map();
+  const layerIcons={
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff:'<path d="M3 3l18 18M10 5.2C17.5 3.5 22 12 22 12a17 17 0 0 1-3 3.7M6.2 6.2C3.4 8.5 2 12 2 12s3.5 7 10 7c1.7 0 3.3-.5 4.5-1.2"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/>',
+    unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 7.5-2M12 14v3"/>',
+    adjustment:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>'
+  };
+  function layerIcon(name){
+    const node=document.createElement("span");
+    node.className="kv2-layer-icon";
+    node.setAttribute("aria-hidden","true");
+    // Only fixed internal SVG paths; no document or user text is interpolated.
+    node.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+layerIcons[name]+'</svg>';
+    return node;
+  }
+  function layerActionIcon(button,name,label,state){
+    const text=document.createElement("span");text.className="kv2-layer-action-text";text.textContent=label;
+    button.replaceChildren(layerIcon(name),text);button.title=button.attributes ? (button.getAttribute?.("aria-label")||label) : label;
+    button.dataset.layerState=String(state);
+  }
+  function layerThumbnail(layer){
+    if(layerThumbProject!==project||layerThumbRevision!==bitmapRevision){
+      layerThumbs.clear();layerThumbProject=project;layerThumbRevision=bitmapRevision;
+    }
+    if(layer.kind==="adjustment"){
+      const tile=document.createElement("span");tile.className="kv2-layer-thumb kv2-layer-thumb-adjustment";tile.setAttribute("aria-hidden","true");tile.append(layerIcon("adjustment"));return tile;
+    }
+    const source=surfaces.get(layer.id);
+    if(!source)return null;
+    let thumb=layerThumbs.get(layer.id);
+    if(!thumb){
+      thumb=imageCanvas(44,44);thumb.className="kv2-layer-thumb";thumb.setAttribute("aria-hidden","true");
+      thumb.title="Rålag før maske, opasitet og justeringer";
+      const ctx=thumb.getContext("2d"),scale=Math.min(44/source.width,44/source.height);
+      const w=source.width*scale,h=source.height*scale;
+      ctx.drawImage(source,(44-w)/2,(44-h)/2,w,h);
+      layerThumbs.set(layer.id,thumb);
+    }
+    return thumb;
+  }
+
   function renderLayerList() {
     const mount = $("kv2-layers");
     for (const id of moveTogether) {
@@ -1335,6 +1379,9 @@
         refresh();
       }, "Velg " + layer.name);
       choose.className = "kv2-layer-name";
+      choose.title=layer.name;
+      const layerLabel=document.createElement("span");layerLabel.className="kv2-layer-label";layerLabel.textContent=choose.textContent;
+      const thumb=layerThumbnail(layer);choose.replaceChildren(...(thumb?[thumb,layerLabel]:[layerLabel]));
       choose.setAttribute("aria-pressed", String(selected === layer.id));
       const visibility = makeButton(layer.visible ? "◉" : "○", () => {
         if (busy) return;
@@ -1348,6 +1395,9 @@
         layer.locked = !layer.locked;
         changed(); refresh();
       }, (layer.locked ? "Lås opp " : "Lås ") + layer.name);
+      visibility.className="kv2-layer-visibility";lock.className="kv2-layer-lock";
+      layerActionIcon(visibility,layer.visible?"eye":"eyeOff",layer.visible?"◉":"○",layer.visible);
+      layerActionIcon(lock,layer.locked?"lock":"unlock",layer.locked?"Låst":"Åpen",layer.locked);
       const include = document.createElement("input");
       include.type = "checkbox";
       include.className = "kv2-move-together";
@@ -2241,6 +2291,7 @@
       ctx.save(); ctx.globalCompositeOperation="source-over"; ctx.globalAlpha=stroke.settings.opacity;
       ctx.drawImage(stroke.ink,0,0); ctx.restore();
       changed();
+      renderLayerList();
     }
     draw();
   }
@@ -2663,7 +2714,7 @@
       shapeDraft = null;
       pointerId = null; pointerStart = null; paintPrevious = null;
       renderShapePreview();
-      if (painted) { draw(); status(tool === "gradient" ? "Gradient lagt til" : "Figur lagt til på valgt lag"); }
+      if (painted) { draw(); renderLayerList(); status(tool === "gradient" ? "Gradient lagt til" : "Figur lagt til på valgt lag"); }
       return;
     }
     const changedArtwork = tool !== "hand" && tool !== "select" && tool !== "lasso";
@@ -2683,6 +2734,7 @@
     if (changedArtwork) {
       changed();
       draw();
+      renderLayerList();
     }
   }
 
@@ -4367,6 +4419,7 @@
       mask:[".kv2-mask-panel"],
       brush:[".kv2-palette","#kv2-brush-advanced","#kv2-color-library-panel"],
       footer:["#kv2-undo","#kv2-redo",".kv2-zoom-controls"],
+      layerActions:['[data-studio-panel="layers"] .kv2-layer-actions'],
       guides:[".kv2-guide-panel",".kv2-symmetry-panel"],
       project:[".kv2-document-heading",".kv2-document-notes",".kv2-size-panel",'[aria-labelledby="kv2-library-title"]','[aria-labelledby="kv2-legacy-title"]','[aria-labelledby="kv2-gallery-title"]','[aria-labelledby="kv2-aha-title"]'],
       help:[".kv2-workspace-help"],
@@ -4375,7 +4428,7 @@
     for(const [group,selectors] of Object.entries(groups))for(const selector of selectors){
       for(const node of document.querySelectorAll(selector)){
         const mark=document.createComment("studio:"+selector);node.before(mark);
-        studioMoves.push({node,mark,target:$(group==="context"?"kv2-studio-context-mount":group==="footer"?"kv2-studio-view-actions":"kv2-studio-mount-"+group)});
+        studioMoves.push({node,mark,target:$(group==="context"?"kv2-studio-context-mount":group==="footer"?"kv2-studio-view-actions":group==="layerActions"?"kv2-studio-layer-actions":"kv2-studio-mount-"+group)});
       }
     }
   }
@@ -4421,7 +4474,9 @@
   function bindStudio(){
     $("kv2-studio-layout").addEventListener("click",()=>setStudioLayout($("main").dataset.studioLayout!=="compact"));
     document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>{
-      if(pointerId!==null||busy)return;
+      // Panel navigation is view-only. Opening a saved project may decode
+      // asynchronously; do not drop a tab click during that operation.
+      if(pointerId!==null||(busy&&(focusMode||freeTransform||photoDetail||photoPerspective)))return;
       const main=$("main"),same=main.dataset.studioPanel===b.dataset.studioTab&&main.dataset.studioInspectorOpen==="true";
       if(same&&!studioDocked()){cancelFreeTransform();selectStudioPanel(b.dataset.studioTab,false);}
       else selectStudioPanel(b.dataset.studioTab,true);
