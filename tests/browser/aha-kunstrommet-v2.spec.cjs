@@ -4168,3 +4168,19 @@ test("10.1g compact contextual settings preserve values and give the hand tool t
  await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color")).toBeVisible();await expect(page.locator("#kv2-clone-hardness")).toBeVisible();
  expect((await jsonBackup(page)).layers).toEqual(before.layers);
 });
+
+
+test("10.2a unified studio chrome keeps all tool icons accessible and artwork unchanged",async({page},testInfo)=>{
+ for(const [width,height] of [[320,740],[390,844],[834,1180],[1180,834]]){
+  await page.setViewportSize({width,height});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+  const before=await jsonBackup(page);
+  const focus=page.locator("#kv2-focus-mode");await expect(focus).toHaveAccessibleName("Fokusmodus");await expect(focus.locator("svg")).toBeVisible();
+  const layout=await page.evaluate(()=>{const strip=document.querySelector(".kv2-tool-strip"),r=strip.getBoundingClientRect(),m=document.querySelector("#main").getBoundingClientRect();const buttons=[...strip.querySelectorAll("button:not([hidden])")].map(b=>{const s=b.getBoundingClientRect();return {w:s.width,h:s.height,bottom:s.bottom,right:s.right}});return {overflow:document.documentElement.scrollWidth>innerWidth+1,stripBottom:r.bottom,stripRight:r.right,mainBottom:m.bottom,buttons};});
+  expect(layout.overflow).toBe(false);
+  for(const b of layout.buttons){expect(b.w).toBeGreaterThanOrEqual(44);expect(b.h).toBeGreaterThanOrEqual(44);if(width<760){expect(b.bottom).toBeLessThanOrEqual(layout.stripBottom+2);expect(b.right).toBeLessThanOrEqual(layout.stripRight+2);}}
+  await focus.click();await expect(focus).toHaveAccessibleName("Vis hele atelieret");await expect(focus.locator("svg")).toBeVisible();await focus.click();await expect(focus).toHaveAccessibleName("Fokusmodus");
+  await page.screenshot({path:testInfo.outputPath("studio-unified-"+width+".png"),animations:"disabled"});
+  expect((await jsonBackup(page)).layers).toEqual(before.layers);
+  await page.locator("#kv2-studio-layout").click();await expect(focus.locator("span")).toBeVisible();
+ }
+});
