@@ -563,3 +563,10 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
 .kv2[data-studio-layout="compact"] #kv2-color-library-panel .kv2-color-chip{min-width:44px;min-height:44px;padding:2px;font-size:.58rem;overflow-wrap:anywhere;}
 .kv2[data-studio-layout="compact"] #kv2-color-library-panel h3{font-size:.8rem;margin:8px 0 3px;color:var(--studio-ink);}
 .kv2[data-studio-layout="compact"] #kv2-studio-mount-brush :is(input[type="text"],select){max-width:100%;min-width:0;box-sizing:border-box;}
+
+/* 10.1f: dedicated palette inspector, no duplicate inputs or storage. */
+.kv2[data-studio-layout="compact"][data-studio-panel="colors"] .kv2-sidebar>[data-studio-panel="colors"]{display:block;}
+.kv2[data-studio-layout="compact"] #kv2-studio-mount-colors :is(input[type="text"],select,input[type="file"]){max-width:100%;min-width:0;box-sizing:border-box;}
+.kv2[data-studio-layout="compact"] #kv2-studio-mount-colors .kv2-palette{grid-template-columns:repeat(4,minmax(44px,1fr));}
+.kv2[data-studio-layout="compact"] #kv2-studio-mount-colors .kv2-color-chip{min-height:44px;}
+@media(min-width:1000px) and (max-width:1200px){.kv2[data-studio-layout="compact"] .kv2-studio-tabs button span{display:none;}}

@@ -3990,7 +3990,7 @@ test("10.1b compact studio keeps history and zoom fixed, palette accessible, and
    expect(await button.evaluate(el=>!!el.closest("#kv2-studio-view-actions"))).toBe(true);
   }
   await expect(page.locator("#kv2-swatch-korall")).toBeHidden();
-  await page.locator("#kv2-studio-brush").click();await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+  await page.locator("#kv2-studio-colors").click();await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
   if(width<1000||height>=width)await page.locator("#kv2-studio-close").click();else await page.locator("#kv2-studio-layers").click();
   await stroke(page);expect((await pixel(page)).slice(0,3)).toEqual([209,92,77]);
   await page.locator("#kv2-undo").click();await expect.poll(()=>pixel(page)).toEqual([255,255,255,255]);
@@ -4104,8 +4104,9 @@ test("10.1e brush inspector keeps everyday settings visible and technical option
  expect(texture).toBe("charcoal");
  await page.locator("#kv2-brush-technical summary").click();await expect(page.locator("#kv2-brush-texture")).toBeVisible();
  await page.locator("#kv2-brush-technical summary").click();
- await page.locator("#kv2-color-library-panel summary").click();await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
+ await page.locator("#kv2-studio-colors").click();await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
  await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-studio-brush").click();
  await page.screenshot({path:testInfo.outputPath("studio-brush-landscape.png"),animations:"disabled"});
  await page.setViewportSize({width:834,height:1180});await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
  await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
@@ -4116,4 +4117,34 @@ test("10.1e brush inspector keeps everyday settings visible and technical option
  await expect(page.locator("#kv2-brush-technical")).toHaveAttribute("open","");
  await expect(page.locator("#kv2-brush-library-detail")).toHaveAttribute("open","");
  await expect(page.locator("#kv2-brush-texture")).toHaveValue(texture);
+});
+
+
+test("10.1f dedicated palette inspector preserves colors and canvas through rotation",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ await page.evaluate(()=>localStorage.setItem("aha_profile_id","studio-palette-10-1f"));
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-studio-colors").click();
+ await expect(page.locator("#kv2-studio-colors")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#kv2-brush-advanced")).toBeHidden();
+ await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
+ await expect(page.locator("#kv2-color-palette-name")).toBeHidden();
+ await expect(page.locator("#kv2-color-import")).toBeHidden();
+ await page.locator("#kv2-swatch-korall").click();
+ await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-color-harmony-mode").selectOption("triad");
+ await page.locator("#kv2-color-add-harmony").click();
+ await expect(page.locator("#kv2-color-palette-name")).toBeVisible();
+ await page.locator("#kv2-color-palette-name").fill("Atelier");
+ await page.locator("#kv2-color-palette-save").click();
+ await expect(page.locator("#kv2-color-saved button")).toHaveCount(3);
+ await page.locator("#kv2-color-edit-detail > summary").click();
+ await page.screenshot({path:testInfo.outputPath("studio-colors-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator("#kv2-color-saved button")).toHaveCount(3);
+ await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.screenshot({path:testInfo.outputPath("studio-colors-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color-import")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
 });

@@ -511,3 +511,7 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 
 ## 10.1e – kompakt penselpanel (separat utviklingsgren)
 - Fire vanlige innstillinger (hardhet, opasitet, flyt og avstand) vises direkte. Tekstur, form, variasjon og pennetrykk ligger i en separat utvidbar del. Åtte strøkprøver i to kolonner. Egne pensler og palettbibliotek åpnes ved behov, med alle eksisterende kontroller beholdt. Oversikt åpner de opprinnelige kontrollene; ingen endring i penselmotor eller lagringsformat. Ny regresjon for penselvalg, åpne/lukke, fargevalg, rotasjon og oversikt; 26 fokustilfeller. Avhengig av ferdigstilt 10.1d; ikke publisert.
+
+
+## 10.1f – eget farge- og palettpanel
+- Farger får egen ikonfane. Hurtigpalett, nylige farger, harmonier og lagrede paletter er samlet; redigering og filutveksling foldes sammen i kompakt modus, åpnes i Oversikt. Valgt farge og eksisterende lokal lagring beholdes. Harmonivalg åpner palettutkast ved tillegg. Ingen endring i penselmotor eller lagringsformat. Oppdatert navigasjonsregresjon og ny test av palett, rotasjon og uendret kunstverk; 28 fokustilfeller. Avhenger av 10.1e; ikke publisert.
