@@ -1802,6 +1802,7 @@
     renderSelection();
     renderColorRegion();
     // View-only controls follow the active tool, without resetting any settings.
+    $("main").dataset.studioTool=tool;
     $("kv2-context-snap").hidden = tool !== "move";
     $("kv2-context-shape").hidden = tool !== "rectangle" && tool !== "ellipse";
     $("kv2-context-brush").hidden = tool !== "brush";
@@ -4469,7 +4470,7 @@
     $("kv2-studio-layout").querySelector("span").textContent=compact?"Oversikt":"Arbeidsflate";
     if(compact){main.dataset.studioDocked=String(studioDocked());selectStudioPanel("layers",studioDocked());const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=false;}
     else{const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=true;}
-    ["kv2-brush-technical","kv2-brush-library-detail","kv2-color-edit-detail","kv2-color-transfer-detail"].forEach(id=>{const node=$(id);if(node)node.open=!compact;});
+    ["kv2-brush-technical","kv2-brush-library-detail","kv2-color-edit-detail","kv2-color-transfer-detail","kv2-clone-advanced","kv2-mask-context-help"].forEach(id=>{const node=$(id);if(node)node.open=!compact;});
     $("kv2-color-library-panel").open=true;
     main.style.setProperty("--kv2-aspect",String(WIDTH/HEIGHT));
     global.scrollTo(0,0);

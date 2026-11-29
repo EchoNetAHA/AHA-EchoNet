@@ -2018,7 +2018,7 @@ test.describe("Kunstrommet V2 – isolated, local layer editor", () => {
       settings:document.querySelector("#kv2-brush-advanced").getBoundingClientRect().top
     }));
     expect(position.settings).toBeGreaterThan(position.canvas);
-    await page.locator("#kv2-brush-settings-detail summary").click();
+    await page.locator("#kv2-brush-settings-detail > summary").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeHidden();
     await page.locator("#kv2-brush-settings-jump").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeVisible();
@@ -4146,5 +4146,25 @@ test("10.1f dedicated palette inspector preserves colors and canvas through rota
  await page.screenshot({path:testInfo.outputPath("studio-colors-portrait.png"),animations:"disabled"});
  await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
  await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color-import")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+});
+
+
+test("10.1g compact contextual settings preserve values and give the hand tool the full canvas",async({page},testInfo)=>{
+ await page.setViewportSize({width:834,height:1180});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-color").fill("#123456");
+ await page.locator("#kv2-hand").click();await expect(page.locator(".kv2-context-bar")).toBeHidden();
+ await page.locator("#kv2-move").click();await expect(page.locator("#kv2-snap-enabled")).toBeVisible();await expect(page.locator("#kv2-context-color")).toBeHidden();
+ await page.locator("#kv2-snap-enabled").check();
+ await page.locator("#kv2-clone").click();await expect(page.locator("#kv2-clone-source")).toBeVisible();await expect(page.locator("#kv2-clone-size")).toBeVisible();await expect(page.locator("#kv2-clone-hardness")).toBeHidden();
+ await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toBeVisible();
+ await page.locator("#kv2-clone-hardness").fill("45");
+ await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toBeHidden();
+ await page.screenshot({path:testInfo.outputPath("studio-context-retouch.png"),animations:"disabled"});
+ await page.locator("#kv2-brush").click();await expect(page.locator("#kv2-color")).toBeVisible();await expect(page.locator("#kv2-color")).toHaveValue("#123456");
+ await page.locator("#kv2-move").click();await expect(page.locator("#kv2-snap-enabled")).toBeChecked();
+ await page.locator("#kv2-clone").click();await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toHaveValue("45");
+ await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color")).toBeVisible();await expect(page.locator("#kv2-clone-hardness")).toBeVisible();
  expect((await jsonBackup(page)).layers).toEqual(before.layers);
 });

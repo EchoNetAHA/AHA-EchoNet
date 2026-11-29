@@ -76,8 +76,10 @@
             <label>Metode <select id="kv2-clone-mode" aria-label="Retusjeringsmetode"><option value="clone">Klonestempel</option><option value="heal">Reparasjonspensel</option></select></label>
             <button id="kv2-clone-source" type="button" aria-pressed="true">Velg kilde</button>
             <label>Størrelse <input id="kv2-clone-size" type="range" min="4" max="160" value="32" aria-label="Klonestørrelse"/></label>
+            <details id="kv2-clone-advanced" class="kv2-context-details" open><summary>Hardhet og styrke</summary><div class="kv2-context-detail-controls">
             <label>Hardhet <input id="kv2-clone-hardness" type="range" min="0" max="99" value="70" aria-label="Klonehardhet"/></label>
             <label>Styrke <input id="kv2-clone-opacity" type="range" min="1" max="100" value="100" aria-label="Klonestyrke"/></label>
+            </div></details>
             <p id="kv2-clone-info" class="kv2-tip" role="status">Trykk på ønsket kilde i aktivt lag.</p>
           </div>
           <div id="kv2-color-region-panel" hidden>
@@ -89,11 +91,13 @@
               <button type="button" id="kv2-ai-clear" disabled>Nullstill / avbryt</button>
             </div>
             <button id="kv2-color-region-propose" type="button" disabled>Foreslå motiv i markert ramme</button>
+            <details id="kv2-mask-context-help" class="kv2-context-details" open><summary>Veiledning</summary>
             <p class="kv2-tip">Bruk Marker til å tegne et rektangel rundt motivet med litt bakgrunn på alle sider. Velg så Fargemaske og Foreslå motiv. Fungerer best når motivet er tydelig skilt fra bakgrunnen.</p>
+            </details>
             <label>Områdevalg <select id="kv2-color-region-operation"><option value="replace">Ny markering</option><option value="add">Legg til område</option><option value="subtract">Trekk fra område</option></select></label>
             <label>Fargetoleranse (siste område) <input id="kv2-color-region-tolerance" type="range" min="0" max="100" value="15" /></label>
             <label>Juster markeringens kant <input id="kv2-color-region-shift" type="range" min="-16" max="16" value="0" step="1" /> <output id="kv2-color-region-shift-value" for="kv2-color-region-shift">0 px</output></label>
-            <p class="kv2-tip">Minus trekker sammen markeringen, pluss utvider den. Velg Skjul eller Behold for å bestemme hvilken side som blir synlig.</p>
+            <p class="kv2-tip kv2-mask-edge-help">Minus trekker sammen markeringen, pluss utvider den. Velg Skjul eller Behold for å bestemme hvilken side som blir synlig.</p>
             <label>Myke kanter <input id="kv2-color-region-feather" type="range" min="0" max="32" value="0" step="1" /> <output id="kv2-color-region-feather-value" for="kv2-color-region-feather">0 px</output></label>
             <label>Maske <select id="kv2-color-region-mode"><option value="remove">Skjul markert område</option><option value="keep">Behold markert område</option></select></label>
             <button id="kv2-color-region-apply" type="button" disabled>Lag maske</button>
@@ -127,7 +131,7 @@
             </select>
           </label>
           <button id="kv2-brush-settings-jump" type="button" hidden aria-controls="kv2-brush-advanced" aria-label="Penselinnstillinger" title="Penselinnstillinger"><svg class="kv2-mobile-settings-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6"/></svg><span>Penselinnstillinger ↓</span></button>
-          <label><span class="kv2-context-caption">Farge</span> <input id="kv2-color" aria-label="Farge" type="color" value="#23242c" /></label>
+          <label id="kv2-context-color"><span class="kv2-context-caption">Farge</span> <input id="kv2-color" aria-label="Farge" type="color" value="#23242c" /></label>
           <div class="kv2-palette" role="group" aria-label="Hurtigpalett">
             <button type="button" class="kv2-swatch" id="kv2-swatch-blekk" style="--kv2-swatch:#23242c" aria-label="Blekk" aria-pressed="true"></button>
             <button type="button" class="kv2-swatch" id="kv2-swatch-skog" style="--kv2-swatch:#2c6557" aria-label="Skoggrønn" aria-pressed="false"></button>
