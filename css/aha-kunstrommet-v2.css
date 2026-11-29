@@ -570,3 +570,15 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
 .kv2[data-studio-layout="compact"] #kv2-studio-mount-colors .kv2-palette{grid-template-columns:repeat(4,minmax(44px,1fr));}
 .kv2[data-studio-layout="compact"] #kv2-studio-mount-colors .kv2-color-chip{min-height:44px;}
 @media(min-width:1000px) and (max-width:1200px){.kv2[data-studio-layout="compact"] .kv2-studio-tabs button span{display:none;}}
+
+/* 10.1g: compact contextual controls; overview remains unchanged. */
+.kv2[data-studio-layout="compact"]:is([data-studio-tool="hand"],[data-studio-tool="move"],[data-studio-tool="eraser"],[data-studio-tool="clone"],[data-studio-tool="color-region"],[data-studio-tool="eyedropper"]):not(:has(#kv2-fill-selection:not(:disabled))) #kv2-context-color{display:none;}
+.kv2[data-studio-layout="compact"]:is([data-studio-tool="hand"],[data-studio-tool="eyedropper"]):not(:has(.kv2-selection-tools button:not(:disabled))) .kv2-context-bar{display:none;}
+.kv2[data-studio-layout="compact"] .kv2-context-details{margin:0;padding:0;min-width:0;}
+.kv2[data-studio-layout="compact"] .kv2-context-details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;padding:0 6px;box-sizing:border-box;font-size:.76rem;}
+.kv2[data-studio-layout="compact"] .kv2-context-details>summary::before{content:"+";margin-right:6px;}
+.kv2[data-studio-layout="compact"] .kv2-context-details[open]>summary::before{content:"−";}
+.kv2[data-studio-layout="compact"] .kv2-context-detail-controls{display:flex;flex-wrap:wrap;gap:4px;}
+.kv2[data-studio-layout="compact"] #kv2-clone-panel:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
+.kv2[data-studio-layout="compact"] #kv2-clone-info{flex-basis:100%;}
+.kv2[data-studio-layout="compact"] .kv2-mask-edge-help{font-size:.7rem;}

@@ -515,3 +515,7 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 
 ## 10.1f – eget farge- og palettpanel
 - Farger får egen ikonfane. Hurtigpalett, nylige farger, harmonier og lagrede paletter er samlet; redigering og filutveksling foldes sammen i kompakt modus, åpnes i Oversikt. Valgt farge og eksisterende lokal lagring beholdes. Harmonivalg åpner palettutkast ved tillegg. Ingen endring i penselmotor eller lagringsformat. Oppdatert navigasjonsregresjon og ny test av palett, rotasjon og uendret kunstverk; 28 fokustilfeller. Avhenger av 10.1e; ikke publisert.
+
+
+## 10.1g – kontekstuelle verktøyinnstillinger
+- Kompakt visning skjuler fargekontrollen for navigering, viskelær, retusj og fargemaske når fylling av markering ikke er tilgjengelig. Hånd og pipette uten markering frigjør innstillingsraden. Retusj beholder kilde, metode og størrelse; hardhet/styrke åpnes ved behov. Maskens veiledning foldes sammen. Oversikt beholder eksisterende tilgang. Ingen endring i motor, historikk eller prosjektformat. Ny regresjon for verdier og uendret kunstverk; 30 fokustilfeller. Inkluderer presis selektor for eldre penselregresjon (10.1e: 119/120 Chromium, én flertydig testselektor). Ikke publisert.
