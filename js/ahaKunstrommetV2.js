@@ -4417,7 +4417,8 @@
     const groups={
       photo:["#kv2-adjustment-controls",'.kv2-transform-tools[aria-label="Transformer aktivt lag"]',"#kv2-free-transform-panel","#kv2-photo-detail-panel","#kv2-photo-perspective-panel"],
       mask:[".kv2-mask-panel"],
-      brush:[".kv2-palette","#kv2-brush-advanced","#kv2-color-library-panel"],
+      brush:["#kv2-brush-advanced"],
+      colors:[".kv2-palette","#kv2-color-library-panel"],
       footer:["#kv2-undo","#kv2-redo",".kv2-zoom-controls"],
       layerActions:['[data-studio-panel="layers"] .kv2-layer-actions'],
       guides:[".kv2-guide-panel",".kv2-symmetry-panel"],
@@ -4468,7 +4469,8 @@
     $("kv2-studio-layout").querySelector("span").textContent=compact?"Oversikt":"Arbeidsflate";
     if(compact){main.dataset.studioDocked=String(studioDocked());selectStudioPanel("layers",studioDocked());const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=false;}
     else{const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=true;}
-    ["kv2-brush-technical","kv2-brush-library-detail","kv2-color-library-panel"].forEach(id=>{const node=$(id);if(node)node.open=!compact;});
+    ["kv2-brush-technical","kv2-brush-library-detail","kv2-color-edit-detail","kv2-color-transfer-detail"].forEach(id=>{const node=$(id);if(node)node.open=!compact;});
+    $("kv2-color-library-panel").open=true;
     main.style.setProperty("--kv2-aspect",String(WIDTH/HEIGHT));
     global.scrollTo(0,0);
   }
@@ -4654,6 +4656,7 @@
     $("kv2-color-harmony-mode").addEventListener("change",()=>renderColorLibrary());
     $("kv2-color-add").addEventListener("click",()=>addPaletteColors([$("kv2-color").value]));
     $("kv2-color-add-harmony").addEventListener("click",()=>addPaletteColors(harmonyColors($("kv2-color").value,$("kv2-color-harmony-mode").value)));
+    $("kv2-color-add-harmony").addEventListener("click",()=>{$("kv2-color-edit-detail").open=true;});
     $("kv2-color-palette-clear").addEventListener("click",()=>{if(busy||pointerId!==null)return;colorDraft=[];renderColorLibrary();});
     $("kv2-color-palette-save").addEventListener("click",saveColorPalette);
     $("kv2-color-palette-load").addEventListener("click",()=>loadColorPalette());
