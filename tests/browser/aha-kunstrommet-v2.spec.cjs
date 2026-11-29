@@ -2018,7 +2018,7 @@ test.describe("Kunstrommet V2 – isolated, local layer editor", () => {
       settings:document.querySelector("#kv2-brush-advanced").getBoundingClientRect().top
     }));
     expect(position.settings).toBeGreaterThan(position.canvas);
-    await page.locator("#kv2-brush-settings-detail summary").click();
+    await page.locator("#kv2-brush-settings-detail > summary").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeHidden();
     await page.locator("#kv2-brush-settings-jump").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeVisible();
