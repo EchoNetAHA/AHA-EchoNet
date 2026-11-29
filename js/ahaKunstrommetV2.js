@@ -4468,6 +4468,7 @@
     $("kv2-studio-layout").querySelector("span").textContent=compact?"Oversikt":"Arbeidsflate";
     if(compact){main.dataset.studioDocked=String(studioDocked());selectStudioPanel("layers",studioDocked());const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=false;}
     else{const group=document.querySelector(".kv2-layer-disclosure > .kv2-fold");if(group)group.open=true;}
+    ["kv2-brush-technical","kv2-brush-library-detail","kv2-color-library-panel"].forEach(id=>{const node=$(id);if(node)node.open=!compact;});
     main.style.setProperty("--kv2-aspect",String(WIDTH/HEIGHT));
     global.scrollTo(0,0);
   }

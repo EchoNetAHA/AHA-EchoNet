@@ -545,3 +545,21 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
 @media(min-width:1000px) and (orientation:landscape){
  .kv2[data-studio-layout="compact"]:not([data-studio-focus="true"]) .kv2-workspace{grid-template-columns:minmax(0,1fr) minmax(240px,min(25vw,280px));}
 }
+
+/* 10.1e: compact, drawing-first brush and palette inspector. */
+.kv2[data-studio-layout="compact"] #kv2-brush-advanced{margin:6px 0;padding:3px;border:0;color:var(--studio-ink);}
+.kv2[data-studio-layout="compact"] #kv2-brush-advanced .kv2-active-sample{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;margin:4px 0;align-items:center;font-size:.75rem;}
+.kv2[data-studio-layout="compact"] #kv2-brush-advanced .kv2-active-sample canvas{max-height:48px;object-fit:contain;}
+.kv2[data-studio-layout="compact"] .kv2-studio-brushes{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+.kv2[data-studio-layout="compact"] .kv2-studio-brushes button{background:#2d3238;color:var(--studio-ink);border:1px solid var(--studio-line);border-radius:5px;padding:3px;gap:3px;min-height:64px;font-size:.7rem;text-align:center;}
+.kv2[data-studio-layout="compact"] .kv2-studio-brushes button span{overflow-wrap:anywhere;line-height:1.15;}
+.kv2[data-studio-layout="compact"] .kv2-brush-parameter-grid{grid-template-columns:minmax(0,1fr);gap:0;}
+.kv2[data-studio-layout="compact"] .kv2-brush-parameter-grid label{margin:5px 0 0;font-size:.77rem;}
+.kv2[data-studio-layout="compact"] .kv2-brush-parameter-grid .kv2-slider{gap:5px;min-height:36px;}
+.kv2[data-studio-layout="compact"] .kv2-brush-parameter-grid input[type="range"]{min-height:36px;}
+.kv2[data-studio-layout="compact"] .kv2-brush-parameter-grid output{min-width:40px;font-size:.72rem;color:var(--studio-muted);}
+.kv2[data-studio-layout="compact"] #kv2-brush-technical{margin:4px 0;padding:3px;}
+.kv2[data-studio-layout="compact"] #kv2-color-library-panel .kv2-color-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:3px;}
+.kv2[data-studio-layout="compact"] #kv2-color-library-panel .kv2-color-chip{min-width:44px;min-height:44px;padding:2px;font-size:.58rem;overflow-wrap:anywhere;}
+.kv2[data-studio-layout="compact"] #kv2-color-library-panel h3{font-size:.8rem;margin:8px 0 3px;color:var(--studio-ink);}
+.kv2[data-studio-layout="compact"] #kv2-studio-mount-brush :is(input[type="text"],select){max-width:100%;min-width:0;box-sizing:border-box;}
