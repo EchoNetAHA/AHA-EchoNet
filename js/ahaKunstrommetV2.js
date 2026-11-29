@@ -4497,7 +4497,10 @@
     focusMode = !focusMode;
     $("main").setAttribute("data-studio-focus", String(focusMode));
     $("kv2-focus-mode").setAttribute("aria-pressed", String(focusMode));
-    $("kv2-focus-mode").textContent=focusMode ? "Vis hele atelieret" : "Fokusmodus";
+    const focusLabel=focusMode ? "Vis hele atelieret" : "Fokusmodus";
+    $("kv2-focus-mode").querySelector("span").textContent=focusLabel;
+    $("kv2-focus-mode").setAttribute("aria-label",focusLabel);
+    $("kv2-focus-mode").title=focusLabel;
     $("kv2-focus-hint").textContent=focusMode
       ? "Fokusmodus: lerretet har mer plass. Vis hele atelieret for lag og prosjekter."
       : "Hele atelieret vises.";

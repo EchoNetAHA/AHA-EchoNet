@@ -519,3 +519,7 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 
 ## 10.1g – kontekstuelle verktøyinnstillinger
 - Kompakt visning skjuler fargekontrollen for navigering, viskelær, retusj og fargemaske når fylling av markering ikke er tilgjengelig. Hånd og pipette uten markering frigjør innstillingsraden. Retusj beholder kilde, metode og størrelse; hardhet/styrke åpnes ved behov. Maskens veiledning foldes sammen. Oversikt beholder eksisterende tilgang. Ingen endring i motor, historikk eller prosjektformat. Ny regresjon for verdier og uendret kunstverk; 30 fokustilfeller. Inkluderer presis selektor for eldre penselregresjon (10.1e: 119/120 Chromium, én flertydig testselektor). Ikke publisert.
+
+
+## 10.2a – samlet visuell arbeidsflate
+- Fokus og oversikt bruker faste ikoner i kompakt visning med tilgjengelige navn; status beholder hele teksten. Mindre rammer i sidepanelet, konsistent mørk inputstil og synlig tastaturfokus. Mobilens verktøygrid får plass til alle tilgjengelige verktøy i hele rader uten egen vertikal rulling; ingen skjulte funksjoner eller mindre enn 44 px trykkflater. Oversikt og motor beholdes. Ny test på 320/390/834/1180 px, fokusmodus, kunstverk uendret og skjermbilder. 32 fokustilfeller. Ikke publisert.
