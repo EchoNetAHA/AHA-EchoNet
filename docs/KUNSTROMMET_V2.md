@@ -527,3 +527,7 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 
 ## 10.2b – visuell finpuss (egen kandidat)
 Samme mørke farger på ordinære knapper og nedtrekksfelt i kompakt modus; fargeprøver, aktive ikoner og kunstverk beholder egne farger. Penselinnstillinger som ikon også i liggende format, mindre strøkprøver og fire innstillinger i etikett/slider-rader med 44 px høyde. Oversikt og lagringsformat uendret. To nye fokustestkjøringer og skjermbilder i iPad-format. Ikke del av fastlåst 10.2-preview før separat godkjenning.
+
+
+## 10.2c – penselprioritet og fokusplass (egen kandidat)
+Fire daglige penselparametre før biblioteket i kompakt modus, flyttet i DOM (og dermed også tastaturrekkefølgen), opprinnelig rekkefølge gjenopprettes i oversikt. Aktiv strøkprøve og tilbakeikon deler én rad; overflødig avansert-overskrift skjules bare i kompakt modus. AHA-footer skjules kun i kompakt fokusmodus, toppnavigasjon beholdes, og footer gjenopprettes når fokus avsluttes. Ny geometrisk synlighetskontroll og uendret prosjekt. Ingen motor- eller lagringsendring, ingen deploy.
