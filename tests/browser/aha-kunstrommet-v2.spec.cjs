@@ -4184,3 +4184,27 @@ test("10.2a unified studio chrome keeps all tool icons accessible and artwork un
   await page.locator("#kv2-studio-layout").click();await expect(focus.locator("span")).toBeVisible();
  }
 });
+
+test("10.2b compact panel controls use consistent colors and accessible brush parameters",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-studio-colors").click();
+ await expect(page.locator("#kv2-color-harmony-mode")).toHaveCSS("background-color","rgb(42, 47, 52)");
+ await expect(page.locator("#kv2-color-add-harmony")).toHaveCSS("background-color","rgb(45, 51, 57)");
+ await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-studio-brush").click();await page.locator("#kv2-brush-preset").selectOption("advanced");
+ await expect(page.locator("#kv2-brush-settings-jump svg")).toBeVisible();
+ await expect(page.locator("#kv2-brush-settings-jump span")).toBeHidden();
+ await expect(page.locator("#kv2-brush-preset")).toHaveCSS("background-color","rgb(42, 47, 52)");
+ await expect(page.locator(".kv2-studio-brushes button")).toHaveCount(8);
+ for(const width of [1180,834]){
+  await page.setViewportSize({width,height:width===1180?834:1180});
+  for(const id of ["hardness","opacity","flow","spacing"]){
+   const slider=page.locator("#kv2-brush-"+id);await expect(slider).toBeVisible();expect((await slider.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+  await page.screenshot({path:testInfo.outputPath("studio-panel-polish-"+width+".png"),animations:"disabled"});
+ }
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ await page.locator("#kv2-studio-layout").click();
+ await expect(page.locator("#kv2-brush-preset")).not.toHaveCSS("background-color","rgb(42, 47, 52)");
+});
