@@ -71,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '### Anonymous Cloudflare Access observation\n\n| Hostname | HTTP | Result |\n|---|---:|---|\n' >> "$GITHUB_STEP_SUMMARY"
-          for host in aha-preview.aha-echonet-preview.pages.dev kunstrommet-10-2.aha-echonet-preview.pages.dev; do
+          for host in aha-preview.aha-echonet-preview.pages.dev kunstrommet-10-2.aha-echonet-preview.pages.dev 287adc98.aha-echonet-preview.pages.dev f4265331.aha-echonet-preview.pages.dev; do
             headers="$(mktemp)"
             if status="$(curl --silent --show-error --max-time 20 --proto '=https' -D "$headers" -o /dev/null -w '%{http_code}' "https://$host/kunstrommet.html")"; then
               if [[ "$status" =~ ^30[12378]$ ]] && grep -Eiq '^location: https://[a-z0-9.-]+\.cloudflareaccess\.com/cdn-cgi/access/login' "$headers"; then
@@ -109,6 +109,20 @@ jobs:
             echo "::error::Candidate hostname does not yet demonstrate Cloudflare Access protection; stop without deploying."
             exit 1
           fi
+      - name: Verify existing project and production branch (read-only)
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]
+          curl --fail --silent --show-error --max-time 20 --proto '=https' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/aha-echonet-preview" \
+            | jq -e '.success == true and .result.name == "aha-echonet-preview" and .result.production_branch == "main"' >/dev/null
+          echo 'Existing Pages project and production branch main verified.'
       - uses: actions/download-artifact@v4
         with:
           name: kunstrommet-10-2-protected-preview-package
@@ -132,7 +146,10 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4 pages deploy dist --project-name=aha-echonet-preview --branch=kunstrommet-10-2 --commit-hash=0a1bd0a56e8e74c5daf21c09686581166b3fb84b
+          npx --yes wrangler@4 pages deploy dist --project-name=aha-echonet-preview --branch=kunstrommet-10-2 --commit-hash=0a1bd0a56e8e74c5daf21c09686581166b3fb84b 2>&1 | tee "$RUNNER_TEMP/kr-preview-deploy.log"
+          deployment_url="$(grep -Eo 'https://[a-f0-9]{8}\.aha-echonet-preview\.pages\.dev' "$RUNNER_TEMP/kr-preview-deploy.log" | tail -n 1)"
+          [[ "$deployment_url" =~ ^https://[a-f0-9]{8}\.aha-echonet-preview\.pages\.dev$ ]]
+          echo "KR_DEPLOYMENT_URL=$deployment_url" >> "$GITHUB_ENV"
       - name: Recheck anonymous Access challenge
         run: |
           set -euo pipefail
@@ -140,6 +157,13 @@ jobs:
           status="$(curl --silent --show-error --max-time 20 --proto '=https' -D "$headers" -o /dev/null -w '%{http_code}' "$TEST_URL")"
           if [[ ! "$status" =~ ^30[12378]$ ]] || ! grep -Eiq '^location: https://[a-z0-9.-]+\.cloudflareaccess\.com/cdn-cgi/access/login' "$headers"; then
             echo "::error::Access challenge not confirmed; owner must inspect Cloudflare policy before any test."
+            exit 1
+          fi
+          # The unique deployment URL must also be protected, not only its alias.
+          headers="$(mktemp)"
+          status="$(curl --silent --show-error --max-time 20 --proto '=https' -D "$headers" -o /dev/null -w '%{http_code}' "$KR_DEPLOYMENT_URL/kunstrommet.html")"
+          if [[ ! "$status" =~ ^30[12378]$ ]] || ! grep -Eiq '^location: https://[a-z0-9.-]+\.cloudflareaccess\.com/cdn-cgi/access/login' "$headers"; then
+            echo "::error::Unique deployment URL lacks observed Access challenge; do not use test deployment, owner must inspect policy immediately."
             exit 1
           fi
           printf 'Candidate URL (requires Access; synthetic work only): %s\n' "$TEST_URL"
