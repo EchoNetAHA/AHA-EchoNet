@@ -523,3 +523,7 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 
 ## 10.2a – samlet visuell arbeidsflate
 - Fokus og oversikt bruker faste ikoner i kompakt visning med tilgjengelige navn; status beholder hele teksten. Mindre rammer i sidepanelet, konsistent mørk inputstil og synlig tastaturfokus. Mobilens verktøygrid får plass til alle tilgjengelige verktøy i hele rader uten egen vertikal rulling; ingen skjulte funksjoner eller mindre enn 44 px trykkflater. Oversikt og motor beholdes. Ny test på 320/390/834/1180 px, fokusmodus, kunstverk uendret og skjermbilder. 32 fokustilfeller. Ikke publisert.
+
+
+## 10.2b – visuell finpuss (egen kandidat)
+Samme mørke farger på ordinære knapper og nedtrekksfelt i kompakt modus; fargeprøver, aktive ikoner og kunstverk beholder egne farger. Penselinnstillinger som ikon også i liggende format, mindre strøkprøver og fire innstillinger i etikett/slider-rader med 44 px høyde. Oversikt og lagringsformat uendret. To nye fokustestkjøringer og skjermbilder i iPad-format. Ikke del av fastlåst 10.2-preview før separat godkjenning.
