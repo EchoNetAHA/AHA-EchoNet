@@ -4414,7 +4414,6 @@
   // One DOM, two user-selectable layouts. Moving the existing nodes preserves
   // event listeners, inputs, project state and unique IDs.
   const studioMoves=[];
-  let studioBrushSettingsHome=null;
   function registerStudioMoves(){
     const groups={
       photo:["#kv2-adjustment-controls",'.kv2-transform-tools[aria-label="Transformer aktivt lag"]',"#kv2-free-transform-panel","#kv2-photo-detail-panel","#kv2-photo-perspective-panel"],
@@ -4464,9 +4463,13 @@
     for(const item of studioMoves){
       if(compact)item.target.append(item.node);else item.mark.after(item.node);
     }
-    const brushSettings=$("kv2-brush-settings-detail");
-    if(!studioBrushSettingsHome){studioBrushSettingsHome=document.createComment("studio:brush-settings-original");brushSettings.before(studioBrushSettingsHome);}
-    if(compact){$("kv2-brush-presets-detail").before(brushSettings);}else{studioBrushSettingsHome.after(brushSettings);}
+    // These adjacent sections have a fixed order in overview. Move only actual
+    // mounted DOM nodes; the local-only contract harness has no layout tree.
+    const brushSettings=document.querySelector("#kv2-brush-settings-detail");
+    const brushPresets=document.querySelector("#kv2-brush-presets-detail");
+    if(brushSettings&&brushPresets&&brushSettings.parentNode===brushPresets.parentNode){
+      if(compact)brushPresets.before(brushSettings);else brushPresets.after(brushSettings);
+    }
     main.dataset.studioLayout=compact?"compact":"overview";
     $("kv2-studio-layout").setAttribute("aria-pressed",String(!compact));
     $("kv2-studio-layout").setAttribute("aria-label",compact?"Utvidet oversikt":"Kompakt arbeidsflate");
