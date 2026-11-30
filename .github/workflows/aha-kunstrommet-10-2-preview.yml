@@ -60,6 +60,35 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  access-observation:
+    name: Observe anonymous Access challenge (no credentials)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Probe current and proposed preview hostnames
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '### Anonymous Cloudflare Access observation\n\n| Hostname | HTTP | Result |\n|---|---:|---|\n' >> "$GITHUB_STEP_SUMMARY"
+          for host in aha-preview.aha-echonet-preview.pages.dev kunstrommet-10-2.aha-echonet-preview.pages.dev; do
+            headers="$(mktemp)"
+            if status="$(curl --silent --show-error --max-time 20 --proto '=https' -D "$headers" -o /dev/null -w '%{http_code}' "https://$host/kunstrommet.html")"; then
+              if [[ "$status" =~ ^30[12378]$ ]] && grep -Eiq '^location: https://[a-z0-9.-]+\.cloudflareaccess\.com/cdn-cgi/access/login' "$headers"; then
+                result='Access challenge observed'
+              else
+                result='Access challenge NOT confirmed'
+              fi
+            else
+              status='unreachable'
+              result='Access challenge NOT confirmed'
+            fi
+            printf '| %s | %s | %s |\n' "$host" "$status" "$result" >> "$GITHUB_STEP_SUMMARY"
+            printf '%s: %s (%s)\n' "$host" "$result" "$status"
+            rm -f "$headers"
+          done
+          echo 'Observation only. No redirects followed, credentials, response bodies, policy changes, deployment or Access approval. The owner must still verify wildcard coverage and production branch.' >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     name: Deploy only to existing protected candidate alias
     needs: build
