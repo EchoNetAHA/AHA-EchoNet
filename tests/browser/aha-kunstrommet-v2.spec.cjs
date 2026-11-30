@@ -4208,3 +4208,23 @@ test("10.2b compact panel controls use consistent colors and accessible brush pa
  await page.locator("#kv2-studio-layout").click();
  await expect(page.locator("#kv2-brush-preset")).not.toHaveCSS("background-color","rgb(42, 47, 52)");
 });
+
+test("10.2c brush controls are first and focus frees footer space without artwork changes",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-brush-preset").selectOption("advanced");await page.locator("#kv2-brush-settings-jump").click();
+ const back=page.locator("#kv2-back-to-canvas");await expect(back).toHaveAccessibleName("Tilbake til lerretet");await expect(back.locator("svg")).toBeVisible();await expect(back.locator("span")).toBeHidden();
+ const panel=page.locator("#kv2-studio-inspector");await panel.evaluate(e=>e.scrollTop=0);
+ const bounds=await panel.boundingBox();
+ for(const key of ["hardness","opacity","flow","spacing"]){const el=page.locator("#kv2-brush-"+key);await expect(el).toBeVisible();const b=await el.boundingBox();expect(b.y).toBeGreaterThanOrEqual(bounds.y-1);expect(b.y+b.height).toBeLessThanOrEqual(bounds.y+bounds.height+1);}
+ expect(await page.evaluate(()=>!!(document.querySelector("#kv2-brush-settings-detail").compareDocumentPosition(document.querySelector("#kv2-brush-presets-detail"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await page.screenshot({path:testInfo.outputPath("studio-brush-priority-landscape.png"),animations:"disabled"});
+ const oldHeight=(await page.locator("#main").boundingBox()).height;
+ await page.locator("#kv2-focus-mode").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-focus","true");
+ expect((await page.locator("#main").boundingBox()).height).toBeGreaterThan(oldHeight+20);
+ await page.locator("#kv2-focus-mode").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-focus","false");
+ await page.locator("#kv2-studio-layout").click();
+ expect(await page.evaluate(()=>!!(document.querySelector("#kv2-brush-presets-detail").compareDocumentPosition(document.querySelector("#kv2-brush-settings-detail"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await expect(back.locator("span")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+});

@@ -295,9 +295,9 @@
           <p class="kv2-tip">Pensel, viskelær og maskestrøk speiles eller roteres på aktivt lag. Radiell modus gjentar strøket rundt et flyttbart sentrum. Markering begrenser alle kopier; overlapping kan bygge opp farge. Akseendringer gjelder fra neste strøk. Figurer, tekst og gradienter speiles ikke.</p>
         </details>
         <div id="kv2-brush-advanced" class="kv2-brush-inspector" hidden>
-            <div class="kv2-titlebar"><h2>Avansert pensel</h2><button id="kv2-back-to-canvas" type="button">Tilbake til lerretet</button></div>
+            <div class="kv2-titlebar"><h2>Avansert pensel</h2><button id="kv2-back-to-canvas" type="button" aria-label="Tilbake til lerretet" title="Tilbake til lerretet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m12 8-4 4 4 4M8 12h8"/></svg><span>Tilbake til lerretet</span></button></div>
             <div class="kv2-active-sample"><strong>Aktiv pensel</strong><canvas id="kv2-active-brush-sample" width="180" height="64" aria-label="Strøkprøve for aktiv pensel"></canvas></div>
-            <details class="kv2-fold" open>
+            <details id="kv2-brush-presets-detail" class="kv2-fold" open>
               <summary>Atelierets pensler</summary>
               <div class="kv2-studio-brushes">
                 <button id="kv2-studio-brush-ink" type="button"><canvas id="kv2-studio-sample-ink" width="180" height="64" aria-hidden="true"></canvas><span>Illustrasjonspenn</span></button>
@@ -309,7 +309,7 @@
                 <button id="kv2-studio-brush-shade" type="button"><canvas id="kv2-studio-sample-shade" width="180" height="64" aria-hidden="true"></canvas><span>Myk skygge</span></button>
                 <button id="kv2-studio-brush-calligraphy" type="button"><canvas id="kv2-studio-sample-calligraphy" width="180" height="64" aria-hidden="true"></canvas><span>Kalligrafi</span></button>
               </div>
-              <p class="kv2-tip">Velg en ferdig pensel. Aktiv farge beholdes. Strøkprøver er skalert og viser nøytralt trykk, uten helning.</p>
+              <p class="kv2-tip" id="kv2-brush-sample-tip">Velg en ferdig pensel. Aktiv farge beholdes. Strøkprøver er skalert og viser nøytralt trykk, uten helning.</p>
             </details>
             <details id="kv2-brush-settings-detail" class="kv2-fold" open>
               <summary>Penselinnstillinger</summary>

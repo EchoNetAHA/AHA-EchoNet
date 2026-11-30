@@ -4463,6 +4463,13 @@
     for(const item of studioMoves){
       if(compact)item.target.append(item.node);else item.mark.after(item.node);
     }
+    // These adjacent sections have a fixed order in overview. Move only actual
+    // mounted DOM nodes; the local-only contract harness has no layout tree.
+    const brushSettings=document.querySelector("#kv2-brush-settings-detail");
+    const brushPresets=document.querySelector("#kv2-brush-presets-detail");
+    if(brushSettings&&brushPresets&&brushSettings.parentNode===brushPresets.parentNode){
+      if(compact)brushPresets.before(brushSettings);else brushPresets.after(brushSettings);
+    }
     main.dataset.studioLayout=compact?"compact":"overview";
     $("kv2-studio-layout").setAttribute("aria-pressed",String(!compact));
     $("kv2-studio-layout").setAttribute("aria-label",compact?"Utvidet oversikt":"Kompakt arbeidsflate");
