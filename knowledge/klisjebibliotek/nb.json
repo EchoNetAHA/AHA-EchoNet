@@ -907,7 +907,11 @@
       "critical_analysis": "Det kan være vanskelig å skille delene, og noen systemer må erstattes.",
       "cultural_hypothesis": "Vi vil bevare det som fungerer.",
       "alternative": "Identifiser hva som bør beholdes og hva som bør fjernes.",
-      "variants": [],
+      "variants": [
+        "Å kaste barnet ut med badevannet",
+        "kaste barnet ut med badevannet",
+        "kaste barnet ut med badevatnet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -1847,7 +1851,10 @@
       "critical_analysis": "Ulike forhold kan ha utviklet seg i motsatte retninger.",
       "cultural_hypothesis": "Vi kan selektivt huske positive erfaringer.",
       "alternative": "Sammenlign avgrensede forhold i bestemte perioder.",
-      "variants": [],
+      "variants": [
+        "Alt var bedre før",
+        "Alt var bedre i gamle dager"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -3429,7 +3436,11 @@
       "critical_analysis": "En detalj kan være avgjørende for helheten; relevansen må vises.",
       "cultural_hypothesis": "Vi verdsetter oversikt og prioritering.",
       "alternative": "Forklar hvilken helhet detaljene bør forstås i.",
-      "variants": [],
+      "variants": [
+        "Å ikke se skogen for bare trær",
+        "ikke se skogen for bare trær",
+        "Ser ikke skogen for bare trær"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7061,7 +7072,15 @@
         "går på limpinnen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – limpinne",
+          "url": "https://naob.no/ordbok/limpinne",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7080,7 +7099,15 @@
         "kjøpe katten i sekken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – katt",
+          "url": "https://ordbokene.no/bm/katt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7373,7 +7400,15 @@
         "sette bukken til å passe havresekken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – sette bukken til å passe havresekken",
+          "url": "https://ordbokene.no/bm/102639",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10533,23 +10568,6 @@
       "status": "utkast"
     },
     {
-      "id": "kl-00726",
-      "expression": "Å ikke se skogen for bare trær",
-      "category": "metafor",
-      "assessment": "metaforisk",
-      "meaning": "Miste oversikten på grunn av enkeltdetaljer.",
-      "critical_analysis": "Detaljer og helhet er begge nødvendige for forståelse.",
-      "cultural_hypothesis": "Vi beskriver kunnskap gjennom perspektiv.",
-      "alternative": "Veksle mellom detaljer og sammenheng.",
-      "variants": [
-        "ikke se skogen for bare trær",
-        "Ser ikke skogen for bare trær"
-      ],
-      "origin": null,
-      "sources": [],
-      "status": "utkast"
-    },
-    {
       "id": "kl-00727",
       "expression": "Å legge to og to sammen",
       "category": "metafor",
@@ -12394,23 +12412,6 @@
       "status": "utkast"
     },
     {
-      "id": "kl-00847",
-      "expression": "Å kaste barnet ut med badevannet",
-      "category": "metafor",
-      "assessment": "metaforisk",
-      "meaning": "Fjerne verdifulle deler sammen med det man ønsker å forkaste.",
-      "critical_analysis": "Det må dokumenteres hvilke fordeler som går tapt og om reformen kan bevare dem.",
-      "cultural_hypothesis": "Vi uttrykker risiko ved omfattende endring gjennom et hverdagsbilde.",
-      "alternative": "Skill det som bør bevares fra det som bør endres.",
-      "variants": [
-        "kaste barnet ut med badevannet",
-        "kaste barnet ut med badevatnet"
-      ],
-      "origin": null,
-      "sources": [],
-      "status": "utkast"
-    },
-    {
       "id": "kl-00848",
       "expression": "Å gå fra ord til handling",
       "category": "politikk",
@@ -13440,7 +13441,7 @@
     },
     {
       "id": "kl-00917",
-      "expression": "Hver monner drar",
+      "expression": "Alle monner drar",
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Små bidrag kan samlet gi større resultat.",
@@ -13449,7 +13450,15 @@
       "alternative": "Undersøk samlet effekt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – alle monner drar",
+          "url": "https://ordbokene.no/bm/122844",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14240,22 +14249,6 @@
       "status": "utkast"
     },
     {
-      "id": "kl-00971",
-      "expression": "Alt var bedre før",
-      "category": "samfunn",
-      "assessment": "misvisende",
-      "meaning": "Fortiden idealiseres som generelt bedre enn nåtiden.",
-      "critical_analysis": "Forhold varierer med periode, gruppe og målestokk; fordeler og ulemper kan ha endret seg ulikt.",
-      "cultural_hypothesis": "Vi kan bruke nostalgi til å kritisere nåtiden.",
-      "alternative": "Sammenlign konkrete forhold på tvers av perioder og grupper.",
-      "variants": [
-        "Alt var bedre i gamle dager"
-      ],
-      "origin": null,
-      "sources": [],
-      "status": "utkast"
-    },
-    {
       "id": "kl-00972",
       "expression": "Før i verden",
       "category": "munnhell",
@@ -14704,6 +14697,80 @@
       ],
       "origin": null,
       "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01001",
+      "expression": "Der ligger hunden begravet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Peke på en forklaring eller skjult årsak.",
+      "critical_analysis": "En antatt nøkkelforklaring kan være utilstrekkelig i en kompleks sak.",
+      "cultural_hypothesis": "Vi fremstiller forklaringen som noe skjult som kan avdekkes.",
+      "alternative": "Angi den konkrete mekanismen og vurder konkurrerende forklaringer.",
+      "variants": [
+        "Der ligger hunden begravd"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – hund",
+          "url": "https://naob.no/ordbok/hund",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01002",
+      "expression": "Å henge bjella på katten",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Ta på seg en krevende rolle som talsperson overfor en motpart.",
+      "critical_analysis": "Mot til å fremme en sak sier ikke alene om saken er godt begrunnet; belastningen kan være ulikt fordelt.",
+      "cultural_hypothesis": "Vi gir utsatt talspersonsansvar et bilde av fysisk risiko.",
+      "alternative": "Avklar hvem som representerer saken, mandat og støttebehov.",
+      "variants": [
+        "henge bjella på katten",
+        "henge bjellen på katten"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – katt",
+          "url": "https://ordbokene.no/bm/katt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01003",
+      "expression": "Å slippe katten ut av sekken",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Avsløre en hemmelighet eller komme med en oppsiktsvekkende opplysning.",
+      "critical_analysis": "En avsløring er ikke automatisk korrekt eller samfunnsmessig viktig; innhold og dokumentasjon må vurderes.",
+      "cultural_hypothesis": "Vi fremstiller skjult informasjon som noe som kan slippes fri.",
+      "alternative": "Angi hva som ble avslørt, grunnlaget og hvorfor det er relevant.",
+      "variants": [
+        "slippe katten ut av sekken",
+        "slapp katten ut av sekken"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – katt",
+          "url": "https://ordbokene.no/bm/katt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04"
+        }
+      ],
       "status": "utkast"
     }
   ]
