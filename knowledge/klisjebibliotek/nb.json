@@ -515,7 +515,9 @@
       "critical_analysis": "Noen gevinster krever lite risiko, og risiko kan føre til tap.",
       "cultural_hypothesis": "Vi verdsetter mot.",
       "alternative": "Vurder risiko opp mot mulig gevinst.",
-      "variants": [],
+      "variants": [
+        "Intet våger, intet vinner"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7053,7 +7055,11 @@
       "critical_analysis": "Uttrykket beskriver resultatet, ikke nødvendigvis hvem som har ansvar eller hvor troverdig bedraget var.",
       "cultural_hypothesis": "Vi fremstiller bedrag som en fysisk felle.",
       "alternative": "Beskriv hva personen ble villedet til å tro eller gjøre.",
-      "variants": [],
+      "variants": [
+        "gå på limpinnen",
+        "gikk på limpinnen",
+        "går på limpinnen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7067,7 +7073,12 @@
       "critical_analysis": "Ikke alle beslutninger kan tas med full informasjon; risiko og mulighet til å undersøke varierer.",
       "cultural_hypothesis": "Vi verdsetter kontroll før en forpliktelse.",
       "alternative": "Undersøk hva som er kjent, hva som mangler og hvilke garantier som finnes.",
-      "variants": [],
+      "variants": [
+        "kjøpe katta i sekken",
+        "kjøper katta i sekken",
+        "kjøpte katta i sekken",
+        "kjøpe katten i sekken"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7081,7 +7092,10 @@
       "critical_analysis": "Et inntrykk av sluhet dokumenterer ikke skjulte motiver.",
       "cultural_hypothesis": "Vi bruker dyrebilder om menneskelig list.",
       "alternative": "Beskriv den observerte handlingen uten å anta hensikten.",
-      "variants": [],
+      "variants": [
+        "ha en rev bak øret",
+        "har en rev bak øret"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7095,7 +7109,9 @@
       "critical_analysis": "Påstått redelighet erstatter ikke dokumentasjon; privatliv kan være legitimt.",
       "cultural_hypothesis": "Vi knytter renhet til moralsk troverdighet.",
       "alternative": "Vurder konkrete handlinger og relevante bevis.",
-      "variants": [],
+      "variants": [
+        "ha rent mel i posen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7109,7 +7125,9 @@
       "critical_analysis": "Mistanke om skjulte feil er ikke bevis for at de finnes.",
       "cultural_hypothesis": "Vi forbinder hemmelighold med skyld.",
       "alternative": "Angi hvilke forhold som er dokumentert eller uavklart.",
-      "variants": [],
+      "variants": [
+        "ha svin på skogen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7123,7 +7141,11 @@
       "critical_analysis": "Normbrudd kan være utilsiktet, og normer kan være omstridte.",
       "cultural_hypothesis": "Vi bruker humoristiske bilder for sosial korrigering.",
       "alternative": "Beskriv hva som skjedde og hvilken virkning det fikk.",
-      "variants": [],
+      "variants": [
+        "tråkke i salaten",
+        "tråkket i salaten",
+        "tråkker i salaten"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7137,7 +7159,9 @@
       "critical_analysis": "Uttrykket forklarer ikke hva uenigheten gjelder eller hvem som har ansvar.",
       "cultural_hypothesis": "Vi forestiller oss enighet som fysisk tilpasning.",
       "alternative": "Angi konfliktens innhold og partenes syn.",
-      "variants": [],
+      "variants": [
+        "komme på kant med"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7151,7 +7175,9 @@
       "critical_analysis": "Tidlig suksess garanterer ikke videre fremgang.",
       "cultural_hypothesis": "Vi bruker jaktbilder om motivasjon.",
       "alternative": "Beskriv hvilken erfaring som ga motivasjon og hva neste steg krever.",
-      "variants": [],
+      "variants": [
+        "få blod på tann"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7165,7 +7191,9 @@
       "critical_analysis": "Situasjonen kan skyldes utilstrekkelige ressurser, ikke bare individuelle ferdigheter.",
       "cultural_hypothesis": "Vi beskriver overbelastning som fysisk fare.",
       "alternative": "Angi oppgaver, kapasitet og behov for støtte.",
-      "variants": [],
+      "variants": [
+        "ha vann over hodet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7179,7 +7207,9 @@
       "critical_analysis": "Uttrykket er ikke en medisinsk diagnose og kan dekke forskjellige opplevelser.",
       "cultural_hypothesis": "Vi gir belastning et bilde av fysisk sammenstøt.",
       "alternative": "Beskriv opplevd belastning og konkret situasjon.",
-      "variants": [],
+      "variants": [
+        "gå på veggen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7193,7 +7223,9 @@
       "critical_analysis": "Utsettelse kan skyldes reelle hindringer og ikke bare manglende vilje.",
       "cultural_hypothesis": "Vi bruker handlingsbilder for å uttrykke utålmodighet.",
       "alternative": "Identifiser hindringen og et gjennomførbart første steg.",
-      "variants": [],
+      "variants": [
+        "få fingeren ut"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7207,7 +7239,9 @@
       "critical_analysis": "Bildet angir ikke om ressursmangelen skyldes tid, helse, motivasjon eller organisering.",
       "cultural_hypothesis": "Vi beskriver energi som et lager som kan tømmes.",
       "alternative": "Angi hvilken ressurs som mangler og hva som kan avhjelpe det.",
-      "variants": [],
+      "variants": [
+        "gå tom for krutt"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7221,7 +7255,9 @@
       "critical_analysis": "En handling kan gi flere fordeler, men også skape kompromisser mellom målene.",
       "cultural_hypothesis": "Vi verdsetter effektivitet gjennom samordning.",
       "alternative": "Undersøk om tiltaket faktisk oppfyller begge målene.",
-      "variants": [],
+      "variants": [
+        "slå to fluer i én smekk"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7235,7 +7271,9 @@
       "critical_analysis": "Manglende respons kan skyldes uenighet, manglende anledning eller uklart budskap.",
       "cultural_hypothesis": "Vi fremstiller kommunikasjonssvikt som manglende mottak.",
       "alternative": "Undersøk hva mottakeren har forstått og hvorfor responsen uteblir.",
-      "variants": [],
+      "variants": [
+        "snakke for døve ører"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7249,7 +7287,11 @@
       "critical_analysis": "Manglende handling kan skyldes informasjon, kapasitet eller prioriteringer, ikke nødvendigvis fornektelse.",
       "cultural_hypothesis": "Vi tolker unnvikelse gjennom synlighet.",
       "alternative": "Beskriv hvilket problem som ikke er håndtert og mulige årsaker.",
-      "variants": [],
+      "variants": [
+        "stikke hodet i sanden",
+        "stikker hodet i sanden",
+        "stakk hodet i sanden"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7263,7 +7305,9 @@
       "critical_analysis": "Et nytt krav kan være berettiget, men samlet belastning må vurderes.",
       "cultural_hypothesis": "Vi fremstiller belastning som vekt.",
       "alternative": "Angi den ekstra belastningen og om den kan reduseres.",
-      "variants": [],
+      "variants": [
+        "legge stein til byrden"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7277,7 +7321,9 @@
       "critical_analysis": "Styrken i markeringen erstatter ikke begrunnelse eller legitim myndighet.",
       "cultural_hypothesis": "Vi knytter tydelighet til fysisk kraft.",
       "alternative": "Formuler kravet og begrunnelsen uten unødvendig trussel.",
-      "variants": [],
+      "variants": [
+        "slå i bordet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7291,7 +7337,9 @@
       "critical_analysis": "En kritisk ytring kan være nødvendig selv om den skaper reaksjoner.",
       "cultural_hypothesis": "Vi forbinder eskalering med brann.",
       "alternative": "Vurder både konfliktvirkning og ytringens saklige verdi.",
-      "variants": [],
+      "variants": [
+        "helle bensin på bålet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7305,7 +7353,9 @@
       "critical_analysis": "Motstand viser ikke at spørsmålet er feil eller farlig å undersøke.",
       "cultural_hypothesis": "Vi fremstiller kollektive reaksjoner som naturfare.",
       "alternative": "Identifiser interessene, reaksjonene og hvordan saken kan undersøkes forsvarlig.",
-      "variants": [],
+      "variants": [
+        "stikke hånden i et vepsebol"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7319,7 +7369,9 @@
       "critical_analysis": "En interessekonflikt er en risiko, ikke bevis på misbruk.",
       "cultural_hypothesis": "Vi bruker dyrebilder om egeninteresse og kontroll.",
       "alternative": "Beskriv interessekonflikten og uavhengige kontrollmekanismer.",
-      "variants": [],
+      "variants": [
+        "sette bukken til å passe havresekken"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7333,7 +7385,9 @@
       "critical_analysis": "Sortering krever begrunnede kriterier og må ikke gjøre mennesker til verdiløse kategorier.",
       "cultural_hypothesis": "Vi bruker jordbruk som bilde på kvalitetsvurdering.",
       "alternative": "Angi hva som vurderes og etter hvilke kriterier.",
-      "variants": [],
+      "variants": [
+        "skille klinten fra hveten"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7347,7 +7401,9 @@
       "critical_analysis": "En spisset framstilling kan gjøre relevante nyanser usynlige.",
       "cultural_hypothesis": "Vi bruker kontrast for å skape klarhet.",
       "alternative": "Marker forenklingen og ta med vesentlige forbehold.",
-      "variants": [],
+      "variants": [
+        "sette ting på spissen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7361,7 +7417,9 @@
       "critical_analysis": "En sammenhengende fortelling kan skjule brudd og alternative tolkninger.",
       "cultural_hypothesis": "Vi forbinder forståelse med kontinuitet.",
       "alternative": "Vis sammenhengen og hvilke deler som ikke passer inn.",
-      "variants": [],
+      "variants": [
+        "trekke en rød tråd"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7375,7 +7433,9 @@
       "critical_analysis": "Manglende oversikt kan skyldes tekstens struktur så vel som leserens oppmerksomhet.",
       "cultural_hypothesis": "Vi beskriver tenkning som en sammenhengende linje.",
       "alternative": "Identifiser hvor resonnementet ble vanskelig å følge.",
-      "variants": [],
+      "variants": [
+        "miste tråden"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7389,7 +7449,9 @@
       "critical_analysis": "Antatt skjult innflytelse må ikke forveksles med dokumentert maktutøvelse.",
       "cultural_hypothesis": "Vi forestiller oss makt gjennom marionetter.",
       "alternative": "Kartlegg beslutninger, myndighet og observerbare påvirkningskanaler.",
-      "variants": [],
+      "variants": [
+        "trekke i trådene"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7403,7 +7465,9 @@
       "critical_analysis": "Forsinkelse kan være nødvendig kontroll, ikke bare motstand mot fremgang.",
       "cultural_hypothesis": "Vi beskriver prosesser som kjøretøy i bevegelse.",
       "alternative": "Angi hva som bør stanses og hvilke vilkår som må avklares.",
-      "variants": [],
+      "variants": [
+        "trekke i bremsen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7417,7 +7481,9 @@
       "critical_analysis": "Maksimal innsats er ikke nødvendigvis effektiv eller bærekraftig.",
       "cultural_hypothesis": "Vi forbinder fart med handlekraft.",
       "alternative": "Tilpass innsats og tempo til risiko, kapasitet og mål.",
-      "variants": [],
+      "variants": [
+        "gi full gass"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7431,7 +7497,9 @@
       "critical_analysis": "Full åpenhet kan ha legitime grenser; informasjon må fortsatt etterprøves.",
       "cultural_hypothesis": "Vi bruker kortspill som bilde på åpenhet og strategi.",
       "alternative": "Oppgi relevante opplysninger og begrunn eventuelle begrensninger.",
-      "variants": [],
+      "variants": [
+        "legge kortene på bordet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7445,7 +7513,9 @@
       "critical_analysis": "En antatt fordel må prøves mot situasjonens krav.",
       "cultural_hypothesis": "Vi ser beslutninger som strategisk spill.",
       "alternative": "Beskriv reservealternativet og når det kan brukes.",
-      "variants": [],
+      "variants": [
+        "ha et ess i ermet"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7459,7 +7529,11 @@
       "critical_analysis": "Den som rammes, er ikke nødvendigvis den som har forårsaket problemet.",
       "cultural_hypothesis": "Vi forstår ansvarsfordeling gjennom spill.",
       "alternative": "Undersøk hvem som forårsaket problemet og hvem som bærer kostnaden.",
-      "variants": [],
+      "variants": [
+        "sitte med svarteper",
+        "sitter med svarteper",
+        "satt med svarteper"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7473,7 +7547,9 @@
       "critical_analysis": "Full forpliktelse kan øke både innsats og risiko; alternativer kan være bedre.",
       "cultural_hypothesis": "Vi låner gamblingens språk om engasjement.",
       "alternative": "Angi innsats, risiko, alternativer og mulighet for å trekke seg.",
-      "variants": [],
+      "variants": [
+        "gå all in"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7487,7 +7563,9 @@
       "critical_analysis": "Konsentrasjon kan være nødvendig, men sårbarhet og reservealternativer bør vurderes.",
       "cultural_hypothesis": "Vi bruker kortspill om beslutninger under risiko.",
       "alternative": "Vurder konsekvensene dersom hovedalternativet mislykkes.",
-      "variants": [],
+      "variants": [
+        "sette alt på ett kort"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7501,7 +7579,9 @@
       "critical_analysis": "Samarbeid krever ikke at all uenighet undertrykkes.",
       "cultural_hypothesis": "Vi bruker idrett som bilde på fellesskap.",
       "alternative": "Avklar felles mål, roller og hvordan uenighet behandles.",
-      "variants": [],
+      "variants": [
+        "spille på lag"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7515,7 +7595,9 @@
       "critical_analysis": "Ansvar kan være delt og avhengig av andres bidrag.",
       "cultural_hypothesis": "Vi ser dialog som vekslende spillhandlinger.",
       "alternative": "Angi hvem som skal gjøre hva, og hvilke avhengigheter som finnes.",
-      "variants": [],
+      "variants": [
+        "ha ballen på sin banehalvdel"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7529,7 +7611,9 @@
       "critical_analysis": "Overføring kan være legitim arbeidsdeling eller mangelfull ansvarstaking.",
       "cultural_hypothesis": "Vi beskriver ansvar som en gjenstand som flyttes.",
       "alternative": "Avklar mottaker, myndighet og hvem som følger opp.",
-      "variants": [],
+      "variants": [
+        "sparke ballen videre"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7543,7 +7627,11 @@
       "critical_analysis": "Endrede kriterier kan være saklig begrunnet, men må gjøres synlige og rettferdige.",
       "cultural_hypothesis": "Vi bruker idrett om rettferdige vurderingsvilkår.",
       "alternative": "Sammenlign opprinnelige og nye kriterier og begrunn endringen.",
-      "variants": [],
+      "variants": [
+        "flytte målstengene",
+        "flytter målstengene",
+        "flyttet målstengene"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7557,7 +7645,9 @@
       "critical_analysis": "Synlig ledelse dokumenterer ikke at løsningen er god eller støttet av alle.",
       "cultural_hypothesis": "Vi forbinder initiativ med å åpne en vei gjennom motstand.",
       "alternative": "Beskriv det konkrete initiativet, målet og konsekvensene.",
-      "variants": [],
+      "variants": [
+        "gå i bresjen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7571,7 +7661,9 @@
       "critical_analysis": "Belastningens fordeling må skilles fra hvem som faktisk har ansvar.",
       "cultural_hypothesis": "Vi beskriver offer og beskyttelse som fysisk støt.",
       "alternative": "Angi hvem som bærer hvilken konsekvens og hvorfor.",
-      "variants": [],
+      "variants": [
+        "ta støyten"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7585,7 +7677,9 @@
       "critical_analysis": "Utholdenhet kan være nyttig, men passiv venting kan forverre et problem.",
       "cultural_hypothesis": "Vi knytter mestring til standhaftighet.",
       "alternative": "Vurder om situasjonen krever utholdenhet, støtte eller aktiv endring.",
-      "variants": [],
+      "variants": [
+        "stå han av"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7599,7 +7693,12 @@
       "critical_analysis": "Selvstendighet utelukker ikke gjensidig avhengighet eller legitim støtte.",
       "cultural_hypothesis": "Vi gjør kroppslig balanse til bilde på autonomi.",
       "alternative": "Avklar hva personen kan gjøre selv og hvilken støtte som trengs.",
-      "variants": [],
+      "variants": [
+        "stå på egne bein",
+        "står på egne bein",
+        "stå på egne ben",
+        "står på egne ben"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7613,7 +7712,9 @@
       "critical_analysis": "Høflighet er ikke nødvendigvis underkastelse, og maktforhold må undersøkes.",
       "cultural_hypothesis": "Vi knytter kroppsspråk til sosial rang.",
       "alternative": "Beskriv maktforholdet og personens faktiske handlingsrom.",
-      "variants": [],
+      "variants": [
+        "stå med lua i hånda"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7627,7 +7728,9 @@
       "critical_analysis": "Prosedyrebeskyttelse kan være ansvarlig, men erstatter ikke etisk vurdering.",
       "cultural_hypothesis": "Vi beskriver trygghet gjennom beskyttelse mot angrep.",
       "alternative": "Angi hvilke risikoer som håndteres og hvilke forpliktelser som består.",
-      "variants": [],
+      "variants": [
+        "ha ryggen fri"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7641,7 +7744,11 @@
       "critical_analysis": "Nøling kan skyldes nye opplysninger og være en rasjonell vurdering.",
       "cultural_hypothesis": "Vi uttrykker usikkerhet gjennom kroppslige reaksjoner.",
       "alternative": "Beskriv hva som har skapt tvil og vurder valget på nytt.",
-      "variants": [],
+      "variants": [
+        "få kalde føtter",
+        "får kalde føtter",
+        "fikk kalde føtter"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7655,7 +7762,9 @@
       "critical_analysis": "Følelser kan gi relevant informasjon og er ikke nødvendigvis en hindring for god vurdering.",
       "cultural_hypothesis": "Vi kobler kulde til rasjonalitet.",
       "alternative": "Bruk både relevante følelser og fakta i vurderingen.",
-      "variants": [],
+      "variants": [
+        "ha hodet kaldt"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7669,7 +7778,9 @@
       "critical_analysis": "Gode hensikter garanterer ikke gode konsekvenser.",
       "cultural_hypothesis": "Vi knytter moralsk verdi til følelser og kropp.",
       "alternative": "Vurder både hensikten og handlingens virkning.",
-      "variants": [],
+      "variants": [
+        "ha hjertet på rette sted"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7683,7 +7794,9 @@
       "critical_analysis": "Gjentatt oppmerksomhet kan være interesse, bekymring eller vane; uttrykket diagnostiserer ingenting.",
       "cultural_hypothesis": "Vi beskriver tanker som noe som fester seg.",
       "alternative": "Beskriv hvordan og hvor ofte temaet opptar oppmerksomheten.",
-      "variants": [],
+      "variants": [
+        "få noe på hjernen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7697,7 +7810,9 @@
       "critical_analysis": "Ambisjon kan være legitim hvis den skilles tydelig fra forpliktelse og dokumenterte evner.",
       "cultural_hypothesis": "Vi bruker kroppslig kapasitet som bilde på løfter.",
       "alternative": "Avklar hva som faktisk kan leveres og hva som bare er et mål.",
-      "variants": [],
+      "variants": [
+        "ta munnen for full"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7711,7 +7826,9 @@
       "critical_analysis": "En opplevd avvisning kan ha flere forklaringer; motivet er ikke gitt.",
       "cultural_hypothesis": "Vi knytter sosial distanse til kroppslig kulde.",
       "alternative": "Beskriv responsen og avklar hva den betyr i situasjonen.",
-      "variants": [],
+      "variants": [
+        "få en kald skulder"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7725,7 +7842,9 @@
       "critical_analysis": "Et balansert regnskap sier ikke nødvendigvis at alle grunnleggende behov dekkes.",
       "cultural_hypothesis": "Vi bruker sammenføyning som bilde på økonomisk balanse.",
       "alternative": "Angi tilgjengelige ressurser, nødvendige utgifter og eventuelle udekkede behov.",
-      "variants": [],
+      "variants": [
+        "få endene til å møtes"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
@@ -7739,7 +7858,11 @@
       "critical_analysis": "Avvik fra flertallet er verken automatisk modig eller automatisk riktig.",
       "cultural_hypothesis": "Vi forestiller oss sosial tilpasning som en strøm.",
       "alternative": "Vurder begrunnelsen for standpunktet uavhengig av hvor populært det er.",
-      "variants": [],
+      "variants": [
+        "gå mot strømmen",
+        "går mot strømmen",
+        "gikk mot strømmen"
+      ],
       "origin": null,
       "sources": [],
       "status": "utkast"
