@@ -2,6 +2,8 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
+import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
+
 const MAX_VALIDATION_ATTEMPTS = 4;
 const SYNTHESIS_TEMPERATURE = 0.2;
 
@@ -108,6 +110,26 @@ function omitsEvidenceBoundFrictionBoundary(candidate) {
     });
 }
 
+// A lexical floor catches wholly disconnected evidence, not entailment.
+const GENERIC_EVIDENCE_WORDS = new Set([
+  "ikke", "bare", "viser", "dette", "disse", "slike", "hvert", "flere", "andre",
+  "annet", "grunnlag", "relevant", "resultat", "resultater", "kilde", "kilden",
+  "only", "some", "more", "other", "show", "shows", "these", "those", "than", "not",
+  "source", "evidence", "result", "results", "relevant"
+]);
+
+function evidenceAnchorTokens(value) {
+  return semanticContentTokens(value)
+    .filter((word) => word.length >= 4 && /\p{L}/u.test(word) && !GENERIC_EVIDENCE_WORDS.has(word));
+}
+
+function hasCitedSupportAnchor(candidate) {
+  const claim = new Set(evidenceAnchorTokens(candidate?.insight));
+  const evidence = Array.isArray(candidate?.evidence) ? candidate.evidence : [];
+  return evidence.some((item) => item?.role === "supports"
+    && evidenceAnchorTokens(item.quote).some((word) => claim.has(word)));
+}
+
 function validateStabilitySynthesis(synthesis, sourceText) {
   const source = String(sourceText || "");
   const errors = [];
@@ -134,6 +156,9 @@ function validateStabilitySynthesis(synthesis, sourceText) {
   });
 
   candidates.forEach((candidate, index) => {
+    if (!hasCitedSupportAnchor(candidate)) {
+      errors.push(`candidate:${index}:source_support_semantically_disconnected`);
+    }
     if (omitsEvidenceBoundFrictionBoundary(candidate)) {
       errors.push(`candidate:${index}:source_boundary_mechanism_omitted`);
     }
@@ -196,6 +221,12 @@ function retryInstruction(validationErrors = []) {
       "MANDATORY WORDING CORRECTION: Keep causal_status=not_causal, but remove causal verbs such as 'fører til', 'skaper', 'gir', 'øker', 'reduserer' and 'muliggjør' from insight. State only the grounded association or tension.",
       "The rewritten insight MUST name the source-grounded relation, tension, boundary or difference directly without implying causality.",
       "Use neutral relation verbs such as 'er', 'har', 'består av', 'opptrer sammen med' or 'er forbundet med' only where they add precision. Do not reuse the rejected sentence or a boilerplate frame, do not use a causal synonym, and do not change causal_status away from not_causal."
+    );
+  }
+  if (hasValidationCode(errors, "source_support_semantically_disconnected")) {
+    instructions.push(
+      "MANDATORY SUPPORT CORRECTION: Exact quotes must DIRECTLY SUPPORT the insight, and the insight must name a precise source-grounded concept from its supporting evidence.",
+      "Use a distinct, exact passage for each premise. Do not use a limitation as positive support or add a shared word to disguise an unrelated claim. Omit a candidate when the source cannot support it."
     );
   }
   if (hasValidationCode(errors, "source_boundary_mechanism_omitted")) {

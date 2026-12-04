@@ -472,6 +472,7 @@ export {
   INSIGHT_TYPES,
   SEMANTIC_REPEAT_THRESHOLD,
   semanticRepeatScore,
+  semanticContentTokens,
   buildSynthesisInstruction,
   synthesisResponseRequirements,
   buildSynthesisResponsesRequest,
