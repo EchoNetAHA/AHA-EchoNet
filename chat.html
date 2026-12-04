@@ -55,7 +55,14 @@
             <textarea id="msg" placeholder="Skriv, lim inn tekst eller still et spørsmål …"></textarea>
             <div class="composer-actions">
               <button id="btn-send" class="send-btn" type="button">Send</button>
+              <button id="kl-chat-check" class="action-chip" type="button">Sjekk klisjeer</button>
             </div>
+            <section id="kl-chat-preview" class="aha-personal-context-panel" aria-label="Lokal klisjéprøve" hidden>
+              <div class="aha-personal-context-actions"><strong>Klisjéfangeriet</strong> <button id="kl-chat-close" type="button" class="action-chip">Lukk</button> <a href="klisjebibliotek.html">Bibliotek</a></div>
+              <p>Mulige frasetreff, ikke dommer over teksten. Faglige utkast. Ingen innsikter lagres.</p>
+              <p id="kl-chat-status" role="status"></p>
+              <div id="kl-chat-results"></div>
+            </section>
             <div id="aha-processing-indicator" class="aha-processing-indicator" hidden>
               <span class="aha-processing-spinner" aria-hidden="true"></span>
               <span id="aha-processing-text">AHA analyserer teksten …</span>
@@ -224,6 +231,8 @@
   </div>
 
   <script src="js/ahaModuleApi.js"></script>
+  <script src="js/ahaKlisjebibliotek.js"></script>
+  <script src="js/ahaChatKlisjePreview.js" defer></script>
   <script src="js/insightsChamber.js"></script>
   <script src="js/metaInsightsEngine.js"></script>
   <script src="js/metaInsightsMemory.js"></script>
