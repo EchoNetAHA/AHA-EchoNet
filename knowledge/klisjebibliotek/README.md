@@ -33,3 +33,7 @@ Klisjéfangeriet returnerer kandidat-ID, originalt tekstspenn og kontekst. Treff
 Innsiktsmotoren skal kunne bruke samme oppføring til å undersøke premiss, moteksempel og mer presis formulering, også i egne svar. Ikke godta et slagord som selvstendig innsikt. Skrivekunstakademiet bruker biblioteket i øvelser, nærlesning og retorisk analyse.
 
 Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, varianter og dubletter. Før UI-integrasjon: verifiser eksisterende applikasjonsarkitektur, test iPad/mobil og bevar øvrige funksjoner. Dette er registergrunnlag, ikke en ferdig appintegrasjon.
+
+## Relasjonsregister
+
+`relations.nb.json` inneholder redaksjonelle analyser av forhold mellom uttrykk, referert med stabile kl-ID-er. Relasjonstypene skiller motstridende råd, motstridende forventning og kontekstuell spenning. En kobling er ikke bevis på en formell logisk selvmotsigelse. Hver relasjon har et kontekstspørsmål som kan brukes i Klisjéfangeriet, innsiktsmotoren og Skrivekunstakademiet. Relasjoner er utkast og skal ha to ulike, eksisterende ID-er; uordnede ID-par skal være unike. Kildebelagt språkbetydning må holdes atskilt fra redaksjonell relasjonsanalyse.
