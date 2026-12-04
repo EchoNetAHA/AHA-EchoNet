@@ -7665,15 +7665,28 @@
       "expression": "Å sette ting på spissen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Overdrive eller skjerpe en formulering for å tydeliggjøre et poeng.",
-      "critical_analysis": "En spisset framstilling kan gjøre relevante nyanser usynlige.",
+      "meaning": "Gjøre en konflikt mer uforsonlig, eller føre en påstand til dens ytterste konsekvens.",
+      "critical_analysis": "En spisset framstilling kan gjøre relevante nyanser usynlige. En logisk prøve av ytterste konsekvens er noe annet enn å overdrive motpartens standpunkt.",
       "cultural_hypothesis": "Vi bruker kontrast for å skape klarhet.",
       "alternative": "Marker forenklingen og ta med vesentlige forbehold.",
       "variants": [
-        "sette ting på spissen"
+        "sette ting på spissen",
+        "sette saken på spissen",
+        "sette tingene på spissen",
+        "setter ting på spissen",
+        "satte ting på spissen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – spiss",
+          "url": "https://naob.no/ordbok/spitze",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB skiller mellom å skjerpe en konflikt og å føre en påstand til ytterste konsekvens. Belegg om sistnevnte fra en 1874-utgave av Peer Gynt; konfliktbetydningen er belagt hos Bjørg Vik i 1975."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7681,15 +7694,27 @@
       "expression": "Å trekke en rød tråd",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Finne en sammenheng gjennom et materiale.",
+      "meaning": "En idé eller sammenheng som kan følges gjennom en fremstilling.",
       "critical_analysis": "En sammenhengende fortelling kan skjule brudd og alternative tolkninger.",
       "cultural_hypothesis": "Vi forbinder forståelse med kontinuitet.",
       "alternative": "Vis sammenhengen og hvilke deler som ikke passer inn.",
       "variants": [
-        "trekke en rød tråd"
+        "trekke en rød tråd",
+        "en rød tråd",
+        "den røde tråden",
+        "går som en rød tråd"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til Goethes roman Die Wahlverwandtschaften (1809), med bilde fra den røde tråden som markerte den engelske marinens tauverk som kronens eiendom. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rød",
+          "url": "https://naob.no/ordbok/r%C3%B8d",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer betydningen gjennomgående grunntanke og viser til Goethes Die Wahlverwandtschaften fra 1809. Norsk bruksbelegg i Morgenbladet i 1933; dette er ikke en fastslått første attestasjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7702,10 +7727,22 @@
       "cultural_hypothesis": "Vi beskriver tenkning som en sammenhengende linje.",
       "alternative": "Identifiser hvor resonnementet ble vanskelig å følge.",
       "variants": [
-        "miste tråden"
+        "miste tråden",
+        "mister tråden",
+        "mistet tråden",
+        "tape tråden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tråd",
+          "url": "https://naob.no/ordbok/tr%C3%A5d",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer tap av sammenheng eller at man glemmer hva man vil si. Blant eksemplene er Gabriel Scott, Sommeren, 1941."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7713,15 +7750,27 @@
       "expression": "Å trekke i trådene",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Utøve styring, ofte i bakgrunnen.",
-      "critical_analysis": "Antatt skjult innflytelse må ikke forveksles med dokumentert maktutøvelse.",
+      "meaning": "Utøve styring bak kulissene, ofte uten synlig beslutningsrolle.",
+      "critical_analysis": "Antatt skjult innflytelse må ikke forveksles med dokumentert maktutøvelse. Påstander om skjult styring krever konkrete holdepunkter; koordinering er ikke automatisk hemmelig manipulasjon.",
       "cultural_hypothesis": "Vi forestiller oss makt gjennom marionetter.",
       "alternative": "Kartlegg beslutninger, myndighet og observerbare påvirkningskanaler.",
       "variants": [
-        "trekke i trådene"
+        "trekke i trådene",
+        "trekker i trådene",
+        "trakk i trådene",
+        "trukket i trådene"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter bildet til marionett-teater, der dukkene styres med tråder. Norsk belegg fra 1908 er dokumentert, men ikke første bruk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tråd",
+          "url": "https://naob.no/ordbok/tr%C3%A5d",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB forklarer uttrykket som styring i det skjulte, med billedbakgrunn fra marionett-teater. Aftenposten-belegg fra 1908, 1941 og 1947 dokumenterer bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7782,10 +7831,22 @@
       "cultural_hypothesis": "Vi ser beslutninger som strategisk spill.",
       "alternative": "Beskriv reservealternativet og når det kan brukes.",
       "variants": [
-        "ha et ess i ermet"
+        "ha et ess i ermet",
+        "ha en trumf i ermet",
+        "har et ess i ermet",
+        "hadde et ess i ermet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – erme",
+          "url": "https://naob.no/ordbok/ermet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB registrerer både ess og trumf i ermet som bilde på et avgjørende argument eller en ressurs i reserve. Litterært belegg fra Hege Duckert i 2023."
+        }
+      ],
       "status": "utkast"
     },
     {
