@@ -23,3 +23,25 @@ for(const [sentence,span,polarity] of [
   assert.equal(hits[0].context,sentence);
   assert.ok(boat.sources.some(s=>s.supports==="usage"&&s.polarity===polarity&&s.verification==="verified"));
 }
+
+const idiom=entries.find(e=>e.expression==='Å gå på limpinnen');assert.ok(idiom);const idiomHits=match('Å gå på limpinnen. Han gikk på limpinnen.').filter(h=>h.entry_id===idiom.id);assert.equal(idiomHits.length,2);assert.equal(idiomHits[0].text,'Å gå på limpinnen');assert.equal(idiomHits[1].text,'gikk på limpinnen');
+const forms=new Map();for(const e of entries)for(const form of [e.expression,...e.variants]){const key=form.normalize('NFC').trim().toLowerCase();assert.ok(!forms.has(key)||forms.get(key)===e.id);forms.set(key,e.id);}
+
+assert.ok(entries.length>=1000,"V2 minimum catalogue coverage");
+const retired=data("v2-retired-ids").entries;
+for(const r of retired){
+  assert.ok(!ids.has(r.retired_id),"retired ID must not be reused");
+  assert.ok(ids.has(r.canonical_id));
+  assert.ok(entries.find(e=>e.id===r.canonical_id).variants.includes(r.entry.expression));
+}
+const tokenOwners=new Map();
+for(const e of entries)for(const form of [e.expression,...e.variants]){
+  const key=Array.from(form.normalize("NFC").toLocaleLowerCase("nb-NO").matchAll(/[\p{L}\p{N}\p{M}]+/gu),m=>m[0]).join(" ");
+  assert.ok(!tokenOwners.has(key)||tokenOwners.get(key)===e.id,"Token collision: "+form);
+  tokenOwners.set(key,e.id);
+  assert.ok(match(form).some(h=>h.entry_id===e.id),"Unmatched registered form: "+form);
+}
+assert.equal(match("Alt var bedre før").filter(h=>h.entry_id==="kl-00129").length,1);
+assert.equal(match("Å kaste barnet ut med badevannet").filter(h=>h.entry_id==="kl-00063").length,1);
+assert.equal(match("Ser ikke skogen for bare trær").filter(h=>h.entry_id==="kl-00242").length,1);
+assert.equal(match("Alle monner drar").filter(h=>h.entry_id==="kl-00917").length,1);
