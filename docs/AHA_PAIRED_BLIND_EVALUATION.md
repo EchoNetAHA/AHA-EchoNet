@@ -68,3 +68,25 @@ syntetiske, kjente forventninger. De må ikke brukes som en rapport om
 hvordan modellen presterer. Foreslått første mål: forbedre antallet
 nyttige funn uten å slippe gjennom flere svake svar eller miste en
 riktig avståelse. Les hvert avvik før bruk utenfor test.
+
+## Innsamling med AHA-koden, uten produksjonsendring
+
+`node scripts/aha-paired-blind-capture.mjs plan` er gratis og viser
+om modell og nøkkel er konfigurert, uten å skrive ut nøkkelen. Denne
+innsamleren kjører serverens faktiske format- og kildekontroller lokalt.
+Kandidaten i «etter» får én ekstra instruks om å fjerne én kilde om gangen;
+alt annet er identisk mellom versjonene. Enkildekontrollene endres ikke.
+Scriptet inneholder kun syntetiske kilder og bruker ingen produksjonsdata.
+
+Etter eksplisitt godkjenning, i et testmiljø der `OPENAI_API_KEY` og
+`AHA_BLIND_MODEL` allerede er satt sikkert, kan man kjøre
+`node scripts/aha-paired-blind-capture.mjs run RUN_AHA_PAIRED_BLIND_60 capture.json`.
+Dette har et tak på 60 faktiske forespørsler, 480 ut-tokens per forespørsel
+og ingen automatiske omkjøringer. Det stanser ved første leverandørfeil.
+Et svar motoren avviser, en ufullstendig respons og en leverandørfeil
+registreres som feil, ikke som en bevisst avståelse. Resultatet kan så
+brukes direkte med `pack`. Ikke legg modelleresponser eller fasit i Git.
+
+Innsamleren er testet med simulert leverandør. En bekreftet forbedring
+krever ekte svar og blind vurdering; en vellykket tørrkjøring er ikke
+bevis for modellkvalitet.
