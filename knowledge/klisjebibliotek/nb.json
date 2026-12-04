@@ -9380,6 +9380,770 @@
       "origin": null,
       "sources": [],
       "status": "utkast"
+    },
+    {
+      "id": "kl-00651",
+      "expression": "Gjør mot andre som du vil at andre skal gjøre mot deg",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Anvend egne forventninger om god behandling på andre.",
+      "critical_analysis": "Andre kan ha andre behov enn en selv; gjensidighet krever også oppmerksomhet på deres ønsker.",
+      "cultural_hypothesis": "Vi bruker egen erfaring som utgangspunkt for empati.",
+      "alternative": "Behandle andre med respekt og undersøk hva de selv trenger.",
+      "variants": [
+        "Gjør mot andre som du vil at de skal gjøre mot deg"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00652",
+      "expression": "Du skal elske din neste som deg selv",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Nestekjærlighet fremheves som moralsk ideal.",
+      "critical_analysis": "Normen angir ikke alene hvordan motstridende behov eller egne grenser skal håndteres.",
+      "cultural_hypothesis": "Vi knytter omsorg for andre til omsorg for oss selv.",
+      "alternative": "Vurder egne og andres behov med samme respekt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00653",
+      "expression": "Å gi med den ene hånden og ta med den andre",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En fordel motvirkes av en samtidig belastning.",
+      "critical_analysis": "Nettoeffekten må undersøkes; fordeler og kostnader kan også ramme forskjellige personer.",
+      "cultural_hypothesis": "Vi bruker kroppslige bilder om motstridende fordelingshandlinger.",
+      "alternative": "Undersøk samlede konsekvenser og hvem som får eller mister hva.",
+      "variants": [
+        "gi med den ene hånden og ta med den andre"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00654",
+      "expression": "Adel forplikter",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Privilegier eller høy posisjon medfører ansvar.",
+      "critical_analysis": "Ansvar bør begrunnes gjennom makt, rolle og konsekvenser, ikke sosial rang alene.",
+      "cultural_hypothesis": "Vi kan bruke status til å uttrykke plikt.",
+      "alternative": "Knytt ansvar til faktisk myndighet og mulighet til å påvirke.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00655",
+      "expression": "Med stor makt følger stort ansvar",
+      "category": "moral",
+      "assessment": "holdbart",
+      "meaning": "Den som kan påvirke mange, har et betydelig ansvar for konsekvensene.",
+      "critical_analysis": "Ansvar må likevel avgrenses etter myndighet, kunnskap og handlingsrom.",
+      "cultural_hypothesis": "Vi søker en moralsk motvekt til makt.",
+      "alternative": "Avklar beslutningsmyndighet, plikter og ansvarlighet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00656",
+      "expression": "Å stå i takknemlighetsgjeld",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve en forpliktelse etter å ha mottatt hjelp.",
+      "critical_analysis": "En gave skaper ikke automatisk krav på motytelse eller lydighet.",
+      "cultural_hypothesis": "Vi bruker økonomisk språk om gjensidighet.",
+      "alternative": "Skill takknemlighet fra avtalte forpliktelser.",
+      "variants": [
+        "stå i takknemlighetsgjeld"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00657",
+      "expression": "En tjeneste er en annen verdt",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Hjelp kan gjengjeldes med hjelp.",
+      "critical_analysis": "Gjensidighet kan være verdifull, men bør ikke skjule press eller interessekonflikter.",
+      "cultural_hypothesis": "Vi knytter solidaritet til utveksling.",
+      "alternative": "Avklar om hjelpen er frivillig og hvilke forventninger som finnes.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00658",
+      "expression": "Den ene hånden vasker den andre",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Gjensidige tjenester kan være til nytte for begge.",
+      "critical_analysis": "Gjensidighet kan også omgå regler eller skade tredjeparter.",
+      "cultural_hypothesis": "Vi beskriver samarbeid som gjensidig rengjøring.",
+      "alternative": "Vurder åpenhet, legitimitet og konsekvenser for andre.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00659",
+      "expression": "En god gjerning lønner seg",
+      "category": "moral",
+      "assessment": "misvisende",
+      "meaning": "God handling forventes å bli belønnet.",
+      "critical_analysis": "Moralsk verdi garanterer ikke personlig gevinst.",
+      "cultural_hypothesis": "Vi søker samsvar mellom rett handling og belønning.",
+      "alternative": "Vurder handlingens verdi uavhengig av egen belønning.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00660",
+      "expression": "Utakk er verdens lønn",
+      "category": "ordtak",
+      "assessment": "misvisende",
+      "meaning": "Gode handlinger forventes å møtes med manglende takknemlighet.",
+      "critical_analysis": "Enkelte skuffelser etablerer ikke et universelt mønster.",
+      "cultural_hypothesis": "Vi uttrykker skuffelse gjennom pessimisme om gjensidighet.",
+      "alternative": "Beskriv den konkrete erfaringen og forventningen som ikke ble møtt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00661",
+      "expression": "Veien til helvete er brolagt med gode intensjoner",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Gode hensikter kan føre til skadelige resultater.",
+      "critical_analysis": "Intensjoner er fortsatt relevante for ansvar, selv om konsekvenser også må vurderes.",
+      "cultural_hypothesis": "Vi advarer mot å forveksle velvilje med vellykket handling.",
+      "alternative": "Vurder hensikt, kunnskap, risiko og faktiske konsekvenser.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00662",
+      "expression": "Ingen god gjerning går ustraffet",
+      "category": "ordtak",
+      "assessment": "misvisende",
+      "meaning": "Hjelpsomhet fremstilles ironisk som noe som straffer hjelperen.",
+      "critical_analysis": "Mange gode handlinger gir ikke slike følger; ironien er ikke en generell regel.",
+      "cultural_hypothesis": "Vi bruker kynisk humor om skuffet omsorg.",
+      "alternative": "Beskriv hvilken uventet belastning handlingen førte til.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00663",
+      "expression": "Det er lov å være dum, men ikke slem",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Moralsk hensikt framheves over kunnskapsnivå.",
+      "critical_analysis": "Uaktsomhet kan også skade; kunnskap og mulighet til å handle annerledes er relevante.",
+      "cultural_hypothesis": "Vi skiller ond vilje fra feil.",
+      "alternative": "Vurder både hensikt, aktsomhet og skade.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00664",
+      "expression": "Den som intet gjør, gjør heller ingen feil",
+      "category": "ordtak",
+      "assessment": "misvisende",
+      "meaning": "Unnlatelse framstilles som beskyttelse mot feil.",
+      "critical_analysis": "Å unnlate å handle kan også være feil eller føre til skade.",
+      "cultural_hypothesis": "Vi knytter ansvar til synlige handlinger.",
+      "alternative": "Vurder konsekvensene av både handling og unnlatelse.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00665",
+      "expression": "Bedre å be om tilgivelse enn om tillatelse",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Initiativ framheves framfor forhåndsgodkjenning.",
+      "critical_analysis": "Noen handlinger krever samtykke eller tillatelse; etterfølgende beklagelse erstatter ikke dette.",
+      "cultural_hypothesis": "Vi kan romantisere handlekraft på bekostning av andres myndighet.",
+      "alternative": "Avklar når initiativ er legitimt og når samtykke er nødvendig.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00666",
+      "expression": "Bedre å være snill enn å ha rett",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Hensynsfullhet prioriteres over å vinne en uenighet.",
+      "critical_analysis": "Omsorg og sannferdighet er ikke nødvendigvis motsetninger; viktige feil kan måtte korrigeres.",
+      "cultural_hypothesis": "Vi forsøker å beskytte relasjoner mot prestisjekamp.",
+      "alternative": "Formidle relevante sannheter på en hensynsfull måte.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00667",
+      "expression": "En hvit løgn",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "En usannhet omtales som liten eller velment.",
+      "critical_analysis": "Velvilje gjør ikke alle usannheter ufarlige; tillit og informerte valg kan påvirkes.",
+      "cultural_hypothesis": "Vi skiller sosial høflighet fra alvorlig bedrag.",
+      "alternative": "Vurder om sannferdighet, taushet eller en skånsom formulering er bedre.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00668",
+      "expression": "Sannheten skal sette deg fri",
+      "category": "filosofi",
+      "assessment": "metaforisk",
+      "meaning": "Erkjennelse eller åpenhet kan gi frihet fra uvisshet.",
+      "critical_analysis": "Kunnskap kan også medføre belastninger og løser ikke alene ytre begrensninger.",
+      "cultural_hypothesis": "Vi knytter sannhet til frigjøring.",
+      "alternative": "Beskriv hvilken innsikt som åpner hvilket handlingsrom.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00669",
+      "expression": "En løgn har korte bein",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Bedrag antas å bli avslørt før eller siden.",
+      "critical_analysis": "Noen løgner forblir uoppdaget, og avsløring krever ofte undersøkelse.",
+      "cultural_hypothesis": "Vi håper at uærlighet begrenser seg selv.",
+      "alternative": "Undersøk påstander og dokumentasjon uavhengig av forventet avsløring.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00670",
+      "expression": "Å leve på en løgn",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bygge en livssituasjon på en vedvarende usannhet.",
+      "critical_analysis": "Selvbedrag, usikkerhet og bevisst villedning må skilles fra hverandre.",
+      "cultural_hypothesis": "Vi fremstiller sannhet som fundament for livet.",
+      "alternative": "Angi hvilken oppfatning som er feil og hvem som kjenner til det.",
+      "variants": [
+        "leve på en løgn"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00671",
+      "expression": "Å feie noe under teppet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Skjule eller unnlate å håndtere et problem.",
+      "critical_analysis": "Utsettelse kan være nødvendig, men må skilles fra bevisst tildekking.",
+      "cultural_hypothesis": "Vi fremstiller problemer som synlig smuss.",
+      "alternative": "Beskriv hva som er kjent, hva som utsettes og hvem som har ansvar.",
+      "variants": [
+        "feie noe under teppet",
+        "feier noe under teppet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00672",
+      "expression": "Å vaske sine hender",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Fraskrive seg ansvar for en handling eller et resultat.",
+      "critical_analysis": "En person kan mangle reell myndighet; ansvarsfraskrivelse må vurderes konkret.",
+      "cultural_hypothesis": "Vi bruker renselse som bilde på uskyld.",
+      "alternative": "Kartlegg faktiske beslutninger, plikter og handlingsmuligheter.",
+      "variants": [
+        "vaske sine hender",
+        "vasker sine hender"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00673",
+      "expression": "Å skyve skylden over på andre",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Legge ansvar for et problem hos noen andre.",
+      "critical_analysis": "Det kan være riktig å identifisere andres ansvar; urettmessig skyldplassering krever belegg.",
+      "cultural_hypothesis": "Vi beskriver skyld som en byrde som kan flyttes.",
+      "alternative": "Undersøk hvert bidrag til hendelsen og relevante forpliktelser.",
+      "variants": [
+        "skyve skylden over på andre"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00674",
+      "expression": "Å gjøre noen til syndebukk",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Gi én person eller gruppe uforholdsmessig skyld for et problem.",
+      "critical_analysis": "Ikke all kritikk er syndebukktenkning; påstanden krever sammenligning med faktisk ansvar.",
+      "cultural_hypothesis": "Vi kan forenkle komplekse årsaker ved å finne én skyldig.",
+      "alternative": "Kartlegg flere årsaker og fordel ansvar etter dokumenterte handlinger.",
+      "variants": [
+        "gjøre noen til syndebukk",
+        "gjør noen til syndebukk"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00675",
+      "expression": "Å ta på seg skylda",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Erkjenne eller overta ansvar for noe som gikk galt.",
+      "critical_analysis": "En innrømmelse beviser ikke at hele ansvaret ligger hos den som tar det.",
+      "cultural_hypothesis": "Vi kan knytte ansvarserkjennelse til moralsk mot.",
+      "alternative": "Avklar hvilket konkret ansvar som er erkjent og hvem andre som bidro.",
+      "variants": [
+        "ta på seg skylda"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00676",
+      "expression": "Alle har et ansvar",
+      "category": "moral",
+      "assessment": "upresist",
+      "meaning": "Ansvar tilskrives et helt fellesskap.",
+      "critical_analysis": "Ulike aktører har ulik myndighet og ulike plikter; kollektivt ansvar må ikke skjule individuelt ansvar.",
+      "cultural_hypothesis": "Vi forsøker å mobilisere gjennom felles plikt.",
+      "alternative": "Angi ansvarlige roller og konkrete handlinger.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00677",
+      "expression": "Ansvaret stopper her",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "En leder eller aktør påtar seg endelig ansvar.",
+      "critical_analysis": "Formelt ansvar utelukker ikke undersøkelse av andre aktørers bidrag.",
+      "cultural_hypothesis": "Vi knytter ledelse til tydelig ansvarslinje.",
+      "alternative": "Angi beslutningsansvar og hvordan saken følges opp.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00678",
+      "expression": "Å stå til rette for seg",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Måtte forklare eller svare for egne handlinger.",
+      "critical_analysis": "Ansvarliggjøring bør bygge på relevante regler og en rettferdig prosess.",
+      "cultural_hypothesis": "Vi forbinder rettferdighet med å måtte svare.",
+      "alternative": "Undersøk handling, plikt, dokumentasjon og rett til å bli hørt.",
+      "variants": [
+        "stå til rette for seg"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00679",
+      "expression": "Å gjøre opp for seg",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Oppfylle en forpliktelse eller rette opp en skade.",
+      "critical_analysis": "Betaling eller beklagelse kan være utilstrekkelig når skade ikke kan fullt repareres.",
+      "cultural_hypothesis": "Vi beskriver ansvar som et oppgjør.",
+      "alternative": "Avklar forpliktelsen og hvilken oppreisning som er mulig.",
+      "variants": [
+        "gjøre opp for seg"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00680",
+      "expression": "En unnskyldning er ikke nok",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Beklagelse kan måtte følges av handling.",
+      "critical_analysis": "Hva som kreves, avhenger av skade, risiko og mulighet for reparasjon.",
+      "cultural_hypothesis": "Vi skiller ord fra gjenopprettelse.",
+      "alternative": "Vurder behov for ansvarserkjennelse, endring og eventuell oppreisning.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00681",
+      "expression": "Å legge fortiden bak seg",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Forsøke å gå videre fra tidligere hendelser.",
+      "critical_analysis": "Å gå videre innebærer ikke at tidligere skade skal forties eller at rettigheter bortfaller.",
+      "cultural_hypothesis": "Vi forestiller oss tid som en vei bakover og framover.",
+      "alternative": "Skill bearbeiding fra ansvar og behov for dokumentasjon.",
+      "variants": [
+        "legge fortiden bak seg"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00682",
+      "expression": "Å begrave stridsøksa",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Avslutte en konflikt eller inngå forsoning.",
+      "critical_analysis": "Å avslutte strid betyr ikke nødvendigvis at urett er reparert eller uenighet løst.",
+      "cultural_hypothesis": "Vi bruker avvæpning som bilde på fred.",
+      "alternative": "Avklar hva partene er enige om å avslutte og hvilke spørsmål som gjenstår.",
+      "variants": [
+        "begrave stridsøksa",
+        "begrave stridsøksen",
+        "begraver stridsøksa"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00683",
+      "expression": "Å bære nag",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Holde fast ved bitterhet eller en opplevd krenkelse.",
+      "critical_analysis": "Vedvarende misnøye kan også uttrykke en uavklart skade, ikke bare manglende vilje til å tilgi.",
+      "cultural_hypothesis": "Vi beskriver konfliktminner som en byrde.",
+      "alternative": "Undersøk om opplevelsen gjelder uoppgjort ansvar eller et behov for avstand.",
+      "variants": [
+        "bære nag"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00684",
+      "expression": "Å tilgi er ikke å glemme",
+      "category": "moral",
+      "assessment": "holdbart",
+      "meaning": "Tilgivelse trenger ikke innebære at hendelsen slettes fra minnet.",
+      "critical_analysis": "Tilgivelse, forsoning og gjenopprettet tillit er ulike prosesser.",
+      "cultural_hypothesis": "Vi kan forstå tilgivelse som en endret holdning til fortiden.",
+      "alternative": "Skill personlig tilgivelse fra hukommelse, grenser og tillit.",
+      "variants": [
+        "tilgi er ikke å glemme"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00685",
+      "expression": "Å slutte fred med fortiden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Finne en måte å leve med tidligere erfaringer på.",
+      "critical_analysis": "Aksept av at noe har skjedd er ikke det samme som å godkjenne hendelsen.",
+      "cultural_hypothesis": "Vi bruker fredsspråk om indre bearbeiding.",
+      "alternative": "Skill aksept av virkeligheten fra moralsk godkjenning.",
+      "variants": [
+        "slutte fred med fortiden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00686",
+      "expression": "Ingen er bedre enn andre",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Lik menneskeverd framheves.",
+      "critical_analysis": "Likeverd utelukker ikke forskjeller i ferdigheter, erfaring eller handlingers kvalitet.",
+      "cultural_hypothesis": "Vi bruker likhetsspråk mot rangering av menneskeverd.",
+      "alternative": "Skill ubetinget menneskeverd fra vurdering av konkrete egenskaper.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00687",
+      "expression": "Alle er like for loven",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Likebehandling framheves som rettslig ideal.",
+      "critical_analysis": "Et ideal dokumenterer ikke at praksis alltid er lik; relevante faktiske forskjeller kan ha betydning.",
+      "cultural_hypothesis": "Vi knytter rettferdighet til upartiskhet.",
+      "alternative": "Undersøk både like regler og faktisk likebehandling.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00688",
+      "expression": "Likhet for enhver pris",
+      "category": "politikk",
+      "assessment": "upresist",
+      "meaning": "En likhetsorientert prioritering beskrives som grenseløs.",
+      "critical_analysis": "Uttrykket kan tillegge en motpart et ekstremt standpunkt uten å dokumentere det.",
+      "cultural_hypothesis": "Vi dramatiserer konflikter mellom verdier.",
+      "alternative": "Angi hvilket likhetsmål som diskuteres og konkrete avveininger.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00689",
+      "expression": "Å gi alle en fair sjanse",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Alle bør ha en rimelig mulighet til å delta eller lykkes.",
+      "critical_analysis": "En formelt lik mulighet kan være utilstrekkelig ved ulike forutsetninger.",
+      "cultural_hypothesis": "Vi knytter rettferdighet til startvilkår.",
+      "alternative": "Undersøk hvilke hindringer som påvirker reell adgang.",
+      "variants": [
+        "gi alle en fair sjanse"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00690",
+      "expression": "Førstemann til mølla",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Fordeling skjer etter hvem som kommer først.",
+      "critical_analysis": "Tidsrekkefølge kan være praktisk, men favoriserer dem som har tid, informasjon eller tilgang.",
+      "cultural_hypothesis": "Vi gjør en enkel køregel til fordelingsprinsipp.",
+      "alternative": "Vurder om kø, behov, loddtrekning eller andre kriterier passer.",
+      "variants": [
+        "Først til mølla"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00691",
+      "expression": "Å bli straffet på pungen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Møte en økonomisk konsekvens som sanksjon.",
+      "critical_analysis": "En økonomisk belastning kan ramme ulikt avhengig av ressurser og er ikke alltid proporsjonal.",
+      "cultural_hypothesis": "Vi beskriver økonomisk tap som kroppslig straff.",
+      "alternative": "Vurder sanksjonens formål, størrelse og fordelingsvirkning.",
+      "variants": [
+        "bli straffet på pungen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00692",
+      "expression": "Å få smake sin egen medisin",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve samme behandling som man selv har gitt andre.",
+      "critical_analysis": "Gjengjeldelse er ikke nødvendigvis rettferdig eller egnet til læring.",
+      "cultural_hypothesis": "Vi bruker symmetri som bilde på moralsk oppgjør.",
+      "alternative": "Vurder proporsjonalitet og hva som faktisk kan rette opp uretten.",
+      "variants": [
+        "få smake sin egen medisin"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00693",
+      "expression": "Å slå tilbake med samme mynt",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Gjengjelde en handling med en tilsvarende handling.",
+      "critical_analysis": "Gjengjeldelse kan eskalere skade; lik behandling er ikke automatisk legitim.",
+      "cultural_hypothesis": "Vi forbinder rettferdighet med tilbakebetaling.",
+      "alternative": "Vurder vern, konsekvens og mulige alternativer til gjengjeldelse.",
+      "variants": [
+        "slå tilbake med samme mynt"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00694",
+      "expression": "Å ta loven i egne hender",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Håndheve en antatt rett på egen hånd uten ordinær prosess.",
+      "critical_analysis": "En opplevd urett gir ikke uten videre legitim myndighet til å straffe andre.",
+      "cultural_hypothesis": "Vi bruker eierskap til handling som bilde på selvtatt myndighet.",
+      "alternative": "Skill beskyttelse av rettigheter fra urettmessig selvtekt.",
+      "variants": [
+        "ta loven i egne hender"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00695",
+      "expression": "Å skjære alle over én kam",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Vurdere forskjellige mennesker eller tilfeller som om de var like.",
+      "critical_analysis": "Generelle regler kan være nyttige, men relevante forskjeller må undersøkes.",
+      "cultural_hypothesis": "Vi bruker håndverksbilder om ensartet behandling.",
+      "alternative": "Identifiser relevante likheter og forskjeller.",
+      "variants": [
+        "skjære alle over én kam",
+        "skjære alle over en kam"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00696",
+      "expression": "Å sette noen på plass",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Korrigere eller irettesette en annen person.",
+      "critical_analysis": "Korrigering kan være legitim, men sosial ydmykelse erstatter ikke begrunnelse.",
+      "cultural_hypothesis": "Vi bruker romlig rangering om normhåndhevelse.",
+      "alternative": "Angi konkret hva som er feil og korriger uten unødig ydmykelse.",
+      "variants": [
+        "sette noen på plass"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00697",
+      "expression": "Å være sin egen verste fiende",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Egne handlinger kan motvirke egne mål.",
+      "critical_analysis": "Uttrykket kan individualisere problemer som også har ytre årsaker.",
+      "cultural_hypothesis": "Vi framstiller indre konflikt som kamp.",
+      "alternative": "Kartlegg både egne valg og forhold utenfor egen kontroll.",
+      "variants": [
+        "være sin egen verste fiende"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00698",
+      "expression": "Å sette seg på sin høye hest",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Opptre som moralsk eller sosialt overlegen.",
+      "critical_analysis": "En sterk moralsk innvending er ikke nødvendigvis uttrykk for arroganse.",
+      "cultural_hypothesis": "Vi knytter overlegenhet til fysisk høyde.",
+      "alternative": "Vurder argumentet og måten det framføres på hver for seg.",
+      "variants": [
+        "sette seg på sin høye hest",
+        "sette seg på den høye hest"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00699",
+      "expression": "Å sette seg i andres sko",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Forsøke å forstå en annens perspektiv.",
+      "critical_analysis": "Egen forestilling om andres erfaring erstatter ikke deres egen beskrivelse.",
+      "cultural_hypothesis": "Vi bruker kroppslig plassbytte som bilde på empati.",
+      "alternative": "Spør om den andres perspektiv og prøv å forstå det.",
+      "variants": [
+        "sette seg i andres sko",
+        "sette seg i en annens sko"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00700",
+      "expression": "Å se mennesket bak handlingen",
+      "category": "moral",
+      "assessment": "holdbart",
+      "meaning": "En person bør ikke reduseres til én handling.",
+      "critical_analysis": "Forståelse av personens bakgrunn opphever ikke ansvar eller skade.",
+      "cultural_hypothesis": "Vi forsøker å forene ansvar med menneskeverd.",
+      "alternative": "Vurder handlingen kritisk uten å frata personen grunnleggende verdighet.",
+      "variants": [
+        "se mennesket bak handlingen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
     }
   ]
 }
