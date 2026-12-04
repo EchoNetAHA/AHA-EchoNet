@@ -16,7 +16,7 @@ Redaksjonell status: utkast → kildekontrollert → faglig gjennomgått. Ingen 
 
 ## Kartleggingsplan
 
-1. Grunnregister: 100 analyserte uttrykk; deretter 500 og 2 000. Målene er milepæler, ikke anslag over totalt antall klisjeer.
+1. Grunnregister: 100 analyserte uttrykk; deretter 500, 1 000 og 2 000. Målene er milepæler, ikke anslag over totalt antall klisjeer.
 2. Utvid til nynorsk, dialektvarianter, oversettelseslån og nyere sjargong. Bevar variantene uten å slå sammen uttrykk med forskjellig betydning.
 3. Undersøk ordbøker, historiske tekstsamlinger og tekstkorpus; registrer attestasjoner og dateringer med kilde. Ikke kopier ordbokdefinisjoner ukritisk.
 4. Kartlegg sjanger, bruk og frekvens med dokumentert datagrunnlag. Skill utbredelse fra vurdering av slitasje.
@@ -32,7 +32,7 @@ Klisjéfangeriet returnerer kandidat-ID, originalt tekstspenn og kontekst. Treff
 
 Innsiktsmotoren skal kunne bruke samme oppføring til å undersøke premiss, moteksempel og mer presis formulering, også i egne svar. Ikke godta et slagord som selvstendig innsikt. Skrivekunstakademiet bruker biblioteket i øvelser, nærlesning og retorisk analyse.
 
-Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, varianter og dubletter. Før UI-integrasjon: verifiser eksisterende applikasjonsarkitektur, test iPad/mobil og bevar øvrige funksjoner. Dette er registergrunnlag, ikke en ferdig appintegrasjon.
+Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, varianter og dubletter. Før UI-integrasjon: verifiser eksisterende applikasjonsarkitektur, test iPad/mobil og bevar øvrige funksjoner. V1 er integrert i Bibliotek med lokalt søk og frasegjenkjenning. V2 utvider det samme registeret; Chat og innsiktsmotorens analyseintegrasjon er separate utviklingsspor.
 
 ## Relasjonsregister
 
@@ -61,3 +61,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Logikkprøven
 
 `logic-tests.nb.json` definerer elleve kontrollspørsmål om årsak, eskalering, bevisbyrde, generalisering, usikkerhet, autoritet, premisser, alternativer, begrepsskiller, norm/fakta og paradokser. 50 uttrykk er koblet til spørsmålene. Et treff er ikke tilstrekkelig til å påvise en tankefeil. Rekonstruer hele argumentet i kontekst, og skill gyldighet fra premissenes sannhet og rimelighet. Paradokser kan være tilsynelatende. Ikke behandle faglig etablerte begreper eller filosofiske argumenter som tomme klisjeer uten kontekst. Dataene er redaksjonelle utkast, ikke en aktiv analysefunksjon.
+
+## V2 – redaksjonell sluttkontroll
+
+1 000 aktive oppføringer. `v2-retired-ids.json` dokumenterer tre sammenslåtte V2-utkast og deres kanoniske ID-er. Utgåtte ID-er må aldri gjenbrukes. Kildebelegg for betydning eller opphav er ikke belegg for kulturhypotesene eller empiriske generaliseringer. Oppføringene er fortsatt utkast. Kontroller også betydningsnære varianter manuelt; tokenlikhet alene er utilstrekkelig. Testen for registeret kontrollerer at hver registrerte form kan gjenkjennes av den faktiske matcheren.
