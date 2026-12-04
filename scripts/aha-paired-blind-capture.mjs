@@ -18,9 +18,29 @@ const TRIAL = [
   "Dette er en intern sjekk; returner bare eksisterende svarformat."
 ].join(" ");
 
+const LIMIT_DETAILS = new Map([
+  ["insufficient_quota","api_quota_exhausted"],
+  ["credit_balance_exhausted","api_credit_balance_exhausted"],
+  ["organization_usage_limit_exceeded","api_organization_usage_limit"],
+  ["organization_spend_limit_exceeded","api_spend_limit"],
+  ["project_spend_limit_exceeded","api_spend_limit"],
+  ["rate_limit_exceeded","api_throughput_limit"]
+]);
+function describeProviderFailure(error) {
+  const status = Number(error?.status ?? error?.error?.status);
+  if (!Number.isInteger(status) || status < 100 || status > 599) return { reason:"provider_unavailable",detail:null };
+  if (status !== 429) return { reason:"provider_http_"+status,detail:null };
+  // Only fixed local labels can reach Actions logs; never copy error bodies or messages.
+  const codes = [error?.code,error?.type,error?.error?.code,error?.error?.type];
+  const detail = codes.map(code=>LIMIT_DETAILS.get(code)).find(x=>x && x!=="api_throughput_limit")
+    ?? codes.map(code=>LIMIT_DETAILS.get(code)).find(Boolean) ?? "api_429_unclassified";
+  return { reason:"provider_http_429",detail };
+}
+
 export async function capture({ send, model, provenance="synthetic-smoke" } = {}) {
   let attempts = 0;
   let stopReason = null;
+  let stopDetail = null;
   const result = { provenance, config:{model,settings:"Same handler, model, temperature and max output; 1 attempt per condition; no tools or storage",
     beforeRevision:BASE,afterRevision:BASE+"+removal-prompt-v1" }, cases:[] };
   for (const [index, pair] of bank.entries()) {
@@ -46,7 +66,9 @@ export async function capture({ send, model, provenance="synthetic-smoke" } = {}
           return output;
         }
         catch (error) {
-          stopReason = Number.isInteger(error?.status) ? "provider_http_"+error.status : "provider_unavailable";
+          const failure = describeProviderFailure(error);
+          stopReason = failure.reason;
+          stopDetail = failure.detail;
           throw error;
         }
       } } };
@@ -68,7 +90,7 @@ export async function capture({ send, model, provenance="synthetic-smoke" } = {}
     }
     result.cases.push(row);
   }
-  return { ...result, run:{ attempts,cap:CAP,maxOutputTokens:MAX_OUTPUT,stopReason } };
+  return { ...result, run:{ attempts,cap:CAP,maxOutputTokens:MAX_OUTPUT,stopReason,stopDetail } };
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

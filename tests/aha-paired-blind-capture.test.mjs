@@ -49,3 +49,22 @@ test("CLI dry run cannot call the provider, and a run without an approval token 
   assert.equal(plan.maxRequests,CAP);
   assert.throws(()=>execFileSync(process.execPath,[script,"run","unapproved"],{stdio:"pipe"}),/explicit approval token/);
 });
+
+test("429 diagnosis separates quota and throughput without leaking provider text", async()=>{
+  const original = "do-not-log sk-placeholder";
+  const signs = [
+    [{status:429,code:"insufficient_quota"},"api_quota_exhausted"],
+    [{status:429,error:{code:"credit_balance_exhausted"}},"api_credit_balance_exhausted"],
+    [{status:429,error:{type:"organization_usage_limit_exceeded"}},"api_organization_usage_limit"],
+    [{status:429,code:"project_spend_limit_exceeded"},"api_spend_limit"],
+    [{status:429,code:"rate_limit_exceeded"},"api_throughput_limit"],
+    [{status:429,code:original},"api_429_unclassified"]
+  ];
+  for (const [shape,expected] of signs) {
+    const run = await capture({model:"fake",send:async()=>{throw Object.assign(new Error(original),shape);}});
+    assert.equal(run.run.stopDetail,expected);
+    assert.equal(run.run.attempts,1);
+    assert.equal(run.run.stopReason,"provider_http_429");
+    assert.equal(JSON.stringify(run).includes(original),false);
+  }
+});
