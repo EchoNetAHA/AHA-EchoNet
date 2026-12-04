@@ -41,7 +41,14 @@
             context:input.slice(Math.max(0,start-70),Math.min(input.length,end+70))});
         }
       }
-      return result.sort((a,b)=>a.start-b.start || b.end-a.end || a.entry_id.localeCompare(b.entry_id));
+      // Nested variants of the same entry are one occurrence; distinct entry IDs remain candidates.
+      const ordered = result.sort((a,b)=>a.start-b.start || b.end-a.end || a.entry_id.localeCompare(b.entry_id));
+      const endByEntry = new Map();
+      return ordered.filter(hit => {
+        if ((endByEntry.get(hit.entry_id) ?? -1) >= hit.end) return false;
+        endByEntry.set(hit.entry_id, hit.end);
+        return true;
+      });
     };
   }
   function related(entryId, relations) {
