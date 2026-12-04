@@ -41,3 +41,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Språklige maktmekanismer
 
 `mechanisms.nb.json` beskriver 16 mulige retoriske funksjoner og kobler dem til 50 uttrykk med stabile kl-ID-er. Funksjonen er en kontekstavhengig analysehypotese, ikke en diagnose, motivtilskrivning eller karakterdom. AHA skal undersøke hva ytringen gjør i sammenhengen, inkludert legitim alternativ bruk, og ikke automatisk konkludere med manipulasjon. Oppføringene har utkaststatus. Samtlige koblinger skal referere til gyldige uttrykk og definerte funksjonstyper. Språklig etableringsgrad og faglige kilder må kontrolleres før publisering som kvalitetssikret kunnskap.
+
+## Falsk dybde og pseudovisdom
+
+`depth-tests.nb.json` inneholder ti redaksjonelle kontrollspørsmål med 50 koblinger til registeret. De undersøker presisjon, årsaksmekanismer, generalisering, metaforisk språk, normer, mening, kontrollidealer, utholdenhet, erfaring og poetisk/religiøs fortolkning. De er spørsmål, ikke automatiske dommer. Innsiktsmotoren bør bruke dem også på egne svar: konkretiser hva som hevdes, skill påstandstype, etterspør mekanisme eller bevis når relevant, og angi grenser og moteksempler. Ikke krev empirisk bevis for et rent poetisk uttrykk eller en normativ vurdering; ikke behandle trosutsagn som empirisk dokumentasjon. Ingen kartleggings- eller deteksjonsalgoritme aktiveres av disse dataene. Alle koblinger har utkaststatus.
