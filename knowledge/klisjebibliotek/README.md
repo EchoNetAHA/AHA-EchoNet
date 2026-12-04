@@ -61,3 +61,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Logikkprøven
 
 `logic-tests.nb.json` definerer elleve kontrollspørsmål om årsak, eskalering, bevisbyrde, generalisering, usikkerhet, autoritet, premisser, alternativer, begrepsskiller, norm/fakta og paradokser. 50 uttrykk er koblet til spørsmålene. Et treff er ikke tilstrekkelig til å påvise en tankefeil. Rekonstruer hele argumentet i kontekst, og skill gyldighet fra premissenes sannhet og rimelighet. Paradokser kan være tilsynelatende. Ikke behandle faglig etablerte begreper eller filosofiske argumenter som tomme klisjeer uten kontekst. Dataene er redaksjonelle utkast, ikke en aktiv analysefunksjon.
+
+## Chat-forhåndsvisning
+
+Manuell «Sjekk klisjeer» ved Chat-feltet bruker det versjonerte kunnskaps-API-et. Den analyserer kun usendt tekst etter eksplisitt klikk, viser registertreff, kritiske analyser og tilknyttede kontrollspørsmål. Ingen ny lagring, KI-kall, automatisk ingest eller endring av innsiktsmotorens kanoniske analyse. Resultatet tømmes ved tekstendring, lukking eller Send-knapp. Direktelenker bruker stabil oppførings-ID. Chatens ordinære sendeflyt er uendret. Ingen automatisk dom over brukeren eller teksten.
