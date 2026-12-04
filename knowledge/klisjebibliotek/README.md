@@ -1,0 +1,35 @@
+# Klisjébiblioteket – AHA
+
+Kanonisk, voksende register over etablerte uttrykk på norsk. Klisjéfangeriet er det operative analyseverktøyet; Skrivekunstakademiet og innsiktsmotoren er konsumenter av det samme registeret. Ingen kopier som redigeres uavhengig.
+
+## Formål
+
+Kartlegg ordtak, idiomer, munnhell, faste metaforer, fraser, tankeklisjeer, sjargong og retoriske standardformuleringer. Ikke alle etablerte uttrykk er klisjeer i alle sammenhenger. Målet er bred, dokumentert dekning, ikke en påstand om at et levende språk kan uttømmes.
+
+## Data
+
+`nb.json` er første bokmålsregister, versjon 1. Hver oppføring har stabil ID, uttrykk, kategori, vurdering, betydning, kritisk analyse, kulturhypotese, alternativ, varianter, opprinnelse, kilder og redaksjonell status. Kulturhypoteser er tolkninger, ikke empirisk dokumenterte påstander om alle mennesker. Null opprinnelse og tomme kilder betyr ukjent/ikke kontrollert, ikke at kilder ikke finnes.
+
+Vurdering: misvisende, kontekstavhengig, metaforisk, upresist, holdbart, feil. Vurdering gjelder en vanlig lesning, aldri alle brukssituasjoner. Ved normativ eller metaforisk bruk skal ikke bokstavelig falskhet alene utløse feilmerke. Skill logisk moteksempel, empirisk påstand, normativ uenighet og stilkritikk.
+
+Redaksjonell status: utkast → kildekontrollert → faglig gjennomgått. Ingen oppføringer skal oppgraderes uten faktisk kontroll. Kilder må knyttes til konkret påstand; historikk må ikke gjettes. Etymologi, dokumentert bruksfrekvens og kulturhistorie er separate forskningsoppgaver. Registrer kilde, dato, sitat/avgrensning og hva den støtter; respekter lisens og sitatrett.
+
+## Kartleggingsplan
+
+1. Grunnregister: 100 analyserte uttrykk; deretter 500 og 2 000. Målene er milepæler, ikke anslag over totalt antall klisjeer.
+2. Utvid til nynorsk, dialektvarianter, oversettelseslån og nyere sjargong. Bevar variantene uten å slå sammen uttrykk med forskjellig betydning.
+3. Undersøk ordbøker, historiske tekstsamlinger og tekstkorpus; registrer attestasjoner og dateringer med kilde. Ikke kopier ordbokdefinisjoner ukritisk.
+4. Kartlegg sjanger, bruk og frekvens med dokumentert datagrunnlag. Skill utbredelse fra vurdering av slitasje.
+5. Tilføy brukerinnmeldinger i moderert kø, ikke direkte i godkjent register.
+
+## AHA-EchoNet-grense
+
+Kanonisk repo: EchoNetAHA/AHA-EchoNet. Registeret er statisk, lokalt lesbart fagstoff. Ingen backend, synkronisering, EchoNet-aktivering, automatisk ingest eller eksterne nettverkskall fra brukerens tekster. Før integrasjon skal eksisterende Bibliotek, modulregister og versjonerte modul-API undersøkes. Kildekandidater med verification=pending er ikke kontrollert og må ikke fremstilles som verifisert.
+
+## Integrasjonskontrakt
+
+Klisjéfangeriet returnerer kandidat-ID, originalt tekstspenn og kontekst. Treff er ikke dommer. Bøyning, negasjon, ironi, sitater og bevisst stilbruk krever særskilt vurdering. Skill deterministiske registertreff fra KI-forslag. Ingen automatisk omskriving uten brukerens valg.
+
+Innsiktsmotoren skal kunne bruke samme oppføring til å undersøke premiss, moteksempel og mer presis formulering, også i egne svar. Ikke godta et slagord som selvstendig innsikt. Skrivekunstakademiet bruker biblioteket i øvelser, nærlesning og retorisk analyse.
+
+Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, varianter og dubletter. Før UI-integrasjon: verifiser eksisterende applikasjonsarkitektur, test iPad/mobil og bevar øvrige funksjoner. Dette er registergrunnlag, ikke en ferdig appintegrasjon.
