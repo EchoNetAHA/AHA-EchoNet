@@ -438,3 +438,168 @@ body.aha-product-shell main.aha-profile-page > .aha-panel + .aha-panel {
 .aha-personal-page .aha-personal-empty > .eyebrow { color: var(--personal-accent); }
 .aha-personal-page .aha-personal-empty .aha-tile-actions { justify-content: flex-start; }
 .aha-personal-page .aha-personal-empty .aha-tile-btn-primary { min-height: 42px; }
+
+/* Feed and Insta are companion views: writing in cool teal, photos in warm gold. */
+.aha-insta-page { --personal-accent: var(--aha-yellow, #f9d769); }
+.aha-personal-page .aha-social-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0 0 16px;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--aha-line);
+}
+
+.aha-personal-page .aha-social-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.8vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.aha-social-kicker {
+  margin: 0 0 7px;
+  color: var(--personal-accent);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.aha-social-intro,
+.aha-social-note,
+.insta-post-bar p {
+  margin: 8px 0 0;
+  color: var(--aha-muted);
+  line-height: 1.45;
+}
+
+.aha-social-note { margin: 0; font-size: .82rem; }
+
+.aha-social-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--aha-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .035);
+}
+.aha-social-switch a {
+  display: grid;
+  min-width: 58px;
+  min-height: 44px;
+  place-items: center;
+  padding-inline: 10px;
+  border-radius: 10px;
+  color: var(--aha-muted);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 750;
+}
+.aha-social-switch a[aria-current="page"] {
+  background: color-mix(in srgb, var(--personal-accent) 14%, transparent);
+  color: var(--personal-accent);
+}
+.aha-social-switch a:hover { color: var(--aha-text); }
+.aha-social-switch a:focus-visible,
+.insta-post-bar button:focus-visible,
+.aha-insta-page details > summary:focus-visible {
+  outline: 2px solid var(--personal-accent);
+  outline-offset: 2px;
+}
+
+.aha-feed-layout {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+.aha-feed-layout > .aha-panel {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(14px, 2.6vw, 24px);
+}
+.aha-feed-page .aha-personal-collection {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+}
+.aha-feed-page #feed-text { font-size: 1rem; }
+.aha-feed-page #feed-scope-status { margin: 0 0 12px; font-size: .84rem; }
+.aha-feed-page #feed-list .module-card > p { overflow-wrap: anywhere; }
+.aha-feed-page .aha-personal-compose button[type="submit"],
+.aha-feed-page #feed-list button { min-height: 44px; }
+
+@media (min-width: 760px) {
+  .aha-feed-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 26px; }
+  .aha-feed-page .aha-personal-collection { padding-top: 3px; }
+}
+
+.aha-insta-page .insta-post-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-basis: 100%;
+}
+.insta-post-bar p { margin: 0; font-size: .9rem; }
+.insta-post-bar button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--personal-accent);
+  color: #17130c;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.aha-insta-page .insta-profile-shell {
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--aha-line);
+  border-radius: var(--aha-radius-panel);
+  background: linear-gradient(130deg, rgba(246, 205, 108, .07), transparent 65%), var(--aha-panel-background);
+}
+.aha-insta-page .insta-profile-namebio { overflow-wrap: anywhere; }
+.aha-insta-page .insta-profile-stats { flex-wrap: wrap; gap: 8px 18px; }
+.aha-insta-page .insta-profile-edit summary { display: flex; align-items: center; }
+.aha-insta-page .insta-grid-section { margin: 22px 0; }
+.aha-insta-page .insta-grid-heading h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.aha-insta-page .insta-profile-grid { gap: clamp(4px, 1vw, 10px); }
+.aha-insta-page .insta-grid-tile { border-radius: clamp(5px, 1.2vw, 12px); }
+
+.aha-insta-page .insta-secondary-panel,
+.aha-insta-page .insta-import-panel {
+  padding: 0 13px;
+  border: 1px solid var(--aha-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: none;
+}
+.aha-insta-page .insta-secondary-panel > summary,
+.aha-insta-page .insta-import-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.aha-insta-page :is(.insta-profile-edit, .insta-secondary-panel, .insta-import-panel details) > summary {
+  min-height: 44px;
+}
+.aha-insta-page :is(.insta-profile-edit, .insta-secondary-panel, .insta-import-panel details) > summary::after {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  margin: 0 4px 3px 2px;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.aha-insta-page :is(.insta-profile-edit, .insta-secondary-panel, .insta-import-panel details)[open] > summary::after {
+  transform: rotate(225deg);
+}
+.aha-insta-page .module-form :is(input, textarea) { min-width: 0; font-size: 1rem; }
