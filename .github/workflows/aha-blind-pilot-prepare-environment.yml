@@ -1,0 +1,20 @@
+name: Prepare empty AHA blind-test environment
+
+on:
+  push:
+    branches: ['test/aha-blind-20261204']
+    paths: ['.github/workflows/aha-blind-pilot-prepare-environment.yml']
+
+permissions: {}
+
+jobs:
+  prepare:
+    if: github.repository == 'EchoNetAHA/AHA-EchoNet' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment:
+      name: aha-insight-blind-pilot
+      deployment: false
+    steps:
+      - name: Register the named environment without using any secret
+        run: printf '%s\n' 'Empty test environment only. No model calls. Before adding a test key, restrict this environment to test/aha-blind-20261204.'
