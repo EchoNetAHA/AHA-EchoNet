@@ -531,3 +531,7 @@ Samme mørke farger på ordinære knapper og nedtrekksfelt i kompakt modus; farg
 
 ## 10.2c – penselprioritet og fokusplass (egen kandidat)
 Fire daglige penselparametre før biblioteket i kompakt modus, flyttet i DOM (og dermed også tastaturrekkefølgen), opprinnelig rekkefølge gjenopprettes i oversikt. Aktiv strøkprøve og tilbakeikon deler én rad; overflødig avansert-overskrift skjules bare i kompakt modus. AHA-footer skjules kun i kompakt fokusmodus, toppnavigasjon beholdes, og footer gjenopprettes når fokus avsluttes. Ny geometrisk synlighetskontroll og uendret prosjekt. Ingen motor- eller lagringsendring, ingen deploy.
+
+
+## 10.2c – samlet sluttkandidat
+Samler #1179, #1181 og #1182 mot main uten å endre de opprinnelige grenene. Avskåret penseltype-etikett fjernes visuelt i kompakt modus, men beholdes i oversikt og som tilgjengelig navn på nedtrekksfeltet. Geometrisk kontroll av feltet i kontekstlinjen inngår i eksisterende release gate. Ingen nye funksjoner, ingen endring i motor, dataformat eller produksjon. Den opprinnelige beskyttede preview-jobben #1180 er fremdeles låst til den gamle kandidaten og skal ikke brukes til å påstå at sluttkandidaten er publisert. Ny full CI og separat preview-godkjenning kreves.

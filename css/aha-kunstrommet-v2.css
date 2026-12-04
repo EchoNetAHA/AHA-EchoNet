@@ -637,3 +637,8 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
 .kv2[data-studio-layout="compact"] #kv2-brush-sample-tip{font-size:.7rem;line-height:1.2;margin:3px 0 0;}
 body.aha-product-shell:has(> main.kv2[data-studio-layout="compact"][data-studio-focus="true"]){--aha-global-footer-height:0px;}
 body.aha-product-shell:has(> main.kv2[data-studio-layout="compact"][data-studio-focus="true"]) .aha-global-footer{display:none;}
+
+/* 10.2c final: the named select itself identifies brush type in compact mode.
+   Keep the full caption in overview; never wrap it above a clipped toolbar. */
+.kv2[data-studio-layout="compact"] #kv2-context-brush{flex-wrap:nowrap;align-items:center;}
+.kv2[data-studio-layout="compact"] #kv2-context-brush .kv2-context-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}

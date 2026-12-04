@@ -4213,6 +4213,10 @@ test("10.2c brush controls are first and focus frees footer space without artwor
  await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
  const before=await jsonBackup(page);
  await page.locator("#kv2-brush-preset").selectOption("advanced");await page.locator("#kv2-brush-settings-jump").click();
+ const preset=page.locator("#kv2-brush-preset");await expect(preset).toHaveAccessibleName("Penseltype");
+ await expect(page.locator("#kv2-context-brush .kv2-context-caption")).toHaveCSS("position","absolute");
+ const toolbarBounds=await page.locator(".kv2-context-bar").boundingBox(),presetBounds=await preset.boundingBox();
+ expect(presetBounds.height).toBeGreaterThanOrEqual(44);expect(presetBounds.y).toBeGreaterThanOrEqual(toolbarBounds.y-1);expect(presetBounds.y+presetBounds.height).toBeLessThanOrEqual(toolbarBounds.y+toolbarBounds.height+1);
  const back=page.locator("#kv2-back-to-canvas");await expect(back).toHaveAccessibleName("Tilbake til lerretet");await expect(back.locator("svg")).toBeVisible();await expect(back.locator("span")).toBeHidden();
  const panel=page.locator("#kv2-studio-inspector");await panel.evaluate(e=>e.scrollTop=0);
  const bounds=await panel.boundingBox();
@@ -4225,6 +4229,8 @@ test("10.2c brush controls are first and focus frees footer space without artwor
  await page.locator("#kv2-focus-mode").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-focus","false");
  await page.locator("#kv2-studio-layout").click();
  expect(await page.evaluate(()=>!!(document.querySelector("#kv2-brush-presets-detail").compareDocumentPosition(document.querySelector("#kv2-brush-settings-detail"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await expect(page.locator("#kv2-context-brush .kv2-context-caption")).not.toHaveCSS("position","absolute");
+ await expect(preset).toHaveAccessibleName("Penseltype");
  await expect(back.locator("span")).toBeVisible();
  expect((await jsonBackup(page)).layers).toEqual(before.layers);
 });
