@@ -3491,7 +3491,16 @@
         "Ser ikke skogen for bare trær"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skog",
+          "url": "https://naob.no/ordbok/skog",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget beskriver manglende oversikt når enkeltdetaljer overskygger hovedsaken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7120,14 +7129,15 @@
         "gikk på limpinnen",
         "går på limpinnen"
       ],
-      "origin": null,
+      "origin": "Bildet er knyttet til en limbelagt pinne brukt til fuglefangst, slik den beskrives i NAOB. Uttrykkets første bruk er ukjent.",
       "sources": [
         {
           "title": "NAOB – limpinne",
           "url": "https://naob.no/ordbok/limpinne",
           "supports": "meaning",
           "verification": "verified",
-          "checked_at": "2026-12-04"
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget forklarer det overførte uttrykket som å bli narret og beskriver det konkrete redskapet som en limbelagt pinne for fuglefangst. Første bruk er ikke fastslått."
         }
       ],
       "status": "utkast"
@@ -7186,10 +7196,21 @@
       "cultural_hypothesis": "Vi knytter renhet til moralsk troverdighet.",
       "alternative": "Vurder konkrete handlinger og relevante bevis.",
       "variants": [
-        "ha rent mel i posen"
+        "ha rent mel i posen",
+        "har rent mel i posen",
+        "hadde rent mel i posen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mel",
+          "url": "https://naob.no/ordbok/mel_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget knytter uttrykket til redelighet, fravær av fusk og god samvittighet. Litterære belegg dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7202,10 +7223,22 @@
       "cultural_hypothesis": "Vi forbinder hemmelighold med skyld.",
       "alternative": "Angi hvilke forhold som er dokumentert eller uavklart.",
       "variants": [
-        "ha svin på skogen"
+        "ha svin på skogen",
+        "ha sine svin på skogen",
+        "har svin på skogen",
+        "har sine svin på skogen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – svin",
+          "url": "https://naob.no/ordbok/svin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Den moderne betydningen gjelder skjulte misligheter. Ordboka skiller også ut en eldre, foreldet betydning; den er ikke grunnlag for moderne bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7220,10 +7253,22 @@
       "variants": [
         "tråkke i salaten",
         "tråkket i salaten",
-        "tråkker i salaten"
+        "tråkker i salaten",
+        "trampe i salaten",
+        "trampet i salaten",
+        "tramper i salaten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – salat",
+          "url": "https://naob.no/ordbok/salat",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget dokumenterer både trampe- og tråkke-formen og en betydning knyttet til utilsiktet taktløshet. Belegg fra 1969 dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7252,10 +7297,22 @@
       "cultural_hypothesis": "Vi bruker jaktbilder om motivasjon.",
       "alternative": "Beskriv hvilken erfaring som ga motivasjon og hva neste steg krever.",
       "variants": [
-        "få blod på tann"
+        "få blod på tann",
+        "får blod på tann",
+        "fikk blod på tann",
+        "fått blod på tann"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB forklarer bildet med rovdyr som får smak av blod. Et litterært belegg er fra 1903; dette er ikke en fastslått opprinnelsesdato.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blod",
+          "url": "https://naob.no/ordbok/blod",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget beskriver økt lyst til å fortsette etter å ha fått sans for noe. Ordboka forklarer bildet med rovdyrs smak av blod og viser et litterært belegg fra 1903, uten å fastslå første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
