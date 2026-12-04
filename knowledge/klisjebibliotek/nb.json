@@ -10930,6 +10930,787 @@
       "origin": null,
       "sources": [],
       "status": "utkast"
+    },
+    {
+      "id": "kl-00751",
+      "expression": "Makt korrumperer",
+      "category": "samfunn",
+      "assessment": "kontekstavhengig",
+      "meaning": "Makt kan gi mulighet til misbruk.",
+      "critical_analysis": "Maktmisbruk er ikke uunngåelig; kontroll, normer og institusjoner påvirker risikoen.",
+      "cultural_hypothesis": "Vi forbinder ubegrenset handlingsrom med moralsk fare.",
+      "alternative": "Undersøk konkrete maktmidler og kontrollmekanismer.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00752",
+      "expression": "Absolutt makt korrumperer absolutt",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "Ubegrenset makt framstilles som sikker kilde til korrupsjon.",
+      "critical_analysis": "Et kategorisk utsagn om alle makthavere krever mer enn historiske eksempler; risikoen kan likevel være alvorlig.",
+      "cultural_hypothesis": "Vi advarer mot maktkonsentrasjon gjennom absolutte formuleringer.",
+      "alternative": "Undersøk hvordan manglende motmakt øker risikoen for misbruk.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00753",
+      "expression": "Den som betaler, bestemmer",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "Finansiering framstilles som grunnlag for beslutningsmyndighet.",
+      "critical_analysis": "Betaling gir ikke nødvendigvis rett til å kontrollere andre; avtaler, rettigheter og mandat setter grenser.",
+      "cultural_hypothesis": "Vi kobler økonomiske ressurser til sosial myndighet.",
+      "alternative": "Avklar hvem som finansierer, hvem som beslutter og hvilke grenser som gjelder.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00754",
+      "expression": "Den som har makta, har retten",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "Makt fremstilles som grunnlag for rettmessighet.",
+      "critical_analysis": "Evnen til å håndheve et krav er ikke det samme som dets juridiske eller moralske legitimitet.",
+      "cultural_hypothesis": "Vi kan forveksle faktisk dominans med rett.",
+      "alternative": "Skill maktutøvelse fra begrunnet rett og legitimitet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00755",
+      "expression": "De på toppen vet best",
+      "category": "arbeidsliv",
+      "assessment": "misvisende",
+      "meaning": "Høy posisjon antas å sikre bedre vurderinger.",
+      "critical_analysis": "Ledere kan ha tilgang til helhetsinformasjon, men medarbeidere kan ha avgjørende lokal kunnskap.",
+      "cultural_hypothesis": "Vi knytter hierarkisk rang til kunnskapsautoritet.",
+      "alternative": "Vurder tilgang til relevant informasjon og faglig kompetanse uavhengig av posisjon.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00756",
+      "expression": "Fisken råtner fra hodet",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Problemer i en organisasjon knyttes til ledelsen.",
+      "critical_analysis": "Ledelsen har særskilt ansvar, men årsaker kan også ligge i ressurser, prosesser og eksterne vilkår.",
+      "cultural_hypothesis": "Vi fremstiller organisasjonen som en kropp styrt fra toppen.",
+      "alternative": "Kartlegg ledelsens bidrag sammen med andre dokumenterte årsaker.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00757",
+      "expression": "For mange høvdinger og for få indianere",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "For mange styrende roller sammenlignet med utførende roller.",
+      "critical_analysis": "Uttrykket bruker stereotype betegnelser; organisering må vurderes etter oppgaver og faktisk arbeidsdeling.",
+      "cultural_hypothesis": "Vi uttrykker frustrasjon over ubalanse i hierarkier.",
+      "alternative": "Undersøk forholdet mellom koordinering, beslutninger og praktisk arbeid.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00758",
+      "expression": "Å sitte på toppen av pyramiden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha en høy posisjon i et hierarki.",
+      "critical_analysis": "Formell rang er ikke nødvendigvis identisk med faktisk innflytelse eller kunnskap.",
+      "cultural_hypothesis": "Vi ser makt som vertikalt fordelt.",
+      "alternative": "Kartlegg myndighet, informasjonsflyt og uformell innflytelse.",
+      "variants": [
+        "sitte på toppen av pyramiden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00759",
+      "expression": "Å klatre på karrierestigen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Avansere til høyere stillinger eller status.",
+      "critical_analysis": "Karriereutvikling kan også bestå av fordypning, sideveis skifte eller mer selvstendig arbeid.",
+      "cultural_hypothesis": "Vi forstår yrkesmessig fremgang som vertikal bevegelse.",
+      "alternative": "Definer ønsket faglig utvikling og arbeidsvilkår.",
+      "variants": [
+        "klatre på karrierestigen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00760",
+      "expression": "Å tråkke på andre på veien opp",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Fremme egen posisjon på andres bekostning.",
+      "critical_analysis": "Avansement beviser ikke i seg selv urettmessig behandling; konkrete handlinger må undersøkes.",
+      "cultural_hypothesis": "Vi knytter konkurranse om status til fysisk dominans.",
+      "alternative": "Dokumenter hvilke handlinger som skadet andre og hvem som hadde ansvar.",
+      "variants": [
+        "tråkke på andre på veien opp"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00761",
+      "expression": "Å sitte i førersetet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha en styrende rolle i en prosess.",
+      "critical_analysis": "Formell ledelse utelukker ikke avhengighet av andres beslutninger og ressurser.",
+      "cultural_hypothesis": "Vi beskriver styring som kontroll over et kjøretøy.",
+      "alternative": "Avklar hvem som styrer hvilke beslutninger.",
+      "variants": [
+        "sitte i førersetet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00762",
+      "expression": "Å holde i tømmene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha kontroll over en prosess eller virksomhet.",
+      "critical_analysis": "Kontroll kan være fordelt, og detaljstyring kan svekke selvstendig faglig arbeid.",
+      "cultural_hypothesis": "Vi bruker dyrestyring som bilde på ledelse.",
+      "alternative": "Angi hva som må koordineres og hvor beslutningsrommet bør ligge.",
+      "variants": [
+        "holde i tømmene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00763",
+      "expression": "Å ta roret",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Overta styringen eller ledelsen.",
+      "critical_analysis": "Å overta en rolle sikrer ikke at retning eller beslutninger blir bedre.",
+      "cultural_hypothesis": "Vi ser ledelse som navigasjon.",
+      "alternative": "Avklar mandat, mål og hvordan beslutningene skal vurderes.",
+      "variants": [
+        "ta roret"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00764",
+      "expression": "Å være kaptein på egen skute",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha selvbestemmelse over eget arbeid eller liv.",
+      "critical_analysis": "Selvbestemmelse påvirkes av samarbeid, regler og tilgjengelige ressurser.",
+      "cultural_hypothesis": "Vi fremstiller autonomi som navigasjon.",
+      "alternative": "Avklar eget handlingsrom og avhengighetene til andre.",
+      "variants": [
+        "være kaptein på egen skute"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00765",
+      "expression": "Å stå ved roret",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha ansvar for retning og styring.",
+      "critical_analysis": "En styrende rolle er ikke ensbetydende med full kontroll over omgivelsene.",
+      "cultural_hypothesis": "Vi knytter lederskap til navigasjon under usikkerhet.",
+      "alternative": "Skill ansvar for beslutninger fra forhold utenfor lederens kontroll.",
+      "variants": [
+        "stå ved roret"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00766",
+      "expression": "Å dra i samme retning",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Samordne innsats mot et felles mål.",
+      "critical_analysis": "Uenighet om metode eller mål kan forbedre beslutninger og er ikke nødvendigvis illojalitet.",
+      "cultural_hypothesis": "Vi forbinder samarbeid med felles bevegelse.",
+      "alternative": "Avklar hvilke mål som deles og hvordan uenighet behandles.",
+      "variants": [
+        "dra i samme retning"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00767",
+      "expression": "Å samle troppene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Mobilisere en gruppe til felles innsats.",
+      "critical_analysis": "En militær metafor kan skjule behov for frivillighet, faglig uenighet og individuelle hensyn.",
+      "cultural_hypothesis": "Vi bruker kampbilder om kollektiv organisering.",
+      "alternative": "Avklar oppgave, medvirkning og frivillig eller formelt ansvar.",
+      "variants": [
+        "samle troppene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00768",
+      "expression": "Å gå i takt",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Samordne handlinger eller følge en felles rytme.",
+      "critical_analysis": "Samordning krever ikke at alle tenker likt eller underordner seg uten spørsmål.",
+      "cultural_hypothesis": "Vi fremstiller orden som synkron bevegelse.",
+      "alternative": "Skill nødvendig koordinering fra krav om ensretting.",
+      "variants": [
+        "gå i takt"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00769",
+      "expression": "Å rette inn rekkene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bringe en gruppe inn i en forventet orden eller linje.",
+      "critical_analysis": "Krav om enighet kan undertrykke legitim kritikk.",
+      "cultural_hypothesis": "Vi bruker militære bilder om organisatorisk disiplin.",
+      "alternative": "Angi hvilke felles regler som er nødvendige og hvordan avvik kan begrunnes.",
+      "variants": [
+        "rette inn rekkene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00770",
+      "expression": "Å holde noen i ørene",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Følge tett med på eller disiplinere andre.",
+      "critical_analysis": "Tilsyn må være forholdsmessig og respektere selvstendighet.",
+      "cultural_hypothesis": "Vi kan forstå styring som fysisk korrigering.",
+      "alternative": "Avklar forventninger, oppfølging og rom for selvstendig arbeid.",
+      "variants": [
+        "holde noen i ørene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00771",
+      "expression": "Å styre med jernhånd",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Lede gjennom streng kontroll.",
+      "critical_analysis": "Strenghet er ikke nødvendigvis effektivitet; beskrivelsen krever dokumentert praksis.",
+      "cultural_hypothesis": "Vi knytter autoritet til hardhet.",
+      "alternative": "Undersøk regler, sanksjoner og muligheter for medvirkning.",
+      "variants": [
+        "styre med jernhånd",
+        "styrer med jernhånd"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00772",
+      "expression": "Å slå hardt ned på",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Reagere kraftig mot uønsket atferd.",
+      "critical_analysis": "Kraftige reaksjoner kan være uforholdsmessige eller virkningsløse.",
+      "cultural_hypothesis": "Vi fremstiller sanksjoner som fysisk kraft.",
+      "alternative": "Vurder skade, regelbrudd og forholdsmessig reaksjon.",
+      "variants": [
+        "slå hardt ned på"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00773",
+      "expression": "Å sette foten ned",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Fastsette en grense eller stoppe en handling.",
+      "critical_analysis": "En tydelig grense er ikke automatisk legitim; myndighet og begrunnelse er avgjørende.",
+      "cultural_hypothesis": "Vi knytter besluttsomhet til kroppslig kraft.",
+      "alternative": "Oppgi grensen, begrunnelsen og mandatet.",
+      "variants": [
+        "sette foten ned",
+        "setter foten ned",
+        "satte foten ned"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00774",
+      "expression": "Å vise hvem som er sjefen",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Markere egen autoritet overfor andre.",
+      "critical_analysis": "Autoritetsmarkering kan svekke tillit hvis den erstatter faglig begrunnelse.",
+      "cultural_hypothesis": "Vi kan knytte lederstatus til dominans.",
+      "alternative": "Avklar ansvar og beslutninger uten unødig ydmykelse.",
+      "variants": [
+        "vise hvem som er sjefen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00775",
+      "expression": "Å sette skapet på plass",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Markere kontroll eller tydeliggjøre hvem som bestemmer.",
+      "critical_analysis": "Et kraftig maktsignal løser ikke nødvendigvis det faglige problemet.",
+      "cultural_hypothesis": "Vi knytter orden til synlig autoritet.",
+      "alternative": "Angi problemet og den begrunnede beslutningen.",
+      "variants": [
+        "sette skapet på plass"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00776",
+      "expression": "Å piske noen inn i folden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Presse noen til å følge gruppens linje.",
+      "critical_analysis": "Konformitet er ikke nødvendigvis enighet; press kan skjule kritiske opplysninger.",
+      "cultural_hypothesis": "Vi bruker bilder av disiplin og tilhørighet.",
+      "alternative": "Undersøk om samordningen er frivillig og om innvendinger får plass.",
+      "variants": [
+        "piske noen inn i folden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00777",
+      "expression": "Å danse etter noens pipe",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Innrette seg etter en annens ønsker.",
+      "critical_analysis": "Samarbeid eller avtalt arbeidsdeling er ikke i seg selv underkastelse.",
+      "cultural_hypothesis": "Vi ser avhengighet som styrt bevegelse.",
+      "alternative": "Avklar hvem som har beslutningsmakt og hvor frivillig tilpasningen er.",
+      "variants": [
+        "danse etter noens pipe",
+        "danse etter andres pipe"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00778",
+      "expression": "Å føye seg etter makta",
+      "category": "samfunn",
+      "assessment": "kontekstavhengig",
+      "meaning": "Tilpasse seg en mektigere aktørs krav.",
+      "critical_analysis": "Tilpasning kan skyldes samtykke, lovlig myndighet eller press; forskjellene er viktige.",
+      "cultural_hypothesis": "Vi forbinder lydighet med ulikt handlingsrom.",
+      "alternative": "Undersøk kravets legitimitet og mulige konsekvenser av å si nei.",
+      "variants": [
+        "føye seg etter makta"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00779",
+      "expression": "Å være en brikke i spillet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve seg som middel i andres planer.",
+      "critical_analysis": "Uttrykket kan undervurdere egen handlekraft eller overvurdere andres koordinering.",
+      "cultural_hypothesis": "Vi fremstiller makt som strategiske spill.",
+      "alternative": "Kartlegg faktiske beslutninger, interesser og handlingsalternativer.",
+      "variants": [
+        "være en brikke i spillet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00780",
+      "expression": "Å være et tannhjul i maskineriet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha en avgrenset funksjon i en større organisasjon.",
+      "critical_analysis": "Rollen kan være viktig og romme selvstendige vurderinger, selv om oppgaven er avgrenset.",
+      "cultural_hypothesis": "Vi ser organisasjoner som mekaniske systemer.",
+      "alternative": "Beskriv personens bidrag, ansvar og mulighet til å påvirke.",
+      "variants": [
+        "være et tannhjul i maskineriet",
+        "et tannhjul i maskineriet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00781",
+      "expression": "Systemet spiser sine egne",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En institusjon framstilles som skadelig for dem som arbeider i den.",
+      "critical_analysis": "Et slikt mønster må dokumenteres og forklares gjennom praksis, insentiver og ansvar.",
+      "cultural_hypothesis": "Vi gir institusjoner menneskelignende appetitt og vilje.",
+      "alternative": "Undersøk hvilke prosesser som skaper belastningen.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00782",
+      "expression": "Systemet er sterkere enn individet",
+      "category": "samfunn",
+      "assessment": "kontekstavhengig",
+      "meaning": "Institusjonelle strukturer begrenser enkeltpersoners handlekraft.",
+      "critical_analysis": "Strukturer har ulik styrke, og kollektiv handling eller endrede regler kan påvirke dem.",
+      "cultural_hypothesis": "Vi uttrykker spenningen mellom individuell og institusjonell makt.",
+      "alternative": "Kartlegg konkrete begrensninger og mulige påvirkningskanaler.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00783",
+      "expression": "Det sitter i veggene",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Kultur eller vaner oppleves som dypt forankret i et miljø.",
+      "critical_analysis": "Normer er ikke uforanderlige og må beskrives gjennom observerbar praksis.",
+      "cultural_hypothesis": "Vi fremstiller organisasjonskultur som en del av bygningen.",
+      "alternative": "Identifiser rutiner, forventninger og insentiver som opprettholder mønsteret.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00784",
+      "expression": "Slik har vi alltid gjort det",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "En praksis begrunnes med tidligere bruk.",
+      "critical_analysis": "Historisk kontinuitet kan være relevant, men erstatter ikke vurdering av nåværende behov.",
+      "cultural_hypothesis": "Vi kan gjøre vane til autoritet.",
+      "alternative": "Undersøk hvorfor praksisen oppstod og om den fortsatt virker.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00785",
+      "expression": "Det kommer ovenfra",
+      "category": "arbeidsliv",
+      "assessment": "upresist",
+      "meaning": "En beslutning tilskrives et høyere nivå.",
+      "critical_analysis": "Formuleringen skjuler ofte hvem som faktisk besluttet, og hvor stort lokalt handlingsrom som finnes.",
+      "cultural_hypothesis": "Vi beskriver myndighet vertikalt.",
+      "alternative": "Navngi beslutningsnivå, mandat og mulighet for avklaring.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00786",
+      "expression": "Det ligger utenfor mitt mandat",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "En person viser til avgrenset formell myndighet.",
+      "critical_analysis": "Mandatgrenser kan være legitime, men behøver ikke utelukke veiledning eller videreformidling.",
+      "cultural_hypothesis": "Vi organiserer ansvar gjennom formelle grenser.",
+      "alternative": "Avklar mandatet og hvem som kan håndtere saken.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00787",
+      "expression": "Å gå tjenestevei",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Følge formelle kommunikasjons- eller beslutningslinjer.",
+      "critical_analysis": "Formelle kanaler kan være nyttige, men må ikke blokkere legitim varsling eller nødvendige avklaringer.",
+      "cultural_hypothesis": "Vi forbinder orden med fastlagte informasjonsveier.",
+      "alternative": "Velg riktig kanal ut fra sak, ansvar og behov for uavhengig behandling.",
+      "variants": [
+        "gå tjenestevei",
+        "går tjenestevei"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00788",
+      "expression": "Å gå over hodet på noen",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Henvende seg til en høyere instans utenom en forventet kontakt.",
+      "critical_analysis": "Omgåelse kan være legitim hvis ordinære kanaler ikke fungerer eller er utrygge.",
+      "cultural_hypothesis": "Vi bruker vertikale bilder om institusjonell myndighet.",
+      "alternative": "Begrunn kanalvalget og vurder relevante prosedyrer.",
+      "variants": [
+        "gå over hodet på noen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00789",
+      "expression": "Å ha siste ordet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Ha avgjørende myndighet eller avslutte en diskusjon.",
+      "critical_analysis": "Avgjørelsesmyndighet innebærer ikke at beslutningen er faglig riktig.",
+      "cultural_hypothesis": "Vi knytter avslutning av samtalen til makt.",
+      "alternative": "Skill retten til å beslutte fra kvaliteten på begrunnelsen.",
+      "variants": [
+        "ha siste ordet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00790",
+      "expression": "Å være hevet over kritikk",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "En aktør fremstilles som utilgjengelig for legitim innvending.",
+      "critical_analysis": "Status eller autoritet gjør ikke handlinger ufeilbarlige.",
+      "cultural_hypothesis": "Vi kan knytte høy rang til immunitet.",
+      "alternative": "Vurder innvendinger etter belegg uavhengig av aktørens status.",
+      "variants": [
+        "være hevet over kritikk"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00791",
+      "expression": "Å ha frie tøyler",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha stort selvstendig handlingsrom.",
+      "critical_analysis": "Handlingsfrihet kan fortsatt være avgrenset av ansvar, ressurser og rettigheter.",
+      "cultural_hypothesis": "Vi beskriver autonomi som fravær av ytre styring.",
+      "alternative": "Angi mandat, grenser og oppfølgingsansvar.",
+      "variants": [
+        "ha frie tøyler",
+        "har frie tøyler"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00792",
+      "expression": "Å få blankofullmakt",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Få svært vid myndighet uten detaljerte forhåndskrav.",
+      "critical_analysis": "Uttrykket må skilles fra en faktisk juridisk fullmakt; kontroll og formål er fortsatt relevante.",
+      "cultural_hypothesis": "Vi knytter bred myndighet til forhåndsgodkjenning.",
+      "alternative": "Avklar hva fullmakten faktisk omfatter og hvordan den kontrolleres.",
+      "variants": [
+        "få blankofullmakt"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00793",
+      "expression": "Å binde noen på hender og føtter",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Begrense noens handlingsrom sterkt.",
+      "critical_analysis": "Begrensninger kan være legitime, men må vurderes etter formål, omfang og konsekvens.",
+      "cultural_hypothesis": "Vi uttrykker manglende frihet gjennom kroppslig binding.",
+      "alternative": "Angi hvilke regler eller vilkår som begrenser hvilke handlinger.",
+      "variants": [
+        "binde noen på hender og føtter"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00794",
+      "expression": "Å ha en finger med i spillet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha bidratt til eller påvirket en prosess.",
+      "critical_analysis": "Mistanke om påvirkning er ikke dokumentasjon av faktisk innflytelse.",
+      "cultural_hypothesis": "Vi fremstiller makt som diskrete inngrep.",
+      "alternative": "Angi hvilken handling eller beslutning aktøren påvirket.",
+      "variants": [
+        "ha en finger med i spillet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00795",
+      "expression": "Å trekke i de riktige snorene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bruke kontakter eller påvirkningsmuligheter for å oppnå et resultat.",
+      "critical_analysis": "Kontakt med beslutningstakere kan være legitim eller problematisk avhengig av prosess og åpenhet.",
+      "cultural_hypothesis": "Vi ser innflytelse som tilgang til skjulte forbindelser.",
+      "alternative": "Undersøk konkrete kanaler og om prosessen er rettferdig.",
+      "variants": [
+        "trekke i de riktige snorene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00796",
+      "expression": "Å stå på god fot med",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Ha et godt forhold til en person eller institusjon.",
+      "critical_analysis": "En god relasjon er ikke nødvendigvis favorisering eller skjult maktbruk.",
+      "cultural_hypothesis": "Vi beskriver sosial tilgang som fysisk nærhet.",
+      "alternative": "Skill legitimt samarbeid fra urettmessig særbehandling.",
+      "variants": [
+        "stå på god fot med"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00797",
+      "expression": "Å ha en mann på innsiden",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Ha en kontakt innenfor en organisasjon.",
+      "critical_analysis": "Intern kunnskap kan være legitim, men misbruk av fortrolighet eller urettmessig særbehandling må vurderes.",
+      "cultural_hypothesis": "Vi forbinder tilgang til institusjoner med personlige nettverk.",
+      "alternative": "Avklar kontaktens rolle og hvilke opplysninger som lovlig kan deles.",
+      "variants": [
+        "ha en mann på innsiden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00798",
+      "expression": "Å være konge på haugen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha en dominerende posisjon i et avgrenset miljø.",
+      "critical_analysis": "Status i ett miljø innebærer ikke generell overlegenhet eller legitim beslutningsmyndighet.",
+      "cultural_hypothesis": "Vi bruker lek og monarki som bilder på sosial rang.",
+      "alternative": "Beskriv faktisk innflytelse i det avgrensede miljøet.",
+      "variants": [
+        "være konge på haugen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00799",
+      "expression": "Å være på toppen av næringskjeden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Beskrive en aktør som dominerende i et hierarki.",
+      "critical_analysis": "Sosiale hierarkier er ikke biologiske naturlover og kan endres.",
+      "cultural_hypothesis": "Vi bruker økologi til å fremstille konkurranse og dominans.",
+      "alternative": "Undersøk institusjonelle vilkår for makt og avhengighet.",
+      "variants": [
+        "være på toppen av næringskjeden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00800",
+      "expression": "Å misbruke sin posisjon",
+      "category": "samfunn",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke en betrodd rolle på en urettmessig måte.",
+      "critical_analysis": "Kritikk av maktbruk må knyttes til mandat, plikt og dokumenterte handlinger.",
+      "cultural_hypothesis": "Vi forventer at betrodd myndighet brukes til et legitimt formål.",
+      "alternative": "Angi konkret handling, relevant regel og konsekvens.",
+      "variants": [
+        "misbruke sin posisjon"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
     }
   ]
 }
