@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Redaksjonelle kontrollspørsmål om konkretisering og etterprøvbarhet. Et treff betyr ikke at uttrykket er tomt eller at avsenderen er uærlig. Spørsmålene må anvendes i kontekst.",
+  "types": {
+    "gevinst": "Hvilken netto nytte oppstår sammenlignet med hvilket alternativ, og for hvem?",
+    "mottaker": "Hvem berøres, hvem er utelatt og hvilken reell innflytelse har de?",
+    "handling": "Hvilken konkret handling skal utføres og hvilke forutsetninger krever den?",
+    "måling": "Hvilke kriterier, referanseverdier og observasjoner viser at målet er nådd?",
+    "ansvar": "Hvem har myndighet, ansvar og plikt til oppfølging, og innen hvilken frist?",
+    "avgrensning": "Hvilke rammer, hensyn og avgrensninger inngår, og hva faller utenfor?",
+    "prioritering": "Hva prioriteres, hva velges bort, og hvilke avveininger begrunner valget?"
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00301",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00302",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00303",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00304",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00305",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00306",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00307",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00308",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00309",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00310",
+      "test_type": "avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00311",
+      "test_type": "avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00312",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00313",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00314",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00315",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00316",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00317",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00318",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00319",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00320",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00321",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00322",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00323",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00324",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00325",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00326",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00327",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00328",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00329",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00330",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00331",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00332",
+      "test_type": "mottaker",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00333",
+      "test_type": "avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00334",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00335",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00336",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00337",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00338",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00339",
+      "test_type": "handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00340",
+      "test_type": "gevinst",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00341",
+      "test_type": "prioritering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00342",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00343",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00344",
+      "test_type": "måling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00345",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00346",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00347",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00348",
+      "test_type": "avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00349",
+      "test_type": "avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00350",
+      "test_type": "mottaker",
+      "status": "utkast"
+    }
+  ]
+}
