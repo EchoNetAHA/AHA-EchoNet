@@ -9,3 +9,17 @@ assert.ok(api.search(entries,"INGEN RØYK").some(e=>e.id==="kl-00004"));assert.o
 const match=api.createMatcher(entries),s="Jeg sa: INGEN RØYK, uten ild! Ingen røyk uten ild.";const hits=match(s).filter(h=>h.entry_id==="kl-00004");assert.equal(hits.length,2);for(const h of hits)assert.equal(h.text,s.slice(h.start,h.end));assert.equal(match("ingen røyk. uten ild").filter(h=>h.entry_id==="kl-00004").length,0);assert.equal(match("xingen røyk uten ild").filter(h=>h.entry_id==="kl-00004").length,0);
 const alt=api.createMatcher([{id:"test",expression:"gå på tur",variants:["gå ein tur"]}]);assert.equal(alt("GÅ EIN TUR!").length,1);assert.ok(api.related("kl-00151",relations).length);
 assert.match(read("search.html"),/href="klisjebibliotek.html"/);assert.match(read("klisjebibliotek.html"),/ahaKlisjebibliotekPage\.js/);console.log("Klisjébibliotek: data, API, søk, treff og relasjoner OK");
+
+const boat=entries.find(e=>e.id==="kl-00079");
+assert.equal(boat.origin,null);
+assert.equal(boat.sources.filter(s=>s.supports==="meaning"&&s.verification==="verified").length,2);
+for(const [sentence,span,polarity] of [
+  ["Vi sitter i samme båt og har et felles ansvar.","Vi sitter i samme båt","affirmative"],
+  ["Man er ikke i samme båt i en pandemi.","Man er ikke i samme båt","negated"],
+]){
+  const hits=match(sentence).filter(h=>h.entry_id===boat.id);
+  assert.equal(hits.length,1);
+  assert.equal(hits[0].text,span);
+  assert.equal(hits[0].context,sentence);
+  assert.ok(boat.sources.some(s=>s.supports==="usage"&&s.polarity===polarity&&s.verification==="verified"));
+}
