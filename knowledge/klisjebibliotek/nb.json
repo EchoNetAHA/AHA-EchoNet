@@ -1516,14 +1516,43 @@
       "id": "kl-00103",
       "expression": "Vi må ta ansvar",
       "category": "politikk",
-      "assessment": "upresist",
-      "meaning": "Noen bør handle eller stå til rette.",
-      "critical_analysis": "Uten angitt ansvar, handling og kriterier kan ingen kontrollere løftet.",
-      "cultural_hypothesis": "Ansvar brukes som moralsk legitimitet.",
-      "alternative": "Navngi ansvarlig aktør, handling og etterprøvbare mål.",
-      "variants": [],
+      "assessment": "kontekstavhengig",
+      "meaning": "En oppfordring om at en gruppe bør sørge for noe, handle eller stå til rette.",
+      "critical_analysis": "Uttrykket kan samle folk om en oppgave. Om det er presist, avhenger av om teksten sier hvem «vi» omfatter, hva de skal gjøre og hvem som følger opp. Et felles mål betyr ikke at alle har samme myndighet eller plikt.",
+      "cultural_hypothesis": "Et felles «vi» kan skape samhold eller gjøre en skjev ansvarsfordeling mindre synlig. Hvilken lesning som passer, må undersøkes i sammenhengen.",
+      "alternative": "Navngi hvem som skal bidra, hvem som har myndighet til å handle, og hva som kan kontrolleres og når.",
+      "variants": [
+        "alle land må ta ansvar"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ta ansvar (for)",
+          "url": "https://naob.no/ordbok/ansvar",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget skiller mellom blant annet å sørge for noe og å stå til rette. Det sier ikke hvem «vi» viser til i en bestemt tekst."
+        },
+        {
+          "title": "Stortinget – debatt om koronahåndteringen, s. 4658",
+          "url": "https://www.stortinget.no/globalassets/pdf/referater/stortinget/2019-2020/refs-201920-06-19.pdf#page=16",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Hans Fredrik Grøvan bruker uttrykket etter å ha omtalt politikernes ansvar. I neste setning skiller han regjeringens rolle fra Stortingets parlamentariske kontroll. Referatet viser språkbruken, ikke om håndteringen lyktes.",
+          "published_at": "2020-06-19"
+        },
+        {
+          "title": "Klima- og miljødepartementet – nasjonale mål i tråd med 1,5-gradersmålet",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-oppfordrer-til-nasjonale-mal-i-trad-med-15-gradersmalet/id3075579/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Tore O. Sandvik bruker varianten med «alle land» i en oppfordring om større utslippskutt. Målet og gruppen er nevnt; utsagnet fordeler ikke konkrete kutt mellom land.",
+          "published_at": "2024-11-21"
+        }
+      ],
       "status": "utkast"
     },
     {
