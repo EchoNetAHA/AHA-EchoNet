@@ -8608,6 +8608,778 @@
       "origin": null,
       "sources": [],
       "status": "utkast"
+    },
+    {
+      "id": "kl-00601",
+      "expression": "Kjærlighet gjør blind",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Sterke følelser kan påvirke vurderingen av en person.",
+      "critical_analysis": "Forelskelse innebærer ikke nødvendigvis svekket dømmekraft; følelser kan også gi relevant innsikt.",
+      "cultural_hypothesis": "Vi fremstiller kjærlighet som en kraft som endrer synet.",
+      "alternative": "Vurder både følelsene og konkrete erfaringer med forholdet.",
+      "variants": [
+        "Kjærligheten gjør blind"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00602",
+      "expression": "Kjærlighet ved første blikk",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Sterk tiltrekning eller opplevelse av forbindelse ved første møte.",
+      "critical_analysis": "Et førsteinntrykk gir begrenset kunnskap om varig samspill og tillit.",
+      "cultural_hypothesis": "Vi forteller om kjærlighet som en plutselig oppdagelse.",
+      "alternative": "Skill umiddelbar tiltrekning fra kjennskap som utvikles over tid.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00603",
+      "expression": "Det sa bare klikk",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve umiddelbar kontakt eller tiltrekning.",
+      "critical_analysis": "En følelse av samsvar sier ikke alene hvordan relasjonen vil utvikle seg.",
+      "cultural_hypothesis": "Vi bruker mekaniske bilder om menneskelig kontakt.",
+      "alternative": "Beskriv hva som skapte opplevelsen av kontakt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00604",
+      "expression": "Å finne sin bedre halvdel",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Finne en partner som oppleves som utfyllende.",
+      "critical_analysis": "Et menneskes verdi eller helhet avhenger ikke av å ha en partner.",
+      "cultural_hypothesis": "Vi kan forstå parforhold som en sammensmelting av to ufullstendige deler.",
+      "alternative": "Beskriv hvordan partnerne utfyller hverandre uten å nedvurdere selvstendighet.",
+      "variants": [
+        "finne sin bedre halvdel"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00605",
+      "expression": "To sjeler, én tanke",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "To personer opplever sterk enighet eller samstemthet.",
+      "critical_analysis": "Nærhet innebærer ikke at personer må tenke likt eller ha samme ønsker.",
+      "cultural_hypothesis": "Vi romantiserer samklang som tegn på nærhet.",
+      "alternative": "Beskriv hva personene deler og hvilke forskjeller de har.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00606",
+      "expression": "Å være som skapt for hverandre",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Et par oppleves som særlig godt tilpasset hverandre.",
+      "critical_analysis": "Godt samspill kan utvikles gjennom innsats og endring, ikke bare antatt skjebne.",
+      "cultural_hypothesis": "Vi gir kompatibilitet et preg av forutbestemmelse.",
+      "alternative": "Beskriv konkrete forhold som gjør at personene fungerer godt sammen.",
+      "variants": [
+        "være som skapt for hverandre"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00607",
+      "expression": "Det finnes flere fisk i havet",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Det finnes andre muligheter etter et romantisk avslag eller brudd.",
+      "critical_analysis": "Muligheten for nye forhold opphever ikke betydningen av den relasjonen som gikk tapt.",
+      "cultural_hypothesis": "Vi gir trøst gjennom forestillinger om tilgjengelige alternativer.",
+      "alternative": "Anerkjenn tapet samtidig som framtidige muligheter holdes åpne.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00608",
+      "expression": "Veien til mannens hjerte går gjennom magen",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Mat og omsorg framstilles som en vei til romantisk nærhet.",
+      "critical_analysis": "Uttrykket bygger på en generalisering om kjønn og overser individuelle ønsker.",
+      "cultural_hypothesis": "Vi kan knytte kjærlighet til kjønnsbestemte omsorgsroller.",
+      "alternative": "Spør hvilke uttrykk for omsorg den enkelte verdsetter.",
+      "variants": [
+        "Veien til en manns hjerte går gjennom magen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00609",
+      "expression": "Kjærlighet er ikke bare roser",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Nære forhold rommer også vanskeligheter.",
+      "critical_analysis": "At vanskeligheter er vanlige, gjør ikke skadelig behandling akseptabel.",
+      "cultural_hypothesis": "Vi bruker blomster som bilde på romantikk.",
+      "alternative": "Skill håndterbare utfordringer fra atferd som bryter grenser.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00610",
+      "expression": "Kjærlighet og hat ligger tett opptil hverandre",
+      "category": "filosofi",
+      "assessment": "kontekstavhengig",
+      "meaning": "Sterke positive og negative følelser kan opptre i samme relasjon.",
+      "critical_analysis": "Følelsesmessig intensitet innebærer ikke at kjærlighet fører til hat eller omvendt.",
+      "cultural_hypothesis": "Vi knytter sterke følelser til hverandre gjennom intensitet.",
+      "alternative": "Beskriv de enkelte følelsene og situasjonen de oppstår i.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00611",
+      "expression": "Hat er ikke det motsatte av kjærlighet, likegyldighet er",
+      "category": "filosofi",
+      "assessment": "kontekstavhengig",
+      "meaning": "Likegyldighet fremstilles som større følelsesmessig avstand enn hat.",
+      "critical_analysis": "Motsetningen avhenger av om vi måler omsorg, følelsesintensitet eller holdning.",
+      "cultural_hypothesis": "Vi søker en overraskende definisjon av følelsesmessig nærhet.",
+      "alternative": "Angi hvilken dimensjon av kjærlighet som sammenlignes.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00612",
+      "expression": "Å elske noen på godt og vondt",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være glad i noen også når livet eller forholdet er vanskelig.",
+      "critical_analysis": "Lojalitet innebærer ikke plikt til å akseptere grensebrudd eller skade.",
+      "cultural_hypothesis": "Vi forbinder varige forhold med utholdenhet.",
+      "alternative": "Skille omsorg gjennom motgang fra aksept av skadelig behandling.",
+      "variants": [
+        "elske noen på godt og vondt"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00613",
+      "expression": "Ekte kjærlighet gjør vondt",
+      "category": "livsvisdom",
+      "assessment": "misvisende",
+      "meaning": "Smerte framstilles som et tegn på ekte kjærlighet.",
+      "critical_analysis": "Smerte er verken nødvendig eller tilstrekkelig for å vise at kjærlighet er ekte.",
+      "cultural_hypothesis": "Vi kan romantisere lidelse som bevis på hengivenhet.",
+      "alternative": "Vurder kjærlighet gjennom omsorg, respekt og gjensidighet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00614",
+      "expression": "Kjærlighet er å gi slipp",
+      "category": "filosofi",
+      "assessment": "kontekstavhengig",
+      "meaning": "Omsorg kan innebære å respektere den andres selvstendighet eller et brudd.",
+      "critical_analysis": "Å gi slipp er ikke alltid den mest omsorgsfulle handlingen; situasjon og ansvar betyr noe.",
+      "cultural_hypothesis": "Vi uttrykker en spenning mellom tilknytning og frihet.",
+      "alternative": "Vurder hva respekt for den andres valg innebærer her.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00615",
+      "expression": "Å knuse noens hjerte",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Påføre noen sterk følelsesmessig sorg.",
+      "critical_analysis": "Sorg etter et brudd betyr ikke automatisk at den som avslutter forholdet har gjort noe galt.",
+      "cultural_hypothesis": "Vi beskriver følelsesmessig tap som fysisk skade.",
+      "alternative": "Beskriv tapet og skill følelsesmessige konsekvenser fra ansvar.",
+      "variants": [
+        "knuse noens hjerte",
+        "knuser noens hjerte",
+        "knuste noens hjerte"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00616",
+      "expression": "Å lappe sammen et knust hjerte",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Forsøke å bearbeide sorg etter et følelsesmessig tap.",
+      "critical_analysis": "Bedring er ikke en mekanisk reparasjon og har ingen universell tidsplan.",
+      "cultural_hypothesis": "Vi fremstiller følelsesmessig bedring som reparasjon.",
+      "alternative": "Beskriv hva som hjelper den enkelte med å bearbeide tapet.",
+      "variants": [
+        "lappe sammen et knust hjerte"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00617",
+      "expression": "Å ha et hjerte av gull",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Beskrive en person som særlig omsorgsfull eller generøs.",
+      "critical_analysis": "En positiv karakterbeskrivelse erstatter ikke vurdering av konkrete handlinger.",
+      "cultural_hypothesis": "Vi uttrykker moralsk verdi gjennom edelt metall.",
+      "alternative": "Beskriv konkrete handlinger som viser omsorg.",
+      "variants": [
+        "ha et hjerte av gull",
+        "har et hjerte av gull"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00618",
+      "expression": "Å ha et hjerte av stein",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Beskrive noen som følelseskald eller lite medfølende.",
+      "critical_analysis": "Følelsesuttrykk, grenser og omsorgsevne er ikke det samme.",
+      "cultural_hypothesis": "Vi bruker materialers hardhet som bilde på følelsesmessig avstand.",
+      "alternative": "Beskriv handlingen eller responsen uten å dømme hele personen.",
+      "variants": [
+        "ha et hjerte av stein"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00619",
+      "expression": "Å bære hjertet utenpå skjorta",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Vise egne følelser åpent.",
+      "critical_analysis": "Åpenhet om følelser er ikke nødvendigvis et tegn på større ærlighet eller svakere grenser.",
+      "cultural_hypothesis": "Vi gjør følelsesmessig synlighet til et kroppslig bilde.",
+      "alternative": "Beskriv hvordan personen uttrykker sine følelser.",
+      "variants": [
+        "bære hjertet utenpå skjorta"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00620",
+      "expression": "Å åpne sitt hjerte",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Dele personlige følelser eller vise tillit.",
+      "critical_analysis": "Å dele mye er ikke alltid nødvendig for å ha en nær relasjon.",
+      "cultural_hypothesis": "Vi framstiller fortrolighet som tilgang til et indre rom.",
+      "alternative": "Del det man ønsker og har grunn til å føle seg trygg på å dele.",
+      "variants": [
+        "åpne sitt hjerte"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00621",
+      "expression": "Å lette sitt hjerte",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Fortelle om følelser eller bekymringer som oppleves belastende.",
+      "critical_analysis": "Å fortelle kan hjelpe, men løser ikke nødvendigvis situasjonen som skaper belastningen.",
+      "cultural_hypothesis": "Vi beskriver følelsesmessig belastning som vekt.",
+      "alternative": "Sett ord på bekymringen og vurder hvilken støtte eller handling som trengs.",
+      "variants": [
+        "lette sitt hjerte"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00622",
+      "expression": "Å ta noe til hjertet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "La en erfaring eller kommentar påvirke en følelsesmessig.",
+      "critical_analysis": "En sterk reaksjon viser ikke alene at kommentaren er riktig eller urimelig.",
+      "cultural_hypothesis": "Vi plasserer følelsesmessig betydning i hjertet.",
+      "alternative": "Skill opplevelsen av kommentaren fra vurderingen av innholdet.",
+      "variants": [
+        "ta noe til hjertet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00623",
+      "expression": "Å ha is i hjertet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Fremstå som følelsesmessig distansert.",
+      "critical_analysis": "Tilbakeholdenhet kan ha mange årsaker og sier ikke sikkert noe om omsorgsevne.",
+      "cultural_hypothesis": "Vi kobler emosjonell avstand til kulde.",
+      "alternative": "Beskriv den konkrete responsen uten å tillegge personen et fast følelsesliv.",
+      "variants": [
+        "ha is i hjertet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00624",
+      "expression": "Venner i medgang og motgang",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Vennskap innebærer støtte også i vanskelige perioder.",
+      "critical_analysis": "Støtte betyr ikke ubegrenset tilgjengelighet eller fravær av egne grenser.",
+      "cultural_hypothesis": "Vi forbinder vennskapets kvalitet med kontinuitet.",
+      "alternative": "Avklar hvilken støtte som er mulig og gjensidig.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00625",
+      "expression": "En venn i nøden er en venn i sannhet",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Hjelp i en vanskelig situasjon kan vise kvaliteten på et vennskap.",
+      "critical_analysis": "En venn kan være ute av stand til å hjelpe av legitime grunner.",
+      "cultural_hypothesis": "Vi vurderer lojalitet gjennom handling under press.",
+      "alternative": "Vurder vennens omsorg, handlinger og faktiske muligheter.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00626",
+      "expression": "Vis meg dine venner, så skal jeg si deg hvem du er",
+      "category": "ordtak",
+      "assessment": "misvisende",
+      "meaning": "En persons omgangskrets antas å avsløre personens karakter.",
+      "critical_analysis": "Venner påvirker hverandre, men individets karakter kan ikke utledes sikkert fra hvem de omgås.",
+      "cultural_hypothesis": "Vi bruker sosial tilhørighet som signal om identitet.",
+      "alternative": "Vurder personens egne valg og handlinger.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00627",
+      "expression": "Gode venner kan man telle på én hånd",
+      "category": "munnhell",
+      "assessment": "misvisende",
+      "meaning": "Nære vennskap fremstilles som få og sjeldne.",
+      "critical_analysis": "Antall nære relasjoner varierer; uttrykket etablerer ingen universell grense.",
+      "cultural_hypothesis": "Vi knytter kvalitet til knapphet.",
+      "alternative": "Beskriv hvilke relasjoner som oppleves nære uten å fastsette et ideelt antall.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00628",
+      "expression": "Venner er familien du velger",
+      "category": "livsvisdom",
+      "assessment": "metaforisk",
+      "meaning": "Vennskap kan gi tilhørighet og omsorg som familieforhold.",
+      "critical_analysis": "Vennskap og familie kan innebære ulike former for ansvar, historie og rettigheter.",
+      "cultural_hypothesis": "Vi framhever valgt tilhørighet som alternativ til slektskap.",
+      "alternative": "Beskriv den konkrete omsorgen og tilhørigheten i relasjonen.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00629",
+      "expression": "En fremmed er en venn du ennå ikke har møtt",
+      "category": "livsvisdom",
+      "assessment": "metaforisk",
+      "meaning": "Ukjente mennesker framstilles som mulige framtidige venner.",
+      "critical_analysis": "Åpenhet er verdifull, men ikke alle møter utvikler seg til vennskap.",
+      "cultural_hypothesis": "Vi uttrykker optimisme om menneskelig kontakt.",
+      "alternative": "Vær åpen for kontakt samtidig som personlige grenser respekteres.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00630",
+      "expression": "Å være på bølgelengde",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve at kommunikasjon eller forståelse fungerer godt.",
+      "critical_analysis": "Enighet i én situasjon betyr ikke nødvendigvis sammenfallende behov eller verdier.",
+      "cultural_hypothesis": "Vi bruker signalbilder om gjensidig forståelse.",
+      "alternative": "Beskriv hva personene faktisk forstår eller deler.",
+      "variants": [
+        "være på bølgelengde",
+        "er på bølgelengde",
+        "var på bølgelengde"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00631",
+      "expression": "Tillit må fortjenes",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "Tillit bør bygge på pålitelighet over tid.",
+      "critical_analysis": "Grunnleggende sosial tillit og tillit til særskilt ansvar kan ha ulike krav.",
+      "cultural_hypothesis": "Vi forstår tillit som noe som opparbeides.",
+      "alternative": "Tilpass graden av tillit til erfaring, ansvar og risiko.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00632",
+      "expression": "Tillit tar år å bygge og sekunder å rive ned",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Tillitsbrudd kan raskt svekke en relasjon som er utviklet over tid.",
+      "critical_analysis": "Tidsforløpet varierer med bruddets art, tidligere erfaring og mulighet for reparasjon.",
+      "cultural_hypothesis": "Vi fremstiller tillit som en sårbar konstruksjon.",
+      "alternative": "Vurder bruddets betydning og hva som eventuelt kan gjenopprette tillit.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00633",
+      "expression": "Å stole blindt på noen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha tillit uten nærmere kontroll eller forbehold.",
+      "critical_analysis": "Tillit kan være rimelig, men behovet for kontroll avhenger av ansvar og risiko.",
+      "cultural_hypothesis": "Vi fremstiller ukritisk tillit som fravær av syn.",
+      "alternative": "Tilpass tillit og verifisering til situasjonen.",
+      "variants": [
+        "stole blindt på noen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00634",
+      "expression": "Tillit er bra, kontroll er bedre",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Kontroll framheves som sikrere enn tillit.",
+      "critical_analysis": "Kontroll kan redusere risiko, men også koste ressurser og svekke autonomi.",
+      "cultural_hypothesis": "Vi uttrykker skepsis til uverifiserte forsikringer.",
+      "alternative": "Velg forholdsmessig kontroll etter risiko og ansvar.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00635",
+      "expression": "En gang utro, alltid utro",
+      "category": "munnhell",
+      "assessment": "misvisende",
+      "meaning": "Tidligere utroskap framstilles som garanti for framtidig utroskap.",
+      "critical_analysis": "Tidligere atferd kan være relevant, men fastslår ikke all framtidig atferd.",
+      "cultural_hypothesis": "Vi bruker kategoriske regler for å beskytte oss mot gjentatte tillitsbrudd.",
+      "alternative": "Vurder ansvar, mønstre og konkrete tegn på endring uten å kreve forsoning.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00636",
+      "expression": "Sjalusi er et tegn på kjærlighet",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "Sjalusi tolkes som bevis på romantisk hengivenhet.",
+      "critical_analysis": "Sjalusi kan ha flere årsaker og rettferdiggjør ikke kontroll eller grensebrudd.",
+      "cultural_hypothesis": "Vi kan forveksle emosjonell intensitet med omsorg.",
+      "alternative": "Vurder kjærlighet gjennom respekt, omsorg og tillit.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00637",
+      "expression": "Å være grønn av misunnelse",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve sterk misunnelse.",
+      "critical_analysis": "Misunnelse kan ikke fastslås sikkert ut fra en persons uttrykk eller uenighet alene.",
+      "cultural_hypothesis": "Vi bruker fargebilder om sterke følelser.",
+      "alternative": "Skill personens egen beskrivelse fra antakelser om motiv.",
+      "variants": [
+        "være grønn av misunnelse"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00638",
+      "expression": "Å svelge stoltheten",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Legge egen prestisje til side for å handle eller forsone seg.",
+      "critical_analysis": "Å gi etter kan være klokt, men bør ikke bety å oppgi legitim selvrespekt eller rettigheter.",
+      "cultural_hypothesis": "Vi beskriver selvregulering som å svelge noe.",
+      "alternative": "Vurder hva som kan innrømmes uten å gi avkall på egne grenser.",
+      "variants": [
+        "svelge stoltheten",
+        "svelger stoltheten",
+        "svelget stoltheten"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00639",
+      "expression": "Å gå med hodet hevet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bevare verdighet eller selvrespekt i en vanskelig situasjon.",
+      "critical_analysis": "Kroppsholdning eller synlig selvsikkerhet er ikke mål på menneskeverd.",
+      "cultural_hypothesis": "Vi forbinder oppreist kropp med verdighet.",
+      "alternative": "Beskriv hva det innebærer å handle med selvrespekt i situasjonen.",
+      "variants": [
+        "gå med hodet hevet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00640",
+      "expression": "Å miste ansikt",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve tap av sosial anseelse eller prestisje.",
+      "critical_analysis": "Andres oppfatning er ikke identisk med personlig verdi eller saklig riktighet.",
+      "cultural_hypothesis": "Vi fremstiller anseelse som en synlig del av identiteten.",
+      "alternative": "Skill omdømme, ansvar og faktisk menneskeverd.",
+      "variants": [
+        "miste ansikt",
+        "mister ansikt",
+        "mistet ansikt"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00641",
+      "expression": "Skam deg",
+      "category": "moral",
+      "assessment": "kontekstavhengig",
+      "meaning": "En person oppfordres til å skamme seg over noe.",
+      "critical_analysis": "Skam rettet mot hele personen kan overskygge en konkret vurdering av handling og ansvar.",
+      "cultural_hypothesis": "Vi kan bruke følelser til å håndheve normer.",
+      "alternative": "Beskriv hvilken handling som kritiseres og hvorfor.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00642",
+      "expression": "Å ha dårlig samvittighet",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Oppleve skyld eller moralsk ubehag.",
+      "critical_analysis": "Skyldfølelse viser ikke automatisk at man har gjort noe galt.",
+      "cultural_hypothesis": "Vi bruker samvittigheten som indre moralsk målestokk.",
+      "alternative": "Undersøk handlingen, ansvaret og om skyldfølelsen er begrunnet.",
+      "variants": [
+        "ha dårlig samvittighet",
+        "har dårlig samvittighet",
+        "hadde dårlig samvittighet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00643",
+      "expression": "Å ha god samvittighet",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Oppleve at man har handlet i samsvar med egne normer.",
+      "critical_analysis": "Fravær av skyldfølelse beviser ikke at handlingen var forsvarlig.",
+      "cultural_hypothesis": "Vi forbinder indre ro med moralsk rettferdighet.",
+      "alternative": "Vurder også konsekvenser og andres relevante perspektiver.",
+      "variants": [
+        "ha god samvittighet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00644",
+      "expression": "Å holde maska",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Skjule synlige følelsesreaksjoner eller bevare et rolig ytre.",
+      "critical_analysis": "Følelsesmessig tilbakeholdenhet kan være hensiktsmessig eller belastende avhengig av sammenhengen.",
+      "cultural_hypothesis": "Vi ser ansiktet som et sted der det indre kan skjules.",
+      "alternative": "Vurder om situasjonen krever tilbakeholdenhet eller rom for å uttrykke følelser.",
+      "variants": [
+        "holde maska"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00645",
+      "expression": "Å bite tennene sammen",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Holde ut ubehag eller vanskeligheter.",
+      "critical_analysis": "Utholdenhet er ikke alltid klokt; det kan være nødvendig å endre situasjonen eller be om hjelp.",
+      "cultural_hypothesis": "Vi uttrykker mestring gjennom kroppslig kontroll.",
+      "alternative": "Vurder hva som kan utholdes, endres eller avlastes.",
+      "variants": [
+        "bite tennene sammen",
+        "biter tennene sammen",
+        "bet tennene sammen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00646",
+      "expression": "Å få det ut av systemet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Uttrykke en følelse eller bearbeide noe som opptar en.",
+      "critical_analysis": "Følelser fungerer ikke nødvendigvis som et lager som tømmes ved utløp.",
+      "cultural_hypothesis": "Vi bruker mekaniske bilder om følelsesmessig bearbeiding.",
+      "alternative": "Undersøk hvilken form for uttrykk eller refleksjon som hjelper i situasjonen.",
+      "variants": [
+        "få det ut av systemet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00647",
+      "expression": "Å legge lokk på følelsene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Holde følelsene tilbake eller unngå å uttrykke dem.",
+      "critical_analysis": "Midlertidig regulering er ikke det samme som vedvarende undertrykking.",
+      "cultural_hypothesis": "Vi framstiller følelser som trykk i en beholder.",
+      "alternative": "Skill bevisst regulering fra uønsket eller langvarig tilbakeholdenhet.",
+      "variants": [
+        "legge lokk på følelsene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00648",
+      "expression": "Å ha en klump i halsen",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve en kroppslig fornemmelse knyttet til sterke følelser.",
+      "critical_analysis": "Fornemmelsen sier ikke entydig hvilken følelse eller årsak som ligger bak.",
+      "cultural_hypothesis": "Vi gir kroppslige erfaringer språklig form.",
+      "alternative": "Beskriv opplevelsen og den aktuelle sammenhengen.",
+      "variants": [
+        "ha en klump i halsen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00649",
+      "expression": "Å ha sommerfugler i magen",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve spenning eller nervøs forventning.",
+      "critical_analysis": "Kroppslig aktivering kan være knyttet til både glede, frykt og usikkerhet.",
+      "cultural_hypothesis": "Vi bruker lette bevegelser som bilde på forventning.",
+      "alternative": "Beskriv hva man forventer og hvordan det oppleves.",
+      "variants": [
+        "ha sommerfugler i magen",
+        "har sommerfugler i magen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00650",
+      "expression": "Å få en stein fra hjertet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve lettelse når en bekymring avtar.",
+      "critical_analysis": "Lettelse kan oppstå før problemet er løst og er ikke bevis på at faren er borte.",
+      "cultural_hypothesis": "Vi beskriver bekymring som fysisk tyngde.",
+      "alternative": "Skill den opplevde lettelsen fra det som faktisk har endret seg.",
+      "variants": [
+        "få en stein fra hjertet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
     }
   ]
 }
