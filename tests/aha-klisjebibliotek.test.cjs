@@ -23,3 +23,20 @@ for(const [sentence,span,polarity] of [
   assert.equal(hits[0].context,sentence);
   assert.ok(boat.sources.some(s=>s.supports==="usage"&&s.polarity===polarity&&s.verification==="verified"));
 }
+
+const responsibility=entries.find(e=>e.id==="kl-00103");
+assert.equal(responsibility.assessment,"kontekstavhengig");
+assert.equal(responsibility.status,"utkast");
+assert.equal(responsibility.origin,null);
+assert.equal(responsibility.sources.filter(s=>s.supports==="meaning"&&s.verification==="verified").length,1);
+assert.equal(responsibility.sources.filter(s=>s.supports==="usage"&&s.verification==="verified").length,2);
+for(const [sentence,span] of [
+  ["Vi må ta ansvar i krevende tider.","Vi må ta ansvar"],
+  ["Målet forutsetter at alle land må ta ansvar.","alle land må ta ansvar"],
+]){
+  const hits=match(sentence).filter(h=>h.entry_id===responsibility.id);
+  assert.equal(hits.length,1);
+  assert.equal(hits[0].text,span);
+  assert.equal(hits[0].context,sentence);
+}
+assert.equal(match("Vi må. Ta ansvar.").filter(h=>h.entry_id===responsibility.id).length,0);
