@@ -10,12 +10,31 @@ const size=12;
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
 function button(text,action){const b=node("button",text);b.type="button";b.addEventListener("click",action);return b;}
 function section(parent,title,text){if(!text)return;const div=node("section","");div.className="kl-detail-section";div.append(node("h3",title),node("p",text));parent.append(div);}
+function sources(parent,records){
+  if(!records.length){section(parent,"Kildegrunnlag","Ingen kilde dokumentert ennå.");return;}
+  const box=node("section",""),list=node("ul","");
+  box.className="kl-detail-section";
+  box.append(node("h3","Kildegrunnlag"),list);
+  for(const source of records){
+    const name=source.title||"Kilde uten tittel";
+    let url;
+    try{const candidate=new URL(source.url);if(candidate.protocol==="https:"&&!candidate.username&&!candidate.password)url=candidate;}catch{}
+    const item=node("li",""),title=node(url?"a":"span",name);
+    if(url){title.href=url.href;title.target="_blank";title.rel="noopener noreferrer";}
+    const status=source.verification==="verified"?"Kilde kontrollert":"Må etterkontrolleres";
+    const scope={meaning:"Betydning",usage:"Brukseksempel","meaning, origin":"Betydning og opprinnelse"}[source.supports];
+    item.append(title,node("span"," · "+[scope,status].filter(Boolean).join(" · ")));
+    if(source.evidence_note)item.append(node("p",source.evidence_note));
+    list.append(item);
+  }
+  parent.append(box);
+}
 function view(catcher){$("kl-library").hidden=catcher;$("kl-catcher").hidden=!catcher;$("kl-tab-library").setAttribute("aria-pressed",String(!catcher));$("kl-tab-catcher").setAttribute("aria-pressed",String(catcher));}
 function detail(id){const e=byId.get(id);if(!e)return;selected=id;const target=$("kl-detail");target.replaceChildren(node("h2",e.expression),node("p",e.category+" · "+e.assessment+" · "+e.status));
 section(target,"Betydning",e.meaning);section(target,"Kritisk analyse",e.critical_analysis);section(target,"Kulturhypotese – tolkning",e.cultural_hypothesis);section(target,"Mer presis formulering",e.alternative);section(target,"Opprinnelse (må kildekontrolleres)",e.origin);section(target,"Varianter",(e.variants||[]).join("; "));
 for(let i=0;i<models.length;i++){const model=models[i];for(const m of model.mappings.filter(x=>x.entry_id===id)){const type=m.possible_function||m.test_type;section(target,labels[i]+" · "+type,model.types[type]);}}
 for(const r of api.related(id,relations)){const other=byId.get(r.entry_ids.find(x=>x!==id));if(!other)continue;section(target,"Relasjon · "+r.theme,r.analysis+" "+r.context_question);target.append(button(other.expression,()=>openEntry(other.id)));}
-section(target,"Kildegrunnlag",e.sources.length?e.sources.map(s=>s.title+" – "+s.url+" (må etterkontrolleres)").join("\n"):"Ingen kilde dokumentert ennå.");
+sources(target,e.sources);
 for(const b of $("kl-results").querySelectorAll("button"))b.setAttribute("aria-current",String(b.dataset.entryId===id));}
 function list(){const rows=api.search(entries,$("kl-query").value,$("kl-category").value,$("kl-assessment").value);page=Math.max(0,Math.min(page,Math.ceil(rows.length/size)-1));$("kl-count").textContent=rows.length+" treff";$("kl-page").textContent=rows.length?"Side "+(page+1)+" av "+Math.ceil(rows.length/size):"Ingen treff";$("kl-prev").disabled=page===0;$("kl-next").disabled=(page+1)*size>=rows.length;$("kl-results").replaceChildren();for(const e of rows.slice(page*size,(page+1)*size)){const b=button(e.expression,()=>{detail(e.id);if(window.matchMedia("(max-width: 700px)").matches){$("kl-detail").scrollIntoView({block:"start"});}});b.className="kl-result";b.dataset.entryId=e.id;b.setAttribute("aria-current",String(e.id===selected));$("kl-results").append(b);}if(!rows.some(e=>e.id===selected)){selected=null;$("kl-detail").replaceChildren(node("p",rows.length?"Velg et uttrykk.":"Ingen uttrykk matcher filtrene."));}}
 function openEntry(id){view(false);$("kl-query").value="";$("kl-category").value="";$("kl-assessment").value="";page=Math.floor(entries.findIndex(e=>e.id===id)/size);list();detail(id);}
