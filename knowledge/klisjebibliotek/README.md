@@ -37,3 +37,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Relasjonsregister
 
 `relations.nb.json` inneholder redaksjonelle analyser av forhold mellom uttrykk, referert med stabile kl-ID-er. Relasjonstypene skiller motstridende råd, motstridende forventning og kontekstuell spenning. En kobling er ikke bevis på en formell logisk selvmotsigelse. Hver relasjon har et kontekstspørsmål som kan brukes i Klisjéfangeriet, innsiktsmotoren og Skrivekunstakademiet. Relasjoner er utkast og skal ha to ulike, eksisterende ID-er; uordnede ID-par skal være unike. Kildebelagt språkbetydning må holdes atskilt fra redaksjonell relasjonsanalyse.
+
+## Språklige maktmekanismer
+
+`mechanisms.nb.json` beskriver 16 mulige retoriske funksjoner og kobler dem til 50 uttrykk med stabile kl-ID-er. Funksjonen er en kontekstavhengig analysehypotese, ikke en diagnose, motivtilskrivning eller karakterdom. AHA skal undersøke hva ytringen gjør i sammenhengen, inkludert legitim alternativ bruk, og ikke automatisk konkludere med manipulasjon. Oppføringene har utkaststatus. Samtlige koblinger skal referere til gyldige uttrykk og definerte funksjonstyper. Språklig etableringsgrad og faglige kilder må kontrolleres før publisering som kvalitetssikret kunnskap.
