@@ -43,3 +43,25 @@ test("Klisjébibliotek: synlig feil ved manglende register",async({page})=>{
   await page.locator("#kl-tab-catcher").click();
   await expect(page.locator("#kl-analyze")).toBeDisabled();
 });
+
+test("Klisjébibliotek: kilder har riktig status og er lesbare",async({page})=>{
+  await page.route("**/knowledge/klisjebibliotek/nb.json",async route=>{
+    const response=await route.fetch();
+    const record=await response.json();
+    record.entries.find(e=>e.id==="kl-00079").sources.push({
+      title:"Ubekreftet testkilde",url:"urn:test:pending",verification:"pending"
+    });
+    await route.fulfill({response,json:record});
+  });
+  await page.goto("/klisjebibliotek.html");
+  await expect(page.locator("#kl-status")).toContainText(/\d+ uttrykk/);
+  await page.locator("#kl-query").fill("vi er alle i samme båt");
+  await page.locator("#kl-results").getByRole("button",{name:"Vi er alle i samme båt",exact:true}).click();
+  const detail=page.locator("#kl-detail");
+  await expect(detail).toContainText("utkast");
+  await expect(detail.getByRole("link",{name:"Bokmålsordboka – i samme båt"})).toHaveAttribute("href","https://ordbokene.no/bm/101302");
+  await expect(detail.getByRole("listitem").filter({hasText:"Kilde kontrollert"})).toHaveCount(4);
+  await expect(detail.getByRole("listitem").filter({hasText:"Brukseksempel"})).toHaveCount(2);
+  await expect(detail.getByRole("listitem").filter({hasText:"Ubekreftet testkilde"})).toContainText("Må etterkontrolleres");
+  await expect(detail.getByRole("link",{name:"Ubekreftet testkilde"})).toHaveCount(0);
+});

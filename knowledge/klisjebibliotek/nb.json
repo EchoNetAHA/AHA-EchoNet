@@ -1145,9 +1145,49 @@
       "critical_analysis": "Felles risiko kan ramme mennesker svært ulikt.",
       "cultural_hypothesis": "Vi søker solidaritet.",
       "alternative": "Beskriv både felles utfordringer og ulike konsekvenser.",
-      "variants": [],
+      "variants": [
+        "vi sitter i samme båt",
+        "man er ikke i samme båt"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – i samme båt",
+          "url": "https://ordbokene.no/bm/101302",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Uttrykket viser til at man befinner seg i samme situasjon, ofte en utrygg en."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – være/sitte i samme båt",
+          "url": "https://naob.no/ordbok/b%C3%A5t",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget dokumenterer felles situasjon eller interesse. Det daterer ikke uttrykkets opprinnelse."
+        },
+        {
+          "title": "Stortinget – debatt om institusjonsbarnevernet, sak 3",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2024-2025/refs-202425-11-21/?m=3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Mona Nilsen bruker den bekreftende formen for å uttrykke felles bekymring og utålmodighet.",
+          "published_at": "2024-11-21",
+          "polarity": "affirmative"
+        },
+        {
+          "title": "Stortinget – åpen kontrollhøring om koronapandemien, s. 18",
+          "url": "https://www.stortinget.no/globalassets/pdf/referater/stortinget/2020-2021/refh-202425-12-02.pdf#page=18",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NIM bruker formen med negasjon i et resonnement om at generelle regler kan ramme sårbare grupper ulikt.",
+          "published_at": "2024-12-02",
+          "polarity": "negated"
+        }
+      ],
       "status": "utkast"
     },
     {
