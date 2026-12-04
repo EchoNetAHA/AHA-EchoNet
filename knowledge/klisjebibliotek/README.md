@@ -57,3 +57,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Kulturprøven
 
 `culture-tests.nb.json` inneholder åtte redaksjonelle kontrollspørsmål med 50 koblinger om nasjonale selvbilder, institusjonelle fortellinger, normer og tilhørighet, kollektive generaliseringer, naturalisering, tradisjon og endring, historiefortelling og arbeid/status. Skill symbolsk identitet, normativ vurdering og etterprøvbar påstand. Kulturhypoteser er mulige fortolkninger, ikke dokumenterte årsaksforklaringer eller vurderinger av enkeltpersoner. Undersøk variasjon innad i grupper, historisk kontekst og relevante kilder. Treff er ikke bevis på fordommer. Registeret kan brukes i Skrivekunstakademiet og Paradisavisas språkseksjon etter faglig gjennomgang. Dataene er utkast, ikke aktiv analysefunksjon.
+
+## Logikkprøven
+
+`logic-tests.nb.json` definerer elleve kontrollspørsmål om årsak, eskalering, bevisbyrde, generalisering, usikkerhet, autoritet, premisser, alternativer, begrepsskiller, norm/fakta og paradokser. 50 uttrykk er koblet til spørsmålene. Et treff er ikke tilstrekkelig til å påvise en tankefeil. Rekonstruer hele argumentet i kontekst, og skill gyldighet fra premissenes sannhet og rimelighet. Paradokser kan være tilsynelatende. Ikke behandle faglig etablerte begreper eller filosofiske argumenter som tomme klisjeer uten kontekst. Dataene er redaksjonelle utkast, ikke en aktiv analysefunksjon.
