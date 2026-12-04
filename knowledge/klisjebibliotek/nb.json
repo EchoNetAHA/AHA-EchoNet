@@ -7498,10 +7498,22 @@
       "cultural_hypothesis": "Vi fremstiller belastning som vekt.",
       "alternative": "Angi den ekstra belastningen og om den kan reduseres.",
       "variants": [
-        "legge stein til byrden"
+        "legge stein til byrden",
+        "legge sten til byrden",
+        "legger stein til byrden",
+        "la stein til byrden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – byrde",
+          "url": "https://naob.no/ordbok/byrden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB registrerer sten som oppslagsform og dokumenterer også stein. Belegg fra 2010 og 2017 dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7509,15 +7521,26 @@
       "expression": "Å slå i bordet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Markere et krav eller en innvending kraftig.",
-      "critical_analysis": "Styrken i markeringen erstatter ikke begrunnelse eller legitim myndighet.",
+      "meaning": "Markere et krav kraftig eller, i konstruksjonen slå i bordet med noe, legge fram et sterkt argument.",
+      "critical_analysis": "Styrken i markeringen erstatter ikke begrunnelse eller legitim myndighet. I den andre betydningen må argumentets dokumentasjon og relevans vurderes uavhengig av hvor kraftfullt det framføres.",
       "cultural_hypothesis": "Vi knytter tydelighet til fysisk kraft.",
       "alternative": "Formuler kravet og begrunnelsen uten unødvendig trussel.",
       "variants": [
-        "slå i bordet"
+        "slå i bordet",
+        "slår i bordet",
+        "slo i bordet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bord",
+          "url": "https://naob.no/ordbok/adlydt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB skiller mellom å markere autoritet og å slå i bordet med et sterkt argument. Belegg fra Ibsen-utgave 1873 for den første bruken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7530,10 +7553,24 @@
       "cultural_hypothesis": "Vi forbinder eskalering med brann.",
       "alternative": "Vurder både konfliktvirkning og ytringens saklige verdi.",
       "variants": [
-        "helle bensin på bålet"
+        "helle bensin på bålet",
+        "kaste bensin på bålet",
+        "kaster bensin på bålet",
+        "kastet bensin på bålet",
+        "heller bensin på bålet",
+        "helte bensin på bålet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bål",
+          "url": "https://naob.no/ordbok/b%C3%A5let",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer helle og kaste som verbvarianter om forsterkning av en virkning eller eskalering, med belegg fra 1991, 2010 og 2015."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7546,10 +7583,22 @@
       "cultural_hypothesis": "Vi fremstiller kollektive reaksjoner som naturfare.",
       "alternative": "Identifiser interessene, reaksjonene og hvordan saken kan undersøkes forsvarlig.",
       "variants": [
-        "stikke hånden i et vepsebol"
+        "stikke hånden i et vepsebol",
+        "stikker hånden i et vepsebol",
+        "stakk hånden i et vepsebol",
+        "stukket hånden inn i et vepsebol"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vepsebol",
+          "url": "https://naob.no/ordbok/vepsebol",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB knytter idiomet til kritikk som kan fremkalle kraftige motreaksjoner, med belegg fra 1914, 1933 og 2009."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7582,14 +7631,33 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Skille verdifullt fra mindre verdifullt materiale.",
-      "critical_analysis": "Sortering krever begrunnede kriterier og må ikke gjøre mennesker til verdiløse kategorier.",
+      "critical_analysis": "Sortering krever begrunnede kriterier og må ikke gjøre mennesker til verdiløse kategorier. Når uttrykket brukes om personer, bør faglig utvelgelse skilles fra en generell dom over menneskeverd.",
       "cultural_hypothesis": "Vi bruker jordbruk som bilde på kvalitetsvurdering.",
       "alternative": "Angi hva som vurderes og etter hvilke kriterier.",
       "variants": [
-        "skille klinten fra hveten"
+        "skille klinten fra hveten",
+        "skiller klinten fra hveten",
+        "skilte klinten fra hveten"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bildet har en bibelspråklig parallell i Matt 13,25, der eldre oversettelser bruker klinte blant hveten. NAOB skiller denne bruken fra det botaniske plantenavnet klinte. Første bruk av selve idiomet er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hvete",
+          "url": "https://naob.no/ordbok/hveten",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer sortering av mer og mindre verdifullt med belegg fra 1922, 2004 og 2012. Datering av belegg er ikke opprinnelsesår."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – klinte",
+          "url": "https://naob.no/ordbok/klinte",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Skiller botanisk klinte (Agrostemma githago) fra bibelspråkets svimling, og viser til eldre oversettelse av Matt 13,25; nyere oversettelse bruker ugress. Dokumenterer billedbakgrunn, ikke første bruk av idiomet."
+        }
+      ],
       "status": "utkast"
     },
     {
