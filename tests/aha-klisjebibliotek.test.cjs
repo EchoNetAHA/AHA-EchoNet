@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),data=n=>JSON.parse(read("knowledge/klisjebibliotek/"+n+".json"));
+const sandbox={};vm.createContext(sandbox);vm.runInContext(read("js/ahaModuleApi.js"),sandbox);vm.runInContext(read("js/ahaKlisjebibliotek.js"),sandbox);
+const api=sandbox.AHAModuleApi.get("knowledge.klisjebibliotek",{version:1,required:true}),entries=data("nb").entries,ids=new Set(entries.map(e=>e.id));
+assert.ok(entries.length>=500);assert.equal(ids.size,entries.length);assert.equal(new Set(entries.map(e=>e.expression.normalize("NFC").trim().toLowerCase())).size,entries.length);
+const relations=data("relations.nb").relations;for(const r of relations)assert.ok(r.entry_ids.length===2&&r.entry_ids.every(id=>ids.has(id))&&r.entry_ids[0]!==r.entry_ids[1]);
+for(const name of ["mechanisms.nb","depth-tests.nb","clarity-tests.nb","media-tests.nb","culture-tests.nb","logic-tests.nb"]){const m=data(name);for(const x of m.mappings)assert.ok(ids.has(x.entry_id)&&Object.hasOwn(m.types,x.possible_function||x.test_type));}
+assert.ok(api.search(entries,"INGEN RØYK").some(e=>e.id==="kl-00004"));assert.ok(api.search(entries,"","medier").every(e=>e.category==="medier"));
+const match=api.createMatcher(entries),s="Jeg sa: INGEN RØYK, uten ild! Ingen røyk uten ild.";const hits=match(s).filter(h=>h.entry_id==="kl-00004");assert.equal(hits.length,2);for(const h of hits)assert.equal(h.text,s.slice(h.start,h.end));assert.equal(match("ingen røyk. uten ild").filter(h=>h.entry_id==="kl-00004").length,0);assert.equal(match("xingen røyk uten ild").filter(h=>h.entry_id==="kl-00004").length,0);
+const alt=api.createMatcher([{id:"test",expression:"gå på tur",variants:["gå ein tur"]}]);assert.equal(alt("GÅ EIN TUR!").length,1);assert.ok(api.related("kl-00151",relations).length);
+assert.match(read("search.html"),/href="klisjebibliotek.html"/);assert.match(read("klisjebibliotek.html"),/ahaKlisjebibliotekPage\.js/);console.log("Klisjébibliotek: data, API, søk, treff og relasjoner OK");
