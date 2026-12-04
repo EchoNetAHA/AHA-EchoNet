@@ -130,6 +130,33 @@ function hasCitedSupportAnchor(candidate) {
     && evidenceAnchorTokens(item.quote).some((word) => claim.has(word)));
 }
 
+// Resolve each quote using exact, unambiguous membership in the original inputs.
+function resolvePairedEvidence(synthesis, sourcePair) {
+  const errors = [];
+  const evidenceSources = synthesis.candidates.map((candidate, index) => {
+    const sourcesWithSupport = new Set();
+    const claim = new Set(evidenceAnchorTokens(candidate.insight));
+    const sources = candidate.evidence.map((item, evidenceIndex) => {
+      const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
+      if (matches.length !== 1) {
+        const reason = matches.length ? "paired_quote_ambiguous" : "paired_quote_not_in_single_source";
+        errors.push(`candidate:${index}:evidence:${evidenceIndex}:${reason}`);
+        return null;
+      }
+      const [source] = matches;
+      if (item.role === "supports" && evidenceAnchorTokens(item.quote).some(word => claim.has(word))) {
+        sourcesWithSupport.add(source);
+      }
+      return source;
+    });
+    for (const source of ["note", "article"]) {
+      if (!sourcesWithSupport.has(source)) errors.push(`candidate:${index}:paired_support_missing:${source}`);
+    }
+    return sources;
+  });
+  return { errors, evidenceSources };
+}
+
 function validateStabilitySynthesis(synthesis, sourceText) {
   const source = String(sourceText || "");
   const errors = [];
@@ -223,6 +250,9 @@ function retryInstruction(validationErrors = []) {
       "Use neutral relation verbs such as 'er', 'har', 'består av', 'opptrer sammen med' or 'er forbundet med' only where they add precision. Do not reuse the rejected sentence or a boilerplate frame, do not use a causal synonym, and do not change causal_status away from not_causal."
     );
   }
+  if (errors.some(error => /:paired_(?:quote|support)_/.test(error))) {
+    instructions.push("NOTAT OG ARTIKKEL: Each claim needs a relevant supports quote unique to each respective source. Pick longer quotes if they occur in both. Return zero candidates instead of guessing.");
+  }
   if (hasValidationCode(errors, "source_support_semantically_disconnected")) {
     instructions.push(
       "MANDATORY SUPPORT CORRECTION: Exact quotes must DIRECTLY SUPPORT the insight, and the insight must name a precise source-grounded concept from its supporting evidence.",
@@ -294,6 +324,7 @@ export {
   EVIDENCE_COVERAGE_RULES,
   applyStabilityRequestPolicy,
   validateStabilitySynthesis,
+  resolvePairedEvidence,
   hasValidationCode,
   removeRelationHints,
   retryInstruction,

@@ -199,8 +199,8 @@ function validateSourceText(sourceText) {
   return source;
 }
 
-function validateSemanticContext(input, sourceText) {
-  const source = String(sourceText || "");
+function validateSemanticContext(input, sourceText, sourcePair) {
+  const sourceTexts = sourcePair ? [sourcePair.note, sourcePair.article] : [String(sourceText || "")];
   const context = safeObject(input);
   if (!context) throw new TypeError("insight_synthesis_semantic_context_required");
   if (containsForbiddenKeys(context)) throw new TypeError("insight_synthesis_semantic_context_forbidden_data");
@@ -231,7 +231,7 @@ function validateSemanticContext(input, sourceText) {
   });
   claims.forEach((item, index) => {
     exactKeys(item, ["text"], `semantic_claim:${index}`, errors);
-    if (validateText(item?.text, `semantic_claim:${index}:text`, errors, 800) && !source.includes(item.text)) {
+    if (validateText(item?.text, `semantic_claim:${index}:text`, errors, 800) && !sourceTexts.some(text => text.includes(item.text))) {
       errors.push(`semantic_claim:${index}:not_exact_source`);
     }
   });
@@ -284,9 +284,9 @@ function buildSynthesisInstruction() {
   ].join("\n");
 }
 
-function buildSynthesisResponsesRequest({ model, sourceText, semanticContext, context = {} } = {}) {
+function buildSynthesisResponsesRequest({ model, sourceText, semanticContext, context = {}, sourcePair } = {}) {
   const source = validateSourceText(sourceText);
-  const semantic = validateSemanticContext(semanticContext, source);
+  const semantic = validateSemanticContext(semanticContext, source, sourcePair);
   const requestContext = safeObject(context);
   if (!requestContext) throw new TypeError("insight_synthesis_context_must_be_object");
   if (containsForbiddenKeys(requestContext)) throw new TypeError("insight_synthesis_context_forbidden_data");
@@ -298,11 +298,16 @@ function buildSynthesisResponsesRequest({ model, sourceText, semanticContext, co
     responseSchema.properties.candidates.minItems = requirements.minimum_candidate_count;
   }
 
+  const baseInstruction = buildSynthesisInstruction();
+  const instruction = sourcePair
+    ? baseInstruction.replaceAll("SOURCE_TEXT", "source_pair") + "\nNOTAT OG ARTIKKEL er separate kilder i source_pair. Bruk ett unikt, ordrett og faglig relevant supports-sitat fra hver kilde i hver kandidat. Ikke bruk de to kildene til å bekrefte årsak bare fordi de omtaler relaterte forhold. Returner null kandidater hvis du ikke kan koble kildene på en faglig meningsfull måte."
+    : baseInstruction;
+  const sourceInput = sourcePair ? { source_pair: sourcePair } : { source_text: source };
   return {
     model: modelName,
     input: [
-      { role: "system", content: buildSynthesisInstruction() },
-      { role: "user", content: JSON.stringify({ contract: SYNTHESIS_CONTRACT, source_text: source, semantic_context: semantic, context: requestContext }) }
+      { role: "system", content: instruction },
+      { role: "user", content: JSON.stringify({ contract: SYNTHESIS_CONTRACT, ...sourceInput, semantic_context: semantic, context: requestContext }) }
     ],
     text: {
       format: {
