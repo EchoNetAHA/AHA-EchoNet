@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Redaksjonelle kontrollspørsmål om mediespråk. Treff er ikke bevis på feil, partiskhet eller manipulasjon. Vurder dokumentasjon og kontekst. Ikke omskriv sitater som om de var journalistens egne ord, og ikke tilskriv følelser eller motiver uten grunnlag.",
+  "types": {
+    "omfang": "Hvilken gruppe, geografisk utbredelse, rekkevidde eller representativitet er faktisk dokumentert?",
+    "følelser": "Er følelsen uttrykt av personen selv, observert eller tillagt av journalisten?",
+    "konflikt": "Hva er den konkrete uenigheten, og står konfliktmetaforen i forhold til hendelsen?",
+    "ansvar": "Hva er erkjent, besvart eller ikke besvart, og hvilke slutninger om ansvar kan belegges?",
+    "tid": "Hva er faktisk nytt, hva var kjent før, og hva kan sies om varigheten?",
+    "kilde": "Er opplysningen en påstand, et dokumentert funn eller en tolkning, og hva støtter kilden?",
+    "usikkerhet": "Er utfallet observert, forventet eller bare mulig, og hvilke vilkår og sannsynligheter er kjent?",
+    "tall": "Hva er måleenhet, startverdi, sluttverdi, periode, sammenligningsgrunnlag og metode?",
+    "fortelling": "Hva viser enkelthistorien, og hvilke generaliseringer kan den ikke underbygge?"
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00351",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00352",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00353",
+      "test_type": "følelser",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00354",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00355",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00356",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00357",
+      "test_type": "følelser",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00358",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00359",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00360",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00361",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00362",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00363",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00364",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00365",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00366",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00367",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00368",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00369",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00370",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00371",
+      "test_type": "følelser",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00372",
+      "test_type": "følelser",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00373",
+      "test_type": "følelser",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00374",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00375",
+      "test_type": "omfang",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00376",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00377",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00378",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00379",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00380",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00381",
+      "test_type": "tid",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00382",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00383",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00384",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00385",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00386",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00387",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00388",
+      "test_type": "tall",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00389",
+      "test_type": "tall",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00390",
+      "test_type": "tall",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00391",
+      "test_type": "tall",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00392",
+      "test_type": "tall",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00393",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00394",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00395",
+      "test_type": "kilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00396",
+      "test_type": "ansvar",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00397",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00398",
+      "test_type": "konflikt",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00399",
+      "test_type": "fortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00400",
+      "test_type": "fortelling",
+      "status": "utkast"
+    }
+  ]
+}
