@@ -10144,6 +10144,792 @@
       "origin": null,
       "sources": [],
       "status": "utkast"
+    },
+    {
+      "id": "kl-00701",
+      "expression": "Repetisjon er kunnskapens mor",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Gjentakelse bidrar til å huske.",
+      "critical_analysis": "Gjentakelse alene sikrer ikke forståelse.",
+      "cultural_hypothesis": "Vi knytter læring til øvelse.",
+      "alternative": "Prøv både gjenhenting og anvendelse.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00702",
+      "expression": "Å begynne med blanke ark",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Starte på nytt.",
+      "critical_analysis": "Tidligere erfaring og rammevilkår forsvinner ikke.",
+      "cultural_hypothesis": "Vi ser nye muligheter som en ren skriveflate.",
+      "alternative": "Avklar hva som kan endres og hva som videreføres.",
+      "variants": [
+        "begynne med blanke ark"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00703",
+      "expression": "Å terpe på noe",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Øve gjentatte ganger.",
+      "critical_analysis": "Øving uten korrigering kan befeste feil.",
+      "cultural_hypothesis": "Vi forbinder mestring med gjentakelse.",
+      "alternative": "Tilpass øvingen til konkrete feil.",
+      "variants": [
+        "terpe på noe"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00704",
+      "expression": "Lære av sine feil",
+      "category": "livsvisdom",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke feil som grunnlag for forbedring.",
+      "critical_analysis": "Feil skaper ikke automatisk læring.",
+      "cultural_hypothesis": "Vi gir tilbakeslag mening gjennom forbedring.",
+      "alternative": "Undersøk årsaken og prøv en ny handling.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00705",
+      "expression": "Learning by doing",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Lære gjennom praktisk arbeid.",
+      "critical_analysis": "Praksis kan kreve teori og veiledning.",
+      "cultural_hypothesis": "Vi verdsetter direkte erfaring.",
+      "alternative": "Kombiner praksis, forklaring og evaluering.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00706",
+      "expression": "Learning the hard way",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Lære gjennom krevende erfaringer.",
+      "critical_analysis": "Unødvendig skade er ikke et pedagogisk krav.",
+      "cultural_hypothesis": "Vi gir motgang pedagogisk betydning.",
+      "alternative": "Undersøk erfaringen uten å romantisere tap.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00707",
+      "expression": "Erfaring er den beste læremester",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Egen erfaring fremheves som kunnskapskilde.",
+      "critical_analysis": "Erfaring kan være begrenset eller feiltolket.",
+      "cultural_hypothesis": "Vi gir levd erfaring høy troverdighet.",
+      "alternative": "Sammenhold erfaring med andre kilder.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00708",
+      "expression": "Livet er en skole",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Livshendelser kan gi lærdom.",
+      "critical_analysis": "Ikke alle hendelser har et pedagogisk formål.",
+      "cultural_hypothesis": "Vi tolker erfaring som undervisning.",
+      "alternative": "Beskriv eventuell læring uten å tillegge hendelsen en hensikt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00709",
+      "expression": "Boklig lærdom",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Kunnskap tilegnet gjennom studier.",
+      "critical_analysis": "Teori er ikke nødvendigvis mindre verdifull enn praksis.",
+      "cultural_hypothesis": "Vi skiller skolekunnskap fra erfaring.",
+      "alternative": "Vurder hvilken teori og praksis oppgaven krever.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00710",
+      "expression": "Livets harde skole",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Krevende erfaringer som uformell utdanning.",
+      "critical_analysis": "Motgang garanterer ikke innsikt.",
+      "cultural_hypothesis": "Vi gir erfaring status gjennom vanskeligheter.",
+      "alternative": "Beskriv ferdighetene erfaringen faktisk har utviklet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00711",
+      "expression": "Å ha mange jern i ilden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Arbeide med flere oppgaver samtidig.",
+      "critical_analysis": "Aktivitet på mange områder viser ikke nødvendigvis dyktighet eller fremgang.",
+      "cultural_hypothesis": "Vi knytter bred innsats til produktivitet.",
+      "alternative": "Undersøk resultater og kapasitet på hvert område.",
+      "variants": [
+        "ha mange jern i ilden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00712",
+      "expression": "Å lese mellom linjene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Tolke indirekte mening.",
+      "critical_analysis": "En mulig undertekst beviser ikke avsenderens hensikt.",
+      "cultural_hypothesis": "Vi ser språket som mer enn eksplisitte ord.",
+      "alternative": "Skill tekstlige holdepunkter fra tolkning.",
+      "variants": [
+        "lese mellom linjene",
+        "leser mellom linjene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00713",
+      "expression": "Å lese som fanden leser Bibelen",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Tolke selektivt til støtte for eget syn.",
+      "critical_analysis": "Uenighet om tolkning er ikke bevis på uredelighet.",
+      "cultural_hypothesis": "Vi bruker religiøse bilder om selektiv lesning.",
+      "alternative": "Prøv tolkningen mot tekstens sammenheng.",
+      "variants": [
+        "lese som fanden leser Bibelen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00714",
+      "expression": "Å pugge utenat",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Lære stoff slik at det kan gjengis.",
+      "critical_analysis": "Gjengivelse viser ikke alene forståelse.",
+      "cultural_hypothesis": "Vi skiller hukommelse fra tenkning.",
+      "alternative": "Prøv gjenkalling, forklaring og anvendelse.",
+      "variants": [
+        "pugge utenat"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00715",
+      "expression": "Å ha det på tunga",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Være nær ved å huske et ord.",
+      "critical_analysis": "Følelse av å vite er ikke verifisert kunnskap.",
+      "cultural_hypothesis": "Vi beskriver hukommelse som nærhet til tale.",
+      "alternative": "Gi tid til gjenhenting eller undersøk svaret.",
+      "variants": [
+        "ha det på tunga"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00716",
+      "expression": "Å huske som en elefant",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha svært god hukommelse.",
+      "critical_analysis": "Hukommelse varierer med oppgaven.",
+      "cultural_hypothesis": "Vi bruker dyrebilder om mentale evner.",
+      "alternative": "Beskriv hvilken informasjon som huskes pålitelig.",
+      "variants": [
+        "huske som en elefant"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00717",
+      "expression": "Å ha hukommelse som en gullfisk",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Beskrive noen som glemsk.",
+      "critical_analysis": "En glemt opplysning gir ikke grunnlag for en samlet evnevurdering.",
+      "cultural_hypothesis": "Vi bruker dyrebilder om glemsel.",
+      "alternative": "Beskriv konkret glemsel uten karakterdom.",
+      "variants": [
+        "ha hukommelse som en gullfisk"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00718",
+      "expression": "Å få noe inn med teskje",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Få noe forklart i små trinn.",
+      "critical_analysis": "Behov for tydelig forklaring er ikke bevis på lav intelligens.",
+      "cultural_hypothesis": "Vi fremstiller kunnskap som noe som mates inn.",
+      "alternative": "Tilpass forklaring og tempo til forkunnskaper.",
+      "variants": [
+        "få noe inn med teskje"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00719",
+      "expression": "Å ha noe i ryggmargen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Mestre en innøvd reaksjon.",
+      "critical_analysis": "Automatiserte vaner kan også være uhensiktsmessige.",
+      "cultural_hypothesis": "Vi gir erfaring en kroppslig plassering.",
+      "alternative": "Vurder når rutinen fungerer og når den må tilpasses.",
+      "variants": [
+        "ha noe i ryggmargen",
+        "har det i ryggmargen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00720",
+      "expression": "Inn det ene øret og ut det andre",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Informasjon oppfattes som raskt glemt.",
+      "critical_analysis": "Manglende gjenkalling kan ha flere årsaker.",
+      "cultural_hypothesis": "Vi ser kunnskap som noe som passerer gjennom kroppen.",
+      "alternative": "Undersøk hva som ble oppfattet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00721",
+      "expression": "Å bla i fasiten",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Søke et ferdig svar.",
+      "critical_analysis": "Ikke alle oppgaver har én fasit; et svar kan brukes til læring.",
+      "cultural_hypothesis": "Vi skiller selvstendig arbeid fra autoritative svar.",
+      "alternative": "Prøv egen forklaring og kontroller den.",
+      "variants": [
+        "bla i fasiten"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00722",
+      "expression": "Å knekke koden",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Finne en nøkkel til forståelse eller mestring.",
+      "critical_analysis": "Komplekse ferdigheter kan kreve flere innsikter.",
+      "cultural_hypothesis": "Vi ser forståelse som løsning av en gåte.",
+      "alternative": "Angi hvilke prinsipper som er forstått.",
+      "variants": [
+        "knekke koden",
+        "knekker koden",
+        "knekte koden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00723",
+      "expression": "Å se lyset",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve en ny forståelse eller overbevisning.",
+      "critical_analysis": "En følelse av klarhet garanterer ikke sannhet.",
+      "cultural_hypothesis": "Vi knytter erkjennelse til lys.",
+      "alternative": "Prøv forståelsen mot bevis og moteksempler.",
+      "variants": [
+        "se lyset"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00724",
+      "expression": "Å få en aha-opplevelse",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve en plutselig forståelse.",
+      "critical_analysis": "En opplevd innsikt må fortsatt undersøkes.",
+      "cultural_hypothesis": "Vi knytter forståelse til gjennombrudd.",
+      "alternative": "Formuler og prøv innsikten.",
+      "variants": [
+        "få en aha-opplevelse",
+        "fikk en aha-opplevelse"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00725",
+      "expression": "Å få opp øynene for noe",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppdage et tidligere oversett forhold.",
+      "critical_analysis": "Oppmerksomhet er ikke fullstendig forståelse.",
+      "cultural_hypothesis": "Vi gir erkjennelse et visuelt bilde.",
+      "alternative": "Beskriv oppdagelsen og det som fortsatt er ukjent.",
+      "variants": [
+        "få opp øynene for noe"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00726",
+      "expression": "Å ikke se skogen for bare trær",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Miste oversikten på grunn av enkeltdetaljer.",
+      "critical_analysis": "Detaljer og helhet er begge nødvendige for forståelse.",
+      "cultural_hypothesis": "Vi beskriver kunnskap gjennom perspektiv.",
+      "alternative": "Veksle mellom detaljer og sammenheng.",
+      "variants": [
+        "ikke se skogen for bare trær",
+        "Ser ikke skogen for bare trær"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00727",
+      "expression": "Å legge to og to sammen",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Trekke en nærliggende slutning.",
+      "critical_analysis": "En plausibel slutning er ikke nødvendigvis entydig.",
+      "cultural_hypothesis": "Vi bruker regning som bilde på logikk.",
+      "alternative": "Angi premisser og alternative forklaringer.",
+      "variants": [
+        "legge to og to sammen",
+        "legger to og to sammen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00728",
+      "expression": "Å trekke forhastede slutninger",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Konkludere før tilstrekkelig grunnlag finnes.",
+      "critical_analysis": "Raske beslutninger kan være nødvendige; sikkerheten må avpasses.",
+      "cultural_hypothesis": "Vi knytter god vurdering til tid.",
+      "alternative": "Skill hypotese fra begrunnet konklusjon.",
+      "variants": [
+        "trekke forhastede slutninger"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00729",
+      "expression": "Å hoppe over der gjerdet er lavest",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Velge enkleste fremgangsmåte.",
+      "critical_analysis": "Enkelhet kan være effektiv uten å svekke kvaliteten.",
+      "cultural_hypothesis": "Vi bruker barrierer som bilde på innsats.",
+      "alternative": "Vurder om metoden oppfyller kravene.",
+      "variants": [
+        "hoppe over der gjerdet er lavest"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00730",
+      "expression": "Å gjøre leksene sine",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Forberede seg grundig.",
+      "critical_analysis": "Omfanget av arbeidet garanterer ikke riktige konklusjoner.",
+      "cultural_hypothesis": "Vi bruker skolearbeid som bilde på ansvar.",
+      "alternative": "Angi relevante undersøkelser og kunnskapsbehov.",
+      "variants": [
+        "gjøre leksene sine"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00731",
+      "expression": "Å få seg en lærepenge",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Få en kostbar eller ubehagelig erfaring.",
+      "critical_analysis": "Straff eller tap garanterer ikke læring.",
+      "cultural_hypothesis": "Vi fremstiller erfaring som en pris.",
+      "alternative": "Undersøk hva som faktisk kan læres.",
+      "variants": [
+        "få seg en lærepenge"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00732",
+      "expression": "Å være skolert",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Ha fått faglig opplæring.",
+      "critical_analysis": "Formell opplæring alene viser ikke aktuell mestring.",
+      "cultural_hypothesis": "Vi gir utdanning verdi som kompetansesignal.",
+      "alternative": "Vurder utdanning og demonstrerte ferdigheter.",
+      "variants": [
+        "være skolert"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00733",
+      "expression": "Papir på at man kan noe",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Ha formell kompetansedokumentasjon.",
+      "critical_analysis": "Et bevis er ikke identisk med praktisk ferdighet.",
+      "cultural_hypothesis": "Vi bruker dokumenter som tillitssignal.",
+      "alternative": "Vurder dokumentasjon sammen med relevant mestring.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00734",
+      "expression": "Å gå i lære",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Utvikle ferdigheter under veiledning.",
+      "critical_analysis": "Tiden i lære garanterer ikke kompetanse uten passende praksis.",
+      "cultural_hypothesis": "Vi knytter mestring til faglig overføring.",
+      "alternative": "Vurder veiledning, øving og faktisk fremgang.",
+      "variants": [
+        "gå i lære"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00735",
+      "expression": "Å lære av de beste",
+      "category": "livsvisdom",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke dyktige utøvere som modeller.",
+      "critical_analysis": "En god utøver er ikke alltid en god lærer.",
+      "cultural_hypothesis": "Vi forbinder prestisje med pedagogisk autoritet.",
+      "alternative": "Vurder fagkunnskap og formidlingsevne hver for seg.",
+      "variants": [
+        "lære av de beste"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00736",
+      "expression": "Å stå på skuldrene til kjemper",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bygge videre på tidligere kunnskap.",
+      "critical_analysis": "Tidligere arbeid kan også inneholde feil.",
+      "cultural_hypothesis": "Vi ser kunnskapsutvikling som kollektiv og historisk.",
+      "alternative": "Anerkjenn og etterprøv tidligere bidrag.",
+      "variants": [
+        "stå på skuldrene til kjemper"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00737",
+      "expression": "Å finne opp hjulet på nytt",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Gjenta arbeid som allerede er utført.",
+      "critical_analysis": "Gjentakelse kan gi læring, kontroll eller lokal tilpasning.",
+      "cultural_hypothesis": "Vi verdsetter gjenbruk av kunnskap.",
+      "alternative": "Undersøk eksisterende løsninger og begrunn nyutvikling.",
+      "variants": [
+        "finne opp hjulet på nytt",
+        "finne opp hjulet på ny"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00738",
+      "expression": "Å lære bort for å lære selv",
+      "category": "livsvisdom",
+      "assessment": "kontekstavhengig",
+      "meaning": "Styrke egen forståelse gjennom forklaring.",
+      "critical_analysis": "Undervisning kan videreføre egne misforståelser.",
+      "cultural_hypothesis": "Vi ser formidling som en kunnskapsprøve.",
+      "alternative": "Forklar, prøv eksempler og få tilbakemelding.",
+      "variants": [
+        "lære bort for å lære selv"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00739",
+      "expression": "Den som kan, gjør; den som ikke kan, underviser",
+      "category": "ordtak",
+      "assessment": "misvisende",
+      "meaning": "Undervisning fremstilles som alternativ til mestring.",
+      "critical_analysis": "Undervisning krever egne ferdigheter; lærere kan også være gode utøvere.",
+      "cultural_hypothesis": "Vi kan rangere utøvelse over formidling.",
+      "alternative": "Vurder praktisk og pedagogisk kompetanse separat.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00740",
+      "expression": "Å ha et godt hode",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Beskrive noen som dyktig til å tenke.",
+      "critical_analysis": "Kompetanse varierer mellom oppgaver og vilkår.",
+      "cultural_hypothesis": "Vi gjør mentale evner til én samlet egenskap.",
+      "alternative": "Beskriv konkret ferdighet og situasjon.",
+      "variants": [
+        "ha et godt hode"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00741",
+      "expression": "Å være skarp som en kniv",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha rask eller presis dømmekraft.",
+      "critical_analysis": "Hurtighet og presisjon er forskjellige egenskaper.",
+      "cultural_hypothesis": "Vi bruker redskapsskarphet om tenkning.",
+      "alternative": "Angi hvilken vurdering som var presis.",
+      "variants": [
+        "være skarp som en kniv"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00742",
+      "expression": "Å ikke være den skarpeste kniven i skuffen",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Nedsettende vurdering av antatt intelligens.",
+      "critical_analysis": "En feil gir ikke grunnlag for en generell karakterdom.",
+      "cultural_hypothesis": "Vi rangerer evner gjennom redskapsbilder.",
+      "alternative": "Kritiser den konkrete feilen.",
+      "variants": [
+        "ikke være den skarpeste kniven i skuffen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00743",
+      "expression": "Å være lys i hodet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Være rask til å forstå.",
+      "critical_analysis": "Uttrykket kan overse ulike evner og læringsvilkår.",
+      "cultural_hypothesis": "Vi knytter lys til intelligens.",
+      "alternative": "Beskriv oppgavene personen mestrer.",
+      "variants": [
+        "være lys i hodet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00744",
+      "expression": "Å ha bein i nesa",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Være selvstendig og bestemt.",
+      "critical_analysis": "Bestemthet garanterer ikke gode beslutninger.",
+      "cultural_hypothesis": "Vi forbinder synlig styrke med kompetanse.",
+      "alternative": "Skill besluttsomhet fra beslutningens kvalitet.",
+      "variants": [
+        "ha bein i nesa"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00745",
+      "expression": "Å bruke hodet",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Tenke før handling.",
+      "critical_analysis": "En oppfordring hjelper lite hvis nødvendige opplysninger mangler.",
+      "cultural_hypothesis": "Vi knytter gode beslutninger til individuell tenkning.",
+      "alternative": "Angi hvilke vurderinger og opplysninger som trengs.",
+      "variants": [
+        "bruke hodet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00746",
+      "expression": "Å vite hvor skoen trykker",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Kjenne problemet gjennom erfaring.",
+      "critical_analysis": "Egen erfaring dekker ikke nødvendigvis alle årsaker.",
+      "cultural_hypothesis": "Vi gir praktisk nærhet særskilt autoritet.",
+      "alternative": "Sammenhold erfaring med andre perspektiver.",
+      "variants": [
+        "vite hvor skoen trykker"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00747",
+      "expression": "Å ikke se lenger enn sin egen nesetipp",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Ha et snevert eller kortsiktig perspektiv.",
+      "critical_analysis": "En avgrensning kan være saklig begrunnet.",
+      "cultural_hypothesis": "Vi knytter forståelse til visuell rekkevidde.",
+      "alternative": "Angi hvilke relevante perspektiver som mangler.",
+      "variants": [
+        "ikke se lenger enn sin egen nesetipp"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00748",
+      "expression": "Å få perspektiv på ting",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Vurdere noe i en større sammenheng.",
+      "critical_analysis": "En bredere forståelse gjør ikke den opprinnelige erfaringen uviktig.",
+      "cultural_hypothesis": "Vi ser forståelse som valg av synsvinkel.",
+      "alternative": "Angi hvilken informasjon som endrer vurderingen.",
+      "variants": [
+        "få perspektiv på ting"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00749",
+      "expression": "Å være klok av skade",
+      "category": "ordtak",
+      "assessment": "metaforisk",
+      "meaning": "Utvikle dømmekraft etter en negativ erfaring.",
+      "critical_analysis": "Skade kan også føre til ubegrunnede generaliseringer.",
+      "cultural_hypothesis": "Vi gir tap mening gjennom forventet læring.",
+      "alternative": "Undersøk hva erfaringen faktisk viser.",
+      "variants": [
+        "være klok av skade"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00750",
+      "expression": "Å kunne noe på rams",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Kunne gjengi en rekke opplysninger raskt.",
+      "critical_analysis": "Flytende gjengivelse er ikke nødvendigvis forståelse.",
+      "cultural_hypothesis": "Vi forbinder verbal flyt med mestring.",
+      "alternative": "Prøv forklaring og bruk av kunnskapen.",
+      "variants": [
+        "kunne noe på rams"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
     }
   ]
 }
