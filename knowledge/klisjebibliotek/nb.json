@@ -13938,6 +13938,773 @@
       "origin": null,
       "sources": [],
       "status": "utkast"
+    },
+    {
+      "id": "kl-00951",
+      "expression": "Tiden flyr",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Tiden oppleves å gå raskt.",
+      "critical_analysis": "Opplevd varighet er ikke det samme som målt tid; den kan endres med aktivitet og oppmerksomhet.",
+      "cultural_hypothesis": "Vi gir tid en egen bevegelse.",
+      "alternative": "Skill opplevd tempo fra faktisk tidsbruk.",
+      "variants": [
+        "Tida flyr"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00952",
+      "expression": "Tiden vil vise",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "En påstand eller forventning kan vurderes bedre senere.",
+      "critical_analysis": "Tid alene gir ikke nødvendigvis svar uten observasjoner og undersøkelse.",
+      "cultural_hypothesis": "Vi bruker framtiden som en forventet prøvestein.",
+      "alternative": "Angi hva som må observeres og når vurderingen kan gjøres.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00953",
+      "expression": "Alt til sin tid",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Handlinger bør tilpasses tidspunkt og omstendigheter.",
+      "critical_analysis": "Det finnes ikke alltid ett riktig tidspunkt; venting kan også gi tap.",
+      "cultural_hypothesis": "Vi søker orden gjennom forestillinger om riktig timing.",
+      "alternative": "Vurder beredskap, frister og konsekvensene av å vente.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00954",
+      "expression": "Å ta tiden til hjelp",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "La en prosess utvikle seg gradvis før videre handling.",
+      "critical_analysis": "Ventetid kan være nødvendig, men tid alene løser ikke alle problemer.",
+      "cultural_hypothesis": "Vi fremstiller tid som en medhjelper.",
+      "alternative": "Angi hva som forventes å utvikle seg og hvordan det følges opp.",
+      "variants": [
+        "ta tiden til hjelp"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00955",
+      "expression": "I grevens tid",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Noe skjer akkurat tidsnok.",
+      "critical_analysis": "En sen redning betyr ikke nødvendigvis at tidligere planlegging var forsvarlig.",
+      "cultural_hypothesis": "Vi fremhever kritiske øyeblikk i fortellinger om redning.",
+      "alternative": "Beskriv fristen, utfallet og hva som gjorde tidspunktet avgjørende.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00956",
+      "expression": "På hengende håret",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Noe lykkes med svært liten margin.",
+      "critical_analysis": "Uttrykket angir ikke hvor stor risiko eller margin faktisk var.",
+      "cultural_hypothesis": "Vi uttrykker usikkerhet gjennom skjør fysisk støtte.",
+      "alternative": "Angi tilgjengelig margin og hva som kunne gått galt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00957",
+      "expression": "Fem på tolv",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "En avgjørende frist framstilles som nær.",
+      "critical_analysis": "Klokkebildet kan overdrive eller skjule den konkrete tidsrammen.",
+      "cultural_hypothesis": "Vi mobiliserer gjennom forestillingen om et siste øyeblikk.",
+      "alternative": "Angi reell frist, grunnlag og nødvendige tiltak.",
+      "variants": [
+        "Fem minutter på tolv"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00958",
+      "expression": "I ellevte time",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "En handling skjer like før det blir for sent.",
+      "critical_analysis": "Det kritiske tidspunktet må være dokumentert og kan variere mellom oppgaver.",
+      "cultural_hypothesis": "Vi deler utvikling inn i avgjørende øyeblikk.",
+      "alternative": "Beskriv hva som stod på spill ved ytterligere forsinkelse.",
+      "variants": [
+        "I den ellevte time"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00959",
+      "expression": "Å leve på lånt tid",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En situasjon oppleves å ha begrenset gjenværende varighet.",
+      "critical_analysis": "Varighet og risiko kan være usikre; metaforen etablerer ingen bestemt sluttdato.",
+      "cultural_hypothesis": "Vi fremstiller tid som noe man midlertidig får disponere.",
+      "alternative": "Angi forventet varighet, grunnlaget for den og usikkerheten.",
+      "variants": [
+        "leve på lånt tid"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00960",
+      "expression": "Å kjøpe seg tid",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Bruke ressurser eller midlertidige tiltak for å utsette en frist.",
+      "critical_analysis": "Utsettelse kan være verdifull eller bare flytte problemet videre.",
+      "cultural_hypothesis": "Vi behandler tid som en omsettelig ressurs.",
+      "alternative": "Avklar hva utsettelsen koster og hva tiden skal brukes til.",
+      "variants": [
+        "kjøpe seg tid"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00961",
+      "expression": "Å vinne tid",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Skape mer tid til å handle eller forberede seg.",
+      "critical_analysis": "En utsatt beslutning kan gi nye risikoer og gevinster.",
+      "cultural_hypothesis": "Vi beskriver tid som en fordel i konkurranse.",
+      "alternative": "Vurder nytten av ekstra tid og konsekvensene av utsettelsen.",
+      "variants": [
+        "vinne tid"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00962",
+      "expression": "Å slå i hjel tiden",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Finne noe å gjøre mens man venter.",
+      "critical_analysis": "Hvile, lek og ustrukturert tid er ikke nødvendigvis bortkastet.",
+      "cultural_hypothesis": "Vi kan se ledig tid som et problem som må fjernes.",
+      "alternative": "Vurder om tiden skal brukes, nytes eller bare få passere.",
+      "variants": [
+        "slå i hjel tiden"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00963",
+      "expression": "Å leve i nuet",
+      "category": "livsvisdom",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gi oppmerksomhet til det som skjer nå.",
+      "critical_analysis": "Nærvær utelukker ikke nødvendig planlegging eller refleksjon over fortiden.",
+      "cultural_hypothesis": "Vi søker avlastning fra bekymringer gjennom nærvær.",
+      "alternative": "Balanser oppmerksomhet på nåtiden med relevante framtidige behov.",
+      "variants": [
+        "leve i nuet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00964",
+      "expression": "En dag av gangen",
+      "category": "livsvisdom",
+      "assessment": "kontekstavhengig",
+      "meaning": "Håndtere en utfordring gjennom korte tidshorisonter.",
+      "critical_analysis": "Noen situasjoner krever også langsiktig planlegging og hjelp.",
+      "cultural_hypothesis": "Vi gjør store belastninger håndterbare ved å dele opp tiden.",
+      "alternative": "Velg neste gjennomførbare steg og behold nødvendig oversikt.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00965",
+      "expression": "I siste liten",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Noe skjer svært nær fristen.",
+      "critical_analysis": "Sen handling kan være planlagt eller skyldes uforutsette forhold.",
+      "cultural_hypothesis": "Vi forbinder tidsmargin med orden og ansvar.",
+      "alternative": "Angi frist, margin og årsak til tidspunktet.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00966",
+      "expression": "Det haster ikke mer enn det gjør",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "En oppfordring om å unngå unødvendig hastverk.",
+      "critical_analysis": "Formuleringen kan dempe stress, men sier ingenting om reell hastegrad.",
+      "cultural_hypothesis": "Vi bruker språklige gjentakelser for å uttrykke ro.",
+      "alternative": "Avklar hva som faktisk haster og hvorfor.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00967",
+      "expression": "Den som lever, får se",
+      "category": "ordtak",
+      "assessment": "kontekstavhengig",
+      "meaning": "Framtidige hendelser vil kunne avklare usikkerhet.",
+      "critical_analysis": "Å vente på utfallet er ikke alltid tilstrekkelig når man kan undersøke eller påvirke utviklingen.",
+      "cultural_hypothesis": "Vi uttrykker ydmykhet overfor framtiden.",
+      "alternative": "Skill det som kan undersøkes nå fra det som må observeres senere.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00968",
+      "expression": "Å slå rot",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Etablere varig tilhørighet på et sted eller i et miljø.",
+      "critical_analysis": "Tilhørighet krever ikke uforanderlighet eller permanent bosetting.",
+      "cultural_hypothesis": "Vi bruker planteliv som bilde på kontinuitet.",
+      "alternative": "Beskriv de konkrete relasjonene og erfaringene som skaper tilhørighet.",
+      "variants": [
+        "slå rot"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00969",
+      "expression": "En saga blott",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Noe tilhører en avsluttet fortid.",
+      "critical_analysis": "En institusjon eller vane kan etterlate spor selv om den ikke lenger eksisterer.",
+      "cultural_hypothesis": "Vi gjør avsluttet historie til fortelling.",
+      "alternative": "Angi hva som er opphørt og hvilke virkninger som består.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00970",
+      "expression": "Det var en gang",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Innlede en fortelling om fortiden.",
+      "critical_analysis": "En fortellende åpning etablerer ikke at hendelsene er dokumenterte.",
+      "cultural_hypothesis": "Vi rammer inn fortiden gjennom fortellingens konvensjoner.",
+      "alternative": "Skill fiksjon, muntlig tradisjon og dokumentert historie.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00971",
+      "expression": "Alt var bedre før",
+      "category": "samfunn",
+      "assessment": "misvisende",
+      "meaning": "Fortiden idealiseres som generelt bedre enn nåtiden.",
+      "critical_analysis": "Forhold varierer med periode, gruppe og målestokk; fordeler og ulemper kan ha endret seg ulikt.",
+      "cultural_hypothesis": "Vi kan bruke nostalgi til å kritisere nåtiden.",
+      "alternative": "Sammenlign konkrete forhold på tvers av perioder og grupper.",
+      "variants": [
+        "Alt var bedre i gamle dager"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00972",
+      "expression": "Før i verden",
+      "category": "munnhell",
+      "assessment": "upresist",
+      "meaning": "En tidligere tid omtales uten nærmere avgrensning.",
+      "critical_analysis": "Ulike historiske perioder hadde ulike vilkår; et uklart før skjuler variasjon.",
+      "cultural_hypothesis": "Vi samler fortiden i en felles forestillingsverden.",
+      "alternative": "Angi periode, sted og hvem beskrivelsen gjelder.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00973",
+      "expression": "I gamle dager",
+      "category": "munnhell",
+      "assessment": "upresist",
+      "meaning": "En tidligere tidsalder omtales generelt.",
+      "critical_analysis": "Uttrykket er brukbart i fortellinger, men for upresist for historiske sammenligninger.",
+      "cultural_hypothesis": "Vi gir fortiden en egen kategori.",
+      "alternative": "Presiser hvilken tid og praksis som menes.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00974",
+      "expression": "Det var tider, det",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Uttrykke begeistring eller lengsel etter en tidligere periode.",
+      "critical_analysis": "Personlige gode minner viser ikke at perioden var bedre for alle.",
+      "cultural_hypothesis": "Vi bruker erindring til å bekrefte identitet og tilhørighet.",
+      "alternative": "Skill egen erfaring fra en generell historisk vurdering.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00975",
+      "expression": "Å mimre om gamle dager",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gjenoppleve minner fra tidligere tid.",
+      "critical_analysis": "Erindring er selektiv og kan påvirkes av senere erfaringer.",
+      "cultural_hypothesis": "Vi bruker minner til å opprettholde sosial tilhørighet.",
+      "alternative": "Skill minnets betydning fra etterprøvbare historiske detaljer.",
+      "variants": [
+        "mimre om gamle dager"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00976",
+      "expression": "Å ta en tur nedover minnenes allé",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Se tilbake på betydningsfulle tidligere opplevelser.",
+      "critical_analysis": "En fortelling basert på minner kan utelate ubehagelige eller mindre synlige erfaringer.",
+      "cultural_hypothesis": "Vi forestiller oss erindring som vandring gjennom et landskap.",
+      "alternative": "Anerkjenn minnets perspektiv og suppler ved behov med andre kilder.",
+      "variants": [
+        "ta en tur nedover minnenes allé"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00977",
+      "expression": "Å ha gått ut på dato",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Noe eller noen oppfattes som foreldet.",
+      "critical_analysis": "Menneskers verdi har ingen utløpsdato; metoder kan vurderes etter funksjon og relevans.",
+      "cultural_hypothesis": "Vi overfører holdbarhetsmerking til sosiale og faglige vurderinger.",
+      "alternative": "Angi hvilke konkrete egenskaper som ikke lenger dekker behovet.",
+      "variants": [
+        "ha gått ut på dato"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00978",
+      "expression": "Å være av den gamle skolen",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Følge tradisjonelle arbeidsmåter eller normer.",
+      "critical_analysis": "Alder på en metode avgjør ikke kvalitet; nyere og eldre metoder kan ha ulike styrker.",
+      "cultural_hypothesis": "Vi knytter praksis til historiske generasjoner.",
+      "alternative": "Vurder den konkrete metodens egnethet.",
+      "variants": [
+        "være av den gamle skolen"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00979",
+      "expression": "Å være født for sent",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve større tilhørighet til en tidligere tids kultur.",
+      "critical_analysis": "Forestillingen om en annen epoke kan være selektiv og overse dens begrensninger.",
+      "cultural_hypothesis": "Vi bruker historisk tilhørighet til å uttrykke identitet.",
+      "alternative": "Angi hvilke kvaliteter ved epoken som verdsettes.",
+      "variants": [
+        "være født for sent"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00980",
+      "expression": "Å være forut for sin tid",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "En idé eller person framstilles som tidligere enn den senere utviklingen.",
+      "critical_analysis": "Senere anerkjennelse beviser ikke at alle tidligere ideer var riktige eller nyskapende.",
+      "cultural_hypothesis": "Vi vurderer fortiden gjennom senere utvikling.",
+      "alternative": "Sammenlign ideen med samtidige alternativer og senere dokumentert betydning.",
+      "variants": [
+        "være forut for sin tid",
+        "forut for sin tid"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00981",
+      "expression": "Å være et barn av sin tid",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En persons ideer eller praksis forstås i lys av samtidens vilkår.",
+      "critical_analysis": "Historisk kontekst forklarer ikke alt og opphever ikke muligheten for kritikk.",
+      "cultural_hypothesis": "Vi knytter identitet til historiske omgivelser.",
+      "alternative": "Undersøk samtidens normer, alternativer og individuelt handlingsrom.",
+      "variants": [
+        "være et barn av sin tid",
+        "et barn av sin tid"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00982",
+      "expression": "Å stå på feil side av historien",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Et standpunkt dømmes ut fra en antatt framtidig vurdering.",
+      "critical_analysis": "Framtidens moralske dom er ikke kjent og kan ikke erstatte nåtidige argumenter.",
+      "cultural_hypothesis": "Vi gir antatt historisk utvikling moralsk autoritet.",
+      "alternative": "Begrunn standpunktet med relevante prinsipper, fakta og konsekvenser.",
+      "variants": [
+        "stå på feil side av historien"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00983",
+      "expression": "Å lære av historien",
+      "category": "historie",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke tidligere hendelser som grunnlag for nye vurderinger.",
+      "critical_analysis": "Historiske paralleller kan være misvisende hvis vilkårene er forskjellige.",
+      "cultural_hypothesis": "Vi søker handlingsveiledning i fortiden.",
+      "alternative": "Sammenlign mekanismer, kontekst og relevante forskjeller.",
+      "variants": [
+        "lære av historien"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00984",
+      "expression": "De som glemmer historien, er dømt til å gjenta den",
+      "category": "historie",
+      "assessment": "misvisende",
+      "meaning": "Kunnskap om fortiden fremstilles som vern mot gjentakelse.",
+      "critical_analysis": "Historisk kunnskap garanterer ikke forebygging, og nye forhold kan gi andre forløp.",
+      "cultural_hypothesis": "Vi gir erindring en forebyggende rolle.",
+      "alternative": "Undersøk hvilke mekanismer som kan gjenta seg, og hvilke tiltak som kan endre dem.",
+      "variants": [
+        "Den som glemmer historien, er dømt til å gjenta den"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00985",
+      "expression": "Historien vil dømme oss",
+      "category": "historie",
+      "assessment": "metaforisk",
+      "meaning": "Framtidige vurderinger av våre handlinger framheves.",
+      "critical_analysis": "Framtidige tolkninger vil kunne variere og kan ikke brukes som sikkert bevis i dag.",
+      "cultural_hypothesis": "Vi forestiller oss historien som en moralsk domstol.",
+      "alternative": "Vurder dagens ansvar med tilgjengelig kunnskap og tydelige kriterier.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00986",
+      "expression": "Å skrive historie",
+      "category": "historie",
+      "assessment": "metaforisk",
+      "meaning": "Gjøre noe som antas å få varig historisk betydning.",
+      "critical_analysis": "En begivenhets langsiktige betydning kan være uklar i samtiden.",
+      "cultural_hypothesis": "Vi gir ekstraordinære handlinger status gjennom forventet ettertid.",
+      "alternative": "Beskriv hva som er nytt og hvilken betydning som allerede kan dokumenteres.",
+      "variants": [
+        "skrive historie"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00987",
+      "expression": "Vinden har snudd",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En utvikling eller opinion har endret retning.",
+      "critical_analysis": "Enkeltobservasjoner dokumenterer ikke nødvendigvis en varig trendendring.",
+      "cultural_hypothesis": "Vi bruker vær som bilde på historisk og sosial utvikling.",
+      "alternative": "Undersøk utviklingen over tid og mulige alternative forklaringer.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00988",
+      "expression": "Å sette punktum for en epoke",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Markere avslutningen på en periode.",
+      "critical_analysis": "En periode kan slutte gradvis og etterlate videreførte praksiser.",
+      "cultural_hypothesis": "Vi fremstiller historisk tid som en skrevet fortelling.",
+      "alternative": "Angi hva som opphører og hva som fortsetter.",
+      "variants": [
+        "sette punktum for en epoke"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00989",
+      "expression": "Et tidsskille",
+      "category": "historie",
+      "assessment": "kontekstavhengig",
+      "meaning": "En hendelse markerer en vesentlig historisk overgang.",
+      "critical_analysis": "Historiske prosesser er ofte gradvise og påvirker grupper ulikt.",
+      "cultural_hypothesis": "Vi organiserer historien gjennom tydelige perioder.",
+      "alternative": "Begrunn periodiseringen og beskriv kontinuitet så vel som brudd.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00990",
+      "expression": "Å gå inn i historiebøkene",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En handling antas å bli husket som historisk viktig.",
+      "critical_analysis": "Synlighet i historiefortelling avhenger av kilder, utvalg og senere interesser.",
+      "cultural_hypothesis": "Vi knytter anerkjennelse til varig dokumentasjon.",
+      "alternative": "Angi dokumentert betydning og skill den fra forventet ettermæle.",
+      "variants": [
+        "gå inn i historiebøkene",
+        "går inn i historiebøkene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00991",
+      "expression": "Å være kommet opp i årene",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være eldre enn tidligere eller enn en forventet aldersgruppe.",
+      "critical_analysis": "Alder alene sier lite om konkrete evner, ønsker eller helse.",
+      "cultural_hypothesis": "Vi bruker alder som sosial kategori.",
+      "alternative": "Beskriv relevante individuelle forhold framfor å anta dem ut fra alder.",
+      "variants": [
+        "være kommet opp i årene"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00992",
+      "expression": "Å ha sine beste år bak seg",
+      "category": "livsvisdom",
+      "assessment": "misvisende",
+      "meaning": "De mest verdifulle eller produktive årene antas å være over.",
+      "critical_analysis": "Hva som er best varierer med mål, situasjon og person; framtidig verdi kan ikke fastslås ut fra alder.",
+      "cultural_hypothesis": "Vi kan rangere livsfaser etter produktivitet og ungdom.",
+      "alternative": "Skill konkrete endringer fra generelle vurderinger av livets verdi.",
+      "variants": [
+        "ha sine beste år bak seg"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00993",
+      "expression": "Å være i sin beste alder",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "En bestemt livsfase beskrives som særlig gunstig.",
+      "critical_analysis": "Ulike ferdigheter, ønsker og vilkår utvikles forskjellig gjennom livet.",
+      "cultural_hypothesis": "Vi søker et idealisert tidspunkt for menneskelig utfoldelse.",
+      "alternative": "Angi hvilke muligheter eller ferdigheter som faktisk menes.",
+      "variants": [
+        "være i sin beste alder"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00994",
+      "expression": "Ung og lovende",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "En ung person vurderes å ha stort framtidig potensial.",
+      "critical_analysis": "Alder er ikke tilstrekkelig grunnlag for å forutsi prestasjon; også eldre kan utvikle seg.",
+      "cultural_hypothesis": "Vi knytter håp og utvikling til ungdom.",
+      "alternative": "Vurder demonstrerte ferdigheter og relevante utviklingsmuligheter.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00995",
+      "expression": "Å ha levd et langt liv",
+      "category": "munnhell",
+      "assessment": "kontekstavhengig",
+      "meaning": "Lang levetid brukes som uttrykk for omfattende erfaring.",
+      "critical_analysis": "Erfaringsmengde er ikke det samme som innsikt i enhver sak.",
+      "cultural_hypothesis": "Vi knytter levetid til kunnskapsautoritet.",
+      "alternative": "Vurder hvilke erfaringer som er relevante for spørsmålet.",
+      "variants": [
+        "ha levd et langt liv"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00996",
+      "expression": "Årene setter sine spor",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Tid og erfaring kan gi synlige eller usynlige endringer.",
+      "critical_analysis": "Endringer varierer mellom personer og kan skyldes mer enn alder.",
+      "cultural_hypothesis": "Vi gir livstid form som avtrykk.",
+      "alternative": "Beskriv konkrete endringer uten generelle antakelser.",
+      "variants": [],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00997",
+      "expression": "Å få et nytt liv",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Oppleve en betydelig endring i livsvilkår eller identitet.",
+      "critical_analysis": "En ny livssituasjon opphever ikke automatisk tidligere erfaringer og forpliktelser.",
+      "cultural_hypothesis": "Vi beskriver store endringer som ny begynnelse.",
+      "alternative": "Angi hva som er endret og hva som fortsatt består.",
+      "variants": [
+        "få et nytt liv"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00998",
+      "expression": "Livets høst",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Den senere delen av livet sammenlignes med høsten.",
+      "critical_analysis": "Årstidsbildet kan snevre inn forestillingen om eldre menneskers muligheter.",
+      "cultural_hypothesis": "Vi framstiller livsløpet som naturens årssyklus.",
+      "alternative": "Beskriv individuelle muligheter, behov og livsvilkår.",
+      "variants": [
+        "I livets høst"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-00999",
+      "expression": "Å falle i glemsel",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "Miste oppmerksomhet eller plass i kollektiv erindring.",
+      "critical_analysis": "Fravær av offentlig oppmerksomhet betyr ikke at alle spor og minner er borte.",
+      "cultural_hypothesis": "Vi ser erindring som et sted man kan forsvinne fra.",
+      "alternative": "Undersøk hvilke miljøer, kilder og fortellinger som fortsatt bevarer minnet.",
+      "variants": [
+        "falle i glemsel"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01000",
+      "expression": "Å brenne seg fast i minnet",
+      "category": "metafor",
+      "assessment": "metaforisk",
+      "meaning": "En erfaring oppleves som særlig sterkt husket.",
+      "critical_analysis": "Levende minner er ikke nødvendigvis nøyaktige i alle detaljer.",
+      "cultural_hypothesis": "Vi gir sterke minner form som varige fysiske merker.",
+      "alternative": "Skill minnets intensitet fra kontroll av konkrete detaljer.",
+      "variants": [
+        "brenne seg fast i minnet"
+      ],
+      "origin": null,
+      "sources": [],
+      "status": "utkast"
     }
   ]
 }
