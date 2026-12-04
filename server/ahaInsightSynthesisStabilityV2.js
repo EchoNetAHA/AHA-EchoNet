@@ -250,6 +250,9 @@ function retryInstruction(validationErrors = []) {
       "Use neutral relation verbs such as 'er', 'har', 'består av', 'opptrer sammen med' or 'er forbundet med' only where they add precision. Do not reuse the rejected sentence or a boilerplate frame, do not use a causal synonym, and do not change causal_status away from not_causal."
     );
   }
+  if (errors.includes("paired_candidates_too_many") || hasValidationCode(errors, "paired_source_explicit_causality")) {
+    instructions.push("PAIRED QUALITY CORRECTION: Select at most one useful observation. A local causal quote does not establish a combined cause. State the grounded relationship, clearly label a hypothesis with concrete uncertainty, or return zero candidates.");
+  }
   if (errors.some(error => /:paired_(?:quote|support)_/.test(error))) {
     instructions.push("NOTAT OG ARTIKKEL: Each claim needs a relevant supports quote unique to each respective source. Pick longer quotes if they occur in both. Return zero candidates instead of guessing.");
   }

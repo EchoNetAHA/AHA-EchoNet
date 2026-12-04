@@ -106,7 +106,8 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       costControl = resolveSynthesisCostControl(body.context || {}, MAX_VALIDATION_ATTEMPTS);
       responseRequirements = synthesisResponseRequirements({
         context: body.context || {},
-        semanticContext: body.semantic_context
+        semanticContext: body.semantic_context,
+        paired
       });
       request = applyStabilityRequestPolicy(buildSynthesisResponsesRequest({
         model,

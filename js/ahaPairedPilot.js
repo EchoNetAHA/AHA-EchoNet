@@ -1,0 +1,139 @@
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const form = $("sources");
+  const status = message => { $("status").textContent = message; };
+  const format = "aha_insight_synthesis_output_v2";
+  const live = new URLSearchParams(location.search).get("modell") === "1";
+  const labels = { note: "Notat", article: "Artikkel" };
+  const demo = {
+    note: "Køen samlet seg ved vestinngangen, der frivillige også solgte billetter.",
+    article: "Forhåndssalget økte, men samlet oppmøte var omtrent uendret."
+  };
+  const example = {
+    insight: "Kø kan være et problem med flyt, ikke med oppmøte. Mål billettkjøpere i døra og dem som allerede har billett, hver for seg.",
+    uncertainty: "Kildene sier ikke hvem som ventet eller hvor mye tid hvert kjøp tok.",
+    why_it_matters: "Registrer ventetid for de to gruppene før du velger mellom egen salgskø og økt bemanning."
+  };
+  let generation = 0;
+  let controller;
+  function clear() {
+    generation++;
+    controller?.abort();
+    controller = null;
+    $("analyze").disabled = false;
+    $("result").hidden = true;
+    $("evidence").replaceChildren();
+    for (const id of ["result-origin", "insight", "limit", "next"]) $(id).textContent = "";
+    status("");
+  }
+  function render(candidate, evidence, simulated) {
+    $("result-origin").textContent = simulated ? "Demonstrasjon · ikke et modellsvar" : "Modellsvar · ikke lagret";
+    $("insight").textContent = candidate.insight;
+    $("limit").textContent = candidate.uncertainty || "";
+    $("limit-title").hidden = $("limit").hidden = !candidate.uncertainty;
+    $("next-title").textContent = simulated ? "Undersøk videre" : "Hva du kan bruke innsikten til";
+    $("next").textContent = candidate.why_it_matters;
+    $("evidence").replaceChildren();
+    for (const item of evidence) {
+      const entry = document.createElement("blockquote");
+      const label = document.createElement("cite");
+      label.textContent = labels[item.source] + (item.role === "limits" ? " · forbehold" : "");
+      entry.append(label, document.createTextNode(item.quote));
+      $("evidence").append(entry);
+    }
+    $("result").hidden = false;
+  }
+  function validateEvidence(payload, pair) {
+    const candidate = payload.synthesis.candidates[0];
+    const entries = candidate?.evidence;
+    const mapping = payload.evidence_sources?.[0];
+    if (!Array.isArray(entries) || !Array.isArray(mapping) || mapping.length !== entries.length) return null;
+    const support = new Set();
+    const evidence = [];
+    for (const [index, item] of entries.entries()) {
+      const quote = item?.quote;
+      const source = mapping[index];
+      if (!Object.hasOwn(labels, source) || typeof quote !== "string" || !quote.trim()) return null;
+      if (!pair[source].includes(quote) || Object.keys(labels).some(other => other !== source && pair[other].includes(quote))) return null;
+      if (item.role === "supports") support.add(source);
+      evidence.push({ quote, source, role: item.role });
+    }
+    return support.size === 2 ? evidence : null;
+  }
+  function excerpts(text) {
+    return (text.match(/[^.!?\n]+(?:[.!?]+|$)/gu) || [text]).map(line => line.trim().slice(0, 400)).filter(Boolean).slice(0, 5);
+  }
+  form.addEventListener("input", clear);
+  $("discard").addEventListener("click", () => { clear(); status("Forslaget ble forkastet."); $("example").focus(); });
+  $("example").addEventListener("click", () => {
+    clear();
+    $("note").value = demo.note;
+    $("article").value = demo.article;
+    render(example, Object.entries(demo).map(([source, quote]) => ({ source, quote })), true);
+    status("Eksempel vises. Ingenting er sendt.");
+  });
+  if (!live) for (const source of Object.keys(labels)) $(source).readOnly = true;
+  if (live) {
+    $("mode").textContent = "Avgrenset modellpilot";
+    $("analyze").hidden = false;
+    $("privacy").textContent = "Først når du trykker Send, går begge tekstene til AHA-motoren for ett modellforsøk. Ikke bruk fortrolig tekst i piloten. AHA lagrer ikke innsikten her.";
+  }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!live || $("analyze").disabled) return;
+    clear();
+    const id = generation;
+    const pair = { note: $("note").value.trim(), article: $("article").value.trim() };
+    if (!pair.note || !pair.article || Object.values(pair).some(text => /^https?:\/\/\S+$/i.test(text))) {
+      status("Legg inn tekst fra begge kildene, ikke bare en lenke.");
+      return;
+    }
+    if (pair.note.length + pair.article.length > 7998) {
+      status("Bruk kortere utdrag. Til sammen kan de ha inntil 7 998 tegn.");
+      return;
+    }
+    const base = String(window.AHA_AGENT_API || "").replace(/\/+$/, "");
+    if (!base || !/^https:\/\//.test(base)) {
+      status("Modellpiloten har ingen tilkoblet AHA-motor.");
+      return;
+    }
+    const endpoint = (base.endsWith("/api/aha-agent") ? base : base + "/api/aha-agent") + "/semantic-document";
+    controller = new AbortController();
+    $("analyze").disabled = true;
+    status("Leter etter én underbygd kobling …");
+    try {
+      const response = await fetch(endpoint, { method:"POST", cache:"no-store", credentials:"omit",
+        signal:controller.signal, headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify({
+          format, source_pair:pair,
+          semantic_context:{ entities:[], concepts:[], relations:[],
+            source_claims:[...excerpts(pair.note), ...excerpts(pair.article)].map(text => ({ text })) },
+          context:{ cost_control:{ schema:"aha_insight_synthesis_cost_control_v1", mode:"live_smoke",
+            budget_id:"aha-paired-pilot", synthesis_validation_attempt_limit:1 } }
+        })
+      });
+      if (id !== generation) return;
+      if (!response.ok) { status("Modellen svarte ikke. Ingen innsikt er laget."); return; }
+      const data = await response.json();
+      if (id !== generation) return;
+      const candidates = data?.synthesis?.candidates;
+      if (data?.ok !== true || !Array.isArray(candidates) || data.policy?.persistent_write !== false
+        || data.policy?.canonical_write !== false || data.policy?.chamber_write !== false || data.policy?.meta_write !== false) {
+        status("Kunne ikke verifisere kildesitatene. Ingen innsikt vises."); return;
+      }
+      if (!candidates.length) { status("Ingen godt nok underbygd innsikt fra begge kildene."); return; }
+      const evidence = validateEvidence(data, pair);
+      const candidate = candidates[0];
+      if (!evidence || typeof candidate.insight !== "string" || typeof candidate.why_it_matters !== "string") {
+        status("Kunne ikke verifisere kildesitatene. Ingen innsikt vises."); return;
+      }
+      render(candidate, evidence, false);
+      status("Én innsikt funnet. Ikke lagret.");
+    } catch (error) {
+      if (id === generation) status("Modellen svarte ikke. Ingen innsikt er laget.");
+    } finally {
+      if (id === generation) { $("analyze").disabled = false; controller = null; }
+    }
+  });
+})();

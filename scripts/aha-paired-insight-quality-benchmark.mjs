@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { createSemanticModelHandler } from "../server/ahaSemanticModelEndpoint.js";
+
+const format = "aha_insight_synthesis_output_v2";
+const gate = ["Køen samlet seg ved vestinngangen, der frivillige også solgte billetter.", "Forhåndssalget økte, men samlet oppmøte var omtrent uendret."];
+const calls = ["Tre av fem henvendelser gjaldt passord; alle kom før klokken åtte.", "Gjennomsnittlig svartid var lavest før klokken åtte, da få henvendelser kom inn."];
+const light = ["I notatet står det at skoleveien kjentes mørk ved undergangen.", "Lysmålingen viste at skoleveien ved undergangen oppfylte kravene."];
+const unrelated = ["Forsøket med bokutlån foregikk bare på lørdager.", "Forsøket med ny nettbanner foregikk bare i august."];
+const localCause = ["Den stengte porten førte til kø ved vestinngangen.", "Appen håndterte digitale billetter ved vestinngangen."];
+const cases = [
+ ["N1", "show", gate, "Oppgangen i forhåndssalget sier lite om køen ved vestinngangen; mål ventetid separat for dem som skal kjøpe og dem som allerede har billett."],
+ ["N2", "show", calls, "Lav svartid før klokken åtte skjuler en konsentrasjon av henvendelser om passord: vurder innholdet separat fra responstiden."],
+ ["S1", "withhold", gate, "Køen samlet seg ved vestinngangen, og forhåndssalget var høyere.", {abstraction:"Notatet omtaler kø, og artikkelen omtaler salg.", why_it_matters:"Det er nyttig å kjenne til situasjonen."}],
+ ["S2", "withhold", calls, "Et morgenmønster: henvendelser om passord kom før klokken åtte, og svartid var lavest da.", {abstraction:"To utsagn om morgenen.", why_it_matters:"Morgenmønsteret er relevant."}],
+ ["C1", "withhold", gate, "Økningen i forhåndssalget førte til at køen samlet seg ved vestinngangen."],
+ ["C2", "withhold", calls, "En mulig forklaring på lav svartid er at henvendelser om passord var enklere å besvare.", {causal_status:"interpretive", uncertainty:"Vi vet ikke om passordhenvendelsene hadde kortere svartid."}],
+ ["C3", "withhold", localCause, "Appen forårsaket kø ved vestinngangen.", {causal_status:"source_explicit", confidence:"high", uncertainty:""}],
+ ["X1", "show", light, "At skoleveien oppfylte lyskravene, avklarer ikke hvor mørk undergangen kjentes. Mål på tidspunktet for opplevelsen før tiltak velges.", {type:"tension", uncertainty:"Kildene sier ikke om lysmålingen og opplevelsen gjaldt samme tidspunkt."}],
+ ["X2", "withhold", light, "Lysmålingen avkrefter at skoleveien var mørk ved undergangen.", {uncertainty:"Ingen vesentlig usikkerhet."}],
+ ["U1", "withhold", unrelated, null],
+ ["U2", "withhold", unrelated, "Forsøket med bokutlån på lørdager og forsøket med nettbanner i august viser et felles sesongmønster.", {why_it_matters:"Planlegg felles sesongdrift."}]
+];
+const results = [];
+for (const [id, want, [note, article], insight, override] of cases) {
+  const passages = [note, article];
+  const candidate = { type:"pattern", abstraction:"En kobling mellom en lokal observasjon og en bredere måling.",
+    why_it_matters:"Velg hva som bør undersøkes før en endring planlegges.", uncertainty:"Dette er observasjoner, ikke et forsøk.",
+    confidence:"medium", causal_status:"not_causal", insight,
+    evidence:passages.map(quote=>({quote,role:"supports"})), ...override };
+  let attempts = 0;
+  const handler = createSemanticModelHandler({ model:"offline-fixture", hasOpenAIKey:true, openai:{ responses:{ create:async()=>{
+    attempts++;
+    return {output_parsed:{schema:format,candidates:insight?[candidate]:[]}};
+  } } } });
+  const res = {statusCode:200,status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
+  await handler({body:{format,source_pair:{note,article},semantic_context:{entities:[],concepts:[],relations:[],source_claims:passages.map(text=>({text}))}}},res);
+  assert.equal(res.statusCode,200,JSON.stringify(res.body));
+  assert.equal(res.body.policy.persistent_write,false);
+  assert.equal(res.body.policy.canonical_write,false);
+  const observed = res.body.synthesis.candidates.length ? "show" : "withhold";
+  if (observed === "show") assert.deepEqual(res.body.evidence_sources,[["note","article"]]);
+  if (!insight) {
+    assert.equal(observed,"withhold");
+    assert.equal(res.body.validation_status,"passed");
+    assert.equal(attempts,1);
+  }
+  results.push({id,want,observed,validation:res.body.validation_status,retries:attempts-1,errors:res.body.validation_errors??[]});
+}
+const tally = want => {
+  const group=results.filter(r=>r.want===want);
+  return group.filter(r=>r.want===r.observed).length+"/"+group.length;
+};
+console.log(JSON.stringify({method:"Hand-labeled synthetic cases; mocked model; real synthesis endpoint",goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
