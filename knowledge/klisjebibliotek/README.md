@@ -45,3 +45,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Falsk dybde og pseudovisdom
 
 `depth-tests.nb.json` inneholder ti redaksjonelle kontrollspørsmål med 50 koblinger til registeret. De undersøker presisjon, årsaksmekanismer, generalisering, metaforisk språk, normer, mening, kontrollidealer, utholdenhet, erfaring og poetisk/religiøs fortolkning. De er spørsmål, ikke automatiske dommer. Innsiktsmotoren bør bruke dem også på egne svar: konkretiser hva som hevdes, skill påstandstype, etterspør mekanisme eller bevis når relevant, og angi grenser og moteksempler. Ikke krev empirisk bevis for et rent poetisk uttrykk eller en normativ vurdering; ikke behandle trosutsagn som empirisk dokumentasjon. Ingen kartleggings- eller deteksjonsalgoritme aktiveres av disse dataene. Alle koblinger har utkaststatus.
+
+## Presisjonsprøven
+
+`clarity-tests.nb.json` definerer sju kontrollspørsmål for konkretisering av næringslivs- og forvaltningsspråk, med 50 koblinger til uttrykk. Prøven undersøker gevinst, mottaker, handling, måling, ansvar, avgrensning og prioritering. Fagtermer og etablerte formuleringer kan være presise når konteksten gir dem konkret innhold. Ikke klassifiser avsenderens motiv ut fra ordvalg. Ved forslag om omskriving skal AHA ikke finne på ansvarlige personer, mål, frister eller dokumentasjon. Still spørsmål hvis informasjonen mangler. Dataene er redaksjonelle utkast, ikke en aktiv analysefunksjon.
