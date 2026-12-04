@@ -53,3 +53,7 @@ Før publisering: valider ID-er, obligatoriske felt, kategorier, kilder/status, 
 ## Medieprøven
 
 `media-tests.nb.json` definerer ni redaksjonelle kontrollspørsmål og 50 koblinger til mediespråk: omfang, følelser, konflikt, ansvar, tid, kilde, usikkerhet, tall og fortelling. Kontrollspørsmålene kan brukes i journalistikkundervisningen ved Skrivekunstakademiet og i Paradisavisas språkseksjon. Treff er ikke bevis på feil, partiskhet eller manipulasjon. Skill journalistens formuleringer fra sitater; vurder dokumentasjon, kontekst og sjanger. Ikke tilskriv følelser eller motiver uten grunnlag, og ikke dikt opp tall, kilder eller presise erstatninger når informasjonen mangler. Dataene er utkast, ikke aktiv analysefunksjon.
+
+## Kulturprøven
+
+`culture-tests.nb.json` inneholder åtte redaksjonelle kontrollspørsmål med 50 koblinger om nasjonale selvbilder, institusjonelle fortellinger, normer og tilhørighet, kollektive generaliseringer, naturalisering, tradisjon og endring, historiefortelling og arbeid/status. Skill symbolsk identitet, normativ vurdering og etterprøvbar påstand. Kulturhypoteser er mulige fortolkninger, ikke dokumenterte årsaksforklaringer eller vurderinger av enkeltpersoner. Undersøk variasjon innad i grupper, historisk kontekst og relevante kilder. Treff er ikke bevis på fordommer. Registeret kan brukes i Skrivekunstakademiet og Paradisavisas språkseksjon etter faglig gjennomgang. Dataene er utkast, ikke aktiv analysefunksjon.
