@@ -1,0 +1,69 @@
+name: AHA isolated blind pilot (one shot)
+
+on:
+  push:
+    branches: ['test/aha-blind-20261204']
+    paths: ['.github/aha-blind-approved-20261204.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aha-blind-pilot-20261204-one-shot
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.repository == 'EchoNetAHA/AHA-EchoNet' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    environment: aha-insight-blind-pilot
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify one-shot branch, approval marker, and no rerun
+        env:
+          AHA_BEFORE_SHA: ${{ github.event.before }}
+        run: bash scripts/guard-aha-blind-pilot.sh
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify offline safeguards
+        run: node --test tests/aha-paired-blind-capture.test.mjs tests/aha-paired-blind-evaluation.test.mjs
+      - name: Collect model answers with capped calls
+        id: capture
+        env:
+          OPENAI_API_KEY: ${{ secrets.AHA_BLIND_OPENAI_API_KEY }}
+          AHA_BLIND_MODEL: gpt-4.1-mini
+        run: |
+          test -n "$OPENAI_API_KEY" || { printf '%s\n' 'Dedicated environment secret is missing; no requests made.' >&2; exit 1; }
+          node scripts/aha-paired-blind-capture.mjs run RUN_AHA_PAIRED_BLIND_60 "$RUNNER_TEMP/capture.json"
+      - name: Prepare blinded review packet
+        if: always() && steps.capture.outcome != 'skipped'
+        shell: bash
+        run: |
+          test -f "$RUNNER_TEMP/capture.json" || exit 0
+          if ! node -e 'const x=require(process.argv[1]); if (!Array.isArray(x.cases)) process.exit(1)' "$RUNNER_TEMP/capture.json"; then
+            echo 'Capture did not finish; no review file created.'
+            exit 0
+          fi
+          node scripts/aha-paired-blind-evaluation.mjs pack "$RUNNER_TEMP/capture.json" "$RUNNER_TEMP/aha-blind-review"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.capture.outcome != 'skipped'
+        with:
+          name: aha-blind-review
+          path: |
+            ${{ runner.temp }}/aha-blind-review/review.json
+            ${{ runner.temp }}/aha-blind-review/ballot.json
+          retention-days: 1
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.capture.outcome != 'skipped'
+        with:
+          name: aha-blind-unblinding-key
+          path: ${{ runner.temp }}/aha-blind-review/PRIVATE-key.json
+          retention-days: 1
+          if-no-files-found: ignore
