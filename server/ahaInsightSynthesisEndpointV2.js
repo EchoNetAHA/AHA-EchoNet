@@ -13,6 +13,7 @@ import {
   MAX_VALIDATION_ATTEMPTS,
   applyStabilityRequestPolicy,
   validateStabilitySynthesis,
+  resolvePairedEvidence,
   addRetryInstruction
 } from "./ahaInsightSynthesisStabilityV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
@@ -69,13 +70,27 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
         expected_format: SYNTHESIS_OUTPUT_SCHEMA
       }));
     }
-    if (typeof body.text !== "string" || !body.text.trim()) {
+    const paired = Object.hasOwn(body, "source_pair");
+    let sourcePair;
+    if (paired) {
+      const pair = body.source_pair;
+      if (Object.hasOwn(body, "text") || !pair || typeof pair !== "object" || Array.isArray(pair)
+        || Object.keys(pair).length !== 2 || !Object.hasOwn(pair, "note") || !Object.hasOwn(pair, "article")
+        || [pair.note, pair.article].some(text => typeof text !== "string" || !text.trim())) {
+        return sendJson(res, 400, synthesisErrorBody("invalid_insight_synthesis_source_pair"));
+      }
+      sourcePair = { note: pair.note, article: pair.article };
+    } else if (typeof body.text !== "string" || !body.text.trim()) {
       return sendJson(res, 400, synthesisErrorBody("invalid_text"));
     }
-    if (body.text.length > SYNTHESIS_MAX_SOURCE_CHARS) {
+    const sourceText = paired ? [sourcePair.note, sourcePair.article].join("\n\n") : body.text;
+    if (sourceText.length > SYNTHESIS_MAX_SOURCE_CHARS) {
       return sendJson(res, 400, synthesisErrorBody("text_too_long", {
         limit: SYNTHESIS_MAX_SOURCE_CHARS
       }));
+    }
+    if (paired && sourcePair.note.trim().replace(/\s+/g, " ").toLowerCase() === sourcePair.article.trim().replace(/\s+/g, " ").toLowerCase()) {
+      return sendJson(res, 400, synthesisErrorBody("duplicate_insight_synthesis_sources"));
     }
     if (!body.semantic_context || typeof body.semantic_context !== "object" || Array.isArray(body.semantic_context)) {
       return sendJson(res, 400, synthesisErrorBody("invalid_semantic_context"));
@@ -84,7 +99,6 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       return sendJson(res, 400, synthesisErrorBody("invalid_context"));
     }
 
-    const sourceText = body.text;
     let request;
     let responseRequirements;
     let costControl;
@@ -92,11 +106,13 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       costControl = resolveSynthesisCostControl(body.context || {}, MAX_VALIDATION_ATTEMPTS);
       responseRequirements = synthesisResponseRequirements({
         context: body.context || {},
-        semanticContext: body.semantic_context
+        semanticContext: body.semantic_context,
+        paired
       });
       request = applyStabilityRequestPolicy(buildSynthesisResponsesRequest({
         model,
         sourceText,
+        sourcePair,
         semanticContext: body.semantic_context,
         context: body.context || {}
       }));
@@ -111,6 +127,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
     let synthesis = null;
     let lastValidationErrors = [];
     let successfulAttempt = 0;
+    let evidenceSources;
     let modelCallCount = 0;
     const validationAttemptLimit = costControl.synthesis_validation_attempt_limit;
 
@@ -145,11 +162,13 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
 
       if (synthesis) {
         const stability = validateStabilitySynthesis(synthesis, sourceText);
-        if (stability.ok) {
+        const provenance = paired ? resolvePairedEvidence(synthesis, sourcePair) : null;
+        if (stability.ok && !provenance?.errors.length) {
+          evidenceSources = provenance?.evidenceSources;
           successfulAttempt = attempt;
           break;
         }
-        lastValidationErrors = stability.errors.map((item) => String(item).slice(0, 180)).slice(0, 32);
+        lastValidationErrors = [...stability.errors, ...(provenance?.errors ?? [])].map((item) => String(item).slice(0, 180)).slice(0, 32);
         synthesis = null;
       }
 
@@ -167,6 +186,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       blockedEnvelope.runtime = buildRuntimeManifest();
       blockedEnvelope.synthesis_attempts = modelCallCount;
       blockedEnvelope.validation_status = "blocked";
+      if (paired) blockedEnvelope.evidence_sources = [];
       blockedEnvelope.validation_errors = lastValidationErrors;
       if (costControl.requested) blockedEnvelope.cost_control = costControlEvidence(costControl, modelCallCount);
       return sendJson(res, 200, blockedEnvelope);
@@ -180,6 +200,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
     envelope.runtime = buildRuntimeManifest();
     envelope.synthesis_attempts = successfulAttempt;
     envelope.validation_status = "passed";
+    if (paired) envelope.evidence_sources = evidenceSources;
     if (costControl.requested) envelope.cost_control = costControlEvidence(costControl, modelCallCount);
     return sendJson(res, 200, envelope);
   };

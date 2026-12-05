@@ -1,0 +1,58 @@
+# AHA: kildepar i syntese V2
+
+Dette er en valgfri, skrivebeskyttet pilotkontrakt for den eksisterende
+semantiske ruten. Énkildekall med `text` er uendret.
+
+- Bruk `format: "aha_insight_synthesis_output_v2"` og
+  `source_pair: { note: "<notat>", article: "<artikkeltekst>" }` i stedet for
+  `text`. Samlet lengde følger eksisterende grense. Identiske kilder avvises.
+- Send eksisterende `semantic_context`. Et kildeutsagn der må passe ordrett i
+  minst én av kildene; konteksten er en lesestøtte, ikke belegg.
+- På parresponsen angir `evidence_sources[i][j]` opphavet (`note` eller
+  `article`) til `synthesis.candidates[i].evidence[j]`. Serveren bestemmer dette
+  fra sitatet. Ingen sitater godtas på tvers av grensen eller fra begge på én
+  gang. Hver kandidat trenger positivt belegg i begge kildene. Et forbehold
+  alene teller ikke.
+- Tom kandidatliste betyr at motoren ikke fant et resultat som kan vises.
+  Ved `validation_status: "blocked"` ble alle forsøk avvist. Ikke gjør et nytt
+  automatisk kall eller vis en avvist kandidat. Kildene lagres ikke av denne
+  flyten, og kildeparet returneres ikke som heltekst.
+
+Ordankeret er en nedre kvalitetsgrense, ikke en faglig garanti. En tolkning
+kan fortsatt være feil selv om de siterte ordene er relevante. Den ordinære
+klienten sender fortsatt enkeltkilder. Neste prøving er å velge to kilder
+eksplisitt, vise hvert kildesitat ved riktig etikett og teste det på iPad.
+
+Offline: `node --test tests/aha-synthesis-source-pair.test.cjs` bruker den
+vanlige format-rutingen med syntetiske tekster og simulert modellsvar.
+
+## Nettleserpiloten
+
+Åpne `aha-innsikt-pilot.html` i testbygget. «Vis et eksempel» er en tydelig
+merket demonstrasjon uten nettverkskall. For en forhåndsgodkjent modelltest
+mot en AHA-server som har parkontrakten, kan testmiljøet åpne siden med
+`?modell=1`. Bruk syntetiske tekster. Ett trykk sender begge utdragene som
+hver sin kilde og tillater ett modellforsøk. Resultatet lagres ikke og kan
+forkastes. En endring i kildene fjerner forrige resultat.
+
+I parmodus returnerer motoren høyst én innsikt, ikke en kvote. En lokal
+årsak i én av kildene kan ikke registreres som en kildebekreftet årsak til
+sammenstillingen. «Hva du kan bruke innsikten til» viser modellens begrunnelse,
+ikke et automatisk lagret tiltak.
+
+## Skill mellom port og innsiktskvalitet
+
+Kjør `node scripts/aha-paired-insight-quality-benchmark.mjs` på gammel og ny
+revisjon med samme testfil. `--strict` er ment som et senere kvalitetskrav:
+det feiler så lenge en håndmerket svak respons blir vist. Rapporter aksepterte
+gode eksempler og avviste svake eksempler separat. Testen bruker simulerte
+modellsvar i den ekte serverkoden. Den forteller hva porten slipper gjennom,
+ikke hvor ofte modellen produserer gode svar.
+
+Før en pilot med ekte modellsvar: behold samme kildepar, modell og oppsett
+på tvers av versjoner. Vurder svar uten å se hvilken versjon de kom fra:
+(1) bruker svaret en nødvendig opplysning fra hver kilde,
+(2) gir sammenstillingen noe nytt og en konkret neste undersøkelse,
+(3) er omfang, usikkerhet og årsak behandlet riktig,
+(4) avstår motoren der kildene ikke kan kobles meningsfullt?
+Et grammatisk velformulert sammendrag teller ikke som nyttig innsikt.

@@ -124,7 +124,9 @@ function safeObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : null;
 }
 
-function synthesisResponseRequirements({ context, semanticContext } = {}) {
+function synthesisResponseRequirements({ context, semanticContext, paired = false } = {}) {
+  // The pilot needs one reliable observation, not a forced diversity quota.
+  if (paired) return { paired: true };
   const requestContext = safeObject(context) || {};
   const retry = safeObject(requestContext.authoritative_quality_retry) || {};
   const sourceClaims = Array.isArray(semanticContext?.source_claims)
@@ -199,8 +201,8 @@ function validateSourceText(sourceText) {
   return source;
 }
 
-function validateSemanticContext(input, sourceText) {
-  const source = String(sourceText || "");
+function validateSemanticContext(input, sourceText, sourcePair) {
+  const sourceTexts = sourcePair ? [sourcePair.note, sourcePair.article] : [String(sourceText || "")];
   const context = safeObject(input);
   if (!context) throw new TypeError("insight_synthesis_semantic_context_required");
   if (containsForbiddenKeys(context)) throw new TypeError("insight_synthesis_semantic_context_forbidden_data");
@@ -231,7 +233,7 @@ function validateSemanticContext(input, sourceText) {
   });
   claims.forEach((item, index) => {
     exactKeys(item, ["text"], `semantic_claim:${index}`, errors);
-    if (validateText(item?.text, `semantic_claim:${index}:text`, errors, 800) && !source.includes(item.text)) {
+    if (validateText(item?.text, `semantic_claim:${index}:text`, errors, 800) && !sourceTexts.some(text => text.includes(item.text))) {
       errors.push(`semantic_claim:${index}:not_exact_source`);
     }
   });
@@ -252,7 +254,7 @@ function validateSemanticContext(input, sourceText) {
   return JSON.parse(JSON.stringify(context));
 }
 
-function buildSynthesisInstruction() {
+function buildSynthesisInstruction({ paired = false } = {}) {
   return [
     `Du er AHA Interpretation / Insight Synthesis V2 (${SYNTHESIS_PROMPT_VERSION}). Returner bare data som passer JSON-schemaet.`,
     "SOURCE_TEXT er eneste evidensautoritet. SEMANTIC_CONTEXT er strukturhjelp, ikke selvstendig bevis.",
@@ -262,8 +264,8 @@ function buildSynthesisInstruction() {
     "Hver kandidat må kombinere minst to distinkte ordrette evidence quotes fra SOURCE_TEXT og tilføre en tydelig semantisk transformasjon.",
     "Når context.deterministic_evidence_packets finnes, bruk pakkene som en deterministisk søkeplan for å dekke ulike deler av SOURCE_TEXT. Pakkene er ikke selvstendig bevis; evidence må fortsatt være ordrett i SOURCE_TEXT.",
     "Når context.authoritative_quality_retry finnes, rett hver oppgitt blocking_reason eksplisitt. Behold samme SOURCE_TEXT, samme terskler og samme evidensautoritet.",
-    "Når SOURCE_TEXT har minst to distinkte source claims, søk etter 2–4 selvstendige kandidater som kan bestå porten hver for seg. Behold ett presist sentralt source-begrep på tvers der det er faglig riktig, men la kandidatene uttrykke ulike sekundære relasjoner, grenser eller konsekvenser. Ikke fyll kvoten med duplikater eller svake kandidater.",
-    "Når authoritative_quality_retry.mode=projection_diversity_expansion, returner nye kandidater som utfyller covered_primary_types. Unngå excluded_primary_types, prioriter en source-støttet type fra preferred_primary_types, og ikke parafraser eller gjenta innsiktene i avoid_repeating_insights. Hver ny kandidat må uttrykke en annen hovedrelasjon enn både tidligere og øvrige kandidater; ulike typeetiketter alene gjør ikke to parafraser semantisk forskjellige.",
+    !paired && "Når SOURCE_TEXT har minst to distinkte source claims, søk etter 2–4 selvstendige kandidater som kan bestå porten hver for seg. Behold ett presist sentralt source-begrep på tvers der det er faglig riktig, men la kandidatene uttrykke ulike sekundære relasjoner, grenser eller konsekvenser. Ikke fyll kvoten med duplikater eller svake kandidater.",
+    !paired && "Når authoritative_quality_retry.mode=projection_diversity_expansion, returner nye kandidater som utfyller covered_primary_types. Unngå excluded_primary_types, prioriter en source-støttet type fra preferred_primary_types, og ikke parafraser eller gjenta innsiktene i avoid_repeating_insights. Hver ny kandidat må uttrykke en annen hovedrelasjon enn både tidligere og øvrige kandidater; ulike typeetiketter alene gjør ikke to parafraser semantisk forskjellige.",
     "Skriv insight, abstraction, why_it_matters og uncertainty på samme hovedspråk som SOURCE_TEXT. Ordrette evidence quotes beholder naturligvis kildens språk.",
     "abstraction skal kort forklare hva som er abstrahert eller koblet sammen utover de enkelte source claims.",
     "why_it_matters skal forklare hvorfor forståelsen er nyttig, ikke bare si at den er viktig.",
@@ -271,7 +273,7 @@ function buildSynthesisInstruction() {
     "Når SOURCE_TEXT beskriver at en endring i koordinering eller beslutningsstruktur gjør lokale valg eller arbeid lettere samtidig som uenighet, feil eller koordineringspress samler seg ved grenser mellom ansvar, moduler eller team, skal insight eller abstraction navngi selve forskyvningen: hva som blir lettere og hvilken grense den nye spenningen konsentreres ved.",
     "Behold source-groundede boundary-begreper eksplisitt, for eksempel 'ansvarsgrenser', 'grensene mellom ansvarsområdene' eller konkrete modul-/teamgrensesnitt. Ikke generaliser dem bort til bare 'plasseringen av uenighet' eller 'konfliktlokalisering'. Når source bare viser før/etter eller samvariasjon, formuler dette som pattern eller tension uten kausal påstand; bruk interpretive + uncertainty bare dersom du uttrykkelig formulerer en mulig mekanisme.",
     "Vær særlig varsom med kausalitet. Co-occurrence, tidsrekkefølge, før/etter og flere samtidige observasjoner er ikke automatisk årsak.",
-    "causal_status=source_explicit er bare tillatt når hele årsaksrelasjonen i selve synthesized insight er uttrykt eksplisitt i kandidatens evidence quotes, ikke bare én lokal delrelasjon et annet sted i SOURCE_TEXT.",
+    !paired && "causal_status=source_explicit er bare tillatt når hele årsaksrelasjonen i selve synthesized insight er uttrykt eksplisitt i kandidatens evidence quotes, ikke bare én lokal delrelasjon et annet sted i SOURCE_TEXT.",
     "En mekanisme som kobler sammen flere source claims til en ny årsaksforklaring er interpretive selv om enkelte delrelasjoner er source-explicit.",
     "Når causal_status=interpretive må confidence være medium eller low og uncertainty må være ikke-tom og konkret beskrive hva source ikke beviser.",
     "Når causal_status=not_causal må selve insight-formuleringen også være ikke-kausal. Unngå uttrykk som 'fører ... til', 'skaper/skapes', 'gir', 'øker', 'reduserer', 'muliggjør', 'gjør at' og tilsvarende. Navngi i stedet den konkrete relasjonen, spenningen, grensen eller forskjellen som SOURCE_TEXT faktisk viser. 'Samtidig som', 'opptrer sammen med' og 'er forbundet med' kan brukes, men er ikke i seg selv en innsikt og skal ikke gjentas som samme setningsramme på tvers av kandidatene.",
@@ -281,28 +283,36 @@ function buildSynthesisInstruction() {
     "Bruk uncertainty aktivt når evidensen begrenser generalisering, kausalitet eller rekkevidde. Tom streng er tillatt bare når ingen materiell usikkerhet må synliggjøres.",
     "Returner heller null kandidater enn svake, generiske, source-nære eller kausalt overtolkede kandidater.",
     "Ikke foreslå lagring, canonical write, Chamber-write eller Meta-write."
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
-function buildSynthesisResponsesRequest({ model, sourceText, semanticContext, context = {} } = {}) {
+function buildSynthesisResponsesRequest({ model, sourceText, semanticContext, context = {}, sourcePair } = {}) {
   const source = validateSourceText(sourceText);
-  const semantic = validateSemanticContext(semanticContext, source);
+  const semantic = validateSemanticContext(semanticContext, source, sourcePair);
   const requestContext = safeObject(context);
   if (!requestContext) throw new TypeError("insight_synthesis_context_must_be_object");
   if (containsForbiddenKeys(requestContext)) throw new TypeError("insight_synthesis_context_forbidden_data");
   const modelName = normalizeWhitespace(model);
   if (!modelName) throw new TypeError("insight_synthesis_model_required");
-  const requirements = synthesisResponseRequirements({ context: requestContext, semanticContext: semantic });
+  const requirements = synthesisResponseRequirements({ context: requestContext, semanticContext: semantic, paired: Boolean(sourcePair) });
   const responseSchema = JSON.parse(JSON.stringify(SYNTHESIS_JSON_SCHEMA));
-  if (requirements.minimum_candidate_count > 0) {
+  if (requirements.paired) {
+    responseSchema.properties.candidates.maxItems = 1;
+    responseSchema.properties.candidates.items.properties.causal_status.enum = ["interpretive", "not_causal"];
+  } else if (requirements.minimum_candidate_count > 0) {
     responseSchema.properties.candidates.minItems = requirements.minimum_candidate_count;
   }
 
+  const baseInstruction = buildSynthesisInstruction({ paired: requirements.paired });
+  const instruction = sourcePair
+    ? baseInstruction.replaceAll("SOURCE_TEXT", "source_pair") + "\nNOTAT OG ARTIKKEL er separate kilder i source_pair. Bruk ett unikt, ordrett og faglig relevant supports-sitat fra hver kilde i hver kandidat. Returner høyst én kandidat. Velg den mest nyttige koblingen som hadde gått tapt med bare én kilde, ikke to parallelle sammendrag. Angi hvilken forskjell koblingen kan gjøre for en beslutning eller hva man bør undersøke videre. Skill mellom ulike mål, tidspunkter og grupper: en måling kan ikke avkrefte en opplevelse den ikke målte. En ny årsakssammenheng er høyst en hypotese (interpretive med konkret usikkerhet), også dersom ett sitat uttrykker en lokal årsak. Returner null kandidater hvis koblingen ikke er nyttig eller godt nok dokumentert."
+    : baseInstruction;
+  const sourceInput = sourcePair ? { source_pair: sourcePair } : { source_text: source };
   return {
     model: modelName,
     input: [
-      { role: "system", content: buildSynthesisInstruction() },
-      { role: "user", content: JSON.stringify({ contract: SYNTHESIS_CONTRACT, source_text: source, semantic_context: semantic, context: requestContext }) }
+      { role: "system", content: instruction },
+      { role: "user", content: JSON.stringify({ contract: SYNTHESIS_CONTRACT, ...sourceInput, semantic_context: semantic, context: requestContext }) }
     ],
     text: {
       format: {
@@ -347,6 +357,7 @@ function validateSynthesisPayload(payloadInput, sourceText, requirementsInput = 
   const candidates = Array.isArray(payload.candidates) ? payload.candidates : [];
   if (!Array.isArray(payload.candidates)) errors.push("candidates_not_array");
   if (candidates.length > 5) errors.push("candidates_too_many");
+  if (requirements.paired && candidates.length > 1) errors.push("paired_candidates_too_many");
   if (minimumCandidateCount > 0 && candidates.length < minimumCandidateCount) {
     errors.push(`candidates_below_requested_minimum:${minimumCandidateCount}`);
   }
@@ -410,6 +421,9 @@ function validateSynthesisPayload(payloadInput, sourceText, requirementsInput = 
     if (causalStatus === "not_causal" && usesCausalLanguage) {
       errors.push(`${label}:not_causal_contains_causal_language`);
     }
+    if (requirements.paired && causalStatus === "source_explicit") {
+      errors.push(`${label}:paired_source_explicit_causality`);
+    }
     if (causalStatus === "source_explicit" && !evidenceHasExplicitCausality) {
       errors.push(`${label}:source_explicit_causality_not_in_evidence`);
     }
@@ -472,6 +486,7 @@ export {
   INSIGHT_TYPES,
   SEMANTIC_REPEAT_THRESHOLD,
   semanticRepeatScore,
+  semanticContentTokens,
   buildSynthesisInstruction,
   synthesisResponseRequirements,
   buildSynthesisResponsesRequest,
