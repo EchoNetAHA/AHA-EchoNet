@@ -8390,12 +8390,31 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Penger er begrenset og må skaffes.",
-      "critical_analysis": "Penger og reelle ressurser er ulike; metaforen forklarer ikke hvordan penger skapes eller fordeles.",
+      "critical_analysis": "I privatøkonomien minner uttrykket om begrensede midler. Ved offentlige beslutninger bør det skilles mellom finansielle rammer, faktiske ressurser og fordelingsvalg.",
       "cultural_hypothesis": "Vi bruker naturbilder om knapphet.",
       "alternative": "Angi hvilke økonomiske og materielle begrensninger som gjelder.",
-      "variants": [],
+      "variants": [
+        "penger gror ikke på trær"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tre",
+          "url": "https://naob.no/ordbok/tre_3",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer det generelle idiomet om noe som er vanskelig å skaffe; Ibsens Peer Gynt (1874-utgave) gjelder vitner, ikke penger."
+        },
+        {
+          "title": "Aftenposten – Jo da, det vokser penger på trær",
+          "url": "https://www.aftenposten.no/kultur/kommentar/i/3JpaWL/jo-da-det-vokser-penger-paa-traer-anita-krohn-traaseth",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Norsk bruksbelegg i en kommentar fra 2019 som utfordrer uttrykket ved å vise til skogbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8404,12 +8423,24 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Et gode kan ha en kostnad selv når mottakeren ikke betaler.",
-      "critical_analysis": "Kostnad for samfunnet betyr ikke nødvendigvis betaling fra brukeren; frivillig arbeid og ekstern finansiering finnes.",
+      "critical_analysis": "En kostnad for samfunnet betyr ikke at hver bruker må betale. Skill mellom brukerpris, finansiering, ressursbruk og alternativkostnad.",
       "cultural_hypothesis": "Vi knytter goder til ressursbruk.",
       "alternative": "Skill pris, finansiering og alternativkostnad.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "det er ingen gratis lunsj",
+        "ingen gratis lunsj"
+      ],
+      "origin": "Språkrådet registrerer formuleringen som oversettelseslån fra engelsk. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Språkrådet – Oversettelseslån fra engelsk",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/oversettelseslan-fra-engelsk/",
+          "supports": "origin, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket er nevnt eksplisitt som et oversettelseslån."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8530,12 +8561,24 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Tidligere fordeler kan gi tilgang til nye fordeler.",
-      "critical_analysis": "Kumulative fordeler er mulige, men mekanismer og fordelingsvirkninger varierer.",
+      "critical_analysis": "I samfunnsanalyse kan uttrykket beskrive kumulative fordeler. Det er verken en universell økonomisk lov eller i seg selv en moralsk begrunnelse for ulikhet.",
       "cultural_hypothesis": "Vi observerer at fordeler kan forsterke hverandre.",
       "alternative": "Undersøk konkrete mekanismer som tilgang, nettverk og kapital.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "den som har, han skal få",
+        "den som har han skal få"
+      ],
+      "origin": "Bibelsk parallell i Matt 25,29, i lignelsen om talentene. Første sekulære bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 25,29 (1978/85)",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.25",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 29 dokumenterer formuleringen i lignelsen om talentene, ikke en moderne teori om inntektsfordeling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8585,15 +8628,27 @@
       "expression": "Å leve fra hånd til munn",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Ha lite økonomisk spillerom utover løpende behov.",
-      "critical_analysis": "Uttrykket angir ikke årsak, størrelse på buffer eller varighet.",
+      "meaning": "Så vidt klare nødvendige materielle eller økonomiske behov.",
+      "critical_analysis": "Uttrykket angir lite økonomisk handlingsrom, men ikke årsak, gjeld, buffer eller varighet. Det bør ikke brukes til å antyde manglende planlegging uten dokumentasjon.",
       "cultural_hypothesis": "Vi beskriver knapphet gjennom grunnleggende behov.",
       "alternative": "Beskriv inntekt, nødvendige utgifter og økonomisk buffer.",
       "variants": [
-        "leve fra hånd til munn"
+        "leve fra hånd til munn",
+        "lever fra hånd til munn",
+        "levde fra hånd til munn",
+        "leve fra hånden til munnen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hånd",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer betydningen og en eldre variant hos Ibsen, Et dukkehjem (1879)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8602,14 +8657,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Ha et kostbart forbruk eller en luksuriøs livsstil.",
-      "critical_analysis": "Høyt forbruk sier ikke alene noe om formue, gjeld eller moralsk verdi.",
+      "critical_analysis": "Høyt synlig forbruk sier ikke alene noe om formue, gjeld eller moralsk verdi.",
       "cultural_hypothesis": "Vi leser sosial status gjennom forbruk.",
       "alternative": "Skill forbruksnivå, finansiering og økonomisk bæreevne.",
       "variants": [
-        "leve på stor fot"
+        "leve på stor fot",
+        "lever på stor fot",
+        "levde på stor fot"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – fot",
+          "url": "https://ordbokene.no/nno/bm%2Cnn/fot",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer leve på stor fot om kostbar livsførsel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8617,15 +8683,29 @@
       "expression": "Å stramme inn livreima",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Redusere utgifter ved økonomisk knapphet.",
-      "critical_analysis": "Innstramminger rammer ulikt og kan ha konsekvenser for inntekt og tjenester.",
+      "meaning": "Leve mer sparsommelig eller redusere forbruket.",
+      "critical_analysis": "Metaforen fremstiller innstramming som en kroppslig handling. Ved offentlige kutt bør en undersøke hvem som mister tjenester, hvem som sparer penger, og hvilke kostnader som flyttes til andre.",
       "cultural_hypothesis": "Vi bruker kroppslig disiplin som økonomisk bilde.",
       "alternative": "Angi hva som kuttes, hvem som rammes og forventet virkning.",
       "variants": [
-        "stramme inn livreima"
+        "stramme inn livreima",
+        "stramme inn livremmen",
+        "spenne inn livreima",
+        "spenne inn livremmen",
+        "strammer inn livreima",
+        "strammet inn livreima"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – livrem",
+          "url": "https://naob.no/ordbok/livrem",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer spenne/stramme inn livremmen og et belegg hos Erling Pedersen, Arven (1979)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8634,14 +8714,27 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Vurdere små utgifter nøye.",
-      "critical_analysis": "Nøysomhet løser ikke nødvendigvis utilstrekkelig inntekt eller høye nødvendige kostnader.",
+      "critical_analysis": "Nøysomhet kan redusere utgifter, men løser ikke nødvendigvis lave inntekter. Uttrykket kan individualisere problemer som også skyldes boligkostnader eller andre strukturelle forhold.",
       "cultural_hypothesis": "Vi knytter økonomisk mestring til individuell kontroll.",
       "alternative": "Skille sparepotensial fra strukturelle budsjettproblemer.",
       "variants": [
-        "snu på hver krone"
+        "snu på hver krone",
+        "snu på krona",
+        "snu på kronen",
+        "snur på hver krone",
+        "snudde på hver krone"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – snu",
+          "url": "https://ordbokene.no/nob/bm/snu",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer den beslektede formen snu på krona om sparsomhet; daterer ikke den utvidede formen med hver."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8649,15 +8742,27 @@
       "expression": "Å kaste penger ut av vinduet",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Bruke penger uten tilstrekkelig nytte.",
-      "critical_analysis": "Nytte kan være ikke-monetær, langsiktig eller ulikt vurdert.",
+      "meaning": "Sløse med penger eller bruke dem på noe som anses nytteløst.",
+      "critical_analysis": "Uttrykket kan erklære noe sløsing før nytten er målt. Langsiktige gevinster, ikke-monetær verdi og gevinster for andre kan bli usynlige.",
       "cultural_hypothesis": "Vi forbinder sløsing med fysisk tap.",
       "alternative": "Angi formålet, kostnaden og alternativene.",
       "variants": [
-        "kaste penger ut av vinduet"
+        "kaste penger ut av vinduet",
+        "kaster penger ut av vinduet",
+        "kastet penger ut av vinduet",
+        "penger rett ut av vinduet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vindu",
+          "url": "https://naob.no/ordbok/vindu",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer sløsing med belegg i Motor (2005) og Erlend Loe, Fvonk (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8666,14 +8771,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Ødelegge en varig inntektskilde for kortsiktig gevinst.",
-      "critical_analysis": "Det forutsetter at inntektskilden faktisk er verdifull og bærekraftig.",
+      "critical_analysis": "Uttrykket retter oppmerksomheten mot framtidig avkastning, men forutsetter at inntektskilden faktisk er verdifull og bærekraftig.",
       "cultural_hypothesis": "Vi advarer mot kortsiktig uttak.",
       "alternative": "Sammenlign kortsiktig gevinst med framtidig nettoverdi.",
       "variants": [
-        "drepe høna som legger gullegg"
+        "drepe høna som legger gullegg",
+        "drepe hønen som legger gullegg",
+        "slakte høna som legger gullegg"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedparallell i den tradisjonelle Æsop-fabelen om gåsen som legger gullegg. Første norske bruk av hønevarianten er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Library of Congress – The Goose & the Golden Egg",
+          "url": "https://read.gov/aesop/091.html",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fabelens motiv er at eieren ødelegger sin varige inntektskilde i håp om rask rikdom. Kilden dokumenterer billedbakgrunn, ikke norsk språkbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8681,13 +8797,25 @@
       "expression": "En melkeku",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En aktivitet eller ressurs gir jevn inntekt.",
-      "critical_analysis": "Inntekt er ikke det samme som nettoresultat; videre investering kan være nødvendig.",
+      "meaning": "Noen eller noe som utnyttes som en vedvarende kilde til økonomisk fordel.",
+      "critical_analysis": "Betegnelsen rammer inn et inntektsforhold som utnyttelse. Det kan være treffende, men krever analyse av hvem som betaler, gjensidige ytelser og overskuddets fordeling.",
       "cultural_hypothesis": "Vi ser inntektsgivende ressurser som produktive dyr.",
       "alternative": "Skill omsetning, kostnader og forventet nettoinntekt.",
-      "variants": [],
+      "variants": [
+        "melkekua",
+        "melkekuen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – melkeku",
+          "url": "https://naob.no/ordbok/melkeku",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk betydning hos Ove Arthur Ansteinsson (1912), Erling Winsnes (1928) og Morgenbladet (1930)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8695,13 +8823,26 @@
       "expression": "En gullgruve",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En mulighet framstilles som svært innbringende.",
-      "critical_analysis": "Forventet gevinst kan skjule kostnader, risiko og usikkerhet.",
+      "meaning": "En svært verdifull kilde til penger, kunnskap eller andre goder.",
+      "critical_analysis": "Metaforen kan skjule investeringskostnader, risiko og usikkerhet. Samtidig kan en gullgruve være en kunnskapsressurs uten økonomisk avkastning.",
       "cultural_hypothesis": "Vi knytter sjeldne ressurser til økonomisk mulighet.",
       "alternative": "Beskriv dokumenterte inntektsmuligheter og kostnader.",
-      "variants": [],
+      "variants": [
+        "gullgruven",
+        "gullgruva",
+        "gullgrube"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gullgruve",
+          "url": "https://naob.no/ordbok/gullgruve",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer både materiell og åndelig rikdomskilde; belegg hos H. Schulze (1865), Asbjørnsen (1879) og Kielland, Fortuna (1884)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8709,13 +8850,26 @@
       "expression": "Gull og grønne skoger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Store fordeler eller rikdom loves.",
-      "critical_analysis": "Løfter må skilles fra realistiske resultater og dokumenterte vilkår.",
+      "meaning": "Store rikdommer eller fordeler, særlig som gjenstand for et løfte.",
+      "critical_analysis": "Uttrykket kan avsløre urealistiske løfter, men også avfeie gjennomførbare forslag uten undersøkelse. Vurder ressurser, finansiering og målbare forpliktelser.",
       "cultural_hypothesis": "Vi bruker overflodsbilder om håp.",
       "alternative": "Angi hva som loves, på hvilket grunnlag og med hvilken risiko.",
-      "variants": [],
+      "variants": [
+        "love gull og grønne skoger",
+        "lover gull og grønne skoger",
+        "lovet gull og grønne skoger"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gull",
+          "url": "https://naob.no/ordbok/gull_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer løftekonstruksjonen, politisk variant hos Terje Stigen (1988) og belegg hos Marita Liabø (2001)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8737,15 +8891,26 @@
       "expression": "Å spare seg til fant",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Overdreven sparing kan svekke økonomien eller gi tap.",
-      "critical_analysis": "Ikke all sparing er skadelig; virkningen avhenger av hvilke utgifter som kuttes.",
+      "meaning": "Spare slik at forholdene blir dårligere eller fattigslige.",
+      "critical_analysis": "Et kutt kan redusere kapasitet, vedlikehold eller forebygging. Sammenlign besparelser med framtidige kostnader og kvalitetstap; ikke all sparing er skadelig.",
       "cultural_hypothesis": "Vi advarer mot nøysomhet som undergraver sitt eget formål.",
       "alternative": "Vurder sparingens nettoeffekt over relevant tid.",
       "variants": [
-        "spare seg til fant"
+        "spare seg til fant",
+        "sparer seg til fant",
+        "spart seg til fant"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fant",
+          "url": "https://naob.no/ordbok/fant",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer det muntlige idiomet og et eksempel om utilstrekkelig brannstyrke fra Adresseavisen 17.05.2007."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8754,14 +8919,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Kritikk av å vurdere alt gjennom markedspris.",
-      "critical_analysis": "Priskunnskap utelukker ikke forståelse av andre verdier; kritikken krever kontekst.",
+      "critical_analysis": "Sitatet skiller markedspris fra bredere verdi. I originaldialogen settes kynikeren også opp mot sentimentalisten som mangler kunnskap om markedspris; dette nyanserer en ensidig avvisning av økonomisk kunnskap.",
       "cultural_hypothesis": "Vi skiller økonomisk måling fra meningsfull verdi.",
       "alternative": "Undersøk hvilke verdier pris ikke fanger opp.",
       "variants": [
-        "kjenne prisen på alt og verdien av ingenting"
+        "kjenne prisen på alt og verdien av ingenting",
+        "kjenner prisen på alt og verdien av ingenting",
+        "prisen på alt og verdien av ingenting"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Engelsk formulering i Oscar Wildes Lady Windermere's Fan, akt III, som Lord Darlingtons definisjon av en kyniker. Første norske oversettelse er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Oscar Wilde – Lady Windermere's Fan, akt III (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/files/790/790-h/790-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten dokumenterer replikken og Cecil Grahams motsvar."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8783,13 +8959,32 @@
       "expression": "Penger lukter ikke",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Pengenes opprinnelse framstilles som irrelevant for bruken.",
-      "critical_analysis": "Pengenes kilde kan ha juridisk og etisk betydning selv om samme beløp har samme kjøpekraft.",
+      "meaning": "Penger avslører ikke hvordan de er ervervet.",
+      "critical_analysis": "At penger er ombyttelige betyr ikke at inntektskilden er juridisk eller etisk likegyldig. Uttrykket kan flytte oppmerksomhet fra opprinnelsen til kjøpekraften.",
       "cultural_hypothesis": "Vi skiller betalingsmiddel fra moralsk opphav.",
       "alternative": "Undersøk både beløp og hvordan midlene er skaffet.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "pengene lukter ikke"
+      ],
+      "origin": "Tradisjonell billedbakgrunn i Suetonius' beretning om Vespasian og Titus (Vespasian 23.3). Fortellingen dokumenterer ikke ordrett den senere latinske formuleringen pecunia non olet.",
+      "sources": [
+        {
+          "title": "Suetonius – Life of Vespasian 23.3 (Rolfe)",
+          "url": "https://lexundria.com/suet_ves/23.3/r",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Anekdote om en mynt fra en avgift på offentlige toaletter og spørsmål om myntens lukt."
+        },
+        {
+          "title": "Bokmålsordboka – lukte",
+          "url": "https://ordbokene.no/bm/36025",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer den norske faste formuleringen og dens betydning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8953,15 +9148,27 @@
       "expression": "Å få hjulene i gang",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Øke eller gjenoppta økonomisk aktivitet.",
-      "critical_analysis": "Høy aktivitet er ikke nødvendigvis det samme som høy velferd eller effektivitet.",
+      "meaning": "Sette i gang eller gjenoppta aktivitet.",
+      "critical_analysis": "Maskinmetaforen kan gjøre aktivitet til et mål i seg selv. Aktivitet må vurderes ut fra formål, kvalitet, fordeling og ressursbruk.",
       "cultural_hypothesis": "Vi forestiller oss økonomien som en maskin.",
       "alternative": "Angi hvilken aktivitet som skal økes og hvorfor.",
       "variants": [
-        "få hjulene i gang"
+        "få hjulene i gang",
+        "få hjulene i sving",
+        "får hjulene i gang",
+        "fikk hjulene i gang"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering få hjulene i sving i Arbeiderbladet (1928) om å få arbeidslivet i gang."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8969,15 +9176,26 @@
       "expression": "Å holde hjulene i gang",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Opprettholde økonomisk aktivitet.",
-      "critical_analysis": "Videreføring kan være nødvendig, men kan også binde ressurser til lite nyttig aktivitet.",
+      "meaning": "Opprettholde aktivitet eller virksomhet.",
+      "critical_analysis": "Kontinuitet kan sikre forsyning og arbeidsplasser, men også binde ressurser til lite nyttig aktivitet. Undersøk hva som opprettholdes og hvorfor.",
       "cultural_hypothesis": "Vi forbinder kontinuitet med maskinell drift.",
       "alternative": "Vurder hva som skal opprettholdes, nytten og alternativene.",
       "variants": [
-        "holde hjulene i gang"
+        "holde hjulene i gang",
+        "holder hjulene i gang",
+        "holdt hjulene i gang"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer holde hjulene i gang om fortsatt aktivitet med belegg hos Pål Gerhard Olsen, Pinse (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9002,14 +9220,26 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Sikre seg en andel av et gode eller marked.",
-      "critical_analysis": "Andelens legitimitet avhenger av rettigheter, bidrag og fordelingsregler.",
+      "critical_analysis": "Kakemetaforen fremstiller verdier som delbare. Andelens legitimitet avhenger av rettigheter, bidrag og fordelingsregler; ikke alle verdier lar seg dele slik.",
       "cultural_hypothesis": "Vi framstiller ressurser som delbare porsjoner.",
       "alternative": "Angi fordelingsgrunnlaget og hvem som berøres.",
       "variants": [
-        "ta sin del av kaka"
+        "ta sin del av kaka",
+        "ta sin del av kaken",
+        "sikre seg sin del av kaka",
+        "sikre seg sin del av kaken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kake",
+          "url": "https://naob.no/ordbok/kake_1",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer den beslektede formen sikre seg sin del av kaka/kaken om andel av utbytte eller fortjeneste."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9079,15 +9309,26 @@
       "expression": "Å være nede for telling",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En virksomhet eller person framstilles som alvorlig svekket.",
-      "critical_analysis": "En økonomisk vanskelighet er ikke nødvendigvis uopprettelig.",
+      "meaning": "Være utslått eller nær ved å være utslått.",
+      "critical_analysis": "En alvorlig vanskelighet er ikke nødvendigvis endelig. Metaforen kan skjule muligheter for omstilling, støtte eller gjenoppretting.",
       "cultural_hypothesis": "Vi bruker boksebilder om økonomiske tilbakeslag.",
       "alternative": "Beskriv den konkrete belastningen og mulighetene for bedring.",
       "variants": [
-        "være nede for telling"
+        "være nede for telling",
+        "er nede for telling",
+        "var nede for telling"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra boksing, der en bokser telles etter å ha blitt slått ned. NAOB dokumenterer både idrettslig og overført bruk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nede",
+          "url": "https://naob.no/ordbok/nede",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer konkret boksebruk i VG (1947), overført sportsbruk i VG (1972) og politisk bruk i Aftenposten (1985)."
+        }
+      ],
       "status": "utkast"
     },
     {
