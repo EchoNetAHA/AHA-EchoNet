@@ -11222,16 +11222,27 @@
       "expression": "Å sette seg på sin høye hest",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Opptre som moralsk eller sosialt overlegen.",
-      "critical_analysis": "En sterk moralsk innvending er ikke nødvendigvis uttrykk for arroganse.",
+      "meaning": "Opptre overlegent eller hovmodig.",
+      "critical_analysis": "En påstand om hovmod kan avlede oppmerksomheten fra en saklig innvending. Skill mellom personens fremtoning og argumentets innhold.",
       "cultural_hypothesis": "Vi knytter overlegenhet til fysisk høyde.",
       "alternative": "Vurder argumentet og måten det framføres på hver for seg.",
       "variants": [
         "sette seg på sin høye hest",
-        "sette seg på den høye hest"
+        "sette seg på den høye hest",
+        "sitte på sin høye hest",
+        "sitter på sin høye hest"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB forklarer billedbakgrunnen med ridderens større stridshest; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hest",
+          "url": "https://naob.no/ordbok/hest",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB knytter bildet til ridderens skifte til større stridshest før kamp. Sandemose (1949) og Tove Nilsen (2000) dokumenterer overført bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12041,13 +12052,24 @@
       "expression": "Makt korrumperer",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Makt kan gi mulighet til misbruk.",
-      "critical_analysis": "Maktmisbruk er ikke uunngåelig; kontroll, normer og institusjoner påvirker risikoen.",
+      "meaning": "Makt kan øke risikoen for moralsk eller institusjonell korrupsjon.",
+      "critical_analysis": "Kortformen utelater forbeholdet om tendens i originalen. Maktmisbruk bør undersøkes i lys av kontrollmekanismer, insentiver og faktisk atferd, ikke utledes automatisk av en posisjon.",
       "cultural_hypothesis": "Vi forbinder ubegrenset handlingsrom med moralsk fare.",
       "alternative": "Undersøk konkrete maktmidler og kontrollmekanismer.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "makt har en tendens til å korrumpere"
+      ],
+      "origin": "Kortform av et utsagn dokumentert i Lord Actons brevveksling med Mandell Creighton (1887).",
+      "sources": [
+        {
+          "title": "Acton–Creighton Correspondence (1887) – Online Library of Liberty",
+          "url": "https://dev.oll.libertyfund.org/titles/acton-acton-creighton-correspondence",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Brevvekslingen dokumenterer Actons formulering om maktens korrumperende tendens og absolutt makt. Første norske bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12055,13 +12077,24 @@
       "expression": "Absolutt makt korrumperer absolutt",
       "category": "samfunn",
       "assessment": "misvisende",
-      "meaning": "Ubegrenset makt framstilles som sikker kilde til korrupsjon.",
-      "critical_analysis": "Et kategorisk utsagn om alle makthavere krever mer enn historiske eksempler; risikoen kan likevel være alvorlig.",
+      "meaning": "Ubegrenset makt fremstilles som særlig utsatt for korrupsjon.",
+      "critical_analysis": "Et historisk utsagn om makt og moralsk ansvar, ikke en dokumentert universell naturlov. Undersøk hvordan makt konsentreres og hvilke reelle motmakter som finnes.",
       "cultural_hypothesis": "Vi advarer mot maktkonsentrasjon gjennom absolutte formuleringer.",
       "alternative": "Undersøk hvordan manglende motmakt øker risikoen for misbruk.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "absolutt makt korrumperer fullstendig"
+      ],
+      "origin": "Lord Actons brevveksling med Mandell Creighton (1887). Norsk oversettelseshistorie er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Acton–Creighton Correspondence (1887) – Online Library of Liberty",
+          "url": "https://dev.oll.libertyfund.org/titles/acton-acton-creighton-correspondence",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Brevvekslingen dokumenterer Actons formulering om maktens korrumperende tendens og absolutt makt. Første norske bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12219,15 +12252,27 @@
       "expression": "Å ta roret",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Overta styringen eller ledelsen.",
-      "critical_analysis": "Å overta en rolle sikrer ikke at retning eller beslutninger blir bedre.",
+      "meaning": "Overta styringen, konkret av et fartøy eller overført av en virksomhet.",
+      "critical_analysis": "Bildet gjør ledelse til et spørsmål om én styrende person. I en organisasjon kan beslutninger i virkeligheten være fordelt mellom flere aktører.",
       "cultural_hypothesis": "Vi ser ledelse som navigasjon.",
       "alternative": "Avklar mandat, mål og hvordan beslutningene skal vurderes.",
       "variants": [
-        "ta roret"
+        "ta roret",
+        "tar roret",
+        "tok roret",
+        "ta over roret"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ror",
+          "url": "https://naob.no/ordbok/roret",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer konkret styring og samfunnsmetaforen hos Ibsen, Kejser og Galilæer (1873), der statens ror omtales."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12251,15 +12296,28 @@
       "expression": "Å stå ved roret",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha ansvar for retning og styring.",
-      "critical_analysis": "En styrende rolle er ikke ensbetydende med full kontroll over omgivelsene.",
+      "meaning": "Ha en styrende eller ledende posisjon.",
+      "critical_analysis": "Skipsbildet kan forenkle et sammensatt styringssystem til én leder. Formell posisjon må skilles fra faktisk beslutningsmakt og ansvar.",
       "cultural_hypothesis": "Vi knytter lederskap til navigasjon under usikkerhet.",
       "alternative": "Skill ansvar for beslutninger fra forhold utenfor lederens kontroll.",
       "variants": [
-        "stå ved roret"
+        "stå ved roret",
+        "sitte ved roret",
+        "sitter ved roret",
+        "satt ved roret",
+        "står ved roret"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ror",
+          "url": "https://naob.no/ordbok/roret",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer den beslektede sitte-formen om politisk styring hos Kaja Schjerven Mollerin (2017)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12331,15 +12389,26 @@
       "expression": "Å holde noen i ørene",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Følge tett med på eller disiplinere andre.",
-      "critical_analysis": "Tilsyn må være forholdsmessig og respektere selvstendighet.",
+      "meaning": "Føre streng kontroll med noen.",
+      "critical_analysis": "Uttrykket kan fremstille voksne medarbeidere eller borgere som barn som trenger disiplinering. Kontrollens formål, forholdsmessighet og legitimitet må vurderes.",
       "cultural_hypothesis": "Vi kan forstå styring som fysisk korrigering.",
       "alternative": "Avklar forventninger, oppfølging og rom for selvstendig arbeid.",
       "variants": [
-        "holde noen i ørene"
+        "holde noen i ørene",
+        "holder noen i ørene",
+        "holdt noen i ørene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – øre",
+          "url": "https://naob.no/ordbok/%C3%B8re_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer uttrykket med litterært belegg i Vilhelm Krags Baldevin (1925)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12347,16 +12416,27 @@
       "expression": "Å styre med jernhånd",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Lede gjennom streng kontroll.",
-      "critical_analysis": "Strenghet er ikke nødvendigvis effektivitet; beskrivelsen krever dokumentert praksis.",
+      "meaning": "Utøve streng, hard eller ufølsom styring.",
+      "critical_analysis": "Metaforen skiller ikke mellom tydelig ledelse, tvang og vilkårlig maktbruk. Beskriv konkrete styringsmidler, konsekvenser og klagemuligheter.",
       "cultural_hypothesis": "Vi knytter autoritet til hardhet.",
       "alternative": "Undersøk regler, sanksjoner og muligheter for medvirkning.",
       "variants": [
         "styre med jernhånd",
-        "styrer med jernhånd"
+        "styrer med jernhånd",
+        "styrte med jernhånd",
+        "lede med jernhånd"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – jernhånd",
+          "url": "https://naob.no/ordbok/jernh%C3%A5nd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer ledelse med jernhånd i Dagbladet (1986) og styring av et land hos Pedro Carmona-Alvarez (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12380,17 +12460,27 @@
       "expression": "Å sette foten ned",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Fastsette en grense eller stoppe en handling.",
-      "critical_analysis": "En tydelig grense er ikke automatisk legitim; myndighet og begrunnelse er avgjørende.",
+      "meaning": "Stanse en praksis eller markere at man ikke godtar mer.",
+      "critical_analysis": "En tydelig grense kan være legitim, men uttrykket kan skjule hvem som har myndighet til å sette den og om beslutningen er begrunnet.",
       "cultural_hypothesis": "Vi knytter besluttsomhet til kroppslig kraft.",
       "alternative": "Oppgi grensen, begrunnelsen og mandatet.",
       "variants": [
         "sette foten ned",
         "setter foten ned",
-        "satte foten ned"
+        "satte foten ned",
+        "sette foten ned for noe"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til engelsk put one's foot down; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB angir engelsk språklig forbilde og bruksbelegg fra Dagbladet (1977) om disiplin i Forsvaret."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12446,16 +12536,27 @@
       "expression": "Å danse etter noens pipe",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Innrette seg etter en annens ønsker.",
-      "critical_analysis": "Samarbeid eller avtalt arbeidsdeling er ikke i seg selv underkastelse.",
+      "meaning": "Føye seg etter en annens vilje.",
+      "critical_analysis": "Metaforen kan beskrive reell avhengighet, men samarbeid og frivillig enighet er ikke nødvendigvis underkastelse. Undersøk hvilke alternativer aktøren faktisk har.",
       "cultural_hypothesis": "Vi ser avhengighet som styrt bevegelse.",
       "alternative": "Avklar hvem som har beslutningsmakt og hvor frivillig tilpasningen er.",
       "variants": [
         "danse etter noens pipe",
-        "danse etter andres pipe"
+        "danse etter andres pipe",
+        "danser etter noens pipe",
+        "danset etter noens pipe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – danse",
+          "url": "https://naob.no/ordbok/danse%2Better%2Bnoens%2Bpipe",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Jonas Lie i Gaa paa! (1882)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12540,13 +12641,26 @@
       "expression": "Det sitter i veggene",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Kultur eller vaner oppleves som dypt forankret i et miljø.",
-      "critical_analysis": "Normer er ikke uforanderlige og må beskrives gjennom observerbar praksis.",
+      "meaning": "Være dypt innarbeidet i kulturen til en organisasjon eller et miljø.",
+      "critical_analysis": "Metaforen kan få menneskeskapte rutiner til å fremstå som uforanderlige. Kartlegg opplæring, beslutningspraksis og insentiver som faktisk viderefører kulturen.",
       "cultural_hypothesis": "Vi fremstiller organisasjonskultur som en del av bygningen.",
       "alternative": "Identifiser rutiner, forventninger og insentiver som opprettholder mønsteret.",
-      "variants": [],
+      "variants": [
+        "sitte i veggene",
+        "sitter i veggene",
+        "satt i veggene"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vegg",
+          "url": "https://naob.no/ordbok/vegg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Organisatoriske rutiner i Universitas (11.05.2004), og skolekultur i Avisa Nordland (08.06.2014)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12596,16 +12710,28 @@
       "expression": "Å gå tjenestevei",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Følge formelle kommunikasjons- eller beslutningslinjer.",
-      "critical_analysis": "Formelle kanaler kan være nyttige, men må ikke blokkere legitim varsling eller nødvendige avklaringer.",
+      "meaning": "Følge organisasjonens ordinære hierarkiske kommunikasjons- eller beslutningsvei.",
+      "critical_analysis": "Tjenestevei kan sikre sporbarhet og ansvar, men kan også bli en barriere mot kritikk. Skill legitim saksbehandling fra hindringer for lovlig varsling.",
       "cultural_hypothesis": "Vi forbinder orden med fastlagte informasjonsveier.",
       "alternative": "Velg riktig kanal ut fra sak, ansvar og behov for uavhengig behandling.",
       "variants": [
         "gå tjenestevei",
-        "går tjenestevei"
+        "går tjenestevei",
+        "gå ad tjenestevei",
+        "følge tjenestevei",
+        "gikk tjenestevei"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tjenestevei",
+          "url": "https://naob.no/ordbok/tjenestevei",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer gå tjenestevei hos Jo Nesbø (2003) og følge tjenestevei hos Torgrim Eggen (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12629,15 +12755,27 @@
       "expression": "Å ha siste ordet",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha avgjørende myndighet eller avslutte en diskusjon.",
-      "critical_analysis": "Avgjørelsesmyndighet innebærer ikke at beslutningen er faglig riktig.",
+      "meaning": "Ha den avgjørende konklusjonen eller beslutningen.",
+      "critical_analysis": "Å avslutte en debatt betyr ikke nødvendigvis å ha rett. Skill mellom formell avgjørelsesmyndighet og argumentets kvalitet.",
       "cultural_hypothesis": "Vi knytter avslutning av samtalen til makt.",
       "alternative": "Skill retten til å beslutte fra kvaliteten på begrunnelsen.",
       "variants": [
-        "ha siste ordet"
+        "ha siste ordet",
+        "få siste ord",
+        "ha det siste ordet",
+        "fikk siste ord"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ord",
+          "url": "https://naob.no/ordbok/ord_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ibsens Brand (1885-utgave) og Tore Rems Olav V. Krigeren (2021) dokumenterer bruken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12661,16 +12799,27 @@
       "expression": "Å ha frie tøyler",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha stort selvstendig handlingsrom.",
-      "critical_analysis": "Handlingsfrihet kan fortsatt være avgrenset av ansvar, ressurser og rettigheter.",
+      "meaning": "Ha betydelig frihet til å handle eller bestemme.",
+      "critical_analysis": "Frihet innen et mandat er ikke nødvendigvis fravær av ansvar. Metaforen bør erstattes med en konkret beskrivelse av beslutningsrom, rammer og kontroll.",
       "cultural_hypothesis": "Vi beskriver autonomi som fravær av ytre styring.",
       "alternative": "Angi mandat, grenser og oppfølgingsansvar.",
       "variants": [
         "ha frie tøyler",
-        "har frie tøyler"
+        "har frie tøyler",
+        "få frie tøyler",
+        "gi frie tøyler"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – frie tøyler",
+          "url": "https://ordbokene.no/bm/106055",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer uttrykket og eksemplifiserer frihet gitt til en arkitekt. Første bruk er ikke datert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12678,15 +12827,27 @@
       "expression": "Å få blankofullmakt",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få svært vid myndighet uten detaljerte forhåndskrav.",
-      "critical_analysis": "Uttrykket må skilles fra en faktisk juridisk fullmakt; kontroll og formål er fortsatt relevante.",
+      "meaning": "Få myndighet til å handle med vidt skjønn.",
+      "critical_analysis": "En vid fullmakt er ikke nødvendigvis grenseløs. Angi mandat, lovgrunnlag og kontrollmekanismer fremfor å anta at alt er tillatt.",
       "cultural_hypothesis": "Vi knytter bred myndighet til forhåndsgodkjenning.",
       "alternative": "Avklar hva fullmakten faktisk omfatter og hvordan den kontrolleres.",
       "variants": [
-        "få blankofullmakt"
+        "få blankofullmakt",
+        "gi blankofullmakt",
+        "fikk blankofullmakt",
+        "gitt blankofullmakt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blankofullmakt",
+          "url": "https://naob.no/ordbok/blankofullmakt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller underskrevet fullmakt med åpne felter fra vid skjønnsmyndighet. Belegg hos H. Schulze (1865)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12694,15 +12855,26 @@
       "expression": "Å binde noen på hender og føtter",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Begrense noens handlingsrom sterkt.",
-      "critical_analysis": "Begrensninger kan være legitime, men må vurderes etter formål, omfang og konsekvens.",
+      "meaning": "Begrense en persons handlingsrom sterkt.",
+      "critical_analysis": "Metaforen kan skjule forskjellen mellom ufravikelige rammer, valgfrie rutiner og egen risikovurdering. Identifiser den konkrete begrensningen.",
       "cultural_hypothesis": "Vi uttrykker manglende frihet gjennom kroppslig binding.",
       "alternative": "Angi hvilke regler eller vilkår som begrenser hvilke handlinger.",
       "variants": [
-        "binde noen på hender og føtter"
+        "binde noen på hender og føtter",
+        "være bundet på hender og føtter",
+        "bundet på hender og føtter"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – binde",
+          "url": "https://naob.no/ordbok/binde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser både konkret binding og overført begrensning, med eksempel i passiv form."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12710,15 +12882,27 @@
       "expression": "Å ha en finger med i spillet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha bidratt til eller påvirket en prosess.",
-      "critical_analysis": "Mistanke om påvirkning er ikke dokumentasjon av faktisk innflytelse.",
+      "meaning": "Medvirke i noe, gjerne i en viktig, men lite synlig rolle.",
+      "critical_analysis": "Indirekte medvirkning er ikke automatisk manipulasjon. Påstander om skjult innflytelse krever dokumentasjon av handlinger, relasjoner og beslutninger.",
       "cultural_hypothesis": "Vi fremstiller makt som diskrete inngrep.",
       "alternative": "Angi hvilken handling eller beslutning aktøren påvirket.",
       "variants": [
-        "ha en finger med i spillet"
+        "ha en finger med i spillet",
+        "har en finger med i spillet",
+        "hadde en finger med i spillet",
+        "hatt en finger med i spillet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – finger",
+          "url": "https://naob.no/ordbok/fingeren",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Bergljot Hobæk Haff (1999) og viser en beslektet formulering hos Wergeland."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12742,15 +12926,27 @@
       "expression": "Å stå på god fot med",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha et godt forhold til en person eller institusjon.",
-      "critical_analysis": "En god relasjon er ikke nødvendigvis favorisering eller skjult maktbruk.",
+      "meaning": "Ha et godt forhold til noen.",
+      "critical_analysis": "Et godt forhold er ikke bevis på favorisering. Ved vurdering av habilitet må relasjon og beslutningsmyndighet undersøkes konkret.",
       "cultural_hypothesis": "Vi beskriver sosial tilgang som fysisk nærhet.",
       "alternative": "Skill legitimt samarbeid fra urettmessig særbehandling.",
       "variants": [
-        "stå på god fot med"
+        "stå på god fot med",
+        "stå på en god fot med",
+        "står på god fot med",
+        "stod på god fot med"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ibsens Vildanden (1884), Gisken Wildenvey (1975) og Gerd Brantenberg (1997)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13164,17 +13360,29 @@
       "expression": "Å svelge kameler",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Godta vanskelige kompromisser eller motvillige innrømmelser.",
-      "critical_analysis": "Kompromiss kan være saklig begrunnet selv om det bryter med tidligere preferanser.",
+      "meaning": "Godta noe som strider mot egne ønsker eller prinsipper for å inngå et kompromiss.",
+      "critical_analysis": "Metaforen fremstiller kompromisset som ubehagelig. Undersøk hva som gis opp, hva som oppnås og hvem som bærer kostnadene.",
       "cultural_hypothesis": "Vi beskriver politiske avveininger som ubehagelige kroppslige handlinger.",
       "alternative": "Angi hva som ble gitt opp og hva kompromisset oppnår.",
       "variants": [
         "svelge kameler",
         "svelger kameler",
-        "svelge en kamel"
+        "svelge en kamel",
+        "sluke en kamel",
+        "sluke kameler",
+        "svelget kameler"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kamel",
+          "url": "https://naob.no/ordbok/kameler",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer svelge og sluke om motvillig kompromiss. Den beslektede formuleringen om mygg og kamel knyttes til Matteus 23,24."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13182,13 +13390,25 @@
       "expression": "Hestehandel",
       "category": "politikk",
       "assessment": "metaforisk",
-      "meaning": "Forhandlinger omtales som byttehandel om politiske innrømmelser.",
-      "critical_analysis": "Forhandlinger er ikke i seg selv urettmessige; åpenhet, mandat og konsekvenser er relevante.",
+      "meaning": "Forhandling der parter gir avkall på uttalte ønsker eller prinsipper for å oppnå en avtale.",
+      "critical_analysis": "Ordet kan gi legitime forhandlinger et negativt preg. Vurder åpenhet, mandat, konsekvenser og om innrømmelsene er saklig begrunnet.",
       "cultural_hypothesis": "Vi uttrykker skepsis til avtaler mellom maktaktører.",
       "alternative": "Beskriv avtalens faktiske bytteforhold og beslutningsprosess.",
-      "variants": [],
+      "variants": [
+        "politisk hestehandel",
+        "hestehandelen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hestehandel",
+          "url": "https://naob.no/ordbok/hestehandel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller konkret hestehandel fra politisk forhandling med prinsipielle innrømmelser; Torgrim Eggen, Jern (2010)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13260,15 +13480,27 @@
       "expression": "Å stå på barrikadene",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Engasjere seg aktivt for en sak.",
-      "critical_analysis": "Synlig engasjement dokumenterer ikke alene sakens verdi eller tiltakets virkning.",
+      "meaning": "Kjempe aktivt og høylytt for en sak.",
+      "critical_analysis": "Kampbildet kan mobilisere støtte, men også skjule nyanser. Høylytt engasjement er ikke nødvendigvis effektivt eller representativt.",
       "cultural_hypothesis": "Vi knytter politisk deltakelse til kamp og motstand.",
       "alternative": "Angi målet, handlingen og dens dokumenterte eller forventede virkning.",
       "variants": [
-        "stå på barrikadene"
+        "stå på barrikadene",
+        "stå på barrikadene for",
+        "står på barrikadene",
+        "stod på barrikadene"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra barrikader under gatekamper; første idiomatiske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – barrikade",
+          "url": "https://naob.no/ordbok/barrikaden",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller konkret forskansning fra overført engasjement. Gunnar Staalesen (1997) og Hans Petter Sjøli (2005)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13456,13 +13688,25 @@
       "expression": "Det er bare et spill for galleriet",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "En handling framstilles som ment å imponere publikum uten reell substans.",
-      "critical_analysis": "Synlighet er ikke bevis på tomhet eller motiv; virkningen må undersøkes.",
+      "meaning": "Publikumsfrieri eller handlinger som gir et misvisende inntrykk av reell vilje til å handle.",
+      "critical_analysis": "Uttrykket tilskriver ofte motiver. Kritikken må begrunnes med forholdet mellom erklærte mål, konkrete tiltak og dokumenterte resultater.",
       "cultural_hypothesis": "Vi skiller offentlig opptreden fra antatt reell handling.",
       "alternative": "Vurder dokumenterte handlinger, resultater og uttalte mål.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "spill for galleriet",
+        "spille for galleriet"
+      ],
+      "origin": "Billedbakgrunn fra teaterets galleri og appell til publikum; første bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – galleri",
+          "url": "https://naob.no/ordbok/galleri",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller publikumsfrieri fra handlinger som gir et falskt inntrykk av samarbeidsvilje. Politisk eksempel hos Rolf Danielsen (1984)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13470,15 +13714,26 @@
       "expression": "Å ri to hester samtidig",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Forsøke å tilfredsstille to ulike interesser eller holde flere muligheter åpne.",
-      "critical_analysis": "Interesser kan være forenlige; kritikken krever påvisning av reell konflikt.",
+      "meaning": "Forsøke å følge to innbyrdes motstridende strategier samtidig.",
+      "critical_analysis": "Flere mål er ikke nødvendigvis uforenlige. Identifiser den konkrete motsetningen fremfor å anta at enhver dobbel strategi er selvmotsigende.",
       "cultural_hypothesis": "Vi bruker usikker balanse som bilde på politisk dobbelthet.",
       "alternative": "Vis hvilke forpliktelser som eventuelt er uforenlige.",
       "variants": [
-        "ri to hester samtidig"
+        "ri to hester samtidig",
+        "ri på to hester samtidig",
+        "rir to hester samtidig"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hest",
+          "url": "https://naob.no/ordbok/hest",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Politisk bruksbelegg i Arbeiderbladet 30.04.1936; NAOB viser også en tilsvarende engelsk formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13520,16 +13775,28 @@
       "expression": "Å sette dagsorden",
       "category": "politikk",
       "assessment": "metaforisk",
-      "meaning": "Påvirke hvilke saker som får offentlig eller politisk oppmerksomhet.",
-      "critical_analysis": "Synlighet er ikke identisk med kontroll over beslutninger eller opinion.",
+      "meaning": "Bestemme hvilke saker som skal behandles eller debatteres.",
+      "critical_analysis": "Makt over dagsordenen kan forme hvilke problemer som blir synlige. Skill mellom legitim prioritering og systematisk utelukkelse av relevante spørsmål.",
       "cultural_hypothesis": "Vi forstår politisk makt som prioritering av oppmerksomhet.",
       "alternative": "Undersøk hvem som påvirker hvilke temaer, og gjennom hvilke kanaler.",
       "variants": [
         "sette dagsorden",
-        "setter dagsorden"
+        "setter dagsorden",
+        "sette dagsordenen",
+        "setter dagsordenen",
+        "satte dagsordenen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – dagsorden",
+          "url": "https://naob.no/ordbok/dagsorden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller mellom å bestemme debattens temaer og å ta en enkelt sak opp til debatt. Sistnevnte belagt hos Atle Næss (1990)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13610,15 +13877,25 @@
       "expression": "Digitalt først",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Digitale løsninger gis prioritet.",
-      "critical_analysis": "Digitale tilbud kan skape tilgangsbarrierer.",
+      "meaning": "Digital kommunikasjon eller digitale tjenester prioriteres som utgangspunkt.",
+      "critical_analysis": "Et førstevalg er ikke det samme som eneste valg. Undersøk hvem som ikke kan benytte løsningen, hvilke alternativer som finnes, og om besparelsen hos virksomheten blir en kostnad for brukeren.",
       "cultural_hypothesis": "Vi knytter modernisering til digitale kanaler.",
       "alternative": "Velg kanal etter oppgave og brukernes behov.",
       "variants": [
-        "Digital first"
+        "Digital first",
+        "digitalt førstevalg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansdepartementet – Prop. 40 L (2018–2019), kapittel 7",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-40-l-20182019/id2622226/?ch=7",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer beslektet uttrykk digitalt førstevalg i lovforslag om pensjonskommunikasjon med reservasjonsmulighet. Ikke første attestasjon av digitalt først."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13626,13 +13903,24 @@
       "expression": "Digital transformasjon",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Omfattende endring ved hjelp av digital teknologi.",
-      "critical_analysis": "Begrepet alene viser ikke hva som endres eller forbedres.",
+      "meaning": "Grunnleggende endring av hvordan en virksomhet løser oppgaver og leverer tjenester ved hjelp av digital teknologi.",
+      "critical_analysis": "Et fagbegrep, ikke i seg selv en klisjé. Det blir tom retorikk dersom teknologikjøp eller mindre justeringer omtales som transformasjon uten dokumenterte endringer i arbeidsprosesser, tjenester og brukeropplevelse.",
       "cultural_hypothesis": "Vi gir omstilling symbolsk betydning.",
       "alternative": "Angi prosess, ansvar og målbare resultater.",
-      "variants": [],
+      "variants": [
+        "digital transformation"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digitaliseringsdirektoratet – Hva er digital transformasjon?",
+          "url": "https://www.digdir.no/innovasjon/hva-er-digital-transformasjon/1589",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Digdir skiller omfattende organisatorisk endring fra mindre justeringer og understreker brukerbehov fremfor teknologien alene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13702,13 +13990,25 @@
       "expression": "Teknologisk kvantesprang",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "En teknisk forbedring fremstilles som svært stor.",
-      "critical_analysis": "Størrelsen må dokumenteres; fysikkmetaforen er ingen måleenhet for forbedring.",
+      "meaning": "Stor og plutselig teknologisk endring.",
+      "critical_analysis": "Et uttrykk hentet fra fysikken kan gi et inntrykk av vitenskapelig presisjon uten at forbedringen er målt. Størrelse, utgangspunkt og betydning bør dokumenteres. Den overførte betydningen er etablert og er ikke en språkfeil.",
       "cultural_hypothesis": "Vi bruker vitenskapelige bilder om gjennombrudd.",
       "alternative": "Oppgi målbar forbedring og sammenligningsgrunnlag.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "teknologiske kvantesprang",
+        "et teknologisk kvantesprang"
+      ],
+      "origin": "NAOB viser til engelsk quantum leap. Fysikkbetydningen gjelder overgang mellom energitilstander, ikke nødvendigvis en stor endring; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kvantesprang",
+          "url": "https://naob.no/ordbok/leap",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fysikkbelegg i lærebok fra 1935 og eksakt teknologisk formulering i Teknisk Ukeblad, 1976/1/3/2."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13730,15 +14030,26 @@
       "expression": "En game changer",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "En nyvinning antas å endre spillereglene.",
-      "critical_analysis": "Ny funksjonalitet er ikke nødvendigvis strukturell endring.",
+      "meaning": "En person, hendelse eller løsning som endrer et forløp eller betingelsene for det vesentlig.",
+      "critical_analysis": "Nyhetsverdien er ikke dokumentasjon på varig endring. Angi hvilke tidligere betingelser som endres, for hvem og på hvilken tidshorisont.",
       "cultural_hypothesis": "Vi bruker konkurransespill som bilde på omveltning.",
       "alternative": "Dokumenter hvilke vilkår som endres.",
       "variants": [
-        "Game changer"
+        "Game changer",
+        "game-changer",
+        "en game-changer"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Engelsk uttrykk med sportslig og overført betydning. Dictionary.com daterer sine tidlige engelske belegg til 1960–65; norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Dictionary.com – game-changer",
+          "url": "https://www.dictionary.com/browse/game-changer",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller sportsbruk fra bredere betydning og angir tidlig engelsk datering 1960–65."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13746,13 +14057,24 @@
       "expression": "Disruptiv innovasjon",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "En nyvinning beskrives som utfordrende for etablerte modeller.",
-      "critical_analysis": "Begrepet har også faglig betydning og er ikke synonymt med all ny teknologi.",
+      "meaning": "I Christensens teori: en prosess der enklere og ofte billigere tilbud når underbetjente eller nye kunder og gradvis utfordrer etablerte aktører.",
+      "critical_analysis": "Et fagbegrep som kan bli en klisjé når alle tekniske gjennombrudd omtales som disruptive. En stor forbedring for eksisterende kunder oppfyller ikke automatisk teoriens kriterier.",
       "cultural_hypothesis": "Vi gir brudd med det etablerte prestisje.",
       "alternative": "Beskriv hvilken modell som utfordres, og hvordan.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "disruptive innovation"
+      ],
+      "origin": "Christensen Institute tilskriver begrepet Clayton Christensen på tidlig 1990-tall.",
+      "sources": [
+        {
+          "title": "Christensen Institute – Disruptive Innovation Theory",
+          "url": "https://www.christenseninstitute.org/theory/disruptive-innovation/",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Instituttet beskriver teoriens markedsforløp, opprinnelse og forskjell fra forbedringer av etablerte produkter."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13806,13 +14128,24 @@
       "expression": "Banebrytende teknologi",
       "category": "medier",
       "assessment": "upresist",
-      "meaning": "En teknologi sies å åpne nye muligheter.",
-      "critical_analysis": "Nyhet og virkning må sammenlignes med eksisterende løsninger.",
+      "meaning": "Teknologi som åpner nye veier eller muligheter.",
+      "critical_analysis": "Ordet uttrykker en sterk kvalitetsvurdering, men gir ingen målestokk for nyhet, praktisk verdi eller risiko. Sammenlign med eksisterende løsninger og dokumenter hva som faktisk blir mulig.",
       "cultural_hypothesis": "Vi ser utvikling som åpning av en vei.",
       "alternative": "Angi den dokumenterte nyvinningen.",
-      "variants": [],
+      "variants": [
+        "banebrytende teknologier"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – banebrytende",
+          "url": "https://naob.no/ordbok/banebrytende",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser eksakt ordforbindelse banebrytende teknologi i Tidens Krav 28.11.2013 og forskningseksempel fra 1997."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13908,13 +14241,24 @@
       "expression": "Alt i skyen",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Data eller tjenester ligger på ekstern nettbasert infrastruktur.",
-      "critical_analysis": "Skyen har fysiske anlegg, eiere, kostnader og avhengigheter.",
+      "meaning": "Data eller tjenester er gjort tilgjengelige gjennom skytjenester.",
+      "critical_analysis": "Skybildet kan skjule fysisk infrastruktur, energibruk, jurisdiksjon, leverandøravhengighet og tilgangsstyring. Angi hvilke data som lagres hvor, hvem som har tilgang, og hvordan data kan eksporteres.",
       "cultural_hypothesis": "Vi gjør materiell infrastruktur abstrakt.",
       "alternative": "Angi databehandling, kontroll og driftsvilkår.",
-      "variants": [],
+      "variants": [
+        "alt ligger i skyen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NIST – Cloud computing, CSRC glossary",
+          "url": "https://csrc.nist.gov/glossary/term/cloud_computing",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Faglig kontekst fra NIST SP 800-145: nettverkstilgang til delte konfigurerbare dataressurser. Dokumenterer begrepet, ikke eksakt norsk klisjé."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13922,15 +14266,25 @@
       "expression": "Data er den nye oljen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Data fremstilles som viktig økonomisk ressurs.",
-      "critical_analysis": "Data kan kopieres og deles på andre måter enn olje; kvalitet og rettigheter betyr mye.",
+      "meaning": "Data fremstilles som en økonomisk ressurs med stort verdiskapingspotensial.",
+      "critical_analysis": "Data er ikke en uttømmelig råvare på samme måte som olje. De kan kopieres, ha ulik kvalitet og gjelde mennesker med rettigheter. Metaforen kan fremme utvinningstenkning uten å avklare samtykke, formål og fordeling av verdi.",
       "cultural_hypothesis": "Vi sammenligner nye verdikilder med råvarer.",
       "alternative": "Beskriv kvalitet, bruksverdi, kostnader og rettigheter.",
       "variants": [
-        "Data is the new oil"
+        "Data is the new oil",
+        "data er vår nye olje"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2021: 4 – Norge mot 2025, kapittel 9",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2021-4/id2841052/?ch=10",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt norsk formulering i offentlig utredning fra 2021, i omtale av industriens digitale omstilling. Ikke første bruksår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13966,15 +14320,26 @@
       "expression": "Garbage in, garbage out",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Dårlige inndata kan gi dårlige resultater.",
-      "critical_analysis": "Gode inndata garanterer ikke god behandling.",
+      "meaning": "Mangelfulle inndata kan gi mangelfulle resultater.",
+      "critical_analysis": "Et nyttig prinsipp, men gode data garanterer ikke gode svar. Modellvalg, antakelser, mål, evaluering og anvendelseskontekst kan også gi feil. Datakvalitet må vurderes i forhold til oppgaven.",
       "cultural_hypothesis": "Vi ser databehandling som omdanning av råstoff.",
       "alternative": "Kontroller inndata, metode og resultat.",
       "variants": [
-        "Garbage in garbage out"
+        "Garbage in garbage out",
+        "GIGO",
+        "søppel inn, søppel ut"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "IBM Research – Automatic Assessment of Quality of your Data for AI",
+          "url": "https://research.ibm.com/publications/automatic-assessment-of-quality-of-your-data-for-ai",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Konferansebidrag datert 07.01.2022 anvender uttrykket på maskinlæring og datakvalitet. Ingen opprinnelsesdato fastslås."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14131,13 +14496,26 @@
       "expression": "KI som en svart boks",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Et system er vanskelig å forstå eller forklare.",
-      "critical_analysis": "Forklarbarhet varierer med modell og typen forklaring.",
+      "meaning": "KI-system der sammenhengen mellom input, interne prosesser og resultat er vanskelig å forklare.",
+      "critical_analysis": "Åpen kildekode, forklarbarhet og etterprøvbarhet er ulike forhold. En svart boks kan testes empirisk, men i viktige beslutninger kreves også ansvar, klageadgang og relevante forklaringer.",
       "cultural_hypothesis": "Vi gir begrenset innsyn fysisk form.",
       "alternative": "Angi hva som er uoversiktlig og hvilken kontroll som trengs.",
-      "variants": [],
+      "variants": [
+        "svart boks KI",
+        "black box AI",
+        "KI som svart boks"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "IBM – What Is Black Box AI and How Does It Work?",
+          "url": "https://www.ibm.com/think/topics/black-box-ai",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beskriver vansker med å tolke interne prosesser og skiller mellom kodeinnsyn og forklarbarhet. Faglig kontekst, ikke norsk attestasjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14265,15 +14643,25 @@
       "expression": "Teknisk gjeld",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Tekniske snarveier kan medføre senere vedlikehold.",
-      "critical_analysis": "Ikke alle midlertidige valg gir framtidige kostnader.",
+      "meaning": "Metafor for tekniske forhold som gjør framtidige endringer mer arbeidskrevende enn nødvendig.",
+      "critical_analysis": "Et nyttig fagbegrep, men ikke alle feil eller vedlikeholdsoppgaver er teknisk gjeld. Identifiser konkret merkostnad ved framtidige endringer, oppryddingskostnad og om opprydding er lønnsom.",
       "cultural_hypothesis": "Vi bruker gjeld som bilde på utsatt arbeid.",
       "alternative": "Dokumenter kompromiss, risiko og eventuell retting.",
       "variants": [
-        "Technical debt"
+        "Technical debt",
+        "tech debt"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Martin Fowler tilskriver gjeldsmetaforen Ward Cunningham; norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Martin Fowler – Technical Debt (21.05.2019)",
+          "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fowler forklarer gjeldsbildet ved økt endringsarbeid og tilskriver metaforen Cunningham."
+        }
+      ],
       "status": "utkast"
     },
     {
