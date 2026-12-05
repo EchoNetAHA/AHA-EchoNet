@@ -27,11 +27,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      AHA_BUILD_SHA: 84b24b8d2726044f0e0419f57e21de8f33d99ead
+      AHA_BUILD_SHA: c9fd94099881e99ed0dca92031a55ccbcf4a726b
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 84b24b8d2726044f0e0419f57e21de8f33d99ead
+          ref: c9fd94099881e99ed0dca92031a55ccbcf4a726b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -106,8 +106,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/${{ github.repository }}/actions/runs?head_sha=84b24b8d2726044f0e0419f57e21de8f33d99ead&event=pull_request&per_page=100" |
-            jq -e --arg sha '84b24b8d2726044f0e0419f57e21de8f33d99ead' '
+          gh api "repos/${{ github.repository }}/actions/runs?head_sha=c9fd94099881e99ed0dca92031a55ccbcf4a726b&event=pull_request&per_page=100" |
+            jq -e --arg sha 'c9fd94099881e99ed0dca92031a55ccbcf4a726b' '
               .workflow_runs as $runs |
               ["AHA projection product browser evaluation v2","Kunstrommet V2 checks","AHA launch gate v1","AHA Engine tests","AHA syntax check","AHA Node tests","Kunstrommet isolated iPad package preflight"] |
               all(. as $name | ([$runs[] | select(.head_sha==$sha and .name==$name)] | sort_by(.created_at,.id) | last | .status=="completed" and .conclusion=="success"))
@@ -147,7 +147,7 @@ jobs:
           sha256sum -c kunstrommet-10-2.sha256
           mkdir ../dist
           tar -xzf kunstrommet-10-2.tar.gz -C ../dist
-          test "$(cat ../dist/kunstrommet-preview-revision.txt)" = '84b24b8d2726044f0e0419f57e21de8f33d99ead'
+          test "$(cat ../dist/kunstrommet-preview-revision.txt)" = 'c9fd94099881e99ed0dca92031a55ccbcf4a726b'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -159,7 +159,7 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4 pages deploy dist --project-name=aha-echonet-preview --branch=kunstrommet-10-2 --commit-hash=84b24b8d2726044f0e0419f57e21de8f33d99ead 2>&1 | tee "$RUNNER_TEMP/kr-preview-deploy.log"
+          npx --yes wrangler@4 pages deploy dist --project-name=aha-echonet-preview --branch=kunstrommet-10-2 --commit-hash=c9fd94099881e99ed0dca92031a55ccbcf4a726b 2>&1 | tee "$RUNNER_TEMP/kr-preview-deploy.log"
           deployment_url="$(grep -Eo 'https://[a-f0-9]{8}\.aha-echonet-preview\.pages\.dev' "$RUNNER_TEMP/kr-preview-deploy.log" | tail -n 1)"
           [[ "$deployment_url" =~ ^https://[a-f0-9]{8}\.aha-echonet-preview\.pages\.dev$ ]]
           echo "KR_DEPLOYMENT_URL=$deployment_url" >> "$GITHUB_ENV"

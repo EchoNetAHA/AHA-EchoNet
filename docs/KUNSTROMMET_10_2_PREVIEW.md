@@ -1,6 +1,6 @@
 # Kunstrommet 10.2 – beskyttet kandidat-preview
 
-Kandidat: `84b24b8d2726044f0e0419f57e21de8f33d99ead`, [PR #1184](https://github.com/EchoNetAHA/AHA-EchoNet/pull/1184), samlet 10.2c med siste visuelle rettelse. Slutt-CI må bestå før deploy. Produksjon 10.1c holdes uendret.
+Kandidat: `c9fd94099881e99ed0dca92031a55ccbcf4a726b`, [PR #1184](https://github.com/EchoNetAHA/AHA-EchoNet/pull/1184), samlet 10.2c med siste visuelle rettelse. Slutt-CI må bestå før deploy. Produksjon 10.1c holdes uendret.
 
 Dette er en separat, manuelt godkjent deployjobb, ikke en åpning av den ordinære main-sperren. Den bruker en fast kandidat, eksisterende Cloudflare-prosjekt og et eget preview-alias. Ingen nye prosjekter, DNS, DB, Auth-konfigurasjon eller KI-runtime distribueres. Eksisterende preview-bygger og kontroll av kostnadssperre, lokal lagring og read-only Data API brukes uten endring.
 

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Redaksjonelle kontrollspørsmål for å undersøke en påstand, ikke en automatisk dom over dens dybde. Metafor, religion, estetikk og empiri må vurderes etter egnet lesemåte.",
+  "types": {
+    "uklar betydning": "Kan uttrykket gis en konkret, forståelig betydning uten at det vesentlige forsvinner?",
+    "uklar årsak": "Hvilken mekanisme kobler det påståtte opphavet til utfallet?",
+    "universalisering": "Hvilke moteksempler avgrenser påstanden?",
+    "metafor som fakta": "Er dette en språklig modell eller en bokstavelig påstand om verden?",
+    "norm uten kriterier": "Hvilket mål og hvilke verdier gjør rådet godt?",
+    "mening som årsak": "Er mening, hensikt og årsak skilt fra hverandre?",
+    "individuelt kontrollideal": "Hvilke ytre begrensninger og andre aktører påvirker utfallet?",
+    "utholdenhet uten mål": "Når er det mer fornuftig å endre kurs eller slutte?",
+    "erfaringspåstand": "Hvilken type erfaring, hvem og hvilken sammenheng gjelder det?",
+    "religiøs eller poetisk fortolkning": "Er uttrykket ment som trosfortolkning, poesi, trøst eller etterprøvbar forklaring?"
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00251",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00252",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00253",
+      "test_type": "mening som årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00254",
+      "test_type": "metafor som fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00255",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00256",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00257",
+      "test_type": "universalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00258",
+      "test_type": "erfaringspåstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00259",
+      "test_type": "uklar betydning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00260",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00261",
+      "test_type": "erfaringspåstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00262",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00263",
+      "test_type": "erfaringspåstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00264",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00265",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00266",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00267",
+      "test_type": "universalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00268",
+      "test_type": "metafor som fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00269",
+      "test_type": "utholdenhet uten mål",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00270",
+      "test_type": "utholdenhet uten mål",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00271",
+      "test_type": "utholdenhet uten mål",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00272",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00273",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00274",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00275",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00276",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00277",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00278",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00279",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00280",
+      "test_type": "individuelt kontrollideal",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00281",
+      "test_type": "erfaringspåstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00282",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00283",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00284",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00285",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00286",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00287",
+      "test_type": "mening som årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00288",
+      "test_type": "mening som årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00289",
+      "test_type": "universalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00290",
+      "test_type": "religiøs eller poetisk fortolkning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00291",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00292",
+      "test_type": "universalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00293",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00294",
+      "test_type": "religiøs eller poetisk fortolkning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00295",
+      "test_type": "uklar årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00296",
+      "test_type": "uklar betydning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00297",
+      "test_type": "metafor som fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00298",
+      "test_type": "universalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00299",
+      "test_type": "erfaringspåstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00300",
+      "test_type": "norm uten kriterier",
+      "status": "utkast"
+    }
+  ]
+}
