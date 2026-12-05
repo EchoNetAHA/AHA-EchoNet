@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mitt AHA – designprototype</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131a;--panel:#191e29;--line:#343d4d;--text:#f3f5fa;--muted:#b8c2d1;--accent:#a4ccff;--green:#a9d9c0;font:16px/1.5 system-ui,sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text)}
+    main,header{max-width:1080px;margin:auto;padding:18px clamp(16px,4vw,36px)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+    header strong{font-size:1.2rem;letter-spacing:.04em} .muted,small{color:var(--muted)}
+    h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:12px 0} h2{font-size:1.12rem;margin:0 0 8px} p{margin:0 0 12px}
+    .notice{border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0;color:var(--muted)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:10px 16px;min-height:44px;border-radius:9px;cursor:pointer}
+    button[aria-pressed="true"],button[aria-current="page"]{border-color:var(--accent);color:var(--accent)}
+    button:focus-visible{outline:3px solid var(--accent);outline-offset:3px} button:disabled{cursor:default;opacity:.7}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .panel{min-width:0;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+    .panel p:last-child{margin-bottom:0} .tag{font-size:.78rem;color:var(--green);font-weight:650}
+    .wide{grid-column:1/-1} [hidden]{display:none!important} .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .status{min-height:1.5em;margin-top:14px;color:var(--accent)}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.tabs button{flex:1 1 140px}.panel{padding:16px}}
+  </style>
+</head>
+<body>
+  <header><strong>AHA</strong><small>Designprototype · kun testdata</small></header>
+  <main>
+    <h1>Mitt AHA</h1>
+    <p class="muted">En samlet arbeidsflate for profil, stemmer, saker og personvern.</p>
+    <aside class="notice">Dette er en isolert demonstrasjon uten innlogging, personopplysninger, lagring eller reelle stemmer. Testvalg forsvinner når siden forlates eller lastes på nytt.</aside>
+    <nav class="tabs" aria-label="Mitt AHA – seksjoner">
+      <button type="button" data-view="profile" aria-controls="view-profile" aria-current="page">Profil</button>
+      <button type="button" data-view="votes" aria-controls="view-votes">Mine stemmer</button>
+      <button type="button" data-view="issues" aria-controls="view-issues">Mine saker</button>
+      <button type="button" data-view="privacy" aria-controls="view-privacy">Personvern</button>
+    </nav>
+    <section id="view-profile" class="grid" aria-label="Profil">
+      <article class="panel"><span class="tag">KONTO</span><h2>Min profil</h2><p>Ingen konto er tilkoblet demonstrasjonen.</p><p class="muted">Innlogging og privat hvelv skal ha separate sikkerhetsgrenser.</p></article>
+      <article class="panel"><span class="tag">PRIVAT</span><h2>Mitt hvelv</h2><p>Ikke aktivert.</p><p class="muted">Fremtidig kryptert lagring med brukerstyrt nøkkel. Ikke en sikkerhetsgodkjent funksjon ennå.</p></article>
+      <article class="panel"><h2>Mine stemmer</h2><p id="profile-votes">0 teststemmer</p><button type="button" data-view="votes" aria-controls="view-votes">Vis teststemmer</button></article>
+      <article class="panel"><h2>Mine saker</h2><p id="profile-issues">0 testsaker fulgt</p><button type="button" data-view="issues" aria-controls="view-issues">Vis testsaker</button></article>
+    </section>
+    <section id="view-votes" class="grid" aria-label="Mine stemmer" hidden>
+      <article class="panel wide"><span class="tag">KUN SYNTETISK TEST</span><h2>Mine stemmer</h2><p>Test støtte og tilbaketrekking på et fiktivt forslag. Ingen offentlig telling, ingen kandidat og ingen politisk mening registreres.</p></article>
+      <article class="panel wide"><h2>Testforslag A</h2><p id="vote-state">Ingen teststøtte gitt.</p><button type="button" id="vote-toggle" aria-pressed="false" disabled>Gi teststøtte</button></article>
+    </section>
+    <section id="view-issues" class="grid" aria-label="Mine saker" hidden>
+      <article class="panel wide"><span class="tag">KUN SYNTETISK TEST</span><h2>Mine saker</h2><p>Følg en fiktiv sak. Å følge en sak er ikke å stemme.</p></article>
+      <article class="panel wide"><h2>Testsak B</h2><p id="issue-state">Følges ikke.</p><button type="button" id="issue-toggle" aria-pressed="false" disabled>Følg testsak</button></article>
+    </section>
+    <section id="view-privacy" class="grid" aria-label="Personvern" hidden>
+      <article class="panel"><h2>Ingen datainnsamling i prototypen</h2><p>Testvalg ligger kun i minnet til denne siden. Ingen konto, stemmeserver eller analyse er tilkoblet.</p></article>
+      <article class="panel"><h2>Privat hvelv</h2><p>Ikke implementert. En fremtidig kryptert historikk krever egen nøkkelmodell og sikkerhetsgjennomgang.</p></article>
+      <article class="panel"><h2>Mine data</h2><p>Her kan du nullstille demonstrasjonen. Dette sletter ikke data i din eksisterende AHA-konto.</p><button type="button" id="reset-demo" disabled>Nullstill testvalg</button></article>
+      <article class="panel"><h2>Mine enheter og sikkerhet</h2><p>Ikke tilkoblet. Ingen sesjonsinformasjon, enhetsidentifikatorer eller autentisering leses her.</p></article>
+    </section>
+    <p class="status" id="demo-status" role="status" aria-live="polite"></p>
+    <noscript><p>JavaScript er avslått. Bare profilskissen vises; testhandlinger er deaktivert.</p></noscript>
+  </main>
+  <script src="js/ahaProfileDemocracyPreview.js" defer></script>
+</body>
+</html>
