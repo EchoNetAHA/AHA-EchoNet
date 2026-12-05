@@ -8223,15 +8223,26 @@
       "expression": "Å ha hjertet på rette sted",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha gode hensikter eller medfølelse.",
+      "meaning": "Være modig, eller være godhjertet og ha medfølelse.",
       "critical_analysis": "Gode hensikter garanterer ikke gode konsekvenser.",
       "cultural_hypothesis": "Vi knytter moralsk verdi til følelser og kropp.",
       "alternative": "Vurder både hensikten og handlingens virkning.",
       "variants": [
-        "ha hjertet på rette sted"
+        "ha hjertet på rette sted",
+        "har hjertet på rette sted",
+        "hadde hjertet på rette sted"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller mellom mot og godhjertethet. Oppslaget gir ikke et datert belegg for akkurat dette idiomet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8239,15 +8250,27 @@
       "expression": "Å få noe på hjernen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bli sterkt opptatt av en tanke eller et tema.",
+      "meaning": "Bli sterkt eller overdrevent opptatt av noe, for eksempel en tanke eller en sang.",
       "critical_analysis": "Gjentatt oppmerksomhet kan være interesse, bekymring eller vane; uttrykket diagnostiserer ingenting.",
       "cultural_hypothesis": "Vi beskriver tanker som noe som fester seg.",
       "alternative": "Beskriv hvordan og hvor ofte temaet opptar oppmerksomheten.",
       "variants": [
-        "få noe på hjernen"
+        "få noe på hjernen",
+        "ha noe på hjernen",
+        "får noe på hjernen",
+        "fikk noe på hjernen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerne",
+          "url": "https://naob.no/ordbok/hjerne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB beskriver muntlig bruk om en tanke som opptar en uforholdsmessig mye. Belegg i A-magasinet (1929) og Cora Sandels Bare Alberte (1939)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8255,15 +8278,27 @@
       "expression": "Å ta munnen for full",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Love eller hevde mer enn man kan stå inne for.",
+      "meaning": "Overdrive eller uttale seg sterkere enn det er grunnlag for.",
       "critical_analysis": "Ambisjon kan være legitim hvis den skilles tydelig fra forpliktelse og dokumenterte evner.",
       "cultural_hypothesis": "Vi bruker kroppslig kapasitet som bilde på løfter.",
       "alternative": "Avklar hva som faktisk kan leveres og hva som bare er et mål.",
       "variants": [
-        "ta munnen for full"
+        "ta munnen for full",
+        "tar munnen for full",
+        "tok munnen for full",
+        "tatt munnen for full"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – munn",
+          "url": "https://naob.no/ordbok/munnen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer overdrivelse, med eksempler hos Axel Jensen i Epp (1965) og Peter Serck i Anna Maria Harm (2012)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8271,15 +8306,27 @@
       "expression": "Å få en kald skulder",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve avvisning eller mangel på interesse.",
+      "meaning": "Oppleve en avvisende eller kjølig reaksjon.",
       "critical_analysis": "En opplevd avvisning kan ha flere forklaringer; motivet er ikke gitt.",
       "cultural_hypothesis": "Vi knytter sosial distanse til kroppslig kulde.",
       "alternative": "Beskriv responsen og avklar hva den betyr i situasjonen.",
       "variants": [
-        "få en kald skulder"
+        "få en kald skulder",
+        "gi en kald skulder",
+        "møte en kald skulder",
+        "fikk en kald skulder"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til engelsk give/show the cold shoulder. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skulder",
+          "url": "https://naob.no/ordbok/skulder",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer avvisning og kjølig distanse samt gi- og vende-konstruksjoner. Aftenposten (1935) har et belegg med eldre stavemåte."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8287,15 +8334,26 @@
       "expression": "Å få endene til å møtes",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få inntekter og utgifter eller ressurser og behov til å gå opp.",
+      "meaning": "Få pengene til å rekke til utgiftene; klare seg økonomisk.",
       "critical_analysis": "Et balansert regnskap sier ikke nødvendigvis at alle grunnleggende behov dekkes.",
       "cultural_hypothesis": "Vi bruker sammenføyning som bilde på økonomisk balanse.",
       "alternative": "Angi tilgjengelige ressurser, nødvendige utgifter og eventuelle udekkede behov.",
       "variants": [
-        "få endene til å møtes"
+        "få endene til å møtes",
+        "får endene til å møtes",
+        "fikk endene til å møtes"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ende",
+          "url": "https://naob.no/ordbok/ende_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk betydning med VG-belegg fra 1945 og 1946, og viser til tilsvarende engelske og franske uttrykk. Låneretning er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8303,17 +8361,27 @@
       "expression": "Å gå mot strømmen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Handle eller mene annerledes enn flertallet.",
+      "meaning": "Handle eller mene noe som bryter med den rådende oppfatningen.",
       "critical_analysis": "Avvik fra flertallet er verken automatisk modig eller automatisk riktig.",
       "cultural_hypothesis": "Vi forestiller oss sosial tilpasning som en strøm.",
       "alternative": "Vurder begrunnelsen for standpunktet uavhengig av hvor populært det er.",
       "variants": [
         "gå mot strømmen",
         "går mot strømmen",
-        "gikk mot strømmen"
+        "gikk mot strømmen",
+        "gått mot strømmen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå mot strømmen",
+          "url": "https://ordbokene.no/bm/108630",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka dokumenterer uttrykket om å gå imot den rådende oppfatningen. Kilden daterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8391,15 +8459,27 @@
       "expression": "Å slå mynt på noe",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Utnytte en situasjon eller ressurs til egen fordel.",
+      "meaning": "Tjene penger på noe eller oppnå en annen fordel ved det.",
       "critical_analysis": "Inntekt eller fordel er ikke nødvendigvis urettmessig; vurder samtykke og fordeling.",
       "cultural_hypothesis": "Vi beskriver omdanning av erfaring eller oppmerksomhet til verdi.",
       "alternative": "Angi hvilken fordel som oppstår, for hvem og på hvilke vilkår.",
       "variants": [
-        "slå mynt på noe"
+        "slå mynt på noe",
+        "slår mynt på noe",
+        "slo mynt på noe",
+        "slått mynt på noe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mynt",
+          "url": "https://naob.no/ordbok/mynt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk og overført fordel, med belegg i A-magasinet (1929) og hos Christian Borch (2009), sistnevnte om politisk fordel."
+        }
+      ],
       "status": "utkast"
     },
     {
