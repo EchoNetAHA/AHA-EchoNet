@@ -203,13 +203,32 @@
       "expression": "Tid er penger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Tid har økonomisk alternativkostnad.",
-      "critical_analysis": "Tid har også ikke-økonomisk verdi.",
+      "meaning": "Tid som kunne vært brukt til inntektsgivende arbeid kan ha en økonomisk alternativkostnad.",
+      "critical_analysis": "Franklins eksempel gjelder en handelsmanns tapte arbeidsinntekt. Det betyr ikke at all fritid er et økonomisk tap. Hvile, omsorg og læring kan ha verdi uten markedspris.",
       "cultural_hypothesis": "Vi måler produktivitet i penger.",
       "alternative": "Tid er begrenset og har flere former for verdi.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "time is money"
+      ],
+      "origin": "Benjamin Franklin formulerte den engelske setningen i Advice to a Young Tradesman (1748); første bruk og norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Benjamin Franklin – Advice to a Young Tradesman (1748), i Memoirs, bind II",
+          "url": "https://www.gutenberg.org/files/40236/40236-h/40236-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten knytter tid til tapt potensiell arbeidsinntekt."
+        },
+        {
+          "title": "NAOB – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer den norske formuleringen tid er penger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4380,13 +4399,24 @@
       "expression": "Skape merverdi",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "En aktivitet skal tilføre ekstra verdi.",
-      "critical_analysis": "Uten mottaker, referanse og mål er verdien uavklart.",
+      "meaning": "Skape en ytterligere nytte eller verdi sammenlignet med et relevant alternativ.",
+      "critical_analysis": "Merverdi er ikke det samme som mer aktivitet. Oppgi hva som forbedres, for hvem, sammenlignet med hva, og hvilke nye kostnader som oppstår.",
       "cultural_hypothesis": "Vi legitimerer arbeid gjennom påstått nytte.",
       "alternative": "Angi hvem som får hvilken ekstra nytte sammenlignet med alternativet.",
-      "variants": [],
+      "variants": [
+        "skaper merverdi"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Veileder til samfunnssikkerhetsinstruksen",
+          "url": "https://www.regjeringen.no/no/dokumenter/veileder-til-samfunnssikkerhetsinstruksen/id2666864/?ch=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt formulering om at samordning skal gi merverdi ved at sektorene utfyller hverandre."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4408,13 +4438,26 @@
       "expression": "Være fremoverlent",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Være initiativrik og åpen for endring.",
-      "critical_analysis": "Aktivitet og rask endring er ikke nødvendigvis nyttig.",
+      "meaning": "Være aktiv og initiativrik.",
+      "critical_analysis": "Et positivt merkelappord i rekruttering og ledelse. Det kan underforstå at tilbakeholdenhet, kritisk ettertanke og risikovurdering er negative egenskaper. Beskriv heller konkret ønsket atferd.",
       "cultural_hypothesis": "Vi forbinder kroppslig bevegelse med handlekraft.",
       "alternative": "Beskriv hvilket initiativ som trengs og hvorfor.",
-      "variants": [],
+      "variants": [
+        "være framoverlent",
+        "framoverlent",
+        "fremoverlent"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – fremoverlent",
+          "url": "https://naob.no/ordbok/fremoverlent",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller konkret kroppsstilling fra overført betydning og har daterte eksempler fra Adecco, Klassekampen og Dagens Næringsliv i 2014."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4422,13 +4465,33 @@
       "expression": "Ha høy gjennomføringsevne",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Kunne omsette planer til handling.",
-      "critical_analysis": "Gjennomføring av en plan viser ikke nødvendigvis at målet nås eller at planen var god.",
+      "meaning": "Ha kapasitet til å gjennomføre vedtatte planer og oppgaver.",
+      "critical_analysis": "Gjennomføring er ikke det samme som måloppnåelse eller kvalitet. Vurder om beslutningen er god, om ressursene er tilstrekkelige og om gjennomføringen er forsvarlig.",
       "cultural_hypothesis": "Vi vurderer organisasjoner gjennom leveranser.",
       "alternative": "Angi leveranser, tidsfrister, kvalitet og faktisk måloppnåelse.",
-      "variants": [],
+      "variants": [
+        "ha stor gjennomføringsevne",
+        "sterk gjennomføringsevne"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Arbeids- og inkluderingsdepartementets mål og verdier",
+          "url": "https://www.regjeringen.no/no/dep/aid/stillinger/jobb-i-arbeids-og-inkluderingsdepartementet/vare-mal-og-verdier/id2470800/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Departementet bruker den beslektede formen stor gjennomføringsevne som organisasjonsmål."
+        },
+        {
+          "title": "Fremtidens helsetjeneste – i hvilken retning går vi?",
+          "url": "https://www.regjeringen.no/no/aktuelt/norsk-sykehus-og-helsetjenesteforening/id3158167/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk høy gjennomføringsevne brukt i tale om styring og ledelse av helsetjenesten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4826,13 +4889,25 @@
       "expression": "Ha stor takhøyde",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Gi rom for ulike meninger.",
-      "critical_analysis": "Toleranse må vise seg når ubehagelig kritikk faktisk fremmes.",
+      "meaning": "Tolerere avvikende oppfatninger og holdninger.",
+      "critical_analysis": "En erklæring om takhøyde dokumenterer ikke faktisk trygghet for å være uenig. Undersøk hvordan kritiske innspill mottas, og om ansatte kan varsle uten negative reaksjoner.",
       "cultural_hypothesis": "Vi framstiller frihet som et stort rom.",
       "alternative": "Vis hvordan uenighet behandles og hvilke grenser som gjelder.",
-      "variants": [],
+      "variants": [
+        "stor takhøyde",
+        "takhøyde for uenighet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – takhøyde",
+          "url": "https://naob.no/ordbok/takh%C3%B8yde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Overført betydning dokumentert med Jan Brøggers eksempel om teologisk debatt i Aftenposten, 1995."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5033,13 +5108,32 @@
       "expression": "Kontinuerlig forbedring",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Gjenta evaluering og forbedring av praksis.",
-      "critical_analysis": "Ikke all endring er en forbedring, og stabilitet kan ha egen verdi.",
+      "meaning": "Systematisk gjentakelse av evaluering og forbedring av arbeidsprosesser, produkter eller tjenester.",
+      "critical_analysis": "En legitim arbeidsmetode, men forbedring forutsetter et definert mål. Stadig endring eller økt tempo kan også føre til tap av stabilitet, læringstid og arbeidsmiljø.",
       "cultural_hypothesis": "Vi verdsetter løpende utvikling.",
       "alternative": "Dokumenter forbedringssyklus, sammenligningsgrunnlag og effekt.",
-      "variants": [],
+      "variants": [
+        "kontinuerlig forbedringsarbeid"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 18 (2011–2012) – Virksomheten til Posten Norge AS",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld-st-18-20112012/id679905/?ch=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk om prosesser, produkter og tjenester, med mål om kundeverdi og redusert unødig ressursbruk."
+        },
+        {
+          "title": "Arbeidsgiverstrategi 2024–2027",
+          "url": "https://www.regjeringen.no/no/dokumenter/arbeidsgiverstrategi-2024-2027/id3035042/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruk om læringskultur, forbedring og innovasjon i statlig arbeidsgiverpolitikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6431,13 +6525,22 @@
       "expression": "Lediggang er roten til alt ondt",
       "category": "ordtak",
       "assessment": "misvisende",
-      "meaning": "Inaktivitet framstilles som kilde til all moralsk skade.",
-      "critical_analysis": "Hvile og fritid kan være verdifulle, og skadelige handlinger har mange årsaker.",
+      "meaning": "Ordtak som advarer mot at lediggang uten meningsfylte oppgaver kan føre til ugagn.",
+      "critical_analysis": "Ordtaket moraliserer over inaktivitet. Frivillig hvile, sykdom, ufrivillig arbeidsledighet og meningsfull aktivitet uten lønn er forskjellige situasjoner. Fravær av lønnet arbeid er ikke bevis på moralsk svikt.",
       "cultural_hypothesis": "Uttrykket kan gjøre travelhet til et moralsk ideal.",
       "alternative": "Skill nødvendig hvile fra konkrete problemer ved mangel på aktivitet.",
       "variants": [],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB foreslår en mulig sammenblanding av et eldre lediggangsordtak og 1 Tim 6,10; opprinnelsen er usikker.",
+      "sources": [
+        {
+          "title": "NAOB – lediggang",
+          "url": "https://naob.no/ordbok/lediggang",
+          "supports": "meaning, comparative_usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt hovedform registrert; beslektet ordtak hos Ibsen i en utgave av Brand fra 1885. NAOB oppgir mulig, ikke sikkert, opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6445,13 +6548,25 @@
       "expression": "Man må yte før man kan nyte",
       "category": "ordtak",
       "assessment": "kontekstavhengig",
-      "meaning": "Innsats fremstilles som forutsetning for belønning.",
-      "critical_analysis": "Hvile, omsorg og grunnleggende behov bør ikke nødvendigvis fortjenes gjennom prestasjon.",
+      "meaning": "Innsats fremstilles som en forutsetning for belønning eller nytelse.",
+      "critical_analysis": "Prinsippet kan uttrykke gjensidighet, men blir problematisk som universell moralsk regel. Hvile, mat og trygghet kan være forutsetninger for innsats, og grunnleggende rettigheter skal ikke nødvendigvis fortjenes.",
       "cultural_hypothesis": "Uttrykket kan knytte verdi til gjensidighet og produktivitet.",
       "alternative": "Avklar hvilke goder som krever bidrag, og hvilke som er grunnleggende behov.",
-      "variants": [],
+      "variants": [
+        "du skal yte før du kan nyte",
+        "yte før man kan nyte"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Høie – Hyttehygge med Høie",
+          "url": "https://www.hoie.no/article/hyttehygge",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering brukt i kommersiell tekst om belønning etter fjelltur; udaterte bruksbelegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6460,7 +6575,7 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Lønnet arbeid skal gi en økonomisk fordel sammenlignet med relevante alternativer.",
-      "critical_analysis": "Et politisk mål som ikke alene bestemmer hvordan det bør nås. Høyere lønn, lavere nødvendige utgifter og endrede ytelser har forskjellige fordelingsvirkninger. Skille mellom insentiver og et forsvarlig inntektsgrunnlag for dem som ikke kan arbeide.",
+      "critical_analysis": "Et politisk mål som ikke alene bestemmer hvordan det bør nås. Høyere lønn, lavere nødvendige utgifter og endrede ytelser har forskjellige fordelingsvirkninger. Skille mellom insentiver og et forsvarlig inntektsgrunnlag for dem som ikke kan arbeide. Retorikken om å stå opp om morgenen kan gjøre en økonomisk insentivdiskusjon til et spørsmål om personlig pliktmoral. Påstanden om at samfunnet må arbeide mer må dessuten skilles fra forslag om å øke individuell arbeidstid, redusere ufrivillig deltid, øke sysselsettingen eller endre produktiviteten.",
       "cultural_hypothesis": "Uttrykket kan uttrykke et ideal om økonomiske insentiver og gjensidighet.",
       "alternative": "Angi hvilke insentiver og fordelingsvirkninger som menes.",
       "variants": [
@@ -6492,6 +6607,30 @@
           "verification": "verified",
           "checked_at": "2026-12-05",
           "evidence_note": "Solberg-regjeringens budsjettproposisjon bruker varianten om at det skal lønne seg å arbeide."
+        },
+        {
+          "title": "Stortingets referat, 17. februar 2021 – Erna Solberg",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2020-2021/refs-202021-02-17/?m=1",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet politisk retorikk: Solberg viser til perspektivmeldingen og sier at vi kommer til å måtte jobbe mer for å få frem handlingsrommet. Dette er ikke et eksakt belegg for hoveduttrykket."
+        },
+        {
+          "title": "Statsministerens tale på landsmøtet i Arbeiderpartiet (2025)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-tale-pa-landsmotet-i-arbeiderpartiet/id3095390/",
+          "supports": "usage, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Støre bruker både formuleringen om at det må lønne seg å stå opp om morgenen og varianten det må lønne seg å jobbe, i en sammenheng om fordeling og kjøpekraft."
+        },
+        {
+          "title": "Meld. St. 14 (2020–2021) – Perspektivmeldingen 2021",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20202021/id2834218/?ch=9",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Solberg-regjeringen begrunner arbeidslinjen blant annet med økonomiske insentiver og viser til redusert marginalskatt på arbeid."
         }
       ],
       "status": "utkast"
@@ -8739,13 +8878,25 @@
       "expression": "Penger avler penger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Kapital kan gi avkastning og dermed øke over tid.",
-      "critical_analysis": "Avkastning er ikke garantert og kan være negativ etter kostnader og inflasjon.",
+      "meaning": "Kapital kan gi avkastning som igjen investeres og gir ytterligere avkastning.",
+      "critical_analysis": "Rentes rente og reinvestert avkastning kan forsterke eksisterende formuesforskjeller, men avkastning er ikke garantert. Risiko, kostnader, skatter og institusjonelle rammer påvirker utviklingen.",
       "cultural_hypothesis": "Vi framstiller kapitalvekst som en naturlig prosess.",
       "alternative": "Skill kapital, avkastning, risiko og kostnader.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "penger avler mere penger",
+        "money begets money"
+      ],
+      "origin": "Beslektet engelsk formulering dokumentert hos Benjamin Franklin i Advice to a Young Tradesman (1748); første norske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Benjamin Franklin – Advice to a Young Tradesman (1748), i Memoirs, bind II",
+          "url": "https://www.gutenberg.org/files/40236/40236-h/40236-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten bruker en reproduksjonsmetafor om penger og sammensatt avkastning; ikke et norsk bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
