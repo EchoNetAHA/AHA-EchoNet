@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "note": "Redaksjonell historikk, ikke aktivt register. Utgåtte V2-utkast-ID-er gjenbrukes ikke. Alle tre er ukoblet fra relasjons- og modellregistre. Originale tekster beholdes for sporbarhet.",
+  "entries": [
+    {
+      "retired_id": "kl-00971",
+      "canonical_id": "kl-00129",
+      "reason": "Betydningsnær formulering av samme uttrykk. Variantene beholdes på eldre kanonisk ID.",
+      "entry": {
+        "id": "kl-00971",
+        "expression": "Alt var bedre før",
+        "category": "samfunn",
+        "assessment": "misvisende",
+        "meaning": "Fortiden idealiseres som generelt bedre enn nåtiden.",
+        "critical_analysis": "Forhold varierer med periode, gruppe og målestokk; fordeler og ulemper kan ha endret seg ulikt.",
+        "cultural_hypothesis": "Vi kan bruke nostalgi til å kritisere nåtiden.",
+        "alternative": "Sammenlign konkrete forhold på tvers av perioder og grupper.",
+        "variants": [
+          "Alt var bedre i gamle dager"
+        ],
+        "origin": null,
+        "sources": [],
+        "status": "utkast"
+      }
+    },
+    {
+      "retired_id": "kl-00847",
+      "canonical_id": "kl-00063",
+      "reason": "Betydningsnær formulering av samme uttrykk. Variantene beholdes på eldre kanonisk ID.",
+      "entry": {
+        "id": "kl-00847",
+        "expression": "Å kaste barnet ut med badevannet",
+        "category": "metafor",
+        "assessment": "metaforisk",
+        "meaning": "Fjerne verdifulle deler sammen med det man ønsker å forkaste.",
+        "critical_analysis": "Det må dokumenteres hvilke fordeler som går tapt og om reformen kan bevare dem.",
+        "cultural_hypothesis": "Vi uttrykker risiko ved omfattende endring gjennom et hverdagsbilde.",
+        "alternative": "Skill det som bør bevares fra det som bør endres.",
+        "variants": [
+          "kaste barnet ut med badevannet",
+          "kaste barnet ut med badevatnet"
+        ],
+        "origin": null,
+        "sources": [],
+        "status": "utkast"
+      }
+    },
+    {
+      "retired_id": "kl-00726",
+      "canonical_id": "kl-00242",
+      "reason": "Betydningsnær formulering av samme uttrykk. Variantene beholdes på eldre kanonisk ID.",
+      "entry": {
+        "id": "kl-00726",
+        "expression": "Å ikke se skogen for bare trær",
+        "category": "metafor",
+        "assessment": "metaforisk",
+        "meaning": "Miste oversikten på grunn av enkeltdetaljer.",
+        "critical_analysis": "Detaljer og helhet er begge nødvendige for forståelse.",
+        "cultural_hypothesis": "Vi beskriver kunnskap gjennom perspektiv.",
+        "alternative": "Veksle mellom detaljer og sammenheng.",
+        "variants": [
+          "ikke se skogen for bare trær",
+          "Ser ikke skogen for bare trær"
+        ],
+        "origin": null,
+        "sources": [],
+        "status": "utkast"
+      }
+    }
+  ]
+}

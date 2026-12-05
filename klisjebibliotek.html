@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klisjébiblioteket · AHA</title>
+<link rel="stylesheet" href="css/aha-chat.css">
+<link rel="stylesheet" href="css/aha-dashboard.css">
+<link rel="stylesheet" href="css/aha-global-nav.css">
+<link rel="stylesheet" href="css/aha-klisjebibliotek.css">
+</head>
+<body>
+<div id="aha-global-nav"></div>
+<main class="aha-dashboard aha-shell-content kl-page">
+<section class="aha-panel">
+<p class="eyebrow">AHA · Bibliotek</p>
+<h1>Klisjébiblioteket</h1>
+<p>Utforsk språkets tankemønstre. Alle faglige analyser er foreløpig utkast.</p>
+<a class="aha-tile-btn" href="search.html">Tilbake til Bibliotek</a>
+<p id="kl-status" role="status">Laster fagregister …</p>
+<div class="kl-tabs" role="group" aria-label="Velg visning">
+<button id="kl-tab-library" type="button" aria-pressed="true">Bibliotek</button>
+<button id="kl-tab-catcher" type="button" aria-pressed="false">Klisjéfangeriet</button>
+</div>
+</section>
+<section id="kl-library" class="aha-panel">
+<div class="kl-filters">
+<label>Søk<input id="kl-query" type="search" placeholder="Uttrykk eller betydning" autocomplete="off"></label>
+<label>Kategori<select id="kl-category"><option value="">Alle</option></select></label>
+<label>Vurdering<select id="kl-assessment"><option value="">Alle</option></select></label>
+</div>
+<div class="kl-split">
+<div><p id="kl-count" role="status"></p><div id="kl-results"></div><div class="kl-pages"><button id="kl-prev" type="button">Forrige</button><span id="kl-page"></span><button id="kl-next" type="button">Neste</button></div></div>
+<article id="kl-detail" aria-label="Valgt oppføring"><p>Velg et uttrykk.</p></article>
+</div>
+</section>
+<section id="kl-catcher" class="aha-panel" hidden>
+<h2>Klisjéfangeriet</h2>
+<p>Finner registrerte fraser og varianter. Et treff er ikke bevis på tankefeil. Ingen tekst lagres eller sendes videre.</p>
+<label for="kl-text">Tekst til analyse</label>
+<textarea id="kl-text" rows="6" maxlength="30000" placeholder="Lim inn tekst her …"></textarea>
+<div class="kl-pages"><button id="kl-analyze" type="button">Finn uttrykk</button><button id="kl-clear" type="button">Tøm</button></div>
+<p id="kl-match-status" role="status"></p>
+<div id="kl-matches"></div>
+</section>
+</main>
+<script src="js/ahaModuleApi.js"></script>
+<script src="js/ahaKlisjebibliotek.js"></script>
+<script src="js/ahaKlisjebibliotekPage.js"></script>
+<script src="js/ahaModules.js"></script>
+<script src="js/ahaGlobalNav.js"></script>
+</body>
+</html>

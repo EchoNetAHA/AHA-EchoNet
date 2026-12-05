@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "relations": [
+    {
+      "id": "kr-00001",
+      "entry_ids": [
+        "kl-00151",
+        "kl-00152"
+      ],
+      "theme": "tempo",
+      "relation_type": "motstridende råd",
+      "analysis": "Grundighet mot rask utnyttelse av muligheter.",
+      "context_question": "Hvor kostbare er feil, og når forsvinner muligheten?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00002",
+      "entry_ids": [
+        "kl-00151",
+        "kl-00153"
+      ],
+      "theme": "tempo",
+      "relation_type": "motstridende råd",
+      "analysis": "Hastverk advares mot, mens nøling fremstilles som tap.",
+      "context_question": "Hva er kostnaden ved forsinkelse sammenlignet med feil?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00003",
+      "entry_ids": [
+        "kl-00162",
+        "kl-00163"
+      ],
+      "theme": "samarbeid",
+      "relation_type": "motstridende råd",
+      "analysis": "Selvstendighet mot kollektiv styrke.",
+      "context_question": "Hva kan individet gjøre alene, og hva krever samarbeid?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00004",
+      "entry_ids": [
+        "kl-00164",
+        "kl-00165"
+      ],
+      "theme": "samarbeid",
+      "relation_type": "motstridende råd",
+      "analysis": "Flere deltakere kan gi koordinasjonsproblemer eller bedre beslutninger.",
+      "context_question": "Tilfører deltakerne uavhengig kompetanse, og er ansvaret tydelig?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00005",
+      "entry_ids": [
+        "kl-00031",
+        "kl-00092"
+      ],
+      "theme": "relasjoner",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Likhet mot ulikhet som grunnlag for relasjoner; lek og tiltrekning er ikke identiske.",
+      "context_question": "Hvilke egenskaper og hvilken relasjonstype diskuteres?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00006",
+      "entry_ids": [
+        "kl-00160",
+        "kl-00161"
+      ],
+      "theme": "relasjoner",
+      "relation_type": "motstridende forventning",
+      "analysis": "Fravær kan styrke savn eller svekke oppmerksomhet.",
+      "context_question": "Hva slags relasjon, kontakt og tidsrom gjelder det?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00007",
+      "entry_ids": [
+        "kl-00184",
+        "kl-00185"
+      ],
+      "theme": "mål",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Sluttresultatet mot prosessens verdi.",
+      "context_question": "Har prosessen konsekvenser som ikke kan oppheves av resultatet?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00008",
+      "entry_ids": [
+        "kl-00199",
+        "kl-00200"
+      ],
+      "theme": "økonomi",
+      "relation_type": "motstridende råd",
+      "analysis": "Sparing mot forbruk eller sirkulasjon.",
+      "context_question": "Hvilket økonomisk nivå, tidsperspektiv og behov gjelder det?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00009",
+      "entry_ids": [
+        "kl-00171",
+        "kl-00120"
+      ],
+      "theme": "kommunikasjon",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Taushet framstilles som klokskap, men kan feilaktig tolkes som samtykke.",
+      "context_question": "Hvem har makt til å snakke, og hva krever uttrykkelig samtykke?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00010",
+      "entry_ids": [
+        "kl-00190",
+        "kl-00192"
+      ],
+      "theme": "moral",
+      "relation_type": "motstridende råd",
+      "analysis": "Tilfredsstillelse gjennom hevn mot avståelse fra gjengjeldelse.",
+      "context_question": "Hva gir trygghet, rettferdighet og minst ny skade?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00011",
+      "entry_ids": [
+        "kl-00129",
+        "kl-00180"
+      ],
+      "theme": "endring",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Fortidsidealisering mot glede ved endring.",
+      "context_question": "Hva sammenlignes, og hvilke konsekvenser har endringen?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00012",
+      "entry_ids": [
+        "kl-00156",
+        "kl-00037"
+      ],
+      "theme": "risiko",
+      "relation_type": "motstridende råd",
+      "analysis": "En sikker gevinst mot risiko som vei til gevinst.",
+      "context_question": "Hva er sannsynligheten, gevinsten og tapet ved alternativene?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00013",
+      "entry_ids": [
+        "kl-00155",
+        "kl-00090"
+      ],
+      "theme": "risiko",
+      "relation_type": "motstridende råd",
+      "analysis": "Utsett bekymringen mot forebygg risikoen.",
+      "context_question": "Er bekymringen handlingsrettet, og kan skade forebygges?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00014",
+      "entry_ids": [
+        "kl-00175",
+        "kl-00177"
+      ],
+      "theme": "læring",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Hold deg til kompetanseområdet mot livslang utvikling.",
+      "context_question": "Når kreves eksisterende ekspertise, og når kan ny kompetanse læres?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00015",
+      "entry_ids": [
+        "kl-00030",
+        "kl-00197"
+      ],
+      "theme": "fellesskap",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Små bidrag kan summeres, eller oppfattes som ubetydelige.",
+      "context_question": "Kan bidragene faktisk summeres, og hva er den målbare effekten?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00016",
+      "entry_ids": [
+        "kl-00076",
+        "kl-00151"
+      ],
+      "theme": "arbeid",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Aksept av menneskelige feil mot krav om grundighet.",
+      "context_question": "Hvilke feil må forebygges, og hvilke kan håndteres gjennom læring?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00017",
+      "entry_ids": [
+        "kl-00027",
+        "kl-00152"
+      ],
+      "theme": "tidspunkt",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Forsinket handling kan ha verdi, men en mulighet kan forsvinne.",
+      "context_question": "Finnes en reell tidsfrist, og hva gjenstår av nytten?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00018",
+      "entry_ids": [
+        "kl-00168",
+        "kl-00052"
+      ],
+      "theme": "vurdering",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Utseende påvirker sosial oppfatning, men gir ikke hele bildet.",
+      "context_question": "Handler påstanden om sosialt inntrykk eller faktiske egenskaper?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00019",
+      "entry_ids": [
+        "kl-00118",
+        "kl-00119"
+      ],
+      "theme": "moral",
+      "relation_type": "motstridende råd",
+      "analysis": "Et godt mål kan brukes til å rettferdiggjøre midler, mens urett ikke rettferdiggjør ny urett.",
+      "context_question": "Hvilke rettigheter, konsekvenser og plikter gjelder uavhengig av målet?",
+      "status": "utkast"
+    },
+    {
+      "id": "kr-00020",
+      "entry_ids": [
+        "kl-00188",
+        "kl-00187"
+      ],
+      "theme": "konflikt",
+      "relation_type": "kontekstuell spenning",
+      "analysis": "Offensiv handling som forsvar mot fred som foretrukket løsning.",
+      "context_question": "Hvilke alternativer gir sikkerhet og reduserer skade?",
+      "status": "utkast"
+    }
+  ]
+}
