@@ -44,6 +44,8 @@
       description: "Dine egne tekster, medier og utkast.",
       items: [
         { moduleId: "notes", label: "Notater", hint: "Skriv og analyser egne notater" },
+        { moduleId: "psykologirommet", label: "Psykologirommet", hint: "Ditt private refleksjonsrom koblet til History GO" },
+        { moduleId: "kunstrommet", label: "Kunstrommet", hint: "Ditt personlige atelier med lerret og skissebok" },
         { moduleId: "gallery", label: "Galleri", hint: "Samle visuelt materiale" },
         { moduleId: "insta", label: "AHA Insta", hint: "Personlig mediearkiv" },
         { moduleId: "music", label: "AHA Music", hint: "Musikkmetadata og oppdagelser" },
@@ -58,6 +60,7 @@
       items: [
         { moduleId: "profile", label: "Mitt AHA", hint: "Din personlige oversikt" },
         { moduleId: "privacy", label: "Personvern", hint: "Backup, samtykke og lokal kontroll" },
+        { moduleId: "databaser", label: "Databaser", hint: "Hvor prosjektenes databaser ligger og siste kontroll" },
         { moduleId: "historygo", label: "History Go", hint: "Se og styr AHA-importen" }
       ]
     }

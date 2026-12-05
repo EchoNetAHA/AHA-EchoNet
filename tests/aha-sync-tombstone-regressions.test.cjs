@@ -167,49 +167,96 @@ async function testNotesSyncRegressions() {
 }
 
 async function testFeedSyncRegressions() {
+  // Feed tombstones compete only within a verified account partition, while
+  // legacy unassigned records stay untouched and remote reads are ephemeral.
+  const owner = '11111111-1111-4111-8111-111111111111';
+  const saveCalls = [];
   const sandbox = loadModule('js/ahaFeed.js', {
+    config: { feed: { enableDatabaseSync: true } },
     repository: {
-      saveFeedPost: async (post) => ({ ok: true, data: post }),
-      loadFeedPosts: async () => ({
-        ok: true,
-        data: [
-          { id: 'feed_deleted_local', text: 'Remote stale active feed', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-02T00:00:00.000Z' },
-          { id: 'feed_remote_newer', text: 'Remote newer feed', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-05T00:00:00.000Z' }
-        ]
-      })
+      saveFeedPost: async (post) => { saveCalls.push(post); return { ok: true, data: post }; },
+      loadFeedPosts: async ({ profile_id }) => {
+        assert.equal(profile_id, owner);
+        return {
+          ok: true,
+          data: [
+            { id: 'feed_deleted_local', profile_id, text: 'Remote stale active feed',
+              created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-02T00:00:00.000Z' },
+            { id: 'feed_remote_newer', profile_id, text: 'Remote newer feed',
+              created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-05T00:00:00.000Z' }
+          ]
+        };
+      }
     }
   });
+  const fakeClient = { auth: { getUser: async () => ({ data: {user:{ id: owner }}, error: null }) } };
+  sandbox.AHADb = {
+    getConfig: () => ({url:'https://wshmybqyksrwkawqleiz.supabase.co'}),
+    getClient: () => fakeClient
+  };
+  sandbox.AHAAuth = { getProfileId: async () => owner };
 
   const Feed = sandbox.AHAFeed;
   assert.ok(Feed, 'AHAFeed should be exported');
-  Feed.save([
-    { id: 'feed_deleted_local', text: 'Local deleted feed', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-10T00:00:00.000Z', deleted_at: '2026-01-10T00:00:00.000Z' },
-    { id: 'feed_remote_newer', text: 'Local stale feed', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-03T00:00:00.000Z' }
-  ]);
-  await Feed.syncFromDatabase();
-  const merged = Feed.load();
-  assert.ok(byId(merged, 'feed_deleted_local').deleted_at, 'newer local feed tombstone should beat older remote active post');
-  assert.equal(byId(merged, 'feed_remote_newer').text, 'Remote newer feed', 'newer remote feed post should beat older local post');
+  await Feed.addPost({ id:'scope_seed', text:'Local scope seed' });
+  assert.equal(Feed.save([
+    { id: 'feed_deleted_local', profile_id: owner, text: 'Local deleted feed',
+      created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-10T00:00:00.000Z',
+      deleted_at: '2026-01-10T00:00:00.000Z' },
+    { id: 'feed_remote_newer', profile_id: owner, text: 'Local stale feed',
+      created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-03T00:00:00.000Z' }
+  ]),true,'Owner-scoped local data should save');
+  sandbox.localStorage.setItem('aha_feed_posts_v1',JSON.stringify([
+    { id: 'feed_unscoped_legacy', text: 'Never assign to cloud account',
+      created_at:'2026-01-01T00:00:00.000Z' }
+  ]));
+  const beforeCloudRead = sandbox.localStorage.raw('aha_feed_accounts_v1');
+  const beforeLegacy = sandbox.localStorage.raw('aha_feed_posts_v1');
+  const result = await Feed.syncFromDatabase();
+  assert.equal(result.ok, true);
+  assert.equal(result.read_only, true, 'cloud view must remain read-only');
+  assert.equal(result.merged, true);
+  assert.ok(byId(result.data, 'feed_deleted_local').deleted_at,
+    'newer owner-scoped local tombstone beats stale remote active post');
+  assert.equal(byId(result.data, 'feed_remote_newer').text, 'Remote newer feed',
+    'newer owner-scoped remote post beats stale local record');
+  assert.equal(byId(result.data, 'feed_unscoped_legacy'), undefined,
+    'unscoped legacy records must not join an account cloud view');
+  assert.equal(sandbox.localStorage.raw('aha_feed_accounts_v1'), beforeCloudRead,
+    'remote reads must not rewrite account-local cache');
+  assert.equal(sandbox.localStorage.raw('aha_feed_posts_v1'), beforeLegacy,
+    'remote reads must never rewrite legacy archive');
+  assert.equal(saveCalls.length, 0, 'Feed cloud read must never auto-upload');
 
-  const deleted = Feed.deletePost('feed_remote_newer');
-  assert.ok(deleted.deleted_at, 'feed deletePost should set deleted_at');
-  assert.equal(deleted.updated_at, deleted.deleted_at, 'feed deletePost should set updated_at to deleted_at');
+  const deleted = await Feed.deletePost('feed_remote_newer');
+  assert.ok(deleted.deleted_at, 'local Feed deletion retains a tombstone');
+  assert.equal(deleted.updated_at, deleted.deleted_at);
+  assert.equal(saveCalls.length, 0, 'local deletion never sends a database write');
 
   const invalidSandbox = loadModule('js/ahaFeed.js', {
+    config: { feed: { enableDatabaseSync: true } },
     repository: {
-      saveFeedPost: async (post) => ({ ok: true, data: post }),
+      saveFeedPost: async () => { throw Error('no writes allowed in this test'); },
       loadFeedPosts: async () => ({ ok: true, data: { invalid: true } })
     }
   });
+  invalidSandbox.AHADb = {
+    getConfig: () => ({url:'https://wshmybqyksrwkawqleiz.supabase.co'}),
+    getClient: () => fakeClient
+  };
+  invalidSandbox.AHAAuth = {getProfileId:async()=>owner};
   const invalidFeed = invalidSandbox.AHAFeed;
-  const local = [{ id: 'feed_local_fallback', text: 'Keep me', created_at: '2026-01-01T00:00:00.000Z' }];
-  invalidFeed.save(local);
-  const before = invalidSandbox.localStorage.raw('aha_feed_posts_v1');
-  const fallback = await invalidFeed.syncFromDatabase();
-  assert.equal(fallback.ok, false, 'invalid feed remote payload should fail safely');
-  assert.equal(fallback.fallback, 'localStorage', 'invalid feed remote payload should use localStorage fallback');
-  assert.equal(invalidSandbox.localStorage.raw('aha_feed_posts_v1'), before, 'invalid feed remote payload should not rewrite localStorage');
-  assert.deepEqual(fallback.data, local, 'invalid feed remote payload should return local data');
+  const local = [{ id: 'feed_local_fallback', profile_id:owner, text: 'Keep me',
+    created_at: '2026-01-01T00:00:00.000Z' }];
+  await invalidFeed.addPost({id:'scope_seed',text:'Local scope seed'});
+  assert.equal(invalidFeed.save(local),true);
+  const before = invalidSandbox.localStorage.raw('aha_feed_accounts_v1');
+  const invalid = await invalidFeed.syncFromDatabase();
+  assert.equal(invalid.ok, false, 'invalid remote payload must fail safely');
+  assert.equal(invalid.reason, 'invalid_remote_data', 'malformed remote data fails closed');
+  assert.equal(invalidSandbox.localStorage.raw('aha_feed_accounts_v1'), before,
+    'malformed remote results must not rewrite local account archive');
+  assert.deepEqual(invalidFeed.load(), local, 'account-local posts preserved after invalid remote');
 }
 
 async function testGallerySyncRegressions() {

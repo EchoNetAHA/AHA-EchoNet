@@ -16,7 +16,7 @@ class Element {
   focus() {}
   hasAttribute() { return false; }
 }
-function harness({ lists, concepts = [], notes = [] }) {
+function harness({ lists, concepts = [], notes = [], sync = false, failWrite = false }) {
   const store = new Map([
     ['aha_lists_v1', JSON.stringify(lists)],
     ['aha_concept_lists_v1', JSON.stringify(concepts)],
@@ -25,7 +25,10 @@ function harness({ lists, concepts = [], notes = [] }) {
   const writes = [];
   const storage = {
     getItem(key) { return store.get(key) ?? null; },
-    setItem(key, value) { writes.push({ key, value }); store.set(key, String(value)); }
+    setItem(key, value) {
+      if (failWrite && key === 'aha_lists_v1') throw new Error('Simulert full lokal lagring');
+      writes.push({ key, value }); store.set(key, String(value));
+    }
   };
   const elements = Object.fromEntries([
     'lists-count', 'list-items-count', 'lists-list', 'concept-lists-count',
@@ -39,6 +42,8 @@ function harness({ lists, concepts = [], notes = [] }) {
   let ready;
   const context = {
     console, Date, Math, Intl, JSON, localStorage: storage, HTMLElement: Element,
+    AHA_CONFIG: { lists: { enableDatabaseSync: sync } },
+    AHARepository: { saveList() { assert.fail('Copy/move must not call the repository'); } },
     document: {
       readyState: 'loading',
       addEventListener(type, callback) { if (type === 'DOMContentLoaded') ready = callback; },
@@ -213,6 +218,32 @@ assert.equal(saved.find((x) => x.id === 'B').items.some((x) => x.id === 'entry-2
 assert.match(t.clickMove('move', 'A', 'entry-1', ''), /Velg en annen samling/);
 assert.match(t.clickMove('move', 'A', 'entry-1', 'C'), /finnes allerede/);
 assert.equal(t.writes.length, n + 2);
+
+const cloud = harness({ lists, notes, sync: true });
+cloud.Lists.selectList('A');
+assert.match(cloud.elements['lists-list'].innerHTML, /bare tilgjengelig når synkronisering er av/);
+assert.doesNotMatch(cloud.elements['lists-list'].innerHTML, /data-list-item-action=/);
+assert.equal(cloud.Lists.relocateListItem('A', 'entry-1', 'B', 'move').reason, 'database_sync_enabled');
+assert.equal(cloud.store.get('aha_lists_v1'), JSON.stringify(lists));
+assert.equal(cloud.writes.length, 0);
+
+const full = harness({ lists, notes, failWrite: true });
+assert.equal(full.Lists.relocateListItem('A', 'entry-1', 'B', 'move').reason, 'local_storage_failed');
+assert.equal(full.store.get('aha_lists_v1'), JSON.stringify(lists));
+assert.equal(full.writes.length, 0);
+
+const privateLists = JSON.parse(JSON.stringify(lists));
+privateLists[0].items.push(
+  { id: 'art', source: 'aha_kunstrommet', refId: 'art-1', type: 'artwork' },
+  { id: 'psy', source: 'aha_insights', refId: 'aha_psych_insight_1', type: 'insight' }
+);
+const privateData = harness({ lists: privateLists, notes });
+for (const itemId of ['art', 'psy']) {
+  for (const method of ['move', 'copy']) {
+    assert.equal(privateData.Lists.relocateListItem('A', itemId, 'B', method).reason, 'private_reference');
+  }
+}
+assert.equal(privateData.writes.length, 0);
 
 assert.match(html, /id="concept-lists-search"/);
 assert.match(html, /id="lists-type-filter"/);

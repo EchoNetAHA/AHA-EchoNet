@@ -30,11 +30,21 @@
   }
 
   function getRedirectUrl() {
-    return String(
-      global.AHA_AUTH_REDIRECT_URL ||
-      global.AHA_APP_URL ||
-      "https://paradispartiet.github.io/AHA-EchoNet/"
-    ).trim();
+    // Only verified, exact AHA browser origins may initiate PKCE.
+    // Vercel production was independently confirmed and its exact callback
+    // added to the AHA Supabase Redirect URLs allowlist on 2026-11-25.
+    // Never trust a caller-provided redirect, wildcard or unverified preview.
+    const origin = String(global.location?.origin || "");
+    const expected = origin === "https://paradispartiet.github.io" || origin === "https://echonetaha.github.io"
+      ? origin + "/AHA-EchoNet/auth-callback.html"
+      : origin === "https://aha-preview.aha-echonet-preview.pages.dev" ||
+        origin === "https://aha-echo-net.vercel.app"
+        ? origin + "/auth-callback.html"
+        : "";
+    const configured = String(global.AHA_AUTH_REDIRECT_URL || "").trim();
+    if (!expected || global.AHA_AUTH_ORIGIN_BLOCKED === true ||
+        configured !== expected) return "";
+    return expected;
   }
 
   function hasAuthParams() {
@@ -192,12 +202,14 @@
   }
 
   async function signInWithEmail(email) {
+    const redirectUrl = getRedirectUrl();
+    if (!redirectUrl) return { ok: false, reason: "auth_callback_not_verified" };
     const client = getClient();
     if (!client) return { ok: false, reason: "not_configured" };
 
     const { data, error } = await client.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: getRedirectUrl() }
+      options: { emailRedirectTo: redirectUrl }
     });
 
     if (error) return { ok: false, error };
@@ -205,16 +217,17 @@
   }
 
   async function signInWithProvider(provider) {
-    const client = getClient();
-    if (!client) return { ok: false, reason: "not_configured" };
-
     const cleanProvider = String(provider || "").trim().toLowerCase();
     if (!cleanProvider) return { ok: false, reason: "missing_provider" };
+    const redirectUrl = getRedirectUrl();
+    if (!redirectUrl) return { ok: false, reason: "auth_callback_not_verified" };
+    const client = getClient();
+    if (!client) return { ok: false, reason: "not_configured" };
 
     const { data, error } = await client.auth.signInWithOAuth({
       provider: cleanProvider,
       options: {
-        redirectTo: getRedirectUrl(),
+        redirectTo: redirectUrl,
         queryParams: cleanProvider === "google" ? { prompt: "select_account" } : undefined
       }
     });

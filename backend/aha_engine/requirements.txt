@@ -3,3 +3,6 @@ uvicorn
 pydantic
 pytest
 httpx
+# FastAPI 0.165.1 telemetry uses the positional logger API; validated CI pair.
+# Reassess when FastAPI supports the OpenTelemetry 1.46 logger interface.
+opentelemetry-api==1.45.3

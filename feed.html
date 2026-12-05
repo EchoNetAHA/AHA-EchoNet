@@ -13,32 +13,34 @@
 <body>
   <div id="aha-global-nav"></div>
   <main class="aha-dashboard aha-shell-reading aha-personal-page aha-feed-page">
-    <section class="aha-panel aha-module-shell aha-personal-header">
-      <header class="aha-module-shell-header">
-        <div>
-          <p class="eyebrow">AHA Modul</p>
-          <h1>AHA Feed</h1>
-          <p class="aha-module-purpose">Korte tanker og oppdateringer i din egen AHA-feed.</p>
-          <p class="aha-personal-trust">Privat og lokal · Ikke publisert eksternt</p>
-        </div>
-      </header>
-      <div class="aha-module-actions">
-        <a class="aha-tile-btn aha-tile-btn-primary" href="index.html">Tilbake til AHA Home</a>
+    <header class="aha-personal-header aha-social-header">
+      <div>
+        <p class="aha-social-kicker">Mine oppdateringer</p>
+        <h1>AHA Feed</h1>
+        <p class="aha-social-intro">Små tanker, notiser og det du vil huske fra dagen.</p>
       </div>
-    </section>
+      <nav class="aha-social-switch" aria-label="AHA Feed og Insta">
+        <a href="feed.html" aria-current="page">Feed</a>
+        <a href="insta.html">Insta</a>
+      </nav>
+    </header>
 
-    <section class="aha-panel aha-personal-compose">
-      <div class="aha-personal-compose-head"><p class="eyebrow">Ny</p><h2>Ny post</h2></div>
-      <form id="feed-form" class="module-form">
-        <textarea id="feed-text" placeholder="Skriv en lokal post …"></textarea>
-        <button type="submit">Lagre lokalt og send til AHA</button>
-      </form>
-    </section>
+    <div class="aha-feed-layout">
+      <section class="aha-panel aha-personal-compose" aria-labelledby="feed-compose-heading">
+        <div class="aha-personal-compose-head"><h2 id="feed-compose-heading">Ny post</h2></div>
+        <form id="feed-form" class="module-form">
+          <textarea id="feed-text" aria-label="Innleggstekst" aria-describedby="feed-local-note" placeholder="Hva vil du ta med deg fra i dag?"></textarea>
+          <p id="feed-local-note" class="aha-social-note">Publiseres ikke eksternt. Se lagringsstatus ved innleggene.</p>
+          <button type="submit">Lagre lokalt</button>
+        </form>
+      </section>
 
-    <section class="aha-panel aha-personal-collection">
-      <h2>Lokale poster</h2>
-      <div id="feed-list" class="module-list"></div>
-    </section>
+      <section class="aha-panel aha-personal-collection" aria-labelledby="feed-list-heading">
+        <h2 id="feed-list-heading">Dine innlegg</h2>
+        <p id="feed-scope-status" class="aha-module-purpose" role="status" aria-live="polite">Kontrollerer aktiv konto …</p>
+        <div id="feed-list" class="module-list"></div>
+      </section>
+    </div>
   </main>
 
   <script src="js/ahaModuleApi.js"></script>

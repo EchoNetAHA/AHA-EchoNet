@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Redaksjonelle kontrollspørsmål om kulturelle forestillinger. Treff er ikke bevis på en persons fordommer, og kulturhypoteser er ikke dokumenterte historiske årsaksforklaringer. Skill symbolsk identitet, normativ vurdering og empirisk generalisering.",
+  "types": {
+    "nasjonalt selvbilde": "Er påstanden et symbol på tilhørighet eller en dokumenterbar egenskap, og hvem omfattes?",
+    "institusjonell fortelling": "Hvilke konkrete institusjoner, handlinger og resultater støtter fortellingen?",
+    "norm og tilhørighet": "Hvilken norm formidles, hvem setter den, og hvilke legitime alternativer finnes?",
+    "kollektiv generalisering": "Hvilken variasjon finnes innenfor gruppen, og hva er grunnlaget for generaliseringen?",
+    "naturalisering": "Hvilke mekanismer knytter arv, miljø, læring og situasjon til egenskapen?",
+    "tradisjon og endring": "Hva gir tradisjonen verdi, og hvilke følger har bevaring eller endring?",
+    "historiefortelling": "Hvilken periode, hvilke kilder og hvilke perspektiver ligger til grunn for fortellingen?",
+    "arbeid og status": "Skilles menneskeverd fra arbeidsstatus, produktivitet og økonomisk belønning?"
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00401",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00402",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00403",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00404",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00405",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00406",
+      "test_type": "institusjonell fortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00407",
+      "test_type": "institusjonell fortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00408",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00409",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00410",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00411",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00412",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00413",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00414",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00415",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00416",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00417",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00418",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00419",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00420",
+      "test_type": "tradisjon og endring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00421",
+      "test_type": "tradisjon og endring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00422",
+      "test_type": "historiefortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00423",
+      "test_type": "historiefortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00424",
+      "test_type": "historiefortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00425",
+      "test_type": "historiefortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00426",
+      "test_type": "historiefortelling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00427",
+      "test_type": "tradisjon og endring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00428",
+      "test_type": "tradisjon og endring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00429",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00430",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00431",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00432",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00433",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00434",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00435",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00436",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00437",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00438",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00439",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00440",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00441",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00442",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00443",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00444",
+      "test_type": "arbeid og status",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00445",
+      "test_type": "naturalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00446",
+      "test_type": "norm og tilhørighet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00447",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00448",
+      "test_type": "nasjonalt selvbilde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00449",
+      "test_type": "kollektiv generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00450",
+      "test_type": "institusjonell fortelling",
+      "status": "utkast"
+    }
+  ]
+}

@@ -329,17 +329,54 @@
     return lists[index];
   }
 
+  function stripPrivateArtworkItems(list) {
+    return {
+      ...list,
+      items: asArray(list?.items).filter((item) => item?.source !== "aha_kunstrommet")
+    };
+  }
+
   function loadLists() {
-    const parsed = loadRawByKey(LISTS_KEY, []);
-    return asArray(parsed).map((list) => normalizeList(list));
+    let parsed = asArray(loadRawByKey(LISTS_KEY, []));
+    const bridge = global.AHAKunstrommetReferences;
+    if (bridge?.migrateLegacyRows) {
+      const migrated = bridge.migrateLegacyRows(parsed);
+      if (migrated.changed) {
+        // Remove legacy artwork titles from AHA's shared list storage.
+        localStorage.setItem(LISTS_KEY, JSON.stringify(migrated.lists));
+        parsed = migrated.lists;
+      }
+    }
+    const normalized = parsed.map((list) => normalizeList(list));
+    return bridge?.overlayLists ? bridge.overlayLists(normalized) : normalized;
   }
 
   function saveLists(lists) {
-    localStorage.setItem(LISTS_KEY, JSON.stringify(asArray(lists)));
+    // Never persist virtual artwork membership into shared/syncable AHA lists.
+    localStorage.setItem(LISTS_KEY, JSON.stringify(asArray(lists).map(stripPrivateArtworkItems)));
     return asArray(lists);
   }
 
+  // Prevent private Psychology room insights from leaving local Aha via lists.
+  function isPrivatePsychologyInsight(refId) {
+    const id = asText(refId, "");
+    if (!id) return false;
+    if (id.startsWith("aha_psych_insight_")) return true;
+    const chamber = loadRawByKey(INSIGHTS_KEY, { insights: [] });
+    return asArray(chamber?.insights).some((insight) => insight?.id === id
+      && insight?.source_app === "aha_psychology_room"
+      && insight?.meta?.manual_promotion === true);
+  }
+
+  function includesPrivatePsychologyInsight(list) {
+    return asArray(list?.items).some((item) =>
+      item?.source === "aha_insights" && isPrivatePsychologyInsight(item?.refId || item?.ref_id));
+  }
+
   async function persistList(list) {
+    if (includesPrivatePsychologyInsight(list)) {
+      return { ok: false, fallback: "localOnly", psychology_privacy_guard: true };
+    }
     if (list?.meta?.createdBy === "aha_projection_materializer_v2") {
       return { ok: false, fallback: "localOnly", projection_artifact_local_only: true };
     }
@@ -348,7 +385,7 @@
     }
     if (!global.AHARepository?.saveList) return { ok: false, fallback: "localOnly", repository_unavailable: true };
     try {
-      return await global.AHARepository.saveList(list);
+      return await global.AHARepository.saveList(stripPrivateArtworkItems(list));
     } catch (error) {
       return { ok: false, error, fallback: "localOnly" };
     }
@@ -396,8 +433,8 @@
       return { ok: false, fallback: "localOnly", database_sync_disabled: true };
     }
     if (!global.AHARepository?.saveList) return { ok: false, fallback: "localOnly", repository_unavailable: true };
-    return Promise.allSettled(asArray(lists).map((list) => {
-      return Promise.resolve().then(() => global.AHARepository.saveList(list));
+    return Promise.allSettled(asArray(lists).filter((list) => !includesPrivatePsychologyInsight(list)).map((list) => {
+      return Promise.resolve().then(() => global.AHARepository.saveList(stripPrivateArtworkItems(list)));
     }));
   }
 
@@ -497,6 +534,18 @@
     const duplicate = list.items.some((it) => String(it.refId) === String(validation.item.refId) && String(it.source) === String(validation.item.source));
     if (duplicate) return { ok: false, reason: "duplicate", list };
 
+    if (validation.item.source === "aha_kunstrommet") {
+      // Membership stays in Kunstrommet's owner-scoped overlay; never
+      // enters shared AHA Lists or a remote repository.
+      if (isDatabaseSyncEnabled()) return { ok: false, reason: "database_sync_enabled" };
+      const linked = global.AHAKunstrommetReferences?.addMembership?.(listId, validation.item.refId);
+      if (!linked?.ok) return { ok: false, reason: linked?.reason || "bridge_unavailable" };
+      const updated = loadLists().find((entry) => entry.id === listId);
+      return { ok: true, item: updated?.items.find((entry) =>
+        entry.source === "aha_kunstrommet" && entry.refId === validation.item.refId),
+        list: updated };
+    }
+
     const item = normalizeListItem({
       ...validation.item,
       id: uid("list_item"),
@@ -512,18 +561,25 @@
     return { ok: true, item, list };
   }
 
-  // An explicit relocation changes one saved collection dataset atomically.
+  function hasPrivateRelocationBoundary(item) {
+    return item.source === "aha_kunstrommet"
+      || (item.source === "aha_insights" && isPrivatePsychologyInsight(item.refId));
+  }
+
+  // Copy/move is local-only: two independent remote writes cannot make a move atomic.
   // Searching, sorting and selecting collections never call this function.
   function relocateListItem(fromId, itemId, toId, mode = "copy") {
     if (!["copy", "move"].includes(mode) || !fromId || !itemId || !toId || fromId === toId) {
       return { ok: false, reason: "invalid_target" };
     }
+    if (isDatabaseSyncEnabled()) return { ok: false, reason: "database_sync_enabled" };
     const lists = loadLists();
     const from = lists.find((list) => list.id === fromId && !isUnavailableRecord(list));
     const to = lists.find((list) => list.id === toId && !isUnavailableRecord(list));
     if (!from || !to) return { ok: false, reason: "list_not_found" };
     const existing = from.items.find((item) => item.id === itemId);
     if (!existing) return { ok: false, reason: "item_not_found" };
+    if (hasPrivateRelocationBoundary(existing)) return { ok: false, reason: "private_reference" };
     if (to.items.some((item) => item.source === existing.source && item.refId === existing.refId)) {
       return { ok: false, reason: "duplicate" };
     }
@@ -542,9 +598,11 @@
       from.items = from.items.filter((item) => item.id !== itemId);
       from.updatedAt = now;
     }
-    saveLists(lists);
-    persistList(to);
-    if (mode === "move") persistList(from);
+    try {
+      saveLists(lists);
+    } catch {
+      return { ok: false, reason: "local_storage_failed" };
+    }
     return { ok: true, item: relocated, mode, fromId, toId };
   }
 
@@ -554,6 +612,12 @@
     if (index < 0) return null;
 
     const list = lists[index];
+    const targetItem = list.items.find((item) => item.id === itemId);
+    if (targetItem?.source === "aha_kunstrommet") {
+      if (isDatabaseSyncEnabled()) return null;
+      const removed = global.AHAKunstrommetReferences?.removeMembership?.(listId, targetItem.refId);
+      return removed ? loadLists().find((entry) => entry.id === listId) : null;
+    }
     const nextItems = list.items.filter((item) => item.id !== itemId);
     if (nextItems.length === list.items.length) return null;
 
@@ -596,6 +660,22 @@
       out.push({ id: `gallery_${item.id}`, title: asText(item?.title, "Galleriobjekt"), type: "gallery_item", source: "aha_gallery", refId: asText(item?.id, ""), meta: {} });
     });
 
+    // Only explicitly linked artwork identities are discoverable to AHA Lists.
+    // No private canvas data or artist notes are read from Kunstrommet.
+    asArray(global.AHAKunstrommetReferences?.load?.()).forEach((artwork) => {
+      if (isUnavailableRecord(artwork)) return;
+      const refId = asText(artwork?.id, "");
+      if (!refId) return;
+      out.push({
+        id: `artwork_${refId}`,
+        title: asText(artwork?.title, "Kunstverk"),
+        type: "artwork",
+        source: "aha_kunstrommet",
+        refId,
+        meta: { local_only: true, referenced_artwork: true }
+      });
+    });
+
     asArray(loadRawByKey(INSTA_KEY, [])).filter((post) => !isUnavailableRecord(post)).forEach((post) => {
       out.push({ id: `insta_${post.id}`, title: asText(post?.title || post?.caption, "Insta-post"), type: "insta_post", source: "aha_insta", refId: asText(post?.id, ""), meta: {} });
     });
@@ -627,7 +707,7 @@
   }
 
   function validateListReference(itemInput, availableItems = collectAvailableItems()) {
-    const allowedSources = new Set(["aha_insights", "aha_notes", "aha_feed", "aha_gallery", "aha_insta", "aha_projection_v2"]);
+    const allowedSources = new Set(["aha_insights", "aha_notes", "aha_feed", "aha_gallery", "aha_insta", "aha_kunstrommet", "aha_projection_v2"]);
     const source = asText(itemInput?.source, "");
     const refId = asText(itemInput?.refId || itemInput?.ref_id, "");
     if (!source) return { ok: false, reason: "missing_source" };
@@ -774,18 +854,19 @@
     const shownMemberCount = visibleItems.filter(memberMatches).length;
     const availableIndex = buildAvailableItemIndex(allItems);
     const targets = allLists.filter((candidate) => candidate.id !== list.id && !isUnavailableRecord(candidate));
+    const localRelocationEnabled = !isDatabaseSyncEnabled();
     const targetOptions = targets.map((candidate) => `<option value="${escapeHtml(candidate.id)}">${escapeHtml(candidate.title)}</option>`).join("");
     const itemsHtml = visibleItems.length
       ? visibleItems.map((item) => `
         <li class="aha-list-item-row" data-list-member-search-text="${escapeHtml([item.title, item.type, item.membership_reason].join(" "))}"${memberMatches(item) ? "" : " hidden"}>
           <div>
             <strong>${escapeHtml(item.title)}</strong>
-            ${availableIndex.has(`${item.source}::${item.refId}`) ? `<a class="aha-tile-btn" href="${escapeHtml(item.source === "aha_insights" ? "insights.html#insight-" + encodeURIComponent(item.refId) : item.source === "aha_notes" ? "notes.html" : item.source === "aha_gallery" ? "gallery.html" : item.source === "aha_feed" ? "feed.html" : item.source === "aha_insta" ? "insta.html" : "lists.html")}">Åpne kilden</a>` : ""}
+            ${availableIndex.has(`${item.source}::${item.refId}`) ? `<a class="aha-tile-btn" href="${escapeHtml(item.source === "aha_insights" ? "insights.html#insight-" + encodeURIComponent(item.refId) : item.source === "aha_notes" ? "notes.html" : item.source === "aha_gallery" ? "gallery.html" : item.source === "aha_kunstrommet" ? "kunstrommet.html#art-" + encodeURIComponent(item.refId) : item.source === "aha_feed" ? "feed.html" : item.source === "aha_insta" ? "insta.html" : "lists.html")}">Åpne kilden</a>` : ""}
             ${item.membership_reason ? `<p class="aha-v2-membership-reason"><span>Medlemsgrunn:</span> ${escapeHtml(item.membership_reason)}</p>` : ""}
             <div class="module-meta">${escapeHtml(item.type)}${availableIndex.has(`${item.source}::${item.refId}`) ? "" : " · ikke lenger tilgjengelig"}</div>
           </div>
           <div class="aha-list-item-actions">
-            ${targets.length && (availableIndex.has(`${item.source}::${item.refId}`) || item.source === "aha_projection_v2" && item.meta?.inline === true)
+            ${localRelocationEnabled && targets.length && !hasPrivateRelocationBoundary(item) && (availableIndex.has(`${item.source}::${item.refId}`) || item.source === "aha_projection_v2" && item.meta?.inline === true)
               ? `<label>Til samling
                   <select data-list-move-target aria-label="Målsamling for ${escapeHtml(item.title)}">
                     <option value="">Velg samling</option>${targetOptions}
@@ -816,6 +897,7 @@
         <span>Created ${escapeHtml(formatDate(list.createdAt))}</span>
         <span>Updated ${escapeHtml(formatDate(list.updatedAt || list.createdAt))}</span>
       </div>
+      ${!localRelocationEnabled ? '<p class="module-meta">Kopiering og flytting mellom samlinger er bare tilgjengelig når synkronisering er av.</p>' : ""}
       <p class="module-meta" role="status" aria-live="polite" data-list-relocation-notice>${escapeHtml(relocationNotice)}</p>
       <section aria-labelledby="list-preview-items-title">
         <h3 id="list-preview-items-title">Objekter</h3>
@@ -1152,7 +1234,10 @@
             duplicate: "Objektet finnes allerede i målsamlingen.",
             invalid_target: "Velg en annen samling først.",
             invalid_reference: "Kilden er ikke tilgjengelig for flytting.",
-            item_not_found: "Objektet finnes ikke lenger."
+            item_not_found: "Objektet finnes ikke lenger.",
+            database_sync_enabled: "Kopiering og flytting er ikke tilgjengelig når synkronisering er på.",
+            private_reference: "Denne private referansen håndteres i sin egen modul.",
+            local_storage_failed: "Kunne ikke lagre endringen. Objektet er fortsatt i den opprinnelige samlingen."
           })[result.reason] || "Kunne ikke flytte eller kopiere objektet.";
           return;
         }

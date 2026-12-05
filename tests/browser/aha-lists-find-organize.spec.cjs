@@ -45,6 +45,7 @@ test("Concept lists and collections can be discovered offline without changing s
 
 test("Explicit copy and move preserve the underlying sources and block duplicates", async ({ page }) => {
   await page.addInitScript(() => {
+    if (localStorage.getItem("aha_lists_v1") !== null) return;
     localStorage.setItem("aha_notes_v1", JSON.stringify([
       { id: "note-1", title: "Viktig kilde" }, { id: "note-2", title: "Oppfølgingskilde" }
     ]));
@@ -96,4 +97,10 @@ test("Explicit copy and move preserve the underlying sources and block duplicate
   expect(data.find((x) => x.id === "to").items.map((x) => x.refId)).toEqual(["note-1", "note-2"]);
   expect(await page.evaluate(() => localStorage.getItem("aha_notes_v1"))).toContain("note-2");
   expect(await page.evaluate(() => localStorage.getItem("aha_insight_chamber_v1"))).toBe(originalInsights);
+
+  await page.reload();
+  await page.locator('[data-list-select-preview="to"]').click();
+  await expect(page.locator(".aha-list-item-row")).toHaveCount(2);
+  await expect(page.locator(".aha-list-item-row").first()).toContainText("Bevar konteksten");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("aha_lists_v1")))).toEqual(data);
 });
