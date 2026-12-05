@@ -1,0 +1,64 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const read = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+const html = read("profile-democracy-preview.html");
+const js = read("js/ahaProfileDemocracyPreview.js");
+
+assert.match(html, /connect-src 'none'/);
+assert.match(html, /form-action 'none'/);
+assert.match(html, /default-src 'none'/);
+assert.match(html, /no-referrer/);
+assert.match(html, /noindex, nofollow/);
+assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1]), ["js/ahaProfileDemocracyPreview.js"]);
+assert.doesNotMatch(html, /<(?:form|input|textarea|iframe|img)\b/i);
+assert.doesNotMatch(js, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|cookie|supabase|caches)\b/i);
+const nodes = new Map();
+function node() {
+  return { textContent:"", hidden:false, disabled:true, attrs:{}, events:{},
+    setAttribute(k,v){this.attrs[k]=v;}, removeAttribute(k){delete this.attrs[k];},
+    addEventListener(k,fn){this.events[k]=fn;}, click(){this.events.click();} };
+}
+for(const m of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(m[1], node());
+const buttons = ["profile","votes","issues","privacy","votes","issues"].map((v,i)=>Object.assign(node(),{dataset:{view:v},closest:()=>i<4}));
+const win = node();
+const context = {document:{getElementById:id=>nodes.get(id),querySelectorAll:()=>buttons},window:win};
+vm.runInNewContext(js,context,{timeout:1000});
+const get = id=>nodes.get(id);
+const click = id=>get(id).click();
+const view = i=>buttons[i].click();
+assert.equal(get("profile-votes").textContent,"0 teststemmer");
+assert.equal(get("profile-issues").textContent,"0 testsaker fulgt");
+assert.equal(get("view-profile").hidden,false);
+assert.equal(get("view-votes").hidden,true);
+view(1);
+assert.equal(get("view-profile").hidden,true);
+assert.equal(get("view-votes").hidden,false);
+assert.equal(buttons[1].attrs["aria-current"],"page");
+assert.equal(buttons[0].attrs["aria-current"],undefined);
+assert.equal(get("vote-toggle").disabled,false);
+click("vote-toggle");
+assert.equal(get("vote-toggle").attrs["aria-pressed"],"true");
+assert.equal(get("profile-votes").textContent,"1 teststemme");
+view(2);
+click("issue-toggle");
+assert.equal(get("issue-toggle").attrs["aria-pressed"],"true");
+assert.equal(get("profile-issues").textContent,"1 testsak fulgt");
+assert.equal(get("profile-votes").textContent,"1 teststemme");
+view(1);
+click("vote-toggle");
+assert.equal(get("profile-votes").textContent,"0 teststemmer");
+assert.equal(get("profile-issues").textContent,"1 testsak fulgt");
+click("vote-toggle");
+view(3);
+click("reset-demo");
+assert.equal(get("profile-votes").textContent,"0 teststemmer");
+assert.equal(get("profile-issues").textContent,"0 testsaker fulgt");
+view(1);
+click("vote-toggle");
+win.events.pagehide();
+assert.equal(get("profile-votes").textContent,"0 teststemmer");
+assert.equal(get("view-profile").hidden,false);
+assert.equal(get("view-votes").hidden,true);
+console.log("Mitt AHA synthetic prototype: static isolation and interaction checks passed");
