@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
   <meta charset="UTF-8" />
-  <title>AHA Notes</title>
+  <title>Notater · AHA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="css/aha-chat.css" />
   <link rel="stylesheet" href="css/aha-dashboard.css" />
@@ -12,26 +12,25 @@
 </head>
 <body>
   <div id="aha-global-nav"></div>
-  <main class="aha-dashboard aha-shell-reading aha-personal-page aha-notes-page">
-    <section class="aha-panel aha-module-shell aha-personal-header">
-      <header class="aha-module-shell-header">
-        <div>
-          <p class="eyebrow">AHA Modul</p>
-          <h1>AHA Notes</h1>
-          <p class="aha-module-purpose">Skriv, samle og finn igjen egne notater og lengre tekster.</p>
-          <p class="aha-personal-trust">Privat og lokal · Tekst kan analyseres av AHA</p>
-        </div>
-      </header>
-      <div class="aha-module-actions">
-        <a class="aha-tile-btn aha-tile-btn-primary" href="index.html">Tilbake til AHA Home</a>
+  <main class="aha-dashboard aha-shell-reading aha-personal-page aha-notes-page aha-knowledge-page">
+    <header class="aha-workspace-heading aha-knowledge-heading aha-personal-header">
+      <div>
+        <p class="aha-workspace-kicker">Kunnskapsarbeid</p>
+        <h1>Notater</h1>
+        <p class="aha-workspace-intro">Skriv ned en tanke, eller fortsett på et notat du har lagret.</p>
       </div>
-    </section>
+      <nav class="aha-workspace-switch" aria-label="Kunnskapsarbeid">
+        <a href="search.html">Bibliotek</a>
+        <a href="notes.html" aria-current="page">Notater</a>
+        <a href="insights.html">Innsikter</a>
+      </nav>
+    </header>
 
     <section class="aha-panel aha-personal-compose">
-      <div class="aha-personal-compose-head"><p class="eyebrow">Ny</p><h2>Nytt notat</h2></div>
+      <div class="aha-personal-compose-head"><h2>Nytt notat</h2></div>
       <form id="note-form" class="module-form">
-        <input id="note-title" type="text" placeholder="Tittel" />
-        <textarea id="note-text" placeholder="Skriv notat …"></textarea>
+        <input id="note-title" type="text" aria-label="Tittel" placeholder="Tittel" />
+        <textarea id="note-text" aria-label="Notattekst" placeholder="Skriv notat …"></textarea>
         <button type="submit">Lagre notat</button>
       </form>
     </section>

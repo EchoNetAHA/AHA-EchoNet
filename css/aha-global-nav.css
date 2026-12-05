@@ -719,3 +719,116 @@ body.aha-product-shell :is(.aha-feed-page, .aha-insta-page) {
 .aha-lists-layout #lists-create {
   scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
 }
+
+/* The same quiet hierarchy for AHA's reading and writing surfaces.
+   Keep structural styling opt-in and leave data and module contracts in place. */
+.aha-dashboard:is(.aha-knowledge-page, .aha-search-page) {
+  width: min(1100px, 100%);
+  max-width: 1100px;
+  --personal-accent: var(--aha-color-accent);
+  --personal-accent-soft: var(--aha-color-accent-soft);
+}
+.aha-knowledge-heading {
+  grid-column: 1 / -1;
+}
+.aha-knowledge-heading .aha-workspace-intro {
+  max-width: 62ch;
+}
+body.aha-product-shell :is(.aha-knowledge-page, .aha-search-page) > .aha-panel,
+body.aha-product-shell :is(.aha-knowledge-page, .aha-search-page) :is(.aha-search-card, #search-library-groups > .aha-panel, .insight-archive-card, #notes-list .module-card) {
+  min-width: 0;
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(.aha-profile-card, .insight-archive-card)::before {
+  display: none;
+}
+:is(.aha-knowledge-page, .aha-search-page) > .aha-panel > h2,
+:is(.aha-knowledge-page, .aha-search-page) .aha-personal-compose h2 {
+  margin-top: 0;
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  letter-spacing: -.02em;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(.aha-tile-actions, .aha-search-top-actions, .module-actions) {
+  flex-wrap: wrap;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(button, .aha-tile-btn, input, select) {
+  max-width: 100%;
+  min-height: 44px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(input, select, textarea, button, a, summary):focus-visible {
+  outline: 2px solid var(--aha-color-accent);
+  outline-offset: 2px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(input, select, textarea) {
+  font-size: 1rem;
+}
+.aha-search-page .aha-search-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--aha-color-accent);
+}
+.aha-search-page .aha-search-card .aha-search-badge {
+  color: var(--gnav-muted);
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface-raised);
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-form {
+  margin-bottom: 0;
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-form textarea {
+  min-height: 170px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(#note-form button[type="submit"], #aha-check-data-api-rls) {
+  background: var(--aha-color-accent);
+  border-color: transparent;
+  color: #17130a;
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-text {
+  scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
+}
+:is(.aha-knowledge-page, .aha-search-page) .aha-profile-local-panel > .aha-status-stack {
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface-raised);
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-controls {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+:is(.aha-knowledge-page, .aha-search-page) #insights-stats:not(:empty) {
+  margin-top: 12px;
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+@media (min-width: 660px) {
+  :is(.aha-knowledge-page, .aha-search-page) .insights-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .5fr) auto;
+  }
+}
+@media (min-width: 760px) {
+  .aha-knowledge-page.aha-notes-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 14px;
+  }
+  body.aha-product-shell .aha-knowledge-page.aha-notes-page > .aha-panel {
+    margin-top: 0;
+  }
+}
+
+.aha-knowledge-page.aha-notes-page > :is(.aha-personal-compose, .aha-personal-collection) {
+  padding: 16px;
+}
+.aha-knowledge-page .aha-insights-controls-panel + .aha-insight-quality-audit {
+  margin-top: 14px;
+}

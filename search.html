@@ -12,32 +12,37 @@
 <body>
   <div id="aha-global-nav"></div>
   <main class="aha-dashboard aha-shell-content aha-search-page">
-    <section class="aha-panel aha-module-shell">
-      <header class="aha-module-shell-header">
-        <div>
-          <p class="eyebrow">Søk / Bibliotek</p>
-          <h1>Finn igjen det du har tenkt, skrevet og lagret</h1>
-          <p class="aha-module-purpose">Søk finner lokale AHA-objekter på tvers av notater, innsikter, samlinger, media, kunnskapsarbeid og Personal AI. Biblioteket under er en browse-visning av nøyaktig den samme read-only søkeindeksen.</p>
-        </div>
-      </header>
-      <div class="aha-module-actions aha-search-top-actions">
-        <a class="aha-tile-btn aha-tile-btn-primary" href="index.html">Tilbake til AHA Home</a>
-        <button id="search-refresh" type="button" class="aha-tile-btn">Oppdater biblioteket</button>
-        <a class="aha-tile-btn" href="klisjebibliotek.html">Klisjébiblioteket</a>
+    <header class="aha-workspace-heading aha-knowledge-heading">
+      <div>
+        <p class="aha-workspace-kicker">Kunnskapsarbeid</p>
+        <h1>Bibliotek</h1>
+        <p class="aha-workspace-intro">Finn igjen det du har tenkt, skrevet og lagret.</p>
+      </div>
+      <nav class="aha-workspace-switch" aria-label="Kunnskapsarbeid">
+        <a href="search.html" aria-current="page">Bibliotek</a>
+        <a href="notes.html">Notater</a>
+        <a href="insights.html">Innsikter</a>
+      </nav>
+    </header>
+
+    <section class="aha-panel" aria-labelledby="search-title">
+      <h2 id="search-title">Hva leter du etter?</h2>
+      <div class="aha-search-form">
+        <input id="search-query" type="search" aria-labelledby="search-title" placeholder="Søk i notater, innsikter og samlinger …" autocomplete="off" />
       </div>
     </section>
 
-    <section class="aha-panel" aria-labelledby="search-title">
-      <p class="eyebrow">Finn igjen</p>
-      <h2 id="search-title">Hva leter du etter?</h2>
-      <div class="aha-search-form">
-        <input id="search-query" type="search" placeholder="Søk etter et prosjekt, en tanke, et begrep eller noe du har lagret …" autocomplete="off" />
-      </div>
+    <section id="search-results-panel" class="aha-panel" aria-labelledby="search-results-title" hidden>
+      <h2 id="search-results-title">Søkeresultater</h2>
+      <div id="search-results" class="aha-search-results"></div>
     </section>
 
     <section class="aha-panel" aria-labelledby="search-library-title">
-      <p class="eyebrow">Bibliotek</p>
       <h2 id="search-library-title">Bla i det du allerede har i AHA</h2>
+      <div class="aha-tile-actions aha-search-top-actions">
+        <a class="aha-tile-btn" href="klisjebibliotek.html">Klisjébiblioteket</a>
+        <button id="search-refresh" type="button" class="aha-tile-btn">Oppdater biblioteket</button>
+      </div>
       <p id="search-library-status" class="module-meta" aria-live="polite">Leser det lokale biblioteket …</p>
       <div id="search-library-groups" class="module-grid">
         <article class="aha-panel"><p class="module-meta">Bygger bibliotekoversikt …</p></article>
@@ -56,11 +61,6 @@
       <h2 id="search-library-related-title">Relatert</h2>
       <p class="module-meta">Rangeringen bruker bare tags, begreper og tekst fra de samme lokale søkeobjektene. Den er en avledet relevansvisning, ikke en ny database eller automatisk sannhet.</p>
       <div id="search-library-related" class="aha-search-results"></div>
-    </section>
-
-    <section id="search-results-panel" class="aha-panel" aria-labelledby="search-results-title" hidden>
-      <h2 id="search-results-title">Søkeresultater</h2>
-      <div id="search-results" class="aha-search-results"></div>
     </section>
 
     <details class="aha-panel" id="search-advanced">
