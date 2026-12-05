@@ -498,3 +498,40 @@ Utviklingsflagget AHA_KUNSTROMMET_LOCAL_MASK_PILOT er avslått som standard. Ing
 ## 10.1c – responsiv iPad-arbeidsflate (utkast)
 - Fast sidepanel kun ved minst 1000 px i landskap. Stående iPad og smale nettbrett bruker samme lukkbare overlegg som mobil. Rotasjon endrer bare visningen; aktiv fotoforhåndsvisning beholdes. Lagpanelet lukkes ved overgang til stående dersom ingen redigering pågår. Hurtiginnstillinger på mobil bruker kortere felt og ikon for avansert pensel, med tilgjengelige navn. Ingen endring av pikselmotor, prosjektdata eller KI-aktivering.
 - Tester faktisk lerretsbredde i stående (834 px), overlegg uten endret lerretsbredde, rotasjon med lag og aktiv fotoforhåndsvisning, uendret laginnhold og kontrollbredder ved 320/390 px. Tidligere 10.1a/b-tester tilpasses den tilsiktede nye panelåpningen, uten å fjerne assertions. Isolert KI-smoke lukker prosjektpanelet før tegning. Ny fokuskontroll 20 tilfeller og skjermbilder. 10.1b merget etter 252/252 nettlesertestkjøringer; fysisk iPad og publiseringskontroll gjenstår.
+
+## 10.1d – visuelt lagpanel (utkast)
+- Lokale 44×44 miniatyrlerret fra rålag, nedskalert uten pikselavlesning eller data-URL. Mellomlagres per dokument og bitmapRevision; ingen nye data i prosjektformatet. Rålag vises før maske/opasitet/justering, også ved skjulte lag. Justeringslag har et eget symbol, ikke et falskt pikselbilde. Øye og lås har fast ikon, tilstandsmarkering og eksisterende tilgjengelige navn. Laghandlinger flyttes over listen i kompaktvisning; oversikten beholder sin opprinnelige tekst og plassering. Ingen endring i redigeringsmotoren.
+- Ny regresjon for miniatyr etter tegning, skjul/vis, lås/lås opp, angre, lagvalg, justeringslag, rotasjon og oversikt. Skjermbilder av lagpanelet i begge iPad-formater; 22 fokustilfeller. 10.1c merget med 256/256 testkjøringer og 8/8 arbeidsflyter. Fysisk iPad og publisering må fortsatt verifiseres.
+
+- Første fullregresjon på f7f68d3e: 234/238 i Kunstrommet-matrisen; samme to feil i begge nettlesere. 20/22 fokus, 326 bestått / 4 feilet / 8 hoppet over i produktevalueringen. Årsak 1: vanlig pensel, figur/gradient og avansert pensel oppdaterte komposisjonen uten å gjengi laglisten etter avsluttet gest. Miniatyrene oppdateres nå én gang etter fullført gest, ikke ved hvert pointermove. Årsak 2: panelvalg ble ignorert under asynkron dekoding av lagret verk fra tankekart. Visningsvalg tillates nå mens en bakgrunnsoperasjon pågår, så lenge det ikke er aktiv gest eller forhåndsvisning/fokusbytte som kan påvirkes. Tidligere test beholder tidlig panelvalg og kontrollerer synlig koblingshandling. Fokuskontrollen inkluderer begge feilsituasjonene (24 tilfeller), samt angre/gjør om av miniatyr etter pensel. Ingen eksisterende assertion er fjernet.
+
+- Andre Chromium-regresjon: 117/119 bestått. Miniatyrene etter tegning, angre/gjør om, synlighet og låsing passerte nå; testen antok feilaktig at justeringslaget alltid skulle være øverst. Motoren setter det korrekt rett over aktivt lag, og testen kontrollerer nå den nøyaktige rekkefølgen og aktivt lag. Prosjektpanelets faktiske feil var at den brede selektoren `.kv2-layer-actions` flyttet både lagverktøy og AHA-samlingsknapper. Avgrenset flytting til lagpanelet; test krever fortsatt synlig frakobling og riktig foreldreseksjon. Isolert WebKit KI-test feilet én gang med generisk inferensfeil; mislykket jobb startet på nytt uten svekkede krav. Ingen endring i KI-motor eller aktiveringsflagg.
+
+- Tredje kjøring (297df67): Chromium 119/119, isolert iPad-pakke grønn. Fokus 23/24; WebKit passerte laginnhold og rekkefølge, men rotasjonstesten observerte synlighet før asynkron resize var fullført. Testen avventer nå eksplisitt data-studio-docked=false, krever lukket skuff, åpner den, krever synlig lukkeknapp og verifiserer lukking. Samme rotasjonskontrakt som den beståtte 10.1c-testen. Ingen produksjonskode endret eller kontroll fjernet. Full ny matrise kreves før merge.
+
+## 10.1e – kompakt penselpanel (separat utviklingsgren)
+- Fire vanlige innstillinger (hardhet, opasitet, flyt og avstand) vises direkte. Tekstur, form, variasjon og pennetrykk ligger i en separat utvidbar del. Åtte strøkprøver i to kolonner. Egne pensler og palettbibliotek åpnes ved behov, med alle eksisterende kontroller beholdt. Oversikt åpner de opprinnelige kontrollene; ingen endring i penselmotor eller lagringsformat. Ny regresjon for penselvalg, åpne/lukke, fargevalg, rotasjon og oversikt; 26 fokustilfeller. Avhengig av ferdigstilt 10.1d; ikke publisert.
+
+
+## 10.1f – eget farge- og palettpanel
+- Farger får egen ikonfane. Hurtigpalett, nylige farger, harmonier og lagrede paletter er samlet; redigering og filutveksling foldes sammen i kompakt modus, åpnes i Oversikt. Valgt farge og eksisterende lokal lagring beholdes. Harmonivalg åpner palettutkast ved tillegg. Ingen endring i penselmotor eller lagringsformat. Oppdatert navigasjonsregresjon og ny test av palett, rotasjon og uendret kunstverk; 28 fokustilfeller. Avhenger av 10.1e; ikke publisert.
+
+
+## 10.1g – kontekstuelle verktøyinnstillinger
+- Kompakt visning skjuler fargekontrollen for navigering, viskelær, retusj og fargemaske når fylling av markering ikke er tilgjengelig. Hånd og pipette uten markering frigjør innstillingsraden. Retusj beholder kilde, metode og størrelse; hardhet/styrke åpnes ved behov. Maskens veiledning foldes sammen. Oversikt beholder eksisterende tilgang. Ingen endring i motor, historikk eller prosjektformat. Ny regresjon for verdier og uendret kunstverk; 30 fokustilfeller. Inkluderer presis selektor for eldre penselregresjon (10.1e: 119/120 Chromium, én flertydig testselektor). Ikke publisert.
+
+
+## 10.2a – samlet visuell arbeidsflate
+- Fokus og oversikt bruker faste ikoner i kompakt visning med tilgjengelige navn; status beholder hele teksten. Mindre rammer i sidepanelet, konsistent mørk inputstil og synlig tastaturfokus. Mobilens verktøygrid får plass til alle tilgjengelige verktøy i hele rader uten egen vertikal rulling; ingen skjulte funksjoner eller mindre enn 44 px trykkflater. Oversikt og motor beholdes. Ny test på 320/390/834/1180 px, fokusmodus, kunstverk uendret og skjermbilder. 32 fokustilfeller. Ikke publisert.
+
+
+## 10.2b – visuell finpuss (egen kandidat)
+Samme mørke farger på ordinære knapper og nedtrekksfelt i kompakt modus; fargeprøver, aktive ikoner og kunstverk beholder egne farger. Penselinnstillinger som ikon også i liggende format, mindre strøkprøver og fire innstillinger i etikett/slider-rader med 44 px høyde. Oversikt og lagringsformat uendret. To nye fokustestkjøringer og skjermbilder i iPad-format. Ikke del av fastlåst 10.2-preview før separat godkjenning.
+
+
+## 10.2c – penselprioritet og fokusplass (egen kandidat)
+Fire daglige penselparametre før biblioteket i kompakt modus, flyttet i DOM (og dermed også tastaturrekkefølgen), opprinnelig rekkefølge gjenopprettes i oversikt. Aktiv strøkprøve og tilbakeikon deler én rad; overflødig avansert-overskrift skjules bare i kompakt modus. AHA-footer skjules kun i kompakt fokusmodus, toppnavigasjon beholdes, og footer gjenopprettes når fokus avsluttes. Ny geometrisk synlighetskontroll og uendret prosjekt. Ingen motor- eller lagringsendring, ingen deploy.
+
+
+## 10.2c – samlet sluttkandidat
+Samler #1179, #1181 og #1182 mot main uten å endre de opprinnelige grenene. Avskåret penseltype-etikett fjernes visuelt i kompakt modus, men beholdes i oversikt og som tilgjengelig navn på nedtrekksfeltet. Geometrisk kontroll av feltet i kontekstlinjen inngår i eksisterende release gate. Ingen nye funksjoner, ingen endring i motor, dataformat eller produksjon. Den opprinnelige beskyttede preview-jobben #1180 er fremdeles låst til den gamle kandidaten og skal ikke brukes til å påstå at sluttkandidaten er publisert. Ny full CI og separat preview-godkjenning kreves.

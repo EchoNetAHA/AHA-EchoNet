@@ -2018,7 +2018,7 @@ test.describe("Kunstrommet V2 – isolated, local layer editor", () => {
       settings:document.querySelector("#kv2-brush-advanced").getBoundingClientRect().top
     }));
     expect(position.settings).toBeGreaterThan(position.canvas);
-    await page.locator("#kv2-brush-settings-detail summary").click();
+    await page.locator("#kv2-brush-settings-detail > summary").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeHidden();
     await page.locator("#kv2-brush-settings-jump").click();
     await expect(page.locator("#kv2-brush-hardness")).toBeVisible();
@@ -3990,7 +3990,7 @@ test("10.1b compact studio keeps history and zoom fixed, palette accessible, and
    expect(await button.evaluate(el=>!!el.closest("#kv2-studio-view-actions"))).toBe(true);
   }
   await expect(page.locator("#kv2-swatch-korall")).toBeHidden();
-  await page.locator("#kv2-studio-brush").click();await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+  await page.locator("#kv2-studio-colors").click();await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
   if(width<1000||height>=width)await page.locator("#kv2-studio-close").click();else await page.locator("#kv2-studio-layers").click();
   await stroke(page);expect((await pixel(page)).slice(0,3)).toEqual([209,92,77]);
   await page.locator("#kv2-undo").click();await expect.poll(()=>pixel(page)).toEqual([255,255,255,255]);
@@ -4040,4 +4040,197 @@ test("10.1c adaptive iPad inspector preserves artwork and frees portrait canvas"
   await page.locator("#kv2-back-to-canvas").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
   await page.screenshot({path:testInfo.outputPath("studio-mobile-"+width+".png"),animations:"disabled"});
  }
+});
+
+test("10.1d visual layer panel shows local thumbnails and reversible visibility and lock icons",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});
+ await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const rows=page.locator("#kv2-layers .kv2-layer"),first=rows.first();
+ await expect(rows).toHaveCount(1);
+ const thumb=first.locator("canvas.kv2-layer-thumb");
+ await expect(thumb).toBeVisible();
+ const alpha=()=>thumb.evaluate(c=>{const a=c.getContext("2d").getImageData(0,0,c.width,c.height).data;return a.some((v,i)=>i%4===3&&v>0);});
+ expect(await alpha()).toBe(false);
+ await page.locator("#kv2-size").evaluate(el=>{el.value="60";el.dispatchEvent(new Event("input",{bubbles:true}));});
+ await stroke(page);await expect.poll(alpha).toBe(true);
+ await page.locator("#kv2-undo").click();await expect.poll(alpha).toBe(false);
+ await page.locator("#kv2-redo").click();await expect.poll(alpha).toBe(true);
+ const before=await jsonBackup(page);
+ const visibility=first.locator(".kv2-layer-visibility"),lock=first.locator(".kv2-layer-lock");
+ await expect(visibility.locator("svg")).toBeVisible();await expect(lock.locator("svg")).toBeVisible();
+ await visibility.click();await expect(visibility).toHaveAttribute("data-layer-state","false");expect(await alpha()).toBe(true);
+ await page.locator("#kv2-undo").click();await expect(visibility).toHaveAttribute("data-layer-state","true");
+ await lock.click();await expect(lock).toHaveAttribute("data-layer-state","true");
+ await page.locator("#kv2-undo").click();await expect(lock).toHaveAttribute("data-layer-state","false");
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ await page.locator("#kv2-add-layer").click();await expect(rows).toHaveCount(2);
+ expect(await alpha()).toBe(false);
+ await rows.last().locator(".kv2-layer-name").click();await expect(rows.last()).toHaveClass(/kv2-selected/);
+ // Insertion is immediately above the active (bottom) layer, not necessarily at the top.
+ await page.locator("#kv2-add-adjustment").click();await expect(rows).toHaveCount(3);
+ const adjustment=rows.nth(1);
+ await expect(adjustment).toHaveClass(/kv2-selected/);
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(adjustment.locator("canvas")).toHaveCount(0);
+ await expect(first.locator("canvas.kv2-layer-thumb")).toBeVisible();
+ await expect(rows.last().locator("canvas.kv2-layer-thumb")).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath("studio-layers-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});
+ // WebKit delivers resize asynchronously. Observe the actual dock state
+ // before inspecting or opening the drawer, just as in the 10.1c test.
+ await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layers").click();
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeVisible();
+ await expect(page.locator("#kv2-studio-close")).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath("studio-layers-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click({timeout:15000});
+ await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layout").click();await expect(first.locator(".kv2-layer-action-text").first()).toBeVisible();
+ await expect(adjustment.locator(".kv2-layer-thumb-adjustment")).toBeHidden();
+});
+
+test("10.1e brush inspector keeps everyday settings visible and technical options on demand",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ await page.locator("#kv2-brush-preset").selectOption("advanced");
+ await page.locator("#kv2-brush-settings-jump").click();
+ await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
+ await expect(page.locator("#kv2-brush-technical")).not.toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-library-detail")).not.toHaveAttribute("open","");
+ for(const key of ["hardness","opacity","flow","spacing"])await expect(page.locator("#kv2-brush-"+key)).toBeVisible();
+ await expect(page.locator("#kv2-brush-texture")).toBeHidden();
+ await page.locator("#kv2-studio-brush-charcoal").click();
+ const texture=await page.locator("#kv2-brush-texture").inputValue();
+ expect(texture).toBe("charcoal");
+ await page.locator("#kv2-brush-technical summary").click();await expect(page.locator("#kv2-brush-texture")).toBeVisible();
+ await page.locator("#kv2-brush-technical summary").click();
+ await page.locator("#kv2-studio-colors").click();await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
+ await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-studio-brush").click();
+ await page.screenshot({path:testInfo.outputPath("studio-brush-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator("#kv2-brush-advanced")).toBeVisible();
+ await expect(page.locator("#kv2-brush-texture")).toHaveValue(texture);
+ await page.screenshot({path:testInfo.outputPath("studio-brush-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layout").click();
+ await expect(page.locator("#kv2-brush-technical")).toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-library-detail")).toHaveAttribute("open","");
+ await expect(page.locator("#kv2-brush-texture")).toHaveValue(texture);
+});
+
+
+test("10.1f dedicated palette inspector preserves colors and canvas through rotation",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ await page.evaluate(()=>localStorage.setItem("aha_profile_id","studio-palette-10-1f"));
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-studio-colors").click();
+ await expect(page.locator("#kv2-studio-colors")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#kv2-brush-advanced")).toBeHidden();
+ await expect(page.locator("#kv2-color-harmony-mode")).toBeVisible();
+ await expect(page.locator("#kv2-color-palette-name")).toBeHidden();
+ await expect(page.locator("#kv2-color-import")).toBeHidden();
+ await page.locator("#kv2-swatch-korall").click();
+ await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-color-harmony-mode").selectOption("triad");
+ await page.locator("#kv2-color-add-harmony").click();
+ await expect(page.locator("#kv2-color-palette-name")).toBeVisible();
+ await page.locator("#kv2-color-palette-name").fill("Atelier");
+ await page.locator("#kv2-color-palette-save").click();
+ await expect(page.locator("#kv2-color-saved button")).toHaveCount(3);
+ await page.locator("#kv2-color-edit-detail > summary").click();
+ await page.screenshot({path:testInfo.outputPath("studio-colors-landscape.png"),animations:"disabled"});
+ await page.setViewportSize({width:834,height:1180});await expect(page.locator("#main")).toHaveAttribute("data-studio-docked","false");
+ await expect(page.locator("#kv2-color-saved button")).toHaveCount(3);
+ await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.screenshot({path:testInfo.outputPath("studio-colors-portrait.png"),animations:"disabled"});
+ await page.locator("#kv2-studio-close").click();await expect(page.locator(".kv2-sidebar")).toBeHidden();
+ await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color-import")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+});
+
+
+test("10.1g compact contextual settings preserve values and give the hand tool the full canvas",async({page},testInfo)=>{
+ await page.setViewportSize({width:834,height:1180});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-color").fill("#123456");
+ await page.locator("#kv2-hand").click();await expect(page.locator(".kv2-context-bar")).toBeHidden();
+ await page.locator("#kv2-move").click();await expect(page.locator("#kv2-snap-enabled")).toBeVisible();await expect(page.locator("#kv2-context-color")).toBeHidden();
+ await page.locator("#kv2-snap-enabled").check();
+ await page.locator("#kv2-clone").click();await expect(page.locator("#kv2-clone-source")).toBeVisible();await expect(page.locator("#kv2-clone-size")).toBeVisible();await expect(page.locator("#kv2-clone-hardness")).toBeHidden();
+ await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toBeVisible();
+ await page.locator("#kv2-clone-hardness").fill("45");
+ await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toBeHidden();
+ await page.screenshot({path:testInfo.outputPath("studio-context-retouch.png"),animations:"disabled"});
+ await page.locator("#kv2-brush").click();await expect(page.locator("#kv2-color")).toBeVisible();await expect(page.locator("#kv2-color")).toHaveValue("#123456");
+ await page.locator("#kv2-move").click();await expect(page.locator("#kv2-snap-enabled")).toBeChecked();
+ await page.locator("#kv2-clone").click();await page.locator("#kv2-clone-advanced > summary").click();await expect(page.locator("#kv2-clone-hardness")).toHaveValue("45");
+ await page.locator("#kv2-studio-layout").click();await expect(page.locator("#kv2-color")).toBeVisible();await expect(page.locator("#kv2-clone-hardness")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+});
+
+
+test("10.2a unified studio chrome keeps all tool icons accessible and artwork unchanged",async({page},testInfo)=>{
+ for(const [width,height] of [[320,740],[390,844],[834,1180],[1180,834]]){
+  await page.setViewportSize({width,height});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+  const before=await jsonBackup(page);
+  const focus=page.locator("#kv2-focus-mode");await expect(focus).toHaveAccessibleName("Fokusmodus");await expect(focus.locator("svg")).toBeVisible();
+  const layout=await page.evaluate(()=>{const strip=document.querySelector(".kv2-tool-strip"),r=strip.getBoundingClientRect(),m=document.querySelector("#main").getBoundingClientRect();const buttons=[...strip.querySelectorAll("button:not([hidden])")].map(b=>{const s=b.getBoundingClientRect();return {w:s.width,h:s.height,bottom:s.bottom,right:s.right}});return {overflow:document.documentElement.scrollWidth>innerWidth+1,stripBottom:r.bottom,stripRight:r.right,mainBottom:m.bottom,buttons};});
+  expect(layout.overflow).toBe(false);
+  for(const b of layout.buttons){expect(b.w).toBeGreaterThanOrEqual(44);expect(b.h).toBeGreaterThanOrEqual(44);if(width<760){expect(b.bottom).toBeLessThanOrEqual(layout.stripBottom+2);expect(b.right).toBeLessThanOrEqual(layout.stripRight+2);}}
+  await focus.click();await expect(focus).toHaveAccessibleName("Vis hele atelieret");await expect(focus.locator("svg")).toBeVisible();await focus.click();await expect(focus).toHaveAccessibleName("Fokusmodus");
+  await page.screenshot({path:testInfo.outputPath("studio-unified-"+width+".png"),animations:"disabled"});
+  expect((await jsonBackup(page)).layers).toEqual(before.layers);
+  await page.locator("#kv2-studio-layout").click();await expect(focus.locator("span")).toBeVisible();
+ }
+});
+
+test("10.2b compact panel controls use consistent colors and accessible brush parameters",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-studio-colors").click();
+ await expect(page.locator("#kv2-color-harmony-mode")).toHaveCSS("background-color","rgb(42, 47, 52)");
+ await expect(page.locator("#kv2-color-add-harmony")).toHaveCSS("background-color","rgb(45, 51, 57)");
+ await page.locator("#kv2-swatch-korall").click();await expect(page.locator("#kv2-color")).toHaveValue("#d15c4d");
+ await page.locator("#kv2-studio-brush").click();await page.locator("#kv2-brush-preset").selectOption("advanced");
+ await expect(page.locator("#kv2-brush-settings-jump svg")).toBeVisible();
+ await expect(page.locator("#kv2-brush-settings-jump span")).toBeHidden();
+ await expect(page.locator("#kv2-brush-preset")).toHaveCSS("background-color","rgb(42, 47, 52)");
+ await expect(page.locator(".kv2-studio-brushes button")).toHaveCount(8);
+ for(const width of [1180,834]){
+  await page.setViewportSize({width,height:width===1180?834:1180});
+  for(const id of ["hardness","opacity","flow","spacing"]){
+   const slider=page.locator("#kv2-brush-"+id);await expect(slider).toBeVisible();expect((await slider.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+  await page.screenshot({path:testInfo.outputPath("studio-panel-polish-"+width+".png"),animations:"disabled"});
+ }
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
+ await page.locator("#kv2-studio-layout").click();
+ await expect(page.locator("#kv2-brush-preset")).not.toHaveCSS("background-color","rgb(42, 47, 52)");
+});
+
+test("10.2c brush controls are first and focus frees footer space without artwork changes",async({page},testInfo)=>{
+ await page.setViewportSize({width:1180,height:834});await page.goto("/kunstrommet.html",{waitUntil:"domcontentloaded"});
+ const before=await jsonBackup(page);
+ await page.locator("#kv2-brush-preset").selectOption("advanced");await page.locator("#kv2-brush-settings-jump").click();
+ const preset=page.locator("#kv2-brush-preset");await expect(preset).toHaveAccessibleName("Penseltype");
+ await expect(page.locator("#kv2-context-brush .kv2-context-caption")).toHaveCSS("position","absolute");
+ const toolbarBounds=await page.locator(".kv2-context-bar").boundingBox(),presetBounds=await preset.boundingBox();
+ expect(presetBounds.height).toBeGreaterThanOrEqual(44);expect(presetBounds.y).toBeGreaterThanOrEqual(toolbarBounds.y-1);expect(presetBounds.y+presetBounds.height).toBeLessThanOrEqual(toolbarBounds.y+toolbarBounds.height+1);
+ const back=page.locator("#kv2-back-to-canvas");await expect(back).toHaveAccessibleName("Tilbake til lerretet");await expect(back.locator("svg")).toBeVisible();await expect(back.locator("span")).toBeHidden();
+ const panel=page.locator("#kv2-studio-inspector");await panel.evaluate(e=>e.scrollTop=0);
+ const bounds=await panel.boundingBox();
+ for(const key of ["hardness","opacity","flow","spacing"]){const el=page.locator("#kv2-brush-"+key);await expect(el).toBeVisible();const b=await el.boundingBox();expect(b.y).toBeGreaterThanOrEqual(bounds.y-1);expect(b.y+b.height).toBeLessThanOrEqual(bounds.y+bounds.height+1);}
+ expect(await page.evaluate(()=>!!(document.querySelector("#kv2-brush-settings-detail").compareDocumentPosition(document.querySelector("#kv2-brush-presets-detail"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await page.screenshot({path:testInfo.outputPath("studio-brush-priority-landscape.png"),animations:"disabled"});
+ const oldHeight=(await page.locator("#main").boundingBox()).height;
+ await page.locator("#kv2-focus-mode").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-focus","true");
+ expect((await page.locator("#main").boundingBox()).height).toBeGreaterThan(oldHeight+20);
+ await page.locator("#kv2-focus-mode").click();await expect(page.locator("#main")).toHaveAttribute("data-studio-focus","false");
+ await page.locator("#kv2-studio-layout").click();
+ expect(await page.evaluate(()=>!!(document.querySelector("#kv2-brush-presets-detail").compareDocumentPosition(document.querySelector("#kv2-brush-settings-detail"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ await expect(page.locator("#kv2-context-brush .kv2-context-caption")).not.toHaveCSS("position","absolute");
+ await expect(preset).toHaveAccessibleName("Penseltype");
+ await expect(back.locator("span")).toBeVisible();
+ expect((await jsonBackup(page)).layers).toEqual(before.layers);
 });
