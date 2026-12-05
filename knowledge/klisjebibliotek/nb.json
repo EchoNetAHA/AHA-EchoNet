@@ -8088,10 +8088,21 @@
         "stå på egne bein",
         "står på egne bein",
         "stå på egne ben",
-        "står på egne ben"
+        "står på egne ben",
+        "sto på egne bein",
+        "stod på egne ben"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ben",
+          "url": "https://naob.no/ordbok/ben_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer selvstendighetsbetydningen med et belegg fra Ibsens Samfundets støtter (1877). Dette fastslår ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8099,15 +8110,27 @@
       "expression": "Å stå med lua i hånda",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Opptre ydmykt eller avhengig overfor en mektigere aktør.",
+      "meaning": "Opptre underdanig, ofte for å oppnå noe hos en aktør med større makt.",
       "critical_analysis": "Høflighet er ikke nødvendigvis underkastelse, og maktforhold må undersøkes.",
       "cultural_hypothesis": "Vi knytter kroppsspråk til sosial rang.",
       "alternative": "Beskriv maktforholdet og personens faktiske handlingsrom.",
       "variants": [
-        "stå med lua i hånda"
+        "stå med lua i hånda",
+        "stå med luen i hånden",
+        "står med lua i hånda",
+        "sto med lua i hånda"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lue",
+          "url": "https://naob.no/ordbok/lue_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer både luen og lua og beskriver underdanig opptreden for å oppnå noe. Inge Eidsvåg (2005) og Kjell Arild Pollestad (2011) gir overførte bruksbelegg; Oskar Braaten (1925) beskriver en konkret gest."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8115,15 +8138,27 @@
       "expression": "Å ha ryggen fri",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Sikre seg mot kritikk eller negative konsekvenser.",
+      "meaning": "Være beskyttet mot angrep bakfra eller, overført, mot kritikk.",
       "critical_analysis": "Prosedyrebeskyttelse kan være ansvarlig, men erstatter ikke etisk vurdering.",
       "cultural_hypothesis": "Vi beskriver trygghet gjennom beskyttelse mot angrep.",
       "alternative": "Angi hvilke risikoer som håndteres og hvilke forpliktelser som består.",
       "variants": [
-        "ha ryggen fri"
+        "ha ryggen fri",
+        "ha ryggen dekket",
+        "har ryggen fri",
+        "hadde ryggen fri"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Ordboka dokumenterer et konkret bilde av sikring mot angrep bakfra og en overført betydning. Første bruk og den nøyaktige historiske overgangen er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rygg",
+          "url": "https://naob.no/ordbok/rygg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller mellom beskyttelse mot angrep bakfra og beskyttelse mot kritikk. Øvre Richter Frich (1911) gir et konkret belegg, Cora Sandel (1949) et overført belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8131,17 +8166,27 @@
       "expression": "Å få kalde føtter",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bli usikker før en planlagt handling.",
+      "meaning": "Bli engstelig eller nølende til å fortsette med en planlagt handling.",
       "critical_analysis": "Nøling kan skyldes nye opplysninger og være en rasjonell vurdering.",
       "cultural_hypothesis": "Vi uttrykker usikkerhet gjennom kroppslige reaksjoner.",
       "alternative": "Beskriv hva som har skapt tvil og vurder valget på nytt.",
       "variants": [
         "få kalde føtter",
         "får kalde føtter",
-        "fikk kalde føtter"
+        "fikk kalde føtter",
+        "fått kalde føtter"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer engstelse for å fortsette, med avisbelegg i Bergens Arbeiderblad (1968) og Dagbladet (1969). Første bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8154,10 +8199,23 @@
       "cultural_hypothesis": "Vi kobler kulde til rasjonalitet.",
       "alternative": "Bruk både relevante følelser og fakta i vurderingen.",
       "variants": [
-        "ha hodet kaldt"
+        "ha hodet kaldt",
+        "holde hodet kaldt",
+        "bevare hodet kaldt",
+        "holder hodet kaldt",
+        "holdt hodet kaldt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hode",
+          "url": "https://naob.no/ordbok/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer holde og bevare hodet kaldt om å beholde klar dømmekraft, med blant annet et datert belegg fra finansforbundet.no (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
