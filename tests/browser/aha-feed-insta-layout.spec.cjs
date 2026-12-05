@@ -9,7 +9,7 @@ for (const size of [{ width: 360, height: 780 }, { width: 834, height: 1194 }, {
     await page.setViewportSize(size);
     await localOnly(page);
     await page.goto("/feed.html");
-    const nav = page.getByRole("navigation", { name: "AHA Feed og Insta" });
+    const nav = page.getByRole("navigation", { name: "Personlig arbeidsflate" });
     await expect(nav.getByRole("link", { name: "Feed" })).toHaveAttribute("aria-current", "page");
     const write = page.getByRole("region", { name: "Ny post" });
     const read = page.getByRole("region", { name: "Dine innlegg" });

@@ -46,7 +46,7 @@ body {
 .back-link:focus-visible, .chat-brand:focus-visible, .profile-indicator:focus-visible { outline:2px solid var(--aha-color-blue, #74adff); outline-offset:3px; }
 
 .chat-layout { display:grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width:100%; max-width:var(--aha-content-max, 1180px); margin:0 auto; align-items:start; }
-.chat-main { display:grid; gap:12px; }
+.chat-main { display:grid; grid-template-columns:minmax(0, 1fr); min-width:0; gap:12px; }
 .aha-module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: start; }
 
 .composer-wrap { background:transparent; border:0; border-radius:0; padding:0; }
@@ -252,7 +252,7 @@ pre#out { max-height: 22vh; overflow:auto; white-space: pre-wrap; }
   font-size: 11px;
   line-height: 1.35;
 }
-.aha-memory-status span { white-space: nowrap; }
+.aha-memory-status span { min-width: 0; overflow-wrap: anywhere; }
 .aha-memory-status strong { color: var(--aha-text); font-weight: 650; }
 
 .aha-memory-controls { margin-top: 6px; font-size: 11px; color: var(--aha-muted); }
@@ -765,7 +765,7 @@ pre#out { max-height: 22vh; overflow:auto; white-space: pre-wrap; }
 .aha-snapshot-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .aha-snapshot-group, .aha-snapshot-steps { padding: 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.025); }
 .aha-snapshot-chip { display: inline-flex; margin: 3px 4px 3px 0; padding: 5px 8px; border-radius: 999px; background: rgba(127,255,184,.08); border: 1px solid rgba(127,255,184,.18); color: var(--aha-text); font-size: 12px; }
-.memory-card { display:grid; gap: 10px; }
+.memory-card { display:grid; grid-template-columns:minmax(0, 1fr); min-width:0; gap: 10px; }
 .memory-card .aha-memory-status { margin: 0; background: rgba(127,255,184,.06); border-color: rgba(127,255,184,.2); }
 .memory-warning { color: #ffdca3; }
 .more-tabs { position: relative; }
