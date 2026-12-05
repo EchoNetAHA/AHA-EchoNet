@@ -3491,7 +3491,16 @@
         "Ser ikke skogen for bare trær"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skog",
+          "url": "https://naob.no/ordbok/skog",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget beskriver manglende oversikt når enkeltdetaljer overskygger hovedsaken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7120,14 +7129,15 @@
         "gikk på limpinnen",
         "går på limpinnen"
       ],
-      "origin": null,
+      "origin": "Bildet er knyttet til en limbelagt pinne brukt til fuglefangst, slik den beskrives i NAOB. Uttrykkets første bruk er ukjent.",
       "sources": [
         {
           "title": "NAOB – limpinne",
           "url": "https://naob.no/ordbok/limpinne",
           "supports": "meaning",
           "verification": "verified",
-          "checked_at": "2026-12-04"
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget forklarer det overførte uttrykket som å bli narret og beskriver det konkrete redskapet som en limbelagt pinne for fuglefangst. Første bruk er ikke fastslått."
         }
       ],
       "status": "utkast"
@@ -7186,10 +7196,21 @@
       "cultural_hypothesis": "Vi knytter renhet til moralsk troverdighet.",
       "alternative": "Vurder konkrete handlinger og relevante bevis.",
       "variants": [
-        "ha rent mel i posen"
+        "ha rent mel i posen",
+        "har rent mel i posen",
+        "hadde rent mel i posen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mel",
+          "url": "https://naob.no/ordbok/mel_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget knytter uttrykket til redelighet, fravær av fusk og god samvittighet. Litterære belegg dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7202,10 +7223,22 @@
       "cultural_hypothesis": "Vi forbinder hemmelighold med skyld.",
       "alternative": "Angi hvilke forhold som er dokumentert eller uavklart.",
       "variants": [
-        "ha svin på skogen"
+        "ha svin på skogen",
+        "ha sine svin på skogen",
+        "har svin på skogen",
+        "har sine svin på skogen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – svin",
+          "url": "https://naob.no/ordbok/svin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Den moderne betydningen gjelder skjulte misligheter. Ordboka skiller også ut en eldre, foreldet betydning; den er ikke grunnlag for moderne bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7220,10 +7253,22 @@
       "variants": [
         "tråkke i salaten",
         "tråkket i salaten",
-        "tråkker i salaten"
+        "tråkker i salaten",
+        "trampe i salaten",
+        "trampet i salaten",
+        "tramper i salaten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – salat",
+          "url": "https://naob.no/ordbok/salat",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget dokumenterer både trampe- og tråkke-formen og en betydning knyttet til utilsiktet taktløshet. Belegg fra 1969 dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7252,10 +7297,22 @@
       "cultural_hypothesis": "Vi bruker jaktbilder om motivasjon.",
       "alternative": "Beskriv hvilken erfaring som ga motivasjon og hva neste steg krever.",
       "variants": [
-        "få blod på tann"
+        "få blod på tann",
+        "får blod på tann",
+        "fikk blod på tann",
+        "fått blod på tann"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB forklarer bildet med rovdyr som får smak av blod. Et litterært belegg er fra 1903; dette er ikke en fastslått opprinnelsesdato.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blod",
+          "url": "https://naob.no/ordbok/blod",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Oppslaget beskriver økt lyst til å fortsette etter å ha fått sans for noe. Ordboka forklarer bildet med rovdyrs smak av blod og viser et litterært belegg fra 1903, uten å fastslå første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7284,15 +7341,26 @@
       "cultural_hypothesis": "Vi gir belastning et bilde av fysisk sammenstøt.",
       "alternative": "Beskriv opplevd belastning og konkret situasjon.",
       "variants": [
-        "gå på veggen"
+        "gå på veggen",
+        "går på veggen",
+        "gikk på veggen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vegg",
+          "url": "https://naob.no/ordbok/vegg",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Ordboka beskriver kraftig frustrasjon og mulig sammenbrudd som følge av belastning. Uttrykket er ikke avgrenset til en medisinsk tilstand."
+        }
+      ],
       "status": "utkast"
     },
     {
       "id": "kl-00511",
-      "expression": "Å få fingeren ut",
+      "expression": "Å få ut fingeren",
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Komme i gang med noe som har blitt utsatt.",
@@ -7300,10 +7368,23 @@
       "cultural_hypothesis": "Vi bruker handlingsbilder for å uttrykke utålmodighet.",
       "alternative": "Identifiser hindringen og et gjennomførbart første steg.",
       "variants": [
-        "få fingeren ut"
+        "Å få fingeren ut",
+        "få fingeren ut",
+        "få ut fingeren",
+        "får ut fingeren",
+        "fikk ut fingeren"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – finger",
+          "url": "https://naob.no/ordbok/finger",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Ordboka har oppslagsformen få ut fingeren og beskriver overgang fra nøling til handling. Det vises til tilsvarende engelsk uttrykk, uten å fastslå norsk første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7332,10 +7413,23 @@
       "cultural_hypothesis": "Vi verdsetter effektivitet gjennom samordning.",
       "alternative": "Undersøk om tiltaket faktisk oppfyller begge målene.",
       "variants": [
-        "slå to fluer i én smekk"
+        "slå to fluer i én smekk",
+        "slå to fluer i ett smekk",
+        "slå to fluer i en smekk",
+        "to fluer i én smekk",
+        "to fluer i ett smekk"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – flue",
+          "url": "https://naob.no/ordbok/flue",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Ordboka dokumenterer begge kjønnsformene av smekk, samt bruk uten verb. Et eksempel er fra 1964; dette er ikke første bruksår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7344,14 +7438,26 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve at et budskap ikke blir tatt imot.",
-      "critical_analysis": "Manglende respons kan skyldes uenighet, manglende anledning eller uklart budskap.",
+      "critical_analysis": "Manglende respons kan skyldes uenighet, manglende anledning eller uklart budskap. Metaforen kan også være stigmatiserende ved å forbinde døvhet med manglende vilje til å lytte; hørselsevne og mottakelighet er forskjellige forhold.",
       "cultural_hypothesis": "Vi fremstiller kommunikasjonssvikt som manglende mottak.",
       "alternative": "Undersøk hva mottakeren har forstått og hvorfor responsen uteblir.",
       "variants": [
-        "snakke for døve ører"
+        "snakke for døve ører",
+        "tale for døve ører",
+        "preke for døve ører",
+        "snakker for døve ører"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – døv",
+          "url": "https://naob.no/ordbok/d%C3%B8v",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Ordboka dokumenterer at et budskap eller en idé ikke får gjennomslag, med variantene preke, tale og snakke. Et eksempel er fra 1919."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7360,16 +7466,26 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Unngå å forholde seg til et problem.",
-      "critical_analysis": "Manglende handling kan skyldes informasjon, kapasitet eller prioriteringer, ikke nødvendigvis fornektelse.",
+      "critical_analysis": "Manglende handling kan skyldes informasjon, kapasitet eller prioriteringer, ikke nødvendigvis fornektelse. Bildet bygger dessuten på en uriktig forestilling om strutsens atferd, ikke en biologisk forklaring.",
       "cultural_hypothesis": "Vi tolker unnvikelse gjennom synlighet.",
       "alternative": "Beskriv hvilket problem som ikke er håndtert og mulige årsaker.",
       "variants": [
         "stikke hodet i sanden",
         "stikker hodet i sanden",
-        "stakk hodet i sanden"
+        "stakk hodet i sanden",
+        "stukket hodet i sanden"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til den feilaktige forestillingen om at strutsen søker beskyttelse mot fiender ved å gjemme hodet i sanden. Første bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hode",
+          "url": "https://naob.no/ordbok/hode",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Ordboka forklarer bildet med den feilaktige forestillingen om at strutsen gjemmer hodet i sanden for å beskytte seg mot fiender. Et eksempel på selve idiomet er fra 1969."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7382,10 +7498,22 @@
       "cultural_hypothesis": "Vi fremstiller belastning som vekt.",
       "alternative": "Angi den ekstra belastningen og om den kan reduseres.",
       "variants": [
-        "legge stein til byrden"
+        "legge stein til byrden",
+        "legge sten til byrden",
+        "legger stein til byrden",
+        "la stein til byrden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – byrde",
+          "url": "https://naob.no/ordbok/byrden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB registrerer sten som oppslagsform og dokumenterer også stein. Belegg fra 2010 og 2017 dokumenterer bruk, ikke første opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7393,15 +7521,26 @@
       "expression": "Å slå i bordet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Markere et krav eller en innvending kraftig.",
-      "critical_analysis": "Styrken i markeringen erstatter ikke begrunnelse eller legitim myndighet.",
+      "meaning": "Markere et krav kraftig eller, i konstruksjonen slå i bordet med noe, legge fram et sterkt argument.",
+      "critical_analysis": "Styrken i markeringen erstatter ikke begrunnelse eller legitim myndighet. I den andre betydningen må argumentets dokumentasjon og relevans vurderes uavhengig av hvor kraftfullt det framføres.",
       "cultural_hypothesis": "Vi knytter tydelighet til fysisk kraft.",
       "alternative": "Formuler kravet og begrunnelsen uten unødvendig trussel.",
       "variants": [
-        "slå i bordet"
+        "slå i bordet",
+        "slår i bordet",
+        "slo i bordet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bord",
+          "url": "https://naob.no/ordbok/adlydt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB skiller mellom å markere autoritet og å slå i bordet med et sterkt argument. Belegg fra Ibsen-utgave 1873 for den første bruken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7414,10 +7553,24 @@
       "cultural_hypothesis": "Vi forbinder eskalering med brann.",
       "alternative": "Vurder både konfliktvirkning og ytringens saklige verdi.",
       "variants": [
-        "helle bensin på bålet"
+        "helle bensin på bålet",
+        "kaste bensin på bålet",
+        "kaster bensin på bålet",
+        "kastet bensin på bålet",
+        "heller bensin på bålet",
+        "helte bensin på bålet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bål",
+          "url": "https://naob.no/ordbok/b%C3%A5let",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer helle og kaste som verbvarianter om forsterkning av en virkning eller eskalering, med belegg fra 1991, 2010 og 2015."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7430,10 +7583,22 @@
       "cultural_hypothesis": "Vi fremstiller kollektive reaksjoner som naturfare.",
       "alternative": "Identifiser interessene, reaksjonene og hvordan saken kan undersøkes forsvarlig.",
       "variants": [
-        "stikke hånden i et vepsebol"
+        "stikke hånden i et vepsebol",
+        "stikker hånden i et vepsebol",
+        "stakk hånden i et vepsebol",
+        "stukket hånden inn i et vepsebol"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vepsebol",
+          "url": "https://naob.no/ordbok/vepsebol",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB knytter idiomet til kritikk som kan fremkalle kraftige motreaksjoner, med belegg fra 1914, 1933 og 2009."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7466,14 +7631,33 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Skille verdifullt fra mindre verdifullt materiale.",
-      "critical_analysis": "Sortering krever begrunnede kriterier og må ikke gjøre mennesker til verdiløse kategorier.",
+      "critical_analysis": "Sortering krever begrunnede kriterier og må ikke gjøre mennesker til verdiløse kategorier. Når uttrykket brukes om personer, bør faglig utvelgelse skilles fra en generell dom over menneskeverd.",
       "cultural_hypothesis": "Vi bruker jordbruk som bilde på kvalitetsvurdering.",
       "alternative": "Angi hva som vurderes og etter hvilke kriterier.",
       "variants": [
-        "skille klinten fra hveten"
+        "skille klinten fra hveten",
+        "skiller klinten fra hveten",
+        "skilte klinten fra hveten"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bildet har en bibelspråklig parallell i Matt 13,25, der eldre oversettelser bruker klinte blant hveten. NAOB skiller denne bruken fra det botaniske plantenavnet klinte. Første bruk av selve idiomet er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hvete",
+          "url": "https://naob.no/ordbok/hveten",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer sortering av mer og mindre verdifullt med belegg fra 1922, 2004 og 2012. Datering av belegg er ikke opprinnelsesår."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – klinte",
+          "url": "https://naob.no/ordbok/klinte",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "Skiller botanisk klinte (Agrostemma githago) fra bibelspråkets svimling, og viser til eldre oversettelse av Matt 13,25; nyere oversettelse bruker ugress. Dokumenterer billedbakgrunn, ikke første bruk av idiomet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7481,15 +7665,28 @@
       "expression": "Å sette ting på spissen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Overdrive eller skjerpe en formulering for å tydeliggjøre et poeng.",
-      "critical_analysis": "En spisset framstilling kan gjøre relevante nyanser usynlige.",
+      "meaning": "Gjøre en konflikt mer uforsonlig, eller føre en påstand til dens ytterste konsekvens.",
+      "critical_analysis": "En spisset framstilling kan gjøre relevante nyanser usynlige. En logisk prøve av ytterste konsekvens er noe annet enn å overdrive motpartens standpunkt.",
       "cultural_hypothesis": "Vi bruker kontrast for å skape klarhet.",
       "alternative": "Marker forenklingen og ta med vesentlige forbehold.",
       "variants": [
-        "sette ting på spissen"
+        "sette ting på spissen",
+        "sette saken på spissen",
+        "sette tingene på spissen",
+        "setter ting på spissen",
+        "satte ting på spissen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – spiss",
+          "url": "https://naob.no/ordbok/spitze",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB skiller mellom å skjerpe en konflikt og å føre en påstand til ytterste konsekvens. Belegg om sistnevnte fra en 1874-utgave av Peer Gynt; konfliktbetydningen er belagt hos Bjørg Vik i 1975."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7497,15 +7694,27 @@
       "expression": "Å trekke en rød tråd",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Finne en sammenheng gjennom et materiale.",
+      "meaning": "En idé eller sammenheng som kan følges gjennom en fremstilling.",
       "critical_analysis": "En sammenhengende fortelling kan skjule brudd og alternative tolkninger.",
       "cultural_hypothesis": "Vi forbinder forståelse med kontinuitet.",
       "alternative": "Vis sammenhengen og hvilke deler som ikke passer inn.",
       "variants": [
-        "trekke en rød tråd"
+        "trekke en rød tråd",
+        "en rød tråd",
+        "den røde tråden",
+        "går som en rød tråd"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til Goethes roman Die Wahlverwandtschaften (1809), med bilde fra den røde tråden som markerte den engelske marinens tauverk som kronens eiendom. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rød",
+          "url": "https://naob.no/ordbok/r%C3%B8d",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer betydningen gjennomgående grunntanke og viser til Goethes Die Wahlverwandtschaften fra 1809. Norsk bruksbelegg i Morgenbladet i 1933; dette er ikke en fastslått første attestasjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7518,10 +7727,22 @@
       "cultural_hypothesis": "Vi beskriver tenkning som en sammenhengende linje.",
       "alternative": "Identifiser hvor resonnementet ble vanskelig å følge.",
       "variants": [
-        "miste tråden"
+        "miste tråden",
+        "mister tråden",
+        "mistet tråden",
+        "tape tråden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tråd",
+          "url": "https://naob.no/ordbok/tr%C3%A5d",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB dokumenterer tap av sammenheng eller at man glemmer hva man vil si. Blant eksemplene er Gabriel Scott, Sommeren, 1941."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7529,15 +7750,27 @@
       "expression": "Å trekke i trådene",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Utøve styring, ofte i bakgrunnen.",
-      "critical_analysis": "Antatt skjult innflytelse må ikke forveksles med dokumentert maktutøvelse.",
+      "meaning": "Utøve styring bak kulissene, ofte uten synlig beslutningsrolle.",
+      "critical_analysis": "Antatt skjult innflytelse må ikke forveksles med dokumentert maktutøvelse. Påstander om skjult styring krever konkrete holdepunkter; koordinering er ikke automatisk hemmelig manipulasjon.",
       "cultural_hypothesis": "Vi forestiller oss makt gjennom marionetter.",
       "alternative": "Kartlegg beslutninger, myndighet og observerbare påvirkningskanaler.",
       "variants": [
-        "trekke i trådene"
+        "trekke i trådene",
+        "trekker i trådene",
+        "trakk i trådene",
+        "trukket i trådene"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter bildet til marionett-teater, der dukkene styres med tråder. Norsk belegg fra 1908 er dokumentert, men ikke første bruk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tråd",
+          "url": "https://naob.no/ordbok/tr%C3%A5d",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB forklarer uttrykket som styring i det skjulte, med billedbakgrunn fra marionett-teater. Aftenposten-belegg fra 1908, 1941 og 1947 dokumenterer bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7598,10 +7831,22 @@
       "cultural_hypothesis": "Vi ser beslutninger som strategisk spill.",
       "alternative": "Beskriv reservealternativet og når det kan brukes.",
       "variants": [
-        "ha et ess i ermet"
+        "ha et ess i ermet",
+        "ha en trumf i ermet",
+        "har et ess i ermet",
+        "hadde et ess i ermet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – erme",
+          "url": "https://naob.no/ordbok/ermet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-04",
+          "evidence_note": "NAOB registrerer både ess og trumf i ermet som bilde på et avgjørende argument eller en ressurs i reserve. Litterært belegg fra Hege Duckert i 2023."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7609,17 +7854,29 @@
       "expression": "Å sitte med svarteper",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Bli sittende med en uønsket konsekvens eller et ansvar.",
+      "meaning": "Bli den tapende parten etter en konflikt eller sitte igjen med en uønsket konsekvens.",
       "critical_analysis": "Den som rammes, er ikke nødvendigvis den som har forårsaket problemet.",
       "cultural_hypothesis": "Vi forstår ansvarsfordeling gjennom spill.",
       "alternative": "Undersøk hvem som forårsaket problemet og hvem som bærer kostnaden.",
       "variants": [
         "sitte med svarteper",
         "sitter med svarteper",
-        "satt med svarteper"
+        "satt med svarteper",
+        "sitte igjen med svarteper",
+        "sitter igjen med svarteper",
+        "satt igjen med svarteper"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra kortspillet svarteper, der det gjelder å unngå å sitte igjen med det uparede kortet. Første overførte bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – svarteper",
+          "url": "https://naob.no/ordbok/svarteper",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB beskriver kortspillet og det overførte uttrykket sitte igjen med svarteper, med belegg hos Erik Fosnes Hansen (1998) og Marianne Fastvold (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7643,15 +7900,28 @@
       "expression": "Å sette alt på ett kort",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gjøre utfallet avhengig av ett valg eller én mulighet.",
+      "meaning": "Satse slik at resultatet avhenger av én mulighet eller ett valg.",
       "critical_analysis": "Konsentrasjon kan være nødvendig, men sårbarhet og reservealternativer bør vurderes.",
       "cultural_hypothesis": "Vi bruker kortspill om beslutninger under risiko.",
       "alternative": "Vurder konsekvensene dersom hovedalternativet mislykkes.",
       "variants": [
-        "sette alt på ett kort"
+        "sette alt på ett kort",
+        "satse alt på ett kort",
+        "våge alt på ett kort",
+        "risikere alt på ett kort",
+        "setter alt på ett kort"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB dokumenterer både konkret innsats i kortspill og overført betydning. Første bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kort",
+          "url": "https://naob.no/ordbok/kort_2",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører opp flere varianter og viser til en 1885-utgave av Brand av Henrik Ibsen og Vaaren av Sigrid Undset (1914)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7659,15 +7929,27 @@
       "expression": "Å spille på lag",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Samarbeide mot et felles mål.",
+      "meaning": "Handle i forståelse med andre, samarbeide eller trekke i samme retning.",
       "critical_analysis": "Samarbeid krever ikke at all uenighet undertrykkes.",
       "cultural_hypothesis": "Vi bruker idrett som bilde på fellesskap.",
       "alternative": "Avklar felles mål, roller og hvordan uenighet behandles.",
       "variants": [
-        "spille på lag"
+        "spille på lag",
+        "spille på lag med",
+        "spiller på lag",
+        "spilte på lag"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – spille",
+          "url": "https://naob.no/ordbok/spille_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører uttrykket spille på lag med under idrettsbetydningen og dokumenterer overført bruk i Stavanger Aftenblad og Bergens Tidende i 2014 samt hos Jan Grue (2018)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7725,15 +8007,28 @@
       "expression": "Å gå i bresjen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ta en ledende rolle i å fremme en sak.",
+      "meaning": "Engasjere seg aktivt for eller forsvare en sak, ofte i en ledende rolle.",
       "critical_analysis": "Synlig ledelse dokumenterer ikke at løsningen er god eller støttet av alle.",
       "cultural_hypothesis": "Vi forbinder initiativ med å åpne en vei gjennom motstand.",
       "alternative": "Beskriv det konkrete initiativet, målet og konsekvensene.",
       "variants": [
-        "gå i bresjen"
+        "gå i bresjen",
+        "gå i bresjen for",
+        "går i bresjen",
+        "gikk i bresjen",
+        "stille seg i bresjen for"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bresje betegner en åpning i en festningsmur. NAOB dokumenterer militær og overført betydning; det nøyaktige opphavet til uttrykket er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bresje",
+          "url": "https://naob.no/ordbok/bresje",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer gå i bresjen for og stille seg i bresjen for, med belegg hos Tove Nilsen (1989) og Pål Gerhard Olsen (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7741,15 +8036,27 @@
       "expression": "Å ta støyten",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bære en belastning eller negativ konsekvens.",
+      "meaning": "Bære en negativ belastning eller få skylden når noe går galt.",
       "critical_analysis": "Belastningens fordeling må skilles fra hvem som faktisk har ansvar.",
       "cultural_hypothesis": "Vi beskriver offer og beskyttelse som fysisk støt.",
       "alternative": "Angi hvem som bærer hvilken konsekvens og hvorfor.",
       "variants": [
-        "ta støyten"
+        "ta støyten",
+        "tar støyten",
+        "tok støyten",
+        "tatt støyten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – støyt",
+          "url": "https://naob.no/ordbok/st%C3%B8yt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer en konkret maritim betydning (å stanse en båt ved anløp) og overført bruk hos Johan Bojer (1929) og Bjørn Ingvaldsen (2000). Ingen direkte historisk overgang er fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7781,10 +8088,21 @@
         "stå på egne bein",
         "står på egne bein",
         "stå på egne ben",
-        "står på egne ben"
+        "står på egne ben",
+        "sto på egne bein",
+        "stod på egne ben"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ben",
+          "url": "https://naob.no/ordbok/ben_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer selvstendighetsbetydningen med et belegg fra Ibsens Samfundets støtter (1877). Dette fastslår ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7792,15 +8110,27 @@
       "expression": "Å stå med lua i hånda",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Opptre ydmykt eller avhengig overfor en mektigere aktør.",
+      "meaning": "Opptre underdanig, ofte for å oppnå noe hos en aktør med større makt.",
       "critical_analysis": "Høflighet er ikke nødvendigvis underkastelse, og maktforhold må undersøkes.",
       "cultural_hypothesis": "Vi knytter kroppsspråk til sosial rang.",
       "alternative": "Beskriv maktforholdet og personens faktiske handlingsrom.",
       "variants": [
-        "stå med lua i hånda"
+        "stå med lua i hånda",
+        "stå med luen i hånden",
+        "står med lua i hånda",
+        "sto med lua i hånda"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lue",
+          "url": "https://naob.no/ordbok/lue_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer både luen og lua og beskriver underdanig opptreden for å oppnå noe. Inge Eidsvåg (2005) og Kjell Arild Pollestad (2011) gir overførte bruksbelegg; Oskar Braaten (1925) beskriver en konkret gest."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7808,15 +8138,27 @@
       "expression": "Å ha ryggen fri",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Sikre seg mot kritikk eller negative konsekvenser.",
+      "meaning": "Være beskyttet mot angrep bakfra eller, overført, mot kritikk.",
       "critical_analysis": "Prosedyrebeskyttelse kan være ansvarlig, men erstatter ikke etisk vurdering.",
       "cultural_hypothesis": "Vi beskriver trygghet gjennom beskyttelse mot angrep.",
       "alternative": "Angi hvilke risikoer som håndteres og hvilke forpliktelser som består.",
       "variants": [
-        "ha ryggen fri"
+        "ha ryggen fri",
+        "ha ryggen dekket",
+        "har ryggen fri",
+        "hadde ryggen fri"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Ordboka dokumenterer et konkret bilde av sikring mot angrep bakfra og en overført betydning. Første bruk og den nøyaktige historiske overgangen er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rygg",
+          "url": "https://naob.no/ordbok/rygg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller mellom beskyttelse mot angrep bakfra og beskyttelse mot kritikk. Øvre Richter Frich (1911) gir et konkret belegg, Cora Sandel (1949) et overført belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7824,17 +8166,27 @@
       "expression": "Å få kalde føtter",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bli usikker før en planlagt handling.",
+      "meaning": "Bli engstelig eller nølende til å fortsette med en planlagt handling.",
       "critical_analysis": "Nøling kan skyldes nye opplysninger og være en rasjonell vurdering.",
       "cultural_hypothesis": "Vi uttrykker usikkerhet gjennom kroppslige reaksjoner.",
       "alternative": "Beskriv hva som har skapt tvil og vurder valget på nytt.",
       "variants": [
         "få kalde føtter",
         "får kalde føtter",
-        "fikk kalde føtter"
+        "fikk kalde føtter",
+        "fått kalde føtter"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer engstelse for å fortsette, med avisbelegg i Bergens Arbeiderblad (1968) og Dagbladet (1969). Første bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7847,10 +8199,23 @@
       "cultural_hypothesis": "Vi kobler kulde til rasjonalitet.",
       "alternative": "Bruk både relevante følelser og fakta i vurderingen.",
       "variants": [
-        "ha hodet kaldt"
+        "ha hodet kaldt",
+        "holde hodet kaldt",
+        "bevare hodet kaldt",
+        "holder hodet kaldt",
+        "holdt hodet kaldt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hode",
+          "url": "https://naob.no/ordbok/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer holde og bevare hodet kaldt om å beholde klar dømmekraft, med blant annet et datert belegg fra finansforbundet.no (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7858,15 +8223,26 @@
       "expression": "Å ha hjertet på rette sted",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha gode hensikter eller medfølelse.",
+      "meaning": "Være modig, eller være godhjertet og ha medfølelse.",
       "critical_analysis": "Gode hensikter garanterer ikke gode konsekvenser.",
       "cultural_hypothesis": "Vi knytter moralsk verdi til følelser og kropp.",
       "alternative": "Vurder både hensikten og handlingens virkning.",
       "variants": [
-        "ha hjertet på rette sted"
+        "ha hjertet på rette sted",
+        "har hjertet på rette sted",
+        "hadde hjertet på rette sted"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller mellom mot og godhjertethet. Oppslaget gir ikke et datert belegg for akkurat dette idiomet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7874,15 +8250,27 @@
       "expression": "Å få noe på hjernen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bli sterkt opptatt av en tanke eller et tema.",
+      "meaning": "Bli sterkt eller overdrevent opptatt av noe, for eksempel en tanke eller en sang.",
       "critical_analysis": "Gjentatt oppmerksomhet kan være interesse, bekymring eller vane; uttrykket diagnostiserer ingenting.",
       "cultural_hypothesis": "Vi beskriver tanker som noe som fester seg.",
       "alternative": "Beskriv hvordan og hvor ofte temaet opptar oppmerksomheten.",
       "variants": [
-        "få noe på hjernen"
+        "få noe på hjernen",
+        "ha noe på hjernen",
+        "får noe på hjernen",
+        "fikk noe på hjernen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerne",
+          "url": "https://naob.no/ordbok/hjerne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB beskriver muntlig bruk om en tanke som opptar en uforholdsmessig mye. Belegg i A-magasinet (1929) og Cora Sandels Bare Alberte (1939)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7890,15 +8278,27 @@
       "expression": "Å ta munnen for full",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Love eller hevde mer enn man kan stå inne for.",
+      "meaning": "Overdrive eller uttale seg sterkere enn det er grunnlag for.",
       "critical_analysis": "Ambisjon kan være legitim hvis den skilles tydelig fra forpliktelse og dokumenterte evner.",
       "cultural_hypothesis": "Vi bruker kroppslig kapasitet som bilde på løfter.",
       "alternative": "Avklar hva som faktisk kan leveres og hva som bare er et mål.",
       "variants": [
-        "ta munnen for full"
+        "ta munnen for full",
+        "tar munnen for full",
+        "tok munnen for full",
+        "tatt munnen for full"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – munn",
+          "url": "https://naob.no/ordbok/munnen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer overdrivelse, med eksempler hos Axel Jensen i Epp (1965) og Peter Serck i Anna Maria Harm (2012)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7906,15 +8306,27 @@
       "expression": "Å få en kald skulder",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve avvisning eller mangel på interesse.",
+      "meaning": "Oppleve en avvisende eller kjølig reaksjon.",
       "critical_analysis": "En opplevd avvisning kan ha flere forklaringer; motivet er ikke gitt.",
       "cultural_hypothesis": "Vi knytter sosial distanse til kroppslig kulde.",
       "alternative": "Beskriv responsen og avklar hva den betyr i situasjonen.",
       "variants": [
-        "få en kald skulder"
+        "få en kald skulder",
+        "gi en kald skulder",
+        "møte en kald skulder",
+        "fikk en kald skulder"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til engelsk give/show the cold shoulder. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skulder",
+          "url": "https://naob.no/ordbok/skulder",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer avvisning og kjølig distanse samt gi- og vende-konstruksjoner. Aftenposten (1935) har et belegg med eldre stavemåte."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7922,15 +8334,26 @@
       "expression": "Å få endene til å møtes",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få inntekter og utgifter eller ressurser og behov til å gå opp.",
+      "meaning": "Få pengene til å rekke til utgiftene; klare seg økonomisk.",
       "critical_analysis": "Et balansert regnskap sier ikke nødvendigvis at alle grunnleggende behov dekkes.",
       "cultural_hypothesis": "Vi bruker sammenføyning som bilde på økonomisk balanse.",
       "alternative": "Angi tilgjengelige ressurser, nødvendige utgifter og eventuelle udekkede behov.",
       "variants": [
-        "få endene til å møtes"
+        "få endene til å møtes",
+        "får endene til å møtes",
+        "fikk endene til å møtes"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ende",
+          "url": "https://naob.no/ordbok/ende_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk betydning med VG-belegg fra 1945 og 1946, og viser til tilsvarende engelske og franske uttrykk. Låneretning er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7938,17 +8361,27 @@
       "expression": "Å gå mot strømmen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Handle eller mene annerledes enn flertallet.",
+      "meaning": "Handle eller mene noe som bryter med den rådende oppfatningen.",
       "critical_analysis": "Avvik fra flertallet er verken automatisk modig eller automatisk riktig.",
       "cultural_hypothesis": "Vi forestiller oss sosial tilpasning som en strøm.",
       "alternative": "Vurder begrunnelsen for standpunktet uavhengig av hvor populært det er.",
       "variants": [
         "gå mot strømmen",
         "går mot strømmen",
-        "gikk mot strømmen"
+        "gikk mot strømmen",
+        "gått mot strømmen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå mot strømmen",
+          "url": "https://ordbokene.no/bm/108630",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka dokumenterer uttrykket om å gå imot den rådende oppfatningen. Kilden daterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7957,12 +8390,31 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Penger er begrenset og må skaffes.",
-      "critical_analysis": "Penger og reelle ressurser er ulike; metaforen forklarer ikke hvordan penger skapes eller fordeles.",
+      "critical_analysis": "I privatøkonomien minner uttrykket om begrensede midler. Ved offentlige beslutninger bør det skilles mellom finansielle rammer, faktiske ressurser og fordelingsvalg.",
       "cultural_hypothesis": "Vi bruker naturbilder om knapphet.",
       "alternative": "Angi hvilke økonomiske og materielle begrensninger som gjelder.",
-      "variants": [],
+      "variants": [
+        "penger gror ikke på trær"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tre",
+          "url": "https://naob.no/ordbok/tre_3",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer det generelle idiomet om noe som er vanskelig å skaffe; Ibsens Peer Gynt (1874-utgave) gjelder vitner, ikke penger."
+        },
+        {
+          "title": "Aftenposten – Jo da, det vokser penger på trær",
+          "url": "https://www.aftenposten.no/kultur/kommentar/i/3JpaWL/jo-da-det-vokser-penger-paa-traer-anita-krohn-traaseth",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Norsk bruksbelegg i en kommentar fra 2019 som utfordrer uttrykket ved å vise til skogbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7971,12 +8423,24 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Et gode kan ha en kostnad selv når mottakeren ikke betaler.",
-      "critical_analysis": "Kostnad for samfunnet betyr ikke nødvendigvis betaling fra brukeren; frivillig arbeid og ekstern finansiering finnes.",
+      "critical_analysis": "En kostnad for samfunnet betyr ikke at hver bruker må betale. Skill mellom brukerpris, finansiering, ressursbruk og alternativkostnad.",
       "cultural_hypothesis": "Vi knytter goder til ressursbruk.",
       "alternative": "Skill pris, finansiering og alternativkostnad.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "det er ingen gratis lunsj",
+        "ingen gratis lunsj"
+      ],
+      "origin": "Språkrådet registrerer formuleringen som oversettelseslån fra engelsk. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Språkrådet – Oversettelseslån fra engelsk",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/oversettelseslan-fra-engelsk/",
+          "supports": "origin, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket er nevnt eksplisitt som et oversettelseslån."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8026,15 +8490,27 @@
       "expression": "Å slå mynt på noe",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Utnytte en situasjon eller ressurs til egen fordel.",
+      "meaning": "Tjene penger på noe eller oppnå en annen fordel ved det.",
       "critical_analysis": "Inntekt eller fordel er ikke nødvendigvis urettmessig; vurder samtykke og fordeling.",
       "cultural_hypothesis": "Vi beskriver omdanning av erfaring eller oppmerksomhet til verdi.",
       "alternative": "Angi hvilken fordel som oppstår, for hvem og på hvilke vilkår.",
       "variants": [
-        "slå mynt på noe"
+        "slå mynt på noe",
+        "slår mynt på noe",
+        "slo mynt på noe",
+        "slått mynt på noe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mynt",
+          "url": "https://naob.no/ordbok/mynt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk og overført fordel, med belegg i A-magasinet (1929) og hos Christian Borch (2009), sistnevnte om politisk fordel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8085,12 +8561,24 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Tidligere fordeler kan gi tilgang til nye fordeler.",
-      "critical_analysis": "Kumulative fordeler er mulige, men mekanismer og fordelingsvirkninger varierer.",
+      "critical_analysis": "I samfunnsanalyse kan uttrykket beskrive kumulative fordeler. Det er verken en universell økonomisk lov eller i seg selv en moralsk begrunnelse for ulikhet.",
       "cultural_hypothesis": "Vi observerer at fordeler kan forsterke hverandre.",
       "alternative": "Undersøk konkrete mekanismer som tilgang, nettverk og kapital.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "den som har, han skal få",
+        "den som har han skal få"
+      ],
+      "origin": "Bibelsk parallell i Matt 25,29, i lignelsen om talentene. Første sekulære bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 25,29 (1978/85)",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.25",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 29 dokumenterer formuleringen i lignelsen om talentene, ikke en moderne teori om inntektsfordeling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8140,15 +8628,27 @@
       "expression": "Å leve fra hånd til munn",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Ha lite økonomisk spillerom utover løpende behov.",
-      "critical_analysis": "Uttrykket angir ikke årsak, størrelse på buffer eller varighet.",
+      "meaning": "Så vidt klare nødvendige materielle eller økonomiske behov.",
+      "critical_analysis": "Uttrykket angir lite økonomisk handlingsrom, men ikke årsak, gjeld, buffer eller varighet. Det bør ikke brukes til å antyde manglende planlegging uten dokumentasjon.",
       "cultural_hypothesis": "Vi beskriver knapphet gjennom grunnleggende behov.",
       "alternative": "Beskriv inntekt, nødvendige utgifter og økonomisk buffer.",
       "variants": [
-        "leve fra hånd til munn"
+        "leve fra hånd til munn",
+        "lever fra hånd til munn",
+        "levde fra hånd til munn",
+        "leve fra hånden til munnen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hånd",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer betydningen og en eldre variant hos Ibsen, Et dukkehjem (1879)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8157,14 +8657,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Ha et kostbart forbruk eller en luksuriøs livsstil.",
-      "critical_analysis": "Høyt forbruk sier ikke alene noe om formue, gjeld eller moralsk verdi.",
+      "critical_analysis": "Høyt synlig forbruk sier ikke alene noe om formue, gjeld eller moralsk verdi.",
       "cultural_hypothesis": "Vi leser sosial status gjennom forbruk.",
       "alternative": "Skill forbruksnivå, finansiering og økonomisk bæreevne.",
       "variants": [
-        "leve på stor fot"
+        "leve på stor fot",
+        "lever på stor fot",
+        "levde på stor fot"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – fot",
+          "url": "https://ordbokene.no/nno/bm%2Cnn/fot",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer leve på stor fot om kostbar livsførsel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8172,15 +8683,29 @@
       "expression": "Å stramme inn livreima",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Redusere utgifter ved økonomisk knapphet.",
-      "critical_analysis": "Innstramminger rammer ulikt og kan ha konsekvenser for inntekt og tjenester.",
+      "meaning": "Leve mer sparsommelig eller redusere forbruket.",
+      "critical_analysis": "Metaforen fremstiller innstramming som en kroppslig handling. Ved offentlige kutt bør en undersøke hvem som mister tjenester, hvem som sparer penger, og hvilke kostnader som flyttes til andre.",
       "cultural_hypothesis": "Vi bruker kroppslig disiplin som økonomisk bilde.",
       "alternative": "Angi hva som kuttes, hvem som rammes og forventet virkning.",
       "variants": [
-        "stramme inn livreima"
+        "stramme inn livreima",
+        "stramme inn livremmen",
+        "spenne inn livreima",
+        "spenne inn livremmen",
+        "strammer inn livreima",
+        "strammet inn livreima"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – livrem",
+          "url": "https://naob.no/ordbok/livrem",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer spenne/stramme inn livremmen og et belegg hos Erling Pedersen, Arven (1979)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8189,14 +8714,27 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Vurdere små utgifter nøye.",
-      "critical_analysis": "Nøysomhet løser ikke nødvendigvis utilstrekkelig inntekt eller høye nødvendige kostnader.",
+      "critical_analysis": "Nøysomhet kan redusere utgifter, men løser ikke nødvendigvis lave inntekter. Uttrykket kan individualisere problemer som også skyldes boligkostnader eller andre strukturelle forhold.",
       "cultural_hypothesis": "Vi knytter økonomisk mestring til individuell kontroll.",
       "alternative": "Skille sparepotensial fra strukturelle budsjettproblemer.",
       "variants": [
-        "snu på hver krone"
+        "snu på hver krone",
+        "snu på krona",
+        "snu på kronen",
+        "snur på hver krone",
+        "snudde på hver krone"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – snu",
+          "url": "https://ordbokene.no/nob/bm/snu",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer den beslektede formen snu på krona om sparsomhet; daterer ikke den utvidede formen med hver."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8204,15 +8742,27 @@
       "expression": "Å kaste penger ut av vinduet",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Bruke penger uten tilstrekkelig nytte.",
-      "critical_analysis": "Nytte kan være ikke-monetær, langsiktig eller ulikt vurdert.",
+      "meaning": "Sløse med penger eller bruke dem på noe som anses nytteløst.",
+      "critical_analysis": "Uttrykket kan erklære noe sløsing før nytten er målt. Langsiktige gevinster, ikke-monetær verdi og gevinster for andre kan bli usynlige.",
       "cultural_hypothesis": "Vi forbinder sløsing med fysisk tap.",
       "alternative": "Angi formålet, kostnaden og alternativene.",
       "variants": [
-        "kaste penger ut av vinduet"
+        "kaste penger ut av vinduet",
+        "kaster penger ut av vinduet",
+        "kastet penger ut av vinduet",
+        "penger rett ut av vinduet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vindu",
+          "url": "https://naob.no/ordbok/vindu",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer sløsing med belegg i Motor (2005) og Erlend Loe, Fvonk (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8221,14 +8771,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Ødelegge en varig inntektskilde for kortsiktig gevinst.",
-      "critical_analysis": "Det forutsetter at inntektskilden faktisk er verdifull og bærekraftig.",
+      "critical_analysis": "Uttrykket retter oppmerksomheten mot framtidig avkastning, men forutsetter at inntektskilden faktisk er verdifull og bærekraftig.",
       "cultural_hypothesis": "Vi advarer mot kortsiktig uttak.",
       "alternative": "Sammenlign kortsiktig gevinst med framtidig nettoverdi.",
       "variants": [
-        "drepe høna som legger gullegg"
+        "drepe høna som legger gullegg",
+        "drepe hønen som legger gullegg",
+        "slakte høna som legger gullegg"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedparallell i den tradisjonelle Æsop-fabelen om gåsen som legger gullegg. Første norske bruk av hønevarianten er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Library of Congress – The Goose & the Golden Egg",
+          "url": "https://read.gov/aesop/091.html",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fabelens motiv er at eieren ødelegger sin varige inntektskilde i håp om rask rikdom. Kilden dokumenterer billedbakgrunn, ikke norsk språkbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8236,13 +8797,25 @@
       "expression": "En melkeku",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En aktivitet eller ressurs gir jevn inntekt.",
-      "critical_analysis": "Inntekt er ikke det samme som nettoresultat; videre investering kan være nødvendig.",
+      "meaning": "Noen eller noe som utnyttes som en vedvarende kilde til økonomisk fordel.",
+      "critical_analysis": "Betegnelsen rammer inn et inntektsforhold som utnyttelse. Det kan være treffende, men krever analyse av hvem som betaler, gjensidige ytelser og overskuddets fordeling.",
       "cultural_hypothesis": "Vi ser inntektsgivende ressurser som produktive dyr.",
       "alternative": "Skill omsetning, kostnader og forventet nettoinntekt.",
-      "variants": [],
+      "variants": [
+        "melkekua",
+        "melkekuen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – melkeku",
+          "url": "https://naob.no/ordbok/melkeku",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer økonomisk betydning hos Ove Arthur Ansteinsson (1912), Erling Winsnes (1928) og Morgenbladet (1930)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8250,13 +8823,26 @@
       "expression": "En gullgruve",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En mulighet framstilles som svært innbringende.",
-      "critical_analysis": "Forventet gevinst kan skjule kostnader, risiko og usikkerhet.",
+      "meaning": "En svært verdifull kilde til penger, kunnskap eller andre goder.",
+      "critical_analysis": "Metaforen kan skjule investeringskostnader, risiko og usikkerhet. Samtidig kan en gullgruve være en kunnskapsressurs uten økonomisk avkastning.",
       "cultural_hypothesis": "Vi knytter sjeldne ressurser til økonomisk mulighet.",
       "alternative": "Beskriv dokumenterte inntektsmuligheter og kostnader.",
-      "variants": [],
+      "variants": [
+        "gullgruven",
+        "gullgruva",
+        "gullgrube"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gullgruve",
+          "url": "https://naob.no/ordbok/gullgruve",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer både materiell og åndelig rikdomskilde; belegg hos H. Schulze (1865), Asbjørnsen (1879) og Kielland, Fortuna (1884)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8264,13 +8850,26 @@
       "expression": "Gull og grønne skoger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Store fordeler eller rikdom loves.",
-      "critical_analysis": "Løfter må skilles fra realistiske resultater og dokumenterte vilkår.",
+      "meaning": "Store rikdommer eller fordeler, særlig som gjenstand for et løfte.",
+      "critical_analysis": "Uttrykket kan avsløre urealistiske løfter, men også avfeie gjennomførbare forslag uten undersøkelse. Vurder ressurser, finansiering og målbare forpliktelser.",
       "cultural_hypothesis": "Vi bruker overflodsbilder om håp.",
       "alternative": "Angi hva som loves, på hvilket grunnlag og med hvilken risiko.",
-      "variants": [],
+      "variants": [
+        "love gull og grønne skoger",
+        "lover gull og grønne skoger",
+        "lovet gull og grønne skoger"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gull",
+          "url": "https://naob.no/ordbok/gull_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer løftekonstruksjonen, politisk variant hos Terje Stigen (1988) og belegg hos Marita Liabø (2001)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8292,15 +8891,26 @@
       "expression": "Å spare seg til fant",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Overdreven sparing kan svekke økonomien eller gi tap.",
-      "critical_analysis": "Ikke all sparing er skadelig; virkningen avhenger av hvilke utgifter som kuttes.",
+      "meaning": "Spare slik at forholdene blir dårligere eller fattigslige.",
+      "critical_analysis": "Et kutt kan redusere kapasitet, vedlikehold eller forebygging. Sammenlign besparelser med framtidige kostnader og kvalitetstap; ikke all sparing er skadelig.",
       "cultural_hypothesis": "Vi advarer mot nøysomhet som undergraver sitt eget formål.",
       "alternative": "Vurder sparingens nettoeffekt over relevant tid.",
       "variants": [
-        "spare seg til fant"
+        "spare seg til fant",
+        "sparer seg til fant",
+        "spart seg til fant"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fant",
+          "url": "https://naob.no/ordbok/fant",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer det muntlige idiomet og et eksempel om utilstrekkelig brannstyrke fra Adresseavisen 17.05.2007."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8309,14 +8919,25 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Kritikk av å vurdere alt gjennom markedspris.",
-      "critical_analysis": "Priskunnskap utelukker ikke forståelse av andre verdier; kritikken krever kontekst.",
+      "critical_analysis": "Sitatet skiller markedspris fra bredere verdi. I originaldialogen settes kynikeren også opp mot sentimentalisten som mangler kunnskap om markedspris; dette nyanserer en ensidig avvisning av økonomisk kunnskap.",
       "cultural_hypothesis": "Vi skiller økonomisk måling fra meningsfull verdi.",
       "alternative": "Undersøk hvilke verdier pris ikke fanger opp.",
       "variants": [
-        "kjenne prisen på alt og verdien av ingenting"
+        "kjenne prisen på alt og verdien av ingenting",
+        "kjenner prisen på alt og verdien av ingenting",
+        "prisen på alt og verdien av ingenting"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Engelsk formulering i Oscar Wildes Lady Windermere's Fan, akt III, som Lord Darlingtons definisjon av en kyniker. Første norske oversettelse er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Oscar Wilde – Lady Windermere's Fan, akt III (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/files/790/790-h/790-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten dokumenterer replikken og Cecil Grahams motsvar."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8338,13 +8959,32 @@
       "expression": "Penger lukter ikke",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Pengenes opprinnelse framstilles som irrelevant for bruken.",
-      "critical_analysis": "Pengenes kilde kan ha juridisk og etisk betydning selv om samme beløp har samme kjøpekraft.",
+      "meaning": "Penger avslører ikke hvordan de er ervervet.",
+      "critical_analysis": "At penger er ombyttelige betyr ikke at inntektskilden er juridisk eller etisk likegyldig. Uttrykket kan flytte oppmerksomhet fra opprinnelsen til kjøpekraften.",
       "cultural_hypothesis": "Vi skiller betalingsmiddel fra moralsk opphav.",
       "alternative": "Undersøk både beløp og hvordan midlene er skaffet.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "pengene lukter ikke"
+      ],
+      "origin": "Tradisjonell billedbakgrunn i Suetonius' beretning om Vespasian og Titus (Vespasian 23.3). Fortellingen dokumenterer ikke ordrett den senere latinske formuleringen pecunia non olet.",
+      "sources": [
+        {
+          "title": "Suetonius – Life of Vespasian 23.3 (Rolfe)",
+          "url": "https://lexundria.com/suet_ves/23.3/r",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Anekdote om en mynt fra en avgift på offentlige toaletter og spørsmål om myntens lukt."
+        },
+        {
+          "title": "Bokmålsordboka – lukte",
+          "url": "https://ordbokene.no/bm/36025",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer den norske faste formuleringen og dens betydning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8508,15 +9148,27 @@
       "expression": "Å få hjulene i gang",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Øke eller gjenoppta økonomisk aktivitet.",
-      "critical_analysis": "Høy aktivitet er ikke nødvendigvis det samme som høy velferd eller effektivitet.",
+      "meaning": "Sette i gang eller gjenoppta aktivitet.",
+      "critical_analysis": "Maskinmetaforen kan gjøre aktivitet til et mål i seg selv. Aktivitet må vurderes ut fra formål, kvalitet, fordeling og ressursbruk.",
       "cultural_hypothesis": "Vi forestiller oss økonomien som en maskin.",
       "alternative": "Angi hvilken aktivitet som skal økes og hvorfor.",
       "variants": [
-        "få hjulene i gang"
+        "få hjulene i gang",
+        "få hjulene i sving",
+        "får hjulene i gang",
+        "fikk hjulene i gang"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering få hjulene i sving i Arbeiderbladet (1928) om å få arbeidslivet i gang."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8524,15 +9176,26 @@
       "expression": "Å holde hjulene i gang",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Opprettholde økonomisk aktivitet.",
-      "critical_analysis": "Videreføring kan være nødvendig, men kan også binde ressurser til lite nyttig aktivitet.",
+      "meaning": "Opprettholde aktivitet eller virksomhet.",
+      "critical_analysis": "Kontinuitet kan sikre forsyning og arbeidsplasser, men også binde ressurser til lite nyttig aktivitet. Undersøk hva som opprettholdes og hvorfor.",
       "cultural_hypothesis": "Vi forbinder kontinuitet med maskinell drift.",
       "alternative": "Vurder hva som skal opprettholdes, nytten og alternativene.",
       "variants": [
-        "holde hjulene i gang"
+        "holde hjulene i gang",
+        "holder hjulene i gang",
+        "holdt hjulene i gang"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer holde hjulene i gang om fortsatt aktivitet med belegg hos Pål Gerhard Olsen, Pinse (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8557,14 +9220,26 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Sikre seg en andel av et gode eller marked.",
-      "critical_analysis": "Andelens legitimitet avhenger av rettigheter, bidrag og fordelingsregler.",
+      "critical_analysis": "Kakemetaforen fremstiller verdier som delbare. Andelens legitimitet avhenger av rettigheter, bidrag og fordelingsregler; ikke alle verdier lar seg dele slik.",
       "cultural_hypothesis": "Vi framstiller ressurser som delbare porsjoner.",
       "alternative": "Angi fordelingsgrunnlaget og hvem som berøres.",
       "variants": [
-        "ta sin del av kaka"
+        "ta sin del av kaka",
+        "ta sin del av kaken",
+        "sikre seg sin del av kaka",
+        "sikre seg sin del av kaken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kake",
+          "url": "https://naob.no/ordbok/kake_1",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Registrerer den beslektede formen sikre seg sin del av kaka/kaken om andel av utbytte eller fortjeneste."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8634,15 +9309,26 @@
       "expression": "Å være nede for telling",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "En virksomhet eller person framstilles som alvorlig svekket.",
-      "critical_analysis": "En økonomisk vanskelighet er ikke nødvendigvis uopprettelig.",
+      "meaning": "Være utslått eller nær ved å være utslått.",
+      "critical_analysis": "En alvorlig vanskelighet er ikke nødvendigvis endelig. Metaforen kan skjule muligheter for omstilling, støtte eller gjenoppretting.",
       "cultural_hypothesis": "Vi bruker boksebilder om økonomiske tilbakeslag.",
       "alternative": "Beskriv den konkrete belastningen og mulighetene for bedring.",
       "variants": [
-        "være nede for telling"
+        "være nede for telling",
+        "er nede for telling",
+        "var nede for telling"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra boksing, der en bokser telles etter å ha blitt slått ned. NAOB dokumenterer både idrettslig og overført bruk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nede",
+          "url": "https://naob.no/ordbok/nede",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer konkret boksebruk i VG (1947), overført sportsbruk i VG (1972) og politisk bruk i Aftenposten (1985)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8699,14 +9385,24 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Sterke følelser kan påvirke vurderingen av en person.",
-      "critical_analysis": "Forelskelse innebærer ikke nødvendigvis svekket dømmekraft; følelser kan også gi relevant innsikt.",
+      "critical_analysis": "Sterke følelser kan påvirke vurderingen, men forelskelse innebærer ikke automatisk manglende dømmekraft. Metaforen bør heller ikke forveksle synsevne med vurderingsevne.",
       "cultural_hypothesis": "Vi fremstiller kjærlighet som en kraft som endrer synet.",
       "alternative": "Vurder både følelsene og konkrete erfaringer med forholdet.",
       "variants": [
-        "Kjærligheten gjør blind"
+        "Kjærligheten gjør blind",
+        "kjærlighet er blind"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB antyder en forbindelse til Platon, men opphavet er ikke sikkert fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kjærlighet",
+          "url": "https://naob.no/ordbok/kj%C3%A6rlighet",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordtaket er belagt hos Fredrik Viller i Gamle Friks diamant (1911). NAOB oppgir Platon som mulig, ikke sikkert, opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8714,13 +9410,24 @@
       "expression": "Kjærlighet ved første blikk",
       "category": "munnhell",
       "assessment": "kontekstavhengig",
-      "meaning": "Sterk tiltrekning eller opplevelse av forbindelse ved første møte.",
-      "critical_analysis": "Et førsteinntrykk gir begrenset kunnskap om varig samspill og tillit.",
+      "meaning": "Umiddelbart oppstått varm følelse, også brukt om andre ting enn romantisk tiltrekning.",
+      "critical_analysis": "Et sterkt førsteinntrykk er ikke dokumentasjon på varig kjærlighet, kompatibilitet eller gjensidighet.",
       "cultural_hypothesis": "Vi forteller om kjærlighet som en plutselig oppdagelse.",
       "alternative": "Skill umiddelbar tiltrekning fra kjennskap som utvikles over tid.",
-      "variants": [],
+      "variants": [
+        "kjærlighet ved første øyekast"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kjærlighet",
+          "url": "https://naob.no/ordbok/kj%C3%A6rlighet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer både romantisk og overført bruk. Belegg hos Haakon B. Nielson (1968)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8742,15 +9449,27 @@
       "expression": "Å finne sin bedre halvdel",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Finne en partner som oppleves som utfyllende.",
-      "critical_analysis": "Et menneskes verdi eller helhet avhenger ikke av å ha en partner.",
+      "meaning": "Spøkefull betegnelse på ektefelle eller partner.",
+      "critical_analysis": "Forestillingen om to halvdeler kan uttrykke nærhet, men også antyde at et menneske er ufullstendig uten partner.",
       "cultural_hypothesis": "Vi kan forstå parforhold som en sammensmelting av to ufullstendige deler.",
       "alternative": "Beskriv hvordan partnerne utfyller hverandre uten å nedvurdere selvstendighet.",
       "variants": [
-        "finne sin bedre halvdel"
+        "finne sin bedre halvdel",
+        "min bedre halvdel",
+        "sin bedre halvdel",
+        "din bedre halvdel"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – halvdel",
+          "url": "https://naob.no/ordbok/halvdel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til engelsk better half og dokumenterer norsk bruk hos Solvejg Eriksen (1945)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8905,16 +9624,27 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Påføre noen sterk følelsesmessig sorg.",
-      "critical_analysis": "Sorg etter et brudd betyr ikke automatisk at den som avslutter forholdet har gjort noe galt.",
+      "critical_analysis": "Metaforen uttrykker sterk sorg, men fastslår ikke årsak, skyld eller den andres hensikt.",
       "cultural_hypothesis": "Vi beskriver følelsesmessig tap som fysisk skade.",
       "alternative": "Beskriv tapet og skill følelsesmessige konsekvenser fra ansvar.",
       "variants": [
         "knuse noens hjerte",
         "knuser noens hjerte",
-        "knuste noens hjerte"
+        "knuste noens hjerte",
+        "knuse hjertet hennes",
+        "knuse hjertet hans"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruksbelegg hos Tina Åmodt, Den andre moren (2023), om sorg knyttet til et familieforhold."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8938,16 +9668,26 @@
       "expression": "Å ha et hjerte av gull",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Beskrive en person som særlig omsorgsfull eller generøs.",
-      "critical_analysis": "En positiv karakterbeskrivelse erstatter ikke vurdering av konkrete handlinger.",
+      "meaning": "Være svært godhjertet.",
+      "critical_analysis": "En positiv merkelapp kan anerkjenne omsorg, men bør ikke brukes som krav om grenseløs selvoppofrelse.",
       "cultural_hypothesis": "Vi uttrykker moralsk verdi gjennom edelt metall.",
       "alternative": "Beskriv konkrete handlinger som viser omsorg.",
       "variants": [
         "ha et hjerte av gull",
-        "har et hjerte av gull"
+        "har et hjerte av gull",
+        "hadde et hjerte av gull"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ha et hjerte av gull",
+          "url": "https://ordbokene.no/bm/102486",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka dokumenterer uttrykket om vennlighet. Kilden gir ikke første bruksår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8956,14 +9696,26 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Beskrive noen som følelseskald eller lite medfølende.",
-      "critical_analysis": "Følelsesuttrykk, grenser og omsorgsevne er ikke det samme.",
+      "critical_analysis": "Å beskrive noen som følelsesløs ut fra enkelte handlinger kan skjule situasjon, grenser og ulike måter å vise omsorg på.",
       "cultural_hypothesis": "Vi bruker materialers hardhet som bilde på følelsesmessig avstand.",
       "alternative": "Beskriv handlingen eller responsen uten å dømme hele personen.",
       "variants": [
-        "ha et hjerte av stein"
+        "ha et hjerte av stein",
+        "har et hjerte av stein",
+        "hadde et hjerte av stein",
+        "ha et hjerte av sten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket er oppført under betydningen følelsesliv og medfølelse. Ingen datert attestasjon for selve uttrykket i denne delen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8987,15 +9739,26 @@
       "expression": "Å åpne sitt hjerte",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Dele personlige følelser eller vise tillit.",
-      "critical_analysis": "Å dele mye er ikke alltid nødvendig for å ha en nær relasjon.",
+      "meaning": "Betro seg eller åpne seg følelsesmessig; også ta imot noen med varme.",
+      "critical_analysis": "Åpenhet kan fremme nærhet, men er ikke en plikt. Hvem man betror seg til og hvor trygt det er, har betydning.",
       "cultural_hypothesis": "Vi framstiller fortrolighet som tilgang til et indre rom.",
       "alternative": "Del det man ønsker og har grunn til å føle seg trygg på å dele.",
       "variants": [
-        "åpne sitt hjerte"
+        "åpne sitt hjerte",
+        "åpne hjertet sitt",
+        "åpner sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Overført bruk om mottakelse av Beethoven er dokumentert hos Amalie Christie (1948)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9003,31 +9766,54 @@
       "expression": "Å lette sitt hjerte",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Fortelle om følelser eller bekymringer som oppleves belastende.",
-      "critical_analysis": "Å fortelle kan hjelpe, men løser ikke nødvendigvis situasjonen som skaper belastningen.",
+      "meaning": "Betro seg til noen for å lette en følelsesmessig belastning.",
+      "critical_analysis": "Å fortelle kan gi lettelse, men det er ikke sikkert at problemet løses. Mottakeren bør også ha rom for samtalen.",
       "cultural_hypothesis": "Vi beskriver følelsesmessig belastning som vekt.",
       "alternative": "Sett ord på bekymringen og vurder hvilken støtte eller handling som trengs.",
       "variants": [
-        "lette sitt hjerte"
+        "lette sitt hjerte",
+        "lette hjertet sitt",
+        "letter sitt hjerte",
+        "lettet sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lette",
+          "url": "https://naob.no/ordbok/lette_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører uttrykket som eksempel på det å betro seg. Ingen datering av akkurat denne formuleringen."
+        }
+      ],
       "status": "utkast"
     },
     {
       "id": "kl-00622",
-      "expression": "Å ta noe til hjertet",
+      "expression": "Å ta noen eller noe til sitt hjerte",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "La en erfaring eller kommentar påvirke en følelsesmessig.",
-      "critical_analysis": "En sterk reaksjon viser ikke alene at kommentaren er riktig eller urimelig.",
+      "meaning": "Ta imot noen eller noe med hengivenhet; bli glad i det.",
+      "critical_analysis": "Skill mellom å ta noen til sitt hjerte, å legge seg noe på hjertet og å ta seg nær av kritikk. Disse uttrykkene beskriver ulike reaksjoner.",
       "cultural_hypothesis": "Vi plasserer følelsesmessig betydning i hjertet.",
-      "alternative": "Skill opplevelsen av kommentaren fra vurderingen av innholdet.",
+      "alternative": "Beskriv hva eller hvem man har fått varme følelser for; bruk ta seg nær av om kritikk.",
       "variants": [
-        "ta noe til hjertet"
+        "ta noe til hjertet",
+        "ta til sitt hjerte",
+        "ta noen til sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer ta til sitt hjerte om å ta noe eller noen kjært imot, med belegg i Turistforeningens årbok (1950) og Rogalands Avis (1976)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9135,17 +9921,29 @@
       "expression": "Å være på bølgelengde",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Oppleve at kommunikasjon eller forståelse fungerer godt.",
-      "critical_analysis": "Enighet i én situasjon betyr ikke nødvendigvis sammenfallende behov eller verdier.",
+      "meaning": "Kommunisere godt med noen eller ha en felles forståelse.",
+      "critical_analysis": "God kommunikasjon trenger ikke innebære enighet. I politisk språk kan metaforen skjule reelle interessekonflikter.",
       "cultural_hypothesis": "Vi bruker signalbilder om gjensidig forståelse.",
       "alternative": "Beskriv hva personene faktisk forstår eller deler.",
       "variants": [
         "være på bølgelengde",
         "er på bølgelengde",
-        "var på bølgelengde"
+        "var på bølgelengde",
+        "komme på bølgelengde",
+        "bringe på bølgelengde",
+        "være på bølgelengde med"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bølgelengde",
+          "url": "https://naob.no/ordbok/b%C3%B8lgelengde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til VG 7. mars 1946 om Stortinget og folket, samt Liv Køltzow (1988)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9182,14 +9980,25 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha tillit uten nærmere kontroll eller forbehold.",
-      "critical_analysis": "Tillit kan være rimelig, men behovet for kontroll avhenger av ansvar og risiko.",
+      "critical_analysis": "Tillit uten etterprøving kan være risikabelt i enkelte situasjoner, men tillit er ikke i seg selv irrasjonell. Synsevne må ikke likestilles med dømmekraft.",
       "cultural_hypothesis": "Vi fremstiller ukritisk tillit som fravær av syn.",
       "alternative": "Tilpass tillit og verifisering til situasjonen.",
       "variants": [
-        "stole blindt på noen"
+        "stole blindt på noen",
+        "stoler blindt på noen",
+        "stolte blindt på noen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blind",
+          "url": "https://naob.no/ordbok/blind",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB gir et belegg for stole blindt hos Gunnar Heiberg, uten datering i oppslaget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9240,14 +10049,25 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve sterk misunnelse.",
-      "critical_analysis": "Misunnelse kan ikke fastslås sikkert ut fra en persons uttrykk eller uenighet alene.",
+      "critical_analysis": "Å tilskrive andre misunnelse er en fortolkning, ikke et bevis på motiv. Kritikk kan ha saklige årsaker.",
       "cultural_hypothesis": "Vi bruker fargebilder om sterke følelser.",
       "alternative": "Skill personens egen beskrivelse fra antakelser om motiv.",
       "variants": [
-        "være grønn av misunnelse"
+        "være grønn av misunnelse",
+        "bli grønn av misunnelse",
+        "er grønn av misunnelse"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – grønn",
+          "url": "https://naob.no/ordbok/gr%C3%B8nn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket som en forsterkning av misunnelse, blant annet hos Ketil Bjørnstad (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9289,17 +10109,29 @@
       "expression": "Å miste ansikt",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Oppleve tap av sosial anseelse eller prestisje.",
-      "critical_analysis": "Andres oppfatning er ikke identisk med personlig verdi eller saklig riktighet.",
+      "meaning": "Miste sosial verdighet eller prestisje.",
+      "critical_analysis": "Prestisjetap er ikke det samme som tap av menneskeverd. Hensynet til anseelse kan gjøre det vanskelig å innrømme feil eller rette opp en beslutning.",
       "cultural_hypothesis": "Vi fremstiller anseelse som en synlig del av identiteten.",
       "alternative": "Skill omdømme, ansvar og faktisk menneskeverd.",
       "variants": [
         "miste ansikt",
         "mister ansikt",
-        "mistet ansikt"
+        "mistet ansikt",
+        "tape ansikt",
+        "taper ansikt",
+        "tapte ansikt"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB fører uttrykket tilbake til kinesisk via engelsk lose face. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ansikt",
+          "url": "https://naob.no/ordbok/ansikt",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer miste/tape ansikt og den språkhistoriske forbindelsen til engelsk og kinesisk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9355,15 +10187,27 @@
       "expression": "Å holde maska",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Skjule synlige følelsesreaksjoner eller bevare et rolig ytre.",
-      "critical_analysis": "Følelsesmessig tilbakeholdenhet kan være hensiktsmessig eller belastende avhengig av sammenhengen.",
+      "meaning": "Unngå å vise andre hva man føler eller tenker.",
+      "critical_analysis": "Et kontrollert ansiktsuttrykk forteller ikke nødvendigvis om skjulte motiver. Det kan også være selvbeskyttelse eller profesjonell tilbakeholdenhet.",
       "cultural_hypothesis": "Vi ser ansiktet som et sted der det indre kan skjules.",
       "alternative": "Vurder om situasjonen krever tilbakeholdenhet eller rom for å uttrykke følelser.",
       "variants": [
-        "holde maska"
+        "holde maska",
+        "holde masken",
+        "holder maska",
+        "holdt maska"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – maske",
+          "url": "https://ordbokene.no/bm/37222",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka registrerer holde maska under ansiktsuttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9371,17 +10215,27 @@
       "expression": "Å bite tennene sammen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Holde ut ubehag eller vanskeligheter.",
-      "critical_analysis": "Utholdenhet er ikke alltid klokt; det kan være nødvendig å endre situasjonen eller be om hjelp.",
+      "meaning": "Gjennomføre eller forberede seg på en krevende handling man helst ville unngå.",
+      "critical_analysis": "Utholdenhet kan være verdifull, men uttrykket kan også legitimere unødvendige belastninger. Vurder om hindringen kan fjernes i stedet.",
       "cultural_hypothesis": "Vi uttrykker mestring gjennom kroppslig kontroll.",
       "alternative": "Vurder hva som kan utholdes, endres eller avlastes.",
       "variants": [
         "bite tennene sammen",
         "biter tennene sammen",
-        "bet tennene sammen"
+        "bet tennene sammen",
+        "bitt tennene sammen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tann",
+          "url": "https://naob.no/ordbok/tann",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer både fysisk og overført bruk, med belegg hos Torgrim Eggen (2010) og Tor Åge Bringsværd (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9421,15 +10275,27 @@
       "expression": "Å ha en klump i halsen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve en kroppslig fornemmelse knyttet til sterke følelser.",
-      "critical_analysis": "Fornemmelsen sier ikke entydig hvilken følelse eller årsak som ligger bak.",
+      "meaning": "Kjenne trykk eller stramming i halsen ved sterk følelsesmessig berøring.",
+      "critical_analysis": "Metaforen uttrykker en kroppslig opplevelse, men sier ikke alene hvilken følelse som ligger bak.",
       "cultural_hypothesis": "Vi gir kroppslige erfaringer språklig form.",
       "alternative": "Beskriv opplevelsen og den aktuelle sammenhengen.",
       "variants": [
-        "ha en klump i halsen"
+        "ha en klump i halsen",
+        "få en klump i halsen",
+        "fikk en klump i halsen",
+        "klump i halsen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – klump",
+          "url": "https://naob.no/ordbok/klump",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til Roald Amundsen mfl., Gjennem luften til 88° nord (1925)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9437,16 +10303,27 @@
       "expression": "Å ha sommerfugler i magen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve spenning eller nervøs forventning.",
-      "critical_analysis": "Kroppslig aktivering kan være knyttet til både glede, frykt og usikkerhet.",
+      "meaning": "Kjenne kribling i magen som følge av spenning eller nervøsitet.",
+      "critical_analysis": "Fornemmelsen kan følge både begeistring og uro. Den viser ikke alene at et valg er riktig eller galt.",
       "cultural_hypothesis": "Vi bruker lette bevegelser som bilde på forventning.",
       "alternative": "Beskriv hva man forventer og hvordan det oppleves.",
       "variants": [
         "ha sommerfugler i magen",
-        "har sommerfugler i magen"
+        "har sommerfugler i magen",
+        "få sommerfugler i magen",
+        "fikk sommerfugler i magen"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB angir engelsk get butterflies in one's stomach som språklig forbilde. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sommerfugl",
+          "url": "https://naob.no/ordbok/sommerfugl",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer få/ha og et avisbelegg fra Christianssands Tidende (1969)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9455,14 +10332,26 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve lettelse når en bekymring avtar.",
-      "critical_analysis": "Lettelse kan oppstå før problemet er løst og er ikke bevis på at faren er borte.",
+      "critical_analysis": "Lettelse viser at en belastning oppleves som redusert, ikke nødvendigvis at alle årsaker eller konsekvenser er avklart.",
       "cultural_hypothesis": "Vi beskriver bekymring som fysisk tyngde.",
       "alternative": "Skill den opplevde lettelsen fra det som faktisk har endret seg.",
       "variants": [
-        "få en stein fra hjertet"
+        "få en stein fra hjertet",
+        "falle en stein fra hjertet",
+        "det falt en stein fra hjertet",
+        "fikk en stein fra hjertet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – falle en stein fra noens hjerte",
+          "url": "https://ordbokene.no/bm/130346",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer den beslektede falle-konstruksjonen om befrielse fra en belastning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9471,14 +10360,25 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Anvend egne forventninger om god behandling på andre.",
-      "critical_analysis": "Andre kan ha andre behov enn en selv; gjensidighet krever også oppmerksomhet på deres ønsker.",
+      "critical_analysis": "Gjensidighet er et nyttig utgangspunkt, men andres ønsker kan avvike fra våre egne. Respekt krever også at vi undersøker den andres behov.",
       "cultural_hypothesis": "Vi bruker egen erfaring som utgangspunkt for empati.",
       "alternative": "Behandle andre med respekt og undersøk hva de selv trenger.",
       "variants": [
-        "Gjør mot andre som du vil at de skal gjøre mot deg"
+        "Gjør mot andre som du vil at de skal gjøre mot deg",
+        "alt dere vil at andre skal gjøre mot dere, skal også dere gjøre mot dem",
+        "den gylne regel"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bibelsk parallell i Matteus 7,12. Kilden fastslår ikke at prinsippet historisk oppstod der.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 7,12",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.7",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 12 uttrykker et gjensidighetsprinsipp i Bergprekenen. Dette er en tekstparallell, ikke en fastslått første formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9487,12 +10387,24 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Nestekjærlighet fremheves som moralsk ideal.",
-      "critical_analysis": "Normen angir ikke alene hvordan motstridende behov eller egne grenser skal håndteres.",
+      "critical_analysis": "Omsorg for andre kan være et moralsk ideal uten at egen sikkerhet og egne grenser må oppgis. Uttrykket avgjør ikke alene hvordan motstridende behov skal prioriteres.",
       "cultural_hypothesis": "Vi knytter omsorg for andre til omsorg for oss selv.",
       "alternative": "Vurder egne og andres behov med samme respekt.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "elske sin neste som seg selv",
+        "elske din neste som deg selv"
+      ],
+      "origin": "Dokumentert i Matteus 22,39; teksten viser også til et eldre religiøst bud, uten at første historiske bruk er fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 22,39",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.22",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 39 gjengir nestekjærlighetsbudet som del av Jesu svar om de viktigste budene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9516,13 +10428,24 @@
       "expression": "Adel forplikter",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Privilegier eller høy posisjon medfører ansvar.",
-      "critical_analysis": "Ansvar bør begrunnes gjennom makt, rolle og konsekvenser, ikke sosial rang alene.",
+      "meaning": "Høy sosial posisjon innebærer et moralsk ansvar for egen opptreden.",
+      "critical_analysis": "Uttrykket knytter privilegier til plikt, men kan samtidig legitimere hierarkier. Ansvar bør også knyttes til faktisk makt og konsekvenser, ikke bare sosial rang.",
       "cultural_hypothesis": "Vi kan bruke status til å uttrykke plikt.",
       "alternative": "Knytt ansvar til faktisk myndighet og mulighet til å påvirke.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "adelskap forplikter"
+      ],
+      "origin": "NAOB fører uttrykket tilbake til fransk noblesse oblige. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – adel",
+          "url": "https://naob.no/ordbok/adel",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer fransk språklig forbilde og belegg hos Kristian Kristiansen (1957) og Dag Østerberg (1986)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9574,13 +10497,24 @@
       "expression": "Den ene hånden vasker den andre",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gjensidige tjenester kan være til nytte for begge.",
-      "critical_analysis": "Gjensidighet kan også omgå regler eller skade tredjeparter.",
+      "meaning": "Gjensidig hjelp eller tjenester.",
+      "critical_analysis": "Gjensidighet kan styrke samarbeid, men også tilsløre interessekonflikter. Skillet mellom legitim hjelp og utilbørlig gjenytelse avhenger av åpenhet, mandat og hvem som berøres.",
       "cultural_hypothesis": "Vi beskriver samarbeid som gjensidig rengjøring.",
       "alternative": "Vurder åpenhet, legitimitet og konsekvenser for andre.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "den ene hånd vasker den annen"
+      ],
+      "origin": "NAOB viser til latin manus manum lavat og en tilsvarende fransk formulering; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vaske",
+          "url": "https://naob.no/ordbok/vaske",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer den eldre hånd-formen som litterær og nå sjelden. Belegg i en 1874-utgave av Ibsens De unges forbund."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9602,13 +10536,22 @@
       "expression": "Utakk er verdens lønn",
       "category": "ordtak",
       "assessment": "misvisende",
-      "meaning": "Gode handlinger forventes å møtes med manglende takknemlighet.",
-      "critical_analysis": "Enkelte skuffelser etablerer ikke et universelt mønster.",
+      "meaning": "Gode handlinger blir ofte møtt med manglende takknemlighet.",
+      "critical_analysis": "Ordtaket kan uttrykke skuffelse, men kan også gjøre en forventning om belønning til målestokk for godhet. Manglende synlig takk innebærer ikke nødvendigvis at hjelpen var uten betydning.",
       "cultural_hypothesis": "Vi uttrykker skuffelse gjennom pessimisme om gjensidighet.",
       "alternative": "Beskriv den konkrete erfaringen og forventningen som ikke ble møtt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – utakk",
+          "url": "https://naob.no/ordbok/utakk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Belegg i Herman Wildenveys Den nye rytmen (1938) og Jon Michelets Skytteren (2013)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9616,13 +10559,24 @@
       "expression": "Veien til helvete er brolagt med gode intensjoner",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gode hensikter kan føre til skadelige resultater.",
-      "critical_analysis": "Intensjoner er fortsatt relevante for ansvar, selv om konsekvenser også må vurderes.",
+      "meaning": "Gode hensikter uten gjennomføring kan være utilstrekkelige; uttrykket brukes også om skadelige resultater av velmente handlinger.",
+      "critical_analysis": "Skill mellom uoppfylte forsetter og tiltak som faktisk gir skade. Intensjon, gjennomføring og konsekvens må undersøkes hver for seg.",
       "cultural_hypothesis": "Vi advarer mot å forveksle velvilje med vellykket handling.",
       "alternative": "Vurder hensikt, kunnskap, risiko og faktiske konsekvenser.",
-      "variants": [],
+      "variants": [
+        "veien til helvete er brolagt med gode forsetter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – brolegge",
+          "url": "https://naob.no/ordbok/brolegge",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer forsetter-formen og forklarer den om gjentatte forbedringsløfter som ikke gjennomføres. Kilden daterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9700,13 +10654,25 @@
       "expression": "En hvit løgn",
       "category": "munnhell",
       "assessment": "kontekstavhengig",
-      "meaning": "En usannhet omtales som liten eller velment.",
-      "critical_analysis": "Velvilje gjør ikke alle usannheter ufarlige; tillit og informerte valg kan påvirkes.",
+      "meaning": "En løgn som omtales som uskyldig eller ment å skåne andre.",
+      "critical_analysis": "Merkelappen hvit kan gjøre løgnen moralsk akseptabel før virkningene er vurdert. Skillet mellom hensynsfullhet og villedning avhenger blant annet av hvilken informasjon den andre trenger for å ta egne valg.",
       "cultural_hypothesis": "Vi skiller sosial høflighet fra alvorlig bedrag.",
       "alternative": "Vurder om sannferdighet, taushet eller en skånsom formulering er bedre.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "hvit løgn",
+        "hvite løgner"
+      ],
+      "origin": "NAOB viser til engelsk white lie; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – løgn",
+          "url": "https://naob.no/ordbok/l%C3%B8gn",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer engelsk språklig forbilde og bruksbelegg i Verdens Gang 8. juni 1950, Aftenposten 1985 og hos Iben Akerlie 2016."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9715,12 +10681,25 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "Erkjennelse eller åpenhet kan gi frihet fra uvisshet.",
-      "critical_analysis": "Kunnskap kan også medføre belastninger og løser ikke alene ytre begrensninger.",
+      "critical_analysis": "Sann kunnskap kan gi handlingsrom, men innsikt alene opphever ikke maktforhold eller materielle begrensninger. Skill mellom den religiøse tekstens sammenheng og senere sekulær bruk.",
       "cultural_hypothesis": "Vi knytter sannhet til frigjøring.",
       "alternative": "Beskriv hvilken innsikt som åpner hvilket handlingsrom.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "sannheten skal gjøre dere fri",
+        "sannheten skal gjøre deg fri",
+        "sannheten skal sette dere fri"
+      ],
+      "origin": "Bibelsk tekstparallell i Johannes 8,32, der frihet knyttes til Jesu lære. Første sekulære bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Johannes 8,31–36",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/JHN/JHN.8",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 32 dokumenterer gjøre dere fri-formen; den registrerte sette deg fri-formen er en beslektet formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9758,16 +10737,28 @@
       "expression": "Å feie noe under teppet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Skjule eller unnlate å håndtere et problem.",
-      "critical_analysis": "Utsettelse kan være nødvendig, men må skilles fra bevisst tildekking.",
+      "meaning": "Utsette, skjule eller fortie problemer eller ubehagelige forhold.",
+      "critical_analysis": "Uttrykket kan peke på reell fortielse, men en utsettelse er ikke automatisk et forsøk på å skjule noe. Undersøk hva som er dokumentert, hva som er utelatt og hvem som har beslutningsansvar.",
       "cultural_hypothesis": "Vi fremstiller problemer som synlig smuss.",
       "alternative": "Beskriv hva som er kjent, hva som utsettes og hvem som har ansvar.",
       "variants": [
         "feie noe under teppet",
-        "feier noe under teppet"
+        "feier noe under teppet",
+        "skyve noe under teppet",
+        "feide noe under teppet",
+        "feie under matten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – feie",
+          "url": "https://naob.no/ordbok/feie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser en beslektet matte-form hos Benjamin Vogt (1965) og teppe-form om Pentagon i Dagbladet (1969), samt nyere litterære belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9775,16 +10766,28 @@
       "expression": "Å vaske sine hender",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Fraskrive seg ansvar for en handling eller et resultat.",
-      "critical_analysis": "En person kan mangle reell myndighet; ansvarsfraskrivelse må vurderes konkret.",
+      "meaning": "Fraskrive seg skyld eller ansvar.",
+      "critical_analysis": "En symbolsk avstandtagen fjerner ikke nødvendigvis faktisk medvirkning, myndighet eller ansvar. Skill mellom skyld, ansvar og formell kompetanse.",
       "cultural_hypothesis": "Vi bruker renselse som bilde på uskyld.",
       "alternative": "Kartlegg faktiske beslutninger, plikter og handlingsmuligheter.",
       "variants": [
         "vaske sine hender",
-        "vasker sine hender"
+        "vasker sine hender",
+        "toe sine hender",
+        "tvette sine hender",
+        "vasket sine hender"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til en gammel jødisk seremoni og Pilatus-fortellingen i Matteus 27,24.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hånd",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer toe/vaske/tvette-formene, Matteus 27,24, en 1874-utgave av Ibsens Fru Inger til Østråt og Jens Bjørneboe (1968)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9808,16 +10811,28 @@
       "expression": "Å gjøre noen til syndebukk",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Gi én person eller gruppe uforholdsmessig skyld for et problem.",
-      "critical_analysis": "Ikke all kritikk er syndebukktenkning; påstanden krever sammenligning med faktisk ansvar.",
+      "meaning": "Legge uberettiget skyld på en person, institusjon eller et forhold.",
+      "critical_analysis": "Å utpeke en syndebukk kan flytte oppmerksomheten fra sammensatte årsaker til én aktør. Samtidig må påstander om syndebukktenkning ikke brukes til å frita noen for dokumentert ansvar.",
       "cultural_hypothesis": "Vi kan forenkle komplekse årsaker ved å finne én skyldig.",
       "alternative": "Kartlegg flere årsaker og fordel ansvar etter dokumenterte handlinger.",
       "variants": [
         "gjøre noen til syndebukk",
-        "gjør noen til syndebukk"
+        "gjør noen til syndebukk",
+        "bli gjort til syndebukk",
+        "utpeke en syndebukk",
+        "gjort til syndebukk"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB viser til tysk Sündenbock og hebraisk bibelspråk knyttet til soningsritualet i 3 Mosebok 16.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – syndebukk",
+          "url": "https://naob.no/ordbok/syndebukk",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer overført bruk hos Camilla Collett (1861) og i Morgenbladet (1932) om Hoover og økonomisk elendighet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9931,17 +10946,28 @@
       "expression": "Å begrave stridsøksa",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Avslutte en konflikt eller inngå forsoning.",
-      "critical_analysis": "Å avslutte strid betyr ikke nødvendigvis at urett er reparert eller uenighet løst.",
+      "meaning": "Komme til fred eller forsoning etter konflikt.",
+      "critical_analysis": "Forsoning er mer enn å slutte å diskutere. En konflikt kan kreve reparasjon, ansvarliggjøring eller nye rammer før det er rimelig å legge den bort.",
       "cultural_hypothesis": "Vi bruker avvæpning som bilde på fred.",
       "alternative": "Avklar hva partene er enige om å avslutte og hvilke spørsmål som gjenstår.",
       "variants": [
         "begrave stridsøksa",
         "begrave stridsøksen",
-        "begraver stridsøksa"
+        "begraver stridsøksa",
+        "begravde stridsøksa",
+        "begravde stridsøksen"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB viser til engelsk bury the hatchet og forbinder bildet med fredsskikker blant nordamerikanske urfolk. Kilden gir ikke grunnlag for å tilskrive alle slike folk én felles skikk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – stridsøks",
+          "url": "https://naob.no/ordbok/strids%C3%B8ks",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer den engelske forbindelsen og norsk bruksbelegg hos Merete Lien (1998)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9949,15 +10975,27 @@
       "expression": "Å bære nag",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Holde fast ved bitterhet eller en opplevd krenkelse.",
-      "critical_analysis": "Vedvarende misnøye kan også uttrykke en uavklart skade, ikke bare manglende vilje til å tilgi.",
+      "meaning": "Holde fast ved bitterhet eller hat.",
+      "critical_analysis": "Å karakterisere en annens reaksjon som nag kan redusere betydningen av en reell krenkelse. Vedvarende kritikk og krav om oppreisning er ikke nødvendigvis det samme som bitterhet.",
       "cultural_hypothesis": "Vi beskriver konfliktminner som en byrde.",
       "alternative": "Undersøk om opplevelsen gjelder uoppgjort ansvar eller et behov for avstand.",
       "variants": [
-        "bære nag"
+        "bære nag",
+        "bærer nag",
+        "bar nag",
+        "bære nag til noen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nag",
+          "url": "https://naob.no/ordbok/nag",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Knut Hamsun i Markens grøde (1917) og hos Odd Klippenvåg (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
