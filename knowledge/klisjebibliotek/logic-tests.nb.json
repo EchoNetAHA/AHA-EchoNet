@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Redaksjonelle kontrollspørsmål om argumentasjon. Et frase-treff er ikke i seg selv en logisk feil. Rekonstruer argumentet i kontekst; skill gyldighet, sannhet, plausibilitet, normer og retorisk funksjon. Et paradoks kan være tilsynelatende og skal ikke automatisk merkes som selvmotsigelse.",
+  "types": {
+    "årsak": "Hvilken årsaksmekanisme er dokumentert, og hvilke alternative forklaringer eller tilbakekoblinger finnes?",
+    "eskalering": "Hvilke mellomledd må inntreffe, hvor sannsynlige er de, og hva kan stanse utviklingen?",
+    "bevisbyrde": "Hvilken positiv evidens støtter påstanden, og hvilken dokumentasjon ville svekke den?",
+    "generalisering": "Hvilke tilfeller omfattes, hva er utvalget, og finnes det relevante moteksempler?",
+    "usikkerhet": "Hva er kjent, ukjent eller sannsynlig, og når kan en foreløpig konklusjon oppdateres?",
+    "autoritet": "Hvilken kompetanse, kilde eller uavhengig dokumentasjon gir autoriteten relevans?",
+    "premiss": "Hva er premissene, og følger konklusjonen uten at den forutsettes på forhånd?",
+    "alternativer": "Er alternativene uttømmende, og er konsekvensene av hvert alternativ undersøkt?",
+    "begrepsskille": "Brukes begreper med samme betydning gjennom resonnementet, og hva må skilles fra hverandre?",
+    "norm og fakta": "Hvilke normative premisser trengs for å slutte fra faktiske forhold til hva som bør gjøres?",
+    "paradoks": "Hvilke påstander synes å stå i motsetning, og gjelder de samme mening, tidspunkt og nivå?"
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00451",
+      "test_type": "årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00452",
+      "test_type": "årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00453",
+      "test_type": "årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00454",
+      "test_type": "årsak",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00455",
+      "test_type": "eskalering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00456",
+      "test_type": "eskalering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00457",
+      "test_type": "eskalering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00458",
+      "test_type": "eskalering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00459",
+      "test_type": "bevisbyrde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00460",
+      "test_type": "bevisbyrde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00461",
+      "test_type": "bevisbyrde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00462",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00463",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00464",
+      "test_type": "bevisbyrde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00465",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00466",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00467",
+      "test_type": "usikkerhet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00468",
+      "test_type": "autoritet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00469",
+      "test_type": "autoritet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00470",
+      "test_type": "autoritet",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00471",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00472",
+      "test_type": "premiss",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00473",
+      "test_type": "premiss",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00474",
+      "test_type": "alternativer",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00475",
+      "test_type": "alternativer",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00476",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00477",
+      "test_type": "norm og fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00478",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00479",
+      "test_type": "norm og fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00480",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00481",
+      "test_type": "norm og fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00482",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00483",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00484",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00485",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00486",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00487",
+      "test_type": "norm og fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00488",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00489",
+      "test_type": "norm og fakta",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00490",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00491",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00492",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00493",
+      "test_type": "begrepsskille",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00494",
+      "test_type": "paradoks",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00495",
+      "test_type": "paradoks",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00496",
+      "test_type": "paradoks",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00497",
+      "test_type": "paradoks",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00498",
+      "test_type": "bevisbyrde",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00499",
+      "test_type": "generalisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00500",
+      "test_type": "alternativer",
+      "status": "utkast"
+    }
+  ]
+}

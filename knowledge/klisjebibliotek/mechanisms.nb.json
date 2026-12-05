@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "language": "nb",
+  "interpretation": "Mulige kontekstuelle funksjoner, ikke en vurdering av personens motiv eller karakter. Et treff er ikke bevis på manipulasjon.",
+  "types": {
+    "bagatellisering": "Kan tone ned en opplevelse eller et problem uten å undersøke alvoret. Beroligelse kan også være legitim.",
+    "ansvarsfraskrivelse": "Kan flytte oppmerksomheten fra ansvar til hensikt, instruks eller begrensninger. Reelle begrensninger kan være relevante.",
+    "personangrep": "Kan gjøre personens egenskaper til tema fremfor saken. Personlig atferd kan være relevant når den er konkret begrunnet.",
+    "individualisering": "Kan legge ansvar på individet uten å undersøke strukturelle begrensninger. Individuell handlefrihet kan også være reell.",
+    "diskusjonslukking": "Kan avslutte undersøkelse før saken er avklart. Å avslutte en samtale kan også være legitimt.",
+    "epistemisk avgrensning": "Kan gjøre skillet mellom personlig erfaring og etterprøvbar påstand uklart. Subjektiv erfaring har egen verdi.",
+    "falsk konsensus": "Kan fremstille en antatt enighet som etablert uten dokumentasjon.",
+    "autoritetsmarkering": "Kan erstatte begrunnelse med status, regler, selvsikkerhet eller påstått åpenbarhet. Relevant autoritet kan ha bevisverdi.",
+    "implisitt påstand": "Kan presentere et udokumentert premiss indirekte. Oppriktige spørsmål er ikke i seg selv problematiske.",
+    "motivtilskrivning": "Kan tillegge noen et motiv uten tilstrekkelig grunnlag.",
+    "ansvarstilsløring": "Kan skjule hvem som handler, bestemmer eller bærer konsekvensene. Ansvar kan også faktisk være uavklart.",
+    "symbolsk handling": "Kan signalisere vilje eller bekymring uten å vise faktisk oppfølging. Erklæringer kan være legitime første steg.",
+    "normpress": "Kan begrunne atferd med sosial forventning i stedet for normens formål. Normer kan også ivareta legitime behov.",
+    "selvbekreftelse": "Kan behandle motstand eller ubehag som støtte for en påstand uten uavhengig grunnlag.",
+    "latterliggjøring": "Kan avvise et standpunkt gjennom forakt eller humor i stedet for begrunnelse.",
+    "ansvarsavgrensning": "Kan trekke et relevant skille mellom budskap, formidler og ansvar, men kan også overse formidlerens rolle."
+  },
+  "mappings": [
+    {
+      "entry_id": "kl-00201",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00202",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00203",
+      "possible_function": "personangrep",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00204",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00205",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00206",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00207",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00208",
+      "possible_function": "individualisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00209",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00210",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00211",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00212",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00213",
+      "possible_function": "epistemisk avgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00214",
+      "possible_function": "falsk konsensus",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00215",
+      "possible_function": "autoritetsmarkering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00216",
+      "possible_function": "implisitt påstand",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00217",
+      "possible_function": "motivtilskrivning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00218",
+      "possible_function": "personangrep",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00219",
+      "possible_function": "autoritetsmarkering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00220",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00221",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00222",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00223",
+      "possible_function": "ansvarstilsløring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00224",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00225",
+      "possible_function": "symbolsk handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00226",
+      "possible_function": "symbolsk handling",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00227",
+      "possible_function": "autoritetsmarkering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00228",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00229",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00230",
+      "possible_function": "autoritetsmarkering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00231",
+      "possible_function": "normpress",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00232",
+      "possible_function": "normpress",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00233",
+      "possible_function": "normpress",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00234",
+      "possible_function": "falsk konsensus",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00235",
+      "possible_function": "normpress",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00236",
+      "possible_function": "ansvarsfraskrivelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00237",
+      "possible_function": "autoritetsmarkering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00238",
+      "possible_function": "selvbekreftelse",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00239",
+      "possible_function": "latterliggjøring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00240",
+      "possible_function": "latterliggjøring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00241",
+      "possible_function": "latterliggjøring",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00242",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00243",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00244",
+      "possible_function": "motivtilskrivning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00245",
+      "possible_function": "ansvarsavgrensning",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00246",
+      "possible_function": "bagatellisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00247",
+      "possible_function": "diskusjonslukking",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00248",
+      "possible_function": "individualisering",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00249",
+      "possible_function": "falsk konsensus",
+      "status": "utkast"
+    },
+    {
+      "entry_id": "kl-00250",
+      "possible_function": "ansvarstilsløring",
+      "status": "utkast"
+    }
+  ]
+}
