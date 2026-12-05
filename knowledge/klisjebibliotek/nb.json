@@ -14771,13 +14771,24 @@
       "expression": "Moder jord",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Jorden fremstilles som omsorgsgivende mor.",
-      "critical_analysis": "Naturprosesser er ikke nødvendigvis omsorgsfulle.",
+      "meaning": "Jorden personifiseres som opphav til og livsgrunnlag for levende vesener.",
+      "critical_analysis": "Personifikasjonen kan uttrykke tilhørighet og omsorg, men naturen har ikke nødvendigvis menneskelige hensikter. Skill symbolsk betydning fra biologiske og geologiske prosesser.",
       "cultural_hypothesis": "Vi personifiserer planeten.",
       "alternative": "Beskriv økologisk avhengighet uten å anta hensikt.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "moderjord"
+      ],
+      "origin": "NAOB viser til latin terra mater; første norske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "NAOB – jord",
+          "url": "https://naob.no/ordbok/jord",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer personifikasjonen, latinsk språklig bakgrunn og litterært belegg hos Bertrand Besigye (2004)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14799,13 +14810,25 @@
       "expression": "Naturens luner",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Naturhendelser beskrives som skiftende humør.",
-      "critical_analysis": "Variasjon utelukker ikke forklarlige mekanismer.",
+      "meaning": "Uforutsigbare hendelser eller skiftende forhold i naturen.",
+      "critical_analysis": "Å gi naturen humør kan gjøre hendelser lettere å beskrive, men kan også skjule målbare årsaker, menneskelig påvirkning og muligheten for forebygging.",
       "cultural_hypothesis": "Vi personifiserer usikkerhet.",
       "alternative": "Undersøk prosesser og prognosebegrensninger.",
-      "variants": [],
+      "variants": [
+        "værets luner",
+        "naturens lune"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – lune",
+          "url": "https://naob.no/ordbok/luner",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk registrert under overført betydning. Beslektet belegg om isens luner hos Carl Emil Vogt (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14843,13 +14866,24 @@
       "expression": "Den sterkeste overlever",
       "category": "samfunn",
       "assessment": "misvisende",
-      "meaning": "Overlevelse knyttes til styrke.",
-      "critical_analysis": "Biologisk tilpasning handler ikke bare om fysisk styrke og begrunner ikke moralske rettigheter.",
+      "meaning": "Overlevelse fremstilles som konkurranse der de sterkeste vinner; biologisk naturlig utvalg handler mer presist om relativ reproduktiv suksess under bestemte forhold.",
+      "critical_analysis": "Fysisk styrke er ikke det samme som biologisk tilpasning. Samarbeid, miljø og reproduksjon kan være avgjørende. En beskrivelse av naturlig utvalg gir heller ikke i seg selv en etisk begrunnelse for sosial ulikhet.",
       "cultural_hypothesis": "Vi overfører konkurransebilder til samfunn.",
       "alternative": "Skill biologisk mekanisme fra norm.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "survival of the fittest"
+      ],
+      "origin": "Beslektet engelsk formulering survival of the fittest er dokumentert i Darwins femte utgave av On the Origin of Species (1869). Norsk formulering og første bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Charles Darwin – On the Origin of Species, 5. utgave (1869)",
+          "url": "https://darwin-online.org.uk/content/contentblock?basepage=1&hitpage=520&itemID=F387&viewtype=text",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten dokumenterer den engelske formuleringen i sammenheng med naturlig utvalg, ikke den norske oversettelsen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15001,16 +15035,26 @@
       "expression": "Et grønt skifte",
       "category": "politikk",
       "assessment": "upresist",
-      "meaning": "Omstilling mot mindre miljøbelastning.",
-      "critical_analysis": "Et grønt navn dokumenterer ikke miljøgevinst.",
+      "meaning": "Omstilling av samfunnet i retning av mindre klima- og miljøbelastning.",
+      "critical_analysis": "Et politisk mål er ikke et dokumentert resultat. Angi hvilke utslipp, naturinngrep og ressursstrømmer som faktisk endres, og hvem som bærer kostnadene.",
       "cultural_hypothesis": "Vi gir omstilling identitet gjennom farge.",
       "alternative": "Oppgi belastning, reduksjon og utgangspunkt.",
       "variants": [
         "Det grønne skiftet",
-        "Grønt skifte"
+        "Grønt skifte",
+        "grønt skifte i økonomien"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2020: 2 – Fremtidige kompetansebehov III",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2020-2/id2689744/?ch=7",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Utredningen definerer uttrykket i sin egen sammenheng som overgang til et lavutslippssamfunn og påpeker at begrepet ikke har én presis definisjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15018,13 +15062,24 @@
       "expression": "Grønn vekst",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Økonomisk vekst med redusert miljøbelastning.",
-      "critical_analysis": "Absolutt og relativ belastning må skilles.",
+      "meaning": "Økonomisk vekst kombinert med mål om redusert negativ miljøpåvirkning og mer effektiv ressursbruk.",
+      "critical_analysis": "Skill mellom relativ frikobling, der belastningen per produsert enhet synker, og absolutt frikobling, der samlet belastning synker. Vekstbetegnelsen alene dokumenterer ingen av delene.",
       "cultural_hypothesis": "Vi søker å forene økonomiske og økologiske mål.",
       "alternative": "Mål produksjon og samlet miljøpåvirkning.",
-      "variants": [],
+      "variants": [
+        "green growth"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "OECD – Green growth in Southeast Asia: Trends and commitments",
+          "url": "https://www.oecd.org/en/publications/towards-greener-and-more-inclusive-societies-in-southeast-asia_294ce081-en/full-report/component-7.html",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "OECD beskriver ulike definisjoner av green growth med frikobling som fellestrekk. Engelsk faglig kontekst, ikke datert norsk førstebelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15074,13 +15129,24 @@
       "expression": "Miljøvennlig",
       "category": "medier",
       "assessment": "upresist",
-      "meaning": "Et produkt omtales som gunstig for miljøet.",
-      "critical_analysis": "Ulike belastninger og sammenligninger kan skjules.",
+      "meaning": "Som belaster miljøet lite eller i mindre grad enn relevante alternativer, avhengig av sammenhengen.",
+      "critical_analysis": "En generell positiv merkelapp kan skjule avveininger mellom klima, naturmangfold, giftstoffer og ressursbruk. Angi sammenligningsgrunnlag og den konkrete egenskapen påstanden gjelder.",
       "cultural_hypothesis": "Vi gir miljøhensyn positive merkelapper.",
       "alternative": "Angi indikator og sammenligningsgrunnlag.",
-      "variants": [],
+      "variants": [
+        "miljøvennlige"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – miljøvennlig",
+          "url": "https://naob.no/ordbok/milj%C3%B8vennlig",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer ordet og bruk om blant annet boligmiljø. Kritisk analyse er redaksjonell, ikke et sitat fra ordboka."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15102,15 +15168,26 @@
       "expression": "Grønnvasking",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Miljøpåstander kritiseres som misvisende.",
-      "critical_analysis": "En miljøpåstand er ikke automatisk misvisende fordi produktet også har negative egenskaper.",
+      "meaning": "Misvisende framstilling av et produkts eller en virksomhets miljøegenskaper.",
+      "critical_analysis": "Begrepet betegner et reelt problem, men er ikke bevis på at en bestemt påstand er villedende. Sammenlign markedsføringen med etterprøvbare resultater, avgrensninger og vesentlige utelatelser.",
       "cultural_hypothesis": "Vi reagerer på avstand mellom ord og praksis.",
       "alternative": "Sammenlign påstanden med dokumentasjonen.",
       "variants": [
-        "Greenwashing"
+        "Greenwashing",
+        "grønnvaske",
+        "grønnvasket"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – grønnvasking",
+          "url": "https://snl.no/gr%C3%B8nnvasking",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fagartikkel beskriver misvisende miljømarkedsføring og norske eksempler. Første bruk av ordet ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15118,15 +15195,26 @@
       "expression": "Klimaavtrykk",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Klimapåvirkning uttrykkes som avtrykk.",
-      "critical_analysis": "Beregningen avhenger av metode og systemgrense.",
+      "meaning": "En handlings, vares eller virksomhets belastning på klimaet, ofte uttrykt som klimagassutslipp.",
+      "critical_analysis": "Et avtrykk er en beregnet størrelse med valgte systemgrenser. Sammenlign beregningsmetoder, utslippskilder, tidshorisont og hva som utelates.",
       "cultural_hypothesis": "Vi gir usynlige utslipp fysisk form.",
       "alternative": "Angi utslipp, livsløpsgrense og usikkerhet.",
       "variants": [
-        "Klimafotavtrykk"
+        "Klimafotavtrykk",
+        "klimaavtrykket",
+        "klimafotavtrykket"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – klimaavtrykk",
+          "url": "https://naob.no/ordbok/klimaavtrykk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer klimaavtrykk og klimafotavtrykk, med belegg i Avisa Nordland 24.05.2008 og Nationen 13.02.2017."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15220,15 +15308,26 @@
       "expression": "Fra vugge til grav",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Vurdere produktets livsløp fra produksjon til avhending.",
-      "critical_analysis": "Resultatet avhenger av grenser, data og antakelser.",
+      "meaning": "Hele livsløpet; i miljøanalyse fra råvareuttak og produksjon til bruk og avhending.",
+      "critical_analysis": "Livsløpsperspektivet er et nyttig faglig verktøy, ikke i seg selv en klisjé. Resultatene avhenger av systemgrenser, datakvalitet, funksjonell enhet og hvordan gjenbruk og gjenvinning regnes inn.",
       "cultural_hypothesis": "Vi beskriver produktlevetid gjennom menneskeliv.",
       "alternative": "Oppgi faser og miljøvirkninger.",
       "variants": [
-        "Cradle to grave"
+        "Cradle to grave",
+        "fra vuggen til graven",
+        "fra vugge-til-grav"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2002: 19 – Avfallsforebygging",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2002-19/id145734/?ch=4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Figur 3.1 dokumenterer norsk miljøfaglig bruk om produkters livsløp i 2002; ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15340,13 +15439,24 @@
       "expression": "Føre var-prinsippet",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Usikkerhet om alvorlig skade kan begrunne forebygging.",
-      "critical_analysis": "Prinsippet krever vurdering av risiko og forholdsmessighet, ikke forbud mot all usikkerhet.",
+      "meaning": "Miljørettslig prinsipp om å ta hensyn til risiko for skade når kunnskapen er utilstrekkelig.",
+      "critical_analysis": "Prinsippet er ikke det samme som et krav om null risiko. I norsk naturforvaltning må kunnskapsgrunnlag, skadens alvor og risiko vurderes konkret. En generell henvisning erstatter ikke begrunnelsen.",
       "cultural_hypothesis": "Vi søker vern ved ufullstendig kunnskap.",
       "alternative": "Beskriv skade, usikkerhet og tiltak.",
-      "variants": [],
+      "variants": [
+        "føre-var-prinsippet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ot.prp. nr. 52 (2008–2009) – Naturmangfoldloven, merknader til § 9",
+          "url": "https://www.regjeringen.no/no/dokumenter/otprp-nr-52-2008-2009-/id552112/?ch=21",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Lovforarbeidet skiller håndtering av mangelfull kunnskap fra risiko for alvorlig eller irreversibel skade."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15354,15 +15464,26 @@
       "expression": "Forurenser betaler",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Kostnader ved forurensning bør bæres av den ansvarlige.",
-      "critical_analysis": "Kostnad kan overføres til andre; ansvar og måling må avklares.",
+      "meaning": "Prinsipp om at den ansvarlige for forurensning skal bære kostnadene ved å begrense eller rette opp miljøskaden.",
+      "critical_analysis": "Skillet mellom formell betalingsplikt og faktisk økonomisk byrde er viktig: kostnader kan overføres til kunder, arbeidstakere eller andre. Betaling gir heller ikke automatisk tillatelse til å skade miljøet.",
       "cultural_hypothesis": "Vi knytter miljøansvar til insentiver.",
       "alternative": "Angi kilde, ansvar og faktisk kostnadsfordeling.",
       "variants": [
-        "Forurenseren betaler"
+        "Forurenseren betaler",
+        "forurenser skal betale",
+        "forurenser betaler-prinsippet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 16 (2019–2020) – Nye mål i kulturmiljøpolitikken",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-16-20192020/id2697781/?ch=4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Meldingen omtaler prinsippet som innarbeidet i miljøforvaltningen og knytter ansvar til kostnader ved å redusere skade."
+        }
+      ],
       "status": "utkast"
     },
     {
