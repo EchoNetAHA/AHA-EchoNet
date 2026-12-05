@@ -9385,14 +9385,24 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Sterke følelser kan påvirke vurderingen av en person.",
-      "critical_analysis": "Forelskelse innebærer ikke nødvendigvis svekket dømmekraft; følelser kan også gi relevant innsikt.",
+      "critical_analysis": "Sterke følelser kan påvirke vurderingen, men forelskelse innebærer ikke automatisk manglende dømmekraft. Metaforen bør heller ikke forveksle synsevne med vurderingsevne.",
       "cultural_hypothesis": "Vi fremstiller kjærlighet som en kraft som endrer synet.",
       "alternative": "Vurder både følelsene og konkrete erfaringer med forholdet.",
       "variants": [
-        "Kjærligheten gjør blind"
+        "Kjærligheten gjør blind",
+        "kjærlighet er blind"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB antyder en forbindelse til Platon, men opphavet er ikke sikkert fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kjærlighet",
+          "url": "https://naob.no/ordbok/kj%C3%A6rlighet",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordtaket er belagt hos Fredrik Viller i Gamle Friks diamant (1911). NAOB oppgir Platon som mulig, ikke sikkert, opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9400,13 +9410,24 @@
       "expression": "Kjærlighet ved første blikk",
       "category": "munnhell",
       "assessment": "kontekstavhengig",
-      "meaning": "Sterk tiltrekning eller opplevelse av forbindelse ved første møte.",
-      "critical_analysis": "Et førsteinntrykk gir begrenset kunnskap om varig samspill og tillit.",
+      "meaning": "Umiddelbart oppstått varm følelse, også brukt om andre ting enn romantisk tiltrekning.",
+      "critical_analysis": "Et sterkt førsteinntrykk er ikke dokumentasjon på varig kjærlighet, kompatibilitet eller gjensidighet.",
       "cultural_hypothesis": "Vi forteller om kjærlighet som en plutselig oppdagelse.",
       "alternative": "Skill umiddelbar tiltrekning fra kjennskap som utvikles over tid.",
-      "variants": [],
+      "variants": [
+        "kjærlighet ved første øyekast"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kjærlighet",
+          "url": "https://naob.no/ordbok/kj%C3%A6rlighet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer både romantisk og overført bruk. Belegg hos Haakon B. Nielson (1968)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9428,15 +9449,27 @@
       "expression": "Å finne sin bedre halvdel",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Finne en partner som oppleves som utfyllende.",
-      "critical_analysis": "Et menneskes verdi eller helhet avhenger ikke av å ha en partner.",
+      "meaning": "Spøkefull betegnelse på ektefelle eller partner.",
+      "critical_analysis": "Forestillingen om to halvdeler kan uttrykke nærhet, men også antyde at et menneske er ufullstendig uten partner.",
       "cultural_hypothesis": "Vi kan forstå parforhold som en sammensmelting av to ufullstendige deler.",
       "alternative": "Beskriv hvordan partnerne utfyller hverandre uten å nedvurdere selvstendighet.",
       "variants": [
-        "finne sin bedre halvdel"
+        "finne sin bedre halvdel",
+        "min bedre halvdel",
+        "sin bedre halvdel",
+        "din bedre halvdel"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – halvdel",
+          "url": "https://naob.no/ordbok/halvdel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til engelsk better half og dokumenterer norsk bruk hos Solvejg Eriksen (1945)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9591,16 +9624,27 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Påføre noen sterk følelsesmessig sorg.",
-      "critical_analysis": "Sorg etter et brudd betyr ikke automatisk at den som avslutter forholdet har gjort noe galt.",
+      "critical_analysis": "Metaforen uttrykker sterk sorg, men fastslår ikke årsak, skyld eller den andres hensikt.",
       "cultural_hypothesis": "Vi beskriver følelsesmessig tap som fysisk skade.",
       "alternative": "Beskriv tapet og skill følelsesmessige konsekvenser fra ansvar.",
       "variants": [
         "knuse noens hjerte",
         "knuser noens hjerte",
-        "knuste noens hjerte"
+        "knuste noens hjerte",
+        "knuse hjertet hennes",
+        "knuse hjertet hans"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruksbelegg hos Tina Åmodt, Den andre moren (2023), om sorg knyttet til et familieforhold."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9624,16 +9668,26 @@
       "expression": "Å ha et hjerte av gull",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Beskrive en person som særlig omsorgsfull eller generøs.",
-      "critical_analysis": "En positiv karakterbeskrivelse erstatter ikke vurdering av konkrete handlinger.",
+      "meaning": "Være svært godhjertet.",
+      "critical_analysis": "En positiv merkelapp kan anerkjenne omsorg, men bør ikke brukes som krav om grenseløs selvoppofrelse.",
       "cultural_hypothesis": "Vi uttrykker moralsk verdi gjennom edelt metall.",
       "alternative": "Beskriv konkrete handlinger som viser omsorg.",
       "variants": [
         "ha et hjerte av gull",
-        "har et hjerte av gull"
+        "har et hjerte av gull",
+        "hadde et hjerte av gull"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ha et hjerte av gull",
+          "url": "https://ordbokene.no/bm/102486",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka dokumenterer uttrykket om vennlighet. Kilden gir ikke første bruksår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9642,14 +9696,26 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Beskrive noen som følelseskald eller lite medfølende.",
-      "critical_analysis": "Følelsesuttrykk, grenser og omsorgsevne er ikke det samme.",
+      "critical_analysis": "Å beskrive noen som følelsesløs ut fra enkelte handlinger kan skjule situasjon, grenser og ulike måter å vise omsorg på.",
       "cultural_hypothesis": "Vi bruker materialers hardhet som bilde på følelsesmessig avstand.",
       "alternative": "Beskriv handlingen eller responsen uten å dømme hele personen.",
       "variants": [
-        "ha et hjerte av stein"
+        "ha et hjerte av stein",
+        "har et hjerte av stein",
+        "hadde et hjerte av stein",
+        "ha et hjerte av sten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket er oppført under betydningen følelsesliv og medfølelse. Ingen datert attestasjon for selve uttrykket i denne delen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9673,15 +9739,26 @@
       "expression": "Å åpne sitt hjerte",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Dele personlige følelser eller vise tillit.",
-      "critical_analysis": "Å dele mye er ikke alltid nødvendig for å ha en nær relasjon.",
+      "meaning": "Betro seg eller åpne seg følelsesmessig; også ta imot noen med varme.",
+      "critical_analysis": "Åpenhet kan fremme nærhet, men er ikke en plikt. Hvem man betror seg til og hvor trygt det er, har betydning.",
       "cultural_hypothesis": "Vi framstiller fortrolighet som tilgang til et indre rom.",
       "alternative": "Del det man ønsker og har grunn til å føle seg trygg på å dele.",
       "variants": [
-        "åpne sitt hjerte"
+        "åpne sitt hjerte",
+        "åpne hjertet sitt",
+        "åpner sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Overført bruk om mottakelse av Beethoven er dokumentert hos Amalie Christie (1948)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9689,31 +9766,54 @@
       "expression": "Å lette sitt hjerte",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Fortelle om følelser eller bekymringer som oppleves belastende.",
-      "critical_analysis": "Å fortelle kan hjelpe, men løser ikke nødvendigvis situasjonen som skaper belastningen.",
+      "meaning": "Betro seg til noen for å lette en følelsesmessig belastning.",
+      "critical_analysis": "Å fortelle kan gi lettelse, men det er ikke sikkert at problemet løses. Mottakeren bør også ha rom for samtalen.",
       "cultural_hypothesis": "Vi beskriver følelsesmessig belastning som vekt.",
       "alternative": "Sett ord på bekymringen og vurder hvilken støtte eller handling som trengs.",
       "variants": [
-        "lette sitt hjerte"
+        "lette sitt hjerte",
+        "lette hjertet sitt",
+        "letter sitt hjerte",
+        "lettet sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lette",
+          "url": "https://naob.no/ordbok/lette_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører uttrykket som eksempel på det å betro seg. Ingen datering av akkurat denne formuleringen."
+        }
+      ],
       "status": "utkast"
     },
     {
       "id": "kl-00622",
-      "expression": "Å ta noe til hjertet",
+      "expression": "Å ta noen eller noe til sitt hjerte",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "La en erfaring eller kommentar påvirke en følelsesmessig.",
-      "critical_analysis": "En sterk reaksjon viser ikke alene at kommentaren er riktig eller urimelig.",
+      "meaning": "Ta imot noen eller noe med hengivenhet; bli glad i det.",
+      "critical_analysis": "Skill mellom å ta noen til sitt hjerte, å legge seg noe på hjertet og å ta seg nær av kritikk. Disse uttrykkene beskriver ulike reaksjoner.",
       "cultural_hypothesis": "Vi plasserer følelsesmessig betydning i hjertet.",
-      "alternative": "Skill opplevelsen av kommentaren fra vurderingen av innholdet.",
+      "alternative": "Beskriv hva eller hvem man har fått varme følelser for; bruk ta seg nær av om kritikk.",
       "variants": [
-        "ta noe til hjertet"
+        "ta noe til hjertet",
+        "ta til sitt hjerte",
+        "ta noen til sitt hjerte"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjerte",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer ta til sitt hjerte om å ta noe eller noen kjært imot, med belegg i Turistforeningens årbok (1950) og Rogalands Avis (1976)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9821,17 +9921,29 @@
       "expression": "Å være på bølgelengde",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Oppleve at kommunikasjon eller forståelse fungerer godt.",
-      "critical_analysis": "Enighet i én situasjon betyr ikke nødvendigvis sammenfallende behov eller verdier.",
+      "meaning": "Kommunisere godt med noen eller ha en felles forståelse.",
+      "critical_analysis": "God kommunikasjon trenger ikke innebære enighet. I politisk språk kan metaforen skjule reelle interessekonflikter.",
       "cultural_hypothesis": "Vi bruker signalbilder om gjensidig forståelse.",
       "alternative": "Beskriv hva personene faktisk forstår eller deler.",
       "variants": [
         "være på bølgelengde",
         "er på bølgelengde",
-        "var på bølgelengde"
+        "var på bølgelengde",
+        "komme på bølgelengde",
+        "bringe på bølgelengde",
+        "være på bølgelengde med"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bølgelengde",
+          "url": "https://naob.no/ordbok/b%C3%B8lgelengde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til VG 7. mars 1946 om Stortinget og folket, samt Liv Køltzow (1988)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9868,14 +9980,25 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha tillit uten nærmere kontroll eller forbehold.",
-      "critical_analysis": "Tillit kan være rimelig, men behovet for kontroll avhenger av ansvar og risiko.",
+      "critical_analysis": "Tillit uten etterprøving kan være risikabelt i enkelte situasjoner, men tillit er ikke i seg selv irrasjonell. Synsevne må ikke likestilles med dømmekraft.",
       "cultural_hypothesis": "Vi fremstiller ukritisk tillit som fravær av syn.",
       "alternative": "Tilpass tillit og verifisering til situasjonen.",
       "variants": [
-        "stole blindt på noen"
+        "stole blindt på noen",
+        "stoler blindt på noen",
+        "stolte blindt på noen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blind",
+          "url": "https://naob.no/ordbok/blind",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB gir et belegg for stole blindt hos Gunnar Heiberg, uten datering i oppslaget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9926,14 +10049,25 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve sterk misunnelse.",
-      "critical_analysis": "Misunnelse kan ikke fastslås sikkert ut fra en persons uttrykk eller uenighet alene.",
+      "critical_analysis": "Å tilskrive andre misunnelse er en fortolkning, ikke et bevis på motiv. Kritikk kan ha saklige årsaker.",
       "cultural_hypothesis": "Vi bruker fargebilder om sterke følelser.",
       "alternative": "Skill personens egen beskrivelse fra antakelser om motiv.",
       "variants": [
-        "være grønn av misunnelse"
+        "være grønn av misunnelse",
+        "bli grønn av misunnelse",
+        "er grønn av misunnelse"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – grønn",
+          "url": "https://naob.no/ordbok/gr%C3%B8nn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket som en forsterkning av misunnelse, blant annet hos Ketil Bjørnstad (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9975,17 +10109,29 @@
       "expression": "Å miste ansikt",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Oppleve tap av sosial anseelse eller prestisje.",
-      "critical_analysis": "Andres oppfatning er ikke identisk med personlig verdi eller saklig riktighet.",
+      "meaning": "Miste sosial verdighet eller prestisje.",
+      "critical_analysis": "Prestisjetap er ikke det samme som tap av menneskeverd. Hensynet til anseelse kan gjøre det vanskelig å innrømme feil eller rette opp en beslutning.",
       "cultural_hypothesis": "Vi fremstiller anseelse som en synlig del av identiteten.",
       "alternative": "Skill omdømme, ansvar og faktisk menneskeverd.",
       "variants": [
         "miste ansikt",
         "mister ansikt",
-        "mistet ansikt"
+        "mistet ansikt",
+        "tape ansikt",
+        "taper ansikt",
+        "tapte ansikt"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB fører uttrykket tilbake til kinesisk via engelsk lose face. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ansikt",
+          "url": "https://naob.no/ordbok/ansikt",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer miste/tape ansikt og den språkhistoriske forbindelsen til engelsk og kinesisk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10041,15 +10187,27 @@
       "expression": "Å holde maska",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Skjule synlige følelsesreaksjoner eller bevare et rolig ytre.",
-      "critical_analysis": "Følelsesmessig tilbakeholdenhet kan være hensiktsmessig eller belastende avhengig av sammenhengen.",
+      "meaning": "Unngå å vise andre hva man føler eller tenker.",
+      "critical_analysis": "Et kontrollert ansiktsuttrykk forteller ikke nødvendigvis om skjulte motiver. Det kan også være selvbeskyttelse eller profesjonell tilbakeholdenhet.",
       "cultural_hypothesis": "Vi ser ansiktet som et sted der det indre kan skjules.",
       "alternative": "Vurder om situasjonen krever tilbakeholdenhet eller rom for å uttrykke følelser.",
       "variants": [
-        "holde maska"
+        "holde maska",
+        "holde masken",
+        "holder maska",
+        "holdt maska"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – maske",
+          "url": "https://ordbokene.no/bm/37222",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bokmålsordboka registrerer holde maska under ansiktsuttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10057,17 +10215,27 @@
       "expression": "Å bite tennene sammen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Holde ut ubehag eller vanskeligheter.",
-      "critical_analysis": "Utholdenhet er ikke alltid klokt; det kan være nødvendig å endre situasjonen eller be om hjelp.",
+      "meaning": "Gjennomføre eller forberede seg på en krevende handling man helst ville unngå.",
+      "critical_analysis": "Utholdenhet kan være verdifull, men uttrykket kan også legitimere unødvendige belastninger. Vurder om hindringen kan fjernes i stedet.",
       "cultural_hypothesis": "Vi uttrykker mestring gjennom kroppslig kontroll.",
       "alternative": "Vurder hva som kan utholdes, endres eller avlastes.",
       "variants": [
         "bite tennene sammen",
         "biter tennene sammen",
-        "bet tennene sammen"
+        "bet tennene sammen",
+        "bitt tennene sammen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tann",
+          "url": "https://naob.no/ordbok/tann",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer både fysisk og overført bruk, med belegg hos Torgrim Eggen (2010) og Tor Åge Bringsværd (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10107,15 +10275,27 @@
       "expression": "Å ha en klump i halsen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve en kroppslig fornemmelse knyttet til sterke følelser.",
-      "critical_analysis": "Fornemmelsen sier ikke entydig hvilken følelse eller årsak som ligger bak.",
+      "meaning": "Kjenne trykk eller stramming i halsen ved sterk følelsesmessig berøring.",
+      "critical_analysis": "Metaforen uttrykker en kroppslig opplevelse, men sier ikke alene hvilken følelse som ligger bak.",
       "cultural_hypothesis": "Vi gir kroppslige erfaringer språklig form.",
       "alternative": "Beskriv opplevelsen og den aktuelle sammenhengen.",
       "variants": [
-        "ha en klump i halsen"
+        "ha en klump i halsen",
+        "få en klump i halsen",
+        "fikk en klump i halsen",
+        "klump i halsen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – klump",
+          "url": "https://naob.no/ordbok/klump",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser til Roald Amundsen mfl., Gjennem luften til 88° nord (1925)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10123,16 +10303,27 @@
       "expression": "Å ha sommerfugler i magen",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve spenning eller nervøs forventning.",
-      "critical_analysis": "Kroppslig aktivering kan være knyttet til både glede, frykt og usikkerhet.",
+      "meaning": "Kjenne kribling i magen som følge av spenning eller nervøsitet.",
+      "critical_analysis": "Fornemmelsen kan følge både begeistring og uro. Den viser ikke alene at et valg er riktig eller galt.",
       "cultural_hypothesis": "Vi bruker lette bevegelser som bilde på forventning.",
       "alternative": "Beskriv hva man forventer og hvordan det oppleves.",
       "variants": [
         "ha sommerfugler i magen",
-        "har sommerfugler i magen"
+        "har sommerfugler i magen",
+        "få sommerfugler i magen",
+        "fikk sommerfugler i magen"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB angir engelsk get butterflies in one's stomach som språklig forbilde. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sommerfugl",
+          "url": "https://naob.no/ordbok/sommerfugl",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer få/ha og et avisbelegg fra Christianssands Tidende (1969)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10141,14 +10332,26 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve lettelse når en bekymring avtar.",
-      "critical_analysis": "Lettelse kan oppstå før problemet er løst og er ikke bevis på at faren er borte.",
+      "critical_analysis": "Lettelse viser at en belastning oppleves som redusert, ikke nødvendigvis at alle årsaker eller konsekvenser er avklart.",
       "cultural_hypothesis": "Vi beskriver bekymring som fysisk tyngde.",
       "alternative": "Skill den opplevde lettelsen fra det som faktisk har endret seg.",
       "variants": [
-        "få en stein fra hjertet"
+        "få en stein fra hjertet",
+        "falle en stein fra hjertet",
+        "det falt en stein fra hjertet",
+        "fikk en stein fra hjertet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – falle en stein fra noens hjerte",
+          "url": "https://ordbokene.no/bm/130346",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer den beslektede falle-konstruksjonen om befrielse fra en belastning."
+        }
+      ],
       "status": "utkast"
     },
     {
