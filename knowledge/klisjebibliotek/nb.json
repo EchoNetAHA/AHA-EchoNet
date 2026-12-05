@@ -12041,13 +12041,24 @@
       "expression": "Makt korrumperer",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Makt kan gi mulighet til misbruk.",
-      "critical_analysis": "Maktmisbruk er ikke uunngåelig; kontroll, normer og institusjoner påvirker risikoen.",
+      "meaning": "Makt kan øke risikoen for moralsk eller institusjonell korrupsjon.",
+      "critical_analysis": "Kortformen utelater forbeholdet om tendens i originalen. Maktmisbruk bør undersøkes i lys av kontrollmekanismer, insentiver og faktisk atferd, ikke utledes automatisk av en posisjon.",
       "cultural_hypothesis": "Vi forbinder ubegrenset handlingsrom med moralsk fare.",
       "alternative": "Undersøk konkrete maktmidler og kontrollmekanismer.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "makt har en tendens til å korrumpere"
+      ],
+      "origin": "Kortform av et utsagn dokumentert i Lord Actons brevveksling med Mandell Creighton (1887).",
+      "sources": [
+        {
+          "title": "Acton–Creighton Correspondence (1887) – Online Library of Liberty",
+          "url": "https://dev.oll.libertyfund.org/titles/acton-acton-creighton-correspondence",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Brevvekslingen dokumenterer Actons formulering om maktens korrumperende tendens og absolutt makt. Første norske bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12055,13 +12066,24 @@
       "expression": "Absolutt makt korrumperer absolutt",
       "category": "samfunn",
       "assessment": "misvisende",
-      "meaning": "Ubegrenset makt framstilles som sikker kilde til korrupsjon.",
-      "critical_analysis": "Et kategorisk utsagn om alle makthavere krever mer enn historiske eksempler; risikoen kan likevel være alvorlig.",
+      "meaning": "Ubegrenset makt fremstilles som særlig utsatt for korrupsjon.",
+      "critical_analysis": "Et historisk utsagn om makt og moralsk ansvar, ikke en dokumentert universell naturlov. Undersøk hvordan makt konsentreres og hvilke reelle motmakter som finnes.",
       "cultural_hypothesis": "Vi advarer mot maktkonsentrasjon gjennom absolutte formuleringer.",
       "alternative": "Undersøk hvordan manglende motmakt øker risikoen for misbruk.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "absolutt makt korrumperer fullstendig"
+      ],
+      "origin": "Lord Actons brevveksling med Mandell Creighton (1887). Norsk oversettelseshistorie er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Acton–Creighton Correspondence (1887) – Online Library of Liberty",
+          "url": "https://dev.oll.libertyfund.org/titles/acton-acton-creighton-correspondence",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Brevvekslingen dokumenterer Actons formulering om maktens korrumperende tendens og absolutt makt. Første norske bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12219,15 +12241,27 @@
       "expression": "Å ta roret",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Overta styringen eller ledelsen.",
-      "critical_analysis": "Å overta en rolle sikrer ikke at retning eller beslutninger blir bedre.",
+      "meaning": "Overta styringen, konkret av et fartøy eller overført av en virksomhet.",
+      "critical_analysis": "Bildet gjør ledelse til et spørsmål om én styrende person. I en organisasjon kan beslutninger i virkeligheten være fordelt mellom flere aktører.",
       "cultural_hypothesis": "Vi ser ledelse som navigasjon.",
       "alternative": "Avklar mandat, mål og hvordan beslutningene skal vurderes.",
       "variants": [
-        "ta roret"
+        "ta roret",
+        "tar roret",
+        "tok roret",
+        "ta over roret"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ror",
+          "url": "https://naob.no/ordbok/roret",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer konkret styring og samfunnsmetaforen hos Ibsen, Kejser og Galilæer (1873), der statens ror omtales."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12251,15 +12285,28 @@
       "expression": "Å stå ved roret",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha ansvar for retning og styring.",
-      "critical_analysis": "En styrende rolle er ikke ensbetydende med full kontroll over omgivelsene.",
+      "meaning": "Ha en styrende eller ledende posisjon.",
+      "critical_analysis": "Skipsbildet kan forenkle et sammensatt styringssystem til én leder. Formell posisjon må skilles fra faktisk beslutningsmakt og ansvar.",
       "cultural_hypothesis": "Vi knytter lederskap til navigasjon under usikkerhet.",
       "alternative": "Skill ansvar for beslutninger fra forhold utenfor lederens kontroll.",
       "variants": [
-        "stå ved roret"
+        "stå ved roret",
+        "sitte ved roret",
+        "sitter ved roret",
+        "satt ved roret",
+        "står ved roret"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ror",
+          "url": "https://naob.no/ordbok/roret",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer den beslektede sitte-formen om politisk styring hos Kaja Schjerven Mollerin (2017)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12331,15 +12378,26 @@
       "expression": "Å holde noen i ørene",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Følge tett med på eller disiplinere andre.",
-      "critical_analysis": "Tilsyn må være forholdsmessig og respektere selvstendighet.",
+      "meaning": "Føre streng kontroll med noen.",
+      "critical_analysis": "Uttrykket kan fremstille voksne medarbeidere eller borgere som barn som trenger disiplinering. Kontrollens formål, forholdsmessighet og legitimitet må vurderes.",
       "cultural_hypothesis": "Vi kan forstå styring som fysisk korrigering.",
       "alternative": "Avklar forventninger, oppfølging og rom for selvstendig arbeid.",
       "variants": [
-        "holde noen i ørene"
+        "holde noen i ørene",
+        "holder noen i ørene",
+        "holdt noen i ørene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – øre",
+          "url": "https://naob.no/ordbok/%C3%B8re_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer uttrykket med litterært belegg i Vilhelm Krags Baldevin (1925)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12347,16 +12405,27 @@
       "expression": "Å styre med jernhånd",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Lede gjennom streng kontroll.",
-      "critical_analysis": "Strenghet er ikke nødvendigvis effektivitet; beskrivelsen krever dokumentert praksis.",
+      "meaning": "Utøve streng, hard eller ufølsom styring.",
+      "critical_analysis": "Metaforen skiller ikke mellom tydelig ledelse, tvang og vilkårlig maktbruk. Beskriv konkrete styringsmidler, konsekvenser og klagemuligheter.",
       "cultural_hypothesis": "Vi knytter autoritet til hardhet.",
       "alternative": "Undersøk regler, sanksjoner og muligheter for medvirkning.",
       "variants": [
         "styre med jernhånd",
-        "styrer med jernhånd"
+        "styrer med jernhånd",
+        "styrte med jernhånd",
+        "lede med jernhånd"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – jernhånd",
+          "url": "https://naob.no/ordbok/jernh%C3%A5nd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer ledelse med jernhånd i Dagbladet (1986) og styring av et land hos Pedro Carmona-Alvarez (2009)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12380,17 +12449,27 @@
       "expression": "Å sette foten ned",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Fastsette en grense eller stoppe en handling.",
-      "critical_analysis": "En tydelig grense er ikke automatisk legitim; myndighet og begrunnelse er avgjørende.",
+      "meaning": "Stanse en praksis eller markere at man ikke godtar mer.",
+      "critical_analysis": "En tydelig grense kan være legitim, men uttrykket kan skjule hvem som har myndighet til å sette den og om beslutningen er begrunnet.",
       "cultural_hypothesis": "Vi knytter besluttsomhet til kroppslig kraft.",
       "alternative": "Oppgi grensen, begrunnelsen og mandatet.",
       "variants": [
         "sette foten ned",
         "setter foten ned",
-        "satte foten ned"
+        "satte foten ned",
+        "sette foten ned for noe"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til engelsk put one's foot down; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB angir engelsk språklig forbilde og bruksbelegg fra Dagbladet (1977) om disiplin i Forsvaret."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12446,16 +12525,27 @@
       "expression": "Å danse etter noens pipe",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Innrette seg etter en annens ønsker.",
-      "critical_analysis": "Samarbeid eller avtalt arbeidsdeling er ikke i seg selv underkastelse.",
+      "meaning": "Føye seg etter en annens vilje.",
+      "critical_analysis": "Metaforen kan beskrive reell avhengighet, men samarbeid og frivillig enighet er ikke nødvendigvis underkastelse. Undersøk hvilke alternativer aktøren faktisk har.",
       "cultural_hypothesis": "Vi ser avhengighet som styrt bevegelse.",
       "alternative": "Avklar hvem som har beslutningsmakt og hvor frivillig tilpasningen er.",
       "variants": [
         "danse etter noens pipe",
-        "danse etter andres pipe"
+        "danse etter andres pipe",
+        "danser etter noens pipe",
+        "danset etter noens pipe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – danse",
+          "url": "https://naob.no/ordbok/danse%2Better%2Bnoens%2Bpipe",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Jonas Lie i Gaa paa! (1882)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12596,16 +12686,28 @@
       "expression": "Å gå tjenestevei",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Følge formelle kommunikasjons- eller beslutningslinjer.",
-      "critical_analysis": "Formelle kanaler kan være nyttige, men må ikke blokkere legitim varsling eller nødvendige avklaringer.",
+      "meaning": "Følge organisasjonens ordinære hierarkiske kommunikasjons- eller beslutningsvei.",
+      "critical_analysis": "Tjenestevei kan sikre sporbarhet og ansvar, men kan også bli en barriere mot kritikk. Skill legitim saksbehandling fra hindringer for lovlig varsling.",
       "cultural_hypothesis": "Vi forbinder orden med fastlagte informasjonsveier.",
       "alternative": "Velg riktig kanal ut fra sak, ansvar og behov for uavhengig behandling.",
       "variants": [
         "gå tjenestevei",
-        "går tjenestevei"
+        "går tjenestevei",
+        "gå ad tjenestevei",
+        "følge tjenestevei",
+        "gikk tjenestevei"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tjenestevei",
+          "url": "https://naob.no/ordbok/tjenestevei",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer gå tjenestevei hos Jo Nesbø (2003) og følge tjenestevei hos Torgrim Eggen (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12661,16 +12763,27 @@
       "expression": "Å ha frie tøyler",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha stort selvstendig handlingsrom.",
-      "critical_analysis": "Handlingsfrihet kan fortsatt være avgrenset av ansvar, ressurser og rettigheter.",
+      "meaning": "Ha betydelig frihet til å handle eller bestemme.",
+      "critical_analysis": "Frihet innen et mandat er ikke nødvendigvis fravær av ansvar. Metaforen bør erstattes med en konkret beskrivelse av beslutningsrom, rammer og kontroll.",
       "cultural_hypothesis": "Vi beskriver autonomi som fravær av ytre styring.",
       "alternative": "Angi mandat, grenser og oppfølgingsansvar.",
       "variants": [
         "ha frie tøyler",
-        "har frie tøyler"
+        "har frie tøyler",
+        "få frie tøyler",
+        "gi frie tøyler"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – frie tøyler",
+          "url": "https://ordbokene.no/bm/106055",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer uttrykket og eksemplifiserer frihet gitt til en arkitekt. Første bruk er ikke datert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12710,15 +12823,27 @@
       "expression": "Å ha en finger med i spillet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ha bidratt til eller påvirket en prosess.",
-      "critical_analysis": "Mistanke om påvirkning er ikke dokumentasjon av faktisk innflytelse.",
+      "meaning": "Medvirke i noe, gjerne i en viktig, men lite synlig rolle.",
+      "critical_analysis": "Indirekte medvirkning er ikke automatisk manipulasjon. Påstander om skjult innflytelse krever dokumentasjon av handlinger, relasjoner og beslutninger.",
       "cultural_hypothesis": "Vi fremstiller makt som diskrete inngrep.",
       "alternative": "Angi hvilken handling eller beslutning aktøren påvirket.",
       "variants": [
-        "ha en finger med i spillet"
+        "ha en finger med i spillet",
+        "har en finger med i spillet",
+        "hadde en finger med i spillet",
+        "hatt en finger med i spillet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – finger",
+          "url": "https://naob.no/ordbok/fingeren",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Bergljot Hobæk Haff (1999) og viser en beslektet formulering hos Wergeland."
+        }
+      ],
       "status": "utkast"
     },
     {
