@@ -7854,17 +7854,29 @@
       "expression": "Å sitte med svarteper",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Bli sittende med en uønsket konsekvens eller et ansvar.",
+      "meaning": "Bli den tapende parten etter en konflikt eller sitte igjen med en uønsket konsekvens.",
       "critical_analysis": "Den som rammes, er ikke nødvendigvis den som har forårsaket problemet.",
       "cultural_hypothesis": "Vi forstår ansvarsfordeling gjennom spill.",
       "alternative": "Undersøk hvem som forårsaket problemet og hvem som bærer kostnaden.",
       "variants": [
         "sitte med svarteper",
         "sitter med svarteper",
-        "satt med svarteper"
+        "satt med svarteper",
+        "sitte igjen med svarteper",
+        "sitter igjen med svarteper",
+        "satt igjen med svarteper"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra kortspillet svarteper, der det gjelder å unngå å sitte igjen med det uparede kortet. Første overførte bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – svarteper",
+          "url": "https://naob.no/ordbok/svarteper",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB beskriver kortspillet og det overførte uttrykket sitte igjen med svarteper, med belegg hos Erik Fosnes Hansen (1998) og Marianne Fastvold (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7888,15 +7900,28 @@
       "expression": "Å sette alt på ett kort",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gjøre utfallet avhengig av ett valg eller én mulighet.",
+      "meaning": "Satse slik at resultatet avhenger av én mulighet eller ett valg.",
       "critical_analysis": "Konsentrasjon kan være nødvendig, men sårbarhet og reservealternativer bør vurderes.",
       "cultural_hypothesis": "Vi bruker kortspill om beslutninger under risiko.",
       "alternative": "Vurder konsekvensene dersom hovedalternativet mislykkes.",
       "variants": [
-        "sette alt på ett kort"
+        "sette alt på ett kort",
+        "satse alt på ett kort",
+        "våge alt på ett kort",
+        "risikere alt på ett kort",
+        "setter alt på ett kort"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB dokumenterer både konkret innsats i kortspill og overført betydning. Første bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kort",
+          "url": "https://naob.no/ordbok/kort_2",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører opp flere varianter og viser til en 1885-utgave av Brand av Henrik Ibsen og Vaaren av Sigrid Undset (1914)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7904,15 +7929,27 @@
       "expression": "Å spille på lag",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Samarbeide mot et felles mål.",
+      "meaning": "Handle i forståelse med andre, samarbeide eller trekke i samme retning.",
       "critical_analysis": "Samarbeid krever ikke at all uenighet undertrykkes.",
       "cultural_hypothesis": "Vi bruker idrett som bilde på fellesskap.",
       "alternative": "Avklar felles mål, roller og hvordan uenighet behandles.",
       "variants": [
-        "spille på lag"
+        "spille på lag",
+        "spille på lag med",
+        "spiller på lag",
+        "spilte på lag"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – spille",
+          "url": "https://naob.no/ordbok/spille_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB fører uttrykket spille på lag med under idrettsbetydningen og dokumenterer overført bruk i Stavanger Aftenblad og Bergens Tidende i 2014 samt hos Jan Grue (2018)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7970,15 +8007,28 @@
       "expression": "Å gå i bresjen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Ta en ledende rolle i å fremme en sak.",
+      "meaning": "Engasjere seg aktivt for eller forsvare en sak, ofte i en ledende rolle.",
       "critical_analysis": "Synlig ledelse dokumenterer ikke at løsningen er god eller støttet av alle.",
       "cultural_hypothesis": "Vi forbinder initiativ med å åpne en vei gjennom motstand.",
       "alternative": "Beskriv det konkrete initiativet, målet og konsekvensene.",
       "variants": [
-        "gå i bresjen"
+        "gå i bresjen",
+        "gå i bresjen for",
+        "går i bresjen",
+        "gikk i bresjen",
+        "stille seg i bresjen for"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bresje betegner en åpning i en festningsmur. NAOB dokumenterer militær og overført betydning; det nøyaktige opphavet til uttrykket er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bresje",
+          "url": "https://naob.no/ordbok/bresje",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer gå i bresjen for og stille seg i bresjen for, med belegg hos Tove Nilsen (1989) og Pål Gerhard Olsen (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7986,15 +8036,27 @@
       "expression": "Å ta støyten",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Bære en belastning eller negativ konsekvens.",
+      "meaning": "Bære en negativ belastning eller få skylden når noe går galt.",
       "critical_analysis": "Belastningens fordeling må skilles fra hvem som faktisk har ansvar.",
       "cultural_hypothesis": "Vi beskriver offer og beskyttelse som fysisk støt.",
       "alternative": "Angi hvem som bærer hvilken konsekvens og hvorfor.",
       "variants": [
-        "ta støyten"
+        "ta støyten",
+        "tar støyten",
+        "tok støyten",
+        "tatt støyten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – støyt",
+          "url": "https://naob.no/ordbok/st%C3%B8yt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer en konkret maritim betydning (å stanse en båt ved anløp) og overført bruk hos Johan Bojer (1929) og Bjørn Ingvaldsen (2000). Ingen direkte historisk overgang er fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
