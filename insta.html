@@ -14,9 +14,19 @@
 <body>
   <div id="aha-global-nav"></div>
   <main class="aha-dashboard insta-page aha-personal-page aha-insta-page">
-    <header class="insta-app-topbar">
-      <h1>AHA Insta</h1>
-      <button id="insta-new-post" type="button" aria-controls="insta-compose-panel" aria-expanded="false">+ Ny post</button>
+    <header class="insta-app-topbar aha-social-header">
+      <div>
+        <p class="aha-social-kicker">Mitt fotoalbum</p>
+        <h1>AHA Insta</h1>
+      </div>
+      <nav class="aha-social-switch" aria-label="AHA Feed og Insta">
+        <a href="feed.html">Feed</a>
+        <a href="insta.html" aria-current="page">Insta</a>
+      </nav>
+      <div class="insta-post-bar">
+        <p>Dine bilder på denne enheten</p>
+        <button id="insta-new-post" type="button" aria-controls="insta-compose-panel" aria-expanded="false">+ Ny post</button>
+      </div>
     </header>
 
     <section class="insta-compose-shell">
@@ -39,8 +49,8 @@
             <label for="insta-src">Bildelenke</label>
             <input id="insta-src" type="url" placeholder="https://…" inputmode="url" />
           </details>
-          <input id="insta-title" type="text" placeholder="Tittel (valgfritt)" />
-          <textarea id="insta-caption" placeholder="Skriv en bildetekst (valgfritt) …"></textarea>
+          <input id="insta-title" type="text" aria-label="Tittel (valgfritt)" placeholder="Tittel (valgfritt)" />
+          <textarea id="insta-caption" aria-label="Bildetekst (valgfritt)" placeholder="Skriv en bildetekst (valgfritt) …"></textarea>
           <p id="insta-compose-status" class="insta-compose-status" role="status" aria-live="polite"></p>
           <button id="insta-submit" type="submit">Lagre bildepost lokalt</button>
         </form>
@@ -65,7 +75,6 @@
     <section class="insta-grid-section" aria-labelledby="insta-grid-heading">
       <div class="insta-grid-heading">
         <h2 id="insta-grid-heading">Dine bilder</h2>
-        <span>Lagret lokalt</span>
       </div>
       <div id="insta-profile-grid" class="insta-profile-grid"></div>
     </section>
@@ -82,7 +91,7 @@
       </section>
     </details>
 
-    <section class="aha-panel">
+    <section class="aha-panel insta-import-panel">
       <details class="insta-collapsible">
         <summary>Flytt fra Instagram / importer fra enhet</summary>
         <div class="module-form insta-import-focus">

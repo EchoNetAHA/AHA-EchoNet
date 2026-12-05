@@ -14,8 +14,8 @@ for (const [name, html] of Object.entries(pages)) {
   assert.match(html, /css\/aha-personal-surfaces\.css/, `${name} should load the shared personal surface layer`);
   assert.match(html, /aha-personal-page/, `${name} should opt into the shared personal surface shell`);
   if (name === "insta") {
-    assert.match(html, /class="insta-app-topbar"/, "Insta should use the app-style profile header");
-    assert.match(html, /id="insta-new-post"/, "Insta needs one New post action in the header");
+    assert.match(html, /class="insta-app-topbar\b[^"]*"/, "Insta should use the app-style profile header");
+    assert.match(html, /<header[^>]*class="insta-app-topbar[^"]*"[\s\S]*id="insta-new-post"[\s\S]*?<\/header>/, "Insta needs one New post action in the header");
     assert.match(html, /id="insta-profile-grid"/, "Insta should open to a personal image grid");
     assert.match(html, /id="insta-feed-panel"/, "The existing feed should remain accessible");
   } else {
