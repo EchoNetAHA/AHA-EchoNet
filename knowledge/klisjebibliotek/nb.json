@@ -13877,15 +13877,25 @@
       "expression": "Digitalt først",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Digitale løsninger gis prioritet.",
-      "critical_analysis": "Digitale tilbud kan skape tilgangsbarrierer.",
+      "meaning": "Digital kommunikasjon eller digitale tjenester prioriteres som utgangspunkt.",
+      "critical_analysis": "Et førstevalg er ikke det samme som eneste valg. Undersøk hvem som ikke kan benytte løsningen, hvilke alternativer som finnes, og om besparelsen hos virksomheten blir en kostnad for brukeren.",
       "cultural_hypothesis": "Vi knytter modernisering til digitale kanaler.",
       "alternative": "Velg kanal etter oppgave og brukernes behov.",
       "variants": [
-        "Digital first"
+        "Digital first",
+        "digitalt førstevalg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansdepartementet – Prop. 40 L (2018–2019), kapittel 7",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-40-l-20182019/id2622226/?ch=7",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Dokumenterer beslektet uttrykk digitalt førstevalg i lovforslag om pensjonskommunikasjon med reservasjonsmulighet. Ikke første attestasjon av digitalt først."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13893,13 +13903,24 @@
       "expression": "Digital transformasjon",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Omfattende endring ved hjelp av digital teknologi.",
-      "critical_analysis": "Begrepet alene viser ikke hva som endres eller forbedres.",
+      "meaning": "Grunnleggende endring av hvordan en virksomhet løser oppgaver og leverer tjenester ved hjelp av digital teknologi.",
+      "critical_analysis": "Et fagbegrep, ikke i seg selv en klisjé. Det blir tom retorikk dersom teknologikjøp eller mindre justeringer omtales som transformasjon uten dokumenterte endringer i arbeidsprosesser, tjenester og brukeropplevelse.",
       "cultural_hypothesis": "Vi gir omstilling symbolsk betydning.",
       "alternative": "Angi prosess, ansvar og målbare resultater.",
-      "variants": [],
+      "variants": [
+        "digital transformation"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digitaliseringsdirektoratet – Hva er digital transformasjon?",
+          "url": "https://www.digdir.no/innovasjon/hva-er-digital-transformasjon/1589",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Digdir skiller omfattende organisatorisk endring fra mindre justeringer og understreker brukerbehov fremfor teknologien alene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13969,13 +13990,25 @@
       "expression": "Teknologisk kvantesprang",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "En teknisk forbedring fremstilles som svært stor.",
-      "critical_analysis": "Størrelsen må dokumenteres; fysikkmetaforen er ingen måleenhet for forbedring.",
+      "meaning": "Stor og plutselig teknologisk endring.",
+      "critical_analysis": "Et uttrykk hentet fra fysikken kan gi et inntrykk av vitenskapelig presisjon uten at forbedringen er målt. Størrelse, utgangspunkt og betydning bør dokumenteres. Den overførte betydningen er etablert og er ikke en språkfeil.",
       "cultural_hypothesis": "Vi bruker vitenskapelige bilder om gjennombrudd.",
       "alternative": "Oppgi målbar forbedring og sammenligningsgrunnlag.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "teknologiske kvantesprang",
+        "et teknologisk kvantesprang"
+      ],
+      "origin": "NAOB viser til engelsk quantum leap. Fysikkbetydningen gjelder overgang mellom energitilstander, ikke nødvendigvis en stor endring; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kvantesprang",
+          "url": "https://naob.no/ordbok/leap",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fysikkbelegg i lærebok fra 1935 og eksakt teknologisk formulering i Teknisk Ukeblad, 1976/1/3/2."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13997,15 +14030,26 @@
       "expression": "En game changer",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "En nyvinning antas å endre spillereglene.",
-      "critical_analysis": "Ny funksjonalitet er ikke nødvendigvis strukturell endring.",
+      "meaning": "En person, hendelse eller løsning som endrer et forløp eller betingelsene for det vesentlig.",
+      "critical_analysis": "Nyhetsverdien er ikke dokumentasjon på varig endring. Angi hvilke tidligere betingelser som endres, for hvem og på hvilken tidshorisont.",
       "cultural_hypothesis": "Vi bruker konkurransespill som bilde på omveltning.",
       "alternative": "Dokumenter hvilke vilkår som endres.",
       "variants": [
-        "Game changer"
+        "Game changer",
+        "game-changer",
+        "en game-changer"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Engelsk uttrykk med sportslig og overført betydning. Dictionary.com daterer sine tidlige engelske belegg til 1960–65; norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Dictionary.com – game-changer",
+          "url": "https://www.dictionary.com/browse/game-changer",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller sportsbruk fra bredere betydning og angir tidlig engelsk datering 1960–65."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14013,13 +14057,24 @@
       "expression": "Disruptiv innovasjon",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "En nyvinning beskrives som utfordrende for etablerte modeller.",
-      "critical_analysis": "Begrepet har også faglig betydning og er ikke synonymt med all ny teknologi.",
+      "meaning": "I Christensens teori: en prosess der enklere og ofte billigere tilbud når underbetjente eller nye kunder og gradvis utfordrer etablerte aktører.",
+      "critical_analysis": "Et fagbegrep som kan bli en klisjé når alle tekniske gjennombrudd omtales som disruptive. En stor forbedring for eksisterende kunder oppfyller ikke automatisk teoriens kriterier.",
       "cultural_hypothesis": "Vi gir brudd med det etablerte prestisje.",
       "alternative": "Beskriv hvilken modell som utfordres, og hvordan.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "disruptive innovation"
+      ],
+      "origin": "Christensen Institute tilskriver begrepet Clayton Christensen på tidlig 1990-tall.",
+      "sources": [
+        {
+          "title": "Christensen Institute – Disruptive Innovation Theory",
+          "url": "https://www.christenseninstitute.org/theory/disruptive-innovation/",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Instituttet beskriver teoriens markedsforløp, opprinnelse og forskjell fra forbedringer av etablerte produkter."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14073,13 +14128,24 @@
       "expression": "Banebrytende teknologi",
       "category": "medier",
       "assessment": "upresist",
-      "meaning": "En teknologi sies å åpne nye muligheter.",
-      "critical_analysis": "Nyhet og virkning må sammenlignes med eksisterende løsninger.",
+      "meaning": "Teknologi som åpner nye veier eller muligheter.",
+      "critical_analysis": "Ordet uttrykker en sterk kvalitetsvurdering, men gir ingen målestokk for nyhet, praktisk verdi eller risiko. Sammenlign med eksisterende løsninger og dokumenter hva som faktisk blir mulig.",
       "cultural_hypothesis": "Vi ser utvikling som åpning av en vei.",
       "alternative": "Angi den dokumenterte nyvinningen.",
-      "variants": [],
+      "variants": [
+        "banebrytende teknologier"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – banebrytende",
+          "url": "https://naob.no/ordbok/banebrytende",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser eksakt ordforbindelse banebrytende teknologi i Tidens Krav 28.11.2013 og forskningseksempel fra 1997."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14175,13 +14241,24 @@
       "expression": "Alt i skyen",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Data eller tjenester ligger på ekstern nettbasert infrastruktur.",
-      "critical_analysis": "Skyen har fysiske anlegg, eiere, kostnader og avhengigheter.",
+      "meaning": "Data eller tjenester er gjort tilgjengelige gjennom skytjenester.",
+      "critical_analysis": "Skybildet kan skjule fysisk infrastruktur, energibruk, jurisdiksjon, leverandøravhengighet og tilgangsstyring. Angi hvilke data som lagres hvor, hvem som har tilgang, og hvordan data kan eksporteres.",
       "cultural_hypothesis": "Vi gjør materiell infrastruktur abstrakt.",
       "alternative": "Angi databehandling, kontroll og driftsvilkår.",
-      "variants": [],
+      "variants": [
+        "alt ligger i skyen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NIST – Cloud computing, CSRC glossary",
+          "url": "https://csrc.nist.gov/glossary/term/cloud_computing",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Faglig kontekst fra NIST SP 800-145: nettverkstilgang til delte konfigurerbare dataressurser. Dokumenterer begrepet, ikke eksakt norsk klisjé."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14189,15 +14266,25 @@
       "expression": "Data er den nye oljen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Data fremstilles som viktig økonomisk ressurs.",
-      "critical_analysis": "Data kan kopieres og deles på andre måter enn olje; kvalitet og rettigheter betyr mye.",
+      "meaning": "Data fremstilles som en økonomisk ressurs med stort verdiskapingspotensial.",
+      "critical_analysis": "Data er ikke en uttømmelig råvare på samme måte som olje. De kan kopieres, ha ulik kvalitet og gjelde mennesker med rettigheter. Metaforen kan fremme utvinningstenkning uten å avklare samtykke, formål og fordeling av verdi.",
       "cultural_hypothesis": "Vi sammenligner nye verdikilder med råvarer.",
       "alternative": "Beskriv kvalitet, bruksverdi, kostnader og rettigheter.",
       "variants": [
-        "Data is the new oil"
+        "Data is the new oil",
+        "data er vår nye olje"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2021: 4 – Norge mot 2025, kapittel 9",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2021-4/id2841052/?ch=10",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt norsk formulering i offentlig utredning fra 2021, i omtale av industriens digitale omstilling. Ikke første bruksår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14233,15 +14320,26 @@
       "expression": "Garbage in, garbage out",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Dårlige inndata kan gi dårlige resultater.",
-      "critical_analysis": "Gode inndata garanterer ikke god behandling.",
+      "meaning": "Mangelfulle inndata kan gi mangelfulle resultater.",
+      "critical_analysis": "Et nyttig prinsipp, men gode data garanterer ikke gode svar. Modellvalg, antakelser, mål, evaluering og anvendelseskontekst kan også gi feil. Datakvalitet må vurderes i forhold til oppgaven.",
       "cultural_hypothesis": "Vi ser databehandling som omdanning av råstoff.",
       "alternative": "Kontroller inndata, metode og resultat.",
       "variants": [
-        "Garbage in garbage out"
+        "Garbage in garbage out",
+        "GIGO",
+        "søppel inn, søppel ut"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "IBM Research – Automatic Assessment of Quality of your Data for AI",
+          "url": "https://research.ibm.com/publications/automatic-assessment-of-quality-of-your-data-for-ai",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Konferansebidrag datert 07.01.2022 anvender uttrykket på maskinlæring og datakvalitet. Ingen opprinnelsesdato fastslås."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14398,13 +14496,26 @@
       "expression": "KI som en svart boks",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Et system er vanskelig å forstå eller forklare.",
-      "critical_analysis": "Forklarbarhet varierer med modell og typen forklaring.",
+      "meaning": "KI-system der sammenhengen mellom input, interne prosesser og resultat er vanskelig å forklare.",
+      "critical_analysis": "Åpen kildekode, forklarbarhet og etterprøvbarhet er ulike forhold. En svart boks kan testes empirisk, men i viktige beslutninger kreves også ansvar, klageadgang og relevante forklaringer.",
       "cultural_hypothesis": "Vi gir begrenset innsyn fysisk form.",
       "alternative": "Angi hva som er uoversiktlig og hvilken kontroll som trengs.",
-      "variants": [],
+      "variants": [
+        "svart boks KI",
+        "black box AI",
+        "KI som svart boks"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "IBM – What Is Black Box AI and How Does It Work?",
+          "url": "https://www.ibm.com/think/topics/black-box-ai",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beskriver vansker med å tolke interne prosesser og skiller mellom kodeinnsyn og forklarbarhet. Faglig kontekst, ikke norsk attestasjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14532,15 +14643,25 @@
       "expression": "Teknisk gjeld",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Tekniske snarveier kan medføre senere vedlikehold.",
-      "critical_analysis": "Ikke alle midlertidige valg gir framtidige kostnader.",
+      "meaning": "Metafor for tekniske forhold som gjør framtidige endringer mer arbeidskrevende enn nødvendig.",
+      "critical_analysis": "Et nyttig fagbegrep, men ikke alle feil eller vedlikeholdsoppgaver er teknisk gjeld. Identifiser konkret merkostnad ved framtidige endringer, oppryddingskostnad og om opprydding er lønnsom.",
       "cultural_hypothesis": "Vi bruker gjeld som bilde på utsatt arbeid.",
       "alternative": "Dokumenter kompromiss, risiko og eventuell retting.",
       "variants": [
-        "Technical debt"
+        "Technical debt",
+        "tech debt"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Martin Fowler tilskriver gjeldsmetaforen Ward Cunningham; norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Martin Fowler – Technical Debt (21.05.2019)",
+          "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+          "supports": "meaning, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fowler forklarer gjeldsbildet ved økt endringsarbeid og tilskriver metaforen Cunningham."
+        }
+      ],
       "status": "utkast"
     },
     {
