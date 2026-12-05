@@ -11,23 +11,21 @@
 </head>
 <body>
   <div id="aha-global-nav"></div>
-  <main class="aha-dashboard aha-shell-workspace insights-page">
-    <section class="aha-panel aha-module-shell aha-insights-hero">
-      <header class="aha-module-shell-header">
-        <div>
-          <p class="eyebrow">AHA Innsiktsarkiv</p>
-          <h1>Innsikter</h1>
-          <p class="aha-module-purpose">Her ser du innsikter som allerede er laget i AHA-motoren, med koblinger til source events der det finnes.</p>
-        </div>
-      </header>
-      <div class="aha-module-actions">
-        <a class="aha-tile-btn aha-tile-btn-primary" href="index.html">Tilbake til AHA Home</a>
-        <button id="insights-refresh" type="button">Oppdater</button>
+  <main class="aha-dashboard aha-shell-workspace insights-page aha-knowledge-page">
+    <header class="aha-workspace-heading aha-knowledge-heading aha-insights-hero">
+      <div>
+        <p class="aha-workspace-kicker">Kunnskapsarbeid</p>
+        <h1>Innsikter</h1>
+        <p class="aha-workspace-intro">Se lagrede innsikter og åpne kildene der de finnes.</p>
       </div>
-    </section>
+      <nav class="aha-workspace-switch" aria-label="Kunnskapsarbeid">
+        <a href="search.html">Bibliotek</a>
+        <a href="notes.html">Notater</a>
+        <a href="insights.html" aria-current="page">Innsikter</a>
+      </nav>
+    </header>
 
     <section class="aha-panel aha-insights-controls-panel">
-      <div id="insights-stats" class="insight-meta-row"></div>
       <div class="insights-controls">
         <label>
           Søk
@@ -41,10 +39,12 @@
             <option value="without_source">Uten kilde</option>
             <option value="with_terms">Med begreper</option>
             <option value="emne">Emneforslag</option>
-            <option value="merge">Merge suggestions</option>
+            <option value="merge">Forslag til sammenslåing</option>
           </select>
         </label>
+        <button id="insights-refresh" type="button">Oppdater</button>
       </div>
+      <div id="insights-stats" class="insight-meta-row"></div>
     </section>
 
     <section id="insights-list" class="insights-grid"></section>
