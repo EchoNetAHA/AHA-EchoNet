@@ -10360,14 +10360,25 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Anvend egne forventninger om god behandling på andre.",
-      "critical_analysis": "Andre kan ha andre behov enn en selv; gjensidighet krever også oppmerksomhet på deres ønsker.",
+      "critical_analysis": "Gjensidighet er et nyttig utgangspunkt, men andres ønsker kan avvike fra våre egne. Respekt krever også at vi undersøker den andres behov.",
       "cultural_hypothesis": "Vi bruker egen erfaring som utgangspunkt for empati.",
       "alternative": "Behandle andre med respekt og undersøk hva de selv trenger.",
       "variants": [
-        "Gjør mot andre som du vil at de skal gjøre mot deg"
+        "Gjør mot andre som du vil at de skal gjøre mot deg",
+        "alt dere vil at andre skal gjøre mot dere, skal også dere gjøre mot dem",
+        "den gylne regel"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Bibelsk parallell i Matteus 7,12. Kilden fastslår ikke at prinsippet historisk oppstod der.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 7,12",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.7",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 12 uttrykker et gjensidighetsprinsipp i Bergprekenen. Dette er en tekstparallell, ikke en fastslått første formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10376,12 +10387,24 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Nestekjærlighet fremheves som moralsk ideal.",
-      "critical_analysis": "Normen angir ikke alene hvordan motstridende behov eller egne grenser skal håndteres.",
+      "critical_analysis": "Omsorg for andre kan være et moralsk ideal uten at egen sikkerhet og egne grenser må oppgis. Uttrykket avgjør ikke alene hvordan motstridende behov skal prioriteres.",
       "cultural_hypothesis": "Vi knytter omsorg for andre til omsorg for oss selv.",
       "alternative": "Vurder egne og andres behov med samme respekt.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "elske sin neste som seg selv",
+        "elske din neste som deg selv"
+      ],
+      "origin": "Dokumentert i Matteus 22,39; teksten viser også til et eldre religiøst bud, uten at første historiske bruk er fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Matteus 22,39",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/MAT/MAT.22",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 39 gjengir nestekjærlighetsbudet som del av Jesu svar om de viktigste budene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10405,13 +10428,24 @@
       "expression": "Adel forplikter",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Privilegier eller høy posisjon medfører ansvar.",
-      "critical_analysis": "Ansvar bør begrunnes gjennom makt, rolle og konsekvenser, ikke sosial rang alene.",
+      "meaning": "Høy sosial posisjon innebærer et moralsk ansvar for egen opptreden.",
+      "critical_analysis": "Uttrykket knytter privilegier til plikt, men kan samtidig legitimere hierarkier. Ansvar bør også knyttes til faktisk makt og konsekvenser, ikke bare sosial rang.",
       "cultural_hypothesis": "Vi kan bruke status til å uttrykke plikt.",
       "alternative": "Knytt ansvar til faktisk myndighet og mulighet til å påvirke.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "adelskap forplikter"
+      ],
+      "origin": "NAOB fører uttrykket tilbake til fransk noblesse oblige. Første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – adel",
+          "url": "https://naob.no/ordbok/adel",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer fransk språklig forbilde og belegg hos Kristian Kristiansen (1957) og Dag Østerberg (1986)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10463,13 +10497,24 @@
       "expression": "Den ene hånden vasker den andre",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gjensidige tjenester kan være til nytte for begge.",
-      "critical_analysis": "Gjensidighet kan også omgå regler eller skade tredjeparter.",
+      "meaning": "Gjensidig hjelp eller tjenester.",
+      "critical_analysis": "Gjensidighet kan styrke samarbeid, men også tilsløre interessekonflikter. Skillet mellom legitim hjelp og utilbørlig gjenytelse avhenger av åpenhet, mandat og hvem som berøres.",
       "cultural_hypothesis": "Vi beskriver samarbeid som gjensidig rengjøring.",
       "alternative": "Vurder åpenhet, legitimitet og konsekvenser for andre.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "den ene hånd vasker den annen"
+      ],
+      "origin": "NAOB viser til latin manus manum lavat og en tilsvarende fransk formulering; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vaske",
+          "url": "https://naob.no/ordbok/vaske",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer den eldre hånd-formen som litterær og nå sjelden. Belegg i en 1874-utgave av Ibsens De unges forbund."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10491,13 +10536,22 @@
       "expression": "Utakk er verdens lønn",
       "category": "ordtak",
       "assessment": "misvisende",
-      "meaning": "Gode handlinger forventes å møtes med manglende takknemlighet.",
-      "critical_analysis": "Enkelte skuffelser etablerer ikke et universelt mønster.",
+      "meaning": "Gode handlinger blir ofte møtt med manglende takknemlighet.",
+      "critical_analysis": "Ordtaket kan uttrykke skuffelse, men kan også gjøre en forventning om belønning til målestokk for godhet. Manglende synlig takk innebærer ikke nødvendigvis at hjelpen var uten betydning.",
       "cultural_hypothesis": "Vi uttrykker skuffelse gjennom pessimisme om gjensidighet.",
       "alternative": "Beskriv den konkrete erfaringen og forventningen som ikke ble møtt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – utakk",
+          "url": "https://naob.no/ordbok/utakk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Belegg i Herman Wildenveys Den nye rytmen (1938) og Jon Michelets Skytteren (2013)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10505,13 +10559,24 @@
       "expression": "Veien til helvete er brolagt med gode intensjoner",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Gode hensikter kan føre til skadelige resultater.",
-      "critical_analysis": "Intensjoner er fortsatt relevante for ansvar, selv om konsekvenser også må vurderes.",
+      "meaning": "Gode hensikter uten gjennomføring kan være utilstrekkelige; uttrykket brukes også om skadelige resultater av velmente handlinger.",
+      "critical_analysis": "Skill mellom uoppfylte forsetter og tiltak som faktisk gir skade. Intensjon, gjennomføring og konsekvens må undersøkes hver for seg.",
       "cultural_hypothesis": "Vi advarer mot å forveksle velvilje med vellykket handling.",
       "alternative": "Vurder hensikt, kunnskap, risiko og faktiske konsekvenser.",
-      "variants": [],
+      "variants": [
+        "veien til helvete er brolagt med gode forsetter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – brolegge",
+          "url": "https://naob.no/ordbok/brolegge",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer forsetter-formen og forklarer den om gjentatte forbedringsløfter som ikke gjennomføres. Kilden daterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10589,13 +10654,25 @@
       "expression": "En hvit løgn",
       "category": "munnhell",
       "assessment": "kontekstavhengig",
-      "meaning": "En usannhet omtales som liten eller velment.",
-      "critical_analysis": "Velvilje gjør ikke alle usannheter ufarlige; tillit og informerte valg kan påvirkes.",
+      "meaning": "En løgn som omtales som uskyldig eller ment å skåne andre.",
+      "critical_analysis": "Merkelappen hvit kan gjøre løgnen moralsk akseptabel før virkningene er vurdert. Skillet mellom hensynsfullhet og villedning avhenger blant annet av hvilken informasjon den andre trenger for å ta egne valg.",
       "cultural_hypothesis": "Vi skiller sosial høflighet fra alvorlig bedrag.",
       "alternative": "Vurder om sannferdighet, taushet eller en skånsom formulering er bedre.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "hvit løgn",
+        "hvite løgner"
+      ],
+      "origin": "NAOB viser til engelsk white lie; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – løgn",
+          "url": "https://naob.no/ordbok/l%C3%B8gn",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer engelsk språklig forbilde og bruksbelegg i Verdens Gang 8. juni 1950, Aftenposten 1985 og hos Iben Akerlie 2016."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10604,12 +10681,25 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "Erkjennelse eller åpenhet kan gi frihet fra uvisshet.",
-      "critical_analysis": "Kunnskap kan også medføre belastninger og løser ikke alene ytre begrensninger.",
+      "critical_analysis": "Sann kunnskap kan gi handlingsrom, men innsikt alene opphever ikke maktforhold eller materielle begrensninger. Skill mellom den religiøse tekstens sammenheng og senere sekulær bruk.",
       "cultural_hypothesis": "Vi knytter sannhet til frigjøring.",
       "alternative": "Beskriv hvilken innsikt som åpner hvilket handlingsrom.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "sannheten skal gjøre dere fri",
+        "sannheten skal gjøre deg fri",
+        "sannheten skal sette dere fri"
+      ],
+      "origin": "Bibelsk tekstparallell i Johannes 8,32, der frihet knyttes til Jesu lære. Første sekulære bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Bibelselskapet – Johannes 8,31–36",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/JHN/JHN.8",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Vers 32 dokumenterer gjøre dere fri-formen; den registrerte sette deg fri-formen er en beslektet formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10647,16 +10737,28 @@
       "expression": "Å feie noe under teppet",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Skjule eller unnlate å håndtere et problem.",
-      "critical_analysis": "Utsettelse kan være nødvendig, men må skilles fra bevisst tildekking.",
+      "meaning": "Utsette, skjule eller fortie problemer eller ubehagelige forhold.",
+      "critical_analysis": "Uttrykket kan peke på reell fortielse, men en utsettelse er ikke automatisk et forsøk på å skjule noe. Undersøk hva som er dokumentert, hva som er utelatt og hvem som har beslutningsansvar.",
       "cultural_hypothesis": "Vi fremstiller problemer som synlig smuss.",
       "alternative": "Beskriv hva som er kjent, hva som utsettes og hvem som har ansvar.",
       "variants": [
         "feie noe under teppet",
-        "feier noe under teppet"
+        "feier noe under teppet",
+        "skyve noe under teppet",
+        "feide noe under teppet",
+        "feie under matten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – feie",
+          "url": "https://naob.no/ordbok/feie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser en beslektet matte-form hos Benjamin Vogt (1965) og teppe-form om Pentagon i Dagbladet (1969), samt nyere litterære belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10664,16 +10766,28 @@
       "expression": "Å vaske sine hender",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Fraskrive seg ansvar for en handling eller et resultat.",
-      "critical_analysis": "En person kan mangle reell myndighet; ansvarsfraskrivelse må vurderes konkret.",
+      "meaning": "Fraskrive seg skyld eller ansvar.",
+      "critical_analysis": "En symbolsk avstandtagen fjerner ikke nødvendigvis faktisk medvirkning, myndighet eller ansvar. Skill mellom skyld, ansvar og formell kompetanse.",
       "cultural_hypothesis": "Vi bruker renselse som bilde på uskyld.",
       "alternative": "Kartlegg faktiske beslutninger, plikter og handlingsmuligheter.",
       "variants": [
         "vaske sine hender",
-        "vasker sine hender"
+        "vasker sine hender",
+        "toe sine hender",
+        "tvette sine hender",
+        "vasket sine hender"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til en gammel jødisk seremoni og Pilatus-fortellingen i Matteus 27,24.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hånd",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer toe/vaske/tvette-formene, Matteus 27,24, en 1874-utgave av Ibsens Fru Inger til Østråt og Jens Bjørneboe (1968)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10697,16 +10811,28 @@
       "expression": "Å gjøre noen til syndebukk",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Gi én person eller gruppe uforholdsmessig skyld for et problem.",
-      "critical_analysis": "Ikke all kritikk er syndebukktenkning; påstanden krever sammenligning med faktisk ansvar.",
+      "meaning": "Legge uberettiget skyld på en person, institusjon eller et forhold.",
+      "critical_analysis": "Å utpeke en syndebukk kan flytte oppmerksomheten fra sammensatte årsaker til én aktør. Samtidig må påstander om syndebukktenkning ikke brukes til å frita noen for dokumentert ansvar.",
       "cultural_hypothesis": "Vi kan forenkle komplekse årsaker ved å finne én skyldig.",
       "alternative": "Kartlegg flere årsaker og fordel ansvar etter dokumenterte handlinger.",
       "variants": [
         "gjøre noen til syndebukk",
-        "gjør noen til syndebukk"
+        "gjør noen til syndebukk",
+        "bli gjort til syndebukk",
+        "utpeke en syndebukk",
+        "gjort til syndebukk"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB viser til tysk Sündenbock og hebraisk bibelspråk knyttet til soningsritualet i 3 Mosebok 16.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – syndebukk",
+          "url": "https://naob.no/ordbok/syndebukk",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer overført bruk hos Camilla Collett (1861) og i Morgenbladet (1932) om Hoover og økonomisk elendighet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10820,17 +10946,28 @@
       "expression": "Å begrave stridsøksa",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Avslutte en konflikt eller inngå forsoning.",
-      "critical_analysis": "Å avslutte strid betyr ikke nødvendigvis at urett er reparert eller uenighet løst.",
+      "meaning": "Komme til fred eller forsoning etter konflikt.",
+      "critical_analysis": "Forsoning er mer enn å slutte å diskutere. En konflikt kan kreve reparasjon, ansvarliggjøring eller nye rammer før det er rimelig å legge den bort.",
       "cultural_hypothesis": "Vi bruker avvæpning som bilde på fred.",
       "alternative": "Avklar hva partene er enige om å avslutte og hvilke spørsmål som gjenstår.",
       "variants": [
         "begrave stridsøksa",
         "begrave stridsøksen",
-        "begraver stridsøksa"
+        "begraver stridsøksa",
+        "begravde stridsøksa",
+        "begravde stridsøksen"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB viser til engelsk bury the hatchet og forbinder bildet med fredsskikker blant nordamerikanske urfolk. Kilden gir ikke grunnlag for å tilskrive alle slike folk én felles skikk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – stridsøks",
+          "url": "https://naob.no/ordbok/strids%C3%B8ks",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer den engelske forbindelsen og norsk bruksbelegg hos Merete Lien (1998)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10838,15 +10975,27 @@
       "expression": "Å bære nag",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Holde fast ved bitterhet eller en opplevd krenkelse.",
-      "critical_analysis": "Vedvarende misnøye kan også uttrykke en uavklart skade, ikke bare manglende vilje til å tilgi.",
+      "meaning": "Holde fast ved bitterhet eller hat.",
+      "critical_analysis": "Å karakterisere en annens reaksjon som nag kan redusere betydningen av en reell krenkelse. Vedvarende kritikk og krav om oppreisning er ikke nødvendigvis det samme som bitterhet.",
       "cultural_hypothesis": "Vi beskriver konfliktminner som en byrde.",
       "alternative": "Undersøk om opplevelsen gjelder uoppgjort ansvar eller et behov for avstand.",
       "variants": [
-        "bære nag"
+        "bære nag",
+        "bærer nag",
+        "bar nag",
+        "bære nag til noen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nag",
+          "url": "https://naob.no/ordbok/nag",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB dokumenterer uttrykket hos Knut Hamsun i Markens grøde (1917) og hos Odd Klippenvåg (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
