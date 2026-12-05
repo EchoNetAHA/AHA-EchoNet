@@ -11222,16 +11222,27 @@
       "expression": "Å sette seg på sin høye hest",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Opptre som moralsk eller sosialt overlegen.",
-      "critical_analysis": "En sterk moralsk innvending er ikke nødvendigvis uttrykk for arroganse.",
+      "meaning": "Opptre overlegent eller hovmodig.",
+      "critical_analysis": "En påstand om hovmod kan avlede oppmerksomheten fra en saklig innvending. Skill mellom personens fremtoning og argumentets innhold.",
       "cultural_hypothesis": "Vi knytter overlegenhet til fysisk høyde.",
       "alternative": "Vurder argumentet og måten det framføres på hver for seg.",
       "variants": [
         "sette seg på sin høye hest",
-        "sette seg på den høye hest"
+        "sette seg på den høye hest",
+        "sitte på sin høye hest",
+        "sitter på sin høye hest"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB forklarer billedbakgrunnen med ridderens større stridshest; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hest",
+          "url": "https://naob.no/ordbok/hest",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB knytter bildet til ridderens skifte til større stridshest før kamp. Sandemose (1949) og Tove Nilsen (2000) dokumenterer overført bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12630,13 +12641,26 @@
       "expression": "Det sitter i veggene",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Kultur eller vaner oppleves som dypt forankret i et miljø.",
-      "critical_analysis": "Normer er ikke uforanderlige og må beskrives gjennom observerbar praksis.",
+      "meaning": "Være dypt innarbeidet i kulturen til en organisasjon eller et miljø.",
+      "critical_analysis": "Metaforen kan få menneskeskapte rutiner til å fremstå som uforanderlige. Kartlegg opplæring, beslutningspraksis og insentiver som faktisk viderefører kulturen.",
       "cultural_hypothesis": "Vi fremstiller organisasjonskultur som en del av bygningen.",
       "alternative": "Identifiser rutiner, forventninger og insentiver som opprettholder mønsteret.",
-      "variants": [],
+      "variants": [
+        "sitte i veggene",
+        "sitter i veggene",
+        "satt i veggene"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vegg",
+          "url": "https://naob.no/ordbok/vegg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Organisatoriske rutiner i Universitas (11.05.2004), og skolekultur i Avisa Nordland (08.06.2014)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12731,15 +12755,27 @@
       "expression": "Å ha siste ordet",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha avgjørende myndighet eller avslutte en diskusjon.",
-      "critical_analysis": "Avgjørelsesmyndighet innebærer ikke at beslutningen er faglig riktig.",
+      "meaning": "Ha den avgjørende konklusjonen eller beslutningen.",
+      "critical_analysis": "Å avslutte en debatt betyr ikke nødvendigvis å ha rett. Skill mellom formell avgjørelsesmyndighet og argumentets kvalitet.",
       "cultural_hypothesis": "Vi knytter avslutning av samtalen til makt.",
       "alternative": "Skill retten til å beslutte fra kvaliteten på begrunnelsen.",
       "variants": [
-        "ha siste ordet"
+        "ha siste ordet",
+        "få siste ord",
+        "ha det siste ordet",
+        "fikk siste ord"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ord",
+          "url": "https://naob.no/ordbok/ord_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ibsens Brand (1885-utgave) og Tore Rems Olav V. Krigeren (2021) dokumenterer bruken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12791,15 +12827,27 @@
       "expression": "Å få blankofullmakt",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få svært vid myndighet uten detaljerte forhåndskrav.",
-      "critical_analysis": "Uttrykket må skilles fra en faktisk juridisk fullmakt; kontroll og formål er fortsatt relevante.",
+      "meaning": "Få myndighet til å handle med vidt skjønn.",
+      "critical_analysis": "En vid fullmakt er ikke nødvendigvis grenseløs. Angi mandat, lovgrunnlag og kontrollmekanismer fremfor å anta at alt er tillatt.",
       "cultural_hypothesis": "Vi knytter bred myndighet til forhåndsgodkjenning.",
       "alternative": "Avklar hva fullmakten faktisk omfatter og hvordan den kontrolleres.",
       "variants": [
-        "få blankofullmakt"
+        "få blankofullmakt",
+        "gi blankofullmakt",
+        "fikk blankofullmakt",
+        "gitt blankofullmakt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blankofullmakt",
+          "url": "https://naob.no/ordbok/blankofullmakt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller underskrevet fullmakt med åpne felter fra vid skjønnsmyndighet. Belegg hos H. Schulze (1865)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12807,15 +12855,26 @@
       "expression": "Å binde noen på hender og føtter",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Begrense noens handlingsrom sterkt.",
-      "critical_analysis": "Begrensninger kan være legitime, men må vurderes etter formål, omfang og konsekvens.",
+      "meaning": "Begrense en persons handlingsrom sterkt.",
+      "critical_analysis": "Metaforen kan skjule forskjellen mellom ufravikelige rammer, valgfrie rutiner og egen risikovurdering. Identifiser den konkrete begrensningen.",
       "cultural_hypothesis": "Vi uttrykker manglende frihet gjennom kroppslig binding.",
       "alternative": "Angi hvilke regler eller vilkår som begrenser hvilke handlinger.",
       "variants": [
-        "binde noen på hender og føtter"
+        "binde noen på hender og føtter",
+        "være bundet på hender og føtter",
+        "bundet på hender og føtter"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – binde",
+          "url": "https://naob.no/ordbok/binde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB viser både konkret binding og overført begrensning, med eksempel i passiv form."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12867,15 +12926,27 @@
       "expression": "Å stå på god fot med",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Ha et godt forhold til en person eller institusjon.",
-      "critical_analysis": "En god relasjon er ikke nødvendigvis favorisering eller skjult maktbruk.",
+      "meaning": "Ha et godt forhold til noen.",
+      "critical_analysis": "Et godt forhold er ikke bevis på favorisering. Ved vurdering av habilitet må relasjon og beslutningsmyndighet undersøkes konkret.",
       "cultural_hypothesis": "Vi beskriver sosial tilgang som fysisk nærhet.",
       "alternative": "Skill legitimt samarbeid fra urettmessig særbehandling.",
       "variants": [
-        "stå på god fot med"
+        "stå på god fot med",
+        "stå på en god fot med",
+        "står på god fot med",
+        "stod på god fot med"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ibsens Vildanden (1884), Gisken Wildenvey (1975) og Gerd Brantenberg (1997)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13289,17 +13360,29 @@
       "expression": "Å svelge kameler",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Godta vanskelige kompromisser eller motvillige innrømmelser.",
-      "critical_analysis": "Kompromiss kan være saklig begrunnet selv om det bryter med tidligere preferanser.",
+      "meaning": "Godta noe som strider mot egne ønsker eller prinsipper for å inngå et kompromiss.",
+      "critical_analysis": "Metaforen fremstiller kompromisset som ubehagelig. Undersøk hva som gis opp, hva som oppnås og hvem som bærer kostnadene.",
       "cultural_hypothesis": "Vi beskriver politiske avveininger som ubehagelige kroppslige handlinger.",
       "alternative": "Angi hva som ble gitt opp og hva kompromisset oppnår.",
       "variants": [
         "svelge kameler",
         "svelger kameler",
-        "svelge en kamel"
+        "svelge en kamel",
+        "sluke en kamel",
+        "sluke kameler",
+        "svelget kameler"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kamel",
+          "url": "https://naob.no/ordbok/kameler",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB registrerer svelge og sluke om motvillig kompromiss. Den beslektede formuleringen om mygg og kamel knyttes til Matteus 23,24."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13307,13 +13390,25 @@
       "expression": "Hestehandel",
       "category": "politikk",
       "assessment": "metaforisk",
-      "meaning": "Forhandlinger omtales som byttehandel om politiske innrømmelser.",
-      "critical_analysis": "Forhandlinger er ikke i seg selv urettmessige; åpenhet, mandat og konsekvenser er relevante.",
+      "meaning": "Forhandling der parter gir avkall på uttalte ønsker eller prinsipper for å oppnå en avtale.",
+      "critical_analysis": "Ordet kan gi legitime forhandlinger et negativt preg. Vurder åpenhet, mandat, konsekvenser og om innrømmelsene er saklig begrunnet.",
       "cultural_hypothesis": "Vi uttrykker skepsis til avtaler mellom maktaktører.",
       "alternative": "Beskriv avtalens faktiske bytteforhold og beslutningsprosess.",
-      "variants": [],
+      "variants": [
+        "politisk hestehandel",
+        "hestehandelen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hestehandel",
+          "url": "https://naob.no/ordbok/hestehandel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller konkret hestehandel fra politisk forhandling med prinsipielle innrømmelser; Torgrim Eggen, Jern (2010)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13385,15 +13480,27 @@
       "expression": "Å stå på barrikadene",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Engasjere seg aktivt for en sak.",
-      "critical_analysis": "Synlig engasjement dokumenterer ikke alene sakens verdi eller tiltakets virkning.",
+      "meaning": "Kjempe aktivt og høylytt for en sak.",
+      "critical_analysis": "Kampbildet kan mobilisere støtte, men også skjule nyanser. Høylytt engasjement er ikke nødvendigvis effektivt eller representativt.",
       "cultural_hypothesis": "Vi knytter politisk deltakelse til kamp og motstand.",
       "alternative": "Angi målet, handlingen og dens dokumenterte eller forventede virkning.",
       "variants": [
-        "stå på barrikadene"
+        "stå på barrikadene",
+        "stå på barrikadene for",
+        "står på barrikadene",
+        "stod på barrikadene"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Billedbakgrunn fra barrikader under gatekamper; første idiomatiske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – barrikade",
+          "url": "https://naob.no/ordbok/barrikaden",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller konkret forskansning fra overført engasjement. Gunnar Staalesen (1997) og Hans Petter Sjøli (2005)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13581,13 +13688,25 @@
       "expression": "Det er bare et spill for galleriet",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "En handling framstilles som ment å imponere publikum uten reell substans.",
-      "critical_analysis": "Synlighet er ikke bevis på tomhet eller motiv; virkningen må undersøkes.",
+      "meaning": "Publikumsfrieri eller handlinger som gir et misvisende inntrykk av reell vilje til å handle.",
+      "critical_analysis": "Uttrykket tilskriver ofte motiver. Kritikken må begrunnes med forholdet mellom erklærte mål, konkrete tiltak og dokumenterte resultater.",
       "cultural_hypothesis": "Vi skiller offentlig opptreden fra antatt reell handling.",
       "alternative": "Vurder dokumenterte handlinger, resultater og uttalte mål.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "spill for galleriet",
+        "spille for galleriet"
+      ],
+      "origin": "Billedbakgrunn fra teaterets galleri og appell til publikum; første bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – galleri",
+          "url": "https://naob.no/ordbok/galleri",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller publikumsfrieri fra handlinger som gir et falskt inntrykk av samarbeidsvilje. Politisk eksempel hos Rolf Danielsen (1984)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13595,15 +13714,26 @@
       "expression": "Å ri to hester samtidig",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Forsøke å tilfredsstille to ulike interesser eller holde flere muligheter åpne.",
-      "critical_analysis": "Interesser kan være forenlige; kritikken krever påvisning av reell konflikt.",
+      "meaning": "Forsøke å følge to innbyrdes motstridende strategier samtidig.",
+      "critical_analysis": "Flere mål er ikke nødvendigvis uforenlige. Identifiser den konkrete motsetningen fremfor å anta at enhver dobbel strategi er selvmotsigende.",
       "cultural_hypothesis": "Vi bruker usikker balanse som bilde på politisk dobbelthet.",
       "alternative": "Vis hvilke forpliktelser som eventuelt er uforenlige.",
       "variants": [
-        "ri to hester samtidig"
+        "ri to hester samtidig",
+        "ri på to hester samtidig",
+        "rir to hester samtidig"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hest",
+          "url": "https://naob.no/ordbok/hest",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Politisk bruksbelegg i Arbeiderbladet 30.04.1936; NAOB viser også en tilsvarende engelsk formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13645,16 +13775,28 @@
       "expression": "Å sette dagsorden",
       "category": "politikk",
       "assessment": "metaforisk",
-      "meaning": "Påvirke hvilke saker som får offentlig eller politisk oppmerksomhet.",
-      "critical_analysis": "Synlighet er ikke identisk med kontroll over beslutninger eller opinion.",
+      "meaning": "Bestemme hvilke saker som skal behandles eller debatteres.",
+      "critical_analysis": "Makt over dagsordenen kan forme hvilke problemer som blir synlige. Skill mellom legitim prioritering og systematisk utelukkelse av relevante spørsmål.",
       "cultural_hypothesis": "Vi forstår politisk makt som prioritering av oppmerksomhet.",
       "alternative": "Undersøk hvem som påvirker hvilke temaer, og gjennom hvilke kanaler.",
       "variants": [
         "sette dagsorden",
-        "setter dagsorden"
+        "setter dagsorden",
+        "sette dagsordenen",
+        "setter dagsordenen",
+        "satte dagsordenen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – dagsorden",
+          "url": "https://naob.no/ordbok/dagsorden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "NAOB skiller mellom å bestemme debattens temaer og å ta en enkelt sak opp til debatt. Sistnevnte belagt hos Atle Næss (1990)."
+        }
+      ],
       "status": "utkast"
     },
     {
