@@ -203,13 +203,32 @@
       "expression": "Tid er penger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Tid har økonomisk alternativkostnad.",
-      "critical_analysis": "Tid har også ikke-økonomisk verdi.",
+      "meaning": "Tid som kunne vært brukt til inntektsgivende arbeid kan ha en økonomisk alternativkostnad.",
+      "critical_analysis": "Franklins eksempel gjelder en handelsmanns tapte arbeidsinntekt. Det betyr ikke at all fritid er et økonomisk tap. Hvile, omsorg og læring kan ha verdi uten markedspris.",
       "cultural_hypothesis": "Vi måler produktivitet i penger.",
       "alternative": "Tid er begrenset og har flere former for verdi.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "time is money"
+      ],
+      "origin": "Benjamin Franklin formulerte den engelske setningen i Advice to a Young Tradesman (1748); første bruk og norsk innlånsdato er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Benjamin Franklin – Advice to a Young Tradesman (1748), i Memoirs, bind II",
+          "url": "https://www.gutenberg.org/files/40236/40236-h/40236-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten knytter tid til tapt potensiell arbeidsinntekt."
+        },
+        {
+          "title": "NAOB – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer den norske formuleringen tid er penger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4320,13 +4339,25 @@
       "expression": "Skape synergier",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Samordning skal gi merverdi utover separate bidrag.",
-      "critical_analysis": "Uten en sammenlignbar referanse og kostnadsvurdering er merverdien ikke vist.",
+      "meaning": "Samordne aktiviteter slik at den samlede effekten blir større enn ved separate tiltak.",
+      "critical_analysis": "Synergi er en hypotese om merverdi, ikke et resultat i seg selv. Dokumenter hvilke gevinster som ikke ville oppstått uten samordningen, og trekk fra samordningskostnader.",
       "cultural_hypothesis": "Vi framhever fellesskapets produktivitet.",
       "alternative": "Beskriv hvilke aktiviteter som samordnes og forventet nettoeffekt.",
-      "variants": [],
+      "variants": [
+        "skaper synergier",
+        "skape synergieffekter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forsvarsdepartementets mål og tiltak 2006",
+          "url": "https://www.regjeringen.no/no/dokumenter/forsvarsdepartementets-mal-og-tiltak-200/id102131/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i mål om integrerte forsvarsgrenvise øvelser og ressursutnyttelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4334,13 +4365,33 @@
       "expression": "Ta ut gevinster",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Forventede forbedringer skal omsettes i faktisk nytte.",
-      "critical_analysis": "En beregnet besparelse er ikke nødvendigvis realisert, og kan flytte kostnader til andre.",
+      "meaning": "Omsette forventede fordeler ved et tiltak til faktiske resultater.",
+      "critical_analysis": "En beregnet gevinst er ikke en realisert gevinst. Skill mellom tidsbesparelse, budsjettreduksjon og bedre tjenester; frigjort tid kan brukes til kvalitet fremfor kutt.",
       "cultural_hypothesis": "Vi gjør forbedringer målbare gjennom økonomisk språk.",
       "alternative": "Vis målt gevinst, kostnad og hvem som får nytten.",
-      "variants": [],
+      "variants": [
+        "ta ut gevinstene",
+        "tar ut gevinster"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Prinsipper for digitaliseringsprosjekter (2016)",
+          "url": "https://www.regjeringen.no/no/tema/statlig-forvaltning/it-politikk/prinsipper-for-digitaliseringsprosjekter/id2484486/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet bøyningsform om å ta ut gevinstene ved en ny løsning etter at prosjektet er over; artikkelen omtaler også urealistiske nytteberegninger."
+        },
+        {
+          "title": "Meld. St. 23 (2024–2025) – Fornye, forsterke, forbedre",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-23-20242025/id3096890/?ch=5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk om endring av arbeidsprosesser og oppgavefordeling ved innføring av helseteknologi."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4348,13 +4399,24 @@
       "expression": "Skape merverdi",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "En aktivitet skal tilføre ekstra verdi.",
-      "critical_analysis": "Uten mottaker, referanse og mål er verdien uavklart.",
+      "meaning": "Skape en ytterligere nytte eller verdi sammenlignet med et relevant alternativ.",
+      "critical_analysis": "Merverdi er ikke det samme som mer aktivitet. Oppgi hva som forbedres, for hvem, sammenlignet med hva, og hvilke nye kostnader som oppstår.",
       "cultural_hypothesis": "Vi legitimerer arbeid gjennom påstått nytte.",
       "alternative": "Angi hvem som får hvilken ekstra nytte sammenlignet med alternativet.",
-      "variants": [],
+      "variants": [
+        "skaper merverdi"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Veileder til samfunnssikkerhetsinstruksen",
+          "url": "https://www.regjeringen.no/no/dokumenter/veileder-til-samfunnssikkerhetsinstruksen/id2666864/?ch=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt formulering om at samordning skal gi merverdi ved at sektorene utfyller hverandre."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4376,13 +4438,26 @@
       "expression": "Være fremoverlent",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Være initiativrik og åpen for endring.",
-      "critical_analysis": "Aktivitet og rask endring er ikke nødvendigvis nyttig.",
+      "meaning": "Være aktiv og initiativrik.",
+      "critical_analysis": "Et positivt merkelappord i rekruttering og ledelse. Det kan underforstå at tilbakeholdenhet, kritisk ettertanke og risikovurdering er negative egenskaper. Beskriv heller konkret ønsket atferd.",
       "cultural_hypothesis": "Vi forbinder kroppslig bevegelse med handlekraft.",
       "alternative": "Beskriv hvilket initiativ som trengs og hvorfor.",
-      "variants": [],
+      "variants": [
+        "være framoverlent",
+        "framoverlent",
+        "fremoverlent"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – fremoverlent",
+          "url": "https://naob.no/ordbok/fremoverlent",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka skiller konkret kroppsstilling fra overført betydning og har daterte eksempler fra Adecco, Klassekampen og Dagens Næringsliv i 2014."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4390,13 +4465,33 @@
       "expression": "Ha høy gjennomføringsevne",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Kunne omsette planer til handling.",
-      "critical_analysis": "Gjennomføring av en plan viser ikke nødvendigvis at målet nås eller at planen var god.",
+      "meaning": "Ha kapasitet til å gjennomføre vedtatte planer og oppgaver.",
+      "critical_analysis": "Gjennomføring er ikke det samme som måloppnåelse eller kvalitet. Vurder om beslutningen er god, om ressursene er tilstrekkelige og om gjennomføringen er forsvarlig.",
       "cultural_hypothesis": "Vi vurderer organisasjoner gjennom leveranser.",
       "alternative": "Angi leveranser, tidsfrister, kvalitet og faktisk måloppnåelse.",
-      "variants": [],
+      "variants": [
+        "ha stor gjennomføringsevne",
+        "sterk gjennomføringsevne"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Arbeids- og inkluderingsdepartementets mål og verdier",
+          "url": "https://www.regjeringen.no/no/dep/aid/stillinger/jobb-i-arbeids-og-inkluderingsdepartementet/vare-mal-og-verdier/id2470800/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Departementet bruker den beslektede formen stor gjennomføringsevne som organisasjonsmål."
+        },
+        {
+          "title": "Fremtidens helsetjeneste – i hvilken retning går vi?",
+          "url": "https://www.regjeringen.no/no/aktuelt/norsk-sykehus-og-helsetjenesteforening/id3158167/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk høy gjennomføringsevne brukt i tale om styring og ledelse av helsetjenesten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4432,13 +4527,33 @@
       "expression": "Jobbe i skjæringspunktet mellom",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Arbeide på tvers av fagområder eller interesser.",
-      "critical_analysis": "Faglig overlapp er ikke i seg selv en konkret kompetanse eller leveranse.",
+      "meaning": "Arbeide med oppgaver som berører flere fagområder eller interesser.",
+      "critical_analysis": "Metaforen kan beskrive reell tverrfaglighet, men sier lite om hvilke konkrete oppgaver, kompetanser eller konflikter rollen omfatter.",
       "cultural_hypothesis": "Vi verdsetter tverrfaglighet.",
       "alternative": "Navngi fagene og hvordan de kombineres i arbeidet.",
-      "variants": [],
+      "variants": [
+        "arbeide i skjæringspunktet mellom",
+        "jobber i skjæringspunktet mellom"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digitaliserings- og forvaltningsdepartementet – Åste",
+          "url": "https://www.regjeringen.no/no/dep/dfd/jobbe-i-digitaliserings-og-forvaltningsdepartementet/hvordan-er-det-hos-oss2/aste/id3100727/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruk av jobber i skjæringspunktet mellom juss og politikk i en presentasjon av departementsarbeid."
+        },
+        {
+          "title": "Møt ansatte i departementene – Ulrike",
+          "url": "https://www.regjeringen.no/no/aktuelt/jobb-i-departementene/karrieremuligheter/mot-ansatte-i-departementene/ulrike/id3087974/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk om arbeid i et departement mellom politikk og juridisk regelverksutvikling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4642,13 +4757,33 @@
       "expression": "Lavthengende frukter",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Tiltak med antatt lav innsats og rask gevinst.",
-      "critical_analysis": "Enkle tiltak kan ha liten effekt eller skjulte kostnader.",
+      "meaning": "Muligheter som anses enkle å realisere med begrenset innsats eller risiko.",
+      "critical_analysis": "Enkel gjennomføring er ikke nødvendigvis det samme som størst samfunnsnytte. En ensidig prioritering av raske tiltak kan fortrenge langsiktige forbedringer.",
       "cultural_hypothesis": "Vi søker raske og synlige resultater.",
       "alternative": "Vurder tiltak etter innsats, effekt og avhengigheter.",
-      "variants": [],
+      "variants": [
+        "lavthengende frukt",
+        "plukke lavthengende frukter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Program for bedre styring og ledelse i staten – Gode råd for å løse digitale knuter",
+          "url": "https://nettsteder.regjeringen.no/bedrestyringogledelse/nyheter/gode-rad-for-a-lose-digitale-knuter/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i råd om gevinstrealisering i digitaliseringsprosjekter."
+        },
+        {
+          "title": "Kommunekommisjonen – Innspill fra Nord Jæren interkommunale politiske råd (24.09.2025)",
+          "url": "https://nettsteder.regjeringen.no/kommunekommisjonen/2025/09/24/innspill-4/",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket brukes om forslag som kan realiseres uten omfattende utredning eller betydelige statlige tilleggsbevilgninger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4754,13 +4889,25 @@
       "expression": "Ha stor takhøyde",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Gi rom for ulike meninger.",
-      "critical_analysis": "Toleranse må vise seg når ubehagelig kritikk faktisk fremmes.",
+      "meaning": "Tolerere avvikende oppfatninger og holdninger.",
+      "critical_analysis": "En erklæring om takhøyde dokumenterer ikke faktisk trygghet for å være uenig. Undersøk hvordan kritiske innspill mottas, og om ansatte kan varsle uten negative reaksjoner.",
       "cultural_hypothesis": "Vi framstiller frihet som et stort rom.",
       "alternative": "Vis hvordan uenighet behandles og hvilke grenser som gjelder.",
-      "variants": [],
+      "variants": [
+        "stor takhøyde",
+        "takhøyde for uenighet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – takhøyde",
+          "url": "https://naob.no/ordbok/takh%C3%B8yde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Overført betydning dokumentert med Jan Brøggers eksempel om teologisk debatt i Aftenposten, 1995."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4866,13 +5013,33 @@
       "expression": "Effektivisere driften",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Øke forholdet mellom nytte og ressursbruk.",
-      "critical_analysis": "Lavere kostnad er ikke nødvendigvis høyere effektivitet hvis kvalitet eller nytte faller.",
+      "meaning": "Endre driften for å få mer nytte av ressursene, eller opprettholde ønskede resultater med mindre ressursbruk.",
+      "critical_analysis": "En budsjettreduksjon er ikke automatisk en effektivisering. Vurder kvalitet, ventetid, arbeidsbelastning og kostnader som flyttes til andre. Angi om målet er kostnads-, formåls- eller prioriteringseffektivitet.",
       "cultural_hypothesis": "Vi bruker ressursbesparelse som prestasjonsmål.",
       "alternative": "Mål samlet nytte, kvalitet og kostnad før og etter.",
-      "variants": [],
+      "variants": [
+        "effektiviserer driften",
+        "effektivisering av driften"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Prop. 1 S (2021–2022) – Olje- og energidepartementet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20212022/id2874787/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk knyttet til årlig avbyråkratiserings- og effektiviseringsreform."
+        },
+        {
+          "title": "Meld. St. 14 (2023–2024) – Nasjonal transportplan 2025–2036",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20232024/id3030714/?ch=3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Gjengir DFØs skille mellom kostnads-, formåls- og prioriteringseffektivitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4880,13 +5047,32 @@
       "expression": "Optimalisere ressursbruken",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Finne en best mulig bruk av ressurser.",
-      "critical_analysis": "Uten målfunksjon og begrensninger kan optimalitet ikke vurderes.",
+      "meaning": "Tilpasse ressursbruken for å oppnå best mulig resultat etter valgte kriterier.",
+      "critical_analysis": "Et optimum krever et definert mål og rammebetingelser. Uten disse kan uttrykket skjule konflikter mellom økonomi, kvalitet, beredskap og arbeidsmiljø.",
       "cultural_hypothesis": "Vi bruker teknisk presisjon som kvalitetsmarkør.",
       "alternative": "Angi hva som skal maksimeres eller minimeres og under hvilke begrensninger.",
-      "variants": [],
+      "variants": [
+        "optimaliserer ressursbruken"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St.meld. nr. 26 (2000–2001) – Om virksomheten til Posten Norge BA",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-26-2000-2001-/id194206/?ch=11",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i omtale av prosjektet Effektive Administrative Prosesser."
+        },
+        {
+          "title": "Fremtidens digitale Norge",
+          "url": "https://www.regjeringen.no/no/dokumenter/fremtidens-digitale-norge/id3054645/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk om KI, personellbehov og ressursallokering i helsevesenet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4922,13 +5108,32 @@
       "expression": "Kontinuerlig forbedring",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Gjenta evaluering og forbedring av praksis.",
-      "critical_analysis": "Ikke all endring er en forbedring, og stabilitet kan ha egen verdi.",
+      "meaning": "Systematisk gjentakelse av evaluering og forbedring av arbeidsprosesser, produkter eller tjenester.",
+      "critical_analysis": "En legitim arbeidsmetode, men forbedring forutsetter et definert mål. Stadig endring eller økt tempo kan også føre til tap av stabilitet, læringstid og arbeidsmiljø.",
       "cultural_hypothesis": "Vi verdsetter løpende utvikling.",
       "alternative": "Dokumenter forbedringssyklus, sammenligningsgrunnlag og effekt.",
-      "variants": [],
+      "variants": [
+        "kontinuerlig forbedringsarbeid"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 18 (2011–2012) – Virksomheten til Posten Norge AS",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld-st-18-20112012/id679905/?ch=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk om prosesser, produkter og tjenester, med mål om kundeverdi og redusert unødig ressursbruk."
+        },
+        {
+          "title": "Arbeidsgiverstrategi 2024–2027",
+          "url": "https://www.regjeringen.no/no/dokumenter/arbeidsgiverstrategi-2024-2027/id3035042/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruk om læringskultur, forbedring og innovasjon i statlig arbeidsgiverpolitikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4964,13 +5169,25 @@
       "expression": "Tas med i det videre arbeidet",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Et innspill skal inngå i senere vurdering.",
-      "critical_analysis": "Det sier ikke hvordan innspillet vil påvirke beslutningen eller om det følges opp.",
+      "meaning": "Gi uttrykk for at et innspill eller forslag skal vurderes videre.",
+      "critical_analysis": "Formuleringen kan være en legitim prosessbeskrivelse, men gir ingen garanti for endring. Angi ansvarlig person, tidspunkt for vurdering og hvordan utfallet blir dokumentert.",
       "cultural_hypothesis": "Vi signaliserer mottak uten å binde utfallet.",
       "alternative": "Angi hvordan innspillet vurderes og når svaret foreligger.",
-      "variants": [],
+      "variants": [
+        "ta med i det videre arbeidet",
+        "tar med oss i det videre arbeidet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tale på LO-arrangement: Hvordan bygger vi yrkesveien i utdanningssystemet i Norge?",
+          "url": "https://www.regjeringen.no/no/aktuelt/hvordan-bygger-vi-yrkesveien-i-utdanningssystemet-i-norge/id3152515/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet aktiv formulering om å ta et innspill med i videre arbeid; dokumenterer ikke den passive hovedformens første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4992,13 +5209,24 @@
       "expression": "Innenfor eksisterende rammer",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Arbeid skal skje uten å overskride gitte grenser.",
-      "critical_analysis": "Rammene kan være økonomiske, juridiske eller organisatoriske og må identifiseres.",
+      "meaning": "Gjennomføre tiltak uten å utvide de angitte budsjettmessige eller organisatoriske rammene.",
+      "critical_analysis": "At et tiltak ikke får en ny bevilgning betyr ikke at det er kostnadsfritt. Det kan kreve omprioritering av penger, personell eller kapasitet fra andre oppgaver.",
       "cultural_hypothesis": "Vi søker forutsigbarhet og budsjettkontroll.",
       "alternative": "Angi hvilke rammer som gjelder og hva som eventuelt må endres.",
-      "variants": [],
+      "variants": [
+        "innenfor eksisterende økonomiske rammer"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2025: 1 – Felles ansvar, felles gevinst",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2025-1/id3083356/?ch=6",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering om økonomiske rammer for Kompetansepolitisk råd; utredningen viser til allerede eksisterende sekretariatsressurser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5006,13 +5234,33 @@
       "expression": "Vi skal være en attraktiv arbeidsplass",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Organisasjonen vil tiltrekke og beholde ansatte.",
-      "critical_analysis": "Attraktivitet varierer mellom grupper og kan ikke fastslås gjennom visjonstekst.",
+      "meaning": "Ha arbeidsvilkår og et arbeidsmiljø som gjør at ansatte ønsker å søke seg til og bli i virksomheten.",
+      "critical_analysis": "Attraktivitet er et mål, ikke et resultat. Undersøk lønn, belastning, autonomi, trygghet, turnover og ansattes egne erfaringer fremfor bare arbeidsgiverens selvbeskrivelse.",
       "cultural_hypothesis": "Vi bruker omdømme som tegn på organisatorisk verdi.",
       "alternative": "Angi hvilke arbeidsvilkår som forbedres og hvordan ansatte vurderer dem.",
-      "variants": [],
+      "variants": [
+        "være en attraktiv arbeidsplass",
+        "skape en attraktiv arbeidsplass"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St.meld. nr. 48 (2000–2001) – Om NSB BAs virksomhet 2001–2003",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-48-2000-2001-/id195107/?ch=1",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet målformulering om å være en attraktiv arbeidsplass med kompetente og serviceinnstilte ansatte."
+        },
+        {
+          "title": "Prop. 87 S (2023–2024) – Forsvarsløftet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-87-s-20232024/id3032217/?ch=5",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Formuleringen brukes om Forsvarets arbeidsmiljø, lønnsvilkår og insentiver."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6252,13 +6500,24 @@
       "expression": "Arbeid adler mannen",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Arbeid forbindes med moralsk eller sosial verdi.",
-      "critical_analysis": "Arbeidsstatus er ikke mål på menneskeverd; arbeidets vilkår og formål varierer.",
+      "meaning": "Arbeid fremstilles som en kilde til moralsk eller sosial verdi.",
+      "critical_analysis": "Arbeid kan gi mening, mestring og inntekt, men menneskeverd er ikke avhengig av lønnet sysselsetting. Skill også mellom betalt arbeid, omsorgsarbeid, frivillig innsats og andre aktiviteter.",
       "cultural_hypothesis": "Uttrykket kan gjenspeile et ideal om arbeid som dyd.",
       "alternative": "Meningsfullt og forsvarlig arbeid kan ha verdi uten å definere menneskeverdet.",
-      "variants": [],
+      "variants": [
+        "arbeidet adler mannen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hans A. Tvedt – Arbeidet adler mannen (2015)",
+          "url": "https://klisjeer.no/2015/11/06/arbeidet-adler-mannen/",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Sekundærkilde om ordtaket og beslektede formuleringer på engelsk og tysk; dokumenterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6266,13 +6525,22 @@
       "expression": "Lediggang er roten til alt ondt",
       "category": "ordtak",
       "assessment": "misvisende",
-      "meaning": "Inaktivitet framstilles som kilde til all moralsk skade.",
-      "critical_analysis": "Hvile og fritid kan være verdifulle, og skadelige handlinger har mange årsaker.",
+      "meaning": "Ordtak som advarer mot at lediggang uten meningsfylte oppgaver kan føre til ugagn.",
+      "critical_analysis": "Ordtaket moraliserer over inaktivitet. Frivillig hvile, sykdom, ufrivillig arbeidsledighet og meningsfull aktivitet uten lønn er forskjellige situasjoner. Fravær av lønnet arbeid er ikke bevis på moralsk svikt.",
       "cultural_hypothesis": "Uttrykket kan gjøre travelhet til et moralsk ideal.",
       "alternative": "Skill nødvendig hvile fra konkrete problemer ved mangel på aktivitet.",
       "variants": [],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB foreslår en mulig sammenblanding av et eldre lediggangsordtak og 1 Tim 6,10; opprinnelsen er usikker.",
+      "sources": [
+        {
+          "title": "NAOB – lediggang",
+          "url": "https://naob.no/ordbok/lediggang",
+          "supports": "meaning, comparative_usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt hovedform registrert; beslektet ordtak hos Ibsen i en utgave av Brand fra 1885. NAOB oppgir mulig, ikke sikkert, opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6280,13 +6548,25 @@
       "expression": "Man må yte før man kan nyte",
       "category": "ordtak",
       "assessment": "kontekstavhengig",
-      "meaning": "Innsats fremstilles som forutsetning for belønning.",
-      "critical_analysis": "Hvile, omsorg og grunnleggende behov bør ikke nødvendigvis fortjenes gjennom prestasjon.",
+      "meaning": "Innsats fremstilles som en forutsetning for belønning eller nytelse.",
+      "critical_analysis": "Prinsippet kan uttrykke gjensidighet, men blir problematisk som universell moralsk regel. Hvile, mat og trygghet kan være forutsetninger for innsats, og grunnleggende rettigheter skal ikke nødvendigvis fortjenes.",
       "cultural_hypothesis": "Uttrykket kan knytte verdi til gjensidighet og produktivitet.",
       "alternative": "Avklar hvilke goder som krever bidrag, og hvilke som er grunnleggende behov.",
-      "variants": [],
+      "variants": [
+        "du skal yte før du kan nyte",
+        "yte før man kan nyte"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Høie – Hyttehygge med Høie",
+          "url": "https://www.hoie.no/article/hyttehygge",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering brukt i kommersiell tekst om belønning etter fjelltur; udaterte bruksbelegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6294,13 +6574,65 @@
       "expression": "Det skal lønne seg å jobbe",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Arbeid bør gi økonomiske eller andre fordeler.",
-      "critical_analysis": "Rådet avgjør ikke nivået på lønn, skatt, ytelser eller vern for dem som ikke kan arbeide.",
+      "meaning": "Lønnet arbeid skal gi en økonomisk fordel sammenlignet med relevante alternativer.",
+      "critical_analysis": "Et politisk mål som ikke alene bestemmer hvordan det bør nås. Høyere lønn, lavere nødvendige utgifter og endrede ytelser har forskjellige fordelingsvirkninger. Skille mellom insentiver og et forsvarlig inntektsgrunnlag for dem som ikke kan arbeide. Retorikken om å stå opp om morgenen kan gjøre en økonomisk insentivdiskusjon til et spørsmål om personlig pliktmoral. Påstanden om at samfunnet må arbeide mer må dessuten skilles fra forslag om å øke individuell arbeidstid, redusere ufrivillig deltid, øke sysselsettingen eller endre produktiviteten.",
       "cultural_hypothesis": "Uttrykket kan uttrykke et ideal om økonomiske insentiver og gjensidighet.",
       "alternative": "Angi hvilke insentiver og fordelingsvirkninger som menes.",
-      "variants": [],
+      "variants": [
+        "det skal lønne seg å arbeide",
+        "det må lønne seg å jobbe"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Statsministerens tale til Norsk Arbeidsmandsforbunds landsmøte (2023)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-tale-til-norsk-arbeidsmandsforbunds-landsmote/id2993632/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Jonas Gahr Støre bruker den eksakte formuleringen sammen med samfunnets støtte til å komme i arbeid."
+        },
+        {
+          "title": "Meld. St. 33 (2023–2024) – En forsterket arbeidslinje",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-33-20232024/id3052167/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt formulering som del av arbeidslinjen."
+        },
+        {
+          "title": "Prop. 1 S (2016–2017) – Arbeids- og sosialdepartementet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-asd-20162017/id2513686/?ch=2",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Solberg-regjeringens budsjettproposisjon bruker varianten om at det skal lønne seg å arbeide."
+        },
+        {
+          "title": "Stortingets referat, 17. februar 2021 – Erna Solberg",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2020-2021/refs-202021-02-17/?m=1",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet politisk retorikk: Solberg viser til perspektivmeldingen og sier at vi kommer til å måtte jobbe mer for å få frem handlingsrommet. Dette er ikke et eksakt belegg for hoveduttrykket."
+        },
+        {
+          "title": "Statsministerens tale på landsmøtet i Arbeiderpartiet (2025)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-tale-pa-landsmotet-i-arbeiderpartiet/id3095390/",
+          "supports": "usage, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Støre bruker både formuleringen om at det må lønne seg å stå opp om morgenen og varianten det må lønne seg å jobbe, i en sammenheng om fordeling og kjøpekraft."
+        },
+        {
+          "title": "Meld. St. 14 (2020–2021) – Perspektivmeldingen 2021",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20202021/id2834218/?ch=9",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Solberg-regjeringen begrunner arbeidslinjen blant annet med økonomiske insentiver og viser til redusert marginalskatt på arbeid."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8546,13 +8878,25 @@
       "expression": "Penger avler penger",
       "category": "økonomi",
       "assessment": "metaforisk",
-      "meaning": "Kapital kan gi avkastning og dermed øke over tid.",
-      "critical_analysis": "Avkastning er ikke garantert og kan være negativ etter kostnader og inflasjon.",
+      "meaning": "Kapital kan gi avkastning som igjen investeres og gir ytterligere avkastning.",
+      "critical_analysis": "Rentes rente og reinvestert avkastning kan forsterke eksisterende formuesforskjeller, men avkastning er ikke garantert. Risiko, kostnader, skatter og institusjonelle rammer påvirker utviklingen.",
       "cultural_hypothesis": "Vi framstiller kapitalvekst som en naturlig prosess.",
       "alternative": "Skill kapital, avkastning, risiko og kostnader.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "penger avler mere penger",
+        "money begets money"
+      ],
+      "origin": "Beslektet engelsk formulering dokumentert hos Benjamin Franklin i Advice to a Young Tradesman (1748); første norske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Benjamin Franklin – Advice to a Young Tradesman (1748), i Memoirs, bind II",
+          "url": "https://www.gutenberg.org/files/40236/40236-h/40236-h.htm",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten bruker en reproduksjonsmetafor om penger og sammensatt avkastning; ikke et norsk bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14771,13 +15115,24 @@
       "expression": "Moder jord",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Jorden fremstilles som omsorgsgivende mor.",
-      "critical_analysis": "Naturprosesser er ikke nødvendigvis omsorgsfulle.",
+      "meaning": "Jorden personifiseres som opphav til og livsgrunnlag for levende vesener.",
+      "critical_analysis": "Personifikasjonen kan uttrykke tilhørighet og omsorg, men naturen har ikke nødvendigvis menneskelige hensikter. Skill symbolsk betydning fra biologiske og geologiske prosesser.",
       "cultural_hypothesis": "Vi personifiserer planeten.",
       "alternative": "Beskriv økologisk avhengighet uten å anta hensikt.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "moderjord"
+      ],
+      "origin": "NAOB viser til latin terra mater; første norske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "NAOB – jord",
+          "url": "https://naob.no/ordbok/jord",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer personifikasjonen, latinsk språklig bakgrunn og litterært belegg hos Bertrand Besigye (2004)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14799,13 +15154,25 @@
       "expression": "Naturens luner",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Naturhendelser beskrives som skiftende humør.",
-      "critical_analysis": "Variasjon utelukker ikke forklarlige mekanismer.",
+      "meaning": "Uforutsigbare hendelser eller skiftende forhold i naturen.",
+      "critical_analysis": "Å gi naturen humør kan gjøre hendelser lettere å beskrive, men kan også skjule målbare årsaker, menneskelig påvirkning og muligheten for forebygging.",
       "cultural_hypothesis": "Vi personifiserer usikkerhet.",
       "alternative": "Undersøk prosesser og prognosebegrensninger.",
-      "variants": [],
+      "variants": [
+        "værets luner",
+        "naturens lune"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – lune",
+          "url": "https://naob.no/ordbok/luner",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk registrert under overført betydning. Beslektet belegg om isens luner hos Carl Emil Vogt (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14843,13 +15210,24 @@
       "expression": "Den sterkeste overlever",
       "category": "samfunn",
       "assessment": "misvisende",
-      "meaning": "Overlevelse knyttes til styrke.",
-      "critical_analysis": "Biologisk tilpasning handler ikke bare om fysisk styrke og begrunner ikke moralske rettigheter.",
+      "meaning": "Overlevelse fremstilles som konkurranse der de sterkeste vinner; biologisk naturlig utvalg handler mer presist om relativ reproduktiv suksess under bestemte forhold.",
+      "critical_analysis": "Fysisk styrke er ikke det samme som biologisk tilpasning. Samarbeid, miljø og reproduksjon kan være avgjørende. En beskrivelse av naturlig utvalg gir heller ikke i seg selv en etisk begrunnelse for sosial ulikhet.",
       "cultural_hypothesis": "Vi overfører konkurransebilder til samfunn.",
       "alternative": "Skill biologisk mekanisme fra norm.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "survival of the fittest"
+      ],
+      "origin": "Beslektet engelsk formulering survival of the fittest er dokumentert i Darwins femte utgave av On the Origin of Species (1869). Norsk formulering og første bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Charles Darwin – On the Origin of Species, 5. utgave (1869)",
+          "url": "https://darwin-online.org.uk/content/contentblock?basepage=1&hitpage=520&itemID=F387&viewtype=text",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Primærteksten dokumenterer den engelske formuleringen i sammenheng med naturlig utvalg, ikke den norske oversettelsen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15001,16 +15379,26 @@
       "expression": "Et grønt skifte",
       "category": "politikk",
       "assessment": "upresist",
-      "meaning": "Omstilling mot mindre miljøbelastning.",
-      "critical_analysis": "Et grønt navn dokumenterer ikke miljøgevinst.",
+      "meaning": "Omstilling av samfunnet i retning av mindre klima- og miljøbelastning.",
+      "critical_analysis": "Et politisk mål er ikke et dokumentert resultat. Angi hvilke utslipp, naturinngrep og ressursstrømmer som faktisk endres, og hvem som bærer kostnadene.",
       "cultural_hypothesis": "Vi gir omstilling identitet gjennom farge.",
       "alternative": "Oppgi belastning, reduksjon og utgangspunkt.",
       "variants": [
         "Det grønne skiftet",
-        "Grønt skifte"
+        "Grønt skifte",
+        "grønt skifte i økonomien"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2020: 2 – Fremtidige kompetansebehov III",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2020-2/id2689744/?ch=7",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Utredningen definerer uttrykket i sin egen sammenheng som overgang til et lavutslippssamfunn og påpeker at begrepet ikke har én presis definisjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15018,13 +15406,24 @@
       "expression": "Grønn vekst",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Økonomisk vekst med redusert miljøbelastning.",
-      "critical_analysis": "Absolutt og relativ belastning må skilles.",
+      "meaning": "Økonomisk vekst kombinert med mål om redusert negativ miljøpåvirkning og mer effektiv ressursbruk.",
+      "critical_analysis": "Skill mellom relativ frikobling, der belastningen per produsert enhet synker, og absolutt frikobling, der samlet belastning synker. Vekstbetegnelsen alene dokumenterer ingen av delene.",
       "cultural_hypothesis": "Vi søker å forene økonomiske og økologiske mål.",
       "alternative": "Mål produksjon og samlet miljøpåvirkning.",
-      "variants": [],
+      "variants": [
+        "green growth"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "OECD – Green growth in Southeast Asia: Trends and commitments",
+          "url": "https://www.oecd.org/en/publications/towards-greener-and-more-inclusive-societies-in-southeast-asia_294ce081-en/full-report/component-7.html",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "OECD beskriver ulike definisjoner av green growth med frikobling som fellestrekk. Engelsk faglig kontekst, ikke datert norsk førstebelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15074,13 +15473,24 @@
       "expression": "Miljøvennlig",
       "category": "medier",
       "assessment": "upresist",
-      "meaning": "Et produkt omtales som gunstig for miljøet.",
-      "critical_analysis": "Ulike belastninger og sammenligninger kan skjules.",
+      "meaning": "Som belaster miljøet lite eller i mindre grad enn relevante alternativer, avhengig av sammenhengen.",
+      "critical_analysis": "En generell positiv merkelapp kan skjule avveininger mellom klima, naturmangfold, giftstoffer og ressursbruk. Angi sammenligningsgrunnlag og den konkrete egenskapen påstanden gjelder.",
       "cultural_hypothesis": "Vi gir miljøhensyn positive merkelapper.",
       "alternative": "Angi indikator og sammenligningsgrunnlag.",
-      "variants": [],
+      "variants": [
+        "miljøvennlige"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – miljøvennlig",
+          "url": "https://naob.no/ordbok/milj%C3%B8vennlig",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka dokumenterer ordet og bruk om blant annet boligmiljø. Kritisk analyse er redaksjonell, ikke et sitat fra ordboka."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15102,15 +15512,26 @@
       "expression": "Grønnvasking",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Miljøpåstander kritiseres som misvisende.",
-      "critical_analysis": "En miljøpåstand er ikke automatisk misvisende fordi produktet også har negative egenskaper.",
+      "meaning": "Misvisende framstilling av et produkts eller en virksomhets miljøegenskaper.",
+      "critical_analysis": "Begrepet betegner et reelt problem, men er ikke bevis på at en bestemt påstand er villedende. Sammenlign markedsføringen med etterprøvbare resultater, avgrensninger og vesentlige utelatelser.",
       "cultural_hypothesis": "Vi reagerer på avstand mellom ord og praksis.",
       "alternative": "Sammenlign påstanden med dokumentasjonen.",
       "variants": [
-        "Greenwashing"
+        "Greenwashing",
+        "grønnvaske",
+        "grønnvasket"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – grønnvasking",
+          "url": "https://snl.no/gr%C3%B8nnvasking",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Fagartikkel beskriver misvisende miljømarkedsføring og norske eksempler. Første bruk av ordet ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15118,15 +15539,26 @@
       "expression": "Klimaavtrykk",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Klimapåvirkning uttrykkes som avtrykk.",
-      "critical_analysis": "Beregningen avhenger av metode og systemgrense.",
+      "meaning": "En handlings, vares eller virksomhets belastning på klimaet, ofte uttrykt som klimagassutslipp.",
+      "critical_analysis": "Et avtrykk er en beregnet størrelse med valgte systemgrenser. Sammenlign beregningsmetoder, utslippskilder, tidshorisont og hva som utelates.",
       "cultural_hypothesis": "Vi gir usynlige utslipp fysisk form.",
       "alternative": "Angi utslipp, livsløpsgrense og usikkerhet.",
       "variants": [
-        "Klimafotavtrykk"
+        "Klimafotavtrykk",
+        "klimaavtrykket",
+        "klimafotavtrykket"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – klimaavtrykk",
+          "url": "https://naob.no/ordbok/klimaavtrykk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Ordboka registrerer klimaavtrykk og klimafotavtrykk, med belegg i Avisa Nordland 24.05.2008 og Nationen 13.02.2017."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15220,15 +15652,26 @@
       "expression": "Fra vugge til grav",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Vurdere produktets livsløp fra produksjon til avhending.",
-      "critical_analysis": "Resultatet avhenger av grenser, data og antakelser.",
+      "meaning": "Hele livsløpet; i miljøanalyse fra råvareuttak og produksjon til bruk og avhending.",
+      "critical_analysis": "Livsløpsperspektivet er et nyttig faglig verktøy, ikke i seg selv en klisjé. Resultatene avhenger av systemgrenser, datakvalitet, funksjonell enhet og hvordan gjenbruk og gjenvinning regnes inn.",
       "cultural_hypothesis": "Vi beskriver produktlevetid gjennom menneskeliv.",
       "alternative": "Oppgi faser og miljøvirkninger.",
       "variants": [
-        "Cradle to grave"
+        "Cradle to grave",
+        "fra vuggen til graven",
+        "fra vugge-til-grav"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2002: 19 – Avfallsforebygging",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2002-19/id145734/?ch=4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Figur 3.1 dokumenterer norsk miljøfaglig bruk om produkters livsløp i 2002; ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15340,13 +15783,24 @@
       "expression": "Føre var-prinsippet",
       "category": "samfunn",
       "assessment": "kontekstavhengig",
-      "meaning": "Usikkerhet om alvorlig skade kan begrunne forebygging.",
-      "critical_analysis": "Prinsippet krever vurdering av risiko og forholdsmessighet, ikke forbud mot all usikkerhet.",
+      "meaning": "Miljørettslig prinsipp om å ta hensyn til risiko for skade når kunnskapen er utilstrekkelig.",
+      "critical_analysis": "Prinsippet er ikke det samme som et krav om null risiko. I norsk naturforvaltning må kunnskapsgrunnlag, skadens alvor og risiko vurderes konkret. En generell henvisning erstatter ikke begrunnelsen.",
       "cultural_hypothesis": "Vi søker vern ved ufullstendig kunnskap.",
       "alternative": "Beskriv skade, usikkerhet og tiltak.",
-      "variants": [],
+      "variants": [
+        "føre-var-prinsippet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ot.prp. nr. 52 (2008–2009) – Naturmangfoldloven, merknader til § 9",
+          "url": "https://www.regjeringen.no/no/dokumenter/otprp-nr-52-2008-2009-/id552112/?ch=21",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Lovforarbeidet skiller håndtering av mangelfull kunnskap fra risiko for alvorlig eller irreversibel skade."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15354,15 +15808,26 @@
       "expression": "Forurenser betaler",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Kostnader ved forurensning bør bæres av den ansvarlige.",
-      "critical_analysis": "Kostnad kan overføres til andre; ansvar og måling må avklares.",
+      "meaning": "Prinsipp om at den ansvarlige for forurensning skal bære kostnadene ved å begrense eller rette opp miljøskaden.",
+      "critical_analysis": "Skillet mellom formell betalingsplikt og faktisk økonomisk byrde er viktig: kostnader kan overføres til kunder, arbeidstakere eller andre. Betaling gir heller ikke automatisk tillatelse til å skade miljøet.",
       "cultural_hypothesis": "Vi knytter miljøansvar til insentiver.",
       "alternative": "Angi kilde, ansvar og faktisk kostnadsfordeling.",
       "variants": [
-        "Forurenseren betaler"
+        "Forurenseren betaler",
+        "forurenser skal betale",
+        "forurenser betaler-prinsippet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 16 (2019–2020) – Nye mål i kulturmiljøpolitikken",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-16-20192020/id2697781/?ch=4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Meldingen omtaler prinsippet som innarbeidet i miljøforvaltningen og knytter ansvar til kostnader ved å redusere skade."
+        }
+      ],
       "status": "utkast"
     },
     {
