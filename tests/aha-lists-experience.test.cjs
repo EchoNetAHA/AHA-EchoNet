@@ -58,11 +58,11 @@ function makeContext(seed = {}) {
 }
 
 const listsHtml = fs.readFileSync(path.join(__dirname, '..', 'lists.html'), 'utf8');
-assert.match(listsHtml, /<h1 id="lists-module-title">Begrepslister<\/h1>/, 'Lists page should render the product title');
+assert.match(listsHtml, /<h1 id="lists-module-title">Samlinger<\/h1>/, 'Lists page should render the product title');
 assert.match(listsHtml, /relaterte ord og begreper/, 'Lists page should render the concept-list purpose');
 assert.match(listsHtml, /id="aha-module-health"/, 'Lists page should include a textual health badge');
-assert.match(listsHtml, /href="#concept-lists-create">Lag begrepsliste<\/a>/, 'concept list creation should be primary');
-assert.match(listsHtml, /<h2>Samlinger<\/h2>/, 'existing reference collections should remain available as Samlinger');
+assert.match(listsHtml, /href="#concept-lists-create">Lag begrepsliste<\/a>/, 'concept list creation should stay reachable');
+assert.match(listsHtml, /<h2>Mine samlinger<\/h2>/, 'existing reference collections should remain available as Samlinger');
 
 const empty = makeContext({ aha_lists_v1: '[]' });
 empty.Lists.render();
