@@ -4320,13 +4320,25 @@
       "expression": "Skape synergier",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Samordning skal gi merverdi utover separate bidrag.",
-      "critical_analysis": "Uten en sammenlignbar referanse og kostnadsvurdering er merverdien ikke vist.",
+      "meaning": "Samordne aktiviteter slik at den samlede effekten blir større enn ved separate tiltak.",
+      "critical_analysis": "Synergi er en hypotese om merverdi, ikke et resultat i seg selv. Dokumenter hvilke gevinster som ikke ville oppstått uten samordningen, og trekk fra samordningskostnader.",
       "cultural_hypothesis": "Vi framhever fellesskapets produktivitet.",
       "alternative": "Beskriv hvilke aktiviteter som samordnes og forventet nettoeffekt.",
-      "variants": [],
+      "variants": [
+        "skaper synergier",
+        "skape synergieffekter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forsvarsdepartementets mål og tiltak 2006",
+          "url": "https://www.regjeringen.no/no/dokumenter/forsvarsdepartementets-mal-og-tiltak-200/id102131/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i mål om integrerte forsvarsgrenvise øvelser og ressursutnyttelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4334,13 +4346,33 @@
       "expression": "Ta ut gevinster",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Forventede forbedringer skal omsettes i faktisk nytte.",
-      "critical_analysis": "En beregnet besparelse er ikke nødvendigvis realisert, og kan flytte kostnader til andre.",
+      "meaning": "Omsette forventede fordeler ved et tiltak til faktiske resultater.",
+      "critical_analysis": "En beregnet gevinst er ikke en realisert gevinst. Skill mellom tidsbesparelse, budsjettreduksjon og bedre tjenester; frigjort tid kan brukes til kvalitet fremfor kutt.",
       "cultural_hypothesis": "Vi gjør forbedringer målbare gjennom økonomisk språk.",
       "alternative": "Vis målt gevinst, kostnad og hvem som får nytten.",
-      "variants": [],
+      "variants": [
+        "ta ut gevinstene",
+        "tar ut gevinster"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Prinsipper for digitaliseringsprosjekter (2016)",
+          "url": "https://www.regjeringen.no/no/tema/statlig-forvaltning/it-politikk/prinsipper-for-digitaliseringsprosjekter/id2484486/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet bøyningsform om å ta ut gevinstene ved en ny løsning etter at prosjektet er over; artikkelen omtaler også urealistiske nytteberegninger."
+        },
+        {
+          "title": "Meld. St. 23 (2024–2025) – Fornye, forsterke, forbedre",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-23-20242025/id3096890/?ch=5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk om endring av arbeidsprosesser og oppgavefordeling ved innføring av helseteknologi."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4432,13 +4464,33 @@
       "expression": "Jobbe i skjæringspunktet mellom",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Arbeide på tvers av fagområder eller interesser.",
-      "critical_analysis": "Faglig overlapp er ikke i seg selv en konkret kompetanse eller leveranse.",
+      "meaning": "Arbeide med oppgaver som berører flere fagområder eller interesser.",
+      "critical_analysis": "Metaforen kan beskrive reell tverrfaglighet, men sier lite om hvilke konkrete oppgaver, kompetanser eller konflikter rollen omfatter.",
       "cultural_hypothesis": "Vi verdsetter tverrfaglighet.",
       "alternative": "Navngi fagene og hvordan de kombineres i arbeidet.",
-      "variants": [],
+      "variants": [
+        "arbeide i skjæringspunktet mellom",
+        "jobber i skjæringspunktet mellom"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digitaliserings- og forvaltningsdepartementet – Åste",
+          "url": "https://www.regjeringen.no/no/dep/dfd/jobbe-i-digitaliserings-og-forvaltningsdepartementet/hvordan-er-det-hos-oss2/aste/id3100727/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Bruk av jobber i skjæringspunktet mellom juss og politikk i en presentasjon av departementsarbeid."
+        },
+        {
+          "title": "Møt ansatte i departementene – Ulrike",
+          "url": "https://www.regjeringen.no/no/aktuelt/jobb-i-departementene/karrieremuligheter/mot-ansatte-i-departementene/ulrike/id3087974/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk om arbeid i et departement mellom politikk og juridisk regelverksutvikling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4642,13 +4694,33 @@
       "expression": "Lavthengende frukter",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "Tiltak med antatt lav innsats og rask gevinst.",
-      "critical_analysis": "Enkle tiltak kan ha liten effekt eller skjulte kostnader.",
+      "meaning": "Muligheter som anses enkle å realisere med begrenset innsats eller risiko.",
+      "critical_analysis": "Enkel gjennomføring er ikke nødvendigvis det samme som størst samfunnsnytte. En ensidig prioritering av raske tiltak kan fortrenge langsiktige forbedringer.",
       "cultural_hypothesis": "Vi søker raske og synlige resultater.",
       "alternative": "Vurder tiltak etter innsats, effekt og avhengigheter.",
-      "variants": [],
+      "variants": [
+        "lavthengende frukt",
+        "plukke lavthengende frukter"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Program for bedre styring og ledelse i staten – Gode råd for å løse digitale knuter",
+          "url": "https://nettsteder.regjeringen.no/bedrestyringogledelse/nyheter/gode-rad-for-a-lose-digitale-knuter/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i råd om gevinstrealisering i digitaliseringsprosjekter."
+        },
+        {
+          "title": "Kommunekommisjonen – Innspill fra Nord Jæren interkommunale politiske råd (24.09.2025)",
+          "url": "https://nettsteder.regjeringen.no/kommunekommisjonen/2025/09/24/innspill-4/",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Uttrykket brukes om forslag som kan realiseres uten omfattende utredning eller betydelige statlige tilleggsbevilgninger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4866,13 +4938,33 @@
       "expression": "Effektivisere driften",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Øke forholdet mellom nytte og ressursbruk.",
-      "critical_analysis": "Lavere kostnad er ikke nødvendigvis høyere effektivitet hvis kvalitet eller nytte faller.",
+      "meaning": "Endre driften for å få mer nytte av ressursene, eller opprettholde ønskede resultater med mindre ressursbruk.",
+      "critical_analysis": "En budsjettreduksjon er ikke automatisk en effektivisering. Vurder kvalitet, ventetid, arbeidsbelastning og kostnader som flyttes til andre. Angi om målet er kostnads-, formåls- eller prioriteringseffektivitet.",
       "cultural_hypothesis": "Vi bruker ressursbesparelse som prestasjonsmål.",
       "alternative": "Mål samlet nytte, kvalitet og kostnad før og etter.",
-      "variants": [],
+      "variants": [
+        "effektiviserer driften",
+        "effektivisering av driften"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Prop. 1 S (2021–2022) – Olje- og energidepartementet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20212022/id2874787/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk knyttet til årlig avbyråkratiserings- og effektiviseringsreform."
+        },
+        {
+          "title": "Meld. St. 14 (2023–2024) – Nasjonal transportplan 2025–2036",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20232024/id3030714/?ch=3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Gjengir DFØs skille mellom kostnads-, formåls- og prioriteringseffektivitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4880,13 +4972,32 @@
       "expression": "Optimalisere ressursbruken",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Finne en best mulig bruk av ressurser.",
-      "critical_analysis": "Uten målfunksjon og begrensninger kan optimalitet ikke vurderes.",
+      "meaning": "Tilpasse ressursbruken for å oppnå best mulig resultat etter valgte kriterier.",
+      "critical_analysis": "Et optimum krever et definert mål og rammebetingelser. Uten disse kan uttrykket skjule konflikter mellom økonomi, kvalitet, beredskap og arbeidsmiljø.",
       "cultural_hypothesis": "Vi bruker teknisk presisjon som kvalitetsmarkør.",
       "alternative": "Angi hva som skal maksimeres eller minimeres og under hvilke begrensninger.",
-      "variants": [],
+      "variants": [
+        "optimaliserer ressursbruken"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St.meld. nr. 26 (2000–2001) – Om virksomheten til Posten Norge BA",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-26-2000-2001-/id194206/?ch=11",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt uttrykk i omtale av prosjektet Effektive Administrative Prosesser."
+        },
+        {
+          "title": "Fremtidens digitale Norge",
+          "url": "https://www.regjeringen.no/no/dokumenter/fremtidens-digitale-norge/id3054645/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt bruk om KI, personellbehov og ressursallokering i helsevesenet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4964,13 +5075,25 @@
       "expression": "Tas med i det videre arbeidet",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Et innspill skal inngå i senere vurdering.",
-      "critical_analysis": "Det sier ikke hvordan innspillet vil påvirke beslutningen eller om det følges opp.",
+      "meaning": "Gi uttrykk for at et innspill eller forslag skal vurderes videre.",
+      "critical_analysis": "Formuleringen kan være en legitim prosessbeskrivelse, men gir ingen garanti for endring. Angi ansvarlig person, tidspunkt for vurdering og hvordan utfallet blir dokumentert.",
       "cultural_hypothesis": "Vi signaliserer mottak uten å binde utfallet.",
       "alternative": "Angi hvordan innspillet vurderes og når svaret foreligger.",
-      "variants": [],
+      "variants": [
+        "ta med i det videre arbeidet",
+        "tar med oss i det videre arbeidet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tale på LO-arrangement: Hvordan bygger vi yrkesveien i utdanningssystemet i Norge?",
+          "url": "https://www.regjeringen.no/no/aktuelt/hvordan-bygger-vi-yrkesveien-i-utdanningssystemet-i-norge/id3152515/",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet aktiv formulering om å ta et innspill med i videre arbeid; dokumenterer ikke den passive hovedformens første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4992,13 +5115,24 @@
       "expression": "Innenfor eksisterende rammer",
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
-      "meaning": "Arbeid skal skje uten å overskride gitte grenser.",
-      "critical_analysis": "Rammene kan være økonomiske, juridiske eller organisatoriske og må identifiseres.",
+      "meaning": "Gjennomføre tiltak uten å utvide de angitte budsjettmessige eller organisatoriske rammene.",
+      "critical_analysis": "At et tiltak ikke får en ny bevilgning betyr ikke at det er kostnadsfritt. Det kan kreve omprioritering av penger, personell eller kapasitet fra andre oppgaver.",
       "cultural_hypothesis": "Vi søker forutsigbarhet og budsjettkontroll.",
       "alternative": "Angi hvilke rammer som gjelder og hva som eventuelt må endres.",
-      "variants": [],
+      "variants": [
+        "innenfor eksisterende økonomiske rammer"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2025: 1 – Felles ansvar, felles gevinst",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2025-1/id3083356/?ch=6",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet formulering om økonomiske rammer for Kompetansepolitisk råd; utredningen viser til allerede eksisterende sekretariatsressurser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5006,13 +5140,33 @@
       "expression": "Vi skal være en attraktiv arbeidsplass",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "Organisasjonen vil tiltrekke og beholde ansatte.",
-      "critical_analysis": "Attraktivitet varierer mellom grupper og kan ikke fastslås gjennom visjonstekst.",
+      "meaning": "Ha arbeidsvilkår og et arbeidsmiljø som gjør at ansatte ønsker å søke seg til og bli i virksomheten.",
+      "critical_analysis": "Attraktivitet er et mål, ikke et resultat. Undersøk lønn, belastning, autonomi, trygghet, turnover og ansattes egne erfaringer fremfor bare arbeidsgiverens selvbeskrivelse.",
       "cultural_hypothesis": "Vi bruker omdømme som tegn på organisatorisk verdi.",
       "alternative": "Angi hvilke arbeidsvilkår som forbedres og hvordan ansatte vurderer dem.",
-      "variants": [],
+      "variants": [
+        "være en attraktiv arbeidsplass",
+        "skape en attraktiv arbeidsplass"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St.meld. nr. 48 (2000–2001) – Om NSB BAs virksomhet 2001–2003",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-48-2000-2001-/id195107/?ch=1",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Beslektet målformulering om å være en attraktiv arbeidsplass med kompetente og serviceinnstilte ansatte."
+        },
+        {
+          "title": "Prop. 87 S (2023–2024) – Forsvarsløftet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-87-s-20232024/id3032217/?ch=5",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Formuleringen brukes om Forsvarets arbeidsmiljø, lønnsvilkår og insentiver."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6252,13 +6406,24 @@
       "expression": "Arbeid adler mannen",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Arbeid forbindes med moralsk eller sosial verdi.",
-      "critical_analysis": "Arbeidsstatus er ikke mål på menneskeverd; arbeidets vilkår og formål varierer.",
+      "meaning": "Arbeid fremstilles som en kilde til moralsk eller sosial verdi.",
+      "critical_analysis": "Arbeid kan gi mening, mestring og inntekt, men menneskeverd er ikke avhengig av lønnet sysselsetting. Skill også mellom betalt arbeid, omsorgsarbeid, frivillig innsats og andre aktiviteter.",
       "cultural_hypothesis": "Uttrykket kan gjenspeile et ideal om arbeid som dyd.",
       "alternative": "Meningsfullt og forsvarlig arbeid kan ha verdi uten å definere menneskeverdet.",
-      "variants": [],
+      "variants": [
+        "arbeidet adler mannen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hans A. Tvedt – Arbeidet adler mannen (2015)",
+          "url": "https://klisjeer.no/2015/11/06/arbeidet-adler-mannen/",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Sekundærkilde om ordtaket og beslektede formuleringer på engelsk og tysk; dokumenterer ikke første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6294,13 +6459,41 @@
       "expression": "Det skal lønne seg å jobbe",
       "category": "politikk",
       "assessment": "kontekstavhengig",
-      "meaning": "Arbeid bør gi økonomiske eller andre fordeler.",
-      "critical_analysis": "Rådet avgjør ikke nivået på lønn, skatt, ytelser eller vern for dem som ikke kan arbeide.",
+      "meaning": "Lønnet arbeid skal gi en økonomisk fordel sammenlignet med relevante alternativer.",
+      "critical_analysis": "Et politisk mål som ikke alene bestemmer hvordan det bør nås. Høyere lønn, lavere nødvendige utgifter og endrede ytelser har forskjellige fordelingsvirkninger. Skille mellom insentiver og et forsvarlig inntektsgrunnlag for dem som ikke kan arbeide.",
       "cultural_hypothesis": "Uttrykket kan uttrykke et ideal om økonomiske insentiver og gjensidighet.",
       "alternative": "Angi hvilke insentiver og fordelingsvirkninger som menes.",
-      "variants": [],
+      "variants": [
+        "det skal lønne seg å arbeide",
+        "det må lønne seg å jobbe"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Statsministerens tale til Norsk Arbeidsmandsforbunds landsmøte (2023)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-tale-til-norsk-arbeidsmandsforbunds-landsmote/id2993632/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Jonas Gahr Støre bruker den eksakte formuleringen sammen med samfunnets støtte til å komme i arbeid."
+        },
+        {
+          "title": "Meld. St. 33 (2023–2024) – En forsterket arbeidslinje",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-33-20232024/id3052167/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Eksakt formulering som del av arbeidslinjen."
+        },
+        {
+          "title": "Prop. 1 S (2016–2017) – Arbeids- og sosialdepartementet",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-asd-20162017/id2513686/?ch=2",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-05",
+          "evidence_note": "Solberg-regjeringens budsjettproposisjon bruker varianten om at det skal lønne seg å arbeide."
+        }
+      ],
       "status": "utkast"
     },
     {
