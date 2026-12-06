@@ -48,8 +48,8 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, var(--aha-color-accent), var(--aha-color-coral));
+  border-radius: 9px;
+  background: var(--aha-color-accent);
   color: #14110a;
   font-size: .82rem;
   font-weight: 950;
@@ -316,21 +316,12 @@ body.aha-product-shell {
   padding-bottom: calc(var(--aha-global-footer-height) + env(safe-area-inset-bottom));
 }
 
-/* Home måler sin egen faste header og reserverer plassen på .aha-main. */
-body.aha-route-index { padding-top: 0; }
-body.aha-route-index .aha-fixed-header {
+/* Den gamle Home-headeren er kun en reserve uten felles navigasjon. */
+body.aha-route-index .aha-fixed-header.aha-home-header-simplified {
   position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 970;
-  width: 100%;
-  min-height: var(--aha-global-header-height);
-  max-height: none;
-  padding: 0;
-  overflow: visible;
+  display: none;
 }
-body.aha-route-index .aha-fixed-header .aha-global-nav { position: static; }
+body.aha-route-index .aha-main { padding-top: clamp(16px, 3vw, 36px); }
 
 body.aha-global-daily-open { overflow: hidden; }
 
@@ -495,14 +486,6 @@ body.aha-route-index .aha-home-header-simplified .aha-header-profile,
 body.aha-route-index .aha-home-header-simplified .aha-header-actions,
 body.aha-route-chat .aha-chat-header-simplified .chat-profile-card { display: none !important; }
 
-/* Home: én merkevare, én produktnav og færre konkurrerende oversikter. */
-body.aha-route-index .aha-home-header-simplified .aha-app-header { width: 100%; min-height: 0; max-height: none; grid-template-columns: 1fr; gap: 0; padding: 0; }
-body.aha-route-index .aha-home-header-simplified .aha-brand { display: none; }
-body.aha-route-index .aha-home-header-simplified #aha-global-nav { grid-column: 1 / -1; grid-row: 1; flex: 1 1 auto; width: 100%; margin: 0; }
-body.aha-route-index .aha-home-header-simplified .aha-profile-avatar { width: 38px; height: 38px; font-size: .95rem; }
-body.aha-route-index .aha-home-header-simplified .aha-profile-copy p,
-body.aha-route-index .aha-home-header-simplified .aha-profile-id-row,
-body.aha-route-index .aha-home-header-simplified #btn-import-hg-primary { display: none; }
 body.aha-route-index .aha-home-panel > .eyebrow,
 body.aha-route-index .aha-home-panel > #aha-home-title,
 body.aha-route-index .aha-home-panel > .aha-home-subtitle { display: none; }
@@ -551,9 +534,6 @@ body.aha-route-chat .aha-chat-header-simplified { grid-template-columns: minmax(
   .aha-global-nav-primary-link[data-primary="personal-ai"] { display: none; }
   .aha-global-nav-primary-link { padding-inline: 8px; }
   .aha-global-nav-toggle { padding-inline: 10px; }
-  body.aha-route-index .aha-home-header-simplified .aha-app-header { grid-template-columns: 1fr auto; }
-  body.aha-route-index .aha-home-header-simplified .aha-profile-copy p,
-  body.aha-route-index .aha-home-header-simplified .aha-profile-id-row { display: none !important; }
   body.aha-product-shell main.aha-dashboard { padding-top: 16px; }
   body.aha-product-shell .aha-module-shell-header h1 { font-size: clamp(1.55rem, 8vw, 2rem); }
   .aha-global-daily-sheet { padding-inline: 6px; }
@@ -589,4 +569,266 @@ body.aha-route-chat .aha-chat-header-simplified { grid-template-columns: minmax(
   width: 18px;
   height: 18px;
   display: block;
+}
+
+/* Shared chrome and headings. Page actions remain separate from navigation. */
+.aha-global-nav {
+  background: var(--gnav-bg);
+  border-bottom: 1px solid var(--gnav-line);
+  backdrop-filter: blur(16px);
+}
+.aha-global-nav-bar {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  min-height: calc(var(--aha-global-header-height) - 1px);
+  padding-block: 4px;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.aha-global-nav-brand,
+.aha-global-nav-toggle,
+.aha-global-nav-primary-link { min-height: 44px; }
+.aha-global-nav-brand:focus-visible,
+.aha-global-nav-toggle:focus-visible,
+.aha-global-nav-primary-link:focus-visible,
+.aha-workspace-switch a:focus-visible {
+  outline: 2px solid var(--aha-color-accent);
+  outline-offset: -2px;
+}
+.aha-global-nav-primary-link.is-active {
+  color: var(--aha-color-accent);
+  box-shadow: inset 0 -2px var(--aha-color-accent);
+  border-radius: 9px;
+  background: transparent;
+}
+body.aha-product-shell :is(.aha-workspace-heading, .aha-chat-header-simplified) {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: 20px;
+  padding: 8px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--gnav-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+body.aha-product-shell :is(.aha-workspace-heading, .aha-chat-header-simplified) h1 {
+  margin: 0;
+  color: var(--gnav-text);
+  font-size: clamp(1.85rem, 4vw, 2.9rem);
+  font-weight: 660;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+body.aha-product-shell .aha-chat-header-simplified .chat-title-wrap {
+  display: block;
+  min-width: min(100%, 240px);
+}
+body.aha-product-shell .aha-chat-header-simplified .chat-title-wrap p {
+  white-space: normal;
+  overflow: visible;
+}
+.aha-workspace-kicker,
+.aha-workspace-heading .aha-social-kicker {
+  margin: 0 0 7px;
+  color: var(--aha-color-accent);
+  font-size: .70rem;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.aha-workspace-intro,
+.aha-workspace-heading .aha-social-intro,
+body.aha-product-shell .aha-chat-header-simplified .chat-title-wrap p {
+  margin: 7px 0 0;
+  color: var(--gnav-muted);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.aha-workspace-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--gnav-line);
+  border-radius: 12px;
+  background: var(--aha-color-surface);
+}
+.aha-workspace-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 9px;
+  color: var(--gnav-muted);
+  font-size: .87rem;
+  font-weight: 640;
+  text-decoration: none;
+}
+.aha-workspace-switch a[aria-current="page"] {
+  color: var(--aha-color-accent);
+  background: var(--aha-color-accent-soft);
+}
+.aha-workspace-switch a:hover { color: var(--gnav-text); }
+.aha-collections-actions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.aha-collections-actions :is(a, button) { min-height: 44px; }
+:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) {
+  --aha-workspace-panel: var(--aha-color-surface);
+}
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose, .aha-insta-page .insta-profile-shell, .aha-lists-layout .aha-list-find-controls) {
+  background: var(--aha-workspace-panel);
+  box-shadow: none;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page) {
+  --personal-accent: var(--aha-color-accent);
+}
+.aha-lists-layout :is(#lists-find, #concept-lists-create) {
+  scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
+}
+.aha-collections-actions > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid var(--gnav-line);
+  border-radius: 10px;
+  background: var(--aha-color-surface);
+  color: var(--gnav-text);
+  font: inherit;
+  font-size: .87rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.aha-collections-actions > .aha-tile-btn-primary {
+  background: var(--aha-color-accent);
+  border-color: transparent;
+  color: #17130a;
+}
+.aha-lists-layout #lists-create {
+  scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
+}
+
+/* The same quiet hierarchy for AHA's reading and writing surfaces.
+   Keep structural styling opt-in and leave data and module contracts in place. */
+.aha-dashboard:is(.aha-knowledge-page, .aha-search-page) {
+  width: min(1100px, 100%);
+  max-width: 1100px;
+  --personal-accent: var(--aha-color-accent);
+  --personal-accent-soft: var(--aha-color-accent-soft);
+}
+.aha-knowledge-heading {
+  grid-column: 1 / -1;
+}
+.aha-knowledge-heading .aha-workspace-intro {
+  max-width: 62ch;
+}
+body.aha-product-shell :is(.aha-knowledge-page, .aha-search-page) > .aha-panel,
+body.aha-product-shell :is(.aha-knowledge-page, .aha-search-page) :is(.aha-search-card, #search-library-groups > .aha-panel, .insight-archive-card, #notes-list .module-card) {
+  min-width: 0;
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(.aha-profile-card, .insight-archive-card)::before {
+  display: none;
+}
+:is(.aha-knowledge-page, .aha-search-page) > .aha-panel > h2,
+:is(.aha-knowledge-page, .aha-search-page) .aha-personal-compose h2 {
+  margin-top: 0;
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  letter-spacing: -.02em;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(.aha-tile-actions, .aha-search-top-actions, .module-actions) {
+  flex-wrap: wrap;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(button, .aha-tile-btn, input, select) {
+  max-width: 100%;
+  min-height: 44px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(input, select, textarea, button, a, summary):focus-visible {
+  outline: 2px solid var(--aha-color-accent);
+  outline-offset: 2px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(input, select, textarea) {
+  font-size: 1rem;
+}
+.aha-search-page .aha-search-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--aha-color-accent);
+}
+.aha-search-page .aha-search-card .aha-search-badge {
+  color: var(--gnav-muted);
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface-raised);
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-form {
+  margin-bottom: 0;
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-form textarea {
+  min-height: 170px;
+}
+:is(.aha-knowledge-page, .aha-search-page) :is(#note-form button[type="submit"], #aha-check-data-api-rls) {
+  background: var(--aha-color-accent);
+  border-color: transparent;
+  color: #17130a;
+}
+:is(.aha-knowledge-page, .aha-search-page) #note-text {
+  scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
+}
+:is(.aha-knowledge-page, .aha-search-page) .aha-profile-local-panel > .aha-status-stack {
+  border-color: var(--gnav-line);
+  background: var(--aha-color-surface-raised);
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-controls {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+:is(.aha-knowledge-page, .aha-search-page) #insights-stats:not(:empty) {
+  margin-top: 12px;
+}
+:is(.aha-knowledge-page, .aha-search-page) .insights-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+@media (min-width: 660px) {
+  :is(.aha-knowledge-page, .aha-search-page) .insights-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .5fr) auto;
+  }
+}
+@media (min-width: 760px) {
+  .aha-knowledge-page.aha-notes-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 14px;
+  }
+  body.aha-product-shell .aha-knowledge-page.aha-notes-page > .aha-panel {
+    margin-top: 0;
+  }
+}
+
+.aha-knowledge-page.aha-notes-page > :is(.aha-personal-compose, .aha-personal-collection) {
+  padding: 16px;
+}
+.aha-knowledge-page .aha-insights-controls-panel + .aha-insight-quality-audit {
+  margin-top: 14px;
 }
