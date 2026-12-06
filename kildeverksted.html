@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Kildeverkstedet · AHA</title>
+  <link rel="stylesheet" href="css/aha-chat.css">
+  <link rel="stylesheet" href="css/aha-dashboard.css">
+  <link rel="stylesheet" href="css/aha-global-nav.css">
+  <link rel="stylesheet" href="css/aha-kildeverksted.css">
+  <script defer src="js/ahaGlobalNav.js"></script>
+  <script defer src="js/ahaKildeverksted.js"></script>
+</head>
+<body>
+  <div id="aha-global-nav"></div>
+  <main class="aha-dashboard aha-shell-workspace aha-knowledge-page kw">
+    <header class="aha-workspace-heading">
+      <div>
+        <p class="aha-workspace-kicker">Kunnskapsarbeid</p>
+        <h1>Kildeverkstedet</h1>
+        <p class="aha-workspace-intro">Se hva to kilder kan vise sammen, og hva de ikke gir grunnlag for å si.</p>
+      </div>
+      <a class="aha-tile-btn" href="insights.html">Til Innsikter</a>
+    </header>
+    <div class="kw-toolbar">
+      <p>Ingen AI-kall. Utkast lagres bare i denne nettleseren når du velger «Lagre utkast lokalt».</p>
+      <button type="button" id="kw-example">Prøv køeksemplet</button>
+    </div>
+    <details id="kw-source-editor" open>
+      <summary>1. Notat og artikkel</summary>
+      <div class="kw-grid">
+        <article class="kw-panel" id="kw-note">
+          <h3>Notat</h3>
+          <button type="button" id="kw-open-notes">Velg et lagret notat</button>
+          <label id="kw-note-picker" hidden>Lagrede notater
+            <select id="kw-note-select"><option value="">Velg notat …</option></select>
+          </label>
+          <label>Notattittel <input id="kw-note-title" maxlength="200"></label>
+          <label>Notattekst <textarea id="kw-note-text" rows="5" maxlength="24000"></textarea></label>
+          <label>Sitat fra notatet <textarea id="kw-note-quote" rows="2" maxlength="1200" placeholder="Lim inn ordrett fra notatet"></textarea></label>
+          <label>Notatet … <select id="kw-note-role"><option value="">Velg rolle</option><option value="supports">støtter</option><option value="limits">avgrenser eller motsier</option><option value="context">gir bare bakgrunn</option></select></label>
+          <p class="kw-proof" id="kw-note-proof"></p>
+        </article>
+        <article class="kw-panel" id="kw-article">
+          <h3>Artikkel</h3>
+          <label>Artikkeltittel <input id="kw-article-title" maxlength="200"></label>
+          <label>Artikkellenke (valgfritt) <input id="kw-article-url" type="url" maxlength="2000" placeholder="https://…"></label>
+          <label>Artikkelutdrag <textarea id="kw-article-text" rows="5" maxlength="24000" placeholder="Lim inn teksten du vil bruke. Lenken hentes ikke automatisk."></textarea></label>
+          <label>Sitat fra artikkelen <textarea id="kw-article-quote" rows="2" maxlength="1200" placeholder="Lim inn ordrett fra artikkelutdraget"></textarea></label>
+          <label>Artikkelen … <select id="kw-article-role"><option value="">Velg rolle</option><option value="supports">støtter</option><option value="limits">avgrenser eller motsier</option><option value="context">gir bare bakgrunn</option></select></label>
+          <p class="kw-proof" id="kw-article-proof"></p>
+        </article>
+      </div>
+    </details>
+    <section class="kw-panel" aria-labelledby="kw-compare-heading">
+      <h2 id="kw-compare-heading">2. Prøv konklusjonen med én kilde om gangen</h2>
+      <label>Spørsmål eller påstand du undersøker <input id="kw-question" maxlength="400" placeholder="Hva prøver du å finne ut?"></label>
+      <fieldset class="kw-views">
+        <legend>Vis kilder</legend>
+        <label><input type="radio" name="kw-view" value="note" checked> Bare notatet</label>
+        <label><input type="radio" name="kw-view" value="article"> Bare artikkelen</label>
+        <label><input type="radio" name="kw-view" value="both"> Begge</label>
+      </fieldset>
+      <div class="kw-grid" id="kw-excerpts"></div>
+      <label><span id="kw-answer-label">Hva kan du si med bare notatet?</span>
+        <textarea id="kw-answer" rows="3" maxlength="2500" aria-describedby="kw-answer-hint"></textarea>
+      </label>
+      <p id="kw-answer-hint">Skriv hva du kan si med kildene som vises, eller hva som mangler. Notatene fra de tre visningene holdes adskilt.</p>
+      <button type="button" id="kw-review" aria-expanded="false" aria-controls="kw-review-panel">Sammenlign de tre svarene</button>
+      <div id="kw-review-panel" hidden>
+        <div class="kw-grid kw-answers" id="kw-answer-summary"></div>
+        <p id="kw-check" role="status"></p>
+        <label>Din vurdering
+          <select id="kw-verdict">
+            <option value="">Ikke vurdert</option><option value="both">Begge kildene trengs</option>
+            <option value="one">Én kilde er nok</option><option value="weak">For svakt belegg</option>
+          </select>
+        </label>
+        <label>Hva er fortsatt usikkert, og hva vil du sjekke? <textarea id="kw-next" rows="3" maxlength="2500"></textarea></label>
+      </div>
+    </section>
+    <section class="kw-panel" aria-labelledby="kw-save-heading">
+      <h2 id="kw-save-heading">3. Ta vare på arbeidet</h2>
+      <p class="kw-save-hint">Utkastet inneholder kildeutdragene. Alle som har tilgang til denne nettleserprofilen, kan åpne det.</p>
+      <div class="kw-actions">
+        <button type="button" id="kw-save" class="kw-primary">Lagre utkast lokalt</button>
+        <button type="button" id="kw-remove">Slett lokalt utkast</button>
+      </div>
+      <p id="kw-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

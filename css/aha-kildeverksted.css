@@ -1,0 +1,68 @@
+.kw {
+  color: var(--aha-color-text);
+  display: grid;
+  gap: 16px;
+}
+body.aha-product-shell .kw > .aha-workspace-heading { margin-bottom: 0; }
+.kw :is(h2, h3, p) { margin: 0; }
+.kw h2 { font-size: clamp(1.14rem, 2.6vw, 1.44rem); }
+.kw h3 { font-size: 1.05rem; }
+.kw p { line-height: 1.5; }
+.kw > section, .kw-panel, #kw-review-panel { display: grid; gap: 12px; min-width: 0; }
+.kw .kw-panel { padding: clamp(14px, 3vw, 22px); border: 1px solid var(--aha-color-line); border-radius: var(--aha-radius-panel); background: var(--aha-color-surface); }
+.kw-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.kw-toolbar, .kw-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kw-toolbar p, .kw-proof, #kw-answer-hint, #kw-check, #kw-status { color: var(--aha-color-muted); }
+.kw label { display: grid; gap: 5px; color: var(--aha-color-muted); min-width: 0; }
+.kw :is(input:not([type="radio"]), select, textarea, button) {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--aha-color-line-strong);
+  border-radius: var(--aha-radius-control);
+  color: var(--aha-color-text);
+  background: var(--aha-color-input);
+  font: inherit;
+}
+.kw textarea { resize: vertical; }
+.kw button { width: fit-content; cursor: pointer; }
+.kw button.kw-primary { background: var(--aha-color-accent); color: #17130a; border-color: transparent; font-weight: 700; }
+.kw :is(a, button, input, textarea, select):focus-visible { outline: 2px solid var(--aha-color-accent); outline-offset: 2px; }
+.kw .kw-views { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; margin: 0; border: 1px solid var(--aha-color-line); border-radius: 12px; }
+.kw-views legend { color: var(--aha-color-muted); padding-inline: 5px; }
+.kw .kw-views label { display: flex; align-items: center; gap: 7px; padding: 0 9px; min-height: 44px; border-radius: 8px; cursor: pointer; }
+.kw .kw-views label:has(:checked) { background: var(--aha-color-accent-soft); color: var(--aha-color-accent); }
+.kw .kw-views input { accent-color: var(--aha-color-accent); margin: 0; }
+.kw article.kw-read { background: var(--aha-color-surface-raised); border-radius: var(--aha-radius-card); padding: 12px; min-width: 0; }
+.kw-read p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kw details summary { cursor: pointer; margin-top: 8px; color: var(--aha-color-accent); }
+.kw .kw-proof[data-match="no"] { color: var(--aha-color-coral); }
+.kw [hidden] { display: none !important; }
+@media (min-width: 760px) {
+  .kw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kw-grid.kw-answers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.kw > details > summary { margin: 0 0 12px; color: var(--aha-color-text); font-size: clamp(1.14rem, 2.6vw, 1.44rem); font-weight: 700; }
+.kw .kw-views input[type="radio"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+}
+.kw .kw-views label { white-space: nowrap; }
+.kw button { flex: 0 0 auto; justify-self: start; }
+.kw .aha-workspace-heading > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--aha-color-accent);
+  background: var(--aha-color-surface);
+  border: 1px solid var(--aha-color-line);
+  border-radius: var(--aha-radius-control);
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.kw .kw-save-hint { color: var(--aha-color-muted); }
