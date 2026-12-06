@@ -214,7 +214,7 @@
       "sources": [
         {
           "title": "Det Norske Akademis ordbok – morgenstund",
-          "url": "https://naob.no/ordbok/Morgenstund%2Bhar%2Bgull%2Bi%2Bmunn.",
+          "url": "https://naob.no/ordbok/morgenstund",
           "supports": "meaning, usage",
           "verification": "verified",
           "checked_at": "2026-12-06",
@@ -425,12 +425,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Vi idealiserer alternativer.",
-      "critical_analysis": "Andre alternativer kan faktisk være bedre.",
+      "critical_analysis": "Uttrykket kan korrigere idealisering av alternativer, men kan også brukes til å avvise berettiget misnøye. Sammenlign faktiske vilkår fremfor å anta at ønsket om endring skyldes misunnelse.",
       "cultural_hypothesis": "Vi sammenligner det kjente med det ukjente.",
       "alternative": "Vurder alternativer med samme målestokk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gress",
+          "url": "https://naob.no/ordbok/gress",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til amerikansk-engelsk bruk rundt 1900 og en eldre beslektet tanke hos Ovid. Norsk pressebelegg i Morgenavisen 12. juli 1955; ikke første dokumenterte norske bruk. Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -476,12 +485,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Store oppgaver krever tid.",
-      "critical_analysis": "Tid er ikke alene nok; arbeid og ressurser betyr noe.",
+      "critical_analysis": "Store prosjekter krever tid, men tid er ikke i seg selv et tegn på fremdrift. Uttrykket kan brukes til å utsette ansvarliggjøring hvis konkrete milepæler mangler.",
       "cultural_hypothesis": "Vi søker tålmodighet.",
       "alternative": "Store prosjekter krever tid og planlegging.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bygge",
+          "url": "https://naob.no/ordbok/bygge_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB daterer den internasjonale ordtakstradisjonen til 1100-tallet og viser til en politisk anvendelse om Willoch-regjeringen i Aftenposten 2. november 1983. Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1008,7 +1026,7 @@
           "supports": "meaning, usage",
           "verification": "verified",
           "checked_at": "2026-12-06",
-          "evidence_note": "NAOB registrerer gråte over spilt melk og gjengir et eksempel med den lengre det nytter ikke-formuleringen. Kilden fastslår ikke når den moderne norske formen først oppstod."
+          "evidence_note": "NAOB registrerer uttrykket og viser til engelsk parallell. Aftenposten 9. september 1933 dokumenterer norsk bruk; dette daterer ikke opphavet."
         }
       ],
       "status": "utkast"
@@ -1215,12 +1233,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ødelegge muligheten for senere samarbeid eller retur.",
-      "critical_analysis": "Brudd kan være nødvendige og noen relasjoner kan repareres.",
+      "critical_analysis": "Å stenge en retrettmulighet kan styrke en forpliktelse, men gjør det vanskeligere å korrigere feil. I relasjoner kan et tydelig brudd også være nødvendig for å beskytte egne grenser.",
       "cultural_hypothesis": "Vi verdsetter fremtidige handlingsmuligheter.",
       "alternative": "Vurder hvilke muligheter et brudd faktisk stenger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bro",
+          "url": "https://naob.no/ordbok/bro_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer formen med alle broer og eldre varianter hos Ibsen (1872-utgaven) og Undset (1911); brenne-formen er belagt hos Kjersti Scheen (1986). Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1229,12 +1256,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Skape kontakt mellom ulike grupper eller perspektiver.",
-      "critical_analysis": "Forsoning forutsetter ikke at uenighet forsvinner.",
+      "critical_analysis": "Dialog er verdifull, men enighet er ikke alltid et rimelig mål. Brobygging kan bli et krav om at den svakere parten skal tilpasse seg uten at interessekonflikten løses.",
       "cultural_hypothesis": "Vi søker fellesskap på tvers av forskjeller.",
       "alternative": "Beskriv hvordan kontakt og samarbeid skal etableres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bro",
+          "url": "https://naob.no/ordbok/bro_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer bygge bro i overført betydning, med bruksbelegg hos Espen Haavardsholm (1998) og i Aftenposten (6. mars 2012). Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1274,12 +1310,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Godta en ubehagelig nødvendighet.",
-      "critical_analysis": "Det som fremstilles som nødvendig kan ha alternativer.",
+      "critical_analysis": "Å godta et uønsket utfall kan være klokt når alternativene er dårligere. Men uttrykket kan fremstille en beslutning som uunngåelig før handlingsrommet er undersøkt.",
       "cultural_hypothesis": "Vi forbinder plikt med motvilje.",
       "alternative": "Undersøk alternativene før du aksepterer kostnaden.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – eple",
+          "url": "https://naob.no/ordbok/eplet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til eldre skrivemåter hos Henrik Wergeland og Ove Arthur Ansteinsson, sistnevnte i Det røde vælde (1912). Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1302,12 +1347,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Være konsentrert og presis.",
-      "critical_analysis": "Oppmerksomhet alene erstatter ikke kompetanse eller gode rutiner.",
+      "critical_analysis": "Oppmerksomhet kan redusere feil, men komplekse oppgaver krever også gode systemer. Uttrykket kan plassere ansvaret hos individet når arbeidsvilkårene skaper risiko.",
       "cultural_hypothesis": "Vi forbinder presisjon med selvkontroll.",
       "alternative": "Bruk en metode som reduserer feil.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tunge",
+          "url": "https://naob.no/ordbok/tunge_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer både fysisk balanse og overført selvkontroll; litterært belegg hos Jonas Lie, Trold. Ny Samling (1892), og Vibecke Groth (2009). Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1338,12 +1392,21 @@
       "category": "ordtak",
       "assessment": "holdbart",
       "meaning": "Et tiltalende ytre garanterer ikke verdi.",
-      "critical_analysis": "Utseendet kan være en relevant egenskap, men ikke eneste mål.",
+      "critical_analysis": "Et tiltalende ytre er ikke bevis for kvalitet, men det er heller ikke bevis mot kvalitet. Vurder dokumenterte egenskaper uavhengig av presentasjonen.",
       "cultural_hypothesis": "Vi advarer mot bedrag og overfladiskhet.",
       "alternative": "Undersøk kvalitet og verdi uavhengig av førsteinntrykket.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – glimre",
+          "url": "https://naob.no/ordbok/glimre",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og gjengir faglig bruk hos Pål Kristian Eriksen i Nye språk i Norge (2019). Opphavet til den moderne norske ordlyden er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
