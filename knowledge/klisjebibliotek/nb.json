@@ -8,12 +8,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Sorg og smerte avtar over tid.",
-      "critical_analysis": "Tid alene er ingen garanti for bedring; noen plager vedvarer.",
+      "critical_analysis": "Tid kan gi rom for bearbeiding, men sorg og traumer følger ingen universell tidsplan. Ordtaket kan gjøre vedvarende smerte til et tilsynelatende avvik.",
       "cultural_hypothesis": "Vi søker håp og forutsigbarhet.",
       "alternative": "Smerte kan avta med tid og støtte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lege",
+          "url": "https://naob.no/ordbok/leging",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordtaket er registrert; Erika Fatland, Høyt (2020), bruker og problematiserer det. Ole Paus (2020) gir en omvendt formulering. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -641,12 +650,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Kunnskap gir innflytelse.",
-      "critical_analysis": "Tilgang til ressurser og myndighet kan også være nødvendig.",
+      "critical_analysis": "Kunnskap kan gi innflytelse, men makt avhenger også av tilgang til ressurser, institusjoner og muligheten til å bli hørt. Å vite er ikke det samme som å kunne handle.",
       "cultural_hypothesis": "Vi knytter forståelse til handlekraft.",
       "alternative": "Kunnskap kan gi innflytelse når den kan brukes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – makt",
+          "url": "https://naob.no/ordbok/makt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket, med norsk bruk hos Jostein Gaarder, Sofies verden (1991), og Pål Gerhard Olsen, Pinse (2003). Gaarders Bacon-tilskrivning er ikke en primærkilde. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -788,12 +806,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Håndtere flere oppgaver samtidig.",
-      "critical_analysis": "Mange oppgaver betyr ikke nødvendigvis god fremdrift.",
+      "critical_analysis": "Metaforen gjør samtidige oppgaver til et tegn på dyktighet. Antall oppgaver sier lite om kvalitet, konsentrasjon eller fullføring.",
       "cultural_hypothesis": "Vi forbinder travelhet med kompetanse.",
       "alternative": "Beskriv hvilke oppgaver som pågår og prioriter dem.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ball",
+          "url": "https://naob.no/ordbok/ball_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ha mange baller i luften som fast uttrykk. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2323,12 +2350,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Innarbeidede vaner kan være vanskelige å endre.",
-      "critical_analysis": "Endringens vanskelighet varierer med miljø, støtte og vane.",
+      "critical_analysis": "Vaner kan være vanskelige å endre, men det avhenger av omgivelser, støtte og belønning. Uttrykket kan gjøre en påvirkbar situasjon til en antatt personlig egenskap.",
       "cultural_hypothesis": "Vi kjenner kraften i rutiner.",
       "alternative": "Identifiser hva som opprettholder vanen og hva som kan endres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vane",
+          "url": "https://naob.no/ordbok/vane_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer entallsvarianten gammel vane er vond å vende, ikke nødvendigvis den eksakte flertallsformen. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2579,12 +2615,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "En persons tap kan gi en annen gevinst.",
-      "critical_analysis": "Ikke alle gevinster bygger på tap; samarbeid kan gi felles nytte.",
+      "critical_analysis": "At noen tjener på andres tap, er en mulig interessekonflikt, ikke en naturlov. Samarbeid og institusjoner kan endre fordelingen av gevinster og tap.",
       "cultural_hypothesis": "Vi gjenkjenner interessekonflikter.",
       "alternative": "Undersøk om gevinstene faktisk forutsetter andres tap.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – brød",
+          "url": "https://naob.no/ordbok/br%C3%B8d",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket med varianten annens og dokumenterer bruk i en omtale av fri konkurranse og darwinisme. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2723,12 +2768,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Utnytt en gunstig anledning før den forsvinner.",
-      "critical_analysis": "Tidspress kan føre til dårlig vurderte valg.",
+      "critical_analysis": "Timing har betydning, men en gunstig anledning bør ikke frita beslutningen fra kontroll. Tidspress kan utnyttes til å få gjennomført svakt begrunnede valg.",
       "cultural_hypothesis": "Vi ser muligheter som tidsavgrensede.",
       "alternative": "Handle når fordelen ved tidspunktet overstiger risikoen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – jern",
+          "url": "https://naob.no/ordbok/jern",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB gir eldre skrivemåte hos P.Chr. Asbjørnsen, Norske Folke- og Huldre-Eventyr (1879), og moderne bruk hos Elisabeth Dored (1963). Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2765,12 +2819,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Ikke bekymre deg før et problem oppstår.",
-      "critical_analysis": "Noen fremtidige problemer kan forebygges nå.",
+      "critical_analysis": "Å utsette bekymring kan spare unødig belastning, men forebygging krever noen ganger handling før et problem materialiserer seg. Skill bekymring fra risikohåndtering.",
       "cultural_hypothesis": "Vi vil begrense unødvendig bekymring.",
       "alternative": "Forbered sannsynlige problemer uten å anta det verste.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer den tid, den sorg som fast uttrykk. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2821,12 +2884,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Mennesker med lignende egenskaper søker hverandre.",
-      "critical_analysis": "Likhet er bare én av flere mulige relasjonsfaktorer.",
+      "critical_analysis": "Likhet kan påvirke valg av relasjoner, men uttrykket kan også legitimere fordommer og overse at ulike mennesker utvikler sterke fellesskap.",
       "cultural_hypothesis": "Vi ser fellesskap som gjenkjennelse.",
       "alternative": "Undersøk hvilke likheter som faktisk betyr noe.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – make",
+          "url": "https://naob.no/ordbok/make_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket krake søker make. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2849,12 +2921,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Fravær kan gjøre at oppmerksomhet eller følelser svekkes.",
-      "critical_analysis": "Sterke minner og relasjoner kan vedvare uten kontakt.",
+      "critical_analysis": "Manglende synlighet kan redusere oppmerksomhet uten å redusere et problems alvor. Uttrykket er særlig relevant for hvordan institusjoner og medier prioriterer.",
       "cultural_hypothesis": "Vi knytter oppmerksomhet til nærhet.",
       "alternative": "Fravær kan påvirke oppmerksomhet, men ikke nødvendigvis tilhørighet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sinn",
+          "url": "https://naob.no/ordbok/sinn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer øye- og syne-formene; Pål Gerhard Olsen, Manndomsprøven (1997), gir eksakt bruksbelegg. 1 Tess 2,17 gir en beslektet motsatt formulering. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2891,12 +2972,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Mange involverte kan gjøre arbeidet uoversiktlig.",
-      "critical_analysis": "Flere kompetente deltakere kan forbedre arbeidet med god koordinering.",
+      "critical_analysis": "Mange beslutningstakere kan skape koordineringsproblemer, men flere perspektiver kan også avdekke feil. Det avgjørende er rollefordeling og organisering, ikke antallet alene.",
       "cultural_hypothesis": "Vi søker tydelig ansvar.",
       "alternative": "Tilpass gruppestørrelse og rollefordeling til oppgaven.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kokk",
+          "url": "https://naob.no/ordbok/kokk_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer den beslektede formen jo flere kokker, dess mere søl. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2919,12 +3009,21 @@
       "category": "ordtak",
       "assessment": "holdbart",
       "meaning": "Ett tegn er ikke nok til å fastslå et generelt mønster.",
-      "critical_analysis": "En enkelt observasjon kan likevel motbevise en universell påstand.",
+      "critical_analysis": "Ett tilfelle kan være utilstrekkelig for å etablere en trend, men et enkelt gyldig moteksempel kan være nok til å motbevise en universell påstand.",
       "cultural_hypothesis": "Vi advarer mot forhastede generaliseringer.",
       "alternative": "Vurder hvor mye en observasjon faktisk viser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sommer",
+          "url": "https://naob.no/ordbok/sommer",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og gjengir litterære bruksbelegg. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2947,12 +3046,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Påkledning påvirker sosial oppfatning.",
-      "critical_analysis": "Klær bestemmer ikke kompetanse eller karakter.",
+      "critical_analysis": "Klær påvirker sosial vurdering, men er ikke en pålitelig indikator på kompetanse eller karakter. Uttrykket kan legitimere statusforskjeller som om de skyldes egenskaper ved personen.",
       "cultural_hypothesis": "Vi tolker status gjennom synlige signaler.",
       "alternative": "Skill inntrykk fra personens faktiske egenskaper.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – klær",
+          "url": "https://naob.no/ordbok/kl%C3%A6r",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og gjengir bruk der det omtales som et gammelt ord. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2961,12 +3069,21 @@
       "category": "ordtak",
       "assessment": "holdbart",
       "meaning": "Utseendet kan gi et uriktig inntrykk.",
-      "critical_analysis": "Utseendet er ikke alltid misvisende, men må vurderes kritisk.",
+      "critical_analysis": "Førsteinntrykk kan være misvisende, men det motsatte av førsteinntrykket er ikke automatisk sant. Undersøk det som faktisk kan dokumenteres.",
       "cultural_hypothesis": "Vi erkjenner at førsteinntrykk kan være feil.",
       "alternative": "Kontroller inntrykket mot annen informasjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bedra",
+          "url": "https://naob.no/ordbok/bedra",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer skinnet bedrar som fast uttrykk. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2989,12 +3106,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Det kan være klokere å tie enn å snakke.",
-      "critical_analysis": "Taushet kan også skjule urett eller hindre nødvendig informasjon.",
+      "critical_analysis": "Taushet kan være klokt når det hindrer impulsiv skade, men kan også beskytte overgrep og feil. Verdien av å tie avhenger av hvem som rammes og hva som står på spill.",
       "cultural_hypothesis": "Vi verdsetter selvbeherskelse.",
       "alternative": "Vurder når tale og taushet tjener situasjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sølv",
+          "url": "https://naob.no/ordbok/s%C3%B8lv_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer varianten tale er sølv, men taushet er gull. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3031,12 +3157,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Måten man henvender seg på påvirker responsen.",
-      "critical_analysis": "Responsen avhenger også av mottaker og situasjon.",
+      "critical_analysis": "Måten vi møter andre på kan påvirke responsen, men mennesker er ikke ekko. Å gjøre all negativ respons til mottakerens eget ansvar overser makt, urett og tilfeldigheter.",
       "cultural_hypothesis": "Vi forventer gjensidighet.",
       "alternative": "Vurder egen kommunikasjon uten å anta at den styrer alt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rope",
+          "url": "https://naob.no/ordbok/rope",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket; forklaringen knytter bildet til ekko. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3045,12 +3180,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Hold deg til ditt fag eller kompetanseområde.",
-      "critical_analysis": "Mennesker kan lære nye fag, og tverrfaglighet kan være verdifull.",
+      "critical_analysis": "Faglig avgrensning kan beskytte mot ubegrunnede ekspertpåstander, men kan også fungere som portvakt mot nye ideer. Vurder argumentets belegg fremfor yrkestittelen alene.",
       "cultural_hypothesis": "Vi beskytter faglig autoritet.",
       "alternative": "Anerkjenn kompetansegrenser og mulighet for læring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skomaker",
+          "url": "https://naob.no/ordbok/skomakere",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket og henviser til lest. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3115,12 +3259,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Variasjon kan gi glede.",
-      "critical_analysis": "Endring kan også være kostbar, uønsket eller belastende.",
+      "critical_analysis": "Variasjon kan gi stimulans, men endring har også omstillingskostnader. Nyhet er ikke det samme som forbedring.",
       "cultural_hypothesis": "Vi søker nyhet og stimulans.",
       "alternative": "Vurder hvilken forandring som gir verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fryde",
+          "url": "https://naob.no/ordbok/fryde",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til latin variatio delectat og dokumenterer norsk bruk hos Marita Liabø, Han liker meg (2001). Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3129,12 +3282,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Tidligere kjærlighet kan vedvare.",
-      "critical_analysis": "Følelser og relasjoner kan også endre seg eller opphøre.",
+      "critical_analysis": "Tidligere tilknytning kan vare, men minner er ikke bevis på at et forhold fortsatt er godt eller gjensidig. Følelser kan endres.",
       "cultural_hypothesis": "Vi romantiserer følelsenes varighet.",
       "alternative": "Gamle følelser kan vedvare, men er ikke uforanderlige.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gammel",
+          "url": "https://naob.no/ordbok/gammel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ikke- og aldri-variantene og siterer Bjørnstjerne Bjørnsons Aulestad-breve til Bergliot Ibsen. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3157,12 +3319,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "En god start letter resten av oppgaven.",
-      "critical_analysis": "Oppstart utgjør ikke nødvendigvis halvparten av innsatsen.",
+      "critical_analysis": "En god start kan redusere usikkerhet, men er ikke en målbar garanti for at halvparten av arbeidet er gjort. Planlegging, gjennomføring og kvalitetssikring må skilles.",
       "cultural_hypothesis": "Vi verdsetter forberedelse.",
       "alternative": "En god start kan redusere senere arbeid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – begynne",
+          "url": "https://naob.no/ordbok/begynne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til Horats og dokumenterer vel-formen i Aftenposten 6. oktober 1993 og godt-formen 26. januar 2005. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3171,12 +3342,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Et godt utfall fremstilles som tilstrekkelig for å vurdere helheten.",
-      "critical_analysis": "Skader underveis forsvinner ikke nødvendigvis ved et godt sluttresultat.",
+      "critical_analysis": "Et godt sluttresultat opphever ikke nødvendigvis skader eller urett underveis. Resultat og prosess bør vurderes separat.",
       "cultural_hypothesis": "Vi vurderer fortiden gjennom resultatet.",
       "alternative": "Vurder både sluttresultatet og konsekvensene underveis.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ende",
+          "url": "https://naob.no/ordbok/ende_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer varianten når enden er god, er allting godt. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3199,12 +3379,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Bekymre seg for negative utfall før de skjer.",
-      "critical_analysis": "Forberedelse på reelle risikoer kan være nyttig.",
+      "critical_analysis": "Unødig bekymring kan være belastende, men å forberede seg på en sannsynlig vanskelig hendelse er noe annet enn å anta at den allerede har skjedd.",
       "cultural_hypothesis": "Vi forsøker å kontrollere usikkerhet.",
       "alternative": "Skill mellom praktisk forberedelse og unødvendig bekymring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – forskudd",
+          "url": "https://naob.no/ordbok/forskuddene",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket i nektende form: ikke ta sorgene på forskudd. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3227,12 +3416,21 @@
       "category": "metafor",
       "assessment": "misvisende",
       "meaning": "Offensiv handling fremstilles som den beste beskyttelsen.",
-      "critical_analysis": "Tilbaketrekning, avskrekking, dialog eller vern kan fungere bedre.",
+      "critical_analysis": "Offensiv handling kan gi initiativ, men kan også eskalere en konflikt. Uttrykket gjør én mulig strategi til en generell regel uten å vurdere situasjonen.",
       "cultural_hypothesis": "Vi forbinder initiativ med kontroll.",
       "alternative": "Velg forsvarsmåte etter situasjon og risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – angrep",
+          "url": "https://naob.no/ordbok/angrep",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket angrep er det beste forsvar; oppslaget belegger formuleringen, ikke at strategien alltid virker. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3241,12 +3439,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Skadelig hensikt kan slå tilbake på den som handler.",
-      "critical_analysis": "Gjengjeldelse eller negative konsekvenser er ikke garantert.",
+      "critical_analysis": "Skadelige handlinger kan slå tilbake, men det finnes ingen garanti for at urett straffer seg selv. Ansvarliggjøring krever ofte aktive tiltak.",
       "cultural_hypothesis": "Vi ønsker en moralsk balanse.",
       "alternative": "Skadelige handlinger kan få konsekvenser for utøveren.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – grav",
+          "url": "https://naob.no/ordbok/grav_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og gjengir en beslektet anvendelse på politisk debatt. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3283,12 +3490,21 @@
       "category": "moral",
       "assessment": "metaforisk",
       "meaning": "Møt krenkelser uten gjengjeldelse.",
-      "critical_analysis": "Ikkevold innebærer ikke at man må tåle gjentatt skade.",
+      "critical_analysis": "Ikke-gjengjeldelse kan dempe konflikt, men må ikke forveksles med plikt til å tåle overlast. Beskyttelse og grensesetting kan være nødvendig uten hevn.",
       "cultural_hypothesis": "Vi verdsetter selvbeherskelse og forsoning.",
       "alternative": "Unngå hevn, men ivareta trygghet og grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kinn",
+          "url": "https://naob.no/ordbok/kinn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB knytter uttrykket til Matt 5,39 og dokumenterer eldre bruk hos Hans E. Kinck, Renæssansemennesker (1916). Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3297,12 +3513,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Overdreven selvtillit kan føre til feil.",
-      "critical_analysis": "Selvtillit er ikke det samme som hovmod, og fall er ikke garantert.",
+      "critical_analysis": "Overdreven selvsikkerhet kan svekke risikovurdering, men nederlag er ikke bevis på hovmod. Uttrykket kan brukes til å moralisere over uflaks.",
       "cultural_hypothesis": "Vi advarer mot overmot.",
       "alternative": "Prøv egne antakelser og erkjenn risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fall",
+          "url": "https://naob.no/ordbok/fall_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til Ordspråkene 16,18 og gjengir varianten overmod står for fall hos Bjørnstjerne Bjørnson, En hanske (1883). Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3311,12 +3536,21 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "Sterk overbevisning kan motivere stor innsats.",
-      "critical_analysis": "Overbevisning alene endrer ikke materielle begrensninger.",
+      "critical_analysis": "Overbevisning kan motivere handling, men endrer ikke alene materielle begrensninger. Skille motivasjon fra dokumentert gjennomførbarhet.",
       "cultural_hypothesis": "Vi knytter tro til handlekraft.",
       "alternative": "Kombiner overbevisning med virksomme handlinger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tro",
+          "url": "https://naob.no/ordbok/tro_6",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB knytter uttrykket til Matt 17,20 og korinterbrevets fjellmetafor; Sissel Lange-Nielsen (2004) gir moderne eksakt bruk. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3353,12 +3587,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Et bidrag fremstilles som lite relativt til behovet.",
-      "critical_analysis": "Mange små bidrag eller et strategisk bidrag kan ha stor virkning.",
+      "critical_analysis": "Et lite bidrag kan være utilstrekkelig alene, men få stor verdi sammen med andre eller ved å utløse en terskeleffekt. Sammenlign faktisk effekt og ressursbruk.",
       "cultural_hypothesis": "Vi vurderer innsats relativt til problemets størrelse.",
       "alternative": "Mål både størrelsen og effekten av bidraget.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – dråpe",
+          "url": "https://naob.no/ordbok/dr%C3%A5per",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer en dråpe i havet som fast uttrykk. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3367,12 +3610,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Ferdigheter utvikles ofte trinnvis.",
-      "critical_analysis": "Læringsforløp varierer, og trinn kan noen ganger hoppes over.",
+      "critical_analysis": "Gradvis læring kan være nyttig, men utvikling følger ikke alltid samme rekkefølge. Krav om bestemte forstadier bør begrunnes i oppgaven, ikke i metaforen.",
       "cultural_hypothesis": "Vi organiserer utvikling i stadier.",
       "alternative": "Tilpass progresjonen til person og oppgave.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – krype",
+          "url": "https://naob.no/ordbok/krype",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer varianten man må krype før man lærer å gå. Dette fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
