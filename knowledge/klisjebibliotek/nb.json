@@ -50,12 +50,21 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Mistanke antyder et reelt forhold.",
-      "critical_analysis": "Rykter kan oppstå uten faktisk grunnlag.",
+      "critical_analysis": "Metaforen lar et rykte fungere som bevis for seg selv. Den kan gjøre det vanskelig å renvaske noen, selv når ingen uavhengige bevis finnes.",
       "cultural_hypothesis": "Vi forveksler gjentakelse med bevis.",
       "alternative": "Undersøk mistanken før du konkluderer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – røyk",
+          "url": "https://naob.no/ordbok/r%C3%B8yk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og gjengir et eksempel der avkreftede rykter likevel brukes som grunnlag for mistanke. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -174,12 +183,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Man må velge mellom goder.",
-      "critical_analysis": "Noen mål kan faktisk forenes.",
+      "critical_analysis": "Formuleringen kan fremstille en påstått interessekonflikt som nødvendig før det er undersøkt om begge mål kan forenes.",
       "cultural_hypothesis": "Vi forventer avveininger.",
       "alternative": "Undersøk om målene virkelig utelukker hverandre.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sekk",
+          "url": "https://naob.no/ordbok/sekk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket i pose og (i) sekk, med et eksempel fra Morgenbladet 1. oktober 1930 om valg mellom billettordninger. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -188,12 +206,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Tidlig start gir fordeler.",
-      "critical_analysis": "Døgnrytme og arbeidsvilkår varierer.",
+      "critical_analysis": "Ordtaket gjør klokkeslett til mål på arbeidsmoral. Tidlig oppstart kan passe noen oppgaver, men sier ikke i seg selv noe om arbeidskvalitet eller innsats.",
       "cultural_hypothesis": "Vi verdsetter disiplin.",
       "alternative": "Velg en rytme som passer oppgaven og kroppen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – morgenstund",
+          "url": "https://naob.no/ordbok/Morgenstund%2Bhar%2Bgull%2Bi%2Bmunn.",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til sannsynlig tysk lånevei og en latinsk omtolkning; Bergljot Hobæk Haff, Skammen (1996), gir et norsk bruksbelegg. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -202,12 +229,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Ærlighet lønner seg på sikt.",
-      "critical_analysis": "Ærlighet garanterer ikke belønning og kan ha kostnader.",
+      "critical_analysis": "Ærlighet kan bygge tillit, men løgn kan også lønne seg i systemer som ikke avdekker den. Moralens verdi bør ikke avhenge av forventet personlig gevinst.",
       "cultural_hypothesis": "Vi ønsker tillit og forutsigbarhet.",
       "alternative": "Ærlighet kan bygge tillit, også når den koster.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ærlighet",
+          "url": "https://naob.no/ordbok/%C3%A6rlighet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB har uttrykket som ordtak og siterer Marita Liabø, Mafia (2004). Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -403,12 +439,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "En forsinket handling kan være verdifull.",
-      "critical_analysis": "Ved en absolutt frist kan sen handling være uten verdi.",
+      "critical_analysis": "En forsinket handling kan være nyttig, men tidspunktet kan være avgjørende, for eksempel ved forebygging eller utløpte frister.",
       "cultural_hypothesis": "Vi oppmuntrer til å fullføre.",
       "alternative": "Gjør det nå dersom det fortsatt har verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sen",
+          "url": "https://naob.no/ordbok/sen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket, også med eldre skrivemåte i et litterært eksempel. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -445,12 +490,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Små bidrag kan samlet bli store.",
-      "critical_analysis": "Bidrag må faktisk kunne summeres og nå et relevant nivå.",
+      "critical_analysis": "Små bidrag kan summeres, men samarbeid krever ofte koordinering. Det er ikke gitt at alle bidrag trekker i samme retning.",
       "cultural_hypothesis": "Vi verdsetter fellesskap.",
       "alternative": "Små bidrag kan gi stor samlet effekt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – å",
+          "url": "https://naob.no/ordbok/%C3%A5_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket med betydning knyttet til samlet virkning av små bidrag. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -459,12 +513,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Likhet kan lette samhandling.",
-      "critical_analysis": "Ulikhet kan også berike samarbeid.",
+      "critical_analysis": "Likhet kan gjøre samhandling enklere, men som sosial norm kan uttrykket legitimere utestenging og gjøre mangfold til et problem uten belegg.",
       "cultural_hypothesis": "Vi søker gjenkjennelse og tilhørighet.",
       "alternative": "Felles interesser kan lette samhandling, og ulikhet kan tilføre verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – leke",
+          "url": "https://naob.no/ordbok/leke_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og henviser til oppslagsordet lik. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -473,12 +536,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Barn ligner ofte på foreldre.",
-      "critical_analysis": "Barn kan utvikle seg svært forskjellig fra foreldrene.",
+      "critical_analysis": "Familielikhet er ikke skjebne. Metaforen kan føre til at barn vurderes ut fra foreldrenes egenskaper heller enn egne handlinger.",
       "cultural_hypothesis": "Vi forklarer personlighet gjennom familie.",
       "alternative": "Familie kan påvirke utvikling uten å bestemme den.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – eplet",
+          "url": "https://naob.no/ordbok/eplet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og viser til en beslektet formulering hos Henrik Ibsen, De unges forbund (1874-utgaven); ikke ordrett belegg fra Ibsen. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -487,12 +559,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Familiebånd veier tungt.",
-      "critical_analysis": "Valgte relasjoner kan være sterkere enn slektskap.",
+      "critical_analysis": "Biologisk slektskap garanterer verken omsorg eller tillit. Brukt normativt kan uttrykket presse mennesker til lojalitet i skadelige relasjoner.",
       "cultural_hypothesis": "Vi prioriterer slekt og lojalitet.",
       "alternative": "Familiebånd kan være sterke, men relasjoner varierer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blod",
+          "url": "https://naob.no/ordbok/blod",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer varianter hos Cora Sandel (1926), Kjersti Scheen (1994) og Anne B. Ragde (2004). Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -704,12 +785,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Konflikten er overdrevet.",
-      "critical_analysis": "Kan bagatellisere reelle problemer.",
+      "critical_analysis": "Den som kaller en konflikt en storm i et vannglass, tar stilling til dens betydning. For dem som rammes, kan konsekvensene være langt større enn for utenforstående.",
       "cultural_hypothesis": "Vi ønsker å redusere konfliktens betydning.",
       "alternative": "Vurder problemets faktiske omfang.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – storm",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer storm i (et) vannglass som fast uttrykk. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -718,12 +808,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Konfrontere et vanskelig problem direkte.",
-      "critical_analysis": "Direkte handling er ikke alltid tryggest eller mest effektivt.",
+      "critical_analysis": "Direkte handling kan være riktig, men metaforen favoriserer konfrontasjon fremfor undersøkelse, forhandling og forebygging.",
       "cultural_hypothesis": "Vi verdsetter handlekraft.",
       "alternative": "Velg en egnet måte å håndtere problemet på.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tyr",
+          "url": "https://naob.no/ordbok/tyr",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ta tyren ved hornene som fast uttrykk. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -732,12 +831,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Ikke regn med et resultat før det er sikret.",
-      "critical_analysis": "Planlegging kan likevel kreve antakelser om fremtidige resultater.",
+      "critical_analysis": "God risikostyring skiller forventninger fra bekreftede resultater, men forbyr ikke planlegging under usikkerhet.",
       "cultural_hypothesis": "Vi forsøker å unngå overmot.",
       "alternative": "Skill mellom forventet og bekreftet resultat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bjørn",
+          "url": "https://naob.no/ordbok/bj%C3%B8rn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket i formen med man skal ikke og gir et bruksbelegg med ikke selge skinnet. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -842,12 +950,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Kritisere andre for noe man selv er sårbar for.",
-      "critical_analysis": "En inkonsekvent kritiker kan likevel ha rett.",
+      "critical_analysis": "Hykleri er relevant for troverdighet, men motbeviser ikke kritikkens innhold. Ellers kan uttrykket fungere som en avledningsmanøver.",
       "cultural_hypothesis": "Vi forventer samsvar mellom egen praksis og kritikk.",
       "alternative": "Vurder både kritikkens innhold og kritikerens konsekvens.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – glasshus",
+          "url": "https://naob.no/ordbok/glasshus",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer den fulle ordtaksformen og beskriver forkortet bruk; beslektede eksempler hos Jonas Lie og Børre Qvamme (1998). Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -856,12 +973,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Rette egne feil før man kritiserer andre.",
-      "critical_analysis": "Egne feil fratar ikke nødvendigvis retten til å påpeke andres.",
+      "critical_analysis": "Krav om selvkritikk er rimelig, men et krav om feilfrihet før man kan kritisere andre, kan gjøre legitim kritikk umulig.",
       "cultural_hypothesis": "Vi forventer selvkritikk.",
       "alternative": "Undersøk egne og andres feil etter samme standard.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – feie",
+          "url": "https://naob.no/ordbok/feie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer feie for egen dør som fast uttrykk. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -870,12 +996,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Ikke dvele ved det som ikke kan gjøres om.",
-      "critical_analysis": "Sorg og refleksjon kan ha verdi selv når tapet er irreversibelt.",
+      "critical_analysis": "Et irreversibelt tap kan fortsatt kreve sorg, ansvarliggjøring eller læring. Å ikke kunne endre fortiden betyr ikke at refleksjon er unyttig.",
       "cultural_hypothesis": "Vi foretrekker handling fremfor anger.",
       "alternative": "Anerkjenn tapet og vurder hva du kan lære eller endre.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – spille",
+          "url": "https://naob.no/ordbok/spille_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer gråte over spilt melk og gjengir et eksempel med den lengre det nytter ikke-formuleringen. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -884,12 +1019,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Barn kan høre og oppfatte voksnes samtaler.",
-      "critical_analysis": "Barns forståelse varierer, men de bør ikke undervurderes.",
+      "critical_analysis": "Uttrykket minner om at barn oppfatter mer enn voksne antar, men kan også brukes til å holde barn utenfor samtaler de trenger å forstå.",
       "cultural_hypothesis": "Vi regulerer informasjon etter alder.",
       "alternative": "Tenk gjennom hva barn kan høre og forstå.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gryte",
+          "url": "https://naob.no/ordbok/gryte",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket med bruksbelegg hos Ragna Hørbye, Nye Novelletter (1894). Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -898,12 +1042,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Egne handlinger former egne konsekvenser.",
-      "critical_analysis": "Mennesker rammes også av forhold de ikke har valgt.",
+      "critical_analysis": "Metaforen forutsetter at den som rammes selv har lagt grunnlaget for utfallet. Det kan skjule betydningen av arv, sykdom, andres valg og samfunnsforhold.",
       "cultural_hypothesis": "Vi knytter ansvar til utfall.",
       "alternative": "Skille egne valg fra forhold utenfor egen kontroll.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ligge",
+          "url": "https://naob.no/ordbok/ligge",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket som man reder, så ligger man. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -912,12 +1065,29 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Handlinger får følger som gjenspeiler innsatsen.",
-      "critical_analysis": "Gode handlinger garanterer ikke gode utfall.",
+      "critical_analysis": "Ordtaket kan uttrykke ansvar, men blir misvisende når det brukes som garanti for at innsats og belønning alltid samsvarer.",
       "cultural_hypothesis": "Vi forventer en moralsk orden.",
       "alternative": "Handlinger påvirker utfallet, men garanterer det ikke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – høste",
+          "url": "https://naob.no/ordbok/h%C3%B8ste",
+          "supports": "meaning, historical background",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer så- og høstemetaforen i visdomsord og bibelspråk, ikke nødvendigvis den nøyaktige oppføringsformen. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        },
+        {
+          "title": "Bibelselskapet – Galaterne 6,7 (1930)",
+          "url": "https://bibel.no/nettbibelen/les/nb-1930/GAL/GAL.6",
+          "supports": "historical background",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Vers 7 dokumenterer en beslektet så- og høsteformulering, ikke nødvendigvis opphavet til den eksakte moderne ordlyden."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -926,12 +1096,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Den endelige seieren betyr mer enn en tidlig triumf.",
-      "critical_analysis": "Et utfall trenger ikke være endelig eller et nullsumspill.",
+      "critical_analysis": "Uttrykket gjør et uavklart forløp til en konkurranse. At noen til slutt vinner, innebærer ikke nødvendigvis at de hadde rett.",
       "cultural_hypothesis": "Vi tenker i vinnere og tapere.",
       "alternative": "Vent med å bedømme utfallet til relevante forhold er avklart.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – le",
+          "url": "https://naob.no/ordbok/le_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket som oppmuntring eller advarsel. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -940,12 +1119,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Ulike fremgangsmåter kan føre til samme mål.",
-      "critical_analysis": "Noen metoder fører andre steder eller virker ikke.",
+      "critical_analysis": "Flere metoder kan være gyldige, men det må undersøkes om de faktisk fører til det samme målet og hvilke kostnader de medfører.",
       "cultural_hypothesis": "Vi søker toleranse for forskjellige metoder.",
       "alternative": "Flere metoder kan nå målet, men de må prøves.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vei",
+          "url": "https://naob.no/ordbok/vei",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket alle veier fører til Rom. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -954,7 +1142,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ikke forkast noe verdifullt sammen med det uønskede.",
-      "critical_analysis": "Det kan være vanskelig å skille delene, og noen systemer må erstattes.",
+      "critical_analysis": "Metaforen kan støtte presise reformer, men også brukes til å bevare en dysfunksjonell helhet uten å vise hva som faktisk er verdifullt.",
       "cultural_hypothesis": "Vi vil bevare det som fungerer.",
       "alternative": "Identifiser hva som bør beholdes og hva som bør fjernes.",
       "variants": [
@@ -963,7 +1151,16 @@
         "kaste barnet ut med badevatnet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – barn",
+          "url": "https://naob.no/ordbok/barn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer kaste barnet ut med badevannet som fast uttrykk. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -972,12 +1169,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Beholde roen og vente med å handle.",
-      "critical_analysis": "Å vente kan også forverre en situasjon.",
+      "critical_analysis": "Selvkontroll er ikke det samme som å utsette alle avgjørelser. Kostnaden ved å vente må vurderes opp mot kostnaden ved å handle.",
       "cultural_hypothesis": "Vi forbinder selvkontroll med klokskap.",
       "alternative": "Vurder om det er riktig å vente eller gripe inn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – is",
+          "url": "https://naob.no/ordbok/is",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ha is i magen som fast uttrykk. Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -986,12 +1192,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Unngå å velge side eller handle.",
-      "critical_analysis": "Avventing kan være fornuftig ved manglende informasjon.",
+      "critical_analysis": "Å avvente kan uttrykke unnvikelse, men også intellektuell redelighet når bevisene er utilstrekkelige. Et raskt standpunkt er ikke nødvendigvis et bedre standpunkt.",
       "cultural_hypothesis": "Vi forventer tydelige standpunkter.",
       "alternative": "Forklar hvorfor en beslutning utsettes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gjerde",
+          "url": "https://naob.no/ordbok/gjerde_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til engelsk sit on the fence, med politisk bruk i Aftenposten (1962) og et eksempel hos Kjetil Stensvik Østli (2009). Kilden fastslår ikke når den moderne norske formen først oppstod."
+        }
+      ],
       "status": "utkast"
     },
     {
