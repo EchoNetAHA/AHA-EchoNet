@@ -1,0 +1,30 @@
+name: AHA synthetic integrated profile rehearsal
+on:
+  push:
+    branches: [design/aha-anonymous-support-protocol-next]
+    paths:
+      - '.github/workflows/aha-integrated-profile-rehearsal.yml'
+      - 'profile-democracy-preview.html'
+      - 'js/ahaProfileDemocracyPreview.js'
+      - 'tests/aha-profile-democracy-preview.test.cjs'
+      - 'tests/browser/aha-profile-democracy-integrated.spec.cjs'
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: node tests/aha-profile-democracy-preview.test.cjs
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --config=playwright.config.cjs tests/browser/aha-profile-democracy-integrated.spec.cjs
+        env:
+          AHA_LIVE_PRODUCT_MODE: offline
