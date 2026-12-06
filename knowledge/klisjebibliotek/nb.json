@@ -3070,13 +3070,25 @@
       "expression": "Det er ikke verdens undergang",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Et problem fremstilles som håndterbart.",
-      "critical_analysis": "Beroligelse kan hjelpe, men sier ikke hva problemet betyr for den berørte.",
+      "meaning": "Et problem framstilles som mindre alvorlig eller mulig å rette opp.",
+      "critical_analysis": "Uttrykket kan gi et nyttig perspektiv, men kan også bagatellisere en annens tap. At en situasjon ikke er katastrofal, betyr ikke at den er uten betydning.",
       "cultural_hypothesis": "Vi bruker overdrivelse for å skape perspektiv.",
       "alternative": "Beskriv problemet og hvilke muligheter som finnes.",
-      "variants": [],
+      "variants": [
+        "ikke verdens undergang",
+        "det er ingen verdens undergang"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – undergang",
+          "url": "https://naob.no/ordbok/undergang",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB skiller konkret verdensundergang fra overført betydning, særlig med nektelse. Sverre Henmo (1999) og Tove Nilsen (2003) er daterte belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3084,13 +3096,25 @@
       "expression": "Ta deg sammen",
       "category": "munnhell",
       "assessment": "upresist",
-      "meaning": "En person oppfordres til å gjenvinne kontroll eller yte mer.",
-      "critical_analysis": "Sier ikke hvilke hindringer som finnes eller hva personen faktisk kan gjøre.",
+      "meaning": "Oppfordring til å samle energi, konsentrere seg eller gjenvinne kontroll.",
+      "critical_analysis": "Oppfordringen kan være nyttig når mottakeren har handlingsrom, men kan også legge hele ansvaret på individet uten å undersøke belastning, helse eller praktiske hindringer.",
       "cultural_hypothesis": "Vi kan forveksle kapasitet med vilje.",
       "alternative": "Avklar hva som er vanskelig og hvilke tiltak som er mulige.",
-      "variants": [],
+      "variants": [
+        "ta seg sammen",
+        "du må ta deg sammen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sammen",
+          "url": "https://naob.no/ordbok/sammen",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ta seg sammen og viser til Stig Sæterbakken, Sauermugg (1999), der uttrykket omtales kritisk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3266,13 +3290,25 @@
       "expression": "Det er lett å være etterpåklok",
       "category": "argumentasjon",
       "assessment": "kontekstavhengig",
-      "meaning": "Kritikk i ettertid fremstilles som lettere enn beslutningen var.",
-      "critical_analysis": "Det kan være relevant å skille ny kunnskap fra kunnskap som fantes da; etterkritikk kan likevel gi læring.",
+      "meaning": "Det er lettere å vurdere en beslutning når utfallet er kjent.",
+      "critical_analysis": "Skille mellom urimelige forventninger om forutseenhet og legitim etterprøving. En kritiker kan påvise at informasjon var tilgjengelig allerede på beslutningstidspunktet; betegnelsen etterpåklok avviser ikke dette.",
       "cultural_hypothesis": "Vi forsøker å beskytte beslutningstakere mot urimelige krav.",
       "alternative": "Undersøk hva som var kjent da beslutningen ble tatt.",
-      "variants": [],
+      "variants": [
+        "lett å være etterpåklok",
+        "lett å være etterpåklok i ettertid"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – etterpåklok",
+          "url": "https://naob.no/ordbok/etterp%C3%A5klok",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Hovedformuleringen er ordbokas eget eksempel; Nic. Stang (1956) belegger substantivert etterpåklok, ikke ordtakets første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3308,13 +3344,26 @@
       "expression": "Det er tatt til etterretning",
       "category": "arbeidsliv",
       "assessment": "upresist",
-      "meaning": "En beskjed eller innvending er registrert.",
-      "critical_analysis": "Sier ikke at saken er undersøkt, akseptert eller fulgt opp.",
+      "meaning": "Registrere og godta en meddelelse som en kjensgjerning uten nødvendigvis å handle eller ta stilling.",
+      "critical_analysis": "Skill mellom mottaksbekreftelse, aksept av fakta, vedtak og korrigerende tiltak. Et registrert innspill er ikke nødvendigvis fulgt opp.",
       "cultural_hypothesis": "Vi bruker formelle svar for å signalisere mottak.",
       "alternative": "Angi hva som er registrert og eventuell videre behandling.",
-      "variants": [],
+      "variants": [
+        "ta til etterretning",
+        "tatt til etterretning",
+        "tar til etterretning"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – etterretning",
+          "url": "https://naob.no/ordbok/Etterretning",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB skiller etterretning fra handling eller stillingtagen; belegg hos Bergljot Hobæk Haff, Jeg, Bakunin (1983), i aktiv form."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3322,13 +3371,25 @@
       "expression": "Vi tar dette på største alvor",
       "category": "politikk",
       "assessment": "upresist",
-      "meaning": "En aktør signaliserer at saken er viktig.",
-      "critical_analysis": "Alvorserklæringen dokumenterer ingen konkrete tiltak.",
+      "meaning": "Erklære at en sak tillegges stor betydning.",
+      "critical_analysis": "En alvorserklæring kan være legitim og innlede reell oppfølging. Vurder konkret ansvar, tidsplan, tiltak og resultat, ikke bare styrken i ordvalget.",
       "cultural_hypothesis": "Vi søker tillit gjennom språklig forsikring.",
       "alternative": "Beskriv tiltak, ansvar og hvordan effekten kontrolleres.",
-      "variants": [],
+      "variants": [
+        "ta dette på største alvor",
+        "tar saken på største alvor"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utenriksdepartementet – Mona Juul går av som ambassadør",
+          "url": "https://www.regjeringen.no/no/aktuelt/mona-juul-gar-av-som-ambassador/id3148469/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt bruk i en offentlig uttalelse i 2026. Uttalelsen beskriver også konkrete kartlegginger; kildebelegget dokumenterer ordvalg, ikke fravær av handling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3364,13 +3425,26 @@
       "expression": "Det er ikke mitt bord",
       "category": "arbeidsliv",
       "assessment": "metaforisk",
-      "meaning": "En sak avgrenses som en annens ansvarsområde.",
-      "critical_analysis": "Reell arbeidsdeling er legitim, men saken kan bli stående uten ansvarlig aktør.",
+      "meaning": "En sak faller utenfor eget ansvarsområde.",
+      "critical_analysis": "Rolleavgrensning kan være nødvendig, men svaret kan også gjøre det vanskelig å finne rett ansvarlig. Oppgi hvem som har myndighet og om saken kan videresendes.",
       "cultural_hypothesis": "Vi organiserer ansvar gjennom formelle grenser.",
       "alternative": "Angi hvem som har ansvar og hvordan saken overføres.",
-      "variants": [],
+      "variants": [
+        "ikke mitt bord",
+        "ikke vårt bord",
+        "det er ikke vårt bord"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bord",
+          "url": "https://naob.no/ordbok/adlydt",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB skiller servitørens bord fra overført ansvarsområde; Philip Houm, Kjærlighet og kamp (1986), dokumenterer positiv mitt bord-form."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3518,13 +3592,24 @@
       "expression": "Du skal høre mye før ørene faller av",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "En påstand møtes med sterk forundring eller mistro.",
-      "critical_analysis": "Forundring er ikke et argument mot påstanden.",
+      "meaning": "Uttrykke sterk forundring eller forargelse over noe man hører.",
+      "critical_analysis": "Forundring og indignasjon er ikke i seg selv en tilbakevisning. Identifiser påstanden og forklar hvilken dokumentasjon eller logikk som eventuelt svikter.",
       "cultural_hypothesis": "Vi uttrykker sosial avstand med humor.",
       "alternative": "Forklar hva som virker usannsynlig og hvorfor.",
-      "variants": [],
+      "variants": [
+        "man skal høre mye før ørene faller av"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – øre",
+          "url": "https://naob.no/ordbok/%C3%B8re_3",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer man-formen som ordtak om forundring og forargelse; første bruk ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3546,13 +3631,25 @@
       "expression": "Det er helt på jordet",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Et standpunkt fremstilles som fullstendig feil.",
-      "critical_analysis": "Kan uttrykke reell uenighet, men begrunner ikke vurderingen.",
+      "meaning": "Omtale noe som svært langt fra det riktige eller fornuftige.",
+      "critical_analysis": "En sterk negativ vurdering kan være berettiget, men bør følges av en forklaring. Ellers kan formuleringen erstatte argumentasjon med latterliggjøring.",
       "cultural_hypothesis": "Vi bruker romlige bilder for å markere avvik.",
       "alternative": "Forklar hvilket premiss eller hvilken slutning som er feil.",
-      "variants": [],
+      "variants": [
+        "helt på jordet",
+        "være ute på jordet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – jorde",
+          "url": "https://naob.no/ordbok/jorde_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Overført bruk i VG (1957) om en stortingsrepresentant, og senere litterært belegg hos Ingvar Ambjørnsen (1992)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3587,13 +3684,25 @@
       "expression": "Det er et hår i suppa",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "En uønsket detalj svekker et ellers godt hele.",
-      "critical_analysis": "Detaljens alvor varierer; noen tilsynelatende små feil er kritiske.",
+      "meaning": "Noe ubehagelig eller forstyrrende i en sammenheng.",
+      "critical_analysis": "Metaforen kan redusere en innvending, en person eller en interessegruppe til et irritasjonsmoment. Undersøk om det som framstilles som forstyrrende, faktisk peker på et viktig problem.",
       "cultural_hypothesis": "Vi vurderer helheter gjennom avvik.",
       "alternative": "Vurder hvor mye avviket faktisk betyr.",
-      "variants": [],
+      "variants": [
+        "hår i suppa",
+        "hår i suppen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hår",
+          "url": "https://naob.no/ordbok/h%C3%A5r",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Overført bruk om aksjonærer og bedriftsledere i Farmand (1968), og om journalister i Arne Danielsen, Mesteren (2010)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3615,13 +3724,25 @@
       "expression": "Ikke skyt budbringeren",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Mottakeren bør skille en ubehagelig beskjed fra den som formidler den.",
-      "critical_analysis": "Budbringeren kan også ha ansvar for uriktig eller misvisende formidling.",
+      "meaning": "Oppfordring om å skille uønsket informasjon fra personen som formidler den.",
+      "critical_analysis": "Et nyttig prinsipp mot personangrep. Samtidig har formidlere ansvar for kildekritikk, presisjon og hvordan informasjon presenteres. Saklig kritikk av formidling er ikke nødvendigvis et angrep på budbringeren.",
       "cultural_hypothesis": "Vi skiller informasjon fra ansvar.",
       "alternative": "Undersøk både budskapets grunnlag og formidlerens rolle.",
-      "variants": [],
+      "variants": [
+        "skyte budbringeren",
+        "ikke skyt på budbringeren"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Morgenbladet – Ikke skyt budbringeren (9. september 2011)",
+          "url": "https://www.morgenbladet.no/ideer/ikke-skyt-budbringeren/9325198",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i overskrift og debattinnlegg om ansvar for formidling av omstridte påstander. Dokumenterer ordbruk, ikke riktigheten av innleggets øvrige påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3629,13 +3750,25 @@
       "expression": "Det er ikke rakettforskning",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "En oppgave fremstilles som enkel.",
-      "critical_analysis": "Vanskelighetsgrad avhenger av erfaring, forutsetninger og kompleksitet.",
+      "meaning": "En oppgave eller sammenheng framstilles som enkel å forstå eller gjennomføre.",
+      "critical_analysis": "Uttrykket kan avdramatisere en oppgave, men også undervurdere relevant fagkompetanse eller gjøre usikkerhet til noe skammelig. Vis hvilke deler av problemet som er enkle, og hvilke som fortsatt er krevende.",
       "cultural_hypothesis": "Vi kan bruke sammenligninger for å signalisere kompetanse eller utålmodighet.",
       "alternative": "Beskriv oppgaven og hvilke ferdigheter som trengs.",
-      "variants": [],
+      "variants": [
+        "dette er ikke rakettforskning",
+        "ikke rakettforskning"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – Brandtzæg: Dette er ikke rakettforskning",
+          "url": "https://e24.no/boers-og-finans/i/RxM7pW/brandtzaeg-dette-er-ikke-rakettforskning",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet dette-form i intervju om tekniske driftsproblemer og tiltak hos Norsk Hydro."
+        }
+      ],
       "status": "utkast"
     },
     {
