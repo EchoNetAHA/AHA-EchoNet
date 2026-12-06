@@ -2286,13 +2286,22 @@
       "expression": "Hastverk er lastverk",
       "category": "ordtak",
       "assessment": "kontekstavhengig",
-      "meaning": "For mye hast kan gi dårlig arbeid.",
-      "critical_analysis": "Rask handling kan også være nødvendig og presis.",
+      "meaning": "For stor hast kan føre til dårlig utført arbeid.",
+      "critical_analysis": "Tidspress kan gi feil, men utsettelse har også kostnader. Vurder hvilke kontroller som er nødvendige, hvilke oppgaver som haster og hvilke konsekvenser en forsinkelse har.",
       "cultural_hypothesis": "Vi verdsetter grundighet.",
       "alternative": "Tilpass tempoet til risiko og tidskrav.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – hastverk",
+          "url": "https://naob.no/ordbok/hastverk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer ordtaket direkte; opphavet er ikke datert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5988,13 +5997,24 @@
       "expression": "En ny æra",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En utvikling fremstilles som innledningen til en ny periode.",
-      "critical_analysis": "Varighet og omfang kan være uavklart ved lansering eller beslutning.",
+      "meaning": "En utvikling beskrives som innledningen til en ny tidsperiode.",
+      "critical_analysis": "En ny periode kan være en rimelig historisk inndeling, men påstanden krever kriterier for hva som faktisk har endret seg. Skille mellom politiske ambisjoner og observerte resultater.",
       "cultural_hypothesis": "Vi bruker periodisering til å gi hendelser betydning.",
       "alternative": "Beskriv konkrete endringer og hvilke følger som forventes.",
-      "variants": [],
+      "variants": [
+        "innlede en ny æra"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Arbeidsprogrammet for EU- og EØS-saker 2026",
+          "url": "https://www.regjeringen.no/no/dokumenter/arbeidsprogrammet-for-eu-og-eos-saker-2026/id3169373/?ch=4&q=frontex",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i kapitteloverskriften om europeisk forsvar og sikkerhet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6086,13 +6106,25 @@
       "expression": "Alarmklokkene ringer",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "Observasjoner tolkes som alvorlige varselsignaler.",
-      "critical_analysis": "Et varsel bør knyttes til konkrete kriterier og alternative forklaringer.",
+      "meaning": "Et forhold oppfattes som et alvorlig varselsignal.",
+      "critical_analysis": "Et varselsignal er ikke det samme som et sikkert utfall. Angi observasjon, terskel, usikkerhet, mulige skadevirkninger og tiltak. Metaforen kan både mobilisere nødvendig handling og overdøve nyanser.",
       "cultural_hypothesis": "Vi bruker alarmsymboler til å signalisere hast.",
       "alternative": "Angi hvilke tegn som gir grunn til bekymring og hvorfor.",
-      "variants": [],
+      "variants": [
+        "alarmklokkene begynner å ringe",
+        "alarmklokkene ringte"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – møte 21. februar 2017, sak 3",
+          "url": "https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2016-2017/refs-201617-02-21?m=3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering om reaksjoner på PISA-resultater i skoledebatten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6128,13 +6160,25 @@
       "expression": "Vil snu opp ned på",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En hendelse forventes å endre en etablert ordning radikalt.",
-      "critical_analysis": "En forventet endring er ikke et dokumentert resultat.",
+      "meaning": "Endre et etablert forhold eller en tilværelse vesentlig.",
+      "critical_analysis": "En spådom om omfattende endring bør skille mellom mulige virkninger, sannsynlighet og tidshorisont. Ikke alle berørte får samme konsekvenser.",
       "cultural_hypothesis": "Vi forteller om endring som omveltning.",
       "alternative": "Beskriv hvilke deler av ordningen som kan endres og hvordan.",
-      "variants": [],
+      "variants": [
+        "snu opp ned på",
+        "snudde opp ned på"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – snu",
+          "url": "https://naob.no/ordbok/snur",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer uttrykket og overført eksempel om hvordan et sykeleie endret situasjonen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6142,13 +6186,24 @@
       "expression": "Eksplosiv vekst",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En størrelse øker raskt.",
-      "critical_analysis": "Prosentvis vekst fra et lite utgangspunkt kan gi et misvisende inntrykk av omfang.",
+      "meaning": "Øke svært raskt i omfang.",
+      "critical_analysis": "Eksplosiv er en intensitetsmetafor, ikke en definert statistisk vekstrate. Angi startnivå, sluttverdi, prosentvis og absolutt endring og tidsrom. En høy prosent fra et lite utgangspunkt kan gi en liten absolutt endring.",
       "cultural_hypothesis": "Vi kobler hurtig økning til kraft og fare.",
       "alternative": "Oppgi startverdi, sluttverdi, periode og både absolutt og relativ vekst.",
-      "variants": [],
+      "variants": [
+        "vokse eksplosivt"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Felles skandinavisk innsats for trygg netthandel",
+          "url": "https://www.regjeringen.no/no/aktuelt/felles-skandinavisk-innsats-for-trygg-netthandel/id3093987/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt mellomtittel om veksten i netthandel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6156,13 +6211,25 @@
       "expression": "Stuper på børsen",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En aksje eller indeks faller markant.",
-      "critical_analysis": "Fallets betydning krever prosent, periode og relevant sammenligning.",
+      "meaning": "En aksje, indeks eller annen børsrelatert størrelse faller kraftig.",
+      "critical_analysis": "Et stup har ingen fast prosentterskel. Skill mellom kursfall, omsetningsfall og tap i markedsverdi; angi prosent, tidsrom og sammenligningsgrunnlag.",
       "cultural_hypothesis": "Vi beskriver kursendringer gjennom fysisk bevegelse.",
       "alternative": "Oppgi endring, tidsrom og referansenivå.",
-      "variants": [],
+      "variants": [
+        "stupte på børsen",
+        "børsen stuper"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – Omsetningen stuper på Børsen – mer enn halvert på ett år",
+          "url": "https://e24.no/boers-og-finans/i/kaoo16/omsetningen-stuper-paa-boersen-mer-enn-halvert-paa-ett-aar",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt bøyningsform i overskrift om handelsomsetning, ikke aksjekurser. Kilden viser hvorfor det er viktig å angi hva som faller."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6170,13 +6237,25 @@
       "expression": "Skyter i været",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En størrelse øker raskt.",
-      "critical_analysis": "En kortvarig svingning kan framstilles som en varig trend.",
+      "meaning": "Øke eller vokse raskt.",
+      "critical_analysis": "Uttrykket forteller ikke hvor mye en størrelse øker, eller hvor lenge økningen varer. Oppgi måleenhet og utgangspunkt, og skill kortsiktige svingninger fra varig endring.",
       "cultural_hypothesis": "Vi bruker høyde som bilde på økonomisk endring.",
       "alternative": "Vis størrelsen, perioden og tidligere variasjon.",
-      "variants": [],
+      "variants": [
+        "skjøt i været",
+        "skyte i været"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet Børsen – Skrekkprisene: Dette vil de ikke svare på",
+          "url": "https://borsen.dagbladet.no/nyheter/skrekkprisene-dette-vil-de-ikke-svare-pa/85139588",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt bruk om drivstoffpriser i innledningen. Belegget dokumenterer språkbruk, ikke en generell prisutvikling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6184,13 +6263,22 @@
       "expression": "Rekordmange",
       "category": "medier",
       "assessment": "kontekstavhengig",
-      "meaning": "Et antall overstiger tidligere registrerte verdier.",
-      "critical_analysis": "Rekorden avhenger av måleseriens lengde, definisjon og befolkningsendringer.",
+      "meaning": "Et registrert antall er høyere enn tidligere verdier i den aktuelle tidsserien.",
+      "critical_analysis": "Rekordmange kan være korrekt statistisk informasjon. Angi måleperiode, populasjon og om det gjelder antall eller andel. Befolkningsvekst og endrede definisjoner kan påvirke sammenlignbarheten.",
       "cultural_hypothesis": "Vi tillegger ytterpunkter særskilt nyhetsverdi.",
       "alternative": "Oppgi serien, perioden, tidligere rekord og relevant forholdstall.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "SSB – Rekordmange avla doktorgrad i 2025",
+          "url": "https://www.ssb.no/teknologi-og-innovasjon/forskning-og-innovasjon-i-naeringslivet/statistikk/forskerpersonale/artikler/rekordmange-avla-doktorgrad-i-2025",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt bruk i en statistikkartikkel med sammenligning mot tidligere år. Ikke i seg selv en klisjé eller misvisende framstilling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6198,13 +6286,22 @@
       "expression": "Tallene taler for seg selv",
       "category": "argumentasjon",
       "assessment": "misvisende",
-      "meaning": "Statistikk fremstilles som tilstrekkelig uten forklaring.",
-      "critical_analysis": "Tall krever definisjon, kontekst, metode og ofte tolkning.",
+      "meaning": "Tall framstilles som tilstrekkelig grunnlag for en konklusjon.",
+      "critical_analysis": "Tall har verdi som dokumentasjon, men valg av indikator, tidsperiode, nevner og sammenligningsgrunnlag krever tolkning. Tall alene fastslår sjelden årsak eller riktig politisk løsning.",
       "cultural_hypothesis": "Vi bruker kvantifisering som autoritetsmarkør.",
       "alternative": "Forklar hva tallene måler, hvordan de er samlet inn og hva de ikke viser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Innst. 14 S (2012–2013), hovedprioriteringer fra Ap, SV og Sp",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2012-2013/inns-201213-014/2/1/1/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i flertallets framstilling av familie- og velferdspolitikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6226,13 +6323,25 @@
       "expression": "Forskere slår alarm",
       "category": "medier",
       "assessment": "upresist",
-      "meaning": "Fagpersoner uttrykker bekymring for en utvikling.",
-      "critical_analysis": "Et bekymringsutsagn er ikke nødvendigvis faglig konsensus eller et nytt funn.",
+      "meaning": "Fagpersoners bekymring for en utvikling beskrives som en alvorlig advarsel.",
+      "critical_analysis": "En forskeradvarsel kan være godt begrunnet. Gjengi hva studien faktisk viser, hvilke forbehold forskerne tar, om det finnes faglig uenighet og hvilke tiltak som anbefales.",
       "cultural_hypothesis": "Vi bruker ekspertise til å signalisere alvor.",
       "alternative": "Angi forskere, faggrunnlag, konkret bekymring og usikkerhet.",
-      "variants": [],
+      "variants": [
+        "forskere har slått alarm",
+        "forskerne slår alarm"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "forskning.no – Forskere slår alarm om oppblomstring av alger i Oslofjorden",
+          "url": "https://www.forskning.no/alger-fisk-havet/forskere-slar-alarm-om-oppblomstring-av-alger-i-oslofjorden/2646592",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt overskrift og omtale av usikkerhet om algeart. Dokumenterer bruken, ikke en selvstendig kontroll av forskningsresultatet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6268,13 +6377,25 @@
       "expression": "I hardt vær",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En aktør møter kritikk eller betydelige utfordringer.",
-      "critical_analysis": "Metaforen sier lite om utfordringenes art, alvor eller legitimitet.",
+      "meaning": "Være utsatt for betydelig motstand, kritikk eller vanskeligheter.",
+      "critical_analysis": "Værmetaforen kan skjule om en aktør møter legitim ansvarliggjøring, saklig uenighet eller urimelig press. Beskriv hvem som reagerer og hvorfor.",
       "cultural_hypothesis": "Vi beskriver offentlig motstand som naturkrefter.",
       "alternative": "Beskriv hvilken kritikk eller belastning aktøren møter.",
-      "variants": [],
+      "variants": [
+        "ute i hardt vær",
+        "være ute i hardt vær"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – hard",
+          "url": "https://naob.no/ordbok/hard",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer den beslektede formuleringen være ute i hardt vær."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15061,13 +15182,22 @@
       "expression": "Tallene lyver ikke",
       "category": "argumentasjon",
       "assessment": "misvisende",
-      "meaning": "Tall gis autoritet som uavhengig sannhet.",
-      "critical_analysis": "Definisjoner, utvalg og tolkning kan gi misvisende tall.",
+      "meaning": "Tall omtales som upartiske og pålitelige bevis.",
+      "critical_analysis": "Et tall kan være korrekt beregnet og likevel gi et misvisende inntrykk dersom det er selektivt valgt eller sammenlignes med feil grunnlag. Skill målefeil, metodiske valg, usikkerhet og faktisk villedning.",
       "cultural_hypothesis": "Vi knytter kvantifisering til objektivitet.",
       "alternative": "Undersøk målemetode, representativitet og usikkerhet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Flertall av menn i alle deler av Frp: Tallene lyver ikke",
+          "url": "https://www.vg.no/nyheter/i/eKgRjR/flertall-av-menn-i-alle-deler-av-frp-tallene-lyver-ikke",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i overskrift om kjønnsfordeling i politiske verv; dokumenterer retorisk bruk, ikke at de rapporterte tallene er feil."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16136,13 +16266,25 @@
       "expression": "Vi har ingen tid å miste",
       "category": "munnhell",
       "assessment": "kontekstavhengig",
-      "meaning": "Rask handling anses nødvendig.",
-      "critical_analysis": "Hastegrad må knyttes til risiko og tidsramme.",
+      "meaning": "En situasjon beskrives som så presserende at handling ikke bør utsettes.",
+      "critical_analysis": "Reell tidskritisk risiko kan kreve rask handling, men hastverk kan også redusere rommet for kontroll og alternativer. Oppgi konkret frist, konsekvensen av forsinkelse og hvilke tiltak som kan gjøres parallelt.",
       "cultural_hypothesis": "Vi mobiliserer gjennom tidspress.",
       "alternative": "Angi frist og konsekvens ved forsinkelse.",
-      "variants": [],
+      "variants": [
+        "ha ingen tid å miste",
+        "ingen tid å miste"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – miste",
+          "url": "https://naob.no/ordbok/miste",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer den eksakte setningen som eksempel."
+        }
+      ],
       "status": "utkast"
     },
     {
