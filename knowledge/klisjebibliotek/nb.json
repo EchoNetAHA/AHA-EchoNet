@@ -77,13 +77,25 @@
       "expression": "Alle er sin egen lykkes smed",
       "category": "samfunn",
       "assessment": "misvisende",
-      "meaning": "Egen innsats bestemmer livsutfall.",
-      "critical_analysis": "Sykdom, arv, institusjoner og tilfeldigheter kan påvirke handlingsrommet.",
+      "meaning": "Ordtak som framhever individets mulighet til å forme egne livsutfall.",
+      "critical_analysis": "Egen innsats kan påvirke livsutfall, men helse, arv, økonomi, diskriminering, tilfeldigheter og offentlige ordninger påvirker også mulighetene. Metaforen kan gjøre strukturelle forskjeller til personlig skyld.",
       "cultural_hypothesis": "Vi vektlegger personlig ansvar.",
       "alternative": "Vi kan påvirke deler av vårt eget liv.",
-      "variants": [],
+      "variants": [
+        "enhver er sin egen lykkes smed",
+        "sin egen lykkes smed"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lykke",
+          "url": "https://naob.no/ordbok/lykke",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer enhver-formen og viser til en beslektet jeg-form i Ole Paus' Pauspoeten (2020), visen Svarte penger. Dette daterer ikke ordtakets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -488,13 +500,22 @@
       "expression": "Øvelse gjør mester",
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
-      "meaning": "Trening forbedrer ferdigheter.",
-      "critical_analysis": "Feil øving og manglende tilbakemelding kan begrense fremgang.",
+      "meaning": "Øvelse bidrar til utvikling av ferdigheter.",
+      "critical_analysis": "Trening er viktig, men kvalitet, tilbakemeldinger, tilgang på ressurser og restitusjon påvirker læring. Mengde alene garanterer ikke mestring.",
       "cultural_hypothesis": "Vi verdsetter innsats.",
       "alternative": "Målrettet øving med tilbakemelding kan bedre ferdigheter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mester",
+          "url": "https://naob.no/ordbok/mester",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer ordtaket hos Jan Wiese (1990) og viser til en tysk parallell med en mulig eldre klassisk tradisjon; nøyaktig norsk opphav er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -530,15 +551,25 @@
       "expression": "Den som intet våger, intet vinner",
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
-      "meaning": "Gevinst kan kreve risiko.",
-      "critical_analysis": "Noen gevinster krever lite risiko, og risiko kan føre til tap.",
+      "meaning": "For å oppnå noe kan det være nødvendig å ta risiko.",
+      "critical_analysis": "Risiko er ikke et mål i seg selv. Skill mellom forventet gevinst, mulig tap, reversibilitet og hvem som bærer konsekvensene. Forsiktighet kan være rasjonell.",
       "cultural_hypothesis": "Vi verdsetter mot.",
       "alternative": "Vurder risiko opp mot mulig gevinst.",
       "variants": [
-        "Intet våger, intet vinner"
+        "Intet våger, intet vinner",
+        "hvo intet våger, han intet vinner"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vinne",
+          "url": "https://naob.no/ordbok/trefningene",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer ordtaket og en eldre hvo-form; et datert eksempel er Grøndahl og Svingen, Ayatollah highway (2002)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1960,13 +1991,24 @@
       "expression": "Vilje flytter fjell",
       "category": "livsvisdom",
       "assessment": "metaforisk",
-      "meaning": "Sterk motivasjon kan gjøre vanskelige ting mulige.",
-      "critical_analysis": "Motivasjon alene erstatter ikke nødvendige ressurser og kompetanse.",
+      "meaning": "Sterk vilje kan bidra til å gjennomføre svært krevende oppgaver.",
+      "critical_analysis": "Motivasjon kan være avgjørende, men kan ikke oppheve fysiske, økonomiske eller sosiale begrensninger. Manglende resultat er ikke nødvendigvis mangel på vilje.",
       "cultural_hypothesis": "Vi idealiserer utholdenhet.",
       "alternative": "Kombiner motivasjon med realistiske midler.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "vilje kan flytte fjell"
+      ],
+      "origin": "Beslektet bibelsk trosmetafor i Matteus 17,20; overføring til viljekraft dokumentert av NAOB. Første bruk av hovedformen er ukjent.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tro",
+          "url": "https://naob.no/ordbok/tro_6",
+          "supports": "comparative_usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer tro-ordtaket og et beslektet belegg om viljekraft hos Jon Sørensen, Fridtjof Nansens saga (1931)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2044,13 +2086,22 @@
       "expression": "Lykken står den kjekke bi",
       "category": "ordtak",
       "assessment": "kontekstavhengig",
-      "meaning": "Mot og initiativ kan gi heldige utfall.",
-      "critical_analysis": "Risiko kan også føre til tap uten at motet mangler.",
+      "meaning": "Mot og dristighet framstilles som veier til heldige utfall.",
+      "critical_analysis": "Ordtaket framhever handling, men suksess kan også avhenge av flaks og omstendigheter. Risiko kan føre til tap selv når handlingen er modig.",
       "cultural_hypothesis": "Vi knytter hell til personlig handlekraft.",
       "alternative": "Initiativ kan åpne muligheter, men utfallet er usikkert.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kjekk",
+          "url": "https://naob.no/ordbok/kjekt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer ordtaket under den litterære betydningen modig eller dristig, ikke dagens vanlige betydning sympatisk. Ingen datering av selve ordtaket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2100,13 +2151,22 @@
       "expression": "Nød lærer naken kvinne å spinne",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Vanskelige forhold kan fremtvinge nye ferdigheter.",
-      "critical_analysis": "Nød kan også redusere muligheter for læring og handling.",
+      "meaning": "Mangel og nød kan tvinge fram oppfinnsomhet.",
+      "critical_analysis": "Knapphet kan stimulere problemløsning, men kan også redusere handlingsrom, helse og læringsmuligheter. Ordtaket bør ikke brukes som begrunnelse for å påføre mennesker nød.",
       "cultural_hypothesis": "Vi ser oppfinnsomhet som svar på knapphet.",
       "alternative": "Knapphet kan utløse nye løsninger, men også begrense dem.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nød",
+          "url": "https://naob.no/ordbok/n%C3%B8d",
+          "supports": "meaning, comparative_usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer ordtaket, viser til en latinsk parallell og beslektet formulering hos Hamsun i Markens grøde (1917). Første norske bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3751,13 +3811,25 @@
       "expression": "Finn deg selv",
       "category": "livsvisdom",
       "assessment": "metaforisk",
-      "meaning": "Utvikle klarere selvforståelse.",
-      "critical_analysis": "Uttrykket kan antyde at et ferdig og uforanderlig selv venter på å bli oppdaget.",
+      "meaning": "Bli bedre kjent med egne verdier, interesser og personlighet.",
+      "critical_analysis": "Selvforståelse utvikles i samspill med andre og gjennom erfaring. Metaforen kan antyde at det finnes ett ferdig, skjult og autentisk selv som bare må oppdages.",
       "cultural_hypothesis": "Vi forestiller oss identitet som noe skjult.",
       "alternative": "Undersøk verdier, interesser og hvordan du ønsker å leve.",
-      "variants": [],
+      "variants": [
+        "finne seg selv",
+        "finne meg selv"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – finne",
+          "url": "https://naob.no/ordbok/finne_1",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer den beslektede refleksive formen, med kollektiv bruk i Romsdals Amtstidende (1872) og individuell bruk i Dietrichsons Svundne Tider (1896), der Ibsen siteres."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3849,13 +3921,25 @@
       "expression": "Kom deg ut av komfortsonen",
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
-      "meaning": "Utvikling antas å kreve uvante utfordringer.",
-      "critical_analysis": "Trygghet og gradvis læring kan også gi utvikling; ubehag alene er ikke læring.",
+      "meaning": "Utfordre seg selv ved å gjøre noe utenfor det kjente og trygge.",
+      "critical_analysis": "Nye erfaringer kan gi utvikling, men trygghet og forutsigbarhet kan også fremme læring. Ubehag er ikke et mål i seg selv; utfordringer bør være frivillige og tilpasset situasjonen.",
       "cultural_hypothesis": "Vi forbinder vekst med motstand.",
       "alternative": "Velg utfordringer med relevant læringsverdi og håndterbar risiko.",
-      "variants": [],
+      "variants": [
+        "gå ut av komfortsonen",
+        "komme ut av komfortsonen"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – komfortsone",
+          "url": "https://ordbokene.no/nno/bm/110529",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer substantivet og gir eksempel på en aktivitet utenfor komfortsonen. Dette er faglig-språklig bakgrunn, ikke belegg for den eksakte oppfordringen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3863,13 +3947,25 @@
       "expression": "Ingen smerte, ingen gevinst",
       "category": "livsvisdom",
       "assessment": "misvisende",
-      "meaning": "Fremgang fremstilles som avhengig av smerte.",
-      "critical_analysis": "Trening og læring kan gi fremgang uten smerte, og smerte kan være tegn på skade.",
+      "meaning": "Framgang framstilles som avhengig av ubehag eller hard innsats.",
+      "critical_analysis": "Anstrengelse kan bidra til framgang, men smerte er ikke et nødvendig eller pålitelig mål på læring eller utvikling. Uttrykket kan legitimere unødvendig belastning.",
       "cultural_hypothesis": "Vi kan romantisere lidelse som bevis på innsats.",
       "alternative": "Skill nyttig anstrengelse fra skade og unødvendig belastning.",
-      "variants": [],
+      "variants": [
+        "no pain, no gain",
+        "no pain no gain"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dictionary.com – no pain, no gain",
+          "url": "https://www.dictionary.com/browse/no-pain-no-gain",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Engelsk uttrykk er dokumentert i ordboka, blant annet med eksempel fra treningskontekst; norsk oversettelseshistorie er ikke dokumentert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6654,13 +6750,22 @@
       "expression": "Selvgjort er velgjort",
       "category": "ordtak",
       "assessment": "kontekstavhengig",
-      "meaning": "Egen innsats framstilles som kvalitetsgaranti.",
-      "critical_analysis": "Egenproduksjon kan være god, men ekspertise og kontroll kan være nødvendig.",
+      "meaning": "Det man selv har gjort, er man gjerne fornøyd med.",
+      "critical_analysis": "Egen utførelse kan gi mestring og eierskap, men er ikke i seg selv en kvalitetsgaranti. Samarbeid og fagkompetanse kan gi bedre resultater.",
       "cultural_hypothesis": "Uttrykket kan idealisere uavhengighet og håndverk.",
       "alternative": "Velg egeninnsats eller faglig hjelp etter kompetanse, risiko og kvalitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – selvgjort",
+          "url": "https://ordbokene.no/bm/50693",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer ordtaket om tilfredshet med eget arbeid, ikke om en objektiv garanti for kvalitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12364,15 +12469,26 @@
       "expression": "Å være klok av skade",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Utvikle dømmekraft etter en negativ erfaring.",
-      "critical_analysis": "Skade kan også føre til ubegrunnede generaliseringer.",
+      "meaning": "Lære av tidligere dårlige erfaringer.",
+      "critical_analysis": "Erfaring kan gi læring, men den kan også skape overdreven forsiktighet eller feil generalisering. Forebygging og læring fra andres erfaringer kan være bedre enn å måtte oppleve skade selv.",
       "cultural_hypothesis": "Vi gir tap mening gjennom forventet læring.",
       "alternative": "Undersøk hva erfaringen faktisk viser.",
       "variants": [
-        "være klok av skade"
+        "være klok av skade",
+        "bli klok av skade",
+        "klok av skade"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skade",
+          "url": "https://naob.no/ordbok/skade_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer både ordtaket av skade blir man klok og klok av skade, med eksempel hos Odd Klippenvåg i Ljublju (2011)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14456,15 +14572,26 @@
       "expression": "Å sprenge grenser",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Oppnå noe utover tidligere begrensninger.",
-      "critical_analysis": "Noen grenser beskytter sikkerhet og rettigheter.",
+      "meaning": "Overskride eksisterende begrensninger eller rammer.",
+      "critical_analysis": "Grenseoverskridelse kan være kreativ eller frigjørende, men grenser kan også verne om trygghet, samtykke, kvalitet eller ressursgrunnlag. Vurder hvilken grense som brytes og hvorfor.",
       "cultural_hypothesis": "Vi knytter overskridelse til handlekraft.",
       "alternative": "Skill tekniske hindringer fra nødvendige vern.",
       "variants": [
-        "sprenge grenser"
+        "sprenge grenser",
+        "sprenger grenser",
+        "sprenge egne grenser"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sprenge",
+          "url": "https://naob.no/ordbok/sprenge",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer overført bruk om å bryte hindringer og en beslektet formulering om å overskride egne grenser."
+        }
+      ],
       "status": "utkast"
     },
     {
