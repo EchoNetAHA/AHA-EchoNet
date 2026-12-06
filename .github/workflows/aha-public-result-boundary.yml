@@ -1,0 +1,21 @@
+name: AHA synthetic public result boundary
+on:
+  push:
+    branches: [design/aha-anonymous-support-protocol-next]
+    paths:
+      - '.github/workflows/aha-public-result-boundary.yml'
+      - 'tests/aha-public-result-boundary-synthetic.test.cjs'
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tests/aha-public-result-boundary-synthetic.test.cjs
