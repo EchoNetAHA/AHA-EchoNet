@@ -5497,13 +5497,25 @@
       "expression": "Sjokkbølger gjennom landet",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En hendelse fremstilles som oppsiktsvekkende for mange.",
-      "critical_analysis": "Geografisk omfang og reaksjoner må dokumenteres; metaforen kan overdrive spredningen.",
+      "meaning": "En hendelse framstilles som årsak til sterke reaksjoner som raskt sprer seg.",
+      "critical_analysis": "En fysisk bølge er målbar; den sosiale metaforen har ingen fast målestokk. Angi hvilke grupper som reagerer, hvor omfattende reaksjonen er og hva den består i. Noen sterke uttalelser dokumenterer ikke en landsomfattende reaksjon.",
       "cultural_hypothesis": "Vi forteller om samfunnsendringer gjennom fysiske krefter.",
       "alternative": "Beskriv dokumenterte reaksjoner og hvor de forekommer.",
-      "variants": [],
+      "variants": [
+        "sender sjokkbølger gjennom landet",
+        "sendte sjokkbølger gjennom landet"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sjokkbølge",
+          "url": "https://naob.no/ordbok/sjokkb%C3%B8lge",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Skiller fysisk trykkbølge fra overført betydning; Fredrik Skagen (2004) dokumenterer bruk om lokalpolitikk. Ordbokas beslektede eksempel gjelder sjokkbølger gjennom samfunnet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5511,13 +5523,24 @@
       "expression": "Storm av reaksjoner",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "Mange sterke reaksjoner på en hendelse.",
-      "critical_analysis": "Et utvalg kommentarer viser ikke nødvendigvis bredden eller styrken i reaksjonene.",
+      "meaning": "Mange eller sterke reaksjoner framstilles som et voldsomt utbrudd.",
+      "critical_analysis": "Metaforen kan gjøre noen få høylytte reaksjoner til et inntrykk av bred motstand. Skill antall reaksjoner, intensitet, representativitet og eventuell organiseringsgrad.",
       "cultural_hypothesis": "Vi bruker værbilder om sosial konflikt.",
       "alternative": "Oppgi antall, kilder og hvilke typer reaksjoner som er observert.",
-      "variants": [],
+      "variants": [
+        "en storm av reaksjoner"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – storm",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer overført betydning om sterke følelsesutbrudd. Beslektet pressemetafor hos Hans E. Kinck (1903); ikke eksakt belegg for reaksjoner-formen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5553,13 +5576,25 @@
       "expression": "Går til frontalangrep",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En aktør fremmer kraftig kritikk.",
-      "critical_analysis": "Militært billedspråk kan gjøre vanlig uenighet mer dramatisk enn den er.",
+      "meaning": "Rette kraftig og direkte kritikk mot en person, sak eller institusjon.",
+      "critical_analysis": "Krigsmetaforen kan få en meningsutveksling til å fremstå som en konfrontasjon med vinnere og tapere. Gjengi hva kritikeren faktisk innvender før styrken i reaksjonen vurderes.",
       "cultural_hypothesis": "Vi forteller politikk som konfrontasjon.",
       "alternative": "Gjengi kritikkens innhold og dokumenter styrken i den.",
-      "variants": [],
+      "variants": [
+        "gå til frontalangrep",
+        "gikk til frontalangrep"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – frontalangrep",
+          "url": "https://naob.no/ordbok/frontalangrep",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer militær og overført betydning; Ketil Bjørnstad, Drift (1996), bruker gikk til frontalangrep om kritikk av pop og rock."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5595,13 +5630,25 @@
       "expression": "Slakter forslaget",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En aktør avviser et forslag svært tydelig.",
-      "critical_analysis": "Enkeltstående innvendinger kan presenteres som fullstendig avvisning.",
+      "meaning": "Kritisere et forslag svært hardt eller frakjenne det verdi.",
+      "critical_analysis": "Slaktemetaforen gir kritikk et bilde av total ødeleggelse. Skill mellom avvisning av hele forslaget og kritikk av enkeltpunkter; en skarp overskrift trenger ikke gjenspeile argumentasjonens innhold.",
       "cultural_hypothesis": "Vi dramatiserer vurdering gjennom voldsomt billedspråk.",
       "alternative": "Beskriv hvilke deler av forslaget som kritiseres og hvorfor.",
-      "variants": [],
+      "variants": [
+        "slakte et forslag",
+        "slaktet forslaget"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – slakte",
+          "url": "https://naob.no/ordbok/slakte",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer kritikkbetydningen, blant annet Garborgs omtale av å slakte innvendinger i Den ny-norske Sprog- og Nationalitetsbevægelse (1877). Ikke eksakt attestasjon av forslaget-formen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5609,13 +5656,25 @@
       "expression": "Legger seg flat",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En aktør erkjenner feil eller beklager.",
-      "critical_analysis": "En beklagelse er ikke nødvendigvis en full erkjennelse av ansvar.",
+      "meaning": "Motta sterk kritikk uten å protestere eller uttrykke ydmyk beklagelse og påta seg skyld.",
+      "critical_analysis": "En beklagelse kan være viktig, men uttrykket beskriver først og fremst en offentlig eller mellommenneskelig respons. Skille mellom erkjennelse, ansvar, oppreisning og faktisk endring.",
       "cultural_hypothesis": "Vi framstiller innrømmelse som underkastelse.",
       "alternative": "Gjengi hva som er beklaget, erkjent og lovet endret.",
-      "variants": [],
+      "variants": [
+        "legge seg flat",
+        "la seg flat"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – flat",
+          "url": "https://naob.no/ordbok/flat",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser overført betydning og politisk belegg i Aftenposten (1984), samt bruk hos Nina Lykke (2016)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5735,13 +5794,26 @@
       "expression": "Går viralt",
       "category": "medier",
       "assessment": "kontekstavhengig",
-      "meaning": "Innhold spres raskt og bredt på digitale plattformer.",
-      "critical_analysis": "Spredning må vurderes mot plattform, periode og normal rekkevidde.",
+      "meaning": "Innhold får rask og omfattende spredning på internett.",
+      "critical_analysis": "Viralitet er ikke det samme som representativitet, troverdighet eller samfunnsbetydning. Vis plattform, tidsrom og faktiske visninger eller delinger når slike data finnes.",
       "cultural_hypothesis": "Vi bruker smittebilder om oppmerksomhet.",
       "alternative": "Oppgi tilgjengelige delings- eller visningstall og tidsrom.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "gå viralt",
+        "gikk viralt",
+        "gått viralt"
+      ],
+      "origin": "NAOB fører formuleringen tilbake til engelsk go viral; første norske bruk er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – viral",
+          "url": "https://naob.no/ordbok/viral",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer engelsk forbilde og bruksbelegg i Bergens Tidende 21.06.2013, samt Jan Kjærstad (2021)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5749,13 +5821,33 @@
       "expression": "Tar nettet med storm",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "Et innhold får rask og omfattende digital oppmerksomhet.",
-      "critical_analysis": "En populær post er ikke nødvendigvis representativ for hele nettet.",
+      "meaning": "Få rask og omfattende oppmerksomhet eller begeistring på internett.",
+      "critical_analysis": "Å bli omtalt på nettet er ikke det samme som å ha bred oppslutning. Overskriften kan gjøre et begrenset fenomen større enn det er; dokumenter omfang og sammenheng.",
       "cultural_hypothesis": "Vi dramatiserer digital popularitet gjennom naturbilder.",
       "alternative": "Angi plattform, rekkevidde og dokumentert vekst.",
-      "variants": [],
+      "variants": [
+        "ta nettet med storm",
+        "tok nettet med storm"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – storm",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet uttrykk ta med storm om å vinne eller gjøre sterkt inntrykk, blant annet om publikum i Nationen (1938)."
+        },
+        {
+          "title": "Dagbladet – Dobbeltgjengeren tar nettet med storm (31.01.2020)",
+          "url": "https://www.dagbladet.no/kjendis/dobbeltgjengeren-tar-nettet-med-storm/72091240",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i overskrift. Belegget dokumenterer ordbruk, ikke omfanget av oppmerksomheten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5763,13 +5855,24 @@
       "expression": "Internett koker",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "Det er høy aktivitet eller sterke reaksjoner på nett.",
-      "critical_analysis": "Synlige kommentarer kan være et selektivt utsnitt.",
+      "meaning": "Nettaktivitet eller reaksjoner på nettet framstilles som svært intense.",
+      "critical_analysis": "Koking er en intensitetsmetafor uten en definert terskel. Kommentarer fra en selvselektiv gruppe sier ikke nødvendigvis noe om befolkningens mening. Oppgi dokumentert aktivitet framfor å generalisere.",
       "cultural_hypothesis": "Vi gir digitale miljøer én kollektiv følelsestilstand.",
       "alternative": "Beskriv aktivitet og reaksjoner på de aktuelle plattformene.",
-      "variants": [],
+      "variants": [
+        "nettet koker"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Nettet koker",
+          "url": "https://www.dagbladet.no/mote-og-livsstil/nettet-koker/81636068",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet kortform i overskrift om en trend på sosiale medier. Ingen første bruk eller målt omfang er fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5777,13 +5880,25 @@
       "expression": "Folk er i harnisk",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En gruppe mennesker fremstilles som svært opprørt.",
-      "critical_analysis": "Gruppens størrelse og representativitet kan være ukjent.",
+      "meaning": "Være sterkt sint eller opprørt.",
+      "critical_analysis": "Uttrykket kan beskrive en reell reaksjon, men kan også karakterisere en hel gruppe gjennom et lite utvalg uttalelser. Skille mellom begrunnet kritikk og påstander om følelser.",
       "cultural_hypothesis": "Vi samler ulike reaksjoner i en kollektiv fortelling.",
       "alternative": "Angi hvem som reagerer, hvordan og på hvilket grunnlag.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "være i harnisk",
+        "komme i harnisk"
+      ],
+      "origin": "Harnisk betegner rustning; den overførte betydningen er knyttet til krigshumør. Første idiomatiske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – harnisk",
+          "url": "https://naob.no/ordbok/harnisk",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer rustningsbetydningen, Vilhelm Krag (1900), eksakt folk-form hos Cora Sandel uten oppgitt datering i artikkelen, og politisk bruk i Aftenposten 13.07.1984."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5847,13 +5962,25 @@
       "expression": "Et vendepunkt",
       "category": "medier",
       "assessment": "kontekstavhengig",
-      "meaning": "En hendelse framstilles som begynnelsen på en ny utvikling.",
-      "critical_analysis": "Et varig vendepunkt kan ofte først fastslås i ettertid.",
+      "meaning": "Et tidspunkt eller en hendelse der en utvikling tar en vesentlig ny retning.",
+      "critical_analysis": "Et vendepunkt er ofte lettere å fastslå i ettertid. Når uttrykket brukes om en pågående hendelse, bør det formuleres som en mulig utvikling og knyttes til konkrete kriterier.",
       "cultural_hypothesis": "Vi organiserer historie rundt dramatiske brudd.",
       "alternative": "Forklar hva som har endret seg og hva som ennå er usikkert.",
-      "variants": [],
+      "variants": [
+        "vendepunkt",
+        "et historisk vendepunkt"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vendepunkt",
+          "url": "https://naob.no/ordbok/vendepunkt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB skiller matematisk og overført betydning, med overført bruk hos Ibsen i Rosmersholm (1886)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6169,13 +6296,25 @@
       "expression": "En solskinnshistorie",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En fortelling fremstilles som særlig positiv og oppmuntrende.",
-      "critical_analysis": "En positiv enkelthistorie viser ikke nødvendigvis at et system fungerer generelt.",
+      "meaning": "En fortelling med et særlig positivt eller lykkelig utfall.",
+      "critical_analysis": "En positiv enkelthistorie kan være verdifull, men viser ikke nødvendigvis at en ordning virker for alle. Vurder hvordan historien er valgt, og om mindre vellykkede utfall også er belyst.",
       "cultural_hypothesis": "Vi søker håp gjennom konkrete fortellinger.",
       "alternative": "Beskriv utfallet og skill enkelterfaring fra generelle slutninger.",
-      "variants": [],
+      "variants": [
+        "solskinnshistorie",
+        "solskinnshistorier"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – solskinnshistorie",
+          "url": "https://naob.no/ordbok/solskinnshistorie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer ordet om fortellinger med lykkelig utfall og viser til Dagbladet (1968)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6183,13 +6322,25 @@
       "expression": "Mot alle odds",
       "category": "medier",
       "assessment": "metaforisk",
-      "meaning": "En person eller gruppe lykkes til tross for store hindringer.",
-      "critical_analysis": "Uttrykket kan antyde en kjent lav sannsynlighet som ikke er beregnet.",
+      "meaning": "Lykkes til tross for at utsiktene til suksess framstår som små.",
+      "critical_analysis": "Metaforen kan gjøre en uvanlig suksess til en fortelling om individuell vilje. Uten beregnet sannsynlighet er oddsene en vurdering, og enkelthistorier sier lite om dem som ikke lykkes.",
       "cultural_hypothesis": "Vi framstiller suksess som seier over forventningene.",
       "alternative": "Beskriv hindringene og hva som faktisk var kjent om mulighetene.",
-      "variants": [],
+      "variants": [
+        "vinne mot alle odds",
+        "lykkes mot alle odds"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – odds",
+          "url": "https://naob.no/ordbok/odds",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer vinne mot alle odds og beslektet politisk bruk i Aftenposten (1958). Første bruk av uttrykket er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
