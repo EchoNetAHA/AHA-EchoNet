@@ -359,12 +359,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Menneskelige behov skal prioriteres.",
-      "critical_analysis": "Uten konkrete valg er det vanskelig å etterprøve påstanden.",
+      "critical_analysis": "Å sette mennesket i sentrum uttrykker et verdigrunnlag, men avklarer ikke hvilke mennesker, behov eller rettigheter som prioriteres når de kommer i konflikt. Krev konkrete kriterier for tilgjengelighet, medbestemmelse og resultater.",
       "cultural_hypothesis": "Vi søker moralsk legitimitet.",
       "alternative": "Angi hvilke behov, tiltak og prioriteringer som menes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 30. januar 2018 – Steinar Reiten (KrF)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2017-2018/refs-201718-01-30?all=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Nær variant: politikken skal sette mennesket i sentrum, i debatt om likestilling og funksjonsnedsettelse."
+        },
+        {
+          "title": "NOU 2001: 22 – Fra bruker til borger",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2001-22/id143931/?ch=4&q=Hroar+Stange",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Grunnuttrykket brukes i en historisk drøfting av menneskeverd; ikke identisk løfteform."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -415,12 +432,21 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Vanskelige valg er nødvendige.",
-      "critical_analysis": "Sier ikke hva som prioriteres bort eller hvorfor.",
+      "critical_analysis": "Våg-metaforen framstiller prioritering som mot og kan gi motstandere rollen som feige. Prioritering er nødvendig ved knapphet, men uttrykket begrunner ikke hvilke oppgaver som skal nedprioriteres, hvilke alternativer som finnes eller hvem som mister noe.",
       "cultural_hypothesis": "Vi forbinder besluttsomhet med mot.",
       "alternative": "Navngi valget og konsekvensene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansdepartementet – OECD om Norge (2022)",
+          "url": "https://www.regjeringen.no/no/aktuelt/oecd-om-norge-hoy-okonomisk-aktivitet-og-utfordringer-i-finanspolitikken/id2901644/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Trygve Slagsvold Vedum bruker grunnuttrykket om tøffere politiske prioriteringer; subjektet er politikerne, ikke vi."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1875,12 +1901,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Henviser til et antatt bredt flertall.",
-      "critical_analysis": "Uten avgrensning eller data er gruppen uklar.",
+      "critical_analysis": "Folk flest kan vise til et statistisk flertall, en bred målgruppe eller en forestilt normalbefolkning. Uten avgrensning kan taleren tillegge en uensartet befolkning felles interesser. Kontroller hvem tiltaket omfatter og hvem som faller utenfor.",
       "cultural_hypothesis": "Vi bruker forestilt folkelig enighet som legitimitet.",
       "alternative": "Angi befolkning, utvalg og faktisk oppslutning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 1999: 19 – Domstolene i samfunnet",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-1999-19/id141812/?ch=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk; utredningen skiller publikums, medienes og politikernes mulige vurderinger."
+        },
+        {
+          "title": "Regjeringen – Norgespris gir trygghet for folk flest",
+          "url": "https://www.regjeringen.no/no/aktuelt/norgespris-gir-trygghet-for-folk-flest/id3146307/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i politisk kommunikasjon om strømpris."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1889,12 +1932,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Fremtidige løsninger bør prioriteres.",
-      "critical_analysis": "Kan brukes til å unngå ansvar for tidligere handlinger.",
+      "critical_analysis": "Framtidsorientering kan være nødvendig, men kan også brukes til å avslutte spørsmål om tidligere beslutninger. Læring og ansvarliggjøring kan være en forutsetning for å planlegge framtiden, ikke et hinder for den.",
       "cultural_hypothesis": "Vi verdsetter fremdrift.",
       "alternative": "Beskriv fremtidige tiltak og nødvendig oppgjør med tidligere feil.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Statsministerens innledning på folkemøte i Rjukan (2025)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-innledning-pa-folkemote-i-rjukan/id3116256/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Støre bruker omvendt ordstilling med ikke bakover i valgkampsammenheng."
+        },
+        {
+          "title": "Fiskeri- og havdepartementet – Avslår sju klager på søknad om visningstillatelser",
+          "url": "https://www.regjeringen.no/no/aktuelt/avslar-sju-klager-pa-soknad-om-visningstillatelser/id3147451/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt innledningsform hos Marianne Sivertsen Næss om prioritering av saksbehandlingskapasitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1973,12 +2033,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "En beslutning har kostnader som bæres av noen.",
-      "critical_analysis": "Kostnader og gevinster kan fordeles ulikt over tid og mellom grupper.",
+      "critical_analysis": "Uttrykket påpeker at ressursbruk har en kostnad, men avgjør ikke hvem som bør betale, hvordan kostnaden finansieres, eller om investeringen gir framtidige besparelser. Skill mellom pengeutlegg, realressurser og fordeling.",
       "cultural_hypothesis": "Vi tenker på politikk som et økonomisk oppgjør.",
       "alternative": "Vis hvem som bærer hvilke kostnader, og hvem som får gevinstene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 11. november 2026 – Jan Christian Vestre",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2026-2027/refs-202627-11-11/?all=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Nær variant med ta regningen, i debatt om finansiering av kommunale renseanlegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1987,12 +2056,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Noen bør handle eller stå til rette.",
-      "critical_analysis": "Uten angitt ansvar, handling og kriterier kan ingen kontrollere løftet.",
+      "critical_analysis": "Ansvar er et nødvendig styringsbegrep når plikt, myndighet og oppfølging er avklart. Et ubestemt vi kan derimot spre ansvaret slik at ingen kan stilles til ansvar. Spør hvem som skal gjøre hva, med hvilke midler og innen hvilken frist.",
       "cultural_hypothesis": "Ansvar brukes som moralsk legitimitet.",
       "alternative": "Navngi ansvarlig aktør, handling og etterprøvbare mål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 4. oktober 2023 – Åse Kristin Ask Bakke (Ap)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2023-2024/refs-202324-10-04/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt innledning i innlegg om dyrtid og fellesskap."
+        },
+        {
+          "title": "Statsministerens innledning på lanseringen av Nasjonal sikkerhetsstrategi",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-innledning-pa-lanseringen-av-nasjonal-sikkerhetsstrategi/id3099510/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Variant med omvendt ordstilling, knyttet til sikkerhet og beredskap."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2001,12 +2087,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Forbruk og forpliktelser må være bærekraftige.",
-      "critical_analysis": "Midlertidig underskudd kan være forsvarlig; husholdninger og stater har ulike vilkår.",
+      "critical_analysis": "Varige ubalanser mellom inntekter og utgifter kan være alvorlige. Men husholdninger, kommuner og stater har ulike finansieringsvilkår, og investeringer må vurderes over sin levetid. Metaforen kan gjøre et regnskapsspørsmål til en påstand om moralsk uansvarlighet før alternativene er sammenlignet.",
       "cultural_hypothesis": "Vi forbinder økonomisk nøkternhet med moral.",
       "alternative": "Angi tidshorisont, ressurser og bærekraftskriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Høyre – Tromsø kan ikke leve over evne inn i evigheten, 22. september 2026",
+          "url": "https://hoyre.no/2026/09/22/tromso-kan-ikke-leve-over-evne-inn-i-evigheten/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Grunnform med kommunen som subjekt i Markus Akselbos politiske kronikk. Kilden belegger retorikken, ikke kronikkens omstridte økonomiske påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2015,12 +2110,29 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Fordeling forutsetter tilgjengelige ressurser.",
-      "critical_analysis": "Fordeling og offentlige tjenester kan også påvirke senere produksjon.",
+      "critical_analysis": "Produksjon av varer og tjenester er en forutsetning for realøkonomisk fordeling, men produksjon og fordeling virker også tilbake på hverandre. Utdanning, helse, infrastruktur og inntektssikring kan støtte framtidig produksjon. Uttrykket avgjør ikke skattenivå, eierskap eller hvilke typer arbeid som skaper verdi.",
       "cultural_hypothesis": "Vi forestiller oss produksjon og fordeling som separate trinn.",
       "alternative": "Undersøk hvordan verdiskaping og fordeling påvirker hverandre.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 19. desember 2025 – Erlend Larsen (H)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-12-19/?m=6&t-id=143900-GP",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk gjentas tre ganger i næringspolitisk innlegg."
+        },
+        {
+          "title": "Finnmark Arbeiderparti – Vi må skape før vi kan dele",
+          "url": "https://finnmark.arbeiderpartiet.no/nyheter/vi-ma-skape-for-vi-kan-dele/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt overskrift og bruk om naturressurser og lokal verdiskaping; dato ikke fastslått her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2057,12 +2169,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Flere hensyn bør vurderes sammen.",
-      "critical_analysis": "Uttrykket angir ikke hensynene eller hvordan konflikter løses.",
+      "critical_analysis": "Å anerkjenne flere hensyn kan forbedre beslutninger, men uttrykket er ikke en løsning på en reell målkonflikt. Angi hensyn, vekting, tilgjengelige alternativer og hva som gjøres når de ikke kan forenes.",
       "cultural_hypothesis": "Vi fremhever egen nyansering.",
       "alternative": "Navngi hensynene og forklar avveiningen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 10. februar 2026 – Bjørnar Skjæran",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2025-2026/refs-202526-02-10/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Grunnuttrykket brukes i debatt om forenkling og krav; ikke eksakt vi må-innledning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2085,12 +2206,29 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Felles interesser fremheves fremfor uenighet.",
-      "critical_analysis": "Felles trekk kan eksistere samtidig med grunnleggende konflikter.",
+      "critical_analysis": "Felles interesser kan gi grunnlag for samarbeid selv om konfliktene er reelle. Det er ikke gitt at fellestrekk veier tyngre enn ulikhet i rettigheter, ressurser eller mål. Uttrykket bør ikke brukes til å delegitimere uenighet.",
       "cultural_hypothesis": "Vi søker samhold.",
       "alternative": "Identifiser felles mål og reelle uenigheter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Anne Lindboe: Ingen barn er «haram»",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/Gr2n5x/anne-lindboe-ingen-barn-er-haram",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i en formulering om tro på fellesskap, i debatt om negativ sosial kontroll."
+        },
+        {
+          "title": "Stortinget, 13. oktober 2025",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2025-2026/refs-202526-10-13/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet formulering med samler i stedet for forener, i debatt om politisk samarbeid."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2099,12 +2237,29 @@
       "category": "argumentasjon",
       "assessment": "upresist",
       "meaning": "En vurdering fremstilles som intuitivt innlysende.",
-      "critical_analysis": "Intuisjon kan variere og være feil; uttrykket gir ingen selvstendig begrunnelse.",
+      "critical_analysis": "Sunn fornuft kan være nyttig erfaringsbasert dømmekraft, men mennesker har forskjellige erfaringer og intuisjoner. I komplekse spørsmål kan henvisningen gjøre uenighet til et tegn på mangel på fornuft i stedet for å legge fram belegg.",
       "cultural_hypothesis": "Vi bruker hverdagskunnskap som autoritet.",
       "alternative": "Gjør premissene og dokumentasjonen eksplisitte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sunn",
+          "url": "https://naob.no/ordbok/sunn%2Bfornuft",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Registrerer grunnuttrykket sunn fornuft og eldre språkbruk; ikke hele setningsformen."
+        },
+        {
+          "title": "Dagsavisen, 11. juni 2023 – intervju med Susanne Heart",
+          "url": "https://www.dagsavisen.no/nyheter/politikere-har-forsvinnende-liten-makt/5603054",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet politisk formulering om at politiske saker handler om sunn fornuft."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7797,6 +7952,14 @@
           "verification": "verified",
           "checked_at": "2026-12-05",
           "evidence_note": "Solberg-regjeringen begrunner arbeidslinjen blant annet med økonomiske insentiver og viser til redusert marginalskatt på arbeid."
+        },
+        {
+          "title": "Stortinget, 23. november 2012 – debatt om sosialpolitikk",
+          "url": "https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2012-2013/121123/1/",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Historisk kontekst: referatet omtaler Bjarne Håkon Hanssens tidligere formulering om å stå opp om morran og diskuterer rusproblemer som mulig hinder. Dette er ikke primærbelegg for Hanssens opprinnelige uttalelse eller eksakt bruk av hoveduttrykket."
         }
       ],
       "status": "utkast"
@@ -12376,12 +12539,21 @@
       "category": "moral",
       "assessment": "upresist",
       "meaning": "Ansvar tilskrives et helt fellesskap.",
-      "critical_analysis": "Ulike aktører har ulik myndighet og ulike plikter; kollektivt ansvar må ikke skjule individuelt ansvar.",
+      "critical_analysis": "Et felles ansvar kan mobilisere samarbeid, men ansvar må svare til aktørenes myndighet og kapasitet. Lik pliktretorikk kan ellers skjule ulik beslutningsmakt. Skill moralsk ansvar, juridisk plikt og konkret oppgavefordeling.",
       "cultural_hypothesis": "Vi forsøker å mobilisere gjennom felles plikt.",
       "alternative": "Angi ansvarlige roller og konkrete handlinger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 30. januar 2018 – Steinar Reiten (KrF)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2017-2018/refs-201718-01-30?all=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Nær variant vi har alle et ansvar, knyttet til å fjerne barrierer for samfunnsdeltakelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14703,12 +14875,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Frihet forbindes med forpliktelser overfor andre.",
-      "critical_analysis": "Formelen sier ikke hvilke begrensninger som er legitime eller hvem som bærer ansvaret.",
+      "critical_analysis": "Frihet og ansvar kan være gjensidig støttende, men formuleringen angir ikke hvilke begrensninger som er legitime. Avklar hvem som har rett til å bestemme, hvilke plikter som følger av valgene, og hvem som kan håndheve dem.",
       "cultural_hypothesis": "Vi søker en balanse mellom selvbestemmelse og fellesskap.",
       "alternative": "Angi den konkrete friheten, ansvaret og begrunnelsen for eventuelle grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ansvar",
+          "url": "https://naob.no/ordbok/ansvaret",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt fast uttrykk registrert i ordboken; ikke datert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16792,12 +16973,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Endring med miljømål.",
-      "critical_analysis": "Begrepet sier ikke hva som gjennomføres eller oppnås.",
+      "critical_analysis": "Grønn omstilling er et legitimt fag- og politikkbegrep, ikke automatisk en tom klisjé. Det blir uklart når retningen erstatter målbare resultater. Angi utslipp, ressursbruk, naturpåvirkning, tidsramme og fordelingsvirkninger; unngå å likestille en grønn merkelapp med dokumentert forbedring.",
       "cultural_hypothesis": "Vi gir endring moralsk verdi gjennom farge.",
       "alternative": "Angi tiltak, tid og miljøvirkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 18 (2022–2023) – Finansmarkedsmeldingen 2023",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-18-20222023/id2972294/?ch=5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt begrep i kapitteloverskrift og drøfting av bærekraftsrisiko."
+        },
+        {
+          "title": "Regjeringens klimastrategi for utenrikstjenesten 2025–2030",
+          "url": "https://www.regjeringen.no/no/dokumenter/regjeringens-klimastrategi-for-utenrikstjenesten-2025-2030/id3107757/?ch=4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Gir en eksplisitt definisjon knyttet til ressursbruk og utslippsreduksjon."
+        }
+      ],
       "status": "utkast"
     },
     {
