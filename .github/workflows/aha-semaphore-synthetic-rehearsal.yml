@@ -29,6 +29,9 @@ jobs:
       - name: Exercise upstream proofs with synthetic identities only
         working-directory: tests/fixtures/semaphore-synthetic
         run: node proof-rehearsal.mjs
+      - name: Verify proof-bound synthetic support transitions
+        working-directory: tests/fixtures/semaphore-synthetic
+        run: node proof-bound-support.mjs
       - name: Preserve dependency resolution for later review
         if: always()
         uses: actions/upload-artifact@v4
