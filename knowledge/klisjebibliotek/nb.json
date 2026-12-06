@@ -122,12 +122,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Penger garanterer ikke lykke.",
-      "critical_analysis": "Økonomisk trygghet kan redusere belastninger; formuleringen utelukker ikke dette.",
+      "critical_analysis": "Penger garanterer ikke lykke, men økonomisk trygghet kan redusere belastninger og gi større handlingsrom. Ordtaket blir misvisende når det brukes til å bagatellisere fattigdom eller økonomiske bekymringer.",
       "cultural_hypothesis": "Vi skiller materielle og menneskelige verdier.",
       "alternative": "Penger kan gi trygghet, men garanterer ikke lykke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "ELLE – De profesjonELLE: Silje Sandmæl",
+          "url": "https://www.elle.no/de-pofesjonelle-elle-invest-karriere/de-profesjonelle-silje-sandmael/147590",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i intervju; Sandmæl skiller mellom nødvendige utgifter og lykke."
+        },
+        {
+          "title": "Econa, Magma nr. 3/2021 – Kunsten å fly",
+          "url": "https://www.econa.no/faglig-oppdatering/medlemsbladet-magma/nr.-3-2021/kunsten-a-fly/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Nær variant med alene; skiller lykke fra økonomisk trygghet og frihet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1771,12 +1788,21 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Valg medfører kostnader eller avveininger.",
-      "critical_analysis": "Kostnader er ikke nødvendigvis økonomiske eller like store.",
+      "critical_analysis": "Pris kan bety pengeutlegg, innsats, risiko eller tapt handlingsrom. Uttrykket kan legitimere en omkostning før nødvendighet, alternativer og fordeling er undersøkt. Spør hva prisen er, hvem som betaler og hva som oppnås.",
       "cultural_hypothesis": "Vi tenker i bytteforhold.",
       "alternative": "Beskriv de relevante kostnadene og gevinstene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi – TV-selskapene sitter igjen med regningen",
+          "url": "https://www.digi.no/juss-og-samfunn/tv-selskapene-sitter-igjen-med-regningen/3614968",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i omtale av regulering av TV-virksomhet. Kilden belegger bruk, ikke ordtakets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3006,12 +3032,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "En sikker gevinst kan være mer verdt enn større usikre gevinster.",
-      "critical_analysis": "Usikre alternativer kan likevel ha høyere verdi avhengig av risiko og behov.",
+      "critical_analysis": "Et sikkert utfall kan være mer attraktivt enn en usikker gevinst, men verdien avhenger av sannsynlighet, størrelse, tid og behov. En konsekvent preferanse for det sikre kan også innebære tapte muligheter.",
       "cultural_hypothesis": "Vi verdsetter sikkerhet.",
       "alternative": "Sammenlign sikkerhet, forventet verdi og mulige tap.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fugl",
+          "url": "https://naob.no/ordbok/fugl",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak med én; ordboken forklarer kontrasten mellom en sikker verdi og usikre utsikter."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3797,12 +3832,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Sparing kan bygge opp reserver.",
-      "critical_analysis": "Inflasjon, tap og nødvendige utgifter kan redusere reserver.",
+      "critical_analysis": "Sparing kan gi en reserve, men krever at inntekten overstiger nødvendige utgifter. Utsagnet kan gjøre manglende formue til et moralsk problem selv når spareevnen mangler. Sparing må også vurderes mot investering, vedlikehold og nåværende behov.",
       "cultural_hypothesis": "Vi verdsetter økonomisk forsiktighet.",
       "alternative": "Bygg reserver med hensyn til behov og risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tro og tanke – januar 2020",
+          "url": "https://enstadmedia-troogtanke.blogspot.com/2020/01/?m=0",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak i en refleksjon om sparing og lignelsen om talentene. Blogginnlegget er et moderne bruksbelegg, ikke dokumentasjon på alder eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8644,12 +8688,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Økt tilgang på goder kan øke ønsket om ytterligere goder.",
-      "critical_analysis": "Ønsker kan også mettes eller endres når behov er dekket.",
+      "critical_analysis": "Økt rikdom eller makt kan gi mulighet og motivasjon til ytterligere vekst, men det er ikke en universell psykologisk regel. Skille mellom individuelle ønsker, institusjonelle insentiver og faktisk ressurskonsentrasjon.",
       "cultural_hypothesis": "Vi advarer mot grenseløs akkumulering.",
       "alternative": "Undersøk når økt tilgang forsterker eller reduserer etterspørselen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mye",
+          "url": "https://naob.no/ordbok/mye",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak belagt hos Kristian Kristiansen, Jomfru Lide (1960), Sverre Bagge (1998) og Ole Paus (2020). Ikke førstebruksdatering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8686,12 +8739,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Også noe positivt kan bli skadelig i stor mengde.",
-      "critical_analysis": "Hvilken mengde som er for stor avhenger av hva det gjelder og av situasjonen.",
+      "critical_analysis": "Et gode kan få avtakende nytte eller negative konsekvenser når mengden øker. Men det finnes ingen felles grense for alle goder og alle personer. Angi hvilket gode, hvilken mengde og hvilke virkninger som vurderes.",
       "cultural_hypothesis": "Vi erkjenner grenser for nytte.",
       "alternative": "Angi når gevinsten avtar eller belastningen øker.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – for",
+          "url": "https://naob.no/ordbok/for",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Registrerer og illustrerer det eksakte uttrykket, blant annet med TV-sport som eksempel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10168,12 +10230,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Lav innkjøpspris kan gi høye senere kostnader.",
-      "critical_analysis": "Et rimelig produkt kan også gi lav samlet kostnad uten kvalitetstap.",
+      "critical_analysis": "En lav innkjøpspris kan gi større livsløpskostnader hvis kvalitet, vedlikehold eller skadevirkninger er dårligere. Men en billig løsning kan også være fullt tilfredsstillende. Sammenlign samlet kostnad og dokumentert kvalitet fremfor å bruke pris som kvalitetsbevis.",
       "cultural_hypothesis": "Vi advarer mot kortsiktig sparing.",
       "alternative": "Vurder livsløpskostnad og forventet bruk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stavanger Aftenblad – Byutvikling: Når «billig» blir dyrt",
+          "url": "https://www.aftenbladet.no/meninger/debatt/i/yRRLvr/byutvikling-naar-billig-blir-dyrt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt grunnform i overskriften på et debattinnlegg om byutvikling og jordvern."
+        },
+        {
+          "title": "Gjensidige – Forsikringsselskap advarer: Kan bli dyrt å handle billig",
+          "url": "https://www.mynewsdesk.com/no/gjensidige/pressreleases/forsikringsselskap-advarer-kan-bli-dyrt-aa-handle-billig-3145950",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i mellomtittel; bruk i kommersiell pressemelding om handelsrisiko."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10182,12 +10261,29 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Penger holdes utenfor vanlig bruk eller plassering.",
-      "critical_analysis": "Kontantreserver kan ha ulike formål; uttrykket avgjør ikke hvilken oppbevaring som er hensiktsmessig.",
+      "critical_analysis": "Kontanter uten avkastning kan tape kjøpekraft, men likviditet og beredskap kan ha verdi. Metaforen kan også framstille alle ikke-investerte midler som sløsing. Skille mellom fysiske kontanter, bankinnskudd og bundet kapital.",
       "cultural_hypothesis": "Vi knytter trygghet til fysisk kontroll over penger.",
       "alternative": "Avklar formålet med reserver og hvilke risikoer som gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Cambridge Dictionary – kapital",
+          "url": "https://dictionary.cambridge.org/no/ordbok/norsk-engelsk/kapital",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt frase i ordbokeksempel om død kapital."
+        },
+        {
+          "title": "E24 – Oppklarer «flyttetrussel»",
+          "url": "https://e24.no/hav-og-sjoemat/i/wAmXn1/oppklarer-flyttetrussel-alle-nordmenn-er-jo-sosialdemokrater-i-hjertet",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt frase brukt retorisk i diskusjon om likviditet og selskapsverdier."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10224,12 +10320,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Redusert utgift kan gi samme kontanteffekt som økt inntekt.",
-      "critical_analysis": "Sparing kan også redusere kvalitet eller framtidig inntekt; skatt og tidshorisont kan påvirke sammenligningen.",
+      "critical_analysis": "Reduserte utgifter kan forbedre et regnskap like mye som tilsvarende nettoinntekt, alt annet likt. Men en besparelse kan også redusere kvalitet, inntekter eller framtidig kapasitet. En spart krone er ikke nødvendigvis ny verdiskaping.",
       "cultural_hypothesis": "Vi verdsetter nøysomhet.",
       "alternative": "Sammenlign nettoeffekt og konsekvenser over tid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 6. desember 2022 – sak 19",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2022-2023/refs-202223-12-06/?m=19&s=Wilhelmsen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak i en debatt om forsvar og industri."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – tjene",
+          "url": "https://naob.no/ordbok/tjene",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet penger-form registrert som ordtak, med bruk i Klassekampen 4. april 2013 om gratis arbeidskraft."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10860,14 +10973,23 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Forbrukervalg brukes til å påvirke produsenter.",
-      "critical_analysis": "Kjøpekraft er ulikt fordelt og kjøpsvalg kan være begrenset av tilgang.",
+      "critical_analysis": "Forbrukervalg kan påvirke etterspørsel og produksjon, men kjøpekraft er ulikt fordelt. Valg begrenses også av pris, tilgjengelighet og informasjon. Metaforen må ikke likestille pengebruk med demokratiske stemmer eller erstatte kollektive virkemidler.",
       "cultural_hypothesis": "Vi sammenligner marked og demokratisk medvirkning.",
       "alternative": "Skill kjøpsvalg fra politisk stemmerett og vurder faktisk påvirkning.",
       "variants": [
         "stemme med lommeboka"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Lev søppelfritt – arkiv for gjenbruk",
+          "url": "https://gronarekvardag.no/category/gjennbruk/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i nynorsk forbrukerblogg om kjemikalier og individuelle forbrukervalg. Dato og opphav er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10890,12 +11012,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Økt aktivitet kan øke behovet for arbeidskraft.",
-      "critical_analysis": "Sysselsetting påvirkes også av produktivitet, teknologi, etterspørsel og sektor.",
+      "critical_analysis": "Økonomisk vekst kan øke etterspørsel etter arbeidskraft, men sammenhengen avhenger blant annet av produktivitet, næringssammensetning og arbeidstid. Produksjon kan vokse uten tilsvarende økning i sysselsetting. Angi type vekst, netto jobbeffekt og kvaliteten på jobbene.",
       "cultural_hypothesis": "Vi forbinder økt produksjon med arbeid.",
       "alternative": "Undersøk hvilken vekst og hvilke sysselsettingsvirkninger det gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 2. desember 2026 – sak 1",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2026-2027/refs-202627-12-02/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet politisk formulering om et næringsliv som vokser og skaper arbeidsplasser og skatteinntekter. Ikke identisk hovedform eller empirisk bevis."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11073,14 +11204,31 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Inntekter og utgifter balanserer innenfor en avgrensning.",
-      "critical_analysis": "Resultatet avhenger av periode, regnskapsmetode og hvilke kostnader som inngår.",
+      "critical_analysis": "Å gå i null betyr at et definert regnskap eller resultat balanserer. Det sier ikke nødvendigvis at virksomheten har god likviditet, bærekraftig vedlikehold, tilfredsstillende kvalitet eller langsiktig økonomi. Angi periode, regnskapsprinsipp og hvilke kostnader som inngår.",
       "cultural_hypothesis": "Vi bruker balanse som økonomisk mål.",
       "alternative": "Angi periode og hvilke inntekter og kostnader som er inkludert.",
       "variants": [
         "gå i null"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – «Skattebomben» går i null",
+          "url": "https://e24.no/privatoekonomi/i/0p9b9A/skattebomben-gaar-i-null",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i omtale av provenynøytralitet og gjengitt formulering fra Finansdepartementet."
+        },
+        {
+          "title": "Luca Regnskap – Dekningspunkt",
+          "url": "https://www.lucaregnskap.no/ordboken/dekningspunkt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i et regneeksempel som forklarer dekningspunkt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11157,14 +11305,31 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Frigjøre midler til et formål.",
-      "critical_analysis": "Uttrykket skjuler prioriteringer, finansieringskilder og faktiske ressurser.",
+      "critical_analysis": "Å åpne pengesekken viser til å bevilge eller frigjøre midler. Metaforen kan framstille finansiering som en enkel viljeshandling og skjule budsjettregler, realressurser, alternative formål og hvem som har beslutningsmyndighet.",
       "cultural_hypothesis": "Vi fremstiller finansiering som tilgang til et lager.",
       "alternative": "Angi beløp, finansiering, formål og ressursbehov.",
       "variants": [
         "åpne pengesekken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Redd Barna – Frokostseminar: Skal vi åpne den norske store pengesekken?",
+          "url": "https://www.reddbarna.no/aktuelt/debatt-oljefondet-og-klimatilpasning/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Utvidet variant i overskrift om finansiering av bistand og klimatilpasning."
+        },
+        {
+          "title": "Næringsforeningen – Statsministeren vil åpne pengesekken",
+          "url": "https://www.nforeningen.no/statsministeren-vil-apne-pengesekken",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt frase i overskrift om industriinvesteringer."
+        }
+      ],
       "status": "utkast"
     },
     {
