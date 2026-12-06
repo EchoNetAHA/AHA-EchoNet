@@ -169,12 +169,21 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Et unntak støtter en regel.",
-      "critical_analysis": "Et faktisk moteksempel motbeviser en universell regel. Et uttrykkelig unntak kan indikere en regel ellers.",
+      "critical_analysis": "Et avvik kan være forenlig med en statistisk tendens, men motbeviser en regel uten unntak. Brukt som svar på all kritikk kan ordtaket gjøre en påstand umulig å motbevise.",
       "cultural_hypothesis": "Vi beskytter etablerte generaliseringer.",
       "alternative": "Skill mellom et definert unntak og et moteksempel.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – regel",
+          "url": "https://naob.no/ordbok/regel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket og gir bruksbelegg hos Gunnar Staalesen (1996) og Jon Michelet (2008)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -411,12 +420,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Hjemmet gir særlig trygghet.",
-      "critical_analysis": "Ikke alle har et trygt eller godt hjem.",
+      "critical_analysis": "Det kjente kan gi trygghet, men hjem er ikke nødvendigvis et trygt sted for alle. Uttrykket kan også gjøre det fremmede til noe mindre verdifullt uten sammenligning.",
       "cultural_hypothesis": "Vi verdsetter tilhørighet.",
       "alternative": "For mange gir hjemmet trygghet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjemme",
+          "url": "https://naob.no/ordbok/hjemme_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer formen med men og gir et eksempel fra Ole Paus, Pauspoeten (2020). En beslektet øst–vest-form er belagt hos Asbjørnsen (1871)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -705,12 +723,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Læring er mulig gjennom livet.",
-      "critical_analysis": "Læring skjer ikke automatisk og kan hindres.",
+      "critical_analysis": "Læring gjennom livet er mulig, men erfaring alene gir ikke nødvendigvis korrigert kunnskap. Refleksjon, etterprøving og vilje til å endre oppfatning er avgjørende.",
       "cultural_hypothesis": "Vi verdsetter livslang utvikling.",
       "alternative": "Læring kan fortsette gjennom livet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lære",
+          "url": "https://naob.no/ordbok/l%C3%A6re_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket med forklaring om at læring og erfaring ikke er avsluttet. Ingen datert førstebruk oppgis i denne underartikkelen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -872,12 +899,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Moderasjon er ofte fornuftig.",
-      "critical_analysis": "Noen handlinger bør unngås helt; andre krever full innsats.",
+      "critical_analysis": "Måtehold kan være en fornuftig strategi, men en moderat mengde er ikke alltid trygg eller etisk forsvarlig. Det er egenskapene ved handlingen som avgjør.",
       "cultural_hypothesis": "Vi verdsetter balanse.",
       "alternative": "Vurder hvilken mengde som er forsvarlig i situasjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – måte",
+          "url": "https://naob.no/ordbok/m%C3%A5te_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB gjengir en eldre variant i Ibsens En folkefiende (1882), og en beslektet formulering hos Kielland i Sne (1886)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -954,12 +990,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Bruke uforholdsmessig store virkemidler.",
-      "critical_analysis": "Omfanget må vurderes mot risiko og alternativer.",
+      "critical_analysis": "Forholdsmessighet er viktig, men den som bruker uttrykket har allerede karakterisert problemet som lite. Om risikoen er alvorlig, må avgjøres med belegg.",
       "cultural_hypothesis": "Vi verdsetter proporsjonalitet.",
       "alternative": "Velg tiltak som står i forhold til problemet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kanon",
+          "url": "https://naob.no/ordbok/kanon_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer entalls- og flertallsformen og gir pressebelegg fra Brønnøysunds Avis 29. mars 2012 i en diskusjon om vekterkrav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1333,12 +1378,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Unngå å si det sentrale direkte.",
-      "critical_analysis": "Indirekte språk kan også være taktfullt eller trygt.",
+      "critical_analysis": "Indirekte språk kan skjule konflikter og ansvar, men kan også beskytte en sårbar samtalepartner. Vurder om det vesentlige faktisk unngås eller bare formidles hensynsfullt.",
       "cultural_hypothesis": "Vi verdsetter tydelighet.",
       "alternative": "Si hva saken gjelder med hensyn til situasjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – grøt",
+          "url": "https://naob.no/ordbok/gr%C3%B8t",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer kort og utvidet kattevariant; Ketil Bjørnstad, Til musikken (2004), dokumenterer kortformen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1429,12 +1483,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Anerkjennelse kan være vanskelig i eget miljø.",
-      "critical_analysis": "Lokale miljøer kan også gi sterk støtte.",
+      "critical_analysis": "Manglende lokal anerkjennelse kan skyldes etablerte hierarkier, men er ikke bevis for at en avvist idé er riktig. Kritikk må undersøkes uavhengig av avsenderens geografiske tilhørighet.",
       "cultural_hypothesis": "Vi opplever at nærhet påvirker anseelse.",
       "alternative": "Undersøk hvordan ulike miljøer vurderer bidraget.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – profet",
+          "url": "https://naob.no/ordbok/profet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer varianten ingen blir profet i sitt eget land, knytter den til Matt 13,57 og Luk 4,24 og viser til Peer Gynt (1874-utgaven)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1443,12 +1506,21 @@
       "category": "livsvisdom",
       "assessment": "holdbart",
       "meaning": "Mennesker kan begå feil.",
-      "critical_analysis": "Normalisering av feil fritar ikke for ansvar eller læring.",
+      "critical_analysis": "At feil er menneskelige, fritar ikke for ansvar. God feilbehandling skiller mellom uunngåelig usikkerhet, forsømmelse og vilje til å lære og reparere skade.",
       "cultural_hypothesis": "Vi søker tilgivelse og realistiske forventninger.",
       "alternative": "Feil kan skje; ta ansvar og lær av dem.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – feile",
+          "url": "https://naob.no/ordbok/feile_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB fører den eksakte formuleringen som brukseksempel. De øvrige litterære sitatene på oppslaget dokumenterer verbet, ikke nødvendigvis ordtaket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1471,12 +1543,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Alle bør bidra til et felles mål.",
-      "critical_analysis": "Bidrag kan være ulike i art, omfang og mulighet.",
+      "critical_analysis": "Kravet om at alle bidrar kan skjule ulik kapasitet og ujevnt fordelt arbeid. Rettferdig samarbeid trenger tydelig fordeling av både byrder og gevinster.",
       "cultural_hypothesis": "Vi verdsetter gjensidighet.",
       "alternative": "Fordel ansvar etter kapasitet og behov.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lass",
+          "url": "https://naob.no/ordbok/lass",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer grunnuttrykket og samarbeidsvarianten, sistnevnte blant annet i Bergens Tidende (1935) og i politisk sammenheng i Nordlys (1946). Den eksakte alle må-formen er ikke datert her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1679,12 +1760,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Forebygging kan være bedre enn reparasjon.",
-      "critical_analysis": "Forebyggende tiltak kan selv ha kostnader og risiko.",
+      "critical_analysis": "Forebygging kan være billigere enn reparasjon, men tiltak har også kostnader og risiko. Vurder skadepotensial, sannsynlighet og forholdsmessighet fremfor å gjøre all usikkerhet til et forbud.",
       "cultural_hypothesis": "Vi ønsker kontroll over fremtidig skade.",
       "alternative": "Velg forebygging som står i forhold til risikoen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – føre",
+          "url": "https://naob.no/ordbok/f%C3%B8re_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer en eldre skrivemåte i P.Chr. Asbjørnsens Norske Folke-Eventyr (1866), side 95."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1693,12 +1783,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Kjærlighet kan overvinne enhver hindring.",
-      "critical_analysis": "Kjærlighet kan ikke alene løse alle konflikter, sykdommer eller overgrep.",
+      "critical_analysis": "Kjærlighet kan motivere omsorg, men erstatter ikke trygghet, samtykke, ressurser eller behandling. Uttrykket kan skape skyld hos personer som ikke klarer å redde et forhold gjennom kjærlighet alene.",
       "cultural_hypothesis": "Vi tillegger kjærlighet stor moralsk kraft.",
       "alternative": "Kjærlighet kan hjelpe, men problemer kan kreve andre tiltak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – amor",
+          "url": "https://naob.no/ordbok/amor",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB knytter den latinske formuleringen til Vergils Eclogae og dokumenterer den moderne norske oversettelsen i Laagendalsposten 10. juli 1998. Bibelsk parallell omtales separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2057,12 +2156,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Et mål kan kreve belastninger eller tap.",
-      "critical_analysis": "Det må undersøkes om skaden er nødvendig, proporsjonal og rettferdig fordelt.",
+      "critical_analysis": "Metaforen framstiller skade som en nødvendig produksjonskostnad. Et ønsket resultat fritar ikke fra å undersøke alternativer, hvem som bærer kostnaden og om skaden er forsvarlig.",
       "cultural_hypothesis": "Vi normaliserer kostnader for å forsvare handling.",
       "alternative": "Begrunn kostnaden og vurder mindre skadelige alternativer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – omelett",
+          "url": "https://naob.no/ordbok/omelette",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket som overført bruk. Oppslaget daterer ikke den eksakte norske ordlyden."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2071,12 +2179,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Et ønsket utfall fremstilles som nok til å rettferdiggjøre virkemidler.",
-      "critical_analysis": "Gode mål opphever ikke automatisk rettigheter, risiko eller ansvar.",
+      "critical_analysis": "Et mål kan være godt uten at alle metoder for å nå det er akseptable. Vurder rettigheter, skade, alternativer og om metoden faktisk fremmer målet.",
       "cultural_hypothesis": "Vi kan sette resultat over prosess.",
       "alternative": "Vurder både mål, midler og skadevirkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – middel",
+          "url": "https://naob.no/ordbok/middelet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer mål- og hensiktsvarianten av uttrykket. Dette belegger språkbruk, ikke forfatterskap eller første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2099,12 +2216,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Taushet tolkes som enighet.",
-      "critical_analysis": "Taushet kan skyldes frykt, usikkerhet, manglende anledning eller maktforhold.",
+      "critical_analysis": "Taushet kan skyldes frykt, avmakt, usikkerhet eller manglende mulighet til å svare. Samtykke og enighet må ikke uten videre utledes av at noen ikke protesterer.",
       "cultural_hypothesis": "Vi fyller manglende respons med antatte holdninger.",
       "alternative": "Innhent uttrykkelig samtykke når det kreves.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tie",
+          "url": "https://naob.no/ordbok/tie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og knytter det til pave Bonifatius VIIIs valgspråk. Dette er ordbokens historiske tilskrivning, ikke dokumentert første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2467,12 +2593,21 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Alle regler fremstilles som begrensede.",
-      "critical_analysis": "Noen definisjoner og formelle regler har ingen unntak innen sitt virkeområde.",
+      "critical_analysis": "En regel kan godt være universell innenfor et definert område. Unntak bør forklares gjennom vilkår og belegg, ikke behandles som en automatisk egenskap ved alle regler.",
       "cultural_hypothesis": "Vi reagerer mot kategoriske utsagn.",
       "alternative": "Undersøk regelens gyldighetsområde og eventuelle unntak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – regel",
+          "url": "https://naob.no/ordbok/regel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer ordtaket og viser til en latinsk parallell; beslektet norsk bruksbelegg hos Finn Carling (1988)."
+        }
+      ],
       "status": "utkast"
     },
     {
