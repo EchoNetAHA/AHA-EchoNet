@@ -3194,12 +3194,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Flere perspektiver kan forbedre problemløsning.",
-      "critical_analysis": "To personer kan dele samme feil eller forstyrre hverandres arbeid.",
+      "critical_analysis": "Flere personer kan kombinere kunnskap og avdekke feil, men gruppepress og koordinering kan redusere kvaliteten. Uavhengige vurderinger før diskusjon kan være viktig.",
       "cultural_hypothesis": "Vi verdsetter samarbeid i tenkning.",
       "alternative": "Kombiner uavhengige perspektiver og vurder resultatet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Klokere sammen",
+          "url": "https://www.aftenposten.no/viten/i/XqvWn/klokere-sammen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak brukt i forskningsformidling om samarbeid. Belegget dokumenterer bruk, ikke at samarbeid alltid gir bedre resultat. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8100,12 +8109,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Mange betegnelser kan uttrykke tilknytning til noe.",
-      "critical_analysis": "Antall navn kan også skyldes språklig variasjon, konflikt eller uklar begrepsbruk.",
+      "critical_analysis": "Mange betegnelser kan uttrykke nærhet, men også faglige forskjeller eller strategisk omdøping. Antall navn sier ikke nødvendigvis noe om hvor verdsatt fenomenet er.",
       "cultural_hypothesis": "Uttrykket kan knytte språklig variasjon til følelsesmessig verdi.",
       "alternative": "Undersøk hvorfor ulike betegnelser brukes og hva de betyr.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – navn",
+          "url": "https://naob.no/ordbok/navn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak registrert med forklaring om kjælenavn. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8240,12 +8258,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "En innrømmelse antas å føre til stadig større krav.",
-      "critical_analysis": "En innrømmelse kan være avgrenset eller del av gjensidig samarbeid.",
+      "critical_analysis": "En innrømmelse kan føre til nye krav, men det er ikke en nødvendig følge. Metaforen kan gjøre kompromiss til et tegn på svakhet og tillegge motparten hensikter uten belegg.",
       "cultural_hypothesis": "Vi kan knytte kompromiss til frykt for utnyttelse.",
       "alternative": "Avtal grenser og vurder risikoen for nye krav konkret.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lillefinger",
+          "url": "https://naob.no/ordbok/lillefinger",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet ordtaksform med fanden som aktør, ikke identisk med hovedoppføringens dem-form. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8338,12 +8365,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Utfallet framstilles som usikkert.",
-      "critical_analysis": "Usikkerhet betyr ikke at alle utfall er like sannsynlige.",
+      "critical_analysis": "Usikkerhet om framtiden utelukker ikke begrunnede sannsynlighetsvurderinger. Å erkjenne uforutsigbarhet er noe annet enn å hevde at alle utfall er like sannsynlige.",
       "cultural_hypothesis": "Vi bruker naturbilder om uforutsigbarhet.",
       "alternative": "Angi hva som er ukjent og hvilke utfall som er mer plausible.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hare",
+          "url": "https://naob.no/ordbok/harer",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt grunnform og utvidet humoristisk variant med snare på taket registrert som ordtak. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8380,12 +8416,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "En enkelthendelse fremstilles som betydningsløs.",
-      "critical_analysis": "Én hendelse kan være alvorlig eller tilstrekkelig til å motbevise en absolutt påstand.",
+      "critical_analysis": "En enkelt hendelse etablerer ikke nødvendigvis en vane, men kan ha store konsekvenser eller være et gyldig moteksempel. Uttrykket kan bagatellisere ansvar.",
       "cultural_hypothesis": "Vi ønsker rom for unntak og feil.",
       "alternative": "Vurder enkelthendelsens alvor og bevisverdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gang",
+          "url": "https://naob.no/ordbok/gang",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak registrert. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8762,12 +8807,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Tilbakeholdne personer framstilles som særlig innsiktsfulle.",
-      "critical_analysis": "Taushet sier ikke i seg selv noe om dybde eller kunnskap.",
+      "critical_analysis": "Stillhet kan romme refleksjon, men er ikke i seg selv et bevis på dybde eller kompetanse. Unngå å erstatte én stereotypi med en omvendt stereotypi.",
       "cultural_hypothesis": "Vi kan romantisere det skjulte og tilbakeholdne.",
       "alternative": "Vurder innsikt etter konkrete bidrag, ikke talefrekvens.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vann",
+          "url": "https://naob.no/ordbok/vann_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak registrert. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11976,12 +12030,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Kontroll framheves som sikrere enn tillit.",
-      "critical_analysis": "Kontroll kan redusere risiko, men også koste ressurser og svekke autonomi.",
+      "critical_analysis": "Kontroll kan avdekke feil og bygge tillit, men omfattende kontroll kan også skape kostnader, målforskyvning og mindre selvstendighet. Vurder kontrollens formål, forholdsmessighet og dokumenterte effekt.",
       "cultural_hypothesis": "Vi uttrykker skepsis til uverifiserte forsikringer.",
       "alternative": "Velg forholdsmessig kontroll etter risiko og ansvar.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Civita – Tillit er bra, men kontroll er bedre?",
+          "url": "https://civita.no/menneskerettigheter-og-demokrati/demokrati/institusjoner-og-forvaltning/tillit-er-bra-men-kontroll-er-bedre/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Nær variant i spørsmålsform i debatt om offentlig kontroll og Riksrevisjonens rolle. Opphav og eventuell Lenin-tilskrivning er ikke fastslått. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13072,14 +13135,23 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Fordeling skjer etter hvem som kommer først.",
-      "critical_analysis": "Tidsrekkefølge kan være praktisk, men favoriserer dem som har tid, informasjon eller tilgang.",
+      "critical_analysis": "Ankomsttid er en enkel fordelingsregel, men favoriserer dem som kan møte tidlig eller har rask tilgang til informasjon og teknologi. Behov, loddtrekning eller andre regler kan være mer hensiktsmessige.",
       "cultural_hypothesis": "Vi gjør en enkel køregel til fordelingsprinsipp.",
       "alternative": "Vurder om kø, behov, loddtrekning eller andre kriterier passer.",
       "variants": [
         "Først til mølla"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mølle",
+          "url": "https://naob.no/ordbok/m%C3%B8lle",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt kortform registrert. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14288,12 +14360,21 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Problemer i en organisasjon knyttes til ledelsen.",
-      "critical_analysis": "Ledelsen har særskilt ansvar, men årsaker kan også ligge i ressurser, prosesser og eksterne vilkår.",
+      "critical_analysis": "Ledelsen påvirker organisasjonskultur og ansvarssystemer, men feil kan også skyldes lokale forhold, insentiver eller eksterne rammer. Undersøk årsakskjeden fremfor å anta at alle problemer har én kilde.",
       "cultural_hypothesis": "Vi fremstiller organisasjonen som en kropp styrt fra toppen.",
       "alternative": "Kartlegg ledelsens bidrag sammen med andre dokumenterte årsaker.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Elin Ørjasæter – Norsk Industri, NHO og Stein Lier-Hansen: Ikke bare en enslig kriminell",
+          "url": "https://www.elin24.no/debatt/norsk-industri-nho-og-stein-lier-hansen-ikke-bare-en-enslig-kriminell",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak brukt og forklart i debattinnlegg om ledelsesansvar. Kilden belegger retorisk bruk, ikke øvrige påstander i innlegget. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15894,7 +15975,7 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Endre standpunkt etter skiftende omstendigheter eller opinion.",
-      "critical_analysis": "Standpunktsskifte kan være saklig begrunnet av ny kunnskap.",
+      "critical_analysis": "Endrede standpunkter kan skyldes opportunisme, men også ny kunnskap eller endrede forhold. Vurder om endringen begrunnes åpent og konsekvent.",
       "cultural_hypothesis": "Vi knytter politisk tilpasning til manglende fasthet.",
       "alternative": "Undersøk hva som endret seg og hvilke begrunnelser som ble gitt.",
       "variants": [
@@ -15902,7 +15983,16 @@
         "vende kappen etter vinden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – kappe",
+          "url": "https://ordbokene.no/nno/bm/kappe",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet fast uttrykk med snu kappa etter vinden, illustrert med politisk eksempel. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15957,7 +16047,7 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Framstille en framtidig risiko som verre enn den er.",
-      "critical_analysis": "En alvorlig advarsel kan være godt begrunnet; det krever sammenligning med dokumentert risiko å kalle den overdrivelse.",
+      "critical_analysis": "Uttrykket kan korrigere overdrevet pessimisme, men også avvise velbegrunnede advarsler. Skill mellom usannsynlige katastrofescenarier og dokumenterte risikofaktorer.",
       "cultural_hypothesis": "Vi bruker skremmende bilder om negative framtidsforestillinger.",
       "alternative": "Vurder sannsynlighet, konsekvens og usikkerhet i påstanden.",
       "variants": [
@@ -15965,7 +16055,16 @@
         "male fanden på vegg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – male",
+          "url": "https://naob.no/ordbok/male_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt fast uttrykk registrert. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17781,12 +17880,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Handlinger bør tilpasses tidspunkt og omstendigheter.",
-      "critical_analysis": "Det finnes ikke alltid ett riktig tidspunkt; venting kan også gi tap.",
+      "critical_analysis": "God timing avhenger av formål, behov og situasjon. Uttrykket kan også brukes til å utsette en nødvendig endring uten å angi når tidspunktet blir riktig.",
       "cultural_hypothesis": "Vi søker orden gjennom forestillinger om riktig timing.",
       "alternative": "Vurder beredskap, frister og konsekvensene av å vente.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk dokumentert i sitat på ordboksoppslaget. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17993,12 +18101,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Framtidige hendelser vil kunne avklare usikkerhet.",
-      "critical_analysis": "Å vente på utfallet er ikke alltid tilstrekkelig når man kan undersøke eller påvirke utviklingen.",
+      "critical_analysis": "Å vente på utfallet kan være redelig når kunnskapen er begrenset, men noen beslutninger må tas før alle svar foreligger. Gjør usikkerhet og beslutningsgrunnlag eksplisitt.",
       "cultural_hypothesis": "Vi uttrykker ydmykhet overfor framtiden.",
       "alternative": "Skill det som kan undersøkes nå fra det som må observeres senere.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – leve",
+          "url": "https://naob.no/ordbok/leve_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt ordtak registrert. Kilden fastslår ikke første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
