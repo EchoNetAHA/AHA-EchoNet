@@ -1,0 +1,39 @@
+name: AHA synthetic Semaphore proof rehearsal
+on:
+  push:
+    branches: [design/aha-anonymous-support-protocol-next]
+    paths:
+      - '.github/workflows/aha-semaphore-synthetic-rehearsal.yml'
+      - 'tests/fixtures/semaphore-synthetic/**'
+      - 'tests/aha-anonymous-support-state-synthetic.test.cjs'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Verify synthetic support transitions without dependencies
+        run: node tests/aha-anonymous-support-state-synthetic.test.cjs
+      - name: Prepare isolated dependencies (no application package changes)
+        working-directory: tests/fixtures/semaphore-synthetic
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise upstream proofs with synthetic identities only
+        working-directory: tests/fixtures/semaphore-synthetic
+        run: node proof-rehearsal.mjs
+      - name: Preserve dependency resolution for later review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semaphore-experiment-lock
+          path: tests/fixtures/semaphore-synthetic/package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
