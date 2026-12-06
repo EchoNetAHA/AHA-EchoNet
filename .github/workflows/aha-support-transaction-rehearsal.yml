@@ -1,0 +1,32 @@
+name: AHA synthetic support transaction rehearsal
+on:
+  push:
+    branches: [design/aha-anonymous-support-protocol-next]
+    paths:
+      - '.github/workflows/aha-support-transaction-rehearsal.yml'
+      - 'tests/fixtures/aha-anonymous-support-transaction-rehearsal.sql'
+      - 'tests/fixtures/run-aha-support-transaction-rehearsal.sh'
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: synthetic-local-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify independent database sessions and atomic transitions
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash tests/fixtures/run-aha-support-transaction-rehearsal.sh
