@@ -1,0 +1,27 @@
+name: AHA synthetic vault browser rehearsal
+on:
+  push:
+    branches: [design/aha-privacy-core-staged-next]
+    paths:
+      - '.github/workflows/aha-private-vault-browser-rehearsal.yml'
+      - 'private-vault-preview.html'
+      - 'js/ahaPrivateVaultPreview.js'
+      - 'tests/browser/aha-private-vault-*.spec.cjs'
+permissions:
+  contents: read
+jobs:
+  vault-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Run synthetic vault tests in both browser engines
+        run: npx playwright test --config=playwright.config.cjs tests/browser/aha-private-vault-preview.spec.cjs tests/browser/aha-private-vault-portable-synthetic.spec.cjs
+        env:
+          AHA_LIVE_PRODUCT_MODE: offline
