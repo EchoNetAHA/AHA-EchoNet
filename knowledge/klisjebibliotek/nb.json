@@ -2141,12 +2141,21 @@
       "category": "økonomi",
       "assessment": "misvisende",
       "meaning": "Markedsmekanismer fremstilles som den beste beslutningsmåten.",
-      "critical_analysis": "Informasjonssvikt, eksterne virkninger og markedsmakt kan gi andre utfall.",
+      "critical_analysis": "Markedets priser kan sammenfatte desentralisert informasjon, men de avhenger av institusjoner, informasjonstilgang, kjøpekraft og markedsstruktur. At en pris er informativ, betyr ikke at markedet gir et rettferdig eller samfunnsøkonomisk optimalt utfall. Avgrens hvilken type marked og hvilket mål på kvalitet som diskuteres.",
       "cultural_hypothesis": "Vi tillegger desentraliserte mekanismer autoritet.",
       "alternative": "Vurder om markedet fungerer godt for det aktuelle formålet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NHH Bulletin – Lytt til markedet – selg aksjene, Sindre Finnes (2024)",
+          "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2024/juni/lytt-til-markedet--selg-aksjene-sindre-finnes/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i drøfting av informasjonen i aksjepriser. Kilden viser en spesifikk bruk, ikke at alle markeder er overlegne."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3802,12 +3811,21 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Penger bør brukes eller sirkulere.",
-      "critical_analysis": "Forbruk er ikke alltid hensiktsmessig; sparing kan også ha verdi.",
+      "critical_analysis": "Penger i omløp kan finansiere aktivitet, men pengebruk er ikke det samme som samfunnsnytte. Sparing, investering, likviditet og etterspørsel har ulike funksjoner. Vurder hva ressursene brukes til og hvilke reelle resultater som oppnås.",
       "cultural_hypothesis": "Vi forbinder aktivitet med økonomisk vitalitet.",
       "alternative": "Vurder når forbruk, sparing og investering gir verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rulle, betydning 1.2.1",
+          "url": "https://naob.no/ordbok/rulle_4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet formulering om å la pengerne rulle i Social-Demokraten 12. august 1918; også moderne eksempler fra 2009 og 2018. Ikke dokumentert opphav til skal-formen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7360,12 +7378,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Henviser til norske institusjoner og samarbeidsformer.",
-      "critical_analysis": "Begrepet kan være faglig presist, men uten avgrensning er det uklart hvilke ordninger som menes.",
+      "critical_analysis": "Den norske modellen er et reelt institusjonelt begrep, ikke automatisk en klisjé. Uttrykket blir upresist hvis det brukes som generell kvalitetsgaranti eller som begrunnelse for en enkelt reform uten å forklare hvordan reformen påvirker organisert arbeidsliv, lønnsdannelse, velferd og økonomisk styring.",
       "cultural_hypothesis": "Uttrykket kan gjøre en institusjonell ordning til et identitetsmerke.",
       "alternative": "Navngi institusjonene, reglene og samarbeidsformene det gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2021: 9 – Den norske modellen og fremtidens arbeidsliv, kapittel 2",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2021-9/id2862895/?ch=2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt begrep i offentlig utredning; beskriver institusjoner og partssamarbeid."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7960,6 +7987,14 @@
           "verification": "verified",
           "checked_at": "2026-12-06",
           "evidence_note": "Historisk kontekst: referatet omtaler Bjarne Håkon Hanssens tidligere formulering om å stå opp om morran og diskuterer rusproblemer som mulig hinder. Dette er ikke primærbelegg for Hanssens opprinnelige uttalelse eller eksakt bruk av hoveduttrykket."
+        },
+        {
+          "title": "Stortinget, 12. oktober 2016 – trontaledebatt, Erna Solberg",
+          "url": "https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2016-2017/refs-201617-10-12/?m=1",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Solberg argumenterer for arbeidslinjens betydning for framtidig velferd og mot at den svekkes. Dette er historisk kontekst, ikke et eksakt belegg for hoveduttrykket."
         }
       ],
       "status": "utkast"
@@ -10703,12 +10738,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Konkurranse antas å stimulere forbedring.",
-      "critical_analysis": "Effekten avhenger av spilleregler, mål, ressurser og mulighet for samarbeid.",
+      "critical_analysis": "Konkurranse kan stimulere forbedring, men virkningene avhenger av hva aktørene konkurrerer om, og hvordan resultat måles. Konkurranse kan også gi målforskyvning, mindre deling av kunnskap eller kostnader ved dobbeltarbeid. Sammenlign med samarbeid og andre styringsformer.",
       "cultural_hypothesis": "Vi forbinder motstand med prestasjonsutvikling.",
       "alternative": "Undersøk hvilke forbedringer konkurransen faktisk fremmer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 15. februar 2024 – debatt",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2023-2024/refs-202324-02-15?all=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet formulering om sunn konkurranse som får alle til å skjerpe seg, i debatt om tjenester til pasienter og brukere. Ikke identisk hovedform."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10717,12 +10761,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Konkurranse vurderes som generelt gunstig.",
-      "critical_analysis": "Konkurranse kan også gi sløsing, stress eller uheldige insentiver.",
+      "critical_analysis": "Sunn konkurranse er et normativt bilde som kan få en bestemt organisering til å virke naturlig eller helsefremmende. Konkurranse kan være nyttig når mål og rammer er gode, men kan også forsterke markedsmakt, seleksjon og kortsiktighet. Vurder effekt, kvalitet og kostnader konkret.",
       "cultural_hypothesis": "Vi gjør konkurranse til en norm for effektivitet.",
       "alternative": "Vurder konkurransens konkrete mål, vilkår og virkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 25. oktober 2001 – debatt",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2001-2002/011025/2k",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i argumentasjon for konkurranseutsetting under offentlig ansvar og kontroll."
+        },
+        {
+          "title": "Stortinget, 14. desember 2007 – debatt",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2007-2008/071214/4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt formulering i argumentasjon om konkurranse i offentlig sektor."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10731,12 +10792,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Markedsmekanismer antas å korrigere problemer.",
-      "critical_analysis": "Resultatet avhenger blant annet av informasjon, konkurranse og eksterne virkninger.",
+      "critical_analysis": "Markeder kan koordinere mange beslutninger, men ordner opp angir ikke hva et godt utfall er. Forurensning, monopol, fellesgoder og ulik kjøpekraft kan gjøre markedsutfallet utilstrekkelig ut fra bestemte samfunnsmål. Angi mekanisme, forutsetninger og mål før resultatet vurderes.",
       "cultural_hypothesis": "Vi tillegger desentralisert koordinering selvregulerende kraft.",
       "alternative": "Angi hvilket problem, hvilken mekanisme og hvilke forutsetninger som gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansavisen – Investinor rir børsoppgangen (2021)",
+          "url": "https://www.finansavisen.no/lordag/2021/02/12/7625046/investinor-rir-borsoppgangen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i en overskrift om Investinor og markedsutviklingen. Dette er bruk i en avgrenset situasjon, ikke en universell påstand."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10745,12 +10815,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Pris eller mengde forklares med samspill mellom selgere og kjøpere.",
-      "critical_analysis": "Begrepene er faglig nyttige, men en henvisning alene er ikke en forklaring.",
+      "critical_analysis": "Tilbud og etterspørsel er sentrale økonomiske begreper, ikke i seg selv klisjeer. Formelen blir en utilstrekkelig forklaring når den brukes uten å angi markedsstruktur, regulering, tidshorisont, betalingsvilje eller faktisk kjøpekraft. Et behov uten betalingsevne er ikke nødvendigvis effektiv etterspørsel.",
       "cultural_hypothesis": "Vi bruker fagbegreper som kortform for mekanismer.",
       "alternative": "Beskriv hva som endrer tilbudet eller etterspørselen og under hvilke vilkår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tilbud, betydning 2.1",
+          "url": "https://naob.no/ordbok/tilbud",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordbokseksempel med eksakt uttrykk om prisdannelse."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – etterspørsel",
+          "url": "https://naob.no/ordbok/ettersp%C3%B8rsel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i ordbokseksempel og i Harald Berntsens I malstrømmen (1991)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10817,12 +10904,29 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Større samlet produksjon kan gi mer til fordeling.",
-      "critical_analysis": "Økt total produksjon garanterer ikke bedre fordeling eller lavere miljøbelastning.",
+      "critical_analysis": "Kakemetaforen fremstiller økonomisk aktivitet som én mengde som kan fordeles. Den kan skjule hva som produseres, hvilke kostnader som oppstår, hvem som kontrollerer fordelingen, og at fordeling selv kan påvirke framtidig produksjon. En større samlet verdi garanterer ikke bedre vilkår for hver enkelt.",
       "cultural_hypothesis": "Vi bruker matbilder om økonomisk fordeling.",
       "alternative": "Skill samlet produksjon, fordeling og eksterne kostnader.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NHH Bulletin – Det sosialdemokratiske klassesamfunnet (2022)",
+          "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2022/august/det-sosialdemokratiske-klassesamfunnet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk i argumentasjon om arbeidsdeltakelse og samfunnets verdiskaping."
+        },
+        {
+          "title": "NOU 2002: 2 – Boligmarkedene og boligpolitikken",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2002-2/id145338/?ch=3",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Beslektet kakemetafor i drøfting av effektivitet og fordeling; ikke den eksakte formuleringen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10930,14 +11034,23 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Oppnå større nytte per utgift.",
-      "critical_analysis": "Mengde, kvalitet og nytte må ikke forveksles.",
+      "critical_analysis": "Mer for pengene er et legitimt effektivitetsmål når effekten er definert. Uten kvalitetskrav, tidshorisont og systemgrense kan et lavere budsjett framstå som forbedring selv om kostnader flyttes til ansatte, brukere eller framtidig vedlikehold. Skill effektivisering fra nedskjæring.",
       "cultural_hypothesis": "Vi søker effektiv ressursbruk.",
       "alternative": "Definer hvilke resultater og kostnader som sammenlignes.",
       "variants": [
         "få mer for pengene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Meld. St. 14 (2023–2024) – Nasjonal transportplan 2025–2036, kapittel 3",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20232024/id3030714/?ch=3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt uttrykk og eksplisitt forklaring: mer effekt med samme ressursinnsats eller samme effekt med mindre innsats."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11019,14 +11132,23 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Kontrollere økonomiske midler og beslutninger om bruk.",
-      "critical_analysis": "Kontroll kan følge av mandat eller budsjettansvar, ikke nødvendigvis gjerrighet.",
+      "critical_analysis": "Pengesekken synliggjør at kontroll over ressurser gir makt. Metaforen kan likevel skjule forskjellen mellom eierskap, budsjettmyndighet, juridiske bindinger og faktiske realressurser. Identifiser hvem som disponerer midlene, etter hvilke regler og til hvilket formål.",
       "cultural_hypothesis": "Vi uttrykker økonomisk makt som fysisk kontroll.",
       "alternative": "Angi hvem som har beslutningsmyndighet og hvilke regler som gjelder.",
       "variants": [
         "sitte på pengesekken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – pengesekk",
+          "url": "https://naob.no/ordbok/pengesekk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Eksakt fast uttrykk med bruksbelegg hos Arild Stubhaug (1996), Gerd Brantenberg (1997) og Øyvind Holen (2005)."
+        }
+      ],
       "status": "utkast"
     },
     {
