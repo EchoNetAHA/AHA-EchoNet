@@ -12151,15 +12151,26 @@
       "expression": "Å begynne med blanke ark",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Starte på nytt.",
-      "critical_analysis": "Tidligere erfaring og rammevilkår forsvinner ikke.",
+      "meaning": "Begynne på nytt eller møte en sak uten forutfattede meninger.",
+      "critical_analysis": "En ny start kan gi handlingsrom, men tidligere erfaringer, rettigheter og forpliktelser forsvinner ikke. Åpenhet bør ikke bety å ignorere etablert kunnskap.",
       "cultural_hypothesis": "Vi ser nye muligheter som en ren skriveflate.",
       "alternative": "Avklar hva som kan endres og hva som videreføres.",
       "variants": [
-        "begynne med blanke ark"
+        "begynne med blanke ark",
+        "starte med blanke ark",
+        "begynner med blanke ark"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "NAOB knytter uttrykket til Alf Prøysens vise fra 1963; første bruk av selve idiomet er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blank",
+          "url": "https://naob.no/ordbok/blank_1",
+          "supports": "meaning, usage, origin",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB skiller ny start fra åpent sinn og dokumenterer beslektet politisk bruk i VG 16.01.1984 og forskningsbruk i Teknisk Ukeblad 1990."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12281,15 +12292,26 @@
       "expression": "Å ha mange jern i ilden",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Arbeide med flere oppgaver samtidig.",
-      "critical_analysis": "Aktivitet på mange områder viser ikke nødvendigvis dyktighet eller fremgang.",
+      "meaning": "Være opptatt med flere forskjellige oppgaver samtidig.",
+      "critical_analysis": "Mange samtidige oppgaver er ikke nødvendigvis et tegn på produktivitet. Vurder konsentrasjon, prioritering, kapasitet og faktisk ferdigstilling.",
       "cultural_hypothesis": "Vi knytter bred innsats til produktivitet.",
       "alternative": "Undersøk resultater og kapasitet på hvert område.",
       "variants": [
-        "ha mange jern i ilden"
+        "ha mange jern i ilden",
+        "har mange jern i ilden",
+        "ha tusen jern i ilden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – jern",
+          "url": "https://naob.no/ordbok/jern",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka registrerer uttrykket og beslektet tusen-form hos Johan Bojer, Samlede verker IV, s. 239; årstall ikke angitt i belegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12297,16 +12319,27 @@
       "expression": "Å lese mellom linjene",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Tolke indirekte mening.",
-      "critical_analysis": "En mulig undertekst beviser ikke avsenderens hensikt.",
+      "meaning": "Forstå en indirekte eller underforstått mening i en tekst eller ytring.",
+      "critical_analysis": "Tolkning av undertekst kan gi innsikt, men er ikke det samme som kunnskap om avsenderens motiv. Skill ordlyd, kontekst, tolkning og alternative forklaringer.",
       "cultural_hypothesis": "Vi ser språket som mer enn eksplisitte ord.",
       "alternative": "Skill tekstlige holdepunkter fra tolkning.",
       "variants": [
         "lese mellom linjene",
-        "leser mellom linjene"
+        "leser mellom linjene",
+        "leste mellom linjene",
+        "lese noe mellom linjene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – linje",
+          "url": "https://naob.no/ordbok/linje_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Belegg i Halfdan Kjerulfs etterlatte papirer 1831–1847, s. 131, og nyere bruk hos Eivind Buene, Allsang (2012)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12314,15 +12347,25 @@
       "expression": "Å lese som fanden leser Bibelen",
       "category": "ordtak",
       "assessment": "metaforisk",
-      "meaning": "Tolke selektivt til støtte for eget syn.",
-      "critical_analysis": "Uenighet om tolkning er ikke bevis på uredelighet.",
+      "meaning": "Tolke noe med negativ innstilling eller bevisst misforståelse.",
+      "critical_analysis": "Beskyldningen innebærer ofte en påstand om hensikt. Påvis konkrete utelatelser, feiltolkninger eller uriktige sitater før du tilskriver motparten bevisst fordreining.",
       "cultural_hypothesis": "Vi bruker religiøse bilder om selektiv lesning.",
       "alternative": "Prøv tolkningen mot tekstens sammenheng.",
       "variants": [
-        "lese som fanden leser Bibelen"
+        "lese som fanden leser Bibelen",
+        "lese noe som fanden leser Bibelen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – fanden",
+          "url": "https://naob.no/ordbok/fanden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB forklarer uttrykket som negativ innstilling eller bevisst misforståelse; Hans E. Kinck, Steder og folk (1924), s. 149."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12346,15 +12389,26 @@
       "expression": "Å ha det på tunga",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Være nær ved å huske et ord.",
-      "critical_analysis": "Følelse av å vite er ikke verifisert kunnskap.",
+      "meaning": "Være nær ved å komme på eller si noe, uten at det ennå er formulert.",
+      "critical_analysis": "En opplevelse av å nesten huske noe garanterer ikke at minnet er korrekt. Skill mellom å hente fram et ord og å være nær ved å ytre en tanke.",
       "cultural_hypothesis": "Vi beskriver hukommelse som nærhet til tale.",
       "alternative": "Gi tid til gjenhenting eller undersøk svaret.",
       "variants": [
-        "ha det på tunga"
+        "ha det på tunga",
+        "ha det på tungen",
+        "ligge på tungen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tunge",
+          "url": "https://naob.no/ordbok/tungen",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer på tungen i betydningen nær ved å bli ytret. Beslektet formulering hos Ibsen (1874-utgave) og eksakt hadde hatt det på tunga hos Bergljot Hobæk Haff (1989)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12394,15 +12448,27 @@
       "expression": "Å få noe inn med teskje",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få noe forklart i små trinn.",
-      "critical_analysis": "Behov for tydelig forklaring er ikke bevis på lav intelligens.",
+      "meaning": "Få noe forklart svært enkelt, gjentatt eller i små trinn.",
+      "critical_analysis": "Trinnvis forklaring kan være god pedagogikk. Metaforen kan også virke nedlatende dersom behov for en forklaring framstilles som et tegn på manglende intelligens.",
       "cultural_hypothesis": "Vi fremstiller kunnskap som noe som mates inn.",
       "alternative": "Tilpass forklaring og tempo til forkunnskaper.",
       "variants": [
-        "få noe inn med teskje"
+        "få noe inn med teskje",
+        "ha noe inn med teskje",
+        "gi noen noe inn med teskje",
+        "få det inn med teskje"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – teskje",
+          "url": "https://naob.no/ordbok/teskje",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer både gi- og ha/få-formene, med eksempler hos Anne B. Ragde (2005) og Vigdis Hjorth (2012)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12410,16 +12476,27 @@
       "expression": "Å ha noe i ryggmargen",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Mestre en innøvd reaksjon.",
-      "critical_analysis": "Automatiserte vaner kan også være uhensiktsmessige.",
+      "meaning": "Ha noe så innarbeidet at det oppleves som automatisk eller intuitivt.",
+      "critical_analysis": "Innarbeidede ferdigheter kan være nyttige, men automatiserte vaner kan også videreføre feil og fordommer. Intuisjon bør ikke alene erstatte kontroll i krevende beslutninger.",
       "cultural_hypothesis": "Vi gir erfaring en kroppslig plassering.",
       "alternative": "Vurder når rutinen fungerer og når den må tilpasses.",
       "variants": [
         "ha noe i ryggmargen",
-        "har det i ryggmargen"
+        "har det i ryggmargen",
+        "sitte i ryggmargen",
+        "ligge i ryggmargen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ryggmarg",
+          "url": "https://ordbokene.no/bm/ryggmarg",
+          "supports": "meaning, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Registrerer beslektet sitte/ligge i ryggmargen. Ingen datert første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12491,16 +12568,27 @@
       "expression": "Å få en aha-opplevelse",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Oppleve en plutselig forståelse.",
-      "critical_analysis": "En opplevd innsikt må fortsatt undersøkes.",
+      "meaning": "Oppleve en plutselig forståelse av en sammenheng eller et problem.",
+      "critical_analysis": "En følelse av klarhet er ikke nødvendigvis bevis for at forklaringen stemmer. Innsikten må kunne prøves mot kilder, erfaring og alternative forklaringer.",
       "cultural_hypothesis": "Vi knytter forståelse til gjennombrudd.",
       "alternative": "Formuler og prøv innsikten.",
       "variants": [
         "få en aha-opplevelse",
-        "fikk en aha-opplevelse"
+        "fikk en aha-opplevelse",
+        "aha-opplevelse",
+        "få den store aha-opplevelsen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – aha-opplevelse",
+          "url": "https://ordbokene.no/nno/bm/aha-opplevelse",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Ordboka dokumenterer betydning og beslektet eksempel med den store aha-opplevelsen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12589,15 +12677,26 @@
       "expression": "Å få seg en lærepenge",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Få en kostbar eller ubehagelig erfaring.",
-      "critical_analysis": "Straff eller tap garanterer ikke læring.",
+      "meaning": "Oppleve en ubehagelig eller kostbar erfaring som kan tjene som advarsel.",
+      "critical_analysis": "En negativ erfaring gir ikke automatisk læring. Når andre påfører noen en lærepenge, bør også formål, forholdsmessighet og skade vurderes.",
       "cultural_hypothesis": "Vi fremstiller erfaring som en pris.",
       "alternative": "Undersøk hva som faktisk kan læres.",
       "variants": [
-        "få seg en lærepenge"
+        "få seg en lærepenge",
+        "få en lærepenge",
+        "fikk seg en lærepenge"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lærepenge",
+          "url": "https://naob.no/ordbok/l%C3%A6repenge",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB viser til Ibsens De unges forbund (1874-utgave) og eksakt bøyd form hos Alf R. Jacobsen, Banesår (2003)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12667,15 +12766,26 @@
       "expression": "Å stå på skuldrene til kjemper",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Bygge videre på tidligere kunnskap.",
-      "critical_analysis": "Tidligere arbeid kan også inneholde feil.",
+      "meaning": "Bygge videre på tidligere menneskers arbeid og kunnskap.",
+      "critical_analysis": "Metaforen synliggjør at kunnskap er kumulativ, men kan også rette all oppmerksomhet mot berømte enkeltpersoner. Anerkjenn samarbeid, infrastruktur og oversette bidrag.",
       "cultural_hypothesis": "Vi ser kunnskapsutvikling som kollektiv og historisk.",
       "alternative": "Anerkjenn og etterprøv tidligere bidrag.",
       "variants": [
-        "stå på skuldrene til kjemper"
+        "stå på skuldrene til kjemper",
+        "stå på kjempers skuldre",
+        "stå på gigantens skuldre"
       ],
-      "origin": null,
-      "sources": [],
+      "origin": "Newton brukte den engelske metaforen i et brev til Robert Hooke i 1676; Oxford-kilden omtaler en eldre tradisjon. Første norske bruk ikke fastslått.",
+      "sources": [
+        {
+          "title": "The Newton Project – Standing on the Sholders of Giants",
+          "url": "https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Oxford-utgaven gjengir formuleringen i Newtons brev fra 1676 og diskuterer en eldre billedtradisjon. Dokumenterer engelsk historisk bakgrunn, ikke norsk førstebelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12683,16 +12793,27 @@
       "expression": "Å finne opp hjulet på nytt",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Gjenta arbeid som allerede er utført.",
-      "critical_analysis": "Gjentakelse kan gi læring, kontroll eller lokal tilpasning.",
+      "meaning": "Gjenta utviklingsarbeid når en relevant løsning allerede finnes.",
+      "critical_analysis": "Gjenbruk kan spare tid, men en eksisterende løsning kan ha feil, uegnede rammer eller avhengigheter. Vurder tilpasningskostnad, sikkerhet og levetid før nyutvikling avvises.",
       "cultural_hypothesis": "Vi verdsetter gjenbruk av kunnskap.",
       "alternative": "Undersøk eksisterende løsninger og begrunn nyutvikling.",
       "variants": [
         "finne opp hjulet på nytt",
-        "finne opp hjulet på ny"
+        "finne opp hjulet på ny",
+        "finner opp hjulet på nytt",
+        "finne opp hjulet igjen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB dokumenterer uttrykket i både teknologisk og politisk sammenheng."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12716,13 +12837,24 @@
       "expression": "Den som kan, gjør; den som ikke kan, underviser",
       "category": "ordtak",
       "assessment": "misvisende",
-      "meaning": "Undervisning fremstilles som alternativ til mestring.",
-      "critical_analysis": "Undervisning krever egne ferdigheter; lærere kan også være gode utøvere.",
+      "meaning": "Satirisk påstand om at undervisning er et alternativ for dem som ikke mestrer praktisk utførelse.",
+      "critical_analysis": "Undervisning krever egne faglige og pedagogiske ferdigheter. En satirisk aforisme er ikke empirisk dokumentasjon for en generell motsetning mellom utøvelse og undervisning.",
       "cultural_hypothesis": "Vi kan rangere utøvelse over formidling.",
       "alternative": "Vurder praktisk og pedagogisk kompetanse separat.",
-      "variants": [],
-      "origin": null,
-      "sources": [],
+      "variants": [
+        "de som kan, gjør; de som ikke kan, underviser"
+      ],
+      "origin": "Engelsk formulering dokumentert hos George Bernard Shaw i Maxims for Revolutionists, tilknyttet Man and Superman (1903). Norsk innlånsdato ukjent.",
+      "sources": [
+        {
+          "title": "George Bernard Shaw – Maxims for Revolutionists",
+          "url": "https://www.gutenberg.org/cache/epub/26107/pg26107.html",
+          "supports": "historical_context, comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "Primærteksten dokumenterer den engelske formuleringen under Education; norsk formulering er en oversettelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12826,15 +12958,26 @@
       "expression": "Å vite hvor skoen trykker",
       "category": "metafor",
       "assessment": "metaforisk",
-      "meaning": "Kjenne problemet gjennom erfaring.",
-      "critical_analysis": "Egen erfaring dekker ikke nødvendigvis alle årsaker.",
+      "meaning": "Kjenne hvor et problem eller en belastning ligger.",
+      "critical_analysis": "Erfaringskunnskap er viktig, men en enkelt erfaring er ikke nødvendigvis representativ. Kombiner berørtes beskrivelser med systematisk undersøkelse og faglig kunnskap.",
       "cultural_hypothesis": "Vi gir praktisk nærhet særskilt autoritet.",
       "alternative": "Sammenhold erfaring med andre perspektiver.",
       "variants": [
-        "vite hvor skoen trykker"
+        "vite hvor skoen trykker",
+        "kjenne hvor skoen trykker",
+        "vite hvor skoen klemmer"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sko",
+          "url": "https://naob.no/ordbok/skoen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer uttrykket og beslektet ordtak. Ronald Fangen (1929), Sigurd Hoel (1952) og Ibsens Peer Gynt (1874-utgave)."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12901,15 +13044,26 @@
       "expression": "Å kunne noe på rams",
       "category": "munnhell",
       "assessment": "metaforisk",
-      "meaning": "Kunne gjengi en rekke opplysninger raskt.",
-      "critical_analysis": "Flytende gjengivelse er ikke nødvendigvis forståelse.",
+      "meaning": "Kunne gjengi en rekke opplysninger uten å støtte seg på en tekst.",
+      "critical_analysis": "Utenatlæring kan være nyttig, men gjengivelse er ikke det samme som forståelse. Undersøk om kunnskapen også kan forklares, anvendes og vurderes kritisk.",
       "cultural_hypothesis": "Vi forbinder verbal flyt med mestring.",
       "alternative": "Prøv forklaring og bruk av kunnskapen.",
       "variants": [
-        "kunne noe på rams"
+        "kunne noe på rams",
+        "lære noe på rams",
+        "kunne på rams"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rams",
+          "url": "https://naob.no/ordbok/rams_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-06",
+          "evidence_note": "NAOB registrerer på rams om å kunne ramse opp utenat, med belegg i Aftenposten 16.05.2002."
+        }
+      ],
       "status": "utkast"
     },
     {
