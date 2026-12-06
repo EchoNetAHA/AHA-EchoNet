@@ -1,0 +1,54 @@
+name: AHA synthetic vault database rehearsal
+on:
+  push:
+    branches: [design/aha-privacy-core-db-rehearsal]
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: synthetic-local-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create disposable Supabase-compatible role and claim shims
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          CREATE SCHEMA auth;
+          CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER AS $$
+            SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb
+          $$;
+          CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE SECURITY INVOKER AS $$
+            SELECT nullif(auth.jwt()->>'sub','')::uuid
+          $$;
+          GRANT USAGE ON SCHEMA auth TO authenticated, anon, service_role;
+          GRANT EXECUTE ON FUNCTION auth.jwt(), auth.uid() TO authenticated, anon, service_role;
+          SQL
+      - name: Verify rollback-only SQL assertions
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/fixtures/aha-private-vault-storage-rehearsal.sql
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF to_regnamespace('aha_vault_rehearsal') IS NOT NULL THEN
+              RAISE EXCEPTION 'rehearsal schema was not rolled back';
+            END IF;
+          END $$;
+          SELECT 'PASS: SQL assertions and rollback verified' AS result;
+          SQL
