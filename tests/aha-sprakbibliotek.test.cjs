@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,115);
+assert.equal(api.stats(entries).checked,136);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,10);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,22);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,103);
+assert.equal(data.meaning_groups.length,27);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,124);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -61,7 +61,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,83);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,104);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -79,7 +79,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,115);
+assert.equal(api.stats(entries).checked,136);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -93,8 +93,8 @@ assert.ok(byWord("aforisme").sources[0].url.endsWith("/aforismer"));
 assert.ok(api.search(entries,{domain:"språk_og_litteratur",query:"metonymi",status:"kildekontrollert"}).some(e=>e.id===byWord("metonymi").id));
 
 // V8: filosofiske begreper
-assert.equal(data.meaning_groups.slice(17).length,5);
-assert.equal(data.meaning_groups.slice(17).flatMap(g=>g.members).length,17);
+assert.equal(data.meaning_groups.slice(17,22).length,5);
+assert.equal(data.meaning_groups.slice(17,22).flatMap(g=>g.members).length,17);
 assert.equal(byWord("ontologi").status,"kildekontrollert");assert.ok(byWord("ontologi").lexical.word_classes.includes("substantiv"));
 assert.equal(byWord("ontologisk").status,"kildekontrollert");assert.ok(byWord("ontologisk").lexical.word_classes.includes("adjektiv"));
 assert.equal(byWord("kartesiansk").status,"kildekontrollert");assert.ok(byWord("kartesiansk").lexical.word_classes.includes("adjektiv"));
@@ -117,4 +117,37 @@ assert.equal(api.meaningGroups(data,byWord("antropomorfisme").id)[0].id,"selv_og
 assert.equal(api.meaningGroups(data,byWord("sofisme").id)[0].id,"argumentets_holdbarhet");
 assert.equal(api.meaningGroups(data,byWord("polemikk").id).length,2);
 assert.ok(api.search(entries,{domain:"filosofi_og_psykologi",wordClass:"adjektiv",query:"transcendent",status:"kildekontrollert"}).some(e=>e.id===byWord("transcendent").id));
-assert.ok(data.meaning_groups.slice(17).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(17,22).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V9: karakteristikker og brukstoner
+assert.equal(data.meaning_groups.slice(22).length,5);
+assert.equal(data.meaning_groups.slice(22).flatMap(g=>g.members).length,21);
+assert.equal(byWord("grinebiter").status,"kildekontrollert");assert.ok(byWord("grinebiter").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("surpomp").status,"kildekontrollert");assert.ok(byWord("surpomp").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("surmule").status,"kildekontrollert");assert.ok(byWord("surmule").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("sutrekopp").status,"kildekontrollert");assert.ok(byWord("sutrekopp").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("hissigpropp").status,"kildekontrollert");assert.ok(byWord("hissigpropp").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("stabeis").status,"kildekontrollert");assert.ok(byWord("stabeis").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("vriompeis").status,"kildekontrollert");assert.ok(byWord("vriompeis").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("bråkebøtte").status,"kildekontrollert");assert.ok(byWord("bråkebøtte").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("grobian").status,"kildekontrollert");assert.ok(byWord("grobian").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("tølper").status,"kildekontrollert");assert.ok(byWord("tølper").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("lømmel").status,"kildekontrollert");assert.ok(byWord("lømmel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("lathans").status,"kildekontrollert");assert.ok(byWord("lathans").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("dovenpels").status,"kildekontrollert");assert.ok(byWord("dovenpels").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("latsabb").status,"kildekontrollert");assert.ok(byWord("latsabb").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("somlepave").status,"kildekontrollert");assert.ok(byWord("somlepave").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kjeltring").status,"kildekontrollert");assert.ok(byWord("kjeltring").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("skurk").status,"kildekontrollert");assert.ok(byWord("skurk").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("slyngel").status,"kildekontrollert");assert.ok(byWord("slyngel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("løgnhals").status,"kildekontrollert");assert.ok(byWord("løgnhals").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("bløffmaker").status,"kildekontrollert");assert.ok(byWord("bløffmaker").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("lurifaks").status,"kildekontrollert");assert.ok(byWord("lurifaks").lexical.word_classes.includes("substantiv"));
+assert.equal(api.meaningGroups(data,byWord("grinebiter").id)[0].id,"grettenhet");
+assert.equal(api.meaningGroups(data,byWord("hissigpropp").id)[0].id,"motstand_og_brak");
+assert.equal(api.meaningGroups(data,byWord("grobian").id)[0].id,"uoppdragenhet");
+assert.equal(api.meaningGroups(data,byWord("lathans").id)[0].id,"latskap_og_somling");
+assert.equal(api.meaningGroups(data,byWord("kjeltring").id)[0].id,"svik_og_skoyerstreker");
+assert.ok(byWord("surmule").sources[0].url.endsWith("/surmule_1"));
+assert.equal(data.meaning_groups.find(g=>g.id==="latskap_og_somling").members.find(m=>m.entry_id===byWord("somlepave").id).relation_to_anchor,"nyanse");
+assert.ok(data.meaning_groups.slice(22).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
