@@ -1,0 +1,25 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const read = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+const html = read("profile-democracy-preview.html");
+const js = read("js/ahaProfileDemocracyPreview.js");
+
+assert.match(html, /connect-src 'none'/);
+assert.match(html, /form-action 'none'/);
+assert.match(html, /default-src 'none'/);
+assert.match(html, /no-referrer/);
+assert.match(html, /noindex, nofollow/);
+assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1]), ["js/ahaProfileDemocracyPreview.js"]);
+assert.doesNotMatch(html, /<(?:form|input|textarea|iframe|img)\b/i);
+assert.doesNotMatch(js, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|cookie|supabase|caches)\b/i);
+assert.match(js,/subtle\.encrypt/);
+assert.match(js,/subtle\.decrypt/);
+assert.match(js,/subtle\.wrapKey/);
+assert.match(js,/subtle\.unwrapKey/);
+assert.match(html,/id="public-result">Resultat ikke publisert/);
+assert.doesNotMatch(js,/public-result/);
+assert.match(js,/key=null;choices=null/);
+assert.match(js,/visibilitychange/);
+console.log("Mitt AHA synthetic profile: static isolation checks passed; interaction checks in Playwright.");
