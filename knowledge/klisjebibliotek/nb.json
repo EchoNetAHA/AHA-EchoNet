@@ -99,12 +99,21 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Et kompromiss er nærmest sannheten.",
-      "critical_analysis": "Ett standpunkt kan være helt riktig og det andre feil.",
+      "critical_analysis": "Et kompromiss kan være en god politisk løsning, men sannhetsgehalten i en faktapåstand bestemmes ikke av avstanden mellom standpunkter. Vurder dokumentasjonen uavhengig av hvem som fremsetter den.",
       "cultural_hypothesis": "Vi ønsker konfliktløsning.",
       "alternative": "Vurder bevisene uavhengig av standpunktene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Journalister i propagandaens tid (22. mars 2015)",
+          "url": "https://www.aftenposten.no/meninger/i/zjxr/journalister-i-propagandaens-tid",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett uttrykk i avsnittet Balanse for enhver pris? Forfatteren kritiserer antakelsen i diskusjonen om journalistisk kildekritikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -193,12 +202,21 @@
       "category": "historie",
       "assessment": "metaforisk",
       "meaning": "Historiske mønstre vender tilbake.",
-      "critical_analysis": "Omstendigheter og aktører kan være forskjellige.",
+      "critical_analysis": "Historiske paralleller kan gjøre risiko synlig, men likhet mellom to hendelser er ikke bevis for at de vil få samme utfall. Sammenlign mekanismer, kontekst og forskjeller.",
       "cultural_hypothesis": "Vi søker mønstre i fortiden.",
       "alternative": "Liknende mekanismer kan opptre i ulike historiske situasjoner.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – historien gjentar seg",
+          "url": "https://snl.no/historien_gjentar_seg",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Artikkelen, oppdatert 26. november 2024, forklarer uttrykket og viser til en beslektet tanke hos Thukydid, Historia 1,22,4. Ikke belegg for første norske formulering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -442,12 +460,21 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "En sak kan ses fra flere perspektiver.",
-      "critical_analysis": "Det kan finnes flere enn to perspektiver, og de er ikke nødvendigvis like godt begrunnet.",
+      "critical_analysis": "Flere perspektiver kan være relevante, men antallet er ikke nødvendigvis to. Perspektiver kan også ha ulik dokumentasjonsstyrke; retten til å bli hørt er ikke det samme som rett i saken.",
       "cultural_hypothesis": "Vi ønsker balanse.",
       "alternative": "Undersøk relevante perspektiver og dokumentasjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Groruddalen – Artikkelen som «trigget» GranittRock",
+          "url": "https://groruddalen.no/kultur/artikkelen-som-trigget-granittrock-2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i tilgjengelig søketekst fra intervju/artikkel om GranittRock. Ikke en opphavskilde."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2220,12 +2247,21 @@
       "category": "politikk",
       "assessment": "misvisende",
       "meaning": "En valgt løsning fremstilles som uunngåelig.",
-      "critical_analysis": "At alternativer har kostnader betyr ikke at de ikke finnes.",
+      "critical_analysis": "Påstanden kan være begrunnet dersom konkrete alternativer er undersøkt og forkastet. Den blir et diskusjonsstoppende grep når mulige alternativer avvises uten å vise kravene de må oppfylle.",
       "cultural_hypothesis": "Vi søker sikkerhet i vanskelige valg.",
       "alternative": "Vis alternativene og begrunn hvorfor ett foretrekkes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "FriFagbevegelse – Det finnes ikke noe alternativ til EØS-avtalen for Norge, mener LO",
+          "url": "https://www.frifagbevegelse.no/nyheter/det-finnes-ikke-noe-alternativ-til-eos-avtalen-for-norge-mener-lo/246780",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Hoveduttrykket står ordrett som innledning til overskriften. Artikkelen gjengir også en variant med et alternativ, og LOs sammenligning av handelsordninger. Kilden dokumenterer språkbruk, ikke at alternativer faktisk mangler."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2545,12 +2581,29 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Alle må velge mellom to motstående leirer.",
-      "critical_analysis": "Nøytralitet, delvis enighet og andre standpunkter kan finnes.",
+      "critical_analysis": "Et falskt dilemma reduserer flere mulige posisjoner til lojalitet eller fiendskap. Nøytralitet, delvis enighet og uavhengig kritikk kan være legitime alternativer.",
       "cultural_hypothesis": "Vi søker lojalitet under konflikt.",
       "alternative": "Beskriv hva man er enig og uenig i.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Den norske legeforening – Muligheter i katastrofens skygge (2005)",
+          "url": "https://tidsskriftet.no/2005/03/gjesteskribent/muligheter-i-katastrofens-skygge",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i gjesteskribentens drøfting av humanitært hjelpearbeid etter invasjonen av Irak, og den nøytrale tredjepartens stilling."
+        },
+        {
+          "title": "Utdanningsnytt – Reagerer på lærer-annonse",
+          "url": "https://www.utdanningsnytt.no/geir-rosvoll-laererrekruttering/reagerer-pa-laerer-annonse-kjenner-meg-ikke-igjen/474214",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i tilgjengelig søketekst, kritisert som forenklet merkelapp i skoledebatten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2559,12 +2612,29 @@
       "category": "munnhell",
       "assessment": "misvisende",
       "meaning": "Et fremtidig utfall fremstilles som sikkert.",
-      "critical_analysis": "Utfallet kan avhenge av hendelser som ikke er garantert.",
+      "critical_analysis": "Uttrykket formidler sikkerhet om at noe vil skje, men uten å angi når. Skill mellom sannsynlighet, en dokumentert årsaksmekanisme og retorisk overbevisning.",
       "cultural_hypothesis": "Vi omgjør forventning til visshet.",
       "alternative": "Angi sannsynlighet, vilkår og usikkerhet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Cambridge Dictionary – matter, engelsk-norsk",
+          "url": "https://dictionary.cambridge.org/no/ordbok/engelsk-norsk/matter",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordbokseksempel med ordrett hoveduttrykk etterfulgt av en før-setning, som oversettelse av a matter of time."
+        },
+        {
+          "title": "Bergens Tidende – 18-åring pågrepet etter ungdomsvold i sentrum (10. september 2025)",
+          "url": "https://www.bt.no/i/73Wjxv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i gjengivelse av politiets tidligere uttalelse om identifisering. Dokumenterer konkret bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4600,12 +4670,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "En feil innrømmes uten at aktøren navngis.",
-      "critical_analysis": "Passiv form kan være relevant når ansvar er ukjent, men kan også skjule ansvarlig handling.",
+      "critical_analysis": "Passivformen kan skjule hvem som handlet, selv om den også kan være naturlig når ansvar ennå ikke er avklart. En beklagelse bør følges av ansvar, årsaksforklaring og tiltak når dette er kjent.",
       "cultural_hypothesis": "Vi kan redusere konflikt ved å utelate aktøren.",
       "alternative": "Angi hvem som gjorde hva, eller si at ansvaret ennå er ukjent.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VårtOslo – «Anna» nektet jobb ved kommunalt sykehjem i Oslo fordi hun er mørk i huden",
+          "url": "https://www.vartoslo.no/arnsten-linstad-fagforbundet-grnerlokka/anna-nektet-jobb-ved-kommunalt-sykehjem-i-oslo-fordi-hun-er-mork-i-huden/192360",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Tilgjengelig søketekst viser ordrett formulering i mellomtittel med påfølgende beklagelse. Kilden dokumenterer språkbruk i en konkret sak."
+        },
+        {
+          "title": "Dagsavisen – Granskning: En rekke feil ble begått i Tolga-saken",
+          "url": "https://www.dagsavisen.no/nyheter/granskning-en-rekke-feil-ble-begatt-i-tolga-saken/6086227",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Hoveduttrykket inngår i en lengre overskrift om granskning. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4905,12 +4992,21 @@
       "category": "argumentasjon",
       "assessment": "upresist",
       "meaning": "Et argument avvises som svært urimelig.",
-      "critical_analysis": "Verdidommen viser ikke hvor argumentet svikter.",
+      "critical_analysis": "Uttrykket kan oppsummere en velbegrunnet innvending, men er ikke en begrunnelse i seg selv. Konkretiser hvilke premisser, konsekvenser eller fakta som gjør løsningen dårlig.",
       "cultural_hypothesis": "Vi kan signalisere at en mening faller utenfor akseptable grenser.",
       "alternative": "Identifiser den konkrete logiske eller faktiske feilen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi.no – Ekspert ut mot Datatilsynet: Det blir for dumt",
+          "url": "https://www.digi.no/sikkerhet/ekspert-ut-mot-datatilsynet-det-blir-for-dumt/2834341",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i overskrift og sitat i tilgjengelig søketekst, med begrunnelse knyttet til e-postsikkerhet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5106,12 +5202,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "En negativ følge fremstilles som nødvendig kostnad.",
-      "critical_analysis": "Nødvendighet, alternativer og fordeling av byrden krever begrunnelse.",
+      "critical_analysis": "Et tiltak kan ha nødvendige kostnader, men uttrykket kan tilsløre hvem som får fordelene og hvem som bærer byrdene. Vurder alternativer, fordelingsvirkninger og om kostnaden kan reduseres.",
       "cultural_hypothesis": "Vi kan akseptere skade gjennom forestillinger om uunngåelige avveininger.",
       "alternative": "Vis hvorfor kostnaden er nødvendig, hvem som bærer den og hvilke alternativer som finnes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk Presseforbund – Pressefrihetens dag",
+          "url": "https://www.presse.no/aktuelt/pressefrihetens-dag",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med prisen vi må betale som subjekt, i tale om ytringsfrihet og krenkelse. Ikke ordrett hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
