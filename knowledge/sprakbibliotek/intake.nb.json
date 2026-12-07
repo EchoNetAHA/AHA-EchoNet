@@ -162,20 +162,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Soltørket leire brukt som byggemateriale.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/adobe",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via spansk adobe fra arabisk, med betydning teglstein.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/adobe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -527,20 +545,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et avskjermet sovested med seng inne i et større rom, gjerne uten eget vindu.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/alkove",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra arabisk; den opprinnelige betydningen var et hvelvet rom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/alkove",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1199,10 +1235,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Utstyr til vann-, sanitær- og elektriske anlegg, blant annet kraner og belysningsutstyr.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/armatur",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1212,9 +1256,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin armatura, med betydning utrustning eller bevæpning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/armatur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1453,10 +1505,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Overdekning av stoff eller andre materialer, blant annet over seng, alter, trone eller inngang; også et frittstående beskyttelsestak.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/baldakin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1466,9 +1526,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via italiensk baldacchino, opprinnelig et kostbart silkestoff fra Bagdad (italiensk Baldacco); stoffnavnet ble senere brukt om tronhimmelen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/baldakin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1538,10 +1606,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rekkverk bygd opp av små søyler, ofte i stein.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/balustrade",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1551,9 +1627,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk balustrade, av balustre, liten søyle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/balustrade",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -2731,18 +2815,28 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Åpen plass innenfor en borg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/borgg%C3%A5rd",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -5645,20 +5739,38 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lav mellometasje mellom første etasje og etasjen over.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/entresol",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk entre (mellom) og sol (grunn).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/entresol",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9273,10 +9385,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Endevegg på hus med saltak; kan også sikte til den trekantede øvre delen av veggen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gavl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9286,9 +9406,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gafl.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gavl",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9373,20 +9501,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et staselig innredet værelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gemakk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk gemakk eller gemake, med betydning knyttet til ro og komfort.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gemakk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9444,10 +9590,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fremspringende list eller kant øverst langs ytterveggen på en bygning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gesims",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9457,9 +9611,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Gesims.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gesims",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9757,18 +9919,28 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Virksomhet som tilbyr reisende mat og losji; særlig historisk også huset der virksomheten drives.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gjestgiveri",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13997,10 +14169,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Åpent ildsted ved en vegg eller i en nisje; peislignende ovn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kamin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -14010,9 +14190,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Kamin fra gresk kaminos, ovn, avledet av kamara, hvelving.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kamin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -14094,20 +14282,38 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Eldre type polstret sofa med rygg og armlener, utformet som flere sammenhengende stoler.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kanap%C3%A9",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk canapé, via latin conopeum fra gresk konopeion, opprinnelig seng med myggnett.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kanap%C3%A9",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -15302,10 +15508,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rekke av søyler i et arkitektonisk anlegg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kolonnade",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -15315,9 +15529,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk colonnade, av colonne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kolonnade",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -19453,10 +19675,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Linjen øverst på taket der de skrå takflatene møtes.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/39841",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -19466,9 +19696,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mǿnir, beslektet med mǿna.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/39841",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -21357,10 +21595,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Indre gårdsrom i et spansk bolighus, gjerne med planter og flislagt gulv.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/patio",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21370,9 +21616,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra spansk patio, muligens beslektet med latin patere, å være åpen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/patio",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -21668,10 +21922,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Åpen gangkonstruksjon av stolper eller søyler med et gitterpreget tak, ofte med klatreplanter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pergola",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21681,9 +21943,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via italiensk pergola fra latin pergula, om fremspring eller utbygning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/pergola",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -21695,10 +21965,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Søylegang som går rundt et indre rom eller gårdsrom i en bygning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/peristyl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21708,9 +21986,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via latin peristylum fra gresk peristylon, med ledd for omkring og søyle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/peristyl",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -23809,18 +24095,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sjalusi som kan rulles opp og ned.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/rullesjalusi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -24460,21 +24756,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Plater beregnet på å kle tak eller vegger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/shingel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "hverdagsliv",
-          "klaer"
+          "klaer",
+          "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk shingle; eldre opphav er usikkert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/shingel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24672,20 +24987,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skjerm av ribber ved et vindu, eller en skjerm som kan dekke til et romområde, skap eller skriveflate.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjalusi_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk jalousie fra italiensk gelosia; navnet knyttes til muligheten for å se ut uten selv å bli sett.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sjalusi_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24697,18 +25030,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skrivepult med sjalusi som kan dekke skriveflaten.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjalusipult",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28296,10 +28639,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Overdekket gang med søyler som bærer overdekningen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/s%C3%B8ylegang",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -28309,7 +28660,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29413,10 +29764,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rom i en bygning som inneholder trappene; også et tilbygg med samme funksjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/trappehus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -29426,7 +29785,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -32089,10 +32448,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bord montert på høykant langs takets ytterkant over gavlen.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/68458",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -32102,7 +32469,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -36418,6 +36785,226 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Lydinntrykk, ikke sjanger.",
           "example": "En kakofoni av instrumenter fylte øvingsrommet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "rom_og_bygning_v19",
+      "title": "Rom, etasjer og bygningers funksjon",
+      "summary": "Alkove er et mindre soveavlukke, gemakk et værelse, entresol en etasje og trappehus et rom eller tilbygg for trapper. Gjestgiveri viser til en virksomhet eller et hus for reisende.",
+      "anchor_id": "sp-00019",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00019",
+          "relation_to_anchor": "anker",
+          "nuance": "Soveavlukket.",
+          "example": "Sengen sto i en alkove bak et forheng.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01146",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Etasje, ikke et enkelt rom.",
+          "example": "Biblioteket hadde arbeidsplasser i entresolen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00311",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Rom med påkostet innredning.",
+          "example": "Gjestene ventet i slottets gemakker.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00984",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Vertikal forbindelse mellom etasjer.",
+          "example": "Lyset falt inn i trappehuset fra et høyt vindu.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01142",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Bygningens bruk, ikke romformen.",
+          "example": "De tok inn på et gammelt gjestgiveri ved landeveien.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "gard_og_soyle_v19",
+      "title": "Gårdsrom, søyler og åpne konstruksjoner",
+      "summary": "Borggård og patio er gårdsrom i ulike bygningstradisjoner. Peristyl omslutter et indre rom, kolonnade betegner en rekke søyler, søylegang en overdekket gang, pergola en åpen konstruksjon og balustrade et rekkverk.",
+      "anchor_id": "sp-00710",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00710",
+          "relation_to_anchor": "anker",
+          "nuance": "Gårdsrommets boligtradisjon.",
+          "example": "Familien spiste frokost i patioen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01141",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Borgens gårdsrom.",
+          "example": "Besøkende samlet seg i borggården.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00721",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Søylenes omsluttende plassering.",
+          "example": "Rundt gårdsrommet lå et peristyl.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00514",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Søylenes rekke.",
+          "example": "Kolonnaden dannet en rytme langs fasaden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00945",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gangen og dens bærende søyler.",
+          "example": "De gikk i ly under søylegangen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00720",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lett, åpen overdekning.",
+          "example": "Vinrankene vokste opp langs pergolaen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00049",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avgrensende rekkverk fremfor bærende søylegang.",
+          "example": "Balustraden omkranset terrassen.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "tak_og_byggemateriale_v19",
+      "title": "Tak, fasade og byggematerialer",
+      "summary": "Gavl, møne, gesims og vindski beskriver ulike bygningsdeler; shingel er en kledning og adobe et byggemateriale. De kan ikke brukes om hverandre.",
+      "anchor_id": "sp-00307",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00307",
+          "relation_to_anchor": "anker",
+          "nuance": "Bygningens endevegg.",
+          "example": "Et rundt vindu var plassert øverst i gavlen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00647",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Takets øverste kant.",
+          "example": "Snøen lå som en smal stripe langs mønet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00314",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Horisontalt fremspring ved veggens topp.",
+          "example": "En profilert gesims avsluttet murfasaden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01075",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avslutning langs gavlens takkant.",
+          "example": "Vindskiene var malt grønne.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00815",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kledningsmateriale.",
+          "example": "De la shingel på det lille uthuset.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00006",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Materialet i veggen fremfor en bestemt bygningsdel.",
+          "example": "De tykke veggene var bygd av adobe.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "interior_v19",
+      "title": "Interiør, ildsted og overdekning",
+      "summary": "Kamin er et ildsted, armatur teknisk utstyr, baldakin en overdekning og kanapé et møbel. Gruppen sammenligner funksjoner i innredningen.",
+      "anchor_id": "sp-00046",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00046",
+          "relation_to_anchor": "anker",
+          "nuance": "Overdekningen, ofte dekorativ.",
+          "example": "En utskåret baldakin hvilte over inngangen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00039",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Teknisk utrustning, ikke møbler.",
+          "example": "De valgte et enkelt armatur til håndvasken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00474",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ildstedet.",
+          "example": "Ved kaminen sto en stol med høy rygg.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01148",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sitteinnredning.",
+          "example": "I salongen sto en kanapé med utskårne ben.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "skjerm_og_sjalusi_v19",
+      "title": "Skjerming, vinduer og møbler",
+      "summary": "Sjalusi viser her til en fysisk skjerm, rullesjalusi til en skjerm som kan rulles opp, og sjalusipult til et møbel med slik tildekking. Følelsesbetydningen av sjalusi er en annen homonymartikkel.",
+      "anchor_id": "sp-00822",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00822",
+          "relation_to_anchor": "anker",
+          "nuance": "Fysisk skjerming, ikke følelsen sjalusi.",
+          "example": "Sjalusien slapp inn smale striper av dagslys.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00792",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skjermens bevegelsesmekanisme.",
+          "example": "Butikken senket rullesjalusien ved stengetid.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00823",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Møbel med skjerming.",
+          "example": "Hun trakk sjalusien ned over papirene på sjalusipulten.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
