@@ -571,6 +571,90 @@ body.aha-route-chat .aha-chat-header-simplified { grid-template-columns: minmax(
   display: block;
 }
 
+/* Dark Contrast V4: the existing product menu becomes a graphic directory.
+   Text stays on black; color is concentrated inside decorative icon tiles.
+   Fysen entry and authorization pages retain their existing presentation. */
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-panel {
+  background: #080808;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group {
+  background: #080808;
+  border: 0;
+  border-top: 3px solid var(--menu-accent, #f4c84a);
+  border-radius: 0;
+  padding: 12px 0 8px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="work"] {
+  --menu-accent: #f4c84a;
+  --menu-icon-bg: #4b3917;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="organize"] {
+  --menu-accent: #74adff;
+  --menu-icon-bg: #203e60;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="create"] {
+  --menu-accent: #ff987d;
+  --menu-icon-bg: #59332c;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="control"] {
+  --menu-accent: #58d9c7;
+  --menu-icon-bg: #1b4942;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group h3 {
+  color: var(--menu-accent, #f4c84a);
+  font-size: 1.05rem;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group-items {
+  gap: 5px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item {
+  min-height: 60px;
+  gap: 11px;
+  padding: 5px 4px;
+  background: #080808;
+  border-radius: 8px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item:hover,
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item.is-active {
+  border-color: var(--menu-accent, #f4c84a);
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item:focus-visible {
+  outline: 2px solid var(--menu-accent, #f4c84a);
+  outline-offset: 1px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--menu-icon-bg, #4b3917);
+  color: var(--menu-accent, #f4c84a);
+  opacity: 1;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon .aha-module-icon-svg {
+  width: 26px;
+  height: 26px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-copy strong {
+  color: #f8fbff;
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-copy small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 400px) {
+  body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-panel { padding-inline: 14px; }
+  body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /* Shared chrome and headings. Page actions remain separate from navigation. */
 .aha-global-nav {
   background: var(--gnav-bg);
@@ -718,6 +802,185 @@ body.aha-product-shell :is(.aha-feed-page, .aha-insta-page) {
 }
 .aha-lists-layout #lists-create {
   scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
+}
+
+/* Dark Contrast V1 — three personal workspaces only.
+   Black reading surfaces; color belongs to navigation and controls. */
+body.aha-product-shell .aha-feed-page { --workspace-color: #58d9c7; }
+body.aha-product-shell .aha-insta-page { --workspace-color: #aa91f7; }
+body.aha-product-shell .aha-lists-layout { --workspace-color: #74adff; }
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) {
+  --workspace-action: #f2f0ec;
+  background: #080808;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-heading {
+  background: #080808;
+  border-bottom: 3px solid var(--workspace-color);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) :is(.aha-workspace-kicker, .aha-social-kicker) {
+  color: var(--workspace-color);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch {
+  background: #171717;
+  border-color: #505050;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[aria-current="page"] {
+  background: var(--workspace-color);
+  color: #151515;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[aria-current="page"]:hover {
+  color: #151515;
+}
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose, .aha-feed-page .aha-personal-collection, .aha-feed-page .module-card, .aha-insta-page .insta-profile-shell, .aha-lists-layout .aha-list-find-controls, .aha-lists-layout .aha-list-stat-card) {
+  background: #080808;
+  box-shadow: none;
+  border-color: #363636;
+}
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose button[type="submit"], .aha-insta-page #insta-new-post, .aha-lists-layout .aha-collections-actions > .aha-tile-btn-primary) {
+  background: var(--workspace-action);
+  color: #151515;
+  border-color: var(--workspace-action);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a:focus-visible,
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose button[type="submit"], .aha-insta-page #insta-new-post, .aha-lists-layout .aha-collections-actions > .aha-tile-btn-primary):focus-visible {
+  outline: 2px solid var(--workspace-color);
+  outline-offset: 3px;
+}
+body.aha-product-shell .aha-lists-layout .aha-list-stat-card strong {
+  color: var(--workspace-color);
+}
+
+/* Dark Contrast V2 — typography and spatial rhythm, without changing DOM order. */
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) > .aha-workspace-heading {
+  margin-bottom: clamp(18px, 3vw, 32px);
+  padding-bottom: clamp(14px, 2vw, 22px);
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) :is(.aha-personal-collection > h2, .insta-grid-heading h2, .aha-collections-intro h2) {
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 660;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+body.aha-product-shell .aha-feed-page .aha-feed-layout {
+  gap: clamp(18px, 3vw, 36px);
+}
+body.aha-product-shell .aha-feed-page .aha-personal-collection {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+body.aha-product-shell .aha-feed-page #feed-list .module-card {
+  border: 0;
+  border-bottom: 1px solid #353535;
+  border-radius: 0;
+  padding: 16px 0;
+}
+body.aha-product-shell .aha-insta-page .insta-profile-shell {
+  border: 0;
+  border-bottom: 1px solid #353535;
+  border-radius: 0;
+  padding-inline: 0;
+}
+body.aha-product-shell .aha-insta-page .insta-grid-section {
+  margin-block: clamp(24px, 4vw, 44px);
+}
+body.aha-product-shell .aha-insta-page .insta-grid-heading {
+  margin-bottom: 16px;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-collections-intro {
+  background: #080808;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-find-controls {
+  border-radius: 12px;
+  border-color: #505050;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats > .aha-list-stat-card {
+  min-width: 0;
+  border: 0;
+  border-top: 3px solid var(--workspace-color);
+  border-radius: 0;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats strong {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+body.aha-product-shell main.aha-lists-layout > :is(#lists-create, #concept-lists-create) {
+  background: #080808;
+  box-shadow: none;
+}
+@media (max-width: 380px) {
+  body.aha-product-shell main.aha-lists-layout > .aha-list-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+
+/* Dark Contrast V3 — graphic wayfinding. Icons are decorative; link text stays visible. */
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[href="feed.html"] {
+  --workspace-tab-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v12H9l-5%204z%20M8%208h8%20M8%2012h5%22%2F%3E%3C%2Fsvg%3E");
+  --workspace-tab-color: #58d9c7;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[href="insta.html"] {
+  --workspace-tab-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h4l2-2h4l2%202h4v14H4z%20M15%2013a3%203%200%201%201-6%200%203%203%200%200%201%206%200%22%2F%3E%3C%2Fsvg%3E");
+  --workspace-tab-color: #aa91f7;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[href="lists.html"] {
+  --workspace-tab-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h4v15H4z%20M10%205h4v15h-4z%20M16%205l3-1%204%2015-3%201z%22%2F%3E%3C%2Fsvg%3E");
+  --workspace-tab-color: #74adff;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a::before {
+  content: "";
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--workspace-tab-color, currentColor);
+  -webkit-mask: var(--workspace-tab-icon) center / contain no-repeat;
+  mask: var(--workspace-tab-icon) center / contain no-repeat;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[aria-current="page"]::before {
+  background-color: currentColor;
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) :is(.aha-personal-collection > h2, .insta-grid-heading h2, .aha-collections-intro h2) {
+  border-inline-start: 4px solid var(--workspace-color);
+  padding-inline-start: 12px;
+}
+@media (max-width: 400px) {
+  body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a::before {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+  }
 }
 
 /* The same quiet hierarchy for AHA's reading and writing surfaces.
