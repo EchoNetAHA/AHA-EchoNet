@@ -17,3 +17,5 @@ Ett eksplisitt lagret utkast per nettleserprofil, inkludert kildeutdrag og vurde
 ## Manuell avgrensning av grupper
 
 Under sammenligningen er «Vurder hvem artikkelen dekker» valgfri. Oppgi hvem påstanden gjelder, hvem utdraget faktisk dekker og et unikt, ordrett utsagn fra artikkelen. Merk samme gruppe, snevrere gruppe eller uklart. Et smalere eller uavklart utvalg gir en advarsel, ikke en publiseringsbeslutning. Ingen vurdering sendes til innsiktsmotoren. Endring i kilder, spørsmål, svar eller feltene for utvalget fjerner merkingen, og du må velge på nytt. Felt og status følger det eksisterende lokale utkastet ved eksplisitt lagring.
+
+«Les rundt artikkelsitatet» viser den ordrette teksten nær et entydig sitat, med sitatet markert. Naboavsnitt vises når de finnes, opptil 600 tegn på hver side. Ellipser markerer avkorting. Visningen velger eller godkjenner ikke forbehold og erstatter ikke å lese resten av kilden.

@@ -20,6 +20,23 @@
     variants.every((v) => draft.answers[v].trim()) &&
     sides.every((side) => normalizedAnswer(draft.answers[side]) !== normalizedAnswer(draft.answers.both));
 
+  function quoteContext(source, limit = 600) {
+    const text = lines(source.text);
+    const quote = lines(source.quote);
+    const at = quote ? text.indexOf(quote) : -1;
+    if (at < 0 || at !== text.lastIndexOf(quote)) return null;
+    const finish = at + quote.length;
+    const before = [], after = [];
+    for (const gap of text.matchAll(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/g)) {
+      const end = gap.index + gap[0].length;
+      if (end <= at) before.push(end);
+      if (gap.index >= finish) after.push(gap.index);
+    }
+    const start = Math.max(before.at(-2) ?? 0, at - limit);
+    const end = Math.min(after[1] ?? text.length, finish + limit);
+    return { before: text.slice(start, at), quote, after: text.slice(finish, end), cutStart: start > 0, cutEnd: end < text.length };
+  }
+
   function scopeQuoteMatch(draft) {
     const quote = lines(draft.scope.quote);
     const source = lines(draft.article.text);
@@ -74,7 +91,7 @@
     return "Svarene er forskjellige. Sjekk om forskjellen i konklusjon faktisk trenger begge kildene, ikke bare om ordlyden er ny.";
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { exact, canReviewBoth, check, sanitize, canMarkScope, scopeStatus };
+  if (typeof module !== "undefined" && module.exports) module.exports = { exact, canReviewBoth, check, sanitize, canMarkScope, scopeStatus, quoteContext };
   if (typeof document === "undefined") return;
   const el = (id) => document.getElementById("kw-" + id);
   const create = (name, text) => {
@@ -114,7 +131,33 @@
     box.replaceChildren(...cards);
   }
 
+  let contextText, contextQuote;
+  function renderArticleContext() {
+    const { text, quote } = draft.article;
+    if (contextText === text && contextQuote === quote) return;
+    contextText = text;
+    contextQuote = quote;
+    const context = quoteContext(draft.article);
+    const excerpt = el("article-context");
+    const hint = el("article-context-hint");
+    excerpt.hidden = !context;
+    if (!context) {
+      excerpt.replaceChildren();
+      hint.textContent = quote.trim()
+        ? "Velg et lengre eller mer presist artikkelsitat hvis det ikke finnes ordrett én gang."
+        : "Legg inn et ordrett artikkelsitat under «Notat og artikkel» for å se teksten rundt det her.";
+      return;
+    }
+    excerpt.replaceChildren(
+      (context.cutStart ? "…\n" : "") + context.before,
+      create("mark", context.quote),
+      context.after + (context.cutEnd ? "\n…" : "")
+    );
+    hint.textContent = "Les også før og etter sitatet. Flere forbehold kan stå andre steder i artikkelen.";
+  }
+
   function renderScope() {
+    renderArticleContext();
     const decision = el("scope-decision");
     for (const value of scopeDecisions) decision.querySelector('[value="' + value + '"]').disabled = !canMarkScope(draft, value);
     decision.value = draft.scope.decision;
