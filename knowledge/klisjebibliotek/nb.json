@@ -14420,14 +14420,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En fordel motvirkes av en samtidig belastning.",
-      "critical_analysis": "Nettoeffekten må undersøkes; fordeler og kostnader kan også ramme forskjellige personer.",
+      "critical_analysis": "Metaforen kan avdekke tiltak som motvirker hverandre, men to tiltak kan ha forskjellige formål og berørte grupper. Undersøk samlede virkninger og fordelingskonsekvenser.",
       "cultural_hypothesis": "Vi bruker kroppslige bilder om motstridende fordelingshandlinger.",
       "alternative": "Undersøk samlede konsekvenser og hvem som får eller mister hva.",
       "variants": [
         "gi med den ene hånden og ta med den andre"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hånd",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk registrert i ordbokartikkelen med henvisning til gi. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        },
+        {
+          "title": "Medier24 – Regjeringen gir med den ene hånden og tar med den andre (4. april 2019)",
+          "url": "https://www.m24.no/mediemeldingen-mediepolitikk-mediestottemeldingen/regjeringen-gir-med-den-ene-handen-og-tar-med-den-andre/215199",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett grunnform i åpnet debattinnlegg av Åslaug Sem-Jacobsen om mediestøtte og postomdeling. Dokumenterer politisk bruk, ikke at konsekvenspåstandene er bekreftet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14461,12 +14478,21 @@
       "category": "moral",
       "assessment": "holdbart",
       "meaning": "Den som kan påvirke mange, har et betydelig ansvar for konsekvensene.",
-      "critical_analysis": "Ansvar må likevel avgrenses etter myndighet, kunnskap og handlingsrom.",
+      "critical_analysis": "Makt gir mulighet til å påvirke andre og kan begrunne særskilte plikter. Ansvaret må konkretiseres gjennom mandat, kontroll, konsekvenser og muligheter for å stille makthavere til ansvar.",
       "cultural_hypothesis": "Vi søker en moralsk motvekt til makt.",
       "alternative": "Avklar beslutningsmyndighet, plikter og ansvarlighet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skolesaga – Presseetikk og Vær Varsom-plakaten",
+          "url": "https://www.skolesaga.no/medieinfo-1/medieinfo-1-3-3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i avsnittet om pressens etiske ansvar. Dokumenterer pedagogisk bruk, ikke uttrykkets opphav. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14764,14 +14790,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Bygge en livssituasjon på en vedvarende usannhet.",
-      "critical_analysis": "Selvbedrag, usikkerhet og bevisst villedning må skilles fra hverandre.",
+      "critical_analysis": "Uttrykket kan beskrive et liv bygget på en usann forutsetning, men kan også stemple et menneskes selvforståelse uten belegg. Skill dokumentert bedrag fra usikkerhet og ulike fortolkninger.",
       "cultural_hypothesis": "Vi fremstiller sannhet som fundament for livet.",
       "alternative": "Angi hvilken oppfatning som er feil og hvem som kjenner til det.",
       "variants": [
         "leve på en løgn"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – løgn",
+          "url": "https://naob.no/ordbok/l%C3%B8gn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett infinitivform i Ole Paus, Pauspoeten (2020), s. 168, under betydningen falsk forutsetning eller usannferdig forhold. Beslektet motiv i Ibsens Vildanden (1884), s. 42. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14883,14 +14918,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Erkjenne eller overta ansvar for noe som gikk galt.",
-      "critical_analysis": "En innrømmelse beviser ikke at hele ansvaret ligger hos den som tar det.",
+      "critical_analysis": "Å erkjenne faktisk ansvar kan være konstruktivt. Å ta skyld for forhold man ikke har kontroll over, er noe annet. Skill mellom årsak, ansvar, skyld og vilje til å reparere.",
       "cultural_hypothesis": "Vi kan knytte ansvarserkjennelse til moralsk mot.",
       "alternative": "Avklar hvilket konkret ansvar som er erkjent og hvem andre som bidro.",
       "variants": [
         "ta på seg skylda"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bibelselskapet – Jona 2,1–11",
+          "url": "https://bibel.no/bibelen/bibelstudier/jona-2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i mellomtittel og bøyd form i den moderne bibelstudieteksten. Ikke påstand om at den norske formuleringen finnes i den gamle bibelteksten. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15000,14 +15044,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Forsøke å gå videre fra tidligere hendelser.",
-      "critical_analysis": "Å gå videre innebærer ikke at tidligere skade skal forties eller at rettigheter bortfaller.",
+      "critical_analysis": "Å orientere seg mot framtiden krever ikke at tidligere erfaringer fornektes. Krav om å gå videre kan også skyve til side behovet for oppreisning eller læring.",
       "cultural_hypothesis": "Vi forestiller oss tid som en vei bakover og framover.",
       "alternative": "Skill bearbeiding fra ansvar og behov for dokumentasjon.",
       "variants": [
         "legge fortiden bak seg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – legge",
+          "url": "https://naob.no/ordbok/legge%2Bseg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett grunnform i Tore Rem, Sin egen herre (2009), s. 192, om Bjørneboe. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15073,14 +15126,31 @@
       "category": "moral",
       "assessment": "holdbart",
       "meaning": "Tilgivelse trenger ikke innebære at hendelsen slettes fra minnet.",
-      "critical_analysis": "Tilgivelse, forsoning og gjenopprettet tillit er ulike prosesser.",
+      "critical_analysis": "Tilgivelse, glemsel og forsoning er forskjellige prosesser. Man kan avstå fra hevn og samtidig huske uretten, opprettholde grenser og kreve ansvar. Tilgivelse er ikke en plikt.",
       "cultural_hypothesis": "Vi kan forstå tilgivelse som en endret holdning til fortiden.",
       "alternative": "Skill personlig tilgivelse fra hukommelse, grenser og tillit.",
       "variants": [
         "tilgi er ikke å glemme"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Julie Fosse – Tilgivelse",
+          "url": "https://juliefosse.blogg.no/tilgivelse-2.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett innledningslinje i et gjengitt dikt merket ukjent forfatter. Dokumenterer publisert språkbruk, ikke forfatterskap eller første forekomst. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        },
+        {
+          "title": "Nobels Fredssenter – Er tilgivelse mulig?",
+          "url": "https://www.nobelpeacecenter.org/aktuelt/er-tilgivelse-mulig",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med det samme som i et sitat tilskrevet Desmond Tutu. Kontrollert i åpnet artikkel. Ikke sikkert opphav til hovedformen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15119,12 +15189,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Likebehandling framheves som rettslig ideal.",
-      "critical_analysis": "Et ideal dokumenterer ikke at praksis alltid er lik; relevante faktiske forskjeller kan ha betydning.",
+      "critical_analysis": "Dette er et rettslig prinsipp, ikke bare en klisjé. Retorisk bruk må skilles fra faktisk likebehandling, tilgang til rettshjelp og håndheving av diskrimineringsvernet. Saklig begrunnet forskjellsbehandling er ikke nødvendigvis i strid med likhetsprinsippet.",
       "cultural_hypothesis": "Vi knytter rettferdighet til upartiskhet.",
       "alternative": "Undersøk både like regler og faktisk likebehandling.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – likhet for loven",
+          "url": "https://snl.no/likhet_for_loven",
+          "supports": "meaning, historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett setning innført i Grunnloven § 98 ved grunnlovsreformen 14. mai 2014, ifølge leksikonartikkelen. Dateringen gjelder grunnlovfesting, ikke første bruk. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15188,14 +15267,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Møte en økonomisk konsekvens som sanksjon.",
-      "critical_analysis": "En økonomisk belastning kan ramme ulikt avhengig av ressurser og er ikke alltid proporsjonal.",
+      "critical_analysis": "Økonomiske sanksjoner kan ramme ulikt avhengig av betalingsevne. Skill lovlig og forholdsmessig sanksjon fra urimelig pris eller økonomisk press.",
       "cultural_hypothesis": "Vi beskriver økonomisk tap som kroppslig straff.",
       "alternative": "Vurder sanksjonens formål, størrelse og fordelingsvirkning.",
       "variants": [
         "bli straffet på pungen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – straffe",
+          "url": "https://ordbokene.no/bm/57505",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer den aktive formen straffe noen på pungen, om urimelig høy betaling eller motytelse. Passivformen i hoveduttrykket er en grammatisk variant. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15229,14 +15317,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Gjengjelde en handling med en tilsvarende handling.",
-      "critical_analysis": "Gjengjeldelse kan eskalere skade; lik behandling er ikke automatisk legitim.",
+      "critical_analysis": "Gjengjeldelse fremstilles som balansert oppgjør. En lik handling kan likevel ha ulike konsekvenser avhengig av maktforhold og situasjon. Vurder formål og forholdsmessighet.",
       "cultural_hypothesis": "Vi forbinder rettferdighet med tilbakebetaling.",
       "alternative": "Vurder vern, konsekvens og mulige alternativer til gjengjeldelse.",
       "variants": [
         "slå tilbake med samme mynt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mynt",
+          "url": "https://naob.no/ordbok/mynt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektede uttrykk med betale, svare og gi igjen. Gerd Brantenberg, Eremitt og entertainer (1991), s. 14, og Jostein Gaarder, Sofies verden (1991), gir beslektede bruksbelegg. Ikke ordrett slå tilbake-form. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15296,14 +15393,23 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Korrigere eller irettesette en annen person.",
-      "critical_analysis": "Korrigering kan være legitim, men sosial ydmykelse erstatter ikke begrunnelse.",
+      "critical_analysis": "Uttrykket kan gjøre korrigering til en demonstrasjon av hierarki. Saklig kritikk bør handle om påstanden eller handlingen fremfor å redusere personens status.",
       "cultural_hypothesis": "Vi bruker romlig rangering om normhåndhevelse.",
       "alternative": "Angi konkret hva som er feil og korriger uten unødig ydmykelse.",
       "variants": [
         "sette noen på plass"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – plass",
+          "url": "https://naob.no/ordbok/Platze",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk med betydning irettesettelse eller å demonstrere overlegenhet i idrett. Marie Aubert, Kan jeg bli med deg hjem (2016), s. 108, og Tønsbergs Blad 5. januar 1993, s. 15, gir bøyde varianter. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15312,14 +15418,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Egne handlinger kan motvirke egne mål.",
-      "critical_analysis": "Uttrykket kan individualisere problemer som også har ytre årsaker.",
+      "critical_analysis": "Egne vaner kan bidra til problemer, men uttrykket kan også skjule ytre hindringer og forsterke selvbebreidelse. Undersøk hvilke mønstre som kan endres og hvilke forhold som krever støtte eller strukturelle tiltak.",
       "cultural_hypothesis": "Vi framstiller indre konflikt som kamp.",
       "alternative": "Kartlegg både egne valg og forhold utenfor egen kontroll.",
       "variants": [
         "være sin egen verste fiende"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – egen",
+          "url": "https://naob.no/ordbok/egen_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk med engelsk parallell og bøyd form hos Siri Spillum, Bryt mønstre (2010). Parallellen etablerer ikke historisk opphav. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
