@@ -13,3 +13,6 @@ Kategoriser ordklasse, register, domene og betydningsvarianter; separate felter 
 
 ## Leseflate V1
 Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenker åpner kanonisk ID. Syv betydninger kontrollert. Ordklasse og fagdomener gjenstår.
+
+## Taksonomi V2
+464 oppføringer har fagområde eller ordklasse. Fagområder er redaksjonell sortering, ikke kildebelagte klassifikasjoner. 14 betydninger og 10 etymologier har kilder. 10 oppføringer med direkte kontrollert ordklasse, etymologi og register, der kilden gir slik informasjon. Uklassifiserte ord har tomme lister; ingen automatisk gjetting. Filtrene kombineres. Alle opprinnelige ID-er og ordformer beholdes.
