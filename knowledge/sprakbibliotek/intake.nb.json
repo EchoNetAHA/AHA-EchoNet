@@ -601,18 +601,27 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et annet jeg, for eksempel en oppdiktet skikkelse som deler en persons tanker og følelser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/alter_ego",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "filosofi_og_psykologi",
-          "fremmedspråklige"
+          "fremmedspråklige",
+          "språk_og_litteratur"
         ],
         "word_classes": [
-          "uttrykk"
+          "substantiv"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
@@ -656,10 +665,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uegennyttig hensyn til andre, også som et etisk prinsipp om å ofre egne interesser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/altruisme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -943,14 +960,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å forstå eller fremstille noe ikke-menneskelig ved å gi det egenskaper vi forbinder med mennesker.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/antropomorfisme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -10954,10 +10980,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En selvfølelse eller stolthet som er blitt urimelig stor.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hovmod",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -11247,14 +11281,23 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I gresk mytologi: overmot som utfordrer gudenes grenser for mennesket; i overført bruk: overmot.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hybris",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -12834,16 +12877,26 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som angår Descartes eller hans filosofiske tenkning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kartesiansk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "filosofi_og_psykologi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -12988,14 +13041,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En opplevelse av indre renselse eller følelsesmessig forløsning, blant annet brukt om tragedien og i psykologi.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/katarsis",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -14971,10 +15033,18 @@
         "ordliste_2",
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mystisk kristen retning der mennesket søker forening med Gud gjennom indre stillhet og oppgivelse av egen vilje; også en mystisk holdning preget av passivitet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kvietisme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -16863,10 +16933,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En fiendtlig eller foraktfull innstilling til mennesker generelt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/misantropi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18531,10 +18609,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Filosofisk undersøkelse av hva som finnes, og hva det innebærer at noe eksisterer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ontologi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18558,10 +18644,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjelder væren, eksistens eller ontologi.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ontologisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -20150,10 +20244,25 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I psykologi: en forsvarsmekanisme der en tilskriver andre egne vanskelige følelser eller motiver.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/projeksjon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/projisere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -23559,10 +23668,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et tilsynelatende overbevisende, spissfindig resonnement som ikke holder ved nærmere gransking.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sofisme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -26321,16 +26438,26 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I filosofi og religion: som hører til en virkelighet utenfor det sansene kan erfare.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/transcendent",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "filosofi_og_psykologi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -26346,16 +26473,26 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å overskride grensene for erfaringen, eventuelt mot et oversanselig plan.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/transcendere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "filosofi_og_psykologi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -30776,6 +30913,170 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Tidstilhørighet, ikke ordform.",
           "example": "En elektrisk lykt i en fortelling fra vikingtiden kan være en anakronisme.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "vaeren",
+      "title": "Væren, eksistens og filosofiske grunnbegreper",
+      "summary": "Ontologi undersøker hva det innebærer å eksistere. Ontologisk er adjektivformen; kartesiansk betegner en bestemt filosofisk tradisjon, ikke ontologi generelt.",
+      "anchor_id": "sp-00688",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00688",
+          "relation_to_anchor": "anker",
+          "nuance": "Undersøkelsen av væren.",
+          "example": "Romanen reiser et spørsmål om ontologi: hvilken slags virkelighet har minner?",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00689",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Adjektiv for spørsmål om eksistens.",
+          "example": "Fortellingen åpner for en ontologisk diskusjon om fiktive personer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01160",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En bestemt filosofisk tradisjon.",
+          "example": "Essayet utfordrer et kartesiansk skille mellom kropp og sinn.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "overskridelse",
+      "title": "Overskridelse, mystikk og det transcendente",
+      "summary": "Transcendent beskriver en antatt virkelighet utenfor det sansbare; transcendere betegner en overskridelse. Kvietisme er en historisk religiøs retning, ikke en allmenn betegnelse for overskridelse.",
+      "anchor_id": "sp-00982",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00982",
+          "relation_to_anchor": "anker",
+          "nuance": "En antatt virkelighet hinsides sansene.",
+          "example": "Diktet lar landskapet peke mot en transcendent virkelighet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00983",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Selve overskridelsen, uttrykt som handling.",
+          "example": "Hun ønsket å transcendere grensene for sin egen erfaring.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00557",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Indre stillhet og oppgivelse av egen vilje.",
+          "example": "Essayet drøfter kvietisme som en vei til religiøs fordypelse.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "etiske_holdninger",
+      "title": "Overmot og holdninger til andre",
+      "summary": "Hybris og hovmod ligger nær hverandre, men hybris har en særskilt mytologisk bakgrunn. Altruisme og misantropi beskriver andre dimensjoner av forholdet til medmennesker; de er ikke strenge motsetninger til hybris.",
+      "anchor_id": "sp-00417",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00417",
+          "relation_to_anchor": "anker",
+          "nuance": "Overmot med særskilt mytologisk bakgrunn.",
+          "example": "Kongens hybris gjør ham blind for råd fra sine nærmeste.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00405",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Overdreven stolthet uten nødvendig mytologisk ramme.",
+          "example": "Hans hovmod gjorde det vanskelig å be om hjelp.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00025",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Orientering mot andres beste.",
+          "example": "Handlingen hennes sprang ut av altruisme, ikke ønsket om anerkjennelse.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00623",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Forakt for mennesker, ikke bare overdreven selvfølelse.",
+          "example": "Fortellerens misantropi farger skildringen av byen.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "selv_og_fremstilling",
+      "title": "Selvet, fremstillingen og følelsesmessig forløsning",
+      "summary": "Antropomorfisme menneskeliggjør det ikke-menneskelige; projeksjon gjelder her overføring av egne følelser. Alter ego er en skikkelse eller et annet jeg, mens katarsis betegner en opplevd forløsning. Begrepene kan brukes i litterær analyse, men er ikke synonymer.",
+      "anchor_id": "sp-00034",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00034",
+          "relation_to_anchor": "anker",
+          "nuance": "Menneskelige trekk tillagt det ikke-menneskelige.",
+          "example": "Eventyrets snakkende fjell er et eksempel på antropomorfisme.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00747",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Tilskrivning av egne følelser til andre.",
+          "example": "Anklagene tolkes som en projeksjon av hovedpersonens egen skyldfølelse.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00023",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En skikkelse som fungerer som et annet jeg.",
+          "example": "Forfatteren lot en fiktiv journalist bli sitt litterære alter ego.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00484",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Følelsesmessig forløsning.",
+          "example": "Tragediens avslutning ga tilskueren en opplevelse av katarsis.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "argumentets_holdbarhet",
+      "title": "Skinngrunn, ordstrid og påvirkning",
+      "summary": "Sofisme gjelder argumentets manglende holdbarhet. Polemikk gjelder formen på en meningsstrid, mens demagogi gjelder måten en søker støtte på. De kan forekomme sammen uten å være det samme.",
+      "anchor_id": "sp-00882",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00882",
+          "relation_to_anchor": "anker",
+          "nuance": "Et resonnement som virker holdbart, men ikke er det.",
+          "example": "Hun avslørte en sofisme ved å undersøke premissene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00737",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Konfrontasjon mellom standpunkter, uten at argumentene nødvendigvis er uholdbare.",
+          "example": "De to forfatterne førte en polemikk om kunstens rolle.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00122",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Måten en søker tilslutning på, blant annet ved følelsesappell.",
+          "example": "Debattanten kritiserte talen for demagogi fremfor saklig argumentasjon.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]

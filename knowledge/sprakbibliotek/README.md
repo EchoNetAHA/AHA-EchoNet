@@ -31,3 +31,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V7 – litterære og retoriske begreper
 21 nye kildekontrollerte betydninger med direkte kontrollerte NAOB-artikler, 100 totalt. Fem nye redaksjonelle sammenligningsgrupper med 21 egne brukseksempler. Totalt 17 grupper med 86 medlemmer og 66 egne eksempler. De faglige gruppene rommer ulike begreper, ikke bare synonymer. Alle 1170 ID-er og originalformer beholdt; ingen nye ord eller sitater importert. Bygger på #1214, som må bestå full CI før integrasjon.
+
+## V8 – filosofiens språk
+15 nye kildekontrollerte betydninger, 115 totalt. Fem nye redaksjonelle sammenligningsgrupper med 17 medlemskap og 17 egne brukseksempler; to tidligere kontrollerte ord inngår også i en ny gruppe. Totalt 22 grupper, 103 medlemskap og 83 egne eksempler. NAOB er betydningskilde; for projeksjon også verbartikkelen projisere. Enkelte oppføringer beskriver bare relevant fagbetydning, ikke alle ordbokbetydninger. Klassifisering og sammenligning er redaksjonell; etymologi er ikke utvidet. Alle 1170 ID-er og originalformer er bevart. V8 bygger på V7 (#1216). Full CI kreves før integrasjon.
