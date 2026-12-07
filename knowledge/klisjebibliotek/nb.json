@@ -821,12 +821,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Atferd kan vise hensikt bedre enn løfter.",
-      "critical_analysis": "Ord kan også være handlinger og viktig dokumentasjon.",
+      "critical_analysis": "Handlinger er viktige når løfter og resultater skal sammenlignes, men ord kan også være handlinger: vedtak, avtaler og offentlige forpliktelser kan få reelle konsekvenser. Vurder både hva som ble lovet, hvilke tiltak som faktisk er gjennomført og hvilke virkninger de har hatt.",
       "cultural_hypothesis": "Vi mistror tomme løfter.",
       "alternative": "Vurder samsvaret mellom ord og handling.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "LO Innlandet – Uttalelser fra regionkontoret (september og oktober 2020)",
+          "url": "https://www.lo.no/hvem-vi-er/regioner/innlandet/uttalelser2/uttalelser-fra-lo-innlandets-regonkontor/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett som tittel på to registrerte leserinnlegg signert Iver Erling Støen. Tittel og datering kontrollert i åpen oversikt; selve innleggene ikke kontrollert. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15696,14 +15705,31 @@
       "category": "moral",
       "assessment": "holdbart",
       "meaning": "En person bør ikke reduseres til én handling.",
-      "critical_analysis": "Forståelse av personens bakgrunn opphever ikke ansvar eller skade.",
+      "critical_analysis": "Uttrykket kan understreke menneskeverd og betydningen av å forstå livsvilkår uten å redusere et menneske til en handling. Det innebærer ikke at handlingens konsekvenser eller ansvaret for den forsvinner. Skill mellom forklaring, ansvar og mulighet for rehabilitering.",
       "cultural_hypothesis": "Vi forsøker å forene ansvar med menneskeverd.",
       "alternative": "Vurder handlingen kritisk uten å frata personen grunnleggende verdighet.",
       "variants": [
         "se mennesket bak handlingen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Studvest – Produserer radio bak murene (11. april 2019)",
+          "url": "https://www.studvest.no/nyhet/produserer-radio-bak-murene/118290",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i intervju med studentradiomedarbeider om erfaring fra fengselsradio. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Kriminalomsorgens høgskole og utdanningssenter – Fra løpeinstruktør til TV-debut (11. august 2026)",
+          "url": "https://www.krus.no/nyheter/2026-08-11-fra-lopeinstruktor-til-tv-debut---anine-24-fant-drommejobben-i-oslo-fengsel",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Grammatisk variant uten infinitivsmerket å, i intervju om møte med innsatte og deres behov. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17335,12 +17361,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Institusjonelle strukturer begrenser enkeltpersoners handlekraft.",
-      "critical_analysis": "Strukturer har ulik styrke, og kollektiv handling eller endrede regler kan påvirke dem.",
+      "critical_analysis": "Institusjoner kan ha langt større ressurser og beslutningsmyndighet enn enkeltpersoner. Utsagnet kan likevel skjule at systemer består av regler, mennesker og ansvarlige organer som kan endres. Identifiser konkret beslutningsmyndighet, klagemuligheter og kollektive handlingsrom.",
       "cultural_hypothesis": "Vi uttrykker spenningen mellom individuell og institusjonell makt.",
       "alternative": "Kartlegg konkrete begrensninger og mulige påvirkningskanaler.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagens Næringsliv – Systemet er sterkere enn individet (16. mars 2017)",
+          "url": "https://www.dn.no/marked/swedbank/birgitte-bonnesen/elisabeth-beskow/-systemet-er-sterkere-enn-individet/2-1-55132",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift; ingressen gjelder Swedbanks bemanning. Brødteksten er ikke tilgjengelig og sitatets nærmere sammenheng ikke kontrollert. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Stortinget – Referat 10. oktober 2017, sak nr. 1",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2017-2018/refs-201718-10-10/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering om at systemet trumfer individet, i kritikk av sentralisering og offentlig styring. Dokumenterer språkbruk, ikke påstandenes sannhetsgehalt. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17996,12 +18039,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Demokratiske institusjoner og rettigheter bør beskyttes.",
-      "critical_analysis": "Formuleringen angir ikke hva trusselen er eller om foreslåtte tiltak faktisk styrker demokratiske prinsipper.",
+      "critical_analysis": "Forsvar av demokratiske rettigheter og institusjoner er et legitimt politisk mål. Formuleringen blir uklar hvis den ikke angir hvilke rettigheter som trues, av hvilke handlinger og med hvilke forsvarlige virkemidler. Uenighet og opposisjon er selv en del av demokratiet.",
       "cultural_hypothesis": "Vi framstiller demokrati som sårbart og verdifullt.",
       "alternative": "Identifiser den dokumenterte trusselen og vurder tiltakets demokratiske konsekvenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Human-Etisk Forbund – Populisme truer demokratiske verdier",
+          "url": "https://www.human.no/aktuelt/populisme-truer-demokratiske-verdier",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hovedformulering med tillegg hver dag i avslutningen av en uttalelse om demokratiske rettigheter. Dokumenterer forbundets standpunkt. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18010,12 +18062,21 @@
       "category": "politikk",
       "assessment": "holdbart",
       "meaning": "Valg alene uttømmer ikke demokratiets institusjonelle innhold.",
-      "critical_analysis": "Hvilke øvrige ordninger som er avgjørende, må begrunnes presist.",
+      "critical_analysis": "Dette er en faglig begrunnet påminnelse, ikke nødvendigvis en klisjé. Frie valg, reell politisk konkurranse, rettssikkerhet, ytringsfrihet og maktbalanse utfyller hverandre. Uttrykket bør konkretiseres dersom det brukes til å kritisere en bestemt demokratisk ordning.",
       "cultural_hypothesis": "Vi forbinder demokrati med både representasjon og rettigheter.",
       "alternative": "Angi relevante rettigheter, deltakelsesformer og kontrollmekanismer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Øyvind Østerud / NUPI – Demokrati er mer enn valg (17. april 2017)",
+          "url": "https://www.nupi.no/publikasjoner/innsikt-og-kommentar/hvor-hender-det/hhd-2017/demokrati-er-mer-enn-valg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett tittel og utdypende fagtekst om valg, maktfordeling, domstolenes uavhengighet og andre påvirkningskanaler. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18311,14 +18372,31 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Overføre beslutningsmyndighet til befolkningen framstilles som mål.",
-      "critical_analysis": "Det må avklares hvilken makt, hvilke borgere og hvilken demokratisk ordning som menes.",
+      "critical_analysis": "Slagordet kan uttrykke et legitimt ønske om mer demokratisk innflytelse, men forutsetter ofte at folket har én samlet vilje. Etterspør hvilke beslutninger som skal flyttes, fra hvem til hvem, og hvordan rettigheter, mindretall og ansvar skal ivaretas.",
       "cultural_hypothesis": "Vi forteller om folkelig selvstyre som gjenerobring.",
       "alternative": "Beskriv foreslått endring av myndighet og ansvarlighet.",
       "variants": [
         "gi makta tilbake til folket"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Civita – Demokrati i trøbbel, trykt s. 22",
+          "url": "https://civita.no/content/uploads/2018/12/Demokrati-i-trobbel-til-nedlasting.pdf#page=23",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Infinitivfrase uten å etter vil, i forfatterens kritiske omtale av populistisk retorikk. Trykt side 22 kontrollert som sidebilde; ikke et direkte sitat fra en navngitt politiker. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "FriFagbevegelse – Hilde Nagell vil ta makta fra Amazon og Facebook – og gi den tilbake til folket (14. september 2020)",
+          "url": "https://www.frifagbevegelse.no/ntl-magasinet/hilde-nagell-vil-ta-makta-fra-amazon-og-facebook-og-gi-den-tilbake-til-folket/551367",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering i overskrift og intervju om demokratisk kontroll over teknologi og data. Dokumenterer en annen brukskontekst. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18590,7 +18668,7 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Omsette erklærte mål til konkrete tiltak.",
-      "critical_analysis": "Handlingens eksistens dokumenterer ikke at målet er nådd eller at tiltaket virker.",
+      "critical_analysis": "Kravet om gjennomføring kan være berettiget, men uttrykket kan selv bli et nytt løfte dersom det ikke ledsages av vedtak, finansiering, ansvarlige aktører og målbare resultater. Skille mellom planlagt handling, gjennomført handling og dokumentert effekt.",
       "cultural_hypothesis": "Vi gir gjennomføring høyere verdi enn løfter.",
       "alternative": "Angi beslutning, ansvar, framdrift og målbar virkning.",
       "variants": [
@@ -18598,7 +18676,24 @@
         "gått fra ord til handling"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St.meld. nr. 23 (2005–2006) – Om gjennomføring av europapolitikken, kapittel 5",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-23-2005-2006-/id200812/?ch=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett ved innledningen til avsnittet om gjennomføring, med vekt på koordinering mellom ledelse og forvaltning. Dokumenterer formuleringen, ikke effekt. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "NOU 2008:4 – Fra ord til handling, kapittel 2",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2008-4/id497659/?ch=3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Infinitivfrase uten å etter må vi som samfunn, i utvalgets argument for tiltak mot voldtekt. Dokumenterer utvalgets oppfordring, ikke senere gjennomføring. Synlig kildebelegg kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
