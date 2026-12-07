@@ -1694,20 +1694,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Relieff der figurene bare hever seg litt fra bakgrunnen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/basrelieff",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk bas-relief fra italiensk basso rilievo (lavt relieff).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/basrelieff",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1742,20 +1760,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Teknikk for mønsterfarging av stoff, særlig bomull; også stoff farget med teknikken.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/batikk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via nederlandsk batiek og malayisk batik fra javanesisk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/batikk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -2889,19 +2925,29 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Musikalsk eller scenisk nummer som krever stor ferdighet av utøveren.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bravurnummer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk",
           "musikk_og_dans"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -3439,20 +3485,39 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Atlaskvevd stoff med innvevd mønster, opprinnelig i silke, men også i andre fibre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/damask",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "klaer"
+          "klaer",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk damasco, etter byen Damaskus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/damask",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9798,12 +9863,20 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kunstnerisk vevd billedteppe eller møbeltrekk med motiv eller mønster; variant av gobeleng.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gobelin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9813,9 +9886,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk gobelin, etter veveriet Manufacture des Gobelins i Paris.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gobelin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -11070,20 +11151,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Relieff med figurer som hever seg tydelig fra bakgrunnen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hautrelieff",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk haut-relief fra italiensk alto rilievo (høyt relieff).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/hautrelieff",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -13627,20 +13726,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kortform av jugendstil, særlig brukt om gjenstander og dekor i denne stilen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/jugend",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Forkortelse av jugendstil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/jugend",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -13762,22 +13879,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ubehagelig eller disharmonisk lyd eller sammensetning av lyder.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kakofoni",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "kunst_og_musikk"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk kakophonia, av kakos (dårlig) og et ledd knyttet til phone (lyd).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kakofoni",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -15399,20 +15533,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Foreldet eller arkaiserende betegnelse for portrettmaler.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kontrafeier",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av kontrafei med personendelsen -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kontrafeier",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -19187,10 +19339,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I gresk mytologi en gudinne for kunst eller vitenskap; også personifikasjon av dikterens inspirasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/muse_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -19200,9 +19360,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via latin musa fra gresk mousa; jamfør fransk muse og tysk Muse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/muse_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -19713,18 +19881,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I ikonografi en strålekrans omkring et hode; også regnsky og overført en aura av anseelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/nimbus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin nimbus (regnsky eller lysende tåkesky).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/nimbus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -20644,10 +20832,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Stilisert dekorativt motiv, eksempelvis geometriske linjer eller planteformer, særlig i arkitektur og brukskunst.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ornament",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -20657,9 +20853,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin ornamentum, av ornare (utsmykke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ornament",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -20857,16 +21061,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bred billedfremstilling, historisk også et langt eller sirkelformet rundmaleri; dessuten vid utsikt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/panorama",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -21097,10 +21313,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gi eller utvikle patina på en overflate, ofte brukt om noe som får alderspreg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/patinere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21111,9 +21335,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av patina; jamfør fransk patiner og italiensk patinare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/patinere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -21224,10 +21456,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Langsom og høytidelig hoffdans i todelt takt, med opphav på 1500-tallet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pavane",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21238,9 +21478,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk pavane fra italiensk pavana, knyttet til Padova.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/pavane",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -23117,10 +23365,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skulpturell fremstilling der motivet hever seg fra en bakgrunnsflate.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/relieff",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -23130,9 +23386,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk relief fra italiensk rilievo, av rilevare (løfte eller fremheve).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/relieff",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24272,21 +24536,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bearbeide metall ved å risse eller hamre inn et mønster.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/siselere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur",
-          "arkitektur_og_håndverk"
+          "arkitektur_og_håndverk",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk ciseler, av ciseau (meisel).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/siselere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24346,18 +24629,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mal som brukes til å gjengi en form, ofte med utskårne åpninger; også overført om et fast mønster.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjablong",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Schablone fra fransk échantillon.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sjablong",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -26747,18 +27050,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Figurer eller gjenstander lagt inn i et bilde for å gi liv eller stemning uten å være hovedmotivet; også overført om ytre pynt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/staffasje",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Staffage, av staffieren.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/staffasje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -28166,10 +28489,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Oppstilling av stillestående, kostymekledde personer for å gjenskape et bilde eller en historisk situasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tableau_vivant",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -28177,12 +28508,20 @@
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk tableau vivant (levende maleri).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tableau_vivant",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -28194,10 +28533,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Malerisk utformet scene eller opptrinn, blant annet i teater; også oversiktlig fremstilling og eldre om et maleri.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tabl%C3%A5",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -28205,12 +28552,20 @@
           "utrop"
         ],
         "word_classes": [
-          "interjeksjon"
+          "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk tableau, diminutiv av table; i en betydning forkortelse av tableau vivant.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tabl%C3%A5",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -28826,20 +29181,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skulptur som viser kroppens hovedparti uten hode og lemmer; også kroppens hovedparti og overført et ufullført verk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/torso",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk torso via middelalderlatin tursus og latin thyrsus, fra gresk thyrsos (stav).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/torso",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -29229,20 +29602,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Billedkunst der lys, skygge og overflater skaper inntrykk av at avbildede gjenstander befinner seg i det virkelige rommet.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – Erik Mørstad",
+          "url": "https://snl.no/trompe-l'oeil",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Fransk trompe-l’œil (som bedrar øyet), av tromper og oeil.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon – Erik Mørstad",
+            "url": "https://snl.no/trompe-l'oeil",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -31118,10 +31509,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Munter, ofte satirisk vise; også et lett, lite syngespill.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vaudeville",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -31131,7 +31530,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31539,20 +31938,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Liten dekorasjon i eller omkring en tekst; også et motto eller et kort grafisk, musikalsk eller språklig kjennetegn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vignett",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk vignette, diminutiv av vigne (vinranke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/vignett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -35781,6 +36198,226 @@
           "relation_to_anchor": "beslektet",
           "nuance": "En kjønnsrettet fiendtlighet.",
           "example": "Litteraturanalysen undersøkte misogyni i romanens fortellerstemme.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "skulptur_v18",
+      "title": "Skulptur og relieff",
+      "summary": "Basrelieff og hautrelieff er to typer relieff med ulik grad av opphøyning. Torso viser til en kroppsskulptur eller en kropp uten lemmer og hode, ikke en reliefftype.",
+      "anchor_id": "sp-00776",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00776",
+          "relation_to_anchor": "anker",
+          "nuance": "Overbegrepet for lav- og høyrelieff.",
+          "example": "Steinrelieffet viste en rekke dansende figurer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00055",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Lavt relieff.",
+          "example": "Kunstneren skar et basrelieff i den flate steinen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00371",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Høyt relieff.",
+          "example": "Figurene i hautrelieffet kastet dype skygger.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00977",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kroppens form, ikke avstanden til en bakgrunn.",
+          "example": "Museet stilte ut en torso av marmor.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "utsmykning_v18",
+      "title": "Utsmykning og bearbeiding",
+      "summary": "Ornament er et dekorativt motiv, siselere er en metallbearbeiding, patinere gir alderspreg, sjablong er et hjelpemiddel, og vignett er en liten utsmykning eller et gjenkjennelig innslag.",
+      "anchor_id": "sp-00695",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00695",
+          "relation_to_anchor": "anker",
+          "nuance": "Det dekorative motivet.",
+          "example": "Et ornament av slyngende blader prydet porten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00818",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Metoden for metallutsmykning.",
+          "example": "Gullsmeden siselerte et bladmønster i sølvplaten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00709",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Endring i overflatens preg.",
+          "example": "Verkstedet patinerte bronsen før monteringen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00821",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Redskapet som hjelper til med å gjenta en form.",
+          "example": "Hun brukte en sjablong til å male stjernene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01070",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Liten utsmykning eller gjenkjennelig innledning.",
+          "example": "Hvert kapittel åpnet med en liten vignett.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "tekstiler_v18",
+      "title": "Tekstilkunst og mønstre",
+      "summary": "Gobelin er en type vevd billedteppe, damask er mønstret vevd stoff, og batikk er mønsterfarging. De betegner ikke samme tekstilteknikk.",
+      "anchor_id": "sp-00327",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00327",
+          "relation_to_anchor": "anker",
+          "nuance": "Motivvev eller billedteppe.",
+          "example": "Et gobelin med et skogsmotiv hang over benken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00057",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Mønsteret dannes ved farging.",
+          "example": "Hun eksperimenterte med batikk på bomullsstoff.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01151",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Mønsteret skapes i veven.",
+          "example": "Bordet var dekket med en linduk i damask.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "billedkunst_v18",
+      "title": "Motiv, billedrom og kunstnerisk inspirasjon",
+      "summary": "Kontrafeier betegner en portrettmaler, staffasje utfyller motivet, panorama viser bredt billedrom, nimbus kan betegne en glorie, og trompe-l’œil skaper en romillusjon. Jugend betegner stil og muse inspirasjon.",
+      "anchor_id": "sp-00907",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00907",
+          "relation_to_anchor": "anker",
+          "nuance": "Sekundære motivdetaljer.",
+          "example": "Maleren la inn små båter som staffasje i fjordbildet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00521",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Utøverens rolle.",
+          "example": "Godseieren bestilte et portrett hos en kontrafeier.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00702",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Billedets omfang eller utsyn.",
+          "example": "Fra toppen åpnet et panorama over byen seg.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00663",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lyskrans i ikonografien.",
+          "example": "En gyllen nimbus omga hodet i ikonet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00991",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Optisk illusjon i kunst.",
+          "example": "Det malte vinduet var et overbevisende trompe-l’œil.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00465",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Stiltilhørighet.",
+          "example": "Vasen var et eksempel på jugend.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00643",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kunstnerisk inspirasjon, ikke en teknikk.",
+          "example": "Dikteren påkalte sin muse.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "scene_v18",
+      "title": "Scene, dans og musikalsk uttrykk",
+      "summary": "Tablå og tableau vivant gjelder visuelt komponerte opptrinn; pavane er en historisk dans, vaudeville en sang- eller teaterform, bravurnummer en krevende fremføring og kakofoni et lydinntrykk.",
+      "anchor_id": "sp-00954",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00954",
+          "relation_to_anchor": "anker",
+          "nuance": "Komponert scene.",
+          "example": "Forestillingens siste tablå viste en folkemengde på torget.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00953",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Et levende bilde med stillestående deltakere.",
+          "example": "Skuespillerne dannet et tableau vivant av et kjent maleri.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00713",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Historisk danseform.",
+          "example": "Musikerne spilte en pavane mens danserne beveget seg langsomt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01056",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sang- og teaterform.",
+          "example": "Teateret satte opp en vaudeville med satiriske viser.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00095",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Utøverens tekniske utfordring.",
+          "example": "Fiolinisten avsluttet med et krevende bravurnummer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00470",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lydinntrykk, ikke sjanger.",
+          "example": "En kakofoni av instrumenter fylte øvingsrommet.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]

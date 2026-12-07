@@ -67,3 +67,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## V17 – samfunn, makt og ideologi
 25 nye betydninger kontrollert mot åpnete NAOB-artikler, seks redaksjonelle grupper, 25 egne eksempler og 13 etymologier. Totalt 325 registrerte kildekontrollerte betydninger, 70 grupper, 313 medlemskap, 293 egne eksempler og 100 etymologier. Oppslagsform og direkte kildevariant holdes adskilt; bankerott dokumenteres som adjektiv og fallitt som substantiv. Historisk og juridisk kontekst avgrenses; gruppene er ikke synonymsett. Alle 1170 ID-er og originalformer og 64 tidligere grupper bevart. Bygger på #1235. Full CI gjenstår.
+
+## V18 – kunstens språk
+25 betydninger med 24 NAOB-artikler og én fagartikkel av Erik Mørstad i SNL (trompe-l'oeil). Fem grupper, 25 egne eksempler og 22 etymologier. Totalt 350 registrerte kildekontrollerte betydninger, 75 grupper, 338 medlemskap, 318 egne eksempler og 122 etymologier. Muse bruker substantivartikkelen muse_1. Tablå og tableau vivant er kildeklassifisert som substantiv; gobelin er dokumentert variant av gobeleng. Illusjonsmaling og da capo beholdes som kandidater. Alle 1170 ID-er, originalformer og 70 tidligere grupper bevart. Full CI og integrasjon gjenstår.
