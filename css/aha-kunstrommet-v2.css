@@ -524,3 +524,77 @@ body.aha-product-shell main.aha-dashboard.kv2[data-studio-layout="compact"]{gap:
  .kv2[data-studio-layout="compact"] .kv2-context-bar:has(#kv2-brush-settings-jump:not([hidden])){flex-wrap:wrap;max-height:100px;overflow-y:auto;}
  .kv2[data-studio-layout="compact"] .kv2-context-bar label{min-width:0;}
 }
+
+
+/* Dark Contrast V9 — chromatic tool identity, not a new studio layout.
+   Preserve canvas, swatch colors, document pixels, focus mode and control geometry. */
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] {
+  --studio-bg: #080808;
+  --studio-panel: #101010;
+  --studio-line: #404040;
+  --studio-ink: #f1f1f1;
+  --studio-muted: #b8bec5;
+  --studio-active: #30251e;
+  --studio-accent: #ffb19b;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="layers"] { --studio-tool-color: #74adff; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="photo"] { --studio-tool-color: #ff987d; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="mask"] { --studio-tool-color: #aa91f7; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="brush"] { --studio-tool-color: #f4c84a; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="guides"] { --studio-tool-color: #58d9c7; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-studio-tabs button[data-studio-tab="project"] { --studio-tool-color: #7ee2a8; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-tool-group[data-tool-group="drawing"] { --studio-tool-color: #ff987d; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-tool-group[data-tool-group="selection"] { --studio-tool-color: #74adff; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-tool-group[data-tool-group="shapes"] { --studio-tool-color: #58d9c7; }
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool) svg {
+  color: var(--studio-tool-color, #c7ccd1);
+}
+body.aha-route-kunstrommet main#main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] {
+  background: var(--studio-tool-color, #f2f0ec);
+  color: #151515;
+  border-color: var(--studio-tool-color, #f2f0ec);
+}
+body.aha-route-kunstrommet main#main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] svg {
+  color: #151515;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-icon-tool,.kv2-swatch):focus-visible {
+  outline: 2px solid #f2f0ec;
+  outline-offset: -3px;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar :is(.kv2-fold,.kv2-named-groups,.kv2-adjustments,.kv2-mask-panel,.kv2-project--saved) {
+  background: #080808;
+  border-color: #404040;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-fold summary {
+  color: #f1f1f1;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-studio-brushes {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-studio-brushes button {
+  background: #080808;
+  color: #f1f1f1;
+  border: 1px solid #404040;
+  border-radius: 6px;
+  padding: 5px;
+  min-height: 44px;
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-studio-brushes button:focus-visible {
+  outline: 2px solid #f4c84a;
+  outline-offset: -2px;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-brush-parameter-grid input[type="range"] {
+  accent-color: #f4c84a;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-brush-parameter-grid output {
+  color: #f4c84a;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-palette {
+  gap: 4px;
+}
+body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-sidebar .kv2-swatch[aria-pressed="true"] {
+  outline-color: #f2f0ec;
+}
