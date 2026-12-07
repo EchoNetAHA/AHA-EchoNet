@@ -19,3 +19,12 @@ Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenke
 
 ## Samlingsvisning og ny notatbolk
 50 nye ordkandidater fra brukerens fire nye notatbolker; 1170 totalt. De 14 synlige OneNote-sidetitlene danner redaksjonelle samlinger. Dette er ikke en OneNote-synkronisering. Opprinnelige ordformer og ID-er beholdes, inkludert rettelsen halstarrig → halsstarrig. Faglig kildebelegg er separat. Litterære eller uavklarte former og mulige tvetydigheter må undersøkes før publisering som definisjoner.
+
+## Betydningsrelasjoner V4
+Fire grupper med 20 ord. 15 nye betydninger kontrollert i NAOB; totalt 35. Hver gruppe har ett kanonisk anker og relasjoner (anker, nærsynonym, nyanse, beslektet, kontrast). Sammenligningen er redaksjonell og relasjonene gjelder ankerordet, ikke alle ordpar. Ingen ord antas å kunne erstatte hverandre i alle sammenhenger. Ordkort viser gruppen og direkte navigasjon til samme eksisterende ID. Eksisterende ID-er og originalformer bevart.
+
+## Betydningsgrupper V5
+Fire nye grupper: tristhet, sinne, merkelighet og varighet. 23 ord, 22 nye kildekontrollerte betydninger, 23 redaksjonelle brukseksempler (ikke sitater). Totalt åtte grupper med 43 ord og 57 kildekontrollerte betydninger. Molefunken normalisert til molefonken, opprinnelig ordform og ID beholdt. Kilder: NAOB og Bokmålsordboka. Relasjoner er redaksjonelle, gjelder ankerord og ikke alle ordpar.
+
+## Betydningsgrupper V6 – samlet integrasjon
+Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontrollerte betydninger, 12 betydningsgrupper med 65 ord. Betydningsnyanser er redaksjonelle sammenligninger og ikke ordrette ordbokdefinisjoner. Makeløst normalisert til makeløs, opprinnelig ordform og ID beholdt. Fortryllende har kilde i verbartikkelen fortrylle. Ordklassene i denne bolken er redaksjonell klassifikasjon. V4–V6 samles på den CI-godkjente V3-hovedgrenen. Ingen ny UI-utforming, ingen endring i de opprinnelige notatene.

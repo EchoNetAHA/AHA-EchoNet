@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,20);
+assert.equal(api.stats(entries).checked,79);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,10);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -38,3 +38,43 @@ assert.ok(api.search(entries,{collection:data.collections.items.find(c=>c.id==="
 assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"));
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
+
+assert.equal(data.meaning_groups.length,12);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,65);
+const byWord=w=>entries.find(e=>e.headword===w);
+assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
+assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
+assert.equal(api.meaningGroups(data,byWord("korngul").id).length,0);
+assert.equal(api.meaningGroups(data,byWord("halsstarrig").id)[0].anchor_id,"sp-00361");
+assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
+const broken=mut=>{const copy=JSON.parse(JSON.stringify(data));mut(copy.meaning_groups);return copy;};
+assert.throws(()=>api.validate(broken(g=>g[0].members[0].entry_id="sp-99999")));
+assert.throws(()=>api.validate(broken(g=>g[0].members.push(g[0].members[0]))));
+assert.throws(()=>api.validate(broken(g=>g[0].members[0].relation_to_anchor="identisk")));
+assert.throws(()=>api.validate(broken(g=>g[0].anchor_id=g[0].members[1].entry_id)));
+assert.throws(()=>api.validate(broken(g=>g.push(g[0]))));
+assert.equal(api.meaningGroups({},byWord("halsstarrig").id).length,0);
+
+assert.equal(api.search(entries,{query:"molefunken"})[0].id,"sp-00630");
+assert.equal(api.search(entries,{query:"molefonken"})[0].id,"sp-00630");
+assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
+assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
+assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
+assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,45);
+assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
+assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
+assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
+
+assert.equal(api.search(entries,{query:"makeløst"})[0].id,"sp-00601");
+assert.equal(api.search(entries,{query:"makeløs"})[0].id,"sp-00601");
+assert.equal(byWord("makeløs").headword,"makeløs");
+assert.equal(api.meaningGroups(data,byWord("henrykt").id)[0].id,"glede");
+assert.equal(api.meaningGroups(data,byWord("eterisk").id)[0].id,"skjønnhet");
+assert.equal(api.meaningGroups(data,byWord("formidabel").id)[0].id,"ros");
+assert.equal(api.meaningGroups(data,byWord("bravur").id)[0].id,"eleganse");
+assert.ok(byWord("bravur").lexical.word_classes.includes("substantiv"));
+assert.ok(!byWord("bravur").lexical.word_classes.includes("adjektiv"));
+assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id===byWord("formidabel").id).relation_to_anchor==="beslektet");
+assert.ok(data.meaning_groups.slice(-4).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
+assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));

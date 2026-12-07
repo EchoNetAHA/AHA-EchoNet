@@ -724,10 +724,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lett irritert; også om en spent, irritabel stemning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/amper",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1282,13 +1290,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vanskelig å styre eller holde i ro; voldsom eller gjenstridig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/balstyrig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -1549,16 +1567,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Preget av sorg eller tristhet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bedr%C3%B8vede",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -1627,16 +1655,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Positivt engasjert eller oppildnet av noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/begeistret",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -1652,10 +1690,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gir grunn til beklagelse eller sorg; også svært dårlig eller ynkelig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/begredelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1753,16 +1799,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Klar til å påta seg en oppgave eller yte en tjeneste.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/beredvillig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -1920,16 +1978,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Påfallende eller underlig; i eldre bruk også særegen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/besynderlig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -2479,16 +2549,27 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Stor sikkerhet og ferdighet i en utførelse; tidligere også brukt om mot.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bravur",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -4292,16 +4373,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kortlivet eller raskt forbigående.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/efemer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4361,16 +4454,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vil selv avgjøre hva som skal gjøres, uten å ta særlig hensyn til andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/egenr%C3%A5dig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4384,13 +4489,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Holder trassig fast ved egne synspunkter eller handlemåter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/egensindig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -4434,16 +4549,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med et karakteristisk særpreg; kan også bety merkelig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/eiendommelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4629,16 +4756,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ustyrlig, ofte på grunn av stor glede eller begeistring.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ellevill",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4850,16 +4989,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Insisterer på egen oppfatning fremfor å lytte til andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/envis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4999,16 +5150,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I overført bruk: luftig og fin, med et nesten overjordisk preg. Brukes også om visse flyktige væsker.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/eterisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -5125,14 +5288,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Preget av eufori eller en usedvanlig sterk oppstemthet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/euforisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "følelser_og_stemning"
         ],
         "word_classes": [
           "adjektiv"
@@ -5229,16 +5401,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Usedvanlig eller svært godt; historisk også om noe som hører til fablen eller det uvirkelige.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fabelaktig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -5279,16 +5463,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Svært vakker, særlig i poetisk språk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fager",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6007,10 +6203,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sterkt opprørt eller krenket over noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forarget",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6103,10 +6307,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Preget av bitterhet eller sterkt sinne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forbitret",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6183,13 +6395,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Imøtekommende og hjelpsom i omgangen med andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forekommende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -6285,16 +6507,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som før eller siden må opphøre eller gå til grunne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forgjengelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6531,16 +6765,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Av svært stort omfang eller styrke.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/formidabel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6651,10 +6897,18 @@
         "ordliste_2",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som virker nedslående og skaper en dårlig sinnsstemning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forstemmende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6663,7 +6917,9 @@
         "word_classes": [
           "adjektiv"
         ],
-        "register": [],
+        "register": [
+          "litterært"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
@@ -6753,16 +7009,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Av svært god kvalitet; også brukt forsterkende.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fortreffelig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6776,16 +7044,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som virker inntagende og vekker begeistring, nærmest som ved magi.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fortrylle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6822,10 +7102,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Svært opprørt eller sint.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fort%C3%B8rne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -7050,16 +7338,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjerne gir av sine midler eller ressurser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frikostig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -7194,10 +7494,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fylt av eller preget av en intens glede.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frydefull",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9387,12 +9695,14 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9546,16 +9856,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Urokkelig eller svært utholdende; også sta og gjenstridig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hardnakket",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9832,16 +10154,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som virker sterkt betagende eller overveldende tiltalende.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/henrivende",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9855,10 +10189,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sterkt glad, gjerne som reaksjon på en opplevelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/henrykt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -11379,10 +11721,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Svært sint, nær raseri.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/illsint",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -11431,10 +11781,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Oppfarende eller hissig; også om ytringer som viser slik hissighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ilter",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -11483,10 +11841,18 @@
         "ordliste_2",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Krenket eller opprørt over noe som oppfattes som forkastelig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/indignert",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -14242,13 +14608,23 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Utført med stor omsorg og faglig eller kunstnerisk dyktighet; sjeldnere om en dyktig person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kunstferdig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -14362,16 +14738,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som utøver legevirksomhet uten nødvendige kvalifikasjoner eller autorisasjon; også brukt overført.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kvakksalver",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15354,16 +15740,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som narrer andre med list; også spøkefullt om en luring.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lurendreier",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15668,23 +16064,36 @@
     },
     {
       "id": "sp-00601",
-      "headword": "makeløst",
+      "headword": "makeløs",
       "original_forms": [
-        "Makeløst"
+        "Makeløst",
+        "makeløst"
       ],
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uvanlig i så høy grad at noe fremstår uten sin like. Kan brukes om både positive og negative egenskaper.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/makel%C3%B8s",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16130,16 +16539,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Påfallende, underlig eller bemerkelsesverdig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/merkverdig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16446,10 +16867,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Motløs eller fortvilet; også om forhold som gir lite håp.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mistr%C3%B8stig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -16494,17 +16923,26 @@
     },
     {
       "id": "sp-00630",
-      "headword": "molefunken",
+      "headword": "molefonken",
       "original_forms": [
-        "Molefunken"
+        "Molefunken",
+        "molefunken"
       ],
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Nedslått eller trist, i muntlig språk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/molefonken",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -16513,7 +16951,9 @@
         "word_classes": [
           "adjektiv"
         ],
-        "register": [],
+        "register": [
+          "muntlig"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
@@ -17737,12 +18177,14 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18052,10 +18494,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I livlig, munter sinnsstemning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/oppr%C3%B8mt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18651,16 +19101,27 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som er overdrevent opptatt av nøyaktighet og små detaljer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pedanter",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "personkarakteristikk"
+          "personkarakteristikk",
+          "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -18895,7 +19356,8 @@
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "personkarakteristikk"
+          "personkarakteristikk",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -18975,10 +19437,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Malerisk og sjarmerende, særlig om omgivelser med et gammeldags preg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pittoresk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -19981,13 +20451,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forfinet eller elegant; kan også betegne noe utspekulert eller omhyggelig planlagt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/raffinert",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -20191,7 +20671,9 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -20985,13 +21467,23 @@
         "ordliste_2",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gåtefull eller uforklarlig, ofte med et uhyggelig preg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/selsom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -21485,16 +21977,26 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som gir inntrykk av å besitte kunnskaper vedkommende mangler; også om en bedrager.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjarlatan",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -22668,16 +23170,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Pussig eller rar.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/snodig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -23362,16 +23876,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som finner hårfine skiller, ofte der forskjellene har liten betydning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/spissfindige",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -23601,16 +24127,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med et flott, prektig eller imponerende ytre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/staselig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -24115,10 +24653,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Opphøyd eller fremragende på et åndelig eller kunstnerisk plan.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sublim",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -24142,13 +24688,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fin eller nyansert på en måte som krever oppmerksomhet for å oppfatte; også om innviklet eller utspekulert fremstilling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/subtil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -25029,16 +25585,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk en tryllekunstner eller gjøgler; i overført bruk en bedrager.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/taskenspiller",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -25663,10 +26229,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trist eller nedslående; også om stusslige forhold.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/traurig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -26374,16 +26948,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som fortsetter uten pause eller stadig gjentar seg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/uavlatelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -26627,16 +27213,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Så enestående at det ikke finnes noen rimelig sammenligning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/uforlignelig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -26965,16 +27563,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som ikke stanser eller avbrytes.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/uopph%C3%B8rlig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28451,16 +29061,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med et tiltalende, grasiøst eller søtt preg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/yndig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29260,5 +29882,530 @@
         ]
       }
     ]
-  }
+  },
+  "meaning_groups": [
+    {
+      "id": "vilje",
+      "title": "Vilje, stahet og motstand",
+      "anchor_id": "sp-00361",
+      "summary": "Ordene overlapper i omtale av stahet, men vektlegger ulike sider ved motstand og selvstendighet.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00361",
+          "relation_to_anchor": "anker",
+          "nuance": "Stivhet i holdningen."
+        },
+        {
+          "entry_id": "sp-00167",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Hvem som får bestemme."
+        },
+        {
+          "entry_id": "sp-00168",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Motvilje mot å la seg påvirke."
+        },
+        {
+          "entry_id": "sp-00186",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Fastholden av egen mening."
+        },
+        {
+          "entry_id": "sp-00367",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Kan uttrykke positiv utholdenhet."
+        },
+        {
+          "entry_id": "sp-00679",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Oppsetsighet og motstand."
+        },
+        {
+          "entry_id": "sp-00047",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uregjerlighet, også om dyr og ting."
+        }
+      ]
+    },
+    {
+      "id": "bedrag",
+      "title": "Bedrag, skinnkompetanse og dumdristighet",
+      "anchor_id": "sp-00824",
+      "summary": "En fusentast trenger ikke å bedra noen. En kvakksalver er knyttet til ukyndig behandling, mens en sjarlatan kan opptre på mange områder.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00824",
+          "relation_to_anchor": "anker",
+          "nuance": "Påtatt kompetanse."
+        },
+        {
+          "entry_id": "sp-00285",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Ubesindighet er ikke det samme som svindel."
+        },
+        {
+          "entry_id": "sp-00553",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Medisinsk eller behandlingsrelatert skinnkompetanse."
+        },
+        {
+          "entry_id": "sp-00588",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Listen og selve bedraget."
+        },
+        {
+          "entry_id": "sp-00960",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Bedrag i overført betydning, ikke den historiske underholderrollen."
+        }
+      ]
+    },
+    {
+      "id": "detaljer",
+      "title": "Detaljer, nøyaktighet og nyanser",
+      "anchor_id": "sp-00714",
+      "summary": "En person kan være pedantisk, en argumentasjon spissfindig og en kunstnerisk virkning subtil.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00714",
+          "relation_to_anchor": "anker",
+          "nuance": "Overdreven presisjon."
+        },
+        {
+          "entry_id": "sp-00723",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Smålighet i tillegg til pedanteri."
+        },
+        {
+          "entry_id": "sp-00899",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Omstendelig argumentasjon eller hårkløveri."
+        },
+        {
+          "entry_id": "sp-00925",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Kan uttrykke raffinement, ikke nødvendigvis pedanteri."
+        }
+      ]
+    },
+    {
+      "id": "hjelpsomhet",
+      "title": "Hjelpsomhet og gavmildhet",
+      "anchor_id": "sp-00773",
+      "summary": "Villighet til å gjøre noe, vennlig omgang og vilje til å gi er beslektede, men ikke identiske egenskaper.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00773",
+          "relation_to_anchor": "anker",
+          "nuance": "Eldre uttrykksmåte for hjelpsom beredskap."
+        },
+        {
+          "entry_id": "sp-00066",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Villighet til konkret handling."
+        },
+        {
+          "entry_id": "sp-00239",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Den vennlige måten man møter andre på."
+        },
+        {
+          "entry_id": "sp-00274",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gavmildhet snarere enn tjenestevillighet."
+        }
+      ]
+    },
+    {
+      "id": "tristhet",
+      "title": "Tristhet, motløshet og nedstemthet",
+      "anchor_id": "sp-00628",
+      "summary": "Skillet går mellom en persons følelser, en dyster atmosfære og omstendigheter som virker nedslående.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00628",
+          "relation_to_anchor": "anker",
+          "nuance": "Vekt på mangel på mot eller håp.",
+          "example": "Etter avslaget ble hun mistrøstig.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00993",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Vær og sinnsstemning kan speile hverandre.",
+          "example": "En trybel dag ved fjorden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00058",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Følelsen hos den som er lei seg.",
+          "example": "Han ble bedrøvet da brevet kom.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00630",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "En muntlig, mindre høytidelig måte å beskrive nedstemthet på.",
+          "example": "Hun så molefonken ut etter kampen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00985",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Kan beskrive både følelse og ytre omstendigheter.",
+          "example": "Det ble en traurig avslutning på festen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00258",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Årsaken til følelsen, ikke nødvendigvis personen som føler den.",
+          "example": "Det var forstemmende å se huset forfalle.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00062",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Kan være en kritisk vurdering av kvalitet eller tilstand.",
+          "example": "Utstillingen var i begredelig forfatning.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sinne",
+      "title": "Sinne, harme og irritabilitet",
+      "anchor_id": "sp-00232",
+      "summary": "Noen ord betegner sterk reaksjon på en hendelse, andre en tilbøyelighet til å bli sint.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00232",
+          "relation_to_anchor": "anker",
+          "nuance": "Reaksjon på det en finner støtende.",
+          "example": "Han var forarget over behandlingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00265",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Sterk harme, uten at årsaken må være moralsk.",
+          "example": "Hun var fortørnet over beskjeden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00446",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Fremhever særlig en moralsk vurdering.",
+          "example": "Hun ble indignert over uretten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00236",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Sinne med et bittert eller fiendtlig preg.",
+          "example": "Han svarte forbitret på kritikken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00442",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Styrken i sinnet.",
+          "example": "En illsint kunde forlot butikken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00444",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Temperament og raske følelsesutbrudd.",
+          "example": "Han svarte med en ilter replikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00027",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Irritasjon og spenning snarere enn nødvendigvis raseri.",
+          "example": "Tonen ble amper mot slutten av møtet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "merkelighet",
+      "title": "Særpreg, merkelighet og gåtefullhet",
+      "anchor_id": "sp-00073",
+      "summary": "Det merkelige kan være pussig, gåtefullt, særpreget eller verdt oppmerksomhet.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00073",
+          "relation_to_anchor": "anker",
+          "nuance": "Det uventede eller vanskelige å forklare.",
+          "example": "En besynderlig lyd kom fra loftet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00805",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Mysterium eller en urovekkende atmosfære.",
+          "example": "Et selsomt lys falt over landskapet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00170",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Særpreg kan være tiltalende, ikke bare rart.",
+          "example": "Huset hadde en eiendommelig skjønnhet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00617",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Noe som tiltrekker oppmerksomhet.",
+          "example": "Det var en merkverdig tilfeldighet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00873",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Et ord som ofte passer i en mindre høytidelig beskrivelse.",
+          "example": "Han hadde en snodig vane.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "varighet",
+      "title": "Forgjengelighet og varighet",
+      "anchor_id": "sp-00243",
+      "summary": "Kort levetid er ikke det samme som at noe til slutt forsvinner. Uavbrutt aktivitet er heller ikke nødvendigvis evig.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00243",
+          "relation_to_anchor": "anker",
+          "nuance": "Endelighet, uten krav om kort varighet.",
+          "example": "Alt levende er forgjengelig.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00164",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Vekt på svært begrenset varighet.",
+          "example": "Berømmelsen viste seg å være efemer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01013",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Kontinuitet i den perioden som omtales.",
+          "example": "Regnet falt uavlatelig.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01038",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Fravær av opphold; nært uavlatelig, ikke nødvendigvis evig.",
+          "example": "En uopphørlig during fylte rommet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "glede",
+      "title": "Glede, fryd og begeistring",
+      "summary": "Ord for glede varierer med intensitet, livlighet og hva som vekker følelsen.",
+      "anchor_id": "sp-00379",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00379",
+          "relation_to_anchor": "anker",
+          "nuance": "Gleden ved noe som har gjort et sterkt positivt inntrykk.",
+          "example": "Hun var henrykt over å få se havet igjen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00061",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Engasjement for en idé, person eller opplevelse.",
+          "example": "Han fortalte begeistret om den nye forestillingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00280",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Inderlig fryd, også som egenskap ved en opplevelse.",
+          "example": "Barna møtte årets første snø med frydefulle rop.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00178",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Glede som slår ut i voldsom aktivitet.",
+          "example": "Publikum ble ellevilt da orkesteret kom tilbake.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00692",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Høyt humør, uten at det må være en bestemt årsak.",
+          "example": "De gikk opprømte hjem gjennom byen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00197",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Ekstremt velbehag; også brukt i medisinsk og psykologisk sammenheng.",
+          "example": "Etter finalen var stemningen nærmest euforisk.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "skjønnhet",
+      "title": "Skjønnhet, ynde og estetisk opplevelse",
+      "summary": "Et uttrykk kan fremheve ynde, tiltrekningskraft, malerisk særpreg eller åndelig opphøyethet.",
+      "anchor_id": "sp-00378",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00378",
+          "relation_to_anchor": "anker",
+          "nuance": "Den sterke virkningen noe har på betrakteren.",
+          "example": "Det var en henrivende liten forestilling.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00263",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "En nesten magisk tiltrekningskraft.",
+          "example": "Hagen var fortryllende i kveldssolen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01093",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Ynde og mild sjarm.",
+          "example": "En yndig liten paviljong lå ved vannet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00203",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Høystemt eller poetisk skjønnhet.",
+          "example": "Bak gården åpnet det seg et fagert landskap.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00924",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En opplevelse av kunstnerisk fullkommenhet.",
+          "example": "De siste taktene hadde en sublim ro.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00192",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lett, nesten uhåndgripelig skjønnhet i estetisk bruk.",
+          "example": "Stemmen hadde en eterisk klang.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00726",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Et sted eller motiv som virker som et maleri.",
+          "example": "Smale smug gjorde den gamle bydelen pittoresk.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "ros",
+      "title": "Ros, storhet og beundring",
+      "summary": "Ikke alle sterke forsterkningsord uttrykker ros: omfang kan også være enormt på en negativ måte.",
+      "anchor_id": "sp-00601",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00601",
+          "relation_to_anchor": "anker",
+          "nuance": "Fremhever noe enestående, også negative egenskaper.",
+          "example": "Koret sang makeløst vakkert.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00201",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "En entusiastisk, kraftig vurdering.",
+          "example": "Hun hadde en fabelaktig evne til å improvisere.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00262",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Utmerket, med vekt på kvalitet.",
+          "example": "Verten serverte et fortreffelig måltid.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00253",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Størrelse eller kraft, ikke nødvendigvis god kvalitet.",
+          "example": "Laget sto overfor en formidabel oppgave.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01024",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Fremhever det som ikke har sin like.",
+          "example": "Han hadde en uforlignelig sans for rytme.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "eleganse",
+      "title": "Eleganse, håndverk og utførelse",
+      "summary": "Skiller mellom teknisk mestring, forseggjort arbeid, forfinelse og imponerende fremtoning.",
+      "anchor_id": "sp-00765",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00765",
+          "relation_to_anchor": "anker",
+          "nuance": "Nyansert stil og gjennomtenkt utforming.",
+          "example": "Rommet hadde en raffinert fargebruk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00094",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Teknisk mestring av en oppgave, ikke nødvendigvis ytre eleganse.",
+          "example": "Pianisten løste den vanskelige passasjen med bravur.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00548",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Forseggjort arbeid og håndverksmessig presisjon.",
+          "example": "På bordet sto en kunstferdig utskåret eske.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00909",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Fremtoning, snarere enn graden av teknisk dyktighet.",
+          "example": "En staselig bygård raget over torget.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    }
+  ]
 }
