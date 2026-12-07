@@ -219,3 +219,22 @@ inngår som en alternativ rad som ikke skal brukes. Regionkodene gjelder bare
 det kontrollerte årsparet. Feil tabell, feil enhet, nye fotnoter og manglende
 eller flaggede celler stopper sammenligningen. Ingen app eller modell er
 koblet på, og piloten foretar ikke generelt kildesøk.
+
+### Spørsmål skrevet før ordstillingen ble utvidet
+
+Kjør `AHA_STRICT_REPLAY=1 node scripts/aha-statbank-question-replay.mjs`
+for å gjenta den lokale prøven. De 24 spørsmålene ble skrevet før endringen,
+og prøves mot de samme SSB-uttrekkene. Dette er en håndlaget test, ikke et
+representativt utvalg eller et uavhengig mål på generell modellkvalitet.
+
+| Kontrollen | Før (`ad4c5cd`) | Nå |
+| --- | ---: | ---: |
+| Riktig tabell, serie, periode og tall | 3/10 | 9/10 |
+| Ber om den manglende avklaringen | 4/4 | 4/4 |
+| Holder tilbake tall ved feil eller ukjent omfang | 10/10 | 10/10 |
+
+Endringen tillater en eksplisitt periode først, «I Norge,» først i
+strømspørsmål, og noen kontrollerte plasseringer av forbehold og fylkesnavn.
+Ingen ekstra år eller geografiske forbehold fjernes. «Hvor mange kWh mindre
+brukte hver husholdning …?» blir fortsatt ikke besvart. Grensen var 0 svar
+med feil tall i denne prøven, ikke et bevis på at feil aldri kan forekomme.

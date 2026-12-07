@@ -1,3 +1,5 @@
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
@@ -59,4 +61,25 @@ test("correct outcomes survive axis reordering",()=>{
   }));
   assert.equal(r.comparison.delta,6);
   assert.deepEqual(r.evidence.map(e=>e.cellIndex),[0,1,4,5]);
+});
+
+test("fronting time or geography does not erase a second explicit qualifier",()=>{
+  for (const [question,snapshot] of [
+    [`Fra 2024 til 2025, ${q.replace(/ fra 2024 til 2025\?$/," fra 2023 til 2024?")}`,bus],
+    [`I Norge, ${e.replace("i Norge","i Finnmark")}`,energy],
+    [e.replace("inkludert fritidsboliger",", kun i januar, inkludert fritidsboliger"),energy],
+  ]) {
+    const r=answer(question,snapshot);
+    assert.equal(r.status,"needs_review",question);
+    assert.ok(!r.evidence);
+  }
+});
+
+test("the authored question replay prevents regressions in source selection and abstention",()=>{
+  const script=fileURLToPath(new URL("../scripts/aha-statbank-question-replay.mjs",import.meta.url));
+  const result=JSON.parse(execFileSync(process.execPath,[script],{
+    encoding:"utf8",env:{...process.env,AHA_STRICT_REPLAY:"1"},
+  }));
+  assert.equal(result.wrongAnswers,0);
+  assert.equal(result.rows.length,24);
 });

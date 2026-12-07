@@ -2,14 +2,17 @@
 // Unsupported terms, qualifiers and a missing scope never fall back to a
 // default series. No question text is forwarded to an external service.
 import {compareSsb13929Annual} from "./ahaSsb13929AnnualPilot.js";
-
 import {compareSsb06669Gap} from "./ahaSsb06669GapPilot.js";
 
 const planIdentity=Object.freeze({source:"SSB",tableId:"13929"});
 const YEAR=String.raw`((?:19|20|21)\d{2})`;
 // Require the comparison, transport mode, coverage and the two regions.
+const busTravel="(?:antall )?bussreiser per innbygger på fylkeskommunale (?:buss)?ruter";
+const boardings="(?:antall )?påstigninger per innbygger på fylkeskommunale bussruter";
+const busMetric=`(?:${busTravel}|${boardings})`;
 const busGap=new RegExp(
-  `^(?:hvordan endret forskjellen i (?:antall )?bussreiser per innbygger på fylkeskommunale (?:buss)?ruter mellom oslo og finnmark seg|hvor mye endret forskjellen i (?:antall )?påstigninger per innbygger på fylkeskommunale bussruter mellom oslo og finnmark seg) fra ${YEAR} til ${YEAR}$`,"u");
+  `^(?:hvordan|hvor mye) endret forskjellen (?:i ${busMetric} mellom oslo og finnmark|mellom oslo og finnmark i ${busMetric}) seg fra ${YEAR} til ${YEAR}$`,"u");
+const leadingYears=new RegExp(`^fra ${YEAR} til ${YEAR}, (.+)$`,"u");
 const endings=[
   ` fra ${YEAR} til ${YEAR}`,
   ` mellom ${YEAR} og ${YEAR}`,
@@ -47,6 +50,10 @@ for (const place of territory) {
     for (const home of homes) {
       knownScopes.set(phrase+" "+home+place,{seriesCode,missing:region});
       knownScopes.set(home+" "+phrase+place,{seriesCode,missing:region});
+      if (place) knownScopes.set(phrase+place+" "+home,{seriesCode,missing:region});
+      if (home.startsWith("inkludert ")) {
+        knownScopes.set(phrase+place+", "+home+",",{seriesCode,missing:region});
+      }
     }
   }
   for (const home of homes) knownScopes.set(home+place,{missing:["denominator",...national]});
@@ -61,9 +68,17 @@ const undecided=(reason,missing)=>({status:"needs_review",reason,...(missing?{mi
 
 export function planStatbankAnnualQuestion(question) {
   if (typeof question!=="string"||question.length>280 || /[\r\n\p{Cf}]/u.test(question)) return undecided("unsupported_question");
-  const text=question.trim().normalize("NFC").toLocaleLowerCase("nb-NO")
+  let text=question.trim().normalize("NFC").toLocaleLowerCase("nb-NO")
     .replace(/[ \t\u00a0\u202f]+/gu," ").replace(/[?.!]$/u,"").trim();
-  const bus=busGap.exec(text);
+  const nationalPrefix=text.startsWith("i norge, ");
+  if (nationalPrefix) text=text.slice("i norge, ".length);
+  const front=leadingYears.exec(text);
+  if (front) {
+    // Move a single explicit range. Do not drop another period in the body.
+    if (/\d/u.test(front[3])) return undecided("unsupported_question");
+    text=`${front[3]} fra ${front[1]} til ${front[2]}`;
+  }
+  const bus=nationalPrefix ? null : busGap.exec(text);
   if (bus) {
     const fromYear=Number(bus[1]),toYear=Number(bus[2]);
     if (fromYear>=toYear) return undecided("invalid_annual_period");
@@ -74,14 +89,15 @@ export function planStatbankAnnualQuestion(question) {
     for (const form of noYears) {
       const subject=form.exec(text)?.[1];
       const scope=subject&&scopePlan(subject);
-      if (scope) return undecided("missing_scope",["annual_years",...scope.missing]);
+      if (scope) return undecided("missing_scope",["annual_years",...scope.missing.filter(key=>key!=="country"||!nationalPrefix)]);
     }
     return undecided("unsupported_question");
   }
   const [,subject,a,b]=match;
   const scope=scopePlan(subject);
   if (!scope) return undecided("unsupported_scope");
-  const {seriesCode,missing}=scope;
+  const {seriesCode}=scope;
+  const missing=scope.missing.filter(key=>key!=="country"||!nationalPrefix);
   if (missing.length) return undecided("missing_scope",missing);
   const fromYear=Number(a),toYear=Number(b);
   if (fromYear>=toYear) return undecided("invalid_annual_period");
