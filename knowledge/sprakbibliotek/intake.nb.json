@@ -1282,13 +1282,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vanskelig å styre eller holde i ro; voldsom eller gjenstridig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/balstyrig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -1753,16 +1763,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Klar til å påta seg en oppgave eller yte en tjeneste.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/beredvillig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4361,16 +4383,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vil selv avgjøre hva som skal gjøres, uten å ta særlig hensyn til andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/egenr%C3%A5dig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4384,13 +4418,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Holder trassig fast ved egne synspunkter eller handlemåter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/egensindig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -4850,16 +4894,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Insisterer på egen oppfatning fremfor å lytte til andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/envis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6183,13 +6239,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Imøtekommende og hjelpsom i omgangen med andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forekommende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -7050,16 +7116,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjerne gir av sine midler eller ressurser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frikostig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9387,12 +9465,14 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9546,16 +9626,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Urokkelig eller svært utholdende; også sta og gjenstridig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hardnakket",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14362,16 +14454,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som utøver legevirksomhet uten nødvendige kvalifikasjoner eller autorisasjon; også brukt overført.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kvakksalver",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15354,16 +15456,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som narrer andre med list; også spøkefullt om en luring.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lurendreier",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -17737,12 +17849,14 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18651,16 +18765,27 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som er overdrevent opptatt av nøyaktighet og små detaljer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pedanter",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "personkarakteristikk"
+          "personkarakteristikk",
+          "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -18895,7 +19020,8 @@
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "personkarakteristikk"
+          "personkarakteristikk",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -20191,7 +20317,9 @@
       ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -21485,16 +21613,26 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som gir inntrykk av å besitte kunnskaper vedkommende mangler; også om en bedrager.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjarlatan",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -23362,16 +23500,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som finner hårfine skiller, ofte der forskjellene har liten betydning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/spissfindige",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -24142,13 +24292,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fin eller nyansert på en måte som krever oppmerksomhet for å oppfatte; også om innviklet eller utspekulert fremstilling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/subtil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -25029,16 +25189,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk en tryllekunstner eller gjøgler; i overført bruk en bedrager.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/taskenspiller",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -29260,5 +29430,143 @@
         ]
       }
     ]
-  }
+  },
+  "meaning_groups": [
+    {
+      "id": "vilje",
+      "title": "Vilje, stahet og motstand",
+      "anchor_id": "sp-00361",
+      "summary": "Ordene overlapper i omtale av stahet, men vektlegger ulike sider ved motstand og selvstendighet.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00361",
+          "relation_to_anchor": "anker",
+          "nuance": "Stivhet i holdningen."
+        },
+        {
+          "entry_id": "sp-00167",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Hvem som får bestemme."
+        },
+        {
+          "entry_id": "sp-00168",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Motvilje mot å la seg påvirke."
+        },
+        {
+          "entry_id": "sp-00186",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Fastholden av egen mening."
+        },
+        {
+          "entry_id": "sp-00367",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Kan uttrykke positiv utholdenhet."
+        },
+        {
+          "entry_id": "sp-00679",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Oppsetsighet og motstand."
+        },
+        {
+          "entry_id": "sp-00047",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uregjerlighet, også om dyr og ting."
+        }
+      ]
+    },
+    {
+      "id": "bedrag",
+      "title": "Bedrag, skinnkompetanse og dumdristighet",
+      "anchor_id": "sp-00824",
+      "summary": "En fusentast trenger ikke å bedra noen. En kvakksalver er knyttet til ukyndig behandling, mens en sjarlatan kan opptre på mange områder.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00824",
+          "relation_to_anchor": "anker",
+          "nuance": "Påtatt kompetanse."
+        },
+        {
+          "entry_id": "sp-00285",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Ubesindighet er ikke det samme som svindel."
+        },
+        {
+          "entry_id": "sp-00553",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Medisinsk eller behandlingsrelatert skinnkompetanse."
+        },
+        {
+          "entry_id": "sp-00588",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Listen og selve bedraget."
+        },
+        {
+          "entry_id": "sp-00960",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Bedrag i overført betydning, ikke den historiske underholderrollen."
+        }
+      ]
+    },
+    {
+      "id": "detaljer",
+      "title": "Detaljer, nøyaktighet og nyanser",
+      "anchor_id": "sp-00714",
+      "summary": "En person kan være pedantisk, en argumentasjon spissfindig og en kunstnerisk virkning subtil.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00714",
+          "relation_to_anchor": "anker",
+          "nuance": "Overdreven presisjon."
+        },
+        {
+          "entry_id": "sp-00723",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Smålighet i tillegg til pedanteri."
+        },
+        {
+          "entry_id": "sp-00899",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Omstendelig argumentasjon eller hårkløveri."
+        },
+        {
+          "entry_id": "sp-00925",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Kan uttrykke raffinement, ikke nødvendigvis pedanteri."
+        }
+      ]
+    },
+    {
+      "id": "hjelpsomhet",
+      "title": "Hjelpsomhet og gavmildhet",
+      "anchor_id": "sp-00773",
+      "summary": "Villighet til å gjøre noe, vennlig omgang og vilje til å gi er beslektede, men ikke identiske egenskaper.",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00773",
+          "relation_to_anchor": "anker",
+          "nuance": "Eldre uttrykksmåte for hjelpsom beredskap."
+        },
+        {
+          "entry_id": "sp-00066",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Villighet til konkret handling."
+        },
+        {
+          "entry_id": "sp-00239",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Den vennlige måten man møter andre på."
+        },
+        {
+          "entry_id": "sp-00274",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gavmildhet snarere enn tjenestevillighet."
+        }
+      ]
+    }
+  ]
 }
