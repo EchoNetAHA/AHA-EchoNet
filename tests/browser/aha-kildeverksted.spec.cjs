@@ -91,3 +91,52 @@ for (const width of [360, 834, 1194]) {
     else { expect(article.y).toBeGreaterThan(note.y + note.height - 1); }
   });
 }
+
+const scopeText = "Alle som svarte, var allerede medlem i en sykkelklubb.";
+const sourceText = "40 prosent i alderen 30–39 år oppga at de syklet til jobb.\n\n" + scopeText;
+async function scopeReview(page) {
+  await page.goto("/kildeverksted.html");
+  await page.getByLabel("Notattekst").fill("Utkastet bruker 40 prosent for alle 30–39-åringer.");
+  await page.getByLabel("Artikkelutdrag").fill(sourceText);
+  await page.getByLabel("Spørsmål eller påstand du undersøker").fill("Gjelder tallet alle 30–39-åringer?");
+  await page.getByRole("radio", { name: "Begge", exact: true }).check();
+  await page.locator("#kw-answer").fill("Ikke uten å avklare hvem som svarte.");
+  await page.getByRole("button", { name: "Sammenlign de tre svarene" }).click();
+  await page.getByText("Vurder hvem artikkelen dekker", { exact: true }).click();
+  await page.getByLabel("Hvem gjelder påstanden?").fill("Alle 30–39-åringer");
+  await page.getByLabel("Hvem dekker artikkelen?").fill("Sykkelklubbmedlemmer som svarte");
+}
+test("group finding is local, requires literal context and is reset on a changed conclusion", async ({ page }) => {
+  await page.setViewportSize({ width: 834, height: 1140 });
+  await scopeReview(page);
+  const decision = page.getByLabel("Forholdet mellom gruppene");
+  await page.getByLabel("Ordrett setning om utvalget").fill("Alle voksne svarte.");
+  await expect(page.locator("#kw-scope-status")).toContainText("må finnes ordrett én gang");
+  await expect(decision.locator('[value="narrower"]')).toBeDisabled();
+  await page.getByLabel("Ordrett setning om utvalget").fill(scopeText);
+  await decision.selectOption("narrower");
+  await expect(page.locator("#kw-scope-status")).toContainText("Ikke bruk dette tallet for hele gruppen");
+  await expect(page.locator("#kw-scope-warning")).toContainText("Snevrere utvalg");
+  expect(await page.evaluate(() => localStorage.getItem("aha_kildeverksted_draft_v1"))).toBeNull();
+  if (process.env.AHA_SCOPE_SCREENSHOT) await page.locator("#kw-scope-panel").screenshot({path:process.env.AHA_SCOPE_SCREENSHOT,animations:"disabled"});
+  await page.getByRole("button", { name: "Lagre utkast lokalt" }).click();
+  await page.reload();
+  await page.getByRole("button", { name: "Sammenlign de tre svarene" }).click();
+  await page.getByText("Vurder hvem artikkelen dekker", { exact: true }).click();
+  await expect(decision).toHaveValue("narrower");
+  await page.getByRole("radio", { name: "Begge", exact: true }).check();
+  await page.locator("#kw-answer").fill("Tallet gjelder respondentene i sykkelklubben.");
+  await page.getByRole("button", { name: "Sammenlign de tre svarene" }).click();
+  await expect(decision).toHaveValue("");
+});
+test("editing the excerpt invalidates the group review; uncertainty is usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 810 });
+  await scopeReview(page);
+  const decision = page.getByLabel("Forholdet mellom gruppene");
+  await decision.selectOption("unclear");
+  await expect(page.locator("#kw-scope-status")).toContainText("før du har avklart");
+  await page.locator("#kw-source-editor > summary").click();
+  await page.getByLabel("Artikkelutdrag").fill(sourceText + "\n\nIntervjuerne kontaktet bare medlemmer i Oslo.");
+  await expect(decision).toHaveValue("");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
+});

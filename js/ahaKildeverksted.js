@@ -6,7 +6,10 @@
   const sides = ["note", "article"];
   const variants = [...sides, "both"];
   const emptySource = () => ({ title: "", text: "", quote: "", role: "" });
-  const empty = () => ({ note: emptySource(), article: { ...emptySource(), url: "" }, question: "", answers: { note: "", article: "", both: "" }, verdict: "", next: "" });
+  const emptyScope = () => ({ target: "", group: "", quote: "", decision: "" });
+  const scopeFields = ["target", "group", "quote"];
+  const scopeDecisions = ["same", "narrower", "unclear"];
+  const empty = () => ({ note: emptySource(), article: { ...emptySource(), url: "" }, question: "", answers: { note: "", article: "", both: "" }, verdict: "", next: "", scope: emptyScope() });
   const str = (value, n) => typeof value === "string" ? value.slice(0, n) : "";
   const lines = (value) => value.replace(/\r\n?/g, "\n").trim();
   const normalizedAnswer = (value) => value.trim().toLocaleLowerCase("nb").replace(/\s+/g, " ");
@@ -16,6 +19,32 @@
     sides.every((side) => evidence(draft[side])) && lines(draft.note.text) !== lines(draft.article.text) &&
     variants.every((v) => draft.answers[v].trim()) &&
     sides.every((side) => normalizedAnswer(draft.answers[side]) !== normalizedAnswer(draft.answers.both));
+
+  function scopeQuoteMatch(draft) {
+    const quote = lines(draft.scope.quote);
+    const source = lines(draft.article.text);
+    if (quote.length < 12) return false;
+    const at = source.indexOf(quote);
+    return at !== -1 && at === source.lastIndexOf(quote);
+  }
+
+  function canMarkScope(draft, decision) {
+    if (!scopeDecisions.includes(decision) || !draft.question.trim() || !draft.answers.both.trim()
+      || !draft.article.text.trim() || !draft.scope.target.trim()) return false;
+    return decision === "unclear" || Boolean(draft.scope.group.trim() && scopeQuoteMatch(draft));
+  }
+
+  function scopeStatus(draft) {
+    if (draft.scope.decision === "same") return "Du har merket gruppene som like. Det sier ikke at utvalget er representativt.";
+    if (draft.scope.decision === "narrower") return "Ikke bruk dette tallet for hele gruppen i påstanden. Avgrens svaret til dem artikkelen faktisk dekker.";
+    if (draft.scope.decision === "unclear") return "Ikke bruk tallet for gruppen i påstanden før du har avklart hvem som er med.";
+    if (!draft.question.trim() || !draft.answers.both.trim()) return "Skriv påstanden og svaret med begge kildene først.";
+    if (!draft.article.text.trim()) return "Legg inn artikkelutdraget først.";
+    if (draft.scope.quote.trim() && !scopeQuoteMatch(draft)) return "Setningen må finnes ordrett én gang i artikkelutdraget. Ta med litt mer tekst hvis den gjentas.";
+    if (!draft.scope.target.trim()) return "Skriv hvem påstanden gjelder.";
+    if (!draft.scope.group.trim() || !scopeQuoteMatch(draft)) return "Skriv hvem artikkelen dekker, og legg ved en ordrett setning. Velg «Uklart» dersom du ikke kan finne det ut.";
+    return "Gruppene er ikke vurdert for dette svaret ennå.";
+  }
 
   function sanitize(raw) {
     const base = empty();
@@ -31,6 +60,8 @@
     base.next = str(raw?.next, 2500);
     for (const v of variants) base.answers[v] = str(raw?.answers?.[v], 2500);
     if (raw?.verdict === "weak" || raw?.verdict === "one" || (raw?.verdict === "both" && canReviewBoth(base))) base.verdict = raw.verdict;
+    for (const field of scopeFields) base.scope[field] = str(raw?.scope?.[field], field === "quote" ? 1200 : 240);
+    if (canMarkScope(base, raw?.scope?.decision)) base.scope.decision = raw.scope.decision;
     return base;
   }
 
@@ -43,7 +74,7 @@
     return "Svarene er forskjellige. Sjekk om forskjellen i konklusjon faktisk trenger begge kildene, ikke bare om ordlyden er ny.";
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { exact, canReviewBoth, check, sanitize };
+  if (typeof module !== "undefined" && module.exports) module.exports = { exact, canReviewBoth, check, sanitize, canMarkScope, scopeStatus };
   if (typeof document === "undefined") return;
   const el = (id) => document.getElementById("kw-" + id);
   const create = (name, text) => {
@@ -83,6 +114,19 @@
     box.replaceChildren(...cards);
   }
 
+  function renderScope() {
+    const decision = el("scope-decision");
+    for (const value of scopeDecisions) decision.querySelector('[value="' + value + '"]').disabled = !canMarkScope(draft, value);
+    decision.value = draft.scope.decision;
+    el("scope-status").dataset.match = draft.scope.decision === "narrower" || draft.scope.decision === "unclear" ? "no" : "";
+    el("scope-status").textContent = scopeStatus(draft);
+    const warning = el("scope-warning");
+    warning.hidden = !["narrower", "unclear"].includes(draft.scope.decision);
+    warning.textContent = draft.scope.decision === "narrower"
+      ? "Snevrere utvalg: avgrens svaret før du bruker tallet."
+      : "Uavklart utvalg: vent med å bruke tallet i påstanden.";
+  }
+
   function renderReview() {
     if (el("review-panel").hidden) return;
     const entries = variants.map((v) => {
@@ -95,6 +139,7 @@
     el("check").textContent = check(draft);
     el("verdict").querySelector('[value="both"]').disabled = !canReviewBoth(draft);
     el("verdict").value = draft.verdict;
+    renderScope();
   }
 
   function renderProof(side) {
@@ -113,6 +158,7 @@
     }
     el("question").value = draft.question;
     el("next").value = draft.next;
+    for (const field of scopeFields) el("scope-" + field).value = draft.scope[field];
     document.querySelectorAll('[name="kw-view"]').forEach((radio) => { radio.checked = radio.value === view; });
     el("answer-label").textContent = "Hva kan du si med " + names[view].toLocaleLowerCase("nb") + "?";
     el("answer").value = draft.answers[view];
@@ -123,6 +169,7 @@
   const dirty = () => { el("status").textContent = "Endringene er ikke lagret."; };
   function changed() {
     draft.verdict = "";
+    draft.scope.decision = "";
     dirty();
     renderReview();
   }
@@ -156,6 +203,20 @@
     el("review").setAttribute("aria-expanded", String(!panel.hidden));
     renderReview();
   });
+  for (const field of scopeFields) {
+    el("scope-" + field).addEventListener("input", (event) => {
+      draft.scope[field] = event.target.value;
+      draft.scope.decision = "";
+      dirty();
+      renderScope();
+    });
+  }
+  el("scope-decision").addEventListener("change", (event) => {
+    const decision = event.target.value;
+    draft.scope.decision = canMarkScope(draft, decision) ? decision : "";
+    dirty();
+    renderScope();
+  });
   el("verdict").addEventListener("change", (event) => {
     draft.verdict = event.target.value;
     dirty();
@@ -185,6 +246,7 @@
     if (draft.note.text.trim() && !confirm("Bytte ut notatet og merkingene i arbeidsflaten?")) return;
     draft.note = { ...emptySource(), title: str(note.title, 200), text: str(note.text, 24000) };
     draft.answers = empty().answers;
+    draft.scope = emptyScope();
     changed();
     renderAll();
   });
@@ -197,6 +259,7 @@
       question: "Kan billettkjøp i vestkøen forklare den lange ventetiden?"
     });
     view = "note";
+    el("scope-panel").open = false;
     el("source-editor").open = false;
     el("review-panel").hidden = true;
     el("review").setAttribute("aria-expanded", "false");
@@ -223,6 +286,7 @@
       localStorage.removeItem(key);
       draft = empty();
       view = "note";
+      el("scope-panel").open = false;
       el("source-editor").open = true;
       el("review-panel").hidden = true;
       el("review").setAttribute("aria-expanded", "false");
