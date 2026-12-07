@@ -828,3 +828,65 @@ body:has(#chat-log .chat-line) #msg {
 .analysis-card[data-analysis-card="etterarbeid"] .analysis-card-head h3 { color: var(--aha-color-coral); }
 .analysis-card[data-analysis-card="kart"] { border-color: rgba(116,173,255,.18); }
 .analysis-card[data-analysis-card="kart"] .analysis-card-head h3 { color: var(--aha-color-blue); }
+
+/* Dark Contrast V7 — conversation remains primary; analysis has graphic identity. */
+body.aha-route-chat .app-shell,
+body.aha-route-chat .chat-main,
+body.aha-route-chat .chat-conversation,
+body.aha-route-chat .chat-hero .composer-row,
+body.aha-route-chat .aha-explorer {
+  background: #080808;
+  box-shadow: none;
+}
+body.aha-route-chat #msg {
+  background: #080808;
+  color: #f8fbff;
+  border-color: #666;
+}
+body.aha-route-chat #btn-send {
+  background: #f2f0ec;
+  color: #151515;
+  border-color: #f2f0ec;
+  min-height: 44px;
+}
+body.aha-route-chat #btn-send:focus-visible {
+  outline: 2px solid #74adff;
+  outline-offset: 3px;
+}
+body.aha-route-chat .explorer-head {
+  border-top: 3px solid #f4c84a;
+  padding-top: 16px;
+}
+body.aha-route-chat .explorer-head h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+body.aha-route-chat .analysis-card {
+  --analysis-graphic: #f4c84a;
+  background: #080808;
+  border-radius: 10px;
+  box-shadow: none;
+}
+body.aha-route-chat .analysis-card[data-analysis-card="innsikter"] { --analysis-graphic: #aa91f7; }
+body.aha-route-chat .analysis-card[data-analysis-card="begreper"] { --analysis-graphic: #58d9c7; }
+body.aha-route-chat .analysis-card[data-analysis-card="kilder"] { --analysis-graphic: #74adff; }
+body.aha-route-chat .analysis-card[data-analysis-card="struktur"] { --analysis-graphic: #7ee2a8; }
+body.aha-route-chat .analysis-card[data-analysis-card="etterarbeid"] { --analysis-graphic: #ff987d; }
+body.aha-route-chat .analysis-card-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f8fbff;
+  font-size: 1rem;
+}
+body.aha-route-chat .analysis-card-head h3::before {
+  content: "";
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--analysis-graphic);
+}
+body.aha-route-chat .analysis-card.is-targeted {
+  outline: 2px solid #f4c84a;
+  outline-offset: 2px;
+}

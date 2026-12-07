@@ -1,1 +1,124 @@
 .kl-page{max-width:1200px;margin:auto}.kl-tabs,.kl-pages{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.kl-page button,.kl-page input,.kl-page select,.kl-page textarea{font:inherit;min-height:44px;padding:.55rem .7rem;border:1px solid currentColor;border-radius:.55rem;background:transparent;color:inherit}.kl-page button{cursor:pointer}.kl-page button[aria-pressed=true],.kl-page button[aria-current=true]{outline:2px solid currentColor;outline-offset:-3px}.kl-page button:disabled{opacity:.45;cursor:default}.kl-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem}.kl-filters label{display:grid;gap:.25rem;min-width:0}.kl-filters input,.kl-filters select,.kl-page textarea{width:100%;box-sizing:border-box}.kl-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem}.kl-split>div,.kl-split>article{min-width:0}.kl-result{display:block;width:100%;text-align:left;margin:.35rem 0;overflow-wrap:anywhere}.kl-detail-section{margin:.9rem 0}.kl-detail-section h3{font-size:1rem;margin:0 0 .3rem}.kl-detail-section p{margin:0;overflow-wrap:anywhere}.kl-match{border-bottom:1px solid #7775;padding:.7rem 0}.kl-match p{overflow-wrap:anywhere}.kl-page [hidden]{display:none!important}@media(max-width:700px){.kl-filters,.kl-split{grid-template-columns:1fr}.kl-filters{gap:.4rem}}
+
+/* Dark Contrast V8 — editorial language libraries.
+   Shared presentation only; entries, source status and local analysis are untouched. */
+body.aha-product-shell main.kl-page {
+  --language-accent: #ff987d;
+  --language-source: #74adff;
+  --language-action: #f2f0ec;
+  background: #080808;
+}
+body.aha-product-shell main.kl-page.sp-page { --language-accent: #58d9c7; }
+body.aha-product-shell main.kl-page > .aha-panel {
+  background: #080808;
+  border-color: #373737;
+  box-shadow: none;
+}
+body.aha-product-shell main.kl-page:not(.sp-page) > .aha-panel:first-child,
+body.aha-product-shell main.kl-page.sp-page > .aha-workspace-heading {
+  background: #080808;
+  border: 0;
+  border-bottom: 3px solid var(--language-accent);
+  border-radius: 0;
+  box-shadow: none;
+  padding-block: 14px 20px;
+}
+body.aha-product-shell main.kl-page h1 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  color: #f8fbff;
+}
+body.aha-product-shell main.kl-page > :is(header,section) .eyebrow { color: var(--language-accent); }
+body.aha-product-shell main.kl-page :is(.kl-tabs, .sp-alphabet) button {
+  border-color: #505050;
+  background: #171717;
+}
+body.aha-product-shell main.kl-page :is(.kl-tabs, .sp-alphabet) button[aria-pressed="true"] {
+  background: var(--language-accent);
+  color: #151515;
+  border-color: var(--language-accent);
+  outline: none;
+}
+body.aha-product-shell main.kl-page :is(.kl-filters,.sp-filters) :is(input,select),
+body.aha-product-shell main.kl-page #kl-text {
+  background: #080808;
+  color: #f8fbff;
+  border-color: #666;
+}
+body.aha-product-shell main.kl-page :is(.kl-filters,.sp-filters) label {
+  font-size: .9rem;
+  font-weight: 650;
+}
+body.aha-product-shell main.kl-page #kl-analyze {
+  background: var(--language-action);
+  color: #151515;
+  border-color: var(--language-action);
+}
+body.aha-product-shell main.kl-page :is(#kl-results,#sp-results) .kl-result {
+  margin: 0;
+  padding: .8rem .65rem;
+  background: #080808;
+  border: 0;
+  border-bottom: 1px solid #404040;
+  border-radius: 0;
+  font-size: 1rem;
+  min-height: 44px;
+}
+body.aha-product-shell main.kl-page :is(#kl-results,#sp-results) .kl-result[aria-current="true"] {
+  outline: none;
+  border-inline-start: 4px solid var(--language-accent);
+  padding-inline-start: .65rem;
+  color: var(--language-accent);
+  font-weight: 650;
+}
+body.aha-product-shell main.kl-page :is(#kl-detail,#sp-detail) {
+  background: #080808;
+  padding: clamp(12px, 2.5vw, 24px);
+  border-inline-start: 1px solid #444;
+}
+body.aha-product-shell main.kl-page :is(#kl-detail,#sp-detail) h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: #f8fbff;
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell main.kl-page .kl-detail-section {
+  margin-block: 1.25rem;
+  line-height: 1.65;
+}
+body.aha-product-shell main.kl-page .kl-detail-section h3 {
+  color: var(--language-accent);
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+}
+body.aha-product-shell main.kl-page .kl-detail-section a {
+  color: var(--language-source);
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell main.kl-page :is(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid var(--language-accent);
+  outline-offset: 2px;
+}
+body.aha-product-shell main.kl-page.sp-page .sp-stat {
+  background: #080808;
+  border: 0;
+  border-top: 3px solid var(--language-accent);
+  border-radius: 0;
+  padding: .7rem 0;
+}
+body.aha-product-shell main.kl-page.sp-page .sp-stat strong {
+  color: var(--language-accent);
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  font-variant-numeric: tabular-nums;
+}
+@media(max-width:700px){
+  body.aha-product-shell main.kl-page :is(#kl-detail,#sp-detail) {
+    border-inline-start: 0;
+    border-top: 1px solid #444;
+    padding-inline: 0;
+    scroll-margin-top: calc(var(--aha-global-header-height, 54px) + 12px);
+  }
+}
