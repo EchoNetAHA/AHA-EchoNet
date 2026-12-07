@@ -571,6 +571,90 @@ body.aha-route-chat .aha-chat-header-simplified { grid-template-columns: minmax(
   display: block;
 }
 
+/* Dark Contrast V4: the existing product menu becomes a graphic directory.
+   Text stays on black; color is concentrated inside decorative icon tiles.
+   Fysen entry and authorization pages retain their existing presentation. */
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-panel {
+  background: #080808;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group {
+  background: #080808;
+  border: 0;
+  border-top: 3px solid var(--menu-accent, #f4c84a);
+  border-radius: 0;
+  padding: 12px 0 8px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="work"] {
+  --menu-accent: #f4c84a;
+  --menu-icon-bg: #4b3917;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="organize"] {
+  --menu-accent: #74adff;
+  --menu-icon-bg: #203e60;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="create"] {
+  --menu-accent: #ff987d;
+  --menu-icon-bg: #59332c;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group[data-product-group="control"] {
+  --menu-accent: #58d9c7;
+  --menu-icon-bg: #1b4942;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group h3 {
+  color: var(--menu-accent, #f4c84a);
+  font-size: 1.05rem;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group-items {
+  gap: 5px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item {
+  min-height: 60px;
+  gap: 11px;
+  padding: 5px 4px;
+  background: #080808;
+  border-radius: 8px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item:hover,
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item.is-active {
+  border-color: var(--menu-accent, #f4c84a);
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item:focus-visible {
+  outline: 2px solid var(--menu-accent, #f4c84a);
+  outline-offset: 1px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--menu-icon-bg, #4b3917);
+  color: var(--menu-accent, #f4c84a);
+  opacity: 1;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon .aha-module-icon-svg {
+  width: 26px;
+  height: 26px;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-copy strong {
+  color: #f8fbff;
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-copy small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 400px) {
+  body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-panel { padding-inline: 14px; }
+  body.aha-product-shell:not(.aha-route-fysen):not(.aha-route-authorize-fysen) .aha-global-nav-group .aha-global-nav-item-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /* Shared chrome and headings. Page actions remain separate from navigation. */
 .aha-global-nav {
   background: var(--gnav-bg);
