@@ -3,8 +3,13 @@
 // default series. No question text is forwarded to an external service.
 import {compareSsb13929Annual} from "./ahaSsb13929AnnualPilot.js";
 
+import {compareSsb06669Gap} from "./ahaSsb06669GapPilot.js";
+
 const planIdentity=Object.freeze({source:"SSB",tableId:"13929"});
 const YEAR=String.raw`((?:19|20|21)\d{2})`;
+// Require the comparison, transport mode, coverage and the two regions.
+const busGap=new RegExp(
+  `^(?:hvordan endret forskjellen i (?:antall )?bussreiser per innbygger på fylkeskommunale (?:buss)?ruter mellom oslo og finnmark seg|hvor mye endret forskjellen i (?:antall )?påstigninger per innbygger på fylkeskommunale bussruter mellom oslo og finnmark seg) fra ${YEAR} til ${YEAR}$`,"u");
 const endings=[
   ` fra ${YEAR} til ${YEAR}`,
   ` mellom ${YEAR} og ${YEAR}`,
@@ -58,6 +63,12 @@ export function planStatbankAnnualQuestion(question) {
   if (typeof question!=="string"||question.length>280 || /[\r\n\p{Cf}]/u.test(question)) return undecided("unsupported_question");
   const text=question.trim().normalize("NFC").toLocaleLowerCase("nb-NO")
     .replace(/[ \t\u00a0\u202f]+/gu," ").replace(/[?.!]$/u,"").trim();
+  const bus=busGap.exec(text);
+  if (bus) {
+    const fromYear=Number(bus[1]),toYear=Number(bus[2]);
+    if (fromYear>=toYear) return undecided("invalid_annual_period");
+    return {status:"routed",source:"SSB",tableId:"06669",seriesCode:"ReiserInnb",fromYear,toYear};
+  }
   const match=complete.map(rx=>rx.exec(text)).find(Boolean);
   if (!match) {
     for (const form of noYears) {
@@ -94,13 +105,14 @@ function reviewMessage(result) {
   if (result.reason==="invalid_annual_period") return "Oppgi to ulike kalenderår, med det tidligste først.";
   if (result.reason==="year_not_available") return "Ett av de valgte årene mangler i dette uttrekket.";
   if (["unsupported_scope","unsupported_question"].includes(result.reason)) {
-    return "Jeg kan foreløpig bare sammenligne strømforbruk per husholdning eller per person i Norge, inkludert fritidsboliger, mellom to oppgitte kalenderår.";
+    return "Piloten støtter strøm i Norge med fritidsboliger og forskjellen i fylkeskommunale busspåstigninger per innbygger mellom Oslo og Finnmark. Oppgi hva og hvilke kalenderår du vil sammenligne.";
   }
   return "Tall eller definisjoner i kilden må sjekkes før jeg kan sammenligne dem.";
 }
 
 export function answerStatbankAnnualQuestion(question,snapshot) {
   const plan=planStatbankAnnualQuestion(question);
-  const result=plan.status==="routed" ? compareSsb13929Annual(snapshot,plan) : plan;
+  const result=plan.status!=="routed" ? plan :
+    plan.tableId==="06669" ? compareSsb06669Gap(snapshot,plan) : compareSsb13929Annual(snapshot,plan);
   return result.status==="derived" ? result : {...result,message:reviewMessage(result)};
 }

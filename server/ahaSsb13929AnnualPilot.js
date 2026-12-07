@@ -3,6 +3,8 @@
 // It does not parse prose or select a topic/table.
 import {deriveReviewedAnnualComparison,sourceSnapshotDigest} from "./ahaReviewedAnnualComparison.js";
 
+import {isRecord,indexAxis,collectNotes} from "./ahaStatbankCells.js";
+
 const TABLE_URL="https://www.ssb.no/statbank/table/13929/";
 const AXES=["ContentsCode","Tid"];
 const knownSeries=new Map([
@@ -16,39 +18,6 @@ const admittedNoteDigests=new Set([
   "a568c9136b3ebca8e3a26d7bb28b6098d0caa4ce19eace0d7a414815b7c0bc33",
 ]);
 const needsReview=(reason)=>({status:"needs_review",reason});
-const isRecord=x=>x && typeof x==="object" && !Array.isArray(x);
-
-function indexAxis(category,size) {
-  const raw=category?.index;
-  if (Array.isArray(raw)) {
-    if (raw.length!==size || new Set(raw).size!==size || raw.some(id=>typeof id!=="string")) return null;
-    return new Map(raw.map((id,index)=>[id,index]));
-  }
-  if (!isRecord(raw)) return null;
-  const pairs=Object.entries(raw);
-  if (pairs.length!==size || new Set(pairs.map(([,i])=>i)).size!==size ||
-      pairs.some(([,i])=>!Number.isInteger(i)||i<0||i>=size)) return null;
-  return new Map(pairs);
-}
-
-function collectNotes(dataset) {
-  const all=[];
-  const read=x=>{
-    if (x===undefined) return true;
-    if (!Array.isArray(x)||x.some(n=>typeof n!=="string"||!admittedNoteDigests.has(sourceSnapshotDigest(n)))) return false;
-    all.push(...x);
-    return true;
-  };
-  if(!read(dataset.note)) return null;
-  for(const id of AXES){
-    const dim=dataset.dimension[id];
-    const categoryNotes=dim.category?.note;
-    if(!read(dim.note)) return null;
-    if(categoryNotes!==undefined&&(!isRecord(categoryNotes)||!Object.values(categoryNotes).every(read))) return null;
-  }
-  return [...new Set(all)];
-}
-
 export function compareSsb13929Annual(snapshot,{fromYear,toYear,seriesCode="ForbElBolig"}={}) {
   const denominator=knownSeries.get(seriesCode);
   if (!denominator) return needsReview("unexpected_series_scope");
@@ -79,7 +48,7 @@ export function compareSsb13929Annual(snapshot,{fromYear,toYear,seriesCode="Forb
       || measures.category.unit?.[seriesCode]?.base!=="kWh"||measures.category.unit?.[seriesCode]?.decimals!==0
       || measures.extension?.measuringType?.[seriesCode]!=="Average"||years.label!=="år"
       || ![...yearIndex.keys()].every(y=>/^(?:19|20|21)\d{2}$/u.test(y)&&years.category.label?.[y]===y)) return needsReview("unexpected_series_scope");
-  const notes=collectNotes(d);
+  const notes=collectNotes(d,AXES,admittedNoteDigests);
   if(!notes) return needsReview("unreviewed_footnote");
   const positions=[fromYear,toYear].map(year=>{
     if (!yearIndex.has(String(year))) return null;

@@ -24,15 +24,19 @@ if (process.argv.includes("--statbank-record")) {
   const {readFile} = await import("node:fs/promises");
   const {compareSsb13929Annual} = await import("../server/ahaSsb13929AnnualPilot.js");
   const arg = name => process.argv.find(a=>a.startsWith(name+"="))?.slice(name.length+1);
-  const snapshot = await readFile(arg("--snapshot") ??
-     new URL("../tests/fixtures/sourced/ssb-13929-2023-2025.json",import.meta.url),"utf8");
   const fromYear=Number(arg("--from")??2024),toYear=Number(arg("--to")??2025);
   const question = arg("--question");
   if (question !== undefined && (arg("--from")!==undefined || arg("--to")!==undefined)) {
     throw new Error("Use years in either --question or --from/--to, not both.");
   }
+  const {planStatbankAnnualQuestion,answerStatbankAnnualQuestion} =
+    await import("../server/ahaStatbankQuestionPilot.js");
+  const plan=question===undefined?null:planStatbankAnnualQuestion(question);
+  const file=plan?.tableId==="06669" ? "ssb-06669-2024-2025.json" : "ssb-13929-2023-2025.json";
+  const snapshot=plan && plan.status!=="routed" ? undefined :
+    await readFile(arg("--snapshot") ?? new URL("../tests/fixtures/sourced/"+file,import.meta.url),"utf8");
   const result=question === undefined ? compareSsb13929Annual(snapshot,{fromYear,toYear}) :
-    (await import("../server/ahaStatbankQuestionPilot.js")).answerStatbankAnnualQuestion(question,snapshot);
+    answerStatbankAnnualQuestion(question,snapshot);
   console.log(JSON.stringify(result,null,2));
   process.exit(result.status==="derived"?0:1);
 }

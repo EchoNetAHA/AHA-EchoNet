@@ -198,3 +198,24 @@ endringer støttes ikke. «Steg» i spørsmålet styrer ikke resultatets fortegn
 Avgrenset ordlyd og to serier i samme tabell, uten søk i resten av
 Statistikkbanken. Spørsmålet behandles lokalt i testløypa; det sendes
 ikke videre, og ingen appside eller modell er koblet på.
+
+### Kildevalg mellom to tabeller: forskjell i bussreiser
+
+Piloten skiller strømspørsmål fra et avgrenset spørsmål om hvor mye
+forskjellen mellom Oslo og Finnmark endret seg på fylkeskommunale bussruter
+fra 2024 til 2025. «Per innbygger» og årstallene er ikke nok til å velge kilde.
+
+```sh
+node scripts/aha-paired-insight-quality-benchmark.mjs --statbank-record \
+  '--question=Hvordan endret forskjellen i bussreiser per innbygger på fylkeskommunale bussruter mellom Oslo og Finnmark seg fra 2024 til 2025?'
+```
+
+Ruten bruker [SSB 06669](https://www.ssb.no/statbank/table/06669/), variabel
+`ReiserInnb`, med fire sporbare celler: Oslo 157 → 165 og Finnmark 20 → 22.
+Differansen økte fra 137 til 143 påstigninger per innbygger. Det er verken
+antall unike personer eller alle kollektivreiser. Testuttrekket er fra SSB
+(CC BY 4.0), uten kontaktopplysninger og tjenestelenker. Passasjerkilometer
+inngår som en alternativ rad som ikke skal brukes. Regionkodene gjelder bare
+det kontrollerte årsparet. Feil tabell, feil enhet, nye fotnoter og manglende
+eller flaggede celler stopper sammenligningen. Ingen app eller modell er
+koblet på, og piloten foretar ikke generelt kildesøk.
