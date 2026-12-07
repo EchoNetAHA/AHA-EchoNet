@@ -230,3 +230,52 @@
 .insight-evidence-quotes li + li { margin-top: 11px; }
 .insight-evidence-quotes blockquote { border-left: 2px solid var(--aha-color-cyan, #65d9c6); margin: 4px 0; padding-left: 10px; overflow-wrap: anywhere; }
 .insight-evidence-quotes small { color: var(--aha-muted); }
+
+/* Dark Contrast V7 — a reading-first insight archive. */
+body.aha-route-insights main.insights-page,
+body.aha-route-insights main.insights-page > .aha-panel,
+body.aha-route-insights main.insights-page .insight-archive-card {
+  background: #080808;
+  box-shadow: none;
+}
+body.aha-route-insights main.insights-page > .aha-workspace-heading {
+  border-bottom: 3px solid #f4c84a;
+  background: #080808;
+}
+body.aha-route-insights main.insights-page .aha-workspace-switch a[aria-current="page"] {
+  background: #f4c84a;
+  color: #151515;
+}
+body.aha-route-insights main.insights-page .aha-insights-controls-panel {
+  border-color: #505050;
+}
+body.aha-route-insights main.insights-page #insights-refresh {
+  background: #f2f0ec;
+  color: #151515;
+  border-color: #f2f0ec;
+  min-height: 44px;
+}
+body.aha-route-insights main.insights-page .insight-archive-card {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  border-color: #404040;
+}
+body.aha-route-insights main.insights-page .insight-archive-card h3 {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  line-height: 1.25;
+  color: #f8fbff;
+}
+body.aha-route-insights main.insights-page .insight-source-block {
+  border-top-color: #74adff;
+}
+body.aha-route-insights main.insights-page .insight-evidence-review summary {
+  min-height: 44px;
+  color: #74adff;
+}
+body.aha-route-insights main.insights-page .insight-evidence-review {
+  background: #080808;
+  border-color: #3b5672;
+}
+body.aha-route-insights main.insights-page .insight-evidence-quotes blockquote {
+  border-left-color: #74adff;
+}
