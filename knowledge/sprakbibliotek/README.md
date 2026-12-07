@@ -43,3 +43,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V11 – de glemte ordene
 21 nye betydninger med direkte NAOB-kilder; totalt 179. Fem redaksjonelle grupper, 21 nye egne eksempler; totalt 37 grupper, 167 medlemskap og 147 eksempler. Seks nye kildebelagte etymologier, totalt 19. Noldus og fillefrans har eksplisitt riktig homonymartikkel; snørrvalp har også kilde til snørrunge. Flettstaur er ikke kildekontrollert og beholdes som kandidat; ingen normalisering uten belegg. Nedsettende personbetegnelser beskrives som språkbruk, ikke diagnoser eller objektive personvurderinger. Alle 1170 ID-er, originalformer og tidligere grupper er bevart. Bygger på #1220. Full CI kreves før integrasjon.
+
+## V12 – litterære adjektiver
+21 nye betydninger og ordklasser kontrollert mot 21 direkte åpnete NAOB-artikler; totalt 200 betydninger. Seks redaksjonelle sammenligningsgrupper med 21 egne brukseksempler; totalt 43 grupper, 188 medlemskap og 168 eksempler. Syv nye kildebelagte etymologier, totalt 26. Guttural, somnolent, soporøs og stuporøs beholdes som kandidater fordi de direkte artiklene ikke var tilgjengelige i denne kontrollen. Ingen nye oppslagsord eller endringer i UI. Alle 1170 ID-er, originalformer og tidligere 37 grupper beholdes. Bygger på #1222. Full CI og integrasjon gjenstår.
