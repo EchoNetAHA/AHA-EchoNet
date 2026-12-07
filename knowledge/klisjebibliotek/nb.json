@@ -8793,7 +8793,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert artikkel om en voksenopplæringsklasses månedlige turer med DNT. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+          "evidence_note": "Fulltekst etterkontrollert 7. desember 2026: ordrett i innledningen og i en egen mellomtittel. Artikkelen beskriver månedlige turer i regi av Oslo VO Helsfyr og DNT. Dokumenterer bruk, ikke første forekomst."
         }
       ],
       "status": "utkast"
@@ -8909,7 +8909,7 @@
           "supports": "meaning, usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordboksartikkel registrerer uttrykket og gir eldre ortografiske belegg fra Ibsens Peer Gynt (1874, s. 75) og Rosmersholm (1886, s. 63), samt moderne form hos Dag Solstad, T. Singer (1999, s. 98). Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+          "evidence_note": "Fulltekst etterkontrollert 7. desember 2026: fast uttrykk med eldre ortografisk form hos Ibsen, Peer Gynt (1874), s. 75, og Rosmersholm (1886), s. 63; moderne form hos Dag Solstad, T. Singer (1999), s. 98. Ikke belegg for første bruk."
         }
       ],
       "status": "utkast"
@@ -9837,12 +9837,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En utvikling framstilles som en bevegelse mot verre forhold.",
-      "critical_analysis": "Et første avvik fører ikke nødvendigvis til videre forverring.",
+      "critical_analysis": "Metaforen fremstiller utvikling som en bevegelse mot noe uønsket. En slik utvikling er ikke uunngåelig: undersøk mellomledd, muligheter for å stoppe og konkrete konsekvenser.",
       "cultural_hypothesis": "Vi forestiller oss tap av kontroll som nedadgående bevegelse.",
       "alternative": "Begrunn risikoen for hvert videre steg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skråplan",
+          "url": "https://naob.no/ordbok/skr%C3%A5plan",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst har bestemt form på skråplanet i overført betydning, blant annet i A-magasinet 1. november 1930, s. 12. Beslektet grammatisk form, ikke eksakt hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10096,12 +10105,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Et valg fremstilles som et dilemma mellom to dårlige alternativer.",
-      "critical_analysis": "Andre muligheter kan finnes, og konsekvensene av de to kan være ulike.",
+      "critical_analysis": "Uttrykket kan beskrive to reelt ugunstige alternativer. Det blir et falskt dilemma hvis andre alternativer eller muligheten for å endre premissene utelates.",
       "cultural_hypothesis": "Vi bruker ekstreme bilder for å uttrykke ubehagelige avveininger.",
       "alternative": "Kartlegg alle realistiske alternativer og sammenlign konsekvensene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Språkrådet – Valget mellom «A og B» og «A eller B»",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/valget-mellom-a-og-b-og-a-eller-b/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst: Språkrådet bruker pest eller kolera som eksempel på korrekt konstruksjon med velge; med mellom anbefales og. Dokumenterer ordlyd og grammatikk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10138,12 +10156,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Intense konflikter eller relasjoner framstilles som unntatt vanlige grenser.",
-      "critical_analysis": "Verken krig eller kjærlighet opphever rettigheter og moralske begrensninger.",
+      "critical_analysis": "Uttrykket kan beskrive hensynsløs konkurranse, men opphever ingen etiske eller juridiske grenser. Hensikten med en handling fritar ikke den handlende for ansvar.",
       "cultural_hypothesis": "Vi kan romantisere grenseoverskridelse.",
       "alternative": "Vurder handlingen etter relevante rettigheter og etiske grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitas – Alt er lov i krig og kjærlighet",
+          "url": "https://www.universitas.no/alt-er-lov-i-krig-og-kjaerlighet/381986",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift i åpnet kulturartikkel. Dokumenterer retorisk bruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10152,12 +10179,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Egeninteresse framstilles som en sterk menneskelig drivkraft.",
-      "critical_analysis": "Omsorg, plikt og solidaritet kan også motivere handling.",
+      "critical_analysis": "Egeninteresse er en mulig drivkraft, men ikke en universell lov om menneskelig atferd. Omsorg, gjensidighet og plikt kan motivere handlinger som koster individet noe.",
       "cultural_hypothesis": "Vi søker en enkel forklaring på menneskelige valg.",
       "alternative": "Undersøk hvilke interesser, verdier og relasjoner som påvirker handlingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nærmest",
+          "url": "https://naob.no/ordbok/n%C3%A6rmest",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst registrerer ordtaket og gir beslektede formuleringer hos Johan Borgen, De mørke kilder (1956), s. 92–93, og Henrik Ibsen, Peer Gynt (1874), s. 253. Ingen første datering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10180,12 +10216,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Korrekthet eller rettferdighet framheves som prinsipp.",
-      "critical_analysis": "Uttrykket avgjør ikke hvilken rettighetsforståelse eller hvilket faktagrunnlag som gjelder.",
+      "critical_analysis": "Et krav om rettferdighet kan være legitimt, men gjentakelsen forklarer ikke hva som er rettferdig i saken. Begrunn hvilket prinsipp som gjelder og hvordan det anvendes.",
       "cultural_hypothesis": "Vi appellerer til konsekvent rettferdighet.",
       "alternative": "Angi hvilken regel, rettighet eller feil som er relevant.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skulle",
+          "url": "https://naob.no/ordbok/skulle",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett fast uttrykk i fulltekst, med krysshenvisning til rett. Ikke selvstendig datert bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10194,12 +10239,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Gjengjeldelse knyttes til en tilsvarende skade.",
-      "critical_analysis": "Proporsjonalitet og hevn er ikke identiske, og gjengjeldelse kan skape ytterligere skade.",
+      "critical_analysis": "Prinsippet kan forstås som en begrensning av gjengjeldelsens omfang, men er ikke i seg selv en begrunnelse for privat hevn. Skill mellom forholdsmessighet, rettslig ansvar og gjengjeldelse.",
       "cultural_hypothesis": "Vi knytter rettferdighet til gjensidighet.",
       "alternative": "Vurder vern, forholdsmessighet, ansvar og oppreisning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tann",
+          "url": "https://naob.no/ordbok/tann",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst registrerer ordrett fast uttrykk og viser videre til øye. Denne kilden alene daterer ikke uttrykkets historiske bakgrunn."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10406,12 +10460,21 @@
       "category": "filosofi",
       "assessment": "kontekstavhengig",
       "meaning": "Tenkning brukes som utgangspunkt for visshet om egen eksistens.",
-      "critical_analysis": "Den filosofiske slutningen er ikke en påstand om at menneskeverd eller eksistens avhenger av kontinuerlig tenkning.",
+      "critical_analysis": "Hos Descartes er formuleringen et utgangspunkt for sikker kunnskap gjennom metodisk tvil, ikke et kriterium for menneskeverd eller en påstand om at all virkelighet skapes av tankene.",
       "cultural_hypothesis": "Uttrykket kan knytte selvforståelse til bevissthet.",
       "alternative": "Skill filosofisk argument om visshet fra påstander om identitet og verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – Cogito, ergo sum (Knut Erik Tranøy)",
+          "url": "https://snl.no/Cogito,_ergo_sum",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst gir norsk hovedform, fransk formulering i Avhandling om metoden (1637) og latinsk formulering i Principia Philosophiae (1644). Daterer de filosofiske tekstene, ikke første norske oversettelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10504,12 +10567,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Noe kan både ha fordeler og skadevirkninger.",
-      "critical_analysis": "Bildet viser en avveining, men avgjør ikke sannsynlighet eller samlet nytte.",
+      "critical_analysis": "Metaforen kan tydeliggjøre at et tiltak har fordeler og ulemper. Den bør etterfølges av en konkret vurdering av hvilke virkninger som oppstår, for hvem og med hvilket omfang.",
       "cultural_hypothesis": "Vi uttrykker ambivalens gjennom fysiske bilder.",
       "alternative": "Beskriv gevinstene, risikoene og hvem som berøres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tveegget",
+          "url": "https://naob.no/ordbok/tveegget",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst registrerer overført betydning og ordrette eksempler hos Erling Winsnes, Sagadagen gryr (1934), s. 173, og Knut Erik Tranøy, Thomas av Aquino som moralfilosof (1957), s. 14."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10572,7 +10644,7 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Fremstå som utspekulert eller lur.",
-      "critical_analysis": "Et inntrykk av sluhet dokumenterer ikke skjulte motiver.",
+      "critical_analysis": "Uttrykket kan være en lekende karakteristikk, men kan også antyde skjulte hensikter uten belegg. Skill mellom observerte handlinger og antakelser om motiv.",
       "cultural_hypothesis": "Vi bruker dyrebilder om menneskelig list.",
       "alternative": "Beskriv den observerte handlingen uten å anta hensikten.",
       "variants": [
@@ -10580,7 +10652,16 @@
         "har en rev bak øret"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ha en rev bak øret",
+          "url": "https://ordbokene.no/bm/104605",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst registrerer grunnformen uten infinitivsmerket og forklarer betydningen som å være lur eller underfundig."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10674,14 +10755,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Komme i konflikt med noen eller noe.",
-      "critical_analysis": "Uttrykket forklarer ikke hva uenigheten gjelder eller hvem som har ansvar.",
+      "critical_analysis": "Metaforen beskriver et anstrengt forhold, men forteller ikke hva uenigheten gjelder eller hvem som har ansvar. Konkretiser konflikten fremfor å karakterisere personen.",
       "cultural_hypothesis": "Vi forestiller oss enighet som fysisk tilpasning.",
       "alternative": "Angi konfliktens innhold og partenes syn.",
       "variants": [
         "komme på kant med"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kant",
+          "url": "https://naob.no/ordbok/kanter",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fulltekst registrerer grunnformen være/komme på kant med; bruksbelegg blant annet hos Peter Egge (1920, s. 141) og Ketil Bjørnstad (1999)."
+        }
+      ],
       "status": "utkast"
     },
     {
