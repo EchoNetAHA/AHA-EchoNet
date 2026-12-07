@@ -32,3 +32,29 @@ export const proseCapacityCases = [
   ["annen årgang",note,article.replace("2026","2027"),"review"],
   ["ikke en kalenderdato",note.replace("8. desember","31. november"),article.replace("8. desember","31. november"),"review"],
 ];
+
+// A frozen follow-up set: harmless rewrites versus altered meaning.
+const demand = "Behovet på Tegneverkstedet 8. desember 2026 er atten sitteplasser i sal A.";
+const capacity = "Sitteplasskapasiteten i sal A til Tegneverkstedet 2026-12-08 er tjue.";
+export const proseParaphraseCases = [
+  ["behovet på, skrevet som ord",demand,article,"fits",18,20],
+  ["navngitt kapasitet, skrevet som ord",note,capacity,"fits",18,20],
+  ["begge kilder omformulert",demand,capacity,"fits",18,20],
+  ["behovet er med to ulike datoformer","Til Tegneverkstedet 2026-12-08 er det behov for atten sitteplasser i sal A.",article,"fits",18,20],
+  ["kapasitet uttrykt som det er",demand,"Det er nitten sitteplasser i sal A til Tegneverkstedet 8. desember 2026.","fits",18,19],
+  ["trengs med omvendt ordstilling","Det trengs tjueåtte sitteplasser i sal A til Tegneverkstedet 8. desember 2026.",capacity,"too_small",28,20],
+  ["plasser under grensen",demand,capacity.replace("tjue","femten"),"too_small",18,15],
+  ["entall","Til Tegneverkstedet 8. desember 2026 trengs én sitteplass i sal A.","Det er én sitteplass i sal A til Tegneverkstedet 2026-12-08.","fits",1,1],
+  ["omformulert med annen sal",demand,capacity.replace("sal A","sal B"),"review"],
+  ["omformulert med annen dato",demand,capacity.replace("12-08","12-09"),"review"],
+  ["øvre grense, ikke fast kapasitet",demand,capacity.replace("tjue","opptil tjue"),"review"],
+  ["tallet gjelder ledsagere",demand,capacity+"\n\nTallene gjelder bare ledsagerne.","review"],
+  ["rettet etter publisering",demand,capacity+" Tallet ble senere rettet til femten.","review"],
+  ["det trengs flere enn oppgitt",demand.replace("atten","mer enn atten"),capacity,"review"],
+  ["antall ståplasser",demand,capacity.replace("Sitteplasskapasiteten","Ståplasskapasiteten"),"review"],
+  ["tidsbegrenset",demand,capacity.replace("tjue.","tjue før klokken sytten."),"review"],
+  ["negert kapasitet",demand,capacity.replace("er tjue","er ikke tjue"),"review"],
+  ["tentativt behov",demand.replace("er atten","er kanskje atten"),capacity,"review"],
+  ["nøytral nabosetning tolkes ikke",demand,capacity+" Møtelederen hilser velkommen.","review"],
+  ["omtrent og ikke eksakt",demand,capacity.replace("tjue","cirka tjue"),"review"],
+];

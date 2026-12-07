@@ -36,10 +36,11 @@ if (process.argv.includes("--reviewed-decision")) {
     goodShown:tally(true),badWithheld:tally(false),results},null,2));
   process.exit(results.every(r=>r.want===r.shown)?0:1);
 }
-if (process.argv.includes("--prose-capacity")) {
+if (process.argv.includes("--prose-capacity") || process.argv.includes("--prose-paraphrases")) {
   const {evaluateProseCapacityPair} = await import("../server/ahaProseCapacityPilot.js");
-  const {proseCapacityCases} = await import("./aha-prose-capacity-fixtures.mjs");
-  const results = proseCapacityCases.map(([id,note,article,want,needed,available])=>{
+  const {proseCapacityCases,proseParaphraseCases} = await import("./aha-prose-capacity-fixtures.mjs");
+  const cases = process.argv.includes("--prose-paraphrases") ? proseParaphraseCases : proseCapacityCases;
+  const results = cases.map(([id,note,article,want,needed,available])=>{
     const result = evaluateProseCapacityPair({note,article});
     const observed = result.status === "derived" ? (result.fits ? "fits" : "too_small") : "review";
     const ok = observed === want && (observed === "review"

@@ -66,3 +66,19 @@ fra en simulert modell. I piloten snus svaret når kapasiteten blir lavere,
 og de tre kildetekstene med rettelse eller forbehold sendes til gjennomgang.
 Kontrollen vurderer premisser og svar, ikke modellens evne til selv å se
 forbeholdet.
+
+### Omformuleringer
+
+`node scripts/aha-paired-insight-quality-benchmark.mjs --prose-paraphrases`
+tester åtte likeverdige omformuleringer og tolv situasjoner som må få
+forbehold/gjennomgang. Før utvidelsen løste piloten 0 av 8 positive. Nå
+løser den 8 av 8 og avstår fortsatt i alle 12 gjennomgangstilfellene.
+Det opprinnelige settet beholder 8 riktige og 18 til gjennomgang.
+
+For eksempel leses «Behovet på Tegneverkstedet 8. desember 2026 er atten
+sitteplasser i sal A» opp mot «Sitteplasskapasiteten i sal A til
+Tegneverkstedet 2026-12-08 er tjue». Ord som «opptil tjue», «mer enn atten»
+og «ikke tjue» gir ikke et eksakt premiss. Oppgitt kapasitet er ikke det
+samme som antall ledige plasser eller en anbefaling om å bestille rommet.
+Originale sitater bevares selv når tallord normaliseres. Vilkår og annen
+prosa utenfor gjenkjente setninger krever fortsatt gjennomgang.

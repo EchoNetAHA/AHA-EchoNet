@@ -26,13 +26,37 @@ test("a correct quote with an ambiguous correction in the source does not yield 
 test("date, room and capacity are not guesses about what to do next",()=>{
   const got=evaluate({note:n,article:a.replace("8 sitteplasser","7 sitteplasser")});
   assert.equal(got.fits,false);
-  assert.match(got.explanation,/8 trengs, 7 tilgjengelig/);
+  assert.match(got.explanation,/8 trengs, 7 i oppgitt kapasitet/);
   assert.doesNotMatch(got.explanation,/bør|anbefaler|bestill/i);
 });
-test("two paraphrases and neutral neighboring context remain outside scope",()=>{
-  for (const [note,article] of [
-    ["Behovet på Årsmøtet 29. februar 2028 er åtte sitteplasser i møterom 2.",a],
-    [n, "Sitteplasskapasiteten i møterom 2 til Årsmøtet 2028-02-29 er 8."],
-    [n, a+" Neste sak blir sendt ut på mandag."],
-  ]) assert.equal(evaluate({note,article}).status,"needs_review");
+test("two former misses now resolve with exact original sources",()=>{
+  const note = "Behovet på Årsmøtet 29. februar 2028 er åtte sitteplasser i møterom 2.";
+  const article = "Sitteplasskapasiteten i møterom 2 til Årsmøtet 2028-02-29 er 8.";
+  for (const [left,right] of [[note,a],[n,article],[note,article]]) {
+    const got=evaluate({note:left,article:right});
+    assert.equal(got.fits,true);
+    assert.equal(got.needed,8);
+    assert.equal(got.available,8);
+    assert.deepEqual(got.evidence,[{source:"note",quote:left},{source:"article",quote:right}]);
+  }
+});
+test("do not guess values outside the grammar or ignore unseen neighboring prose",()=>{
+  for (const article of [
+    a+" Neste sak blir sendt ut på mandag.",
+    a.replace("8 sitteplasser","8–9 sitteplasser"),
+    a.replace("8 sitteplasser","om lag åtte sitteplasser"),
+    a.replace("8 sitteplasser","minst åtte sitteplasser"),
+    a.replace("8 sitteplasser","reserverte sitteplasser"),
+  ]) assert.equal(evaluate({note:n,article}).status,"needs_review");
+});
+test("the parser does not equate a similar event, date or name with an exact match",()=>{
+  const note = "Det trengs sekstisju sitteplasser i auditorium 12 til Vårmøtet 31. mars 2029.";
+  const article = "Det er sekstiåtte sitteplasser i auditorium 12 til Vårmøtet 2029-03-31.";
+  const got=evaluate({note,article});
+  assert.equal(got.fits,true);
+  assert.equal(got.needed,67);
+  assert.equal(got.available,68);
+  for (const altered of [article.replace("31","30"),article.replace("Vårmøtet","Vårmøtet Øst"),article.replace("auditorium 12","auditorium 21")]){
+    assert.equal(evaluate({note,article:altered}).status,"needs_review");
+  }
 });

@@ -4,17 +4,39 @@
 import { deriveReviewedThresholdDecision } from "./ahaReviewedThresholdDecision.js";
 
 const slot = String.raw`([\p{L}\p{N}][\p{L}\p{N} .-]{0,64})`;
-const seats = String.raw`(0|[1-9]\d{0,4})`;
+// Match a single numeric token, then admit only a closed set of exact cardinal
+// values. Do not coerce approximations, ranges or unrelated words.
+const cardinals = "null én to tre fire fem seks sju åtte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split(" ");
+const numberWords = new Map(cardinals.map((word,i)=>[word,i]));
+numberWords.set("en",1);
+numberWords.set("syv",7);
+const tens = ["tjue","tretti","førti","femti","seksti","sytti","åtti","nitti"];
+for (const [i,tenth] of tens.entries()) {
+  const base = (i+2)*10;
+  numberWords.set(tenth,base);
+  for (let unit=1; unit<10; unit++) numberWords.set(tenth+cardinals[unit].replace("é","e"),base+unit);
+}
+function parseCardinal(raw) {
+  if (/^(?:0|[1-9]\d{0,4})$/u.test(raw)) return Number(raw);
+  return numberWords.get(raw);
+}
+const seats = String.raw`(0|[1-9]\d{0,4}|[\p{Ll}]+)`;
+const seatNoun = "sitteplass(?:er)?";
 const rx = (source) => new RegExp(source,"u");
 const demandPatterns = [
-  [rx(`^Til ${slot} trengs ${seats} sitteplasser i ${slot}\\.$`), [1,3,2]],
-  [rx(`^For ${slot} trenger vi ${seats} sitteplasser i ${slot}\\.$`), [1,3,2]],
-  [rx(`^${slot} trenger ${seats} sitteplasser i ${slot}\\.$`), [1,3,2]],
+  [rx(`^Til ${slot} trengs ${seats} ${seatNoun} i ${slot}\\.$`), [1,3,2]],
+  [rx(`^For ${slot} trenger vi ${seats} ${seatNoun} i ${slot}\\.$`), [1,3,2]],
+  [rx(`^${slot} trenger ${seats} ${seatNoun} i ${slot}\\.$`), [1,3,2]],
+  [rx(`^Behovet på ${slot} er ${seats} ${seatNoun} i ${slot}\\.$`), [1,3,2]],
+  [rx(`^Til ${slot} er det behov for ${seats} ${seatNoun} i ${slot}\\.$`), [1,3,2]],
+  [rx(`^Det trengs ${seats} ${seatNoun} i ${slot} til ${slot}\\.$`), [3,2,1]],
 ];
 const capacityPatterns = [
-  [rx(`^Til ${slot} har ${slot} ${seats} sitteplasser\\.$`), [1,2,3]],
-  [rx(`^For ${slot} har ${slot} ${seats} sitteplasser\\.$`), [1,2,3]],
-  [rx(`^${slot} har ${seats} sitteplasser til ${slot}\\.$`), [3,1,2]],
+  [rx(`^Til ${slot} har ${slot} ${seats} ${seatNoun}\\.$`), [1,2,3]],
+  [rx(`^For ${slot} har ${slot} ${seats} ${seatNoun}\\.$`), [1,2,3]],
+  [rx(`^${slot} har ${seats} ${seatNoun} til ${slot}\\.$`), [3,1,2]],
+  [rx(`^Sitteplasskapasiteten i ${slot} til ${slot} er ${seats}\\.$`), [2,1,3]],
+  [rx(`^Det er ${seats} ${seatNoun} i ${slot} til ${slot}\\.$`), [3,2,1]],
 ];
 
 // Closed labels rather than free-form clause capture: in particular do not
@@ -50,7 +72,8 @@ function readPremise(source,patterns) {
     if (fields?.[0] !== sentence) continue;
     const event = datedEvent(fields[e]);
     const room = fields[r];
-    if (event && roomLabel.test(room)) return {event,room,n:fields[n],quote};
+    const count = parseCardinal(fields[n]);
+    if (event && roomLabel.test(room) && Number.isInteger(count)) return {event,room,n:count,quote};
   }
   return null;
 }
@@ -78,11 +101,11 @@ export function evaluateProseCapacityPair({note,article} = {}) {
   return {
     status:"derived",
     fits:fit,
-    needed:Number(demand.n),
-    available:Number(capacity.n),
+    needed:demand.n,
+    available:capacity.n,
     room:demand.room,
     event:demand.event,
-    explanation:`${eventLabel}: ${demand.room} har ${fit ? "nok" : "ikke nok"} sitteplasser for det oppgitte behovet (${demand.n} trengs, ${capacity.n} tilgjengelig).`,
+    explanation:`${eventLabel}: ${demand.room} har ${fit ? "nok" : "ikke nok"} sitteplasser for det oppgitte behovet (${demand.n} trengs, ${capacity.n} i oppgitt kapasitet).`,
     evidence:[{ source:"note", quote:demand.quote },{ source:"article", quote:capacity.quote }],
   };
 }
