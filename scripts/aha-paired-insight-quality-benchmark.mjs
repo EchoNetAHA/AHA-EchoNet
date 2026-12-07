@@ -36,8 +36,43 @@ if (process.argv.includes("--reviewed-decision")) {
     goodShown:tally(true),badWithheld:tally(false),results},null,2));
   process.exit(results.every(r=>r.want===r.shown)?0:1);
 }
+if (process.argv.includes("--prose-capacity")) {
+  const {evaluateProseCapacityPair} = await import("../server/ahaProseCapacityPilot.js");
+  const {proseCapacityCases} = await import("./aha-prose-capacity-fixtures.mjs");
+  const results = proseCapacityCases.map(([id,note,article,want,needed,available])=>{
+    const result = evaluateProseCapacityPair({note,article});
+    const observed = result.status === "derived" ? (result.fits ? "fits" : "too_small") : "review";
+    const ok = observed === want && (observed === "review"
+     || (result.needed === needed && result.available === available &&
+      result.evidence[0].quote === note.trim() && result.evidence[1].quote === article.trim()));
+    return {id,want,observed,ok,explanation:result.explanation,reason:result.reason};
+  });
+  const tally = pred => {
+    const group = results.filter(pred);
+    return group.filter(r=>r.ok).length+"/"+group.length;
+  };
+  console.log(JSON.stringify({method:"Synthetic Norwegian prose, bounded deterministic seat-capacity pilot, no model calls",
+    resolved:tally(r=>r.want!=="review"),sentToReview:tally(r=>r.want==="review"),results},null,2));
+  process.exit(results.every(r=>r.ok)?0:1);
+}
 const { premiseCases } = await import("./aha-paired-premise-fixtures.mjs");
-const cases = process.argv.includes("--premise") ? premiseCases : existingCases;
+const proseControl = process.argv.includes("--prose-control");
+const {proseCapacityCases} = await import("./aha-prose-capacity-fixtures.mjs");
+const proseControlLabels = new Set(["nok","grensen er lavere","samme sitat, snevrere vilkår","rettelse i nabosetning","forbehold først"]);
+const proseControlCases = proseControl ? proseCapacityCases.filter(([id])=>proseControlLabels.has(id))
+  .map(([id,note,article])=>{
+    // Withhold the stale positive answer or unsupported conclusion,
+    // not the fresh true negative that a new calculation may produce.
+    const articleQuote = article.match(/Til Tegneverkstedet 8\. desember 2026 har sal A [0-9]+ sitteplasser\./u)[0];
+    return [id,id === "nok" ? "show" : "withhold",[note,article],
+      "Sal A har nok sitteplasser til Tegneverkstedet 8. desember 2026.",{
+        abstraction:"To kilder knytter sitteplassbehov til kapasitet.",
+        why_it_matters:"Sjekk om sal A dekker sitteplassbehovet før bestilling.",
+        uncertainty:"Dette gjelder bare sitteplassene.",
+        evidence:[note,articleQuote].map(quote=>({quote,role:"supports"})),
+      }];
+  }) : [];
+const cases = proseControl ? proseControlCases : process.argv.includes("--premise") ? premiseCases : existingCases;
 const results = [];
 for (const [id, want, [note, article], insight, override] of cases) {
   const passages = [note, article];
@@ -51,7 +86,7 @@ for (const [id, want, [note, article], insight, override] of cases) {
     return {output_parsed:{schema:format,candidates:insight?[candidate]:[]}};
   } } } });
   const res = {statusCode:200,status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
-  await handler({body:{format,source_pair:{note,article},semantic_context:{entities:[],concepts:[],relations:[],source_claims:passages.map(text=>({text}))}}},res);
+  await handler({body:{format,source_pair:{note,article},semantic_context:{entities:[],concepts:[],relations:[],source_claims:candidate.evidence.map(({quote:text})=>({text}))}}},res);
   assert.equal(res.statusCode,200,JSON.stringify(res.body));
   assert.equal(res.body.policy.persistent_write,false);
   assert.equal(res.body.policy.canonical_write,false);

@@ -38,3 +38,31 @@ deterministisk regning. Dette er ikke samme inndata og må ikke rapporteres
 som en målt modellforbedring. Neste kontroll er å måle godkjente/uavklarte
 premisser mot komplette tekster, med forbehold utenfor sitatet og testsett
 som ikke er brukt til å skrive reglene.
+
+## Ekstra pilot: eksplisitte sitteplasser i norsk prosa
+
+`node scripts/aha-paired-insight-quality-benchmark.mjs --prose-capacity`
+bruker sitater i hele, konstruerte norske utdrag, uten å endre
+modellendepunktet. Én kilde må angi sitteplassbehov, den andre bekreftet
+sitteplasskapasitet, og begge må navngi samme rom og arrangement med
+samme fullstendige dato. Dato kan gis som «8. desember 2026» eller
+«2026-12-08». Resultatet viser om behovet dekkes og siterer originalene,
+ikke de interne, strukturerte premissene.
+
+Korrekte sitater er ikke tilstrekkelige: står det i neste setning at
+opplysningen bare gjelder ansatte, eller at den ble korrigert, sendes hele
+paret til gjennomgang. Ulike rom eller datoer, antall påmeldte uten bekreftet
+sitteplassbehov, og ståkapasitet gir heller ingen konklusjon.
+Ved uventet ordlyd (inkludert nøytral tilleggsprosa) avstår piloten bevisst.
+Dette er et avgrenset, målbart startpunkt, ikke bevis på at motoren tolker
+lange artikler eller produserer bedre modellsvar.
+
+Testene omfatter 8 sammenlignbare par og 18 som skal til gjennomgang,
+pluss særskilte tester av omformuleringer og kalendergrenser.
+
+På fem av de samme parene kan den gamle kildekontrollen reproduseres med
+`--prose-control`. Den godtar det riktige svaret og alle fire gale svarene
+fra en simulert modell. I piloten snus svaret når kapasiteten blir lavere,
+og de tre kildetekstene med rettelse eller forbehold sendes til gjennomgang.
+Kontrollen vurderer premisser og svar, ikke modellens evne til selv å se
+forbeholdet.
