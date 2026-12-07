@@ -11971,12 +11971,21 @@
       "category": "økonomi",
       "assessment": "misvisende",
       "meaning": "Høyere pris antas å gi høyere kvalitet.",
-      "critical_analysis": "Pris påvirkes også av merkevare, konkurranse og markedsmakt; kvalitet må måles særskilt.",
+      "critical_analysis": "Prisen kan gjenspeile kvalitet, men også markedsmakt, merkevare eller knapphet. Sammenlign ytelse, levetid og samlet kostnad fremfor å bruke pris som kvalitetsbevis.",
       "cultural_hypothesis": "Vi bruker pris som signal om verdi.",
       "alternative": "Sammenlign dokumentert kvalitet og samlet kostnad.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bytt.no – Man får det man betaler for (10.09.2023)",
+          "url": "https://www.bytt.no/erfaringer/mobilabonnement/ice-net/egwlxx/man-far-det-man-betaler-for",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift i kundeomtale av mobilabonnement; dokumenterer dagligspråklig bruk, ikke en generell sammenheng mellom pris og kvalitet. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12106,12 +12115,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Investering kan være nødvendig for framtidige inntekter.",
-      "critical_analysis": "Utgifter garanterer ingen avkastning, og noen inntekter krever liten kapital.",
+      "critical_analysis": "Investeringer kan gi avkastning, men utgifter garanterer ikke inntekt. Kapitaltilgang, etterspørsel og risiko påvirker utfallet; noen muligheter krever dessuten liten kapital.",
       "cultural_hypothesis": "Vi forteller om verdiskaping gjennom investering.",
       "alternative": "Vurder nødvendige ressurser, risiko og forventet nettoresultat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ninnorskabloggen – Dyr fattigdom og dominoeffekten (23.04.2016)",
+          "url": "https://hkhavik.wordpress.com/2016/04/23/dyr-fattigdom-og-dominoeffekten/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i åpnet bloggtekst, om investering i menneskelige ressurser og økonomiske barrierer. Personlig tekst, ikke forskningsbelegg. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12172,12 +12190,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Økonomiske fordeler kan hope seg opp hos velstående.",
-      "critical_analysis": "Utviklingen må avgrenses til periode, gruppe, formue eller inntekt og nominelle eller reelle verdier.",
+      "critical_analysis": "Uttrykket kan beskrive en målbar utvikling, men krever avgrensning av gruppe, periode, inntekt eller formue, og absolutte eller relative endringer. Det må ikke alene erstatte en forklaring på utviklingen.",
       "cultural_hypothesis": "Vi forteller om ulikhet som en selvforsterkende prosess.",
       "alternative": "Oppgi mål, periode og dokumentert fordeling.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – De rike blir rikere. Dette er kapitalismens bidrag",
+          "url": "https://www.aftenposten.no/meninger/sid/i/jPq9o9/de-rike-blir-rikere-dette-er-kapitalismens-bidrag-vegard-holtaas-og-syver-kleve-kolstad",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift på debattinnlegg. Dokumenterer formuleringens bruk i ulikhetsdebatt, ikke at den gjelder alle rike i alle perioder. Ikke belegg for første forekomst."
+        },
+        {
+          "title": "E24 – Sissener om ulikheten i Norge",
+          "url": "https://e24.no/norsk-oekonomi/i/gkPp5L/sissener-om-ulikheten-i-norge-har-ikke-noe-problem-med-at-de-rike-blir-rikere",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift; et annet perspektiv i fordelingsdebatten. Fulltekst ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12186,12 +12221,21 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Manglende ressurser kan redusere framtidige muligheter.",
-      "critical_analysis": "Sosiale forhold er ikke skjebne; institusjoner og individuelle omstendigheter kan bryte mønsteret.",
+      "critical_analysis": "Lav inntekt kan begrense framtidige muligheter, men reproduksjon av fattigdom er ikke en skjebnelov. Identifiser mekanismer, institusjoner og tiltak fremfor å gjøre sirkelen uunngåelig.",
       "cultural_hypothesis": "Vi beskriver ulikhet som gjentakelse mellom generasjoner.",
       "alternative": "Undersøk barrierer og forhold som kan endre dem.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NOU 2009:19 – Skatteparadis og utvikling, kapittel 12",
+          "url": "https://www.regjeringen.no/no/dokumenter/nou-2009-19/id571718/?ch=12",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i åpnet tekst som ledd i et betinget eksempel om naturressurser, inntektsnivå og vekst. Utredningen skiller eksplisitt korrelasjon fra kausalitet. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12463,12 +12507,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Knapphet kan føre til høyere kostnader eller tapte muligheter.",
-      "critical_analysis": "Mekanismene varierer med tilgang til kreditt, transport, varer og tjenester.",
+      "critical_analysis": "Lav likviditet kan gjøre storinnkjøp, reparasjoner og billig finansiering utilgjengelig. Uttrykket kan synliggjøre slike mekanismer, men kostnader må undersøkes konkret.",
       "cultural_hypothesis": "Vi uttrykker urettferdige kostnader ved ressursmangel.",
       "alternative": "Dokumenter konkrete merkostnader og hvem de gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Unge forskere – 20 000 barn i Oslo vokser opp i fattige familier, s. 29",
+          "url": "https://ungeforskere.no/wp-content/uploads/2024/04/3_plass_HF_2022_EmmaHaugslandMartinsen.pdf#page=29",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett omtalt som ordtak på trykt side 29, bekreftet i både PDF-tekst og sidebilde. Konkurranseoppgave, ikke uavhengig bevis for alle påstandene. Ikke belegg for første forekomst."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – dyr",
+          "url": "https://naob.no/ordbok/dyr%3F",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboksutdrag registrerer beslektet ordtak det er dyrt å være fattig, forklart med begrenset økonomisk handlingsrom."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12531,12 +12592,21 @@
       "category": "økonomi",
       "assessment": "misvisende",
       "meaning": "Økonomisk kjøpekraft framstilles som universell adgang.",
-      "critical_analysis": "Rettigheter, tid, tillit og relasjoner kan ikke uten videre behandles som omsettelige varer.",
+      "critical_analysis": "Penger gir tilgang til mange varer og tjenester, men kan ikke garantere helse, kjærlighet, tillit eller samtykke. Skill økonomisk kjøpekraft fra menneskelig og samfunnsmessig verdi.",
       "cultural_hypothesis": "Vi kan gjøre kjøpekraft til et mål på handlefrihet.",
       "alternative": "Skill omsettelige goder fra forhold som ikke kan kjøpes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "DinSide – Kjøp en ny kropp",
+          "url": "https://dinside.dagbladet.no/okonomi/kjop-en-ny-kropp/62669957",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert artikkelinnledning, som omtaler formuleringen som en talemåte i forbindelse med kosmetiske inngrep. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12578,12 +12648,29 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Forretningshensyn framstilles som egne spilleregler.",
-      "critical_analysis": "Kommersielle formål opphever ikke rettigheter, avtaler eller moralsk ansvar.",
+      "critical_analysis": "Kommersielle beslutninger har også etiske, juridiske og menneskelige konsekvenser. Fortjeneste kan være et legitimt mål uten å være det eneste relevante hensynet.",
       "cultural_hypothesis": "Vi kan skille økonomisk rolle fra personlig ansvar.",
       "alternative": "Angi hvilke hensyn som er relevante uten å frita aktører for ansvar.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – forretning",
+          "url": "https://naob.no/ordbok/forretning",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Åpnet ordbokartikkel registrerer det norske ordtaket forretning er forretning og angir den engelske hovedformen som parallell. Ingen datering av norsk bruk av engelsk form. Ikke belegg for første forekomst."
+        },
+        {
+          "title": "St.meld. nr. 10 (2008–2009) – Næringslivets samfunnsansvar i en global økonomi, kap. 1.2",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-10-2008-2009-/id542966/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Lengre engelsk variant the business of business is business i tilgjengelig avsnitt som beskriver ulike syn på næringslivets samfunnsrolle."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12761,12 +12848,21 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Økning i økonomisk aktivitet prioriteres framfor andre hensyn.",
-      "critical_analysis": "Formuleringen kan overdrive aktørens prioritering hvis avveiningene ikke er dokumentert.",
+      "critical_analysis": "Vekst er et mål som krever en definert størrelse og tidshorisont. Økt omsetning, produksjon eller BNP innebærer ikke automatisk økt lønnsomhet, velferd eller bærekraft.",
       "cultural_hypothesis": "Vi uttrykker konflikt mellom økonomisk vekst og andre verdier.",
       "alternative": "Angi vekstmålet og dokumenterte avveininger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Netthandel.no – Wallpoet bommer på vekstmålet 2025 (30.09.2026)",
+          "url": "https://netthandel.no/wallpoet-bommer-pa-vekstmalet-2025-fra-vekst-for-enhver-pris-til-lonnsom-vekst/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og artikkelutdrag om endring fra ekspansjon til lønnsomhetskrav. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12884,14 +12980,23 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Godta mindre betaling eller anerkjennelse enn man kunne oppnå.",
-      "critical_analysis": "Verdien av en avtale kan også ligge i trygghet, erfaring og andre vilkår.",
+      "critical_analysis": "Metaforen kan synliggjøre underprising av arbeid. Menneskeverd er likevel ikke en markedspris, og et lavere honorar kan være et frivillig valg med andre formål.",
       "cultural_hypothesis": "Vi sammenligner egen vurdering med markedspris.",
       "alternative": "Vurder hele avtalens vilkår og realistiske alternativer.",
       "variants": [
         "selge seg billig"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Elektro24-7 – Bransjen må slutte å selge seg for billig (27.08.2024)",
+          "url": "https://www.elektro247.no/forside/bransjen-ma-slutte-a-selge-seg-for-billig/401682",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett grunnform i tilgjengelig artikkelutdrag, med bøyd variant i overskriften. Bruk om prising av fagarbeid. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12953,12 +13058,21 @@
       "category": "økonomi",
       "assessment": "upresist",
       "meaning": "Maksimere resultat og minimere ressursbruk.",
-      "critical_analysis": "Målene kan være i konflikt; uten kvalitetskrav er optimalisering uklar.",
+      "critical_analysis": "Mest og minst er ufullstendige størrelser uten måleenhet. Angi hva som skal maksimeres, hvilke kostnader som regnes med, og hvilke kvalitets- og miljøkrav som ikke skal ofres.",
       "cultural_hypothesis": "Vi verdsetter effektivitet som et ideal.",
       "alternative": "Definer mål, minimumskrav og kostnader.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Drømmen om Facebook",
+          "url": "https://www.dagsavisen.no/kommentar/drommen-om-facebook/8285802",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i tilgjengelig kommentartekst om kommunal konkurranse om datasenteretableringer. Ikke belegg for første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13000,14 +13114,31 @@
       "category": "økonomi",
       "assessment": "metaforisk",
       "meaning": "Ha positivt resultat eller oppleve en fordel.",
-      "critical_analysis": "Et positivt resultat på én indikator utelukker ikke tap på andre.",
+      "critical_analysis": "En positiv verdi er meningsfull bare når målet, nullpunktet og tidsperioden er definert. En positiv indikator kan eksistere samtidig med negative virkninger på andre områder.",
       "cultural_hypothesis": "Vi uttrykker verdi som positivt fortegn.",
       "alternative": "Angi konkret indikator og sammenligningsgrunnlag.",
       "variants": [
         "være på plussiden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Børsen – Forbrukertillit: Verre enn under finanskrisa",
+          "url": "https://borsen.dagbladet.no/nyheter/verre-enn-under-finanskrisa-historisk-lavt/75989783",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Bøyd form ha vært på plussiden i tilgjengelig tekst om en forbrukertillitsindeks; ikke nødvendigvis et regnskapsmessig overskudd. Ikke belegg for første forekomst."
+        },
+        {
+          "title": "Bokmålsordboka – plusside",
+          "url": "https://ordbokene.no/bm/45327",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboksutdrag definerer substantivet som positiv side eller fordel; ikke ordrett hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
