@@ -6835,7 +6835,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i kommisjonens mandat, om involvering og kunnskapsinnhenting. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i mandatets avsluttende del om medvirkning og kunnskapsinnhenting; rapport planlagt våren 2027. Åpnet mandat og kontrollert relevant avsnitt. Kravet er ikke dokumentasjon på at involveringen er gjennomført."
         },
         {
           "title": "Regjeringen – Ekspertutvalg skal gjennomgå fastlegeordningen",
@@ -6843,7 +6843,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i omtale av referansegruppens involvering av yrkesgrupper og pasientorganisasjoner. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår."
+          "evidence_note": "Ordrett under Bred involvering, om referansegruppens oppgave med å inkludere yrkesgrupper og pasientorganisasjoner. Åpnet pressemelding og kontrollert avsnitt. Dokumenterer planlagt involvering, ikke resultat."
         }
       ],
       "status": "utkast"
@@ -7039,7 +7039,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i gjengitt stortingsvedtak om regionale klimatilpasningsnettverk. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i gjengitt stortingsvedtak nr. 459, 16. januar 2024, om pilotprosjekt for regionale klimatilpasningsnettverk. Åpnet Meld. St. 4 (2024–2025), kapittel 10, og kontrollert vedtaket og etterfølgende status. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -7076,7 +7076,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i mellomtittel om dialog i utfordrende situasjoner. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i mellomtittel og senere oppfordring i veilederens avsnitt om forebyggende dialog. Åpnet kapittel 8 og kontrollert begge forekomster. Kilden dokumenterer konkret rådgivning, ikke universell effekt."
         },
         {
           "title": "Meld. St. 22 (2018–2019) – Smartere innkjøp, kapittel 2",
@@ -7084,7 +7084,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i omtale av dialog med markedet gjennom konkrete møte- og høringsformer. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår."
+          "evidence_note": "Ordrett under Dialog med markedet i Meld. St. 22 (2018–2019), kapittel 2, med leverandørkonferanser, individuelle møter og høringer som eksempler. Åpnet dokument og kontrollert kontekst. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -7107,7 +7107,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i beskrivelsen av rollen ved oppfølging av arbeidstaker og arbeidsgiver. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i punkt om tillitsvalgtes og verneombuds rolle i sykefraværsarbeidet. Åpnet Navs veiledning og kontrollert punktet; kildeteksten mangler preposisjonen med før arbeidsgiver. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -7184,7 +7184,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert ordbokseksempel om å møte flere mennesker og våge mer. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i ordbokens eksempel under gutse på, med belegg fra aftenposten.no 22. april 2013. Åpnet NAOB og kontrollert sitat og datering. Originalartikkelen ikke kontrollert; ikke første forekomst."
         }
       ],
       "status": "utkast"
@@ -7280,7 +7280,7 @@
           "supports": "meaning, usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordboka registrerer skalere opp og gir produksjon som eksempel. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Åpnet Bokmålsordboka og kontrollert fast uttrykk skalere opp, med betydningen gjøre større og eksempel om produksjon. Ordboksregistrering, ikke datert historisk opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -21103,14 +21103,31 @@
       "category": "historie",
       "assessment": "misvisende",
       "meaning": "Kunnskap om fortiden fremstilles som vern mot gjentakelse.",
-      "critical_analysis": "Historisk kunnskap garanterer ikke forebygging, og nye forhold kan gi andre forløp.",
+      "critical_analysis": "Historisk kunnskap kan bidra til å unngå gjentakelse av feil, men er ingen garanti for at mennesker handler annerledes. Santayanas opprinnelige poeng handler om å bevare erfaring som grunnlag for fremskritt. Vurder konkrete årsaker og institusjoner fremfor å anta at historien gjentar seg mekanisk.",
       "cultural_hypothesis": "Vi gir erindring en forebyggende rolle.",
       "alternative": "Undersøk hvilke mekanismer som kan gjenta seg, og hvilke tiltak som kan endre dem.",
       "variants": [
         "Den som glemmer historien, er dømt til å gjenta den"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "George Santayana – The Life of Reason, Reason in Common Sense (1905), kapittel XII",
+          "url": "https://www.gutenberg.org/cache/epub/15000/pg15000-images.html",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Engelsk originalform kontrollert under Continuity necessary to progress: Those who cannot remember the past are condemned to repeat it. Norsk hoveduttrykk er en fri gjengivelse, ikke en ordrett oversettelse eller dokumentert første norsk forekomst."
+        },
+        {
+          "title": "Antirasistisk Senter – Det skjedde i fredstid",
+          "url": "https://antirasistisk.no/det-skjedde-i-fredstid/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Åpnet artikkel og kontrollert norsk variant med ikke husker historien, samt gjengitt engelsk original. Beslektet formulering, ikke identisk med hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21202,7 +21219,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En handling antas å bli husket som historisk viktig.",
-      "critical_analysis": "Synlighet i historiefortelling avhenger av kilder, utvalg og senere interesser.",
+      "critical_analysis": "Uttrykket tillegger en hendelse forventet varig historisk betydning. Historisk relevans kan først vurderes gjennom virkninger, ettertidens kilder og sammenligning med andre hendelser. Bruken kan mobilisere innsats, men er ikke i seg selv bevis på et historisk vendepunkt.",
       "cultural_hypothesis": "Vi knytter anerkjennelse til varig dokumentasjon.",
       "alternative": "Angi dokumentert betydning og skill den fra forventet ettermæle.",
       "variants": [
@@ -21210,7 +21227,24 @@
         "går inn i historiebøkene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Kontaktkonferansen 2026",
+          "url": "https://www.regjeringen.no/no/aktuelt/kontaktkonferansen-2026/id3146734/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett infinitivfrase i avslutningen av talen om utdanning, kompetanse og framtid. Åpnet taletekst og kontrollert avsnitt. Dokumenterer språkbruk, ikke at spådommen om historisk betydning er oppfylt."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – historiebok",
+          "url": "https://naob.no/ordbok/historiebok",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet fast uttrykk skrive seg inn i historiebøkene, med datert bruksbelegg fra Romerikes Blad 13. august 1981, s. 12. Åpnet ordbok og kontrollert registrering. Ikke ordrett hoveduttrykk eller første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
