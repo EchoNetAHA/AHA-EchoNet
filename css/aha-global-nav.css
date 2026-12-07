@@ -720,6 +720,53 @@ body.aha-product-shell :is(.aha-feed-page, .aha-insta-page) {
   scroll-margin-top: calc(var(--aha-global-header-height) + 14px);
 }
 
+/* Dark Contrast V1 — three personal workspaces only.
+   Black reading surfaces; color belongs to navigation and controls. */
+body.aha-product-shell .aha-feed-page { --workspace-color: #58d9c7; }
+body.aha-product-shell .aha-insta-page { --workspace-color: #aa91f7; }
+body.aha-product-shell .aha-lists-layout { --workspace-color: #74adff; }
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) {
+  --workspace-action: #f2f0ec;
+  background: #080808;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-heading {
+  background: #080808;
+  border-bottom: 3px solid var(--workspace-color);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) :is(.aha-workspace-kicker, .aha-social-kicker) {
+  color: var(--workspace-color);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch {
+  background: #171717;
+  border-color: #505050;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[aria-current="page"] {
+  background: var(--workspace-color);
+  color: #151515;
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a[aria-current="page"]:hover {
+  color: #151515;
+}
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose, .aha-feed-page .aha-personal-collection, .aha-feed-page .module-card, .aha-insta-page .insta-profile-shell, .aha-lists-layout .aha-list-find-controls, .aha-lists-layout .aha-list-stat-card) {
+  background: #080808;
+  box-shadow: none;
+  border-color: #363636;
+}
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose button[type="submit"], .aha-insta-page #insta-new-post, .aha-lists-layout .aha-collections-actions > .aha-tile-btn-primary) {
+  background: var(--workspace-action);
+  color: #151515;
+  border-color: var(--workspace-action);
+}
+body.aha-product-shell :is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) .aha-workspace-switch a:focus-visible,
+body.aha-product-shell :is(.aha-feed-page .aha-personal-compose button[type="submit"], .aha-insta-page #insta-new-post, .aha-lists-layout .aha-collections-actions > .aha-tile-btn-primary):focus-visible {
+  outline: 2px solid var(--workspace-color);
+  outline-offset: 3px;
+}
+body.aha-product-shell .aha-lists-layout .aha-list-stat-card strong {
+  color: var(--workspace-color);
+}
+
+
 /* The same quiet hierarchy for AHA's reading and writing surfaces.
    Keep structural styling opt-in and leave data and module contracts in place. */
 .aha-dashboard:is(.aha-knowledge-page, .aha-search-page) {
