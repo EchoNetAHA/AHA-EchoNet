@@ -754,10 +754,18 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uten bestemt form; i kjemi også om ikke-krystallinsk struktur.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/amorf",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -767,9 +775,17 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk amorphos, uten form, av a- og morphe, form eller skikkelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/amorf",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1099,10 +1115,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et sangstykke for én sanger med orkester, særlig i opera og oratorium.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/arie",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1113,9 +1137,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via italiensk aria fra gresk aer, luft.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/arie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -5067,20 +5099,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om diktning, musikk eller stemning: preget av sorg eller vemodig lengsel.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/elegisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av elegi og endelsen -isk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/elegisk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -5628,10 +5678,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Intens opplevelse av lykke, begeistring eller velvære; også et fagord i medisin og psykologi.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/eufori",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -5642,9 +5700,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk euphoria, av euphoros, om det å bære lett eller godt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/eufori",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -5996,20 +6062,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En liten plan flate, særlig på en slipt stein eller et prisme.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fasett",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "farger_og_former"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk facette, diminutiv av face, ansikt eller forside.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fasett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -8282,10 +8366,18 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Redd eller uhyggelig til mote.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/f%C3%A6len",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -8295,9 +8387,17 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt fælinn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/f%C3%A6len",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9276,18 +9376,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Dialektalt om en åpen flekk i skog eller mellom knauser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/glenne",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "natur_og_geografi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -9376,20 +9486,45 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kjenne sinne eller bitterhet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gremme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gremmes",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gremjast, av gremja.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gremmes",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9401,10 +9536,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som viser dårlig humør ved å opptre surt eller negativt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gretten",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9414,9 +9557,17 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av norrønt gretta, å grine.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gretten",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -9804,10 +9955,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Brun med et gyllent skjær.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gyllenbrun",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9818,7 +9977,7 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -11044,18 +11203,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Optisk fenomen der fjerne objekter kan synes å ligge høyere enn de faktisk gjør, blant annet ved varm luft over kjølig sjø.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hildring",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "natur_og_geografi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -11069,18 +11238,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært ord for himmelranden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/himmelbryn",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "natur_og_geografi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -12619,20 +12798,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om blant annet sinne: som holdes nede med anstrengelse; også om intens eller bitter kamp.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/innett",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er partisipp av ete, med et bilde av å ha spist noe i seg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/innett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -14628,10 +14825,18 @@
       "batches": [
         "notat_7"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med gul farge som korn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/korngul",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -14641,7 +14846,7 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -15932,18 +16137,28 @@
       "batches": [
         "notat_7"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Smykkestein av lapislasuli.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lasurstein",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "farger_og_former"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16343,20 +16558,38 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Noe som gir befrielse eller lindrende lettelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk lise, et adjektiv for det stille eller sakte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/lise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -17200,18 +17433,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som har mange sider eller fasetter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mangefasettert",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "farger_og_former"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -19123,19 +19366,29 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gul med brunlig skjær, som oker.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/okergul",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "natur_og_geografi",
           "farger_og_former"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -19895,10 +20148,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Belegg som kan dannes på kobber eller bronse over tid, også etterlignet kunstig; overført om et ærverdig alderspreg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/patina",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -19908,9 +20169,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk patina, om ferniss eller lakkering.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/patina",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -22271,20 +22540,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Anger over en handling, særlig i religiøs sammenheng over en synd.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ruelse",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk rūwenisse, av rūwen, å angre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ruelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -22739,10 +23026,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk om sang eller musikk fremført ute om kvelden eller natten, gjerne til ære for en person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/serenade",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -22753,9 +23048,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk sérénade fra italiensk serenata, av sereno, klar eller stille.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/serenade",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24218,10 +24521,18 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om sjø eller hav: rolig, med liten eller ingen sjøgang.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/smul",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -24231,7 +24542,7 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -25951,10 +26262,18 @@
       "batches": [
         "notat_7"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Blågrå i likhet med blankt eller anløpet stål.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/st%C3%A5lbl%C3%A5",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -25964,7 +26283,7 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -26368,10 +26687,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bokstavelig om sangsvanens lyd; overført om et kunstnerisk verk som blir skaperens siste før døden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/svanesang",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -26381,9 +26708,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Den overførte betydningen bygger på forestillingen om at svaner synger eller skriker rett før de dør.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/svanesang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -29834,18 +30169,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som vekker fysisk motvilje eller avsky; også om svært ubehagelig opptreden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vemmelig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "følelser_og_stemning"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33328,6 +33673,235 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Musikkutøvelse eller servering.",
           "example": "Verten trakterte gjestene med kaffe og kaker.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "stemning_v14",
+      "title": "Vemod, lykkerus og lettelse",
+      "summary": "Elegisk beskriver uttrykk eller stemning; eufori er en intens positiv følelse, lise er lettelse, ruelse er anger, og fælen beskriver frykt.",
+      "anchor_id": "sp-00177",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00177",
+          "relation_to_anchor": "anker",
+          "nuance": "Vemod i uttrykket.",
+          "example": "En elegisk melodi fylte det tomme rommet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00196",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sterk positiv følelse.",
+          "example": "Et øyeblikk av eufori fulgte seieren.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01130",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lettelse fra en belastning.",
+          "example": "Regnets sus var en lise etter dagens støy.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00791",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Anger med moralsk eller religiøs undertone.",
+          "example": "I ettertid fylte ruelsen ham.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01131",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Frykt og uhygge.",
+          "example": "Hun ble fælen da lyset sluknet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "motvilje_v14",
+      "title": "Bitterhet, tilbakeholdt sinne og avsky",
+      "summary": "Gretten beskriver dårlig humør som kommer til uttrykk. Innett fremhever sterke følelser som holdes nede; gremmes handler om bitterhet, og vemmelig om det som vekker avsky.",
+      "anchor_id": "sp-00330",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00330",
+          "relation_to_anchor": "anker",
+          "nuance": "Synlig dårlig humør.",
+          "example": "Han var gretten etter den søvnløse natten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00452",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Tilbakeholdt eller intens følelse.",
+          "example": "Hun svarte med innett raseri.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00329",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Den indre reaksjonen.",
+          "example": "Hun gremmes over den urettferdige avgjørelsen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01062",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avsky snarere enn vanlig irritasjon.",
+          "example": "En vemmelig lukt sivet ut fra kjelleren.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "fargenyanser_v14",
+      "title": "Fargenyanser og fargematerialer",
+      "summary": "Fargeordene viser til korn, oker, gyllen brunfarge eller stål. Lasurstein er et materiale, ikke en standardisert fargenyanse.",
+      "anchor_id": "sp-01167",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01167",
+          "relation_to_anchor": "anker",
+          "nuance": "En gul farge med korn som referanse.",
+          "example": "Det korngule håret fanget sollyset.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00680",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Jordpigmentets brungule preg.",
+          "example": "Et okergult hus lyste mellom grantrærne.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00344",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gyllent preg i brunfargen.",
+          "example": "Lyset la et gyllenbrunt skjær over åsen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01166",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Metallisk blågrått preg.",
+          "example": "Det stålblå havet lå stille.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01170",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Et mineralmateriale fremfor et rent fargeadjektiv.",
+          "example": "Ringen var prydet med en lasurstein.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "landskap_v14",
+      "title": "Horisont, hav og åpninger i landskapet",
+      "summary": "Himmelbryn beskriver himmelens rand, hildring er et optisk fenomen, glenne er en åpning i skogen, og smul beskriver sjøens ro.",
+      "anchor_id": "sp-00390",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00390",
+          "relation_to_anchor": "anker",
+          "nuance": "Synsinntrykk som avviker fra objektets faktiske plassering.",
+          "example": "En hildring fikk øya til å sveve over havet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00391",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Landskapets synlige møte med himmelen.",
+          "example": "Fuglene forsvant mot himmelbrynet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00325",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En åpning i landskapet.",
+          "example": "De slo seg ned i en glenne mellom furuene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01139",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sjøens ro, ikke lyset eller fargen.",
+          "example": "Båten søkte inn i smult farvann.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "overflate_v14",
+      "title": "Overflate, form og mange sider",
+      "summary": "Patina gjelder overflatens belegg eller preg av alder. Fasett betegner en avgrenset flate; mangefasettert fremhever flere sider, mens amorf beskriver manglende fast form.",
+      "anchor_id": "sp-00708",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00708",
+          "relation_to_anchor": "anker",
+          "nuance": "Alderens spor i overflate eller uttrykk.",
+          "example": "Bronsefiguren hadde fått grønn patina.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00209",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avgrenset flate.",
+          "example": "Lyset brøt i hver fasett av krystallen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00609",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Mangfold av sider.",
+          "example": "Portrettet ga et mangefasettert bilde av byen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01164",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Fravær av fast form.",
+          "example": "Tåken dannet en amorf masse mellom husene.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "musikkuttrykk_v14",
+      "title": "Sangformer og musikalske bilder",
+      "summary": "En arie er et solostykke, en serenade knyttes historisk til kveldsmusikk, og svanesang kan beskrive et siste kunstnerisk verk.",
+      "anchor_id": "sp-00037",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00037",
+          "relation_to_anchor": "anker",
+          "nuance": "Solostemmen i et større musikkverk.",
+          "example": "Sangeren fremførte en arie i andre akt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00809",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Anledning og hyllest.",
+          "example": "En serenade lød fra gårdsplassen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00937",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avslutningen på et kunstnerisk virke.",
+          "example": "Etter hans død ble romanen omtalt som hans svanesang.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
