@@ -58,3 +58,6 @@ Samlet kandidat mot hovedgrenen med 250 betydninger registrert som kildekontroll
 
 ## Nettleserregresjon – flere betydningsgrupper
 CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: polemikk og demagogi deler to grupper. Begge relasjonene er tilsiktede. Gruppen får en stabil data-meaning-group-id, og nettlesertesten kontrollerer begge gruppene og navigerer eksplisitt gjennom hver. Registeret og visuell utforming er uendret. Ny full CI kreves før merge.
+
+## V15 – tanker og erkjennelse
+25 nye betydninger, 24 med NAOB og én med fagartikkel fra Store norske leksikon (Frode Svartdal, kognitiv dissonans). Forblending har også verbartikkelen som støtte. Totalt 275 registrerte kildekontrollerte betydninger, 59 grupper, 263 medlemskap, 243 egne eksempler og 66 etymologier (+13). Hildet er utsatt fordi direkte NAOB-artikkel ikke kunne åpnes. Ordhistorie beholdt med uttrykkelig usikkerhet der kilden angir det. Tidligere register og gruppe-ID-er bevart. Bygger på den reparerte integrasjonsgrenen #1230. Full CI kreves.
