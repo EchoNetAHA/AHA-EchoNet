@@ -45,12 +45,29 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Motgang styrker oss.",
-      "critical_analysis": "Overlevelse kan også medføre varige skader.",
+      "critical_analysis": "Motgang kan føre til læring og tilpasning, men også til varig skade. Nietzsches førstepersonsform er ikke en empirisk regel om andre mennesker. Når formuleringen brukes som krav om motstandskraft, kan den gjøre skade til et spørsmål om personlig prestasjon.",
       "cultural_hypothesis": "Vi idealiserer motstandskraft.",
       "alternative": "Motgang kan gi læring, men også skade.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Friedrich Nietzsche – Götzen-Dämmerung, Sprüche und Pfeile, 8 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/cache/epub/7203/pg7203-images.html",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Tysk originalform i første person: Was mich nicht umbringt, macht mich stärker. Belegger tekstlig bakgrunn, ikke første norske oversettelse."
+        },
+        {
+          "title": "Klassekampen – Motgang kan være bra, 14. november 2019",
+          "url": "https://klassekampen.no/artikkel/2019-11-14/motgang-kan-vaere-bra",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt norsk du-form i artikkelens innledning, med tilskrivning til Nietzsche. Den tyske originalens pronomen er annerledes."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -549,12 +566,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Tålmodighet blir belønnet.",
-      "critical_analysis": "Det ønskede kan utebli.",
+      "critical_analysis": "Tålmodighet kan være verdifull når venting øker sannsynligheten for et ønsket utfall. Men det gode kan utebli, og venting kan ha en kostnad. Vurder om handling, endring av strategi eller en frist er mer hensiktsmessig.",
       "cultural_hypothesis": "Vi søker håp gjennom venting.",
       "alternative": "Vurder om venting øker muligheten for ønsket resultat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vente",
+          "url": "https://naob.no/ordbok/venting",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer ordtaket og flere varianter. Dag Solstad, Sleng på byen (1983), bruker en forkortet form; Ebba Haslund (1991) en omvendt variant; Sigmund Jensen, Hvite dverger, svarte hull (2002), s. 272, den eksakte formen. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1547,12 +1573,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Endring medfører usikkerhet.",
-      "critical_analysis": "Også dagens situasjon kan være usikker eller dårlig forstått.",
+      "critical_analysis": "Det kjente kan gi et bedre grunnlag for vurdering enn et ukjent alternativ, men dagens situasjon kan også være usikker. Uttrykket kan fremme status quo selv når endring har gode begrunnelser. Sammenlign realistiske utfall av både å bli og å endre.",
       "cultural_hypothesis": "Vi søker trygghet i det kjente.",
       "alternative": "Sammenlign risiko ved å bli og ved å endre.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – få",
+          "url": "https://naob.no/ordbok/fikk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordtak registrert i uttrykksartikkelen. Ingen førstebruksdatering i det kontrollerte belegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3324,12 +3359,29 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Den som har lite innsikt, kan være svært høylytt.",
-      "critical_analysis": "Stemmevolum eller synlighet sier ikke i seg selv noe om kompetanse.",
+      "critical_analysis": "Høylytthet er ikke en sikker indikator på manglende kunnskap. Ordtaket kan kritisere tom retorikk, men også avvise engasjerte eller tydelige stemmer uten å vurdere innholdet i argumentene.",
       "cultural_hypothesis": "Vi forbinder tilbakeholdenhet med klokskap.",
       "alternative": "Vurder argumentene, ikke hvor høylytt de fremføres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – tom",
+          "url": "https://ordbokene.no/nno/bm/61416",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer den beslektede formen tomme tønner ramler mest, med betydning knyttet til høylytthet og kunnskap. Ikke eksakt kar-form."
+        },
+        {
+          "title": "Hans A. Tvedt – Tomme tønner ramler mest, Klisjeer (2015, oppdatert 2019)",
+          "url": "https://klisjeer.no/2015/10/02/tomme-tonner-ramler-mest/",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Sekundær språkhistorisk gjennomgang av varianter med kar, tønner og vogner, blant annet Grubbe (1665). De eldre originalkildene er ikke kontrollert her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3375,12 +3427,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Spørsmål kan gi tilgang til kunnskap.",
-      "critical_analysis": "Svar kan komme uten spørsmål, og spørsmål kan forbli ubesvart.",
+      "critical_analysis": "Spørsmål kan åpne for informasjon, men ingen har garanti for svar. Noen spørsmål krever uavhengige undersøkelser, og maktforhold kan gjøre det risikabelt å spørre. Ansvar for åpenhet ligger også hos den som sitter på informasjonen.",
       "cultural_hypothesis": "Vi verdsetter initiativ i læring.",
       "alternative": "Still relevante spørsmål og undersøk svaret.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Erik Grimsøen – Forespørsel om havabbor, Team Colibri (2020)",
+          "url": "https://www.teamcolibri.no/2020/11/foresprsel-om-havabbor.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Hovedformuleringen uten komma i et blogginnlegg om å etterspørre informasjon fra Fiskeridirektoratet. Moderne bruksbelegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5451,12 +5512,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Selv negative hendelser antas å ha en positiv side.",
-      "critical_analysis": "Noen hendelser kan medføre skade uten en identifiserbar gevinst.",
+      "critical_analysis": "Noen vanskelige hendelser kan føre til læring, solidaritet eller endring, men ikke alle skader har en identifiserbar positiv følge. Kravet om å finne noe godt i alt kan påføre den som rammes en ekstra byrde. Anerkjenn tap før eventuelle læringsmuligheter vurderes.",
       "cultural_hypothesis": "Vi søker håp gjennom omfortolkning.",
       "alternative": "Noen vanskelige erfaringer kan gi læring, men ikke alle må gjøre det.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gal",
+          "url": "https://naob.no/ordbok/gal_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer ordtakets kjerne uten innledningen det er. Ingen datering av opphav i det kontrollerte belegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7828,12 +7898,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Mindre sosial tilbakeholdenhet forbindes med sannferdighet.",
-      "critical_analysis": "Fravær av hemninger garanterer ikke korrekt hukommelse, kunnskap eller vurdering.",
+      "critical_analysis": "Lavere hemninger kan føre til mer direkte tale, men garanterer ikke sannhet. Barn og berusede personer kan ha mangelfull informasjon, feiltolke hendelser eller huske feil. Skille oppriktighet fra faktisk korrekthet.",
       "cultural_hypothesis": "Uttrykket kan forveksle spontanitet med troverdighet.",
       "alternative": "Vurder utsagnets faktiske grunnlag uavhengig av talerens hemninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – full",
+          "url": "https://naob.no/ordbok/full",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer den beslektede får-formen, med forklaring knyttet til manglende hemninger. Ikke eksakt skal-form eller dokumentert førstebruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8463,12 +8542,29 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "En vurdering bør ikke avsluttes før utfallet er kjent.",
-      "critical_analysis": "Foreløpige vurderinger kan være nødvendige før alle opplysninger foreligger.",
+      "critical_analysis": "Et forløp kan få et uventet utfall, men det betyr ikke at foreløpige vurderinger er verdiløse. Planlegging krever beslutninger under usikkerhet. Skill mellom det man vet nå, sannsynlige utfall og endelig resultat.",
       "cultural_hypothesis": "Vi søker varsomhet ved uavklarte utfall.",
       "alternative": "Skill foreløpige konklusjoner fra endelig vurdering.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Eva S. Winther – Ingen kjenner dagen, Saltenposten, 1. juni 2017",
+          "url": "https://www.saltenposten.no/nyheter/ingen-kjenner-dagen/251886",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordlyd flere steder i et synspunkt om livets uforutsigbarhet. Forfatteren omtaler uttrykket som en salmelinje; dette er ikke i seg selv dokumentasjon på opprinnelse."
+        },
+        {
+          "title": "Foross – Lykksalig, lykksalig (2013)",
+          "url": "https://www.foross.no/salmebloggen/2013/10/28/lykksalig-lykksalig",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Gjengir uttrykket i salmeteksten med innledende dog. Dokumenterer salmetilknytning, ikke første bruk av ordtaket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8715,12 +8811,29 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "To alternativer fremstilles som likeverdige.",
-      "critical_analysis": "Likhet i én størrelse viser ikke at alle relevante egenskaper er like.",
+      "critical_analysis": "To alternativer kan være like målt i én størrelse, men ulike i andre relevante egenskaper. Uttrykket kan forenkle en sammenligning for tidlig. Angi hvilken målestokk som gjør alternativene like, og hvilke forskjeller som eventuelt består.",
       "cultural_hypothesis": "Vi bruker tallbilder for å nedtone forskjeller.",
       "alternative": "Sammenlign alternativene etter relevante kriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Shopify Norge – Psykologisk prising: 10 strategier for å øke salget",
+          "url": "https://www.shopify.com/no/blog/psykologisk-prising",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med det ene og det andre i en kommersiell tekst om hvordan like prismodeller kan oppfattes forskjellig. Ikke dokumentasjon på opphav."
+        },
+        {
+          "title": "DinOrdbok – one and a half",
+          "url": "https://www.dinordbok.no/engelsk-norsk/?q=one+and+a+half",
+          "supports": "comparative_usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Nær ordlyd i et oversettelseseksempel fra engelsk. Eksemplet er et svakt belegg for selvstendig norsk tradisjon, og daterer ikke uttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12548,12 +12661,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Hjelp kan gjengjeldes med hjelp.",
-      "critical_analysis": "Gjensidighet kan være verdifull, men bør ikke skjule press eller interessekonflikter.",
+      "critical_analysis": "Gjensidighet kan bidra til samarbeid, men hjelp trenger ikke være en transaksjon. En forventning om motytelse kan også skape press, avhengighet eller interessekonflikter. Skill frivillig gjensidighet fra forpliktelser og utilbørlige gjenytelser.",
       "cultural_hypothesis": "Vi knytter solidaritet til utveksling.",
       "alternative": "Avklar om hjelpen er frivillig og hvilke forventninger som finnes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tjeneste",
+          "url": "https://naob.no/ordbok/tjenester",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer ordtaksvarianten den ene tjeneste er den annen verd. Ikke eksakt moderne hovedordlyd; ingen datert ordtaksforekomst i artikkelen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12772,12 +12894,29 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Bedrag antas å bli avslørt før eller siden.",
-      "critical_analysis": "Noen løgner forblir uoppdaget, og avsløring krever ofte undersøkelse.",
+      "critical_analysis": "Løgner kan svekke troverdighet når de avsløres, men avsløring er ingen automatisk følge av usannhet. Kontroll, dokumentasjon og uavhengig journalistikk kan være nødvendig. Uttrykket kan ellers skape ubegrunnet trygghet om at sannheten vil seire av seg selv.",
       "cultural_hypothesis": "Vi håper at uærlighet begrenser seg selv.",
       "alternative": "Undersøk påstander og dokumentasjon uavhengig av forventet avsløring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Journalister i propagandaens tid",
+          "url": "https://www.aftenposten.no/meninger/i/zjxr/journalister-i-propagandaens-tid",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Bruker varianten løgnen har korte ben i en kommentar om propaganda. Kommentaren omtaler det som russisk ordtak; opprinnelsen er ikke kontrollert."
+        },
+        {
+          "title": "Jan Ketil Arnulf – Når sjefen lyver, 5. august 2022",
+          "url": "https://www.ketilarnulf.no/2022/08/05/nar-sjefen-lyver/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Flertallsvariant i faglig kommentar om ledelse og troverdighet. Forfatteren omtaler det som tysk; ulike tilskrivninger gir ikke i seg selv et sikkert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13366,12 +13505,29 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Gjentakelse bidrar til å huske.",
-      "critical_analysis": "Gjentakelse alene sikrer ikke forståelse.",
+      "critical_analysis": "Repetisjon kan styrke hukommelse og ferdigheter, men kan også befeste misforståelser. Kunnskap krever at innholdet er korrekt, og forståelse krever blant annet anvendelse, tilbakemelding og etterprøving. Gjentakelse av en påstand er ikke bevis.",
       "cultural_hypothesis": "Vi knytter læring til øvelse.",
       "alternative": "Prøv både gjenhenting og anvendelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk Byggebransje – HMS i praksis: Repetisjon er kunnskapens mor",
+          "url": "https://norskbyggebransje.no/af-handverk/hms-i-praksis-repetisjon-er-kunnskapens-mor",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk i overskrift om sikkerhetsopplæring; intervjuet knytter repetisjon til konkrete rutiner."
+        },
+        {
+          "title": "Språkskolen Topp Norsk – Hvordan lære norsk effektivt?, 15. april 2022",
+          "url": "https://toppnorsk.com/2022/04/15/hvordan-laere-norsk-effektivt/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk omtalt som ordtak i pedagogisk tekst om systematisk repetisjon. Ikke dokumentasjon på historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13465,12 +13621,29 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Egen erfaring fremheves som kunnskapskilde.",
-      "critical_analysis": "Erfaring kan være begrenset eller feiltolket.",
+      "critical_analysis": "Erfaring kan gi praktisk kunnskap, men er begrenset av hva man har opplevd og hvordan erfaringene tolkes. Enkelterfaringer kan også forsterke feiloppfatninger. Veiledning, teori, tilbakemelding og systematisk sammenligning kan bidra til bedre læring.",
       "cultural_hypothesis": "Vi gir levd erfaring høy troverdighet.",
       "alternative": "Sammenhold erfaring med andre kilder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – læremester",
+          "url": "https://naob.no/ordbok/l%C3%A6remester",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk som ordbokseksempel. Ingen datert første forekomst av ordtaket i det kontrollerte belegget."
+        },
+        {
+          "title": "Vakttårnets nettbibliotek – Er erfaring den beste læremester? (1951)",
+          "url": "https://wol.jw.org/no/wol/d/r3/lp-n/1951085",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk i tittel og brødtekst i en religiøs publikasjon som selv problematiserer ordtaket. Bruksbelegg, ikke empirisk dokumentasjon eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
