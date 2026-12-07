@@ -31,12 +31,21 @@
       "category": "filosofi",
       "assessment": "kontekstavhengig",
       "meaning": "Hendelser har årsak eller mening.",
-      "critical_analysis": "Årsak innebærer ikke nødvendigvis hensikt.",
+      "critical_analysis": "At en hendelse har årsaker betyr ikke at den har en hensikt. Forestillingen om mening kan gi trøst, men bør ikke påtvinges andre eller erstatte undersøkelse av faktiske årsaker.",
       "cultural_hypothesis": "Vi søker mening i tilfeldighet.",
       "alternative": "Hendelser kan ha årsaker uten en overordnet hensikt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kathrine Fredriksen – Alt skjer av en grunn!",
+          "url": "https://kathrine.blogg.no/?p=791",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og personlig refleksjon om utfallet av en konkurranse. Dokumenterer personlig bruk, ikke et filosofisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -483,12 +492,29 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Ambisjon og innsats åpner muligheter.",
-      "critical_analysis": "Evner, ressurser, regler og tilfeldigheter setter grenser.",
+      "critical_analysis": "Oppmuntring kan åpne handlingsrom, men ingen har ubegrensede muligheter. Helse, økonomi, opptakskrav, diskriminering og tilgjengelige tilbud påvirker utfallet. Muligheter bør beskrives uten å gjøre manglende suksess til personlig skyld.",
       "cultural_hypothesis": "Vi idealiserer individuell frihet.",
       "alternative": "Du kan utvikle mange muligheter gjennom innsats og støtte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Godalen videregående skole – Du kan bli hva du vil! (6. januar 2023)",
+          "url": "https://www.godalen.vgs.no/fokusnyhet/du-kan-bli-hva-du-vil.106157.aspx",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift i veiledning om utdanningsvalg. Teksten fremhever at første yrkesvalg ikke trenger å være endelig."
+        },
+        {
+          "title": "iTro – Skal jeg jobbe for å bli perfekt eller for å akseptere meg selv sånn som jeg er? (21. februar 2023)",
+          "url": "https://itro.no/ilivet/skal-jeg-perfeksjonere-meg-selv-eller-akseptere-meg-selv/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i mellomtittel, og beslektet formulering med alt i ingressen. Kritisk omtale av forventninger til selvrealisering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3108,12 +3134,21 @@
       "category": "økonomi",
       "assessment": "kontekstavhengig",
       "meaning": "Velvære kan ikke garanteres gjennom kjøp.",
-      "critical_analysis": "Varer og tjenester kan bidra til trygghet, opplevelser og helse.",
+      "critical_analysis": "Penger garanterer ikke lykke, men kan bedre trygghet og handlingsrom. Skill mellom øyeblikksfølelser, livstilfredshet og økonomiske levekår; uttrykket bør ikke brukes til å bagatellisere fattigdom.",
       "cultural_hypothesis": "Vi avgrenser menneskelig verdi fra handel.",
       "alternative": "Penger kan bidra til livskvalitet uten å garantere lykke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NHH – Lykke kan ikke kjøpes for penger. Eller? (7. desember 2018)",
+          "url": "https://nhh.no/nhh-bulletin/artikkelarkiv/2018/desember/lykke-kan-ikke-kjopes-for-penger.-eller",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Overskriften har formen uten bestemt artikkel og teksten varianten med innskuddet jo som kjent. Kronikken drøfter forskning om økonomisk trygghet og livstilfredshet. Ikke ordrett hele hoveduttrykket eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3251,12 +3286,21 @@
       "category": "filosofi",
       "assessment": "feil",
       "meaning": "Ingen muligheter fremstilles som utelukket.",
-      "critical_analysis": "Bokstavelig forstått strider utsagnet mot logiske og praktiske begrensninger.",
+      "critical_analysis": "Som oppmuntring kan uttrykket åpne for utfall som virker usannsynlige. Bokstavelig er det for vidt: fysiske, logiske og praktiske begrensninger finnes. Skill mellom mulig, sannsynlig og gjennomførbart.",
       "cultural_hypothesis": "Vi bruker overdrivelse som motivasjon.",
       "alternative": "Mange muligheter kan finnes selv når noen er utelukket.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – finaleomgang",
+          "url": "https://naob.no/ordbok/finaleomgang",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i sitat fra Bergens Tidende 1. november 2012, s. 31, om en slalåmdebut. Belegger konkret bruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4057,12 +4101,21 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "Prosessen har egen verdi.",
-      "critical_analysis": "Noen oppgaver har reelle sluttmål som må nås.",
+      "critical_analysis": "Prosessen kan ha egenverdi i læring, relasjoner og skapende arbeid. Men der målet er å oppnå en bestemt sikkerhet, rettighet eller leveranse, er det ikke tilstrekkelig å vise til at prosessen pågår.",
       "cultural_hypothesis": "Vi søker mening i erfaring fremfor prestasjon.",
       "alternative": "Vurder prosessens egenverdi og resultatets betydning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "LinkedIn – Jakten på mening",
+          "url": "https://no.linkedin.com/pulse/zen-og-kunstig-intelligens-kunsten-%C3%A5-vedlikeholde-et-sinn-watne-0squf",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering omtales eksplisitt som et munnhell i en refleksjon om mening, forbedring og mål. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5458,12 +5511,21 @@
       "category": "filosofi",
       "assessment": "misvisende",
       "meaning": "Individet fremstilles som opphav til sin egen virkelighet.",
-      "critical_analysis": "Tolkning påvirker opplevelse, men ytre hendelser og vilkår eksisterer ikke nødvendigvis på individets premisser.",
+      "critical_analysis": "Mennesker kan påvirke tolkninger, handlinger og deler av omgivelsene sine. Dette betyr ikke at tankene skaper alle ytre hendelser. Skill mellom subjektiv opplevelse, faktisk påvirkning og forhold utenfor individets kontroll.",
       "cultural_hypothesis": "Vi søker frihet fra ytre begrensninger.",
       "alternative": "Du kan påvirke tolkninger og noen livsvilkår, ikke kontrollere alt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "ARK – Monica Spord Molstad, Evighetens perspektiv",
+          "url": "https://www.ark.no/produkt/evighetens-perspektiv-9788230025505",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i bokpresentasjon om selvutvikling. Dokumenterer markedsført idé, ikke empirisk belegg for at tanker skaper ytre virkelighet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5540,12 +5602,21 @@
       "category": "livsvisdom",
       "assessment": "upresist",
       "meaning": "Forbedre seg selv etter et ideal.",
-      "critical_analysis": "Uten kriterier er det uklart hva som er best og hvilke hensyn som ofres.",
+      "critical_analysis": "Selvutvikling kan være meningsfull, men forestillingen om en stadig bedre versjon av seg selv mangler ofte et definert mål og kan gjøre alminnelige begrensninger til personlige mangler.",
       "cultural_hypothesis": "Vi behandler identitet som et forbedringsprosjekt.",
       "alternative": "Velg konkrete egenskaper eller ferdigheter du ønsker å utvikle.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ledernytt – Fra daglig leder til daglig gleder (2017)",
+          "url": "https://www.ledernytt.no/nyhetsarkiv/2017/q4/2017-10-01-fra-daglig-leder-til-daglig-gleder",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i en rådsliste til ledere, sammen med råd om tydelighet, motivasjon og egenomsorg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5600,12 +5671,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Ta kroppslige signaler på alvor.",
-      "critical_analysis": "Signaler kan være vanskelige å tolke og gir ikke alene sikker kunnskap om årsak.",
+      "critical_analysis": "Oppmerksomhet på kroppslige signaler kan være nyttig. Signalene er ikke alltid entydige; uttrykket er mest hjelpsomt når det ledsages av konkrete råd og faglig vurdering ved vedvarende eller alvorlige plager.",
       "cultural_hypothesis": "Vi verdsetter egen kroppserfaring.",
       "alternative": "Legg merke til signalene og undersøk vedvarende eller uklare plager.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Helsenorge – Informasjon om barn fra 0 til 2 år",
+          "url": "https://www.helsenorge.no/barn/0-2-ar/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i avsnittet om fysisk helse etter fødsel, sammen med konkrete råd om gradvis aktivitet og kontakt med helsepersonell ved behov."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5614,12 +5694,29 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Et problem fremstilles som rent mentalt.",
-      "critical_analysis": "Psykiske, kroppslige og sosiale forhold kan virke sammen; utsagnet kan bagatellisere reelle plager.",
+      "critical_analysis": "Tanker og forventninger påvirker erfaringer og handlinger, men kroppslige sykdommer, materielle forhold og sosiale belastninger har selvstendig betydning. Formuleringen må ikke brukes til å avvise symptomer eller behov for hjelp.",
       "cultural_hypothesis": "Vi kan skille kropp og sinn for skarpt.",
       "alternative": "Undersøk relevante kroppslige, psykiske og sosiale faktorer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kagge – Trine Åldstedt, Alt sitter i hodet (2011)",
+          "url": "https://kagge.no/produkt/alt-sitter-i-hodet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett boktittel i forlagets katalog, ISBN 9788248910473, pocketutgave 2011. Selvutvikling og NLP. Dokumenterer tittelbruk, ikke metodens effekt eller uttrykkets opphav."
+        },
+        {
+          "title": "Tibi – Alt sitter i hodet: hvordan få et bedre liv med NLP",
+          "url": "https://tibi.no/boker/bok?utgave=109094",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Bibliotekkatalogen bekrefter ordrett boktittel og selvutviklingskontekst. Ikke uavhengig dokumentasjon av NLP-effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5694,12 +5791,29 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Motstand kan være forbundet med utvikling.",
-      "critical_analysis": "En vanskelig situasjon er ikke i seg selv tegn på fremgang.",
+      "critical_analysis": "Ordspillet kan oppmuntre til innsats i motgang, men motgang er ikke i seg selv fremgang. Vurder konkret om innsatsen fører til læring, bedring eller bare økende belastning.",
       "cultural_hypothesis": "Vi omfortolker motstand som mulighet.",
       "alternative": "Undersøk om innsatsen faktisk bringer deg nærmere målet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norges Bondelag – Det er i motbakke det går oppover! (15. mars 2018)",
+          "url": "https://www.bondelaget.no/fylkeslag/buskerud/nyheter/det-er-i-motbakke-det-gar-oppover",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift og sitat fra fylkeslederens tale om organisasjonsutvikling. Dokumenterer metaforisk bruk, ingen sikker tilskrivning."
+        },
+        {
+          "title": "VG – Det er i motbakke det går oppover",
+          "url": "https://www.vg.no/nyheter/i/JzepJ/det-er-i-motbakke-det-gaar-oppover",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift i kommentar om europeisk krise og velferd. Viser overført bruk utenfor idrett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5722,12 +5836,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Utholdenhet fremstilles som ubetinget riktig.",
-      "critical_analysis": "Å avslutte et skadelig eller urealistisk prosjekt kan være klokt.",
+      "critical_analysis": "Utholdenhet kan være nyttig når målet fortsatt er realistisk og verdifullt. Å avslutte et skadelig eller urealistisk prosjekt, bytte strategi eller be om hjelp kan også være gode beslutninger.",
       "cultural_hypothesis": "Vi kan forveksle utholdenhet med dyd uavhengig av utfall.",
       "alternative": "Fortsett når målet er verdt kostnaden og metoden kan virke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokklubben – Peder Kjøs og Petter Wallace, Aldri gi opp (2019)",
+          "url": "https://www.bokklubben.no/selvutvikling-motivasjon-selvtillit-og-positiv-mental-innstilling/aldri-gi-opp-peder-kjoes/produkt.do?produktId=19490576",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett boktittel, også i bokpresentasjonen om vedlikehold av vaner og håndtering av tilbakeslag. E-bokutgave 2019."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6188,12 +6311,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Meningsfullt liv knyttes til utfordringer utenfor det kjente.",
-      "critical_analysis": "Trygge, kjente relasjoner og aktiviteter kan også gi et meningsfullt liv.",
+      "critical_analysis": "Nye erfaringer kan være verdifulle, men trygghet, hvile og kjente omgivelser er også legitime behov. Utfordringer bør være frivillige og tilpasset kapasitet og risiko.",
       "cultural_hypothesis": "Vi romantiserer brudd og nye erfaringer.",
       "alternative": "Utforsk nye erfaringer når de gir verdi, uten å undervurdere trygghet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Hva i alle dager gjør Hege Schøyen og Øivind Blunck i Operaen?",
+          "url": "https://www.dagbladet.no/kultur/hva-i-alle-dager-gjor-hege-schoyen-og-oivind-blunck-i-operaen/61477046",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i et intervju med Eli Kristin Hanssveen om en forestilling der utøverne prøver uvante roller. Ingen opphavstilskrivning."
+        }
+      ],
       "status": "utkast"
     },
     {
