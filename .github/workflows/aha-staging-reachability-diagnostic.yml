@@ -1,4 +1,4 @@
-name: AHA staging unauthenticated reachability diagnostic
+name: AHA staging gateway and public API diagnostic
 on:
   push:
     branches: [diagnostics/aha-staging-http-reachability]
@@ -29,3 +29,54 @@ jobs:
             fi
           done
           echo 'No authenticated request, no writes and no production request performed.'
+
+  public-api:
+    needs: reachability
+    runs-on: ubuntu-24.04
+    environment: kunstrommet-staging-test
+    timeout-minutes: 3
+    steps:
+      - name: Check existing publishable key and read-only service endpoints
+        env:
+          STAGING_PUBLIC_KEY: ${{ secrets.KR_STAGING_PUBLISHABLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          const base = "https://sstuzwppsheivczyqrim.supabase.co";
+          const key = process.env.STAGING_PUBLIC_KEY || "";
+          let legacy = false;
+          try {
+            const payload = JSON.parse(Buffer.from(key.split(".")[1], "base64url"));
+            legacy = payload.role === "anon" && payload.ref === "sstuzwppsheivczyqrim";
+          } catch {}
+          if (!legacy && !/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
+            console.error("Missing or invalid staging publishable key; diagnostic not executed.");
+            process.exit(1);
+          }
+          const headers = { apikey: key, ...(legacy ? { Authorization: "Bearer " + key } : {}) };
+          let health = false;
+          let rest = false;
+          for (const [label, path, method] of [
+            ["Auth health", "/auth/v1/health", "GET"],
+            ["REST zero-row probe", "/rest/v1/aha_kunstrommet_backup_slots?select=slot&limit=0", "HEAD"]
+          ]) {
+            try {
+              const response = await fetch(base + path, {
+                method, headers, redirect:"error", signal:AbortSignal.timeout(20000)
+              });
+              console.log(label + ": HTTP " + response.status);
+              if (label === "Auth health") health = response.ok;
+              else rest = response.ok;
+              if (response.body) await response.body.cancel();
+            } catch {
+              console.error(label + ": network failure or timeout");
+            }
+          }
+          console.log("No account login, response body logging, data rows, or database writes.");
+          if (!health || !rest) {
+            console.error("Service readiness not demonstrated; REST permission denial alone is not a database failure.");
+            process.exit(1);
+          }
+          console.log("PASS public API checks only; actual signed-in access and database preflight remain required.");
+          JS
