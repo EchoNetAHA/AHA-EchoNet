@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,79);
+assert.equal(api.stats(entries).checked,100);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,10);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,12);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,65);
+assert.equal(data.meaning_groups.length,17);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,86);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -61,7 +61,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,45);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,66);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -76,5 +76,18 @@ assert.equal(api.meaningGroups(data,byWord("bravur").id)[0].id,"eleganse");
 assert.ok(byWord("bravur").lexical.word_classes.includes("substantiv"));
 assert.ok(!byWord("bravur").lexical.word_classes.includes("adjektiv"));
 assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id===byWord("formidabel").id).relation_to_anchor==="beslektet");
-assert.ok(data.meaning_groups.slice(-4).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
+assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
+
+assert.equal(api.stats(entries).checked,100);
+assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
+assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
+assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
+assert.equal(api.meaningGroups(data,byWord("demagogi").id)[0].id,"ordstrid");
+assert.equal(api.meaningGroups(data,byWord("diminutiv").id)[0].id,"sprakanalyse");
+assert.ok(byWord("forfekte").lexical.word_classes.includes("verb"));
+assert.ok(byWord("burlesk").lexical.word_classes.includes("adjektiv"));
+assert.ok(data.meaning_groups.slice(-5).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
+assert.equal(data.meaning_groups.slice(-5).flatMap(g=>g.members).length,21);
+assert.ok(byWord("aforisme").sources[0].url.endsWith("/aforismer"));
+assert.ok(api.search(entries,{domain:"språk_og_litteratur",query:"metonymi",status:"kildekontrollert"}).some(e=>e.id===byWord("metonymi").id));

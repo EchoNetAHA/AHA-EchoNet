@@ -235,10 +235,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En selvstendig, konsentrert formulering av en tanke.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/aforismer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -341,10 +349,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et initialord som kan uttales som et vanlig ord.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/akronym",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -760,18 +776,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En feilaktig plassering av noe i en annen historisk periode enn den hører til; også brukt om foreldede forhold.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/anakronisme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -2806,13 +2832,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Overdrevent komisk, ofte med et grovt eller teatralsk preg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/burleske",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -3320,16 +3356,27 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å forsøke å få tilhengere gjennom appell til følelser og fordommer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/demagogi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "historie_og_samfunn"
+          "historie_og_samfunn",
+          "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -3666,10 +3713,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En ordform som uttrykker forminskelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/diminutiver",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -4704,14 +4759,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et dikt eller musikkverk med et vemodig og klagende preg; i antikken også dikt i et bestemt versemål.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/elegi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "kunst_og_musikk"
+          "kunst_og_musikk",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "substantiv"
@@ -4814,10 +4878,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som har ettertrykk eller fremhever noe språklig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/emfatiske",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -5024,10 +5096,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et lite dikt som uttrykker en tanke eller karakteristikk med et skarpt, ofte satirisk poeng.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/epigram",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -5233,10 +5313,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En omskrivning som demper eller forskjønner det man vil omtale.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/eufemismen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -5374,10 +5462,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En kort fortelling, ofte med dyr som representerer menneskelige egenskaper og formidler en moral; også brukt om en usann historie.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fabler",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6103,10 +6199,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En prangende eller høyttravende formulering med lite reelt innhold.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/floskler",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6430,14 +6534,23 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å hevde eller forsvare et syn eller standpunkt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forfekte",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "handling_og_oppførsel"
+          "handling_og_oppførsel",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "verb"
@@ -14433,10 +14546,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En beretning som ordner historiske hendelser etter tid; kan også være en oppdiktet historie.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kr%C3%B8niken",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -16634,10 +16755,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En språkfigur der man omtaler noe ved hjelp av et annet begrep som står i nær forbindelse med det.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/metonymi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -17195,10 +17324,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En vending som går igjen i folks tale.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/munnhell",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18900,10 +19037,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et kunstnerisk arbeid som gjenskaper stilen fra et eldre verk eller en eldre kunstretning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pastisj",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -19720,10 +19865,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En stridspreget diskusjon eller et innlegg som angriper et synspunkt, gjerne i offentligheten.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/polemikk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21550,10 +21703,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En kort setning som samler erfaring eller livsvisdom i et poeng.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sentens",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -25926,10 +26087,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En lang og gjerne oppstyltet eller lite interessant ytring; i eldre fagbruk også en musikalsk figur.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tiraden",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -26264,16 +26433,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En komisk omforming av et seriøst verk eller en sjanger, der det opphøyde gjerne får et hverdagslig eller grovt uttrykk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/travesti",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -30403,6 +30584,198 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Fremtoning, snarere enn graden av teknisk dyktighet.",
           "example": "En staselig bygård raget over torget.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "kortformer",
+      "title": "Korte litterære former og fyndord",
+      "summary": "En aforisme formulerer en tanke konsist; en sentens uttrykker gjerne livsvisdom, mens et epigram er et dikt. Et munnhell er derimot en vending som går igjen i bruken.",
+      "anchor_id": "sp-00009",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00009",
+          "relation_to_anchor": "anker",
+          "nuance": "Poenget ligger i den korte tankeformen.",
+          "example": "Han avsluttet essayet med en aforisme om tvil.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00808",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Den allmenne leveregelen eller innsikten.",
+          "example": "Bestemoren uttrykte sin livserfaring i en kort sentens.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00187",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Diktformen og den fyndige avslutningen.",
+          "example": "Hun skrev et epigram om byens selvhøytidelige ordfører.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00640",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gjentatt bruk, ikke nødvendigvis et originalt eller allmenngyldig utsagn.",
+          "example": "Det gamle munnhellet dukket opp ved hvert familiemåltid.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sprakfigurer",
+      "title": "Språkfigurer, omskrivning og tomme fraser",
+      "summary": "Ordene betegner forskjellige måter å skape mening eller forme en ytring på. En omskrivning er ikke automatisk en floskel.",
+      "anchor_id": "sp-00619",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00619",
+          "relation_to_anchor": "anker",
+          "nuance": "Forbindelsen mellom begrepene, ikke nødvendigvis en likhet.",
+          "example": "I utsagnet «hele kontoret jublet» står kontoret metonymisk for menneskene der.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00195",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Hensikten er å gjøre omtalen mindre skarp eller ubehagelig.",
+          "example": "Å omtale oppsigelser som en tilpasning av bemanningen kan fungere som en eufemisme.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00228",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Mangelen på substans, ikke bare at uttrykket er velkjent.",
+          "example": "Talen besto av floskler uten konkrete forslag.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sjangre",
+      "title": "Fortelling, dikt og litterær etterligning",
+      "summary": "Litterære former har forskjellige funksjoner: å formidle en moral, skildre historiske hendelser, uttrykke sorg eller etterligne en annen stil.",
+      "anchor_id": "sp-00707",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00707",
+          "relation_to_anchor": "anker",
+          "nuance": "Stiletterligning, uten krav om latterliggjøring.",
+          "example": "Hun skrev en pastisj over en roman fra 1800-tallet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00986",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Kontrasten mellom det høye innholdet og den lave formen.",
+          "example": "Teatergruppen laget en travesti av det høytidelige heltedramaet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00104",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Beskriver uttrykkets karakter; er ikke nødvendigvis etterligning.",
+          "example": "Romanen endte i et burlesk middagsselskap.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00200",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Den moralske fortellingen, ikke stiletterligningen.",
+          "example": "Elevene skrev en fabel om en gjerrig grevling.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00176",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sorg, savn og klage; ikke nødvendigvis etterligning.",
+          "example": "Komponisten skrev en elegi over den forsvunne hagen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00541",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Hendelsesforløpet og den kronologiske organiseringen.",
+          "example": "Hun skrev en krønike om familiens tre generasjoner.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "ordstrid",
+      "title": "Retorikk, argumentasjon og ordstrid",
+      "summary": "En polemikk er et stridspreget ordskifte. Å forfekte en mening er ikke i seg selv demagogi; vurderingen av demagogi avhenger av måten en søker tilslutning på.",
+      "anchor_id": "sp-00737",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00737",
+          "relation_to_anchor": "anker",
+          "nuance": "Motsetningen mellom standpunkter og den konfronterende formen.",
+          "example": "En kronikk om byplanlegging utløste en lang polemikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00240",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Selve forsvaret av en oppfatning, uten krav om ordstrid.",
+          "example": "Hun forfektet et annet syn på skolens oppgaver.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00122",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Måten man mobiliserer støtte på, ikke bare skarp uenighet.",
+          "example": "Kritikeren mente at innlegget var preget av demagogi.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00973",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lengden og formen på ytringen.",
+          "example": "Han svarte med en tirade om alt som hadde gått galt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00180",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Trykk og betoning, ikke nødvendigvis konflikt.",
+          "example": "Hun la emfatisk trykk på ordet «aldri».",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sprakanalyse",
+      "title": "Ordformer og tidsplassering",
+      "summary": "Akronym og diminutiv gjelder ordform; anakronisme gjelder tidsmessig feilplassering. Dette er faglig beslektede analysebegreper, ikke synonymer.",
+      "anchor_id": "sp-00013",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00013",
+          "relation_to_anchor": "anker",
+          "nuance": "Forkortelsens dannelse og uttale.",
+          "example": "Radar er et eksempel på et akronym.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00136",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En språklig form som kan gi et inntrykk av litenhet.",
+          "example": "Det tyske ordet Häuschen er et diminutiv av Haus.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00028",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Tidstilhørighet, ikke ordform.",
+          "example": "En elektrisk lykt i en fortelling fra vikingtiden kan være en anakronisme.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
