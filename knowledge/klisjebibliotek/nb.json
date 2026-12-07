@@ -7282,12 +7282,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Fjerne friksjon og forenkle arbeidsflyt.",
-      "critical_analysis": "Kontroller og redundans kan være nødvendige og ikke bare friksjon.",
+      "critical_analysis": "Prosessforbedring kan være nyttig, men metaforen antyder at friksjon alltid er unødvendig. Kontroll, faglig skjønn og tid til brukere kan være nødvendige deler av en tjeneste. Angi hvilke trinn som endres, hvordan kvalitet måles og hvem som bærer risikoen.",
       "cultural_hypothesis": "Vi idealiserer effektiv flyt.",
       "alternative": "Identifiser unødvendige steg uten å fjerne nødvendige kontroller.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "PwC – Operasjonell forbedring",
+          "url": "https://www.pwc.no/no/tjenester/consulting/operasjonell-forbedring.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett infinitivfrase under Prosessforbedring, i spørsmål om tids- og kostnadsreduksjon uten kvalitetstap. Kommersiell presentasjon, ikke uavhengig effektbelegg. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7424,12 +7433,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "En handling følger etablerte prosedyrer.",
-      "critical_analysis": "Etterlevelse viser ikke alene at rutinene er gode eller riktig tolket.",
+      "critical_analysis": "Rutiner kan sikre lik behandling og forutsigbarhet. Henvisningen blir tilslørende når den erstatter opplysninger om hvilken rutine som gjelder, dens hjemmel og muligheten for unntak eller klage. Be om den konkrete regelen og begrunnelsen.",
       "cultural_hypothesis": "Vi søker trygghet gjennom prosedyre.",
       "alternative": "Oppgi relevant rutine, faktisk etterlevelse og eventuelle avvik.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Verdal kommune – Rutiner og registreringsregler",
+          "url": "https://www.verdal.kommune.no/dokumentasjonsplan/dokumentasjonsplan/rutiner-og-registreringsregler/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering etter gjeldende rutiner i instrukser om journalføring av post. Ikke ordrett hoveduttrykk. Konkret, legitim administrativ bruk. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7438,12 +7456,29 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "En sak behandles og er ikke avgjort.",
-      "critical_analysis": "Opplysningen kan være nødvendig, men gir ikke i seg selv fremdrift eller frist.",
+      "critical_analysis": "Formuleringen kan være en presis statusopplysning, men alene sier den ikke hvem som behandler saken, hva som gjenstår eller når svar kan ventes. Ved forsinkelse er informasjon om årsak og forventet behandlingstid viktig.",
       "cultural_hypothesis": "Vi bruker statusmeldinger for å håndtere forventninger.",
       "alternative": "Oppgi behandlingsstadium, ansvarlig enhet og kjent frist.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Lavangen kommune – Begrepsforklaringer",
+          "url": "https://vagan.arkivplan.no/content/view/full/435127",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i forklaring av status B under Status på saker. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Sivilombudet – Statsforvalterens behandlingstid for rettighetsklager",
+          "url": "https://www.sivilombudet.no/uttalelser/statsforvalterens-behandlingstid-for-rettighetsklager/",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet flertallsform i omtale av plikten til å orientere om saksbehandling og forsinkelser. Gjengir også tidligere uttalelse 14. april 2023. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17369,12 +17404,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "En person viser til avgrenset formell myndighet.",
-      "critical_analysis": "Mandatgrenser kan være legitime, men behøver ikke utelukke veiledning eller videreformidling.",
+      "critical_analysis": "En avgrensning av mandat kan være nødvendig for å respektere kompetansefordeling og uavhengighet. Den kan også skape et ansvarsvakuum hvis ingen opplyser hvem som faktisk kan handle. Konkretiser mandatets grense og riktig beslutningsorgan.",
       "cultural_hypothesis": "Vi organiserer ansvar gjennom formelle grenser.",
       "alternative": "Avklar mandatet og hvem som kan håndtere saken.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – HV-016 skulle aldri vært nedlagt (2013)",
+          "url": "https://www.bt.no/innenriks/i/dveMw/hv-016-skulle-aldri-vaert-nedlagt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i intervju med ombudsmann Kjell Arne Bratli om myndigheten til å prøve og oppheve et vedtak. Dokumenterer hans uttalelse, ikke en selvstendig rettslig vurdering. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17826,12 +17870,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Ytringsretten forbindes med ansvar for konsekvenser.",
-      "critical_analysis": "Ansvar kan bety moralske hensyn, rettslige grenser eller kritikk; disse må ikke blandes sammen.",
+      "critical_analysis": "Ytringsfrihet innebærer ikke at alle ytringer er uten rettslige eller sosiale konsekvenser. Samtidig kan et uklart krav om ansvar brukes til å begrense legitim kritikk. Skill mellom lovlige begrensninger, etiske hensyn og andres rett til å imøtegå ytringer.",
       "cultural_hypothesis": "Vi søker balanse mellom uttrykk og hensyn til andre.",
       "alternative": "Presiser hvilken type ansvar og hvilken konkret ytring det gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norges institusjon for menneskerettigheter – Koranbrenning: Hva sier menneskerettighetene? (2023)",
+          "url": "https://www.nhri.no/2023/koranbrenning-hva-sier-menneskerettighetene/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i gjennomgang av rettslige grenser og hovedregelen mot forhåndssensur. Legitim faglig bruk, ikke nødvendigvis klisjé. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17994,12 +18047,29 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Politiske løsninger må ta hensyn til gjennomførbarhet og kompromiss.",
-      "critical_analysis": "Hva som er mulig kan endres gjennom organisering, kunnskap og institusjonelle valg.",
+      "critical_analysis": "Politikk krever kompromisser og hensyn til reelle begrensninger, men hva som er mulig påvirkes også av institusjoner, koalisjoner, ressurser og vilje til endring. Uttrykket kan gjøre dagens maktforhold til en tilsynelatende naturgitt grense.",
       "cultural_hypothesis": "Vi verdsetter praktisk handlekraft under begrensninger.",
       "alternative": "Skill aktuelle hindringer fra forhold som kan endres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Referat 18. juni 2020, sak nr. 5",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2019-2020/refs-201920-06-18?m=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i debatt om E18 og behovet for kompromisser. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Stortinget – Referat 5. februar 2026",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-02-05/?all=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hos Marie Sneve Martinussen i kritikk av partienes håndtering av Melkøya-saken. Dokumenterer retorisk bruk, ikke faktapåstandene i innlegget. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18008,12 +18078,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Vilje og prioriteringer framheves som drivkraft for politisk handling.",
-      "critical_analysis": "Vilje alene skaper ikke nødvendige ressurser, kompetanse eller oppslutning.",
+      "critical_analysis": "Politisk vilje er nødvendig for mange endringer, men ikke tilstrekkelig. Lover, ressurser, kompetanse og motstridende interesser kan begrense gjennomføring. Skill mellom mål, virkemidler, vedtak og dokumenterte resultater.",
       "cultural_hypothesis": "Vi knytter politisk endring til besluttsomhet.",
       "alternative": "Koble mål til konkrete virkemidler og gjennomføringsvilkår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Politikk er å ville (2023)",
+          "url": "https://www.dagsavisen.no/kommentar/politikk-er-a-ville/7619148",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med alltid og noe i kommentar om valg og politisk deltakelse. Forfatteren viser til Olof Palme i 1964; artikkelen er ikke primærbelegg for den historiske tilskrivningen. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18363,12 +18442,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Praktiske maktforhold og interesser vektlegges i politiske vurderinger.",
-      "critical_analysis": "Begrepet beskriver en tilnærming, men rettferdiggjør ikke enhver beslutning.",
+      "critical_analysis": "Realpolitikk er et legitimt politisk fagbegrep. Retorisk kan betegnelsen brukes til å fremstille en bestemt prioritering som uunngåelig og andre hensyn som naive. Oppgi hvilke interesser, risikoer og alternativer som ligger bak vurderingen.",
       "cultural_hypothesis": "Vi skiller praktisk handlekraft fra idealistiske ambisjoner.",
       "alternative": "Angi interesser, begrensninger og moralske eller rettslige hensyn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – realpolitikk",
+          "url": "https://snl.no/realpolitikk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Definisjon og eksempler fra utenrikspolitikk. Kilden dokumenterer begrepsinnhold, ikke at alle pragmatiske beslutninger er moralsk likegyldige. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18377,12 +18465,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Et tiltak kritiseres for å signalisere mer enn det oppnår.",
-      "critical_analysis": "Symboler kan også ha sosiale virkninger; manglende praktisk effekt må undersøkes.",
+      "critical_analysis": "Symbolpolitikk kan være en presis kritikk av tiltak som signaliserer handlekraft uten å løse problemet. Men betegnelsen kan også avvise tiltak før virkningene undersøkes. Symboler kan dessuten ha reelle normative og mobiliserende virkninger. Vurder gjennomføring og resultater.",
       "cultural_hypothesis": "Vi rangerer synlige resultater over markeringer.",
       "alternative": "Vurder mål, faktisk virkning og eventuell symbolsk betydning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – symbolpolitikk",
+          "url": "https://naob.no/ordbok/symbolpolitikk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboksdefinisjon og datert bruksbelegg hos Cecilie Høigård, Gategallerier (2002). Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18391,12 +18488,21 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Språk eller standpunkt beskrives som tilpasset rådende sosiale normer.",
-      "critical_analysis": "Begrepet kan dekke både hensynsfull språkbruk, sosialt press og uenighet om normer.",
+      "critical_analysis": "Begrepet kan betegne omstridte normer for akseptabel språkbruk. Som polemisk merkelapp kan det slå sammen hensynsfullhet, frykt for sosial sanksjon og faktisk sensur. Skill mellom kritikk av konkrete normer, diskriminering, frivillig høflighet og rettslige begrensninger.",
       "cultural_hypothesis": "Vi kan bruke merkelapper for å markere avstand til forventet konsensus.",
       "alternative": "Beskriv konkret norm, ytring og eventuell reaksjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – politisk korrekt",
+          "url": "https://snl.no/politisk_korrekt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Substantivformen politisk korrekthet forekommer i gjennomgangen av begrepets utvikling og ulike bruksmåter. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19120,12 +19226,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Beslutninger informeres av data.",
-      "critical_analysis": "Data avgjør ikke alene mål og verdiprioriteringer.",
+      "critical_analysis": "Data kan forbedre beslutningsgrunnlaget, men valget av indikatorer, datakvalitet og tolkningsmodell påvirker konklusjonen. Tall kan ikke alene avgjøre verdikonflikter. Angi datagrunnlag, usikkerhet, beslutningskriterier og hvem som har ansvar for avgjørelsen.",
       "cultural_hypothesis": "Vi gir målbare forhold særskilt autoritet.",
       "alternative": "Kombiner data med eksplisitte mål og faglig skjønn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kristiania – Supply Chain Management (SCM)",
+          "url": "https://www.kristiania.no/forskning/forskningsgrupper/samfunnsokonomi2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i forskningsgruppens oversikt over temaer i offentlige anskaffelser. Faglig bruk, ikke dokumentasjon av effekten av en bestemt metode. Relevant kildetekst kontrollert på åpnet side. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
