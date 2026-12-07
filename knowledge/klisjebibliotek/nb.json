@@ -6545,12 +6545,29 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Tilpasse organisasjonen til forventede endringer.",
-      "critical_analysis": "Fremtidsbildet og nødvendige tilpasninger kan være uavklarte.",
+      "critical_analysis": "Fremtidsmetaforen kan gi omstilling en positiv begrunnelse uten å vise hvilke scenarier som ligger til grunn. Oppgi konkrete endringer, forventede virkninger, kostnader og risiko.",
       "cultural_hypothesis": "Vi legitimerer omstilling gjennom forventninger.",
       "alternative": "Beskriv scenarier, risiko og konkrete tilpasninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Deloitte – Organisasjonsendringer i Deloitte",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18713062/organisasjonsendringer-i-deloitte?lang=no&publisherId=89288",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i pressemelding om organisering og kompetansebehov. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Kongsvinger kommune – Rekordtidlig strategi- og budsjettsamling",
+          "url": "https://www.kongsvinger.kommune.no/nyhetsarkiv/rekordtidlig-strategi-og-budsjettsamling-i-kongsvinger-vi-ma-sammen-rigge-oss-for-fremtiden",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift om omstilling, med konkret mål om kostnadsreduksjon fram til 2028. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6621,12 +6638,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Forstå overordnede sammenhenger.",
-      "critical_analysis": "Overordnet forståelse kan ikke erstatte avgjørende detaljer.",
+      "critical_analysis": "Et bredere perspektiv kan avdekke sammenhenger, men kan også brukes til å avvise konkrete innvendinger. Angi hvilke forhold som mangler i vurderingen.",
       "cultural_hypothesis": "Vi bruker visuell oversikt som bilde på innsikt.",
       "alternative": "Forklar sammenhengen og hvilke detaljer den avhenger av.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Jakt & Fiske – Må se det store bildet",
+          "url": "https://jaktogfiske.njff.no/nyheter-rype/ma-se-det-store-bildet/274477",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett uttrykk i overskrift om press på utmarksarealer og reindrift. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6635,12 +6661,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Velge en overordnet kurs.",
-      "critical_analysis": "Retning uten prioriteringer kan være for vag til å veilede handling.",
+      "critical_analysis": "Retning er ikke det samme som mål eller plan. Beskriv ønsket resultat, prioriteringer, ansvar og hvordan man vil måle fremdriften.",
       "cultural_hypothesis": "Vi ser organisasjoner som bevegelser mot et mål.",
       "alternative": "Angi mål, prioriteringer og hva som velges bort.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "DFØ – Hvem gjør hva i endringsprosesser?",
+          "url": "https://arbeidsgiver.dfo.no/omstilling-og-endringsledelse/endringsledelse/hvem-gjor-hva-i-endringsprosesser",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i veiledning om toppledelsens rolle og kommunikasjon av mål. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6663,12 +6698,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Sikre støtte eller godkjenning hos relevante aktører.",
-      "critical_analysis": "Informasjon, konsultasjon og reell medbestemmelse er forskjellige ting.",
+      "critical_analysis": "Forankring kan bety reell medvirkning eller bare innhenting av godkjenning. Angi hvem som har innflytelse, hva som kan endres og hvem som beslutter.",
       "cultural_hypothesis": "Vi søker legitimitet gjennom tilslutning.",
       "alternative": "Angi hvem som deltar, hva de kan påvirke og hva de har godkjent.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Morgenbladet – Nyslått mellomleder lurer: Hva vil det si å forankre?",
+          "url": "https://www.morgenbladet.no/aktuelt/nyslatt-mellomleder-lurer-hva-vil-det-si-a-forankre/9031149",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i en kritisk drøfting av ledelsesspråk. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6677,12 +6721,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Få deltakere til å føle ansvar for en beslutning.",
-      "critical_analysis": "Følt ansvar er ikke det samme som faktisk beslutningsmyndighet.",
+      "critical_analysis": "Engasjement kan styrkes gjennom faktisk innflytelse. Å kreve eierskap til beslutninger andre har tatt kan derimot forveksle ansvar med lojalitet.",
       "cultural_hypothesis": "Vi knytter motivasjon til innflytelse.",
       "alternative": "Vis hvilken innflytelse, myndighet og hvilket ansvar deltakerne har.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Matvett – Vi må skape eierskap og incentiver til redusert matsvinn i hele organisasjonen",
+          "url": "https://www.matvett.no/10-prinsipper-for-a-redusere-matsvinn-sammen/vi-ma-skape-eierskap-og-incentiver-til-redusert-matsvinn-i-hele-organisasjonen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift om matsvinn, med råd om mål og målinger. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6691,12 +6744,29 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Inkludere mange berørte parter.",
-      "critical_analysis": "Antall inviterte viser ikke hvor stor innflytelse de har.",
+      "critical_analysis": "Bred involvering må vurderes ut fra hvem som deltar, hvor tidlig de inviteres, hvilke innspill som vurderes og om de kan påvirke utfallet.",
       "cultural_hypothesis": "Vi legitimerer prosesser gjennom deltakelse.",
       "alternative": "Oppgi hvem som deltar, hvem som mangler og hvordan innspill brukes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Mandat for Omstillingskommisjonen",
+          "url": "https://nettsteder.regjeringen.no/omstillingskommisjonen/mandat/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i kommisjonens mandat, om involvering og kunnskapsinnhenting. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Regjeringen – Ekspertutvalg skal gjennomgå fastlegeordningen",
+          "url": "https://www.regjeringen.no/no/aktuelt/ekspertutvalg-skal-gjennomga-fastlegeordningen/id2923958/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i omtale av referansegruppens involvering av yrkesgrupper og pasientorganisasjoner. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6784,12 +6854,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Øke krav eller ambisjonsnivå.",
-      "critical_analysis": "Høyere krav kan gi kvalitet, men også kostnader eller utelukkelse.",
+      "critical_analysis": "Å heve listen kan uttrykke høyere ambisjoner, men er uklart uten en definert standard. Angi hvilke krav som økes, hvorfor og hvilke ressurser det forutsetter.",
       "cultural_hypothesis": "Vi forbinder høyde med prestasjon.",
       "alternative": "Angi hvilket krav som økes og vurder konsekvensene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Nailster – Om oss",
+          "url": "https://nailster.no/pages/about",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i bedriftens egen omtale av ambisjoner og utvikling. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6846,12 +6925,21 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Forbedringer som kan realiseres tidlig.",
-      "critical_analysis": "Kortsiktig gevinst kan skape langsiktige kostnader.",
+      "critical_analysis": "Tidlige gevinster kan gi læring, men må ikke forveksles med varig netto nytte. Mål kostnader, kvalitet, risiko og vedlikehold over tid.",
       "cultural_hypothesis": "Vi prioriterer synlig fremdrift.",
       "alternative": "Angi gevinstens tidshorisont og langsiktige konsekvenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digdir – Fra språkbarriere til trygg dialog: Slik utforsker politiet KI for å forstå alle",
+          "url": "https://www.digdir.no/stimulab/fra-sprakbarriere-til-trygg-dialog-slik-utforsker-politiet-ki-forsta-alle/7862",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i omtale av et prosjekt som bygger på eksisterende initiativer; teksten nevner arbeid med dokumentasjon av gevinster. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6860,12 +6948,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Samle erfaringer fra gjennomført arbeid.",
-      "critical_analysis": "Erfaring blir ikke automatisk til læring eller endret praksis.",
+      "critical_analysis": "Erfaringer blir ikke automatisk til kunnskap. Definer hva som skal undersøkes, hvordan funn registreres, og hvilke beslutninger de kan endre.",
       "cultural_hypothesis": "Vi bruker høsting som bilde på kunnskapsproduksjon.",
       "alternative": "Dokumenter observasjoner, læringspunkter og endringer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Meld. St. 4 (2024–2025), kapittel 10",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-4-20242025/id3056808/?ch=10",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i gjengitt stortingsvedtak om regionale klimatilpasningsnettverk. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6888,12 +6985,29 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Innlede samtaler med relevante parter.",
-      "critical_analysis": "En samtale kan være ensidig og uten påvirkning på beslutningen.",
+      "critical_analysis": "Dialog kan bidra til forståelse og løsning, men er ikke i seg selv en avtale eller et resultat. Angi deltakere, formål og hvordan uenighet følges opp.",
       "cultural_hypothesis": "Vi bruker samtale som tegn på åpenhet.",
       "alternative": "Angi deltakere, tema, beslutningsrom og videre oppfølging.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Veileder til trossamfunnsloven, kapittel 8",
+          "url": "https://www.regjeringen.no/no/dokumenter/veileder-til-trossamfunnsloven/id3091023/?ch=8",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i mellomtittel om dialog i utfordrende situasjoner. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Meld. St. 22 (2018–2019) – Smartere innkjøp, kapittel 2",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-22-20182019/id2641507/?ch=2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i omtale av dialog med markedet gjennom konkrete møte- og høringsformer. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6902,12 +7016,21 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Samarbeide om ønskede løsninger.",
-      "critical_analysis": "Godhet og enighet er ikke definerte, og interessekonflikter kan bestå.",
+      "critical_analysis": "Samarbeid er verdifullt når partene har reell påvirkning. Beskriv problemet, hva hver part kan bidra med, og hvordan interessemotsetninger håndteres.",
       "cultural_hypothesis": "Vi søker enighet som legitimitet.",
       "alternative": "Avtal kriterier, alternativer og hvordan uenighet håndteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Nav – Sykefravær og inkluderende arbeidsliv, rollen som tillitsvalgt eller verneombud",
+          "url": "https://www.nav.no/samarbeidspartner/tillitsvalgt-verneombud",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i beskrivelsen av rollen ved oppfølging av arbeidstaker og arbeidsgiver. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6970,12 +7093,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Se utover den umiddelbare oppgaven.",
-      "critical_analysis": "Et bredere perspektiv kan også avlede fra et konkret problem som må løses.",
+      "critical_analysis": "Å utvide perspektivet kan være nyttig, men konkrete detaljer kan være avgjørende. Angi hvilke nye forhold som skal undersøkes fremfor å avvise detaljspørsmål.",
       "cultural_hypothesis": "Vi forbinder høyere perspektiv med innsikt.",
       "alternative": "Angi hvilke nye forhold som endrer vurderingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gutse",
+          "url": "https://naob.no/ordbok/gutse",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert ordbokseksempel om å møte flere mennesker og våge mer. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7040,12 +7172,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Øke omfang eller kapasitet.",
-      "critical_analysis": "En metode som virker i liten skala kan endre egenskaper ved større volum.",
+      "critical_analysis": "Oppskalering kan være et presist fagbegrep. I strategispråk bør det angis hva som økes, fra hvilket nivå, med hvilken kapasitet og hvordan kvalitet sikres.",
       "cultural_hypothesis": "Vi forbinder vekst med suksess.",
       "alternative": "Test kapasitet, kostnad og kvalitet ved større omfang.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – skalere",
+          "url": "https://ordbokene.no/bm/skalere",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer skalere opp og gir produksjon som eksempel. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
