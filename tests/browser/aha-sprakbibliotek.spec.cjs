@@ -20,7 +20,7 @@ test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
  await page.route("**/knowledge/sprakbibliotek/intake.nb.json",r=>r.abort());await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("kunne ikke lastes");await expect(page.locator("#sp-query")).toBeDisabled();
 });
 
-test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("79 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
+test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("100 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
 
 test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
@@ -63,4 +63,18 @@ test("Språkbibliotek: glede, ros og normalisert oppslagsform",async({page})=>{
  await page.locator("#sp-query").fill("henrykt");await page.locator("#sp-results button[data-entry-id='sp-00379']").click();
  await expect(page.locator("#sp-detail")).toContainText("Glede, fryd og begeistring");
  await expect(page.locator("#sp-detail")).toContainText("Hun var henrykt over å få se havet igjen.");
+});
+
+test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page})=>{
+ await page.goto("/sprakbibliotek.html");
+ await expect(page.locator("#sp-status")).toContainText("100 kildekontrollerte");
+ await page.locator("#sp-query").fill("aforisme");await page.locator("#sp-results button[data-entry-id='sp-00009']").click();
+ await expect(page.locator("#sp-detail")).toContainText("Korte litterære former og fyndord");
+ await page.locator("#sp-detail button[data-related-id='sp-00187']").click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("epigram");
+ await expect(page.locator("#sp-detail")).toContainText("Diktformen og den fyndige avslutningen");
+ await page.locator("#sp-query").fill("polemikk");await page.locator("#sp-results button[data-entry-id='sp-00737']").click();
+ await page.locator("#sp-detail button[data-related-id='sp-00122']").click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("demagogi");
+ await expect(page.locator("#sp-detail")).toContainText("Måten man mobiliserer støtte på");
 });

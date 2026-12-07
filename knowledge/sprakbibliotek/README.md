@@ -28,3 +28,6 @@ Fire nye grupper: tristhet, sinne, merkelighet og varighet. 23 ord, 22 nye kilde
 
 ## Betydningsgrupper V6 – samlet integrasjon
 Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontrollerte betydninger, 12 betydningsgrupper med 65 ord. Betydningsnyanser er redaksjonelle sammenligninger og ikke ordrette ordbokdefinisjoner. Makeløst normalisert til makeløs, opprinnelig ordform og ID beholdt. Fortryllende har kilde i verbartikkelen fortrylle. Ordklassene i denne bolken er redaksjonell klassifikasjon. V4–V6 samles på den CI-godkjente V3-hovedgrenen. Ingen ny UI-utforming, ingen endring i de opprinnelige notatene.
+
+## V7 – litterære og retoriske begreper
+21 nye kildekontrollerte betydninger med direkte kontrollerte NAOB-artikler, 100 totalt. Fem nye redaksjonelle sammenligningsgrupper med 21 egne brukseksempler. Totalt 17 grupper med 86 medlemmer og 66 egne eksempler. De faglige gruppene rommer ulike begreper, ikke bare synonymer. Alle 1170 ID-er og originalformer beholdt; ingen nye ord eller sitater importert. Bygger på #1214, som må bestå full CI før integrasjon.
