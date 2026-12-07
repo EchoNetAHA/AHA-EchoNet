@@ -2252,12 +2252,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En hendelse fremstilles som svært betydningsfull.",
-      "critical_analysis": "Langsiktig betydning kan være uavklart.",
+      "critical_analysis": "Historisk betydning kan være reell, men vurderingen krever sammenligning med tidligere resultater og senere virkninger. Skille mellom et lovende resultat og etablert gjennombrudd.",
       "cultural_hypothesis": "Vi søker dramatiske vendepunkter.",
       "alternative": "Forklar hva som faktisk er nytt og hva som gjenstår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Historisk gjennombrudd",
+          "url": "https://www.aftenposten.no/viten/i/233pB/historisk-gjennombrudd",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og artikkeltekst om stamcelleforskning. Kilden gjengir forskernes vurdering, ikke en universell målestokk for historisk betydning. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7515,12 +7524,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En aktør uttrykker sterk motstand.",
-      "critical_analysis": "Verbvalget kan framstille saklig kritikk som sinne uten grunnlag.",
+      "critical_analysis": "Sterk kritikk er ikke nødvendigvis raseri. Ordvalget kan tillegge kilden en emosjonell intensitet og flytte oppmerksomheten fra saklige innvendinger til personens reaksjon.",
       "cultural_hypothesis": "Vi personifiserer konflikt gjennom følelser.",
       "alternative": "Gjengi kritikken og beskriv tonen dersom den kan dokumenteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Raser mot nettside",
+          "url": "https://www.vg.no/rampelys/i/kaJvjA/raser-mot-nettside",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og ingress; teksten omtaler krav om nedleggelse av en nettside. Siden er oppdatert 25.02.2003. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7529,12 +7547,21 @@
       "category": "medier",
       "assessment": "metaforisk",
       "meaning": "En aktør svarer på kritikk eller angrep.",
-      "critical_analysis": "Et svar trenger ikke være et motangrep; kampmetaforen kan skjerpe konflikten.",
+      "critical_analysis": "Et svar på kritikk fremstilles som et motangrep. Kampmetaforen kan skjule at svaret består av forklaring, nyansering eller delvis enighet.",
       "cultural_hypothesis": "Vi organiserer meningsutveksling som kamp.",
       "alternative": "Beskriv hva aktøren svarer og på hvilken påstand.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Slår tilbake (Lise Klaveness)",
+          "url": "https://www.dagbladet.no/sport/slar-tilbake/75739676",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift; artikkelteksten gjengir svar på kritikk knyttet til fotball og menneskerettigheter. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7569,12 +7596,29 @@
       "category": "medier",
       "assessment": "metaforisk",
       "meaning": "En konflikt fremstilles som svært intens.",
-      "critical_analysis": "Metaforen kan skjule samarbeid, nyanser og uenighetens faktiske omfang.",
+      "critical_analysis": "Krigsmetaforen kan overdrive en ordinær uenighet og framstille partene som fiender. Beskriv konfliktens faktiske innhold og konsekvenser.",
       "cultural_hypothesis": "Vi bruker konflikt som fortellermotor.",
       "alternative": "Beskriv partene, stridsspørsmålet og hvilke handlinger som har skjedd.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Full krig om parabol",
+          "url": "https://www.aftenposten.no/oslo/i/dRWaw/full-krig-om-parabol",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift om en boligtvist vedrørende en antenne. Fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Aftenposten – Full krig om bompengene",
+          "url": "https://www.aftenposten.no/oslo/i/l32ee/full-krig-om-bompengene",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett indeksert overskrift om finansiering av senketunnelen i Bjørvika. Fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7583,12 +7627,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "Kritikk fremstilles som særlig kraftig.",
-      "critical_analysis": "Uten sitat eller sammenheng vet leseren ikke hva styrkevurderingen bygger på.",
+      "critical_analysis": "Styrkeordet uttrykker intensitet, ikke kritikkens holdbarhet. Leseren trenger å vite hvilke påstander som fremmes og hva som underbygger dem.",
       "cultural_hypothesis": "Vi søker intensitet som nyhetsverdi.",
       "alternative": "Gjengi den konkrete kritikken og hvem som fremmer den.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagen – Bryter tausheten (21.11.2006)",
+          "url": "https://www.dagen.no/nyheter/bryter-tausheten/1048779",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i ingressen om kritikk fra en tidligere ungdomspastor. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7649,12 +7702,21 @@
       "category": "medier",
       "assessment": "kontekstavhengig",
       "meaning": "En aktør erkjenner mangler ved egen handling.",
-      "critical_analysis": "Utsagnet sier ikke nødvendigvis hvilke feil som er erkjent eller hva som endres.",
+      "critical_analysis": "Selvkritikk kan innebære reell erkjennelse, men formuleringen sier ikke alene om handlinger endres. Skill mellom innrømmelse, ansvar og dokumenterte tiltak.",
       "cultural_hypothesis": "Vi verdsetter offentlig ansvarstaking.",
       "alternative": "Angi konkret hva aktøren erkjenner og hvordan det følges opp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Tar selvkritikk",
+          "url": "https://www.aftenposten.no/norge/politikk/i/0QvrA/tar-selvkritikk",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift; artikkelen beskriver konkrete forhold en partileder kritiserer ved eget partis valgkamp. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7663,12 +7725,21 @@
       "category": "medier",
       "assessment": "metaforisk",
       "meaning": "En person uttaler seg etter en periode uten offentlige uttalelser.",
-      "critical_analysis": "Fravær av uttalelser er ikke nødvendigvis et bevisst hemmelighold.",
+      "critical_analysis": "Uttrykket kan være treffende når tidligere taushet er dokumentert. Ellers kan det skape et kunstig inntrykk av hemmelighold eller dramatisk avsløring.",
       "cultural_hypothesis": "Vi gir tidligere taushet dramatisk betydning.",
       "alternative": "Oppgi når personen sist uttalte seg og hva som er nytt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagen – Bryter tausheten (21.11.2006)",
+          "url": "https://www.dagen.no/nyheter/bryter-tausheten/1048779",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift; artikkelen oppgir at intervjuobjektet tidligere ikke ønsket å uttale seg offentlig om bakgrunnen for oppsigelsen. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7677,12 +7748,29 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En person gir en mer omfattende offentlig forklaring.",
-      "critical_analysis": "Formuleringen kan antyde at hele sannheten nå er fortalt uten å vise det.",
+      "critical_analysis": "Formuleringen lover åpenhet eller fullstendighet, men et intervju kan være selektivt. Vurder hvilke spørsmål som faktisk besvares.",
       "cultural_hypothesis": "Vi forventer avsløring gjennom personlige fortellinger.",
       "alternative": "Beskriv hva intervjuet omhandler og hvilke opplysninger som er nye.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Martin Andresen snakker ut i sjeldent intervju",
+          "url": "https://www.aftenposten.no/sport/fotball/i/l369xL/martin-andresen-snakker-ut-i-sjeldent-intervju-er-klar-for-ol-i-bridge",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift om intervju. Fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Aftenposten – Eva Sannum: Jeg vil ikke at noen skal tro at jeg snakker ut om min fortid med pressen og prinsen",
+          "url": "https://www.aftenposten.no/amagasinet/i/R9Kxkd/eva-sannum-jeg-vil-ikke-at-noen-skal-tro-at-jeg-snakker-ut-om-min-fortid-med-pressen-og-prinsen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ordrett sitat der intervjuobjektet tar avstand fra merkelappen. Fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7691,12 +7779,21 @@
       "category": "medier",
       "assessment": "metaforisk",
       "meaning": "En person forteller om noe personlig eller tidligere lite omtalt.",
-      "critical_analysis": "Åpenhetens grad avhenger av hva personen tidligere har delt.",
+      "critical_analysis": "Uttrykket kan framstille vanlige personlige opplysninger som en særlig dramatisk betroelse. Det kan også være treffende ved en faktisk ny og sårbar opplysning.",
       "cultural_hypothesis": "Vi framstiller privat erfaring som en fortelling om avsløring.",
       "alternative": "Beskriv hva personen velger å fortelle.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Jeg åpner opp om hva jeg syns om at alle skal «åpne opp» hele tiden",
+          "url": "https://www.dagsavisen.no/kommentar/apner-opp/8447951",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og kommentar, som eksplisitt analyserer uttrykket og gjengir en rekke medieeksempler. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7733,12 +7830,21 @@
       "category": "medier",
       "assessment": "holdbart",
       "meaning": "En foreløpig oversikt over tilgjengelige opplysninger.",
-      "critical_analysis": "Kvaliteten avhenger av skillet mellom verifiserte fakta og ubekreftede opplysninger.",
+      "critical_analysis": "En nyttig formulering når kunnskapen faktisk er foreløpig og avgrenset. Den bør ledsages av tidspunkt, kilder og tydelig skille mellom bekreftede opplysninger og usikkerhet.",
       "cultural_hypothesis": "Vi søker orientering under usikkerhet.",
       "alternative": "Skill bekreftet informasjon, påstander og åpne spørsmål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Fagbladet – Regjeringens plan for å få tusenvis ut i jobb. Dette vet vi så langt",
+          "url": "https://www.fagbladet.no/nyheter/regjeringens-plan-for-a-fa-tusenvis-ut-i-jobb-dette-vet-vi-sa-langt/121093",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og mellomtittel; artikkelen skiller foreløpig kjente tiltak fra den kommende presentasjonen. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8008,12 +8114,21 @@
       "category": "medier",
       "assessment": "metaforisk",
       "meaning": "En oppgave må gjennomføres før en kritisk frist.",
-      "critical_analysis": "Uttrykket kan øke dramatikken selv når tidsfristen er fleksibel.",
+      "critical_analysis": "Metaforen kan formidle reell tidsnød, men bør konkretiseres med frist, forventet skade ved forsinkelse og mulige tiltak.",
       "cultural_hypothesis": "Vi forbinder tidspress med spenning.",
       "alternative": "Oppgi fristen, hvorfor den gjelder og hva som skjer ved forsinkelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten / NTB-Reuters – Rapport: EU beskytter ikke godt nok mot evighetskjemikalier (18.11.2026)",
+          "url": "https://www.aftenposten.no/okonomi/i/7P0y74/rapport-eu-beskytter-ikke-godt-nok-mot-evighetskjemikalier",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i sitat fra rapportarbeidets leder om regulering av PFAS. Belegger sitert språkbruk, ikke journalistens egen formulering. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8050,12 +8165,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En aktør uttrykker bekymring for et alvorlig utfall.",
-      "critical_analysis": "Et fryktet scenario er ikke nødvendigvis sannsynlig.",
+      "critical_analysis": "Frykt kan være relevant som en persons opplevelse, men sier ikke nødvendigvis noe om sannsynligheten for et utfall. Skill mellom bekymring og dokumentert risiko.",
       "cultural_hypothesis": "Vi framhever mulige katastrofer som fortellingsdriv.",
       "alternative": "Skill bekymring, sannsynlighet og dokumentert risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "iOslo / Avisa Oslo – Fortvilet over det som skjer i Frogner-gata (16.08.2026)",
+          "url": "https://www.ioslo.no/a/31WAig/fortvilet-over-det-som-skjer-i-frogner-gata-naa-har-naboen-faatt-nok-f",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i gjengitt overskrift på iOslo; underliggende avisartikkel ikke fulltekstkontrollert. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8321,12 +8445,21 @@
       "category": "medier",
       "assessment": "kontekstavhengig",
       "meaning": "En person eller institusjon vil ikke uttale seg.",
-      "critical_analysis": "Å avstå fra kommentar er ikke i seg selv tegn på skyld eller hemmelighold.",
+      "critical_analysis": "Nekter kan skape inntrykk av aktiv motvilje. Oppgi om personen ikke ønsker å svare, ikke har svart, ikke kan svare eller trenger mer tid.",
       "cultural_hypothesis": "Vi tolker taushet som mulig informasjon.",
       "alternative": "Oppgi om aktøren avslo, ikke svarte eller ikke kunne nås.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Journalisten – Bergenspolitiet lukker munnen (28.09.2004)",
+          "url": "https://www.journalisten.no/bergenspolitiet-lukker-munnen/222435",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i ingressen, med uttrykkelig tidsmessig forbehold om at politimesteren ønsket å lese hele artikkelserien først. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8361,12 +8494,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En aktør møter økende krav eller belastninger.",
-      "critical_analysis": "En økning må knyttes til observerbare hendelser eller endrede vilkår.",
+      "critical_analysis": "Press er en metafor for forventninger eller krav. Skal det hevdes at presset øker, bør det konkretiseres hvem som fremmer hvilke krav, og hva som har endret seg.",
       "cultural_hypothesis": "Vi fremstiller politisk og sosial motstand som fysisk trykk.",
       "alternative": "Angi hvilke krav, reaksjoner eller endringer som utgjør presset.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten / VG – Presset øker på Ronaldo (26.09.2026)",
+          "url": "https://www.aftenposten.no/sport/fotball/i/XMyEEE/presset-oeker-paa-ronaldo-41-tar-kofferten-og-drar",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift om debatten rundt en fotballspillers rolle. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
