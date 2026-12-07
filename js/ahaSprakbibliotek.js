@@ -23,6 +23,7 @@ function validateMeaningGroups(data,ids){
   const members=new Set();
   for(const m of g.members){
    if(!ids.has(m.entry_id)||members.has(m.entry_id)||!["anker","nærsynonym","nyanse","beslektet","kontrast"].includes(m.relation_to_anchor)||(m.relation_to_anchor==="anker")!==(m.entry_id===g.anchor_id)||typeof m.nuance!=="string"||!m.nuance.trim())throw Error("Ugyldig ordrelasjon "+g.id);
+   if(m.example!==undefined&&(typeof m.example!=="string"||!m.example.trim()||m.example_basis!=="redaksjonelt_eksempel"))throw Error("Ugyldig brukseksempel "+g.id);
    members.add(m.entry_id);
   }
   if(!members.has(g.anchor_id))throw Error("Ordgruppe uten anker");

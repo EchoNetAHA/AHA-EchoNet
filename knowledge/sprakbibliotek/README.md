@@ -22,3 +22,6 @@ Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenke
 
 ## Betydningsrelasjoner V4
 Fire grupper med 20 ord. 15 nye betydninger kontrollert i NAOB; totalt 35. Hver gruppe har ett kanonisk anker og relasjoner (anker, nærsynonym, nyanse, beslektet, kontrast). Sammenligningen er redaksjonell og relasjonene gjelder ankerordet, ikke alle ordpar. Ingen ord antas å kunne erstatte hverandre i alle sammenhenger. Ordkort viser gruppen og direkte navigasjon til samme eksisterende ID. Eksisterende ID-er og originalformer bevart.
+
+## Betydningsgrupper V5
+Fire nye grupper: tristhet, sinne, merkelighet og varighet. 23 ord, 22 nye kildekontrollerte betydninger, 23 redaksjonelle brukseksempler (ikke sitater). Totalt åtte grupper med 43 ord og 57 kildekontrollerte betydninger. Molefunken normalisert til molefonken, opprinnelig ordform og ID beholdt. Kilder: NAOB og Bokmålsordboka. Relasjoner er redaksjonelle, gjelder ankerord og ikke alle ordpar.

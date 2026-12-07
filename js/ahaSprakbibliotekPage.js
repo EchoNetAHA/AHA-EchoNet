@@ -29,7 +29,7 @@ for(const g of api.meaningGroups(meaningData,e.id)){
  for(const m of g.members){const w=entries.find(x=>x.id===m.entry_id),li=node("li");if(!w)continue;
  const label=relationLabels[m.relation_to_anchor];if(w.id===e.id)li.append(node("strong",w.headword+" – "+label+" (valgt ord)"));
  else{const b=button(w.headword,()=>openRelated(w.id));b.className="sp-related";b.dataset.relatedId=w.id;li.append(b,node("span"," – "+label));}
- li.append(node("p",m.nuance));ul.append(li);}
+ li.append(node("p",m.nuance));if(m.example){const ex=node("p","Eksempel: "+m.example);ex.className="sp-example";li.append(ex);}ul.append(li);}
  group.append(ul);target.append(group);
 }
 if(e.related_cliche_ids.length){const links=node("section");links.className="kl-detail-section";links.append(node("h3","Relaterte klisjeoppføringer"),node("p","Formtreff som må vurderes i sammenheng."));for(const id of e.related_cliche_ids){const a=node("a",cliches.get(id)||id);a.className="aha-tile-btn";a.href="klisjebibliotek.html?entry="+encodeURIComponent(id);links.append(a);}target.append(links);}
