@@ -112,7 +112,7 @@ test("group finding is local, requires literal context and is reset on a changed
   const decision = page.getByLabel("Forholdet mellom gruppene");
   await page.getByLabel("Ordrett setning om utvalget").fill("Alle voksne svarte.");
   await expect(page.locator("#kw-scope-status")).toContainText("må finnes ordrett én gang");
-  await expect(decision.locator('[value="narrower"]')).toBeDisabled();
+  await expect(decision.locator('[value="narrower"]')).toHaveJSProperty("disabled", true);
   await page.getByLabel("Ordrett setning om utvalget").fill(scopeText);
   await decision.selectOption("narrower");
   await expect(page.locator("#kw-scope-status")).toContainText("Ikke bruk dette tallet for hele gruppen");
