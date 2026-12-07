@@ -70,3 +70,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## V18 – kunstens språk
 25 betydninger med 24 NAOB-artikler og én fagartikkel av Erik Mørstad i SNL (trompe-l'oeil). Fem grupper, 25 egne eksempler og 22 etymologier. Totalt 350 registrerte kildekontrollerte betydninger, 75 grupper, 338 medlemskap, 318 egne eksempler og 122 etymologier. Muse bruker substantivartikkelen muse_1. Tablå og tableau vivant er kildeklassifisert som substantiv; gobelin er dokumentert variant av gobeleng. Illusjonsmaling og da capo beholdes som kandidater. Alle 1170 ID-er, originalformer og 70 tidligere grupper bevart. Full CI og integrasjon gjenstår.
+
+## V19 – arkitektur og byggeskikk
+25 betydninger kontrollert mot 23 NAOB-artikler og 2 artikler i Bokmålsordboka (møne, vindski). Fem grupper, 25 egne eksempler og 18 etymologier. Totalt 375 registrerte kildekontrollerte betydninger, 80 grupper, 363 medlemskap, 343 egne eksempler og 140 etymologier. Sjalusi bruker artikkel sjalusi_2 om skjerming, ikke følelsen. Berm og ottoman utsettes; utfallsport beholdes i kandidatregisteret til historiske begreper. Alle 1170 ID-er, originalformer og 75 tidligere grupper bevart. Full CI og integrasjon gjenstår.

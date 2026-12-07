@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,350);
+assert.equal(api.stats(entries).checked,375);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,122);
+assert.equal(api.stats(entries).etymologies,140);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,75);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,338);
+assert.equal(data.meaning_groups.length,80);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,363);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,318);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,343);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,350);
+assert.equal(api.stats(entries).checked,375);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -426,8 +426,8 @@ assert.equal(byWord("bankerott").sources[0].url,"https://naob.no/ordbok/bankerot
 assert.ok(data.meaning_groups.slice(64,70).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V18: kunstens språk
-assert.equal(data.meaning_groups.slice(70).length,5);
-assert.equal(data.meaning_groups.slice(70).flatMap(g=>g.members).length,25);
+assert.equal(data.meaning_groups.slice(70,75).length,5);
+assert.equal(data.meaning_groups.slice(70,75).flatMap(g=>g.members).length,25);
 assert.equal(byWord("relieff").status,"kildekontrollert");assert.ok(byWord("relieff").lexical.word_classes.includes("substantiv"));
 assert.equal(byWord("basrelieff").status,"kildekontrollert");assert.ok(byWord("basrelieff").lexical.word_classes.includes("substantiv"));
 assert.equal(byWord("hautrelieff").status,"kildekontrollert");assert.ok(byWord("hautrelieff").lexical.word_classes.includes("substantiv"));
@@ -457,4 +457,38 @@ assert.ok(["relieff","basrelieff","hautrelieff","torso","ornament","siselere","p
 assert.equal(byWord("muse").sources[0].url,"https://naob.no/ordbok/muse_1");
 assert.equal(byWord("tablå").lexical.word_classes[0],"substantiv");
 assert.equal(byWord("illusjonsmaling").status,"kandidat");assert.equal(byWord("da capo").status,"kandidat");
-assert.ok(data.meaning_groups.slice(70).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(70,75).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V19: arkitektur og byggeskikk
+assert.equal(data.meaning_groups.slice(75).length,5);
+assert.equal(data.meaning_groups.slice(75).flatMap(g=>g.members).length,25);
+assert.equal(byWord("alkove").status,"kildekontrollert");assert.ok(byWord("alkove").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("entresol").status,"kildekontrollert");assert.ok(byWord("entresol").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gemakk").status,"kildekontrollert");assert.ok(byWord("gemakk").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("trappehus").status,"kildekontrollert");assert.ok(byWord("trappehus").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gjestgiveri").status,"kildekontrollert");assert.ok(byWord("gjestgiveri").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("patio").status,"kildekontrollert");assert.ok(byWord("patio").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("borggård").status,"kildekontrollert");assert.ok(byWord("borggård").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("peristyl").status,"kildekontrollert");assert.ok(byWord("peristyl").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kolonnade").status,"kildekontrollert");assert.ok(byWord("kolonnade").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("søylegang").status,"kildekontrollert");assert.ok(byWord("søylegang").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("pergola").status,"kildekontrollert");assert.ok(byWord("pergola").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("balustrade").status,"kildekontrollert");assert.ok(byWord("balustrade").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gavl").status,"kildekontrollert");assert.ok(byWord("gavl").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("møne").status,"kildekontrollert");assert.ok(byWord("møne").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gesims").status,"kildekontrollert");assert.ok(byWord("gesims").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("vindski").status,"kildekontrollert");assert.ok(byWord("vindski").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("shingel").status,"kildekontrollert");assert.ok(byWord("shingel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("adobe").status,"kildekontrollert");assert.ok(byWord("adobe").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("baldakin").status,"kildekontrollert");assert.ok(byWord("baldakin").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("armatur").status,"kildekontrollert");assert.ok(byWord("armatur").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kamin").status,"kildekontrollert");assert.ok(byWord("kamin").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kanapé").status,"kildekontrollert");assert.ok(byWord("kanapé").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("sjalusi").status,"kildekontrollert");assert.ok(byWord("sjalusi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("rullesjalusi").status,"kildekontrollert");assert.ok(byWord("rullesjalusi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("sjalusipult").status,"kildekontrollert");assert.ok(byWord("sjalusipult").lexical.word_classes.includes("substantiv"));
+assert.ok(["alkove","entresol","gemakk","patio","peristyl","kolonnade","pergola","balustrade","gavl","møne","gesims","shingel","adobe","baldakin","armatur","kamin","kanapé","sjalusi"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
+assert.equal(byWord("sjalusi").sources[0].url,"https://naob.no/ordbok/sjalusi_2");
+assert.equal(byWord("møne").sources[0].url,"https://ordbokene.no/bm/39841");
+assert.equal(byWord("vindski").sources[0].url,"https://ordbokene.no/bm/68458");
+assert.ok(data.meaning_groups.slice(75).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
