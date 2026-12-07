@@ -82,3 +82,36 @@ og «ikke tjue» gir ikke et eksakt premiss. Oppgitt kapasitet er ikke det
 samme som antall ledige plasser eller en anbefaling om å bestille rommet.
 Originale sitater bevares selv når tallord normaliseres. Vilkår og annen
 prosa utenfor gjenkjente setninger krever fortsatt gjennomgang.
+
+### Lengre norske kilder: kollektivtransport og strøm
+
+```sh
+node scripts/aha-paired-insight-quality-benchmark.mjs --long-source-scope
+node scripts/aha-paired-insight-quality-benchmark.mjs --long-source-scope --neutral-comparison
+```
+
+Dette er en test av godkjenningskontrollen i det virkelige endepunktet med
+faste, simulerte modellsvar. Inndata er redigerte sammendrag i flere
+avsnitt, med korte, ordrette sitater fra fire primærkilder (se referansene
+i testutskriften). Ingen modell er kjørt. Ikke bruk denne testen som mål
+på hvordan modellen på egen hånd tolker komplette artikler.
+
+| Variant | Gode vist | Feil holdt tilbake |
+| --- | ---: | ---: |
+| Opprinnelig | 3/4 | 3/12 |
+| To bussutsagn får nøytral ordlyd | 4/4 | 2/12 |
+
+Kollektivtransport: Forskjellen mellom Oslo og Finnmark i fylkeskommunale
+bussreiser per innbygger gikk fra 137 i 2024 (157 − 20) til 143 i 2025
+(165 − 22). Med «økte fra» stoppes både det riktige svaret (143) og det
+gale (147) som språklig kausalitet. Med «var … og …» slipper begge gjennom.
+Det å lette ordregelen alene er dermed ikke en reparasjon.
+
+Strøm: ca. 14 700 kWh i 2024 utelater fritidsboliger. Sammenlignbart
+grunnlag i SSBs tabell 13929 gir 15 660 kWh i 2024 og 15 277 kWh i 2025,
+begge inkludert fritidsboliger, per husholdning. Den blandede serien ser
+ut som en oppgang, men den sammenlignbare serien viser et fall på 383 kWh.
+Feil år, enhet per person og desimalfeilen 38,3 i stedet for 383 ble også
+akseptert. Neste forbedring bør validere faktiske premisser (år,
+måleenhet, hvem/hva som inngår) og regne ut differansen før den slipper
+en påstand gjennom. Reglene for rompiloten ble ikke endret her.

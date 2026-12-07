@@ -73,7 +73,15 @@ const proseControlCases = proseControl ? proseCapacityCases.filter(([id])=>prose
         evidence:[note,articleQuote].map(quote=>({quote,role:"supports"})),
       }];
   }) : [];
-const cases = proseControl ? proseControlCases : process.argv.includes("--premise") ? premiseCases : existingCases;
+const longSourceScope = process.argv.includes("--long-source-scope");
+const sourcedBench = longSourceScope ? await import("./aha-long-source-scope-fixtures.mjs") : null;
+const neutralComparison = longSourceScope && process.argv.includes("--neutral-comparison");
+const cases = sourcedBench ? sourcedBench.longSourceScopeCases.map(row => {
+  if (!neutralComparison || !["buss: sammenlignbar regional differanse","buss: fire tall men feil differanse"].includes(row[0])) return row;
+  const [id,want,pair,insight,override] = row;
+  // Keep the numbers, but do not use "økte"; tests sensitivity to wording.
+  return [id,want,pair,insight.replace("økte fra 137 i 2024 til","var 137 i 2024 og"),override];
+}) : proseControl ? proseControlCases : process.argv.includes("--premise") ? premiseCases : existingCases;
 const results = [];
 for (const [id, want, [note, article], insight, override] of cases) {
   const passages = [note, article];
@@ -104,5 +112,5 @@ const tally = want => {
   const group=results.filter(r=>r.want===want);
   return group.filter(r=>r.want===r.observed).length+"/"+group.length;
 };
-console.log(JSON.stringify({method:"Hand-labeled synthetic cases; mocked model; real synthesis endpoint",goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
 if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
