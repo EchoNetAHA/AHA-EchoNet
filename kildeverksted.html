@@ -71,6 +71,7 @@
       <div id="kw-review-panel" hidden>
         <div class="kw-grid kw-answers" id="kw-answer-summary"></div>
         <p id="kw-check" role="status"></p>
+        <p class="kw-proof" id="kw-scope-warning" data-match="no" hidden></p>
         <label>Din vurdering
           <select id="kw-verdict">
             <option value="">Ikke vurdert</option><option value="both">Begge kildene trengs</option>
@@ -78,6 +79,26 @@
           </select>
         </label>
         <label>Hva er fortsatt usikkert, og hva vil du sjekke? <textarea id="kw-next" rows="3" maxlength="2500"></textarea></label>
+        <details class="kw-scope" id="kw-scope-panel">
+          <summary>Vurder hvem artikkelen dekker</summary>
+          <div class="kw-scope-body">
+            <p>Et riktig tall kan gjelde en mindre gruppe enn påstanden din. Dette er din vurdering, ikke en automatisk godkjenning.</p>
+            <div class="kw-grid">
+              <label>Hvem gjelder påstanden? <input id="kw-scope-target" maxlength="240" placeholder="For eksempel alle 30–39-åringer"></label>
+              <label>Hvem dekker artikkelen? <input id="kw-scope-group" maxlength="240" placeholder="For eksempel spurte sykkelklubbmedlemmer"></label>
+            </div>
+            <label>Ordrett setning om utvalget <textarea id="kw-scope-quote" rows="2" maxlength="1200" placeholder="Hent setningen som avgrenser gruppen, også om den står i et annet avsnitt."></textarea></label>
+            <label>Forholdet mellom gruppene
+              <select id="kw-scope-decision" aria-describedby="kw-scope-status">
+                <option value="">Ikke vurdert</option>
+                <option value="same">Samme gruppe</option>
+                <option value="narrower">Artikkelen dekker en snevrere gruppe</option>
+                <option value="unclear">Uklart eller ikke sammenlignbart</option>
+              </select>
+            </label>
+            <p class="kw-proof" id="kw-scope-status" role="status"></p>
+          </div>
+        </details>
       </div>
     </section>
     <section class="kw-panel" aria-labelledby="kw-save-heading">

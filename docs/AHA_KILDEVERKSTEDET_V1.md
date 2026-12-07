@@ -13,3 +13,7 @@ Negative kontroller: gjenbruk samme svar med eller uten den andre kilden; merk e
 ## Avgrensning
 
 Ett eksplisitt lagret utkast per nettleserprofil, inkludert kildeutdrag og vurdering. Ingen autosave, nettimport, motor- eller AI-kall, eller overføring til sky, Samlinger, innsiktsarkiv eller originalnotat. Sletting gjelder bare verkstedets egen lokale kopi. En som har tilgang til samme nettleserprofil, kan åpne utkastet. Siden brukes til manuell vurdering og test av arbeidsflyten, ikke til å måle motorens kvalitet uten en separat motortest.
+
+## Manuell avgrensning av grupper
+
+Under sammenligningen er «Vurder hvem artikkelen dekker» valgfri. Oppgi hvem påstanden gjelder, hvem utdraget faktisk dekker og et unikt, ordrett utsagn fra artikkelen. Merk samme gruppe, snevrere gruppe eller uklart. Et smalere eller uavklart utvalg gir en advarsel, ikke en publiseringsbeslutning. Ingen vurdering sendes til innsiktsmotoren. Endring i kilder, spørsmål, svar eller feltene for utvalget fjerner merkingen, og du må velge på nytt. Felt og status følger det eksisterende lokale utkastet ved eksplisitt lagring.

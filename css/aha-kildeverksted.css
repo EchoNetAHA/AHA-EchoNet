@@ -66,3 +66,14 @@ body.aha-product-shell .kw > .aha-workspace-heading { margin-bottom: 0; }
 }
 
 .kw .kw-save-hint { color: var(--aha-color-muted); }
+
+.kw .kw-scope {
+  min-width: 0;
+  border: 1px solid var(--aha-color-line);
+  border-radius: var(--aha-radius-card);
+  background: var(--aha-color-surface-raised);
+  padding: 10px 12px;
+}
+
+.kw .kw-scope summary { margin: 0; min-height: 24px; }
+.kw-scope-body { display: grid; gap: 12px; margin-top: 10px; }
