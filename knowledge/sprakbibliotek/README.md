@@ -55,3 +55,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## Samlet integrasjon V6–V14
 Samlet kandidat mot hovedgrenen med 250 betydninger registrert som kildekontrollert, 54 grupper, 218 redaksjonelle eksempler og 53 etymologier. Oppdatert regresjonskontroll for korngul, som nå har en betydningsgruppe, og kontroll av snurt uten gruppe. 474 kontrollpåstander kjørt mot bibliotekets faktiske moduler i et tilpasset JS-miljø; URL-parseren og Node-assert er erstattet i denne isolerte kjøringen. Full Node- og nettleser-CI kreves før merge. Tidligere kildekontrollstatus er beholdt; ingen ny individuell kildeverifisering i denne integrasjonspakken. Kildeverkstedets samtidige endringer i main er beholdt. Ingen nye ord.
+
+## Nettleserregresjon – flere betydningsgrupper
+CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: polemikk og demagogi deler to grupper. Begge relasjonene er tilsiktede. Gruppen får en stabil data-meaning-group-id, og nettlesertesten kontrollerer begge gruppene og navigerer eksplisitt gjennom hver. Registeret og visuell utforming er uendret. Ny full CI kreves før merge.

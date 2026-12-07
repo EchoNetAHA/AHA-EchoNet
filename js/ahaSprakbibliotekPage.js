@@ -22,7 +22,7 @@ if(!e.sources.length)sources.append(node("p","Ingen kontrollert kilde ennå."));
 else{const ul=node("ul");for(const s of e.sources){const li=node("li"),url=api.safeSource(s.url),a=node(url?"a":"span",s.title||"Kilde");if(url){a.href=url;a.target="_blank";a.rel="noopener noreferrer";}li.append(a,node("span",s.verification==="verified"?" · Betydning kontrollert":" · Ikke kontrollert"));ul.append(li);}sources.append(ul);}target.append(sources);
 const relationLabels={anker:"Utgangspunkt",nærsynonym:"Nærsynonym",nyanse:"Betydningsnyanse",beslektet:"Beslektet",kontrast:"Kontrast"};
 for(const g of api.meaningGroups(meaningData,e.id)){
- const group=node("section");group.className="kl-detail-section sp-meaning-group";
+ const group=node("section");group.className="kl-detail-section sp-meaning-group";group.dataset.meaningGroupId=g.id;
  group.append(node("h3",g.title),node("p",g.summary),node("small","Redaksjonell sammenligning. Relasjonene gjelder gruppens utgangspunkt, ikke alle ordpar."));
  const anchor=entries.find(x=>x.id===g.anchor_id);group.append(node("p","Utgangspunkt: "+anchor.headword));
  const ul=node("ul");

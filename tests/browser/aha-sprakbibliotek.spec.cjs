@@ -75,9 +75,18 @@ test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page
  await expect(page.locator("#sp-detail h2")).toHaveText("epigram");
  await expect(page.locator("#sp-detail")).toContainText("Diktformen og den fyndige avslutningen");
  await page.locator("#sp-query").fill("polemikk");await page.locator("#sp-results button[data-entry-id='sp-00737']").click();
- await page.locator("#sp-detail button[data-related-id='sp-00122']").click();
+ const rhetorical=page.locator("#sp-detail [data-meaning-group-id='ordstrid']");
+ const argument=page.locator("#sp-detail [data-meaning-group-id='argumentets_holdbarhet']");
+ await expect(rhetorical).toBeVisible();await expect(argument).toBeVisible();
+ await expect(page.locator("#sp-detail button[data-related-id='sp-00122']")).toHaveCount(2);
+ await rhetorical.locator("button[data-related-id='sp-00122']").click();
  await expect(page.locator("#sp-detail h2")).toHaveText("demagogi");
- await expect(page.locator("#sp-detail")).toContainText("Måten man mobiliserer støtte på");
+ await expect(rhetorical).toContainText("Måten man mobiliserer støtte på");
+ await rhetorical.locator("button[data-related-id='sp-00737']").click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("polemikk");
+ await argument.locator("button[data-related-id='sp-00122']").click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("demagogi");
+ await expect(argument).toContainText("Måten en søker tilslutning på");
 });
 
 test("Språkbibliotek: filosofiske begreper og kryssnavigasjon",async({page})=>{
