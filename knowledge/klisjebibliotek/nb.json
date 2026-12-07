@@ -831,12 +831,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Endring er fortsatt mulig.",
-      "critical_analysis": "Noen biologiske, juridiske og praktiske frister er absolutte.",
+      "critical_analysis": "Det kan være mulig å gjøre en nyttig endring sent i livet. Utsagnet er likevel ikke en garanti for at alle muligheter forblir åpne eller at allerede inntruffet skade kan reverseres.",
       "cultural_hypothesis": "Vi ønsker håp.",
       "alternative": "Undersøk hvilke muligheter som fortsatt finnes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Helsedirektoratet – Bakgrunn, røykeavvenning",
+          "url": "https://www.helsedirektoratet.no/retningslinjer/roykeavvenning/bakgrunn",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Uttrykket inngår i en lengre formulering om å slutte å røyke. Dokumenterer konkret helsefremmende anvendelse, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1686,12 +1695,21 @@
       "category": "arbeidsliv",
       "assessment": "misvisende",
       "meaning": "En rolle kan overtas av andre.",
-      "critical_analysis": "En funksjon kan erstattes uten at personens relasjoner eller erfaring kan gjenskapes.",
+      "critical_analysis": "En organisasjon bør tåle at personer slutter, men erstatning av en funksjon er ikke det samme som erstatning av et menneske eller dets relasjoner og erfaringskunnskap.",
       "cultural_hypothesis": "Vi skiller individ fra organisatorisk rolle.",
       "alternative": "Planlegg for utskiftning uten å undervurdere individet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Hoff: Ingen er uerstattelig",
+          "url": "https://www.aftenposten.no/sport/fotball/i/6jP9GQ/hoff-ingen-er-uerstattelig",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt form i artikkeloverskrift; flertallsvariant i intervju om spillerbytter. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3120,12 +3138,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Spørsmål bør møtes med åpenhet.",
-      "critical_analysis": "Spørsmål kan bygge på falske premisser eller brukes til trakassering.",
+      "critical_analysis": "Uttrykket kan senke terskelen for læring. Det betyr ikke at spørsmål alltid er redelige eller relevante; ledende spørsmål kan også inneholde ubegrunnede premisser.",
       "cultural_hypothesis": "Vi vil senke terskelen for læring.",
       "alternative": "Oppmuntre spørsmål og undersøk premissene respektfullt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Barnehage.no – Lang natts ferd mot å bli barnehagelærer",
+          "url": "https://www.barnehage.no/lang-natts-ferd-mot-a-bli-barnehagelaerer/249630",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk i intervju om studiemiljø og lav terskel for å stille spørsmål."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3208,12 +3235,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Usikkerhet eller forsinkelse kan koste en mulighet.",
-      "critical_analysis": "Nøling kan også forhindre feil og tap.",
+      "critical_analysis": "Tid kan være avgjørende når kostnaden ved å vente er stor. I andre situasjoner kan rask handling uten kunnskap være mer skadelig enn grundig vurdering.",
       "cultural_hypothesis": "Vi forbinder besluttsomhet med seier.",
       "alternative": "Vurder kostnaden ved å vente og ved å handle.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Morgenbladet – Den som nøler, taper",
+          "url": "https://www.morgenbladet.no/aktuelt/den-som-noler-taper/9243838",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt overskrift i artikkel om klimapolitikk og budsjettavtale. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3991,12 +4027,29 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Gi slipp på en tidligere krenkelse.",
-      "critical_analysis": "Tilgivelse krever ikke glemsel, og erfaring kan beskytte mot ny skade.",
+      "critical_analysis": "Tilgivelse, forsoning og det å glemme er forskjellige prosesser. En person kan velge å tilgi uten å gjenoppta kontakt eller gi avkall på lærdom og beskyttelse.",
       "cultural_hypothesis": "Vi søker avslutning og forsoning.",
       "alternative": "Tilgivelse kan være mulig samtidig som grenser og minner bevares.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Élan magasin – Ti ting jeg vil si til mitt 18 år gamle selv",
+          "url": "https://www.elanmagasin.no/hjem/ti-ting-jeg-vil-si-til-mitt-18-ar-gamle-selv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering som mellomtittel i en personlig tekst med livsråd."
+        },
+        {
+          "title": "Jesu Kristi Kirke av Siste Dagers Hellige – Det beste har ennå ikke hendt",
+          "url": "https://www.churchofjesuschrist.org/study/liahona/2010/01/the-best-is-yet-to-be?id=p20%2Cp25&lang=nor",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering om tilgivelse og glemsel i norsk religiøs tekst fra 2010. Ikke eksakt sammenhengende hoveduttrykk eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4725,12 +4778,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "En handling vurderes etter mulige reaksjoner fra andre.",
-      "critical_analysis": "Sosiale konsekvenser kan være relevante, men forventet misbilligelse avgjør ikke hva som er riktig.",
+      "critical_analysis": "Uttrykket kan gjøre forestilte reaksjoner fra omgivelsene til et styrende argument. Omdømme kan være relevant, men andres antatte vurderinger er ikke i seg selv etisk begrunnelse.",
       "cultural_hypothesis": "Vi søker tilhørighet og frykter utestengelse.",
       "alternative": "Skill sosiale konsekvenser fra egne begrunnede verdier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – folk",
+          "url": "https://naob.no/ordbok/folk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt spørsmålsform i ordbokseksempel. Beslektet formulering hos Henrik Ibsen, Et dukkehjem (1879), s. 170; ikke identisk ordlyd eller første belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4795,12 +4857,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Ubehag fremstilles som en følge av sannheten.",
-      "critical_analysis": "At noe sårer, viser ikke at det er sant.",
+      "critical_analysis": "En ubehagelig opplysning kan være sann, men ubehag er ikke et sannhetskriterium. Formuleringen kan brukes til å avvise kritikk ved å fremstille motpartens reaksjon som bekreftelse.",
       "cultural_hypothesis": "Vi kan tolke motstand som bekreftelse.",
       "alternative": "Undersøk sannhetsinnholdet uavhengig av følelsesvirkningen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Sannheten svir, Hareide!",
+          "url": "https://www.vg.no/nyheter/i/yqplR/sannheten-svir-hareide",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk som innledning til overskrift i et politisk debattinnlegg. Belegger retorisk bruk, ikke sannheten i påstandene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5201,12 +5272,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Intuisjon brukes som beslutningsgrunnlag.",
-      "critical_analysis": "Magefølelse kan bygge på erfaring, men også på frykt, vane og fordommer.",
+      "critical_analysis": "Intuisjon kan bygge på erfaring og mønstergjenkjenning, men også på fordommer, frykt og tilfeldige assosiasjoner. Vurder hvor godt grunnlag magefølelsen har, særlig ved store konsekvenser.",
       "cultural_hypothesis": "Vi verdsetter kroppslig og erfaringsbasert kunnskap.",
       "alternative": "Bruk intuisjon som signal og kontroller den mot relevant informasjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Stol på magefølelsen",
+          "url": "https://www.forskning.no/psykologi/stol-pa-magefolelsen/1143218",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt artikkeltittel; artikkelen omtaler begrensninger ved bruk av intuisjon i ukjente situasjoner."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5215,12 +5295,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "La følelser og verdier styre valg.",
-      "critical_analysis": "Følelser kan stå i konflikt med hverandre og med langsiktige interesser.",
+      "critical_analysis": "Følelser kan gi innsikt i egne ønsker, men er ikke alene tilstrekkelige som moralsk kompass. Egne behov må også vurderes mot andres rettigheter og faktiske konsekvenser.",
       "cultural_hypothesis": "Vi gir følelser en rolle som moralsk kompass.",
       "alternative": "Vurder følelser, verdier, konsekvenser og alternativer samlet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Damaris Skole Vgs – Hjertets hemmelighet",
+          "url": "https://damaris-skole-vgs.no/hjertets-hemmelighet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt imperativform i en tekst som diskuterer følelsenes rolle i moralske valg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5407,12 +5496,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Livets begrensning brukes som oppfordring til å gripe muligheter.",
-      "critical_analysis": "Det samme premisset kan begrunne forsiktighet fordi konsekvenser også er irreversible.",
+      "critical_analysis": "Et begrenset liv kan begrunne både opplevelser og forsiktighet. Det følger ikke logisk at kortsiktig nytelse bør prioriteres foran framtidig trygghet eller hensyn til andre.",
       "cultural_hypothesis": "Vi søker begrunnelse for prioriteringer under tidspress.",
       "alternative": "Vurder hvilken handling som gir verdi gjennom livet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – Kraftig inntektsfall for Valen: Du lever bare én gang",
+          "url": "https://e24.no/norsk-oekonomi/i/rrmQ33/kraftig-inntektsfall-for-valen-du-lever-bare-en-gang",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt form i overskrift og intervju om økonomiske prioriteringer, juli 2026."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5444,12 +5542,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Vær oppmerksom på den aktuelle erfaringen.",
-      "critical_analysis": "Planlegging, minner og refleksjon kan også være verdifulle deler av livet.",
+      "critical_analysis": "Nærvær kan redusere unødvendig grubling, men planlegging og bearbeiding av tidligere erfaringer er også nyttige. Uttrykket bør ikke bli et krav om å undertrykke bekymringer.",
       "cultural_hypothesis": "Vi søker avstand fra grubling og bekymring.",
       "alternative": "Gi plass til nåtiden uten å avvise relevant fortid og fremtid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nu",
+          "url": "https://naob.no/ordbok/nu_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer infinitivsformen leve i nuet og viser blant annet til Liv Ullmann, Forandringen (1976), s. 152. Imperativformen i biblioteket er en grammatisk variant."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5458,12 +5565,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Livets begrensede varighet brukes som grunn til prioritering.",
-      "critical_analysis": "Korthet er relativ, og uttrykket avgjør ikke hvilke prioriteringer som er best.",
+      "critical_analysis": "Livets begrensning kan gi grunn til å prioritere det som betyr noe. Det avgjør ikke om man bør handle raskt, hvile, spare eller planlegge langsiktig.",
       "cultural_hypothesis": "Vi gir valg betydning gjennom bevissthet om dødelighet.",
       "alternative": "Vurder hvordan begrenset tid påvirker det konkrete valget.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Grip dagen, men husk at du skal dø",
+          "url": "https://ndla.no/r/norsk-sf-vg2/grip-dagen-men-husk-at-du-skal-do/e62d075824",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering i undervisningstekst om forgjengelighet, carpe diem og memento mori. Kilden daterer ikke første bruk av den norske formuleringen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5584,12 +5700,29 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "Samspill kan gi egenskaper som ikke følger av enkel summering.",
-      "critical_analysis": "Uttrykket sier ikke hvilke egenskaper som oppstår eller hvordan delene samvirker.",
+      "critical_analysis": "Samspill kan gi systemegenskaper som ikke kan forklares av isolerte deler. Men uttrykket dokumenterer ikke automatisk en synergieffekt; sammenhengen må undersøkes konkret.",
       "cultural_hypothesis": "Vi søker forståelse av komplekse systemer.",
       "alternative": "Beskriv samspillet og den konkrete egenskapen det frembringer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsforskning.no – Læreplanverket: Når delene blir viktigere enn helheten",
+          "url": "https://utdanningsforskning.no/artikler/2017/lareplanverket-nar-delene-blir-viktigere-enn-helheten/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk som mellomtittel i fagartikkel om læreplanarbeid. Dokumenterer anvendelse, ikke filosofisk opphav."
+        },
+        {
+          "title": "Store medisinske leksikon – psykisk helse",
+          "url": "https://sml.snl.no/psykisk_helse",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt form i omtale av WHOs definisjonsarbeid. Ingen tilskrivning til Aristoteles."
+        }
+      ],
       "status": "utkast"
     },
     {
