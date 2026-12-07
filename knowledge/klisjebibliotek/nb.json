@@ -2296,7 +2296,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Indeksert ingress med ordrett formulering om psykologistudenters læring; artikkelen presenterer konkrete fagpersoners vurderinger. Dokumenterer språkbruk, ikke opphav."
+          "evidence_note": "Ordrett i bildeteksten (ikke ingressen), 6. desember 2011. Artikkelen omtaler fagpersoners vurderinger av selvrefleksjon i psykologistudiet. Åpnet artikkel og kontrollert bildetekst; dokumenterer journalistisk formulering, ikke generell ekspertkonsensus eller opphav."
         }
       ],
       "status": "utkast"
@@ -2706,7 +2706,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett formulering i tilgjengelig søketekst, kritisert som forenklet merkelapp i skoledebatten."
+          "evidence_note": "Ordrett i Christine Barlands uttalelse under mellomtittelen Absurd, 13. mars 2026. Hun kritiserer en forenklet todeling i skoledebatten. Åpnet artikkel og kontrollert relevant avsnitt. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -4956,7 +4956,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Tilgjengelig søketekst viser ordrett formulering i mellomtittel med påfølgende beklagelse. Kilden dokumenterer språkbruk i en konkret sak."
+          "evidence_note": "Ordrett i redaksjonell mellomtittel om beklagelse etter diskrimineringssak. Den påfølgende uttalelsen fra fungerende HR-direktør bruker aktiv form og omtaler kompensasjon; ikke feilaktig tilskrevet som ordrett passivt sitat. Åpnet artikkel og kontrollert relevant avsnitt. Ikke opphavsbelegg."
         },
         {
           "title": "Dagsavisen – Granskning: En rekke feil ble begått i Tolga-saken",
@@ -6636,7 +6636,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i pressemelding om organisering og kompetansebehov. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i Cecilia Flatums uttalelse i Deloittes pressemelding 10. november 2025 om omorganisering og mulig nedbemanning. Åpnet pressemelding og kontrollert relevant avsnitt. Kilden dokumenterer selskapets begrunnelse, ikke uavhengig effekt eller opphav."
         },
         {
           "title": "Kongsvinger kommune – Rekordtidlig strategi- og budsjettsamling",
@@ -6752,7 +6752,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i veiledning om toppledelsens rolle og kommunikasjon av mål. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett under Toppleders rolle i DFØs veiledning om endringsprosesser, sammen med kommunikasjon av mål og etablering av roller. Åpnet veiledning og kontrollert relevant avsnitt. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -6812,7 +6812,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i overskrift om matsvinn, med råd om mål og målinger. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "evidence_note": "Ordrett i overskrift til prinsipp 5 om matsvinn. Brødteksten konkretiserer blant annet måling, medarbeiderinvolvering og rapportering. Åpnet fagtekst og kontrollert både overskrift og tiltak. Ikke opphavsbelegg."
         }
       ],
       "status": "utkast"
@@ -9324,12 +9324,21 @@
       "category": "historie",
       "assessment": "misvisende",
       "meaning": "Mektige aktører antas å dominere historieskrivingen.",
-      "critical_analysis": "Makt påvirker kilder og fortellinger, men tapere, minoriteter og uavhengige forskere kan også dokumentere historien.",
+      "critical_analysis": "Historiske kilder kan gjenspeile skjev maktfordeling, men også tapere, marginaliserte grupper og vanlige mennesker etterlater seg kilder. Historikere kan sammenligne dokumenter, arkeologiske spor og perspektiver. Uttrykket er en påminnelse om kildekritikk, ikke grunn til å avvise all historieskriving.",
       "cultural_hypothesis": "Uttrykket kan uttrykke mistillit til offisielle fortellinger.",
       "alternative": "Undersøk hvilke kilder som er bevart, og hvilke perspektiver som mangler.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Oslo / forskning.no – 2000 år gammel papyrus gir glimt fra hverdagslivet i Egypt",
+          "url": "https://www.forskning.no/kulturhistorie-partner-universitetet-i-oslo/2000-ar-gammel-papyrus-gir-glimt-fra-hverdagslivet-i-egypt/311564",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i Jens Mangeruds uttalelse under En annen stemme enn seierherrene. Åpnet artikkel og kontrollert avsnittet om hverdagsdokumenter. Ikke historisk opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21110,12 +21119,21 @@
       "category": "historie",
       "assessment": "metaforisk",
       "meaning": "Framtidige vurderinger av våre handlinger framheves.",
-      "critical_analysis": "Framtidige tolkninger vil kunne variere og kan ikke brukes som sikkert bevis i dag.",
+      "critical_analysis": "Uttrykket bruker forestilte framtidige vurderinger som moralsk autoritet. Det kan framheve langsiktig ansvar, men framtidens dom er ikke kjent og erstatter ikke begrunnelse i nåtiden. Konkretiser hvilke konsekvenser eller etiske prinsipper som står på spill.",
       "cultural_hypothesis": "Vi forestiller oss historien som en moralsk domstol.",
       "alternative": "Vurder dagens ansvar med tilgjengelig kunnskap og tydelige kriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – SVs nestleder sørger over budsjettenigheten: – Historien vil dømme oss (3. desember 2025)",
+          "url": "https://www.aftenposten.no/norge/politikk/i/7pn95V/svs-nestleder-soerger-over-budsjettenigheten-historien-vil-doemme-oss",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i åpent synlig overskrift, tilskrevet Marian Hussein i forbindelse med budsjettavtalen. Datering og ingress kontrollert; abonnementsbeskyttet brødtekst ikke kontrollert. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
