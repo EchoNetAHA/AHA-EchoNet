@@ -460,8 +460,16 @@
           "url": "https://www.regjeringen.no/no/aktuelt/oecd-om-norge-hoy-okonomisk-aktivitet-og-utfordringer-i-finanspolitikken/id2901644/",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Trygve Slagsvold Vedum bruker grunnuttrykket om tøffere politiske prioriteringer; subjektet er politikerne, ikke vi."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Trygve Slagsvold Vedum (Sp) argumenterer for at politikerne må våge å prioritere tøffere, i en kommentar til OECDs vurdering av norsk økonomi. Beslektet formulering, ikke identisk vi-form."
+        },
+        {
+          "title": "Meld. St. 35 (2024–2025) – Norges arbeid med bærekraftsmålene",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-35-20242025/id3110260/?ch=7",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Grunnuttrykket våge å prioritere brukes om strategisk og modig ledelse i forvaltningen. Beslektet formulering, ikke eksakt hovedsetning."
         }
       ],
       "status": "utkast"
@@ -2070,8 +2078,8 @@
           "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2026-2027/refs-202627-11-11/?all=true",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Nær variant med ta regningen, i debatt om finansiering av kommunale renseanlegg."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Referatet inneholder den beslektede formuleringen om at noen må ta regningen ved større investeringer. Bruk i diskusjon om offentlig finansiering; ikke eksakt ordlyd eller dokumentasjon på den økonomiske påstandens riktighet."
         }
       ],
       "status": "utkast"
@@ -2144,19 +2152,35 @@
       "sources": [
         {
           "title": "Stortinget, 19. desember 2025 – Erlend Larsen (H)",
-          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-12-19/?m=6&t-id=143900-GP",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-12-19/?m=6&s=eide",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Eksakt uttrykk gjentas tre ganger i næringspolitisk innlegg."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Erlend Larsen (H) gjentar den eksakte hovedformuleringen tre ganger i samme innlegg om næringspolitikk, budsjett og skatter."
         },
         {
           "title": "Finnmark Arbeiderparti – Vi må skape før vi kan dele",
           "url": "https://finnmark.arbeiderpartiet.no/nyheter/vi-ma-skape-for-vi-kan-dele/",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Eksakt overskrift og bruk om naturressurser og lokal verdiskaping; dato ikke fastslått her."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt hoveduttrykk i overskriften. Artikkelen argumenterer for lokal og regional verdiskaping gjennom utnyttelse av naturressurser og krav til ringvirkninger. Publiseringsdato ikke synlig på siden."
+        },
+        {
+          "title": "Stortinget, 1. februar 2023 – Helge Orten (H)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2022-2023/refs-202223-02-01/?m=2&t-id=131634-ATR",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt grunnsetning i spørsmål om rammevilkår for oppstartsbedrifter og svak forventet økonomisk vekst."
+        },
+        {
+          "title": "Stortinget, 22. mars 2023 – Sylvi Listhaug (FrP)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Sporretimesporsmal/et-sporretimesporsmal/?qnid=80893",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt grunnsetning i muntlig spørsmål til statsministeren om privat verdiskaping og regjeringens næringspolitikk."
         }
       ],
       "status": "utkast"
@@ -2174,12 +2198,12 @@
       "origin": null,
       "sources": [
         {
-          "title": "NHH Bulletin – Lytt til markedet – selg aksjene, Sindre Finnes (2024)",
+          "title": "Ole-Andreas Elvik Næss – Lytt til markedet – selg aksjene, Sindre Finnes (NHH Bulletin, 10. juni 2024)",
           "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2024/juni/lytt-til-markedet--selg-aksjene-sindre-finnes/",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Eksakt formulering i drøfting av informasjonen i aksjepriser. Kilden viser en spesifikk bruk, ikke at alle markeder er overlegne."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt hoveduttrykk i ingressen til et meningsinnlegg om aksjepriser og markedsinformasjon. Det er et avgrenset finansielt argument, ikke en generell dokumentasjon på at alle markeder gir best samfunnsresultat."
         }
       ],
       "status": "utkast"
@@ -2283,8 +2307,8 @@
           "url": "https://naob.no/ordbok/sunn%2Bfornuft",
           "supports": "meaning, usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Registrerer grunnuttrykket sunn fornuft og eldre språkbruk; ikke hele setningsformen."
+          "checked_at": "2026-12-07",
+          "evidence_note": "NAOB, sunn, betydning 2: grunnuttrykket i ordbokseksempel og eldre skrivemåte hos Henrik Ibsen, Efterladte Skrifter I, s. 247. Ingen datering av første bruk eller belegg for hele det handler om-setningen."
         },
         {
           "title": "Dagsavisen, 11. juni 2023 – intervju med Susanne Heart",
@@ -7438,12 +7462,12 @@
       "origin": null,
       "sources": [
         {
-          "title": "NOU 2021: 9 – Den norske modellen og fremtidens arbeidsliv, kapittel 2",
+          "title": "NOU 2021: 9 – Den norske modellen og fremtidens arbeidsliv, del 1, kapittel 3",
           "url": "https://www.regjeringen.no/no/dokumenter/nou-2021-9/id2862895/?ch=2",
           "supports": "meaning, usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Eksakt begrep i offentlig utredning; beskriver institusjoner og partssamarbeid."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt fagbegrep definert gjennom samspillet mellom organisert arbeidsliv, lønnsdannelse, velferd og økonomisk politikk. Kapittel 3.2 påpeker at faglitteraturen ikke har én endelig definisjon. Ikke bare et politisk slagord."
         }
       ],
       "status": "utkast"
@@ -10949,6 +10973,14 @@
           "verification": "verified",
           "checked_at": "2026-12-06",
           "evidence_note": "Eksakt formulering i argumentasjon om konkurranse i offentlig sektor."
+        },
+        {
+          "title": "Stortinget – Dokument nr. 8:42 (2005–2006), forslag om særnorske miljøkrav",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Representantforslag/2005-2006/dok8-200506-042/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Forslagsstillerne fra FrP bruker den utvidede formuleringen konkurranse er sunt og nødvendig i argumentasjon om industriens rammevilkår og rettferdige konkurranseregler."
         }
       ],
       "status": "utkast"
@@ -11228,12 +11260,12 @@
       "origin": null,
       "sources": [
         {
-          "title": "Meld. St. 14 (2023–2024) – Nasjonal transportplan 2025–2036, kapittel 3",
+          "title": "Meld. St. 14 (2023–2024) – Nasjonal transportplan 2025–2036, kapittel 10.1",
           "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20232024/id3030714/?ch=3",
           "supports": "meaning, usage",
           "verification": "verified",
-          "checked_at": "2026-12-06",
-          "evidence_note": "Eksakt uttrykk og eksplisitt forklaring: mer effekt med samme ressursinnsats eller samme effekt med mindre innsats."
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk og eksplisitt definisjon i kapittel 10.1: høyere effekt med samme midler eller samme effekt med mindre ressursinnsats. Meldingen skiller også mellom kostnads-, formåls- og prioriteringseffektivitet. Kvalitet og vedlikehold over tid inngår uttrykkelig."
         }
       ],
       "status": "utkast"
