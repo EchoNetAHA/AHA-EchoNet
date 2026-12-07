@@ -8727,12 +8727,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Skiferdigheter fremstilles som en naturlig del av norsk identitet.",
-      "critical_analysis": "Ferdigheter læres, og interesse, tilgang og erfaring varierer.",
+      "critical_analysis": "Ski er en betydelig norsk kulturtradisjon, men ferdigheter er lærte og avhenger av tilgang, interesse, økonomi og helse. Nasjonal identitet er ikke et medfødt talent.",
       "cultural_hypothesis": "Uttrykket kan knytte nasjonal tilhørighet til friluftsliv.",
       "alternative": "Skisport har en plass i norsk kultur, men nordmenn har ulik erfaring med den.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ski",
+          "url": "https://naob.no/ordbok/ski",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer være født med ski på beina og et sitat der ferdigheten generaliseres til nordmenn. Grammatisk beslektet formulering, ikke ordrett hele hovedsetningen. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8741,12 +8750,29 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Friluftsliv forbindes med godt humør.",
-      "critical_analysis": "En tur garanterer ikke trivsel; helse, vær og interesse varierer.",
+      "critical_analysis": "Friluftsliv kan være givende, men ikke alle turer er behagelige eller tilgjengelige. Uttrykket bør ikke gjøre glede til et krav eller bagatellisere smerte og risiko.",
       "cultural_hypothesis": "Uttrykket kan gjøre friluftsglede til en sosial forventning.",
       "alternative": "En tur kan gi glede når forholdene og aktiviteten passer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Statsministerens hilsen til DNTs landsmøte (2023)",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-hilsen-til-dnts-landsmote/id2984467/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i statsministerens tale, knyttet til norsk turkultur. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        },
+        {
+          "title": "NTNU – 9.2 Ut på tur, aldri sur!",
+          "url": "https://www.ntnu.edu/learnnowyouth/9/9.2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett leksjonstittel i norskopplæring. Kontrollert mot tilgjengelig indeksert tekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8755,12 +8781,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "Riktig bekledning fremstilles som løsningen på ubehagelig vær.",
-      "critical_analysis": "Ekstremvær kan være farlig uavhengig av klær; vær kan også hindre aktiviteter.",
+      "critical_analysis": "Bekledning kan redusere ubehag og risiko, men vær kan være farlig uavhengig av klær. Tilpass turvalg til værvarsel, terreng, erfaring og faktisk kapasitet.",
       "cultural_hypothesis": "Uttrykket kan idealisere tilpasning og utholdenhet.",
       "alternative": "God bekledning hjelper i mange værforhold, men vurder også risiko og aktivitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Oslo VO Helsfyr – Ut på tur, aldri sur – ett år med DNT",
+          "url": "https://helsfyr.oslovo.no/nyhetsarkiv/ut-pa-tur-aldri-sur/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert artikkel om en voksenopplæringsklasses månedlige turer med DNT. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8862,12 +8897,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Etablerte omgangsformer presenteres som rettesnor.",
-      "critical_analysis": "Sosiale konvensjoner varierer og er ikke nødvendigvis moralske plikter.",
+      "critical_analysis": "Sosiale konvensjoner kan gjøre samhandling lettere, men er ikke i seg selv en moralsk begrunnelse. Vurder om normen er hensynsfull og hvem den eventuelt ekskluderer.",
       "cultural_hypothesis": "Uttrykket kan gi forutsigbarhet eller markere sosial tilhørighet.",
       "alternative": "Forklar hvilken omgangsform som gjelder i situasjonen, og hvorfor.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skikk",
+          "url": "https://naob.no/ordbok/skikken",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboksartikkel registrerer uttrykket og gir eldre ortografiske belegg fra Ibsens Peer Gynt (1874, s. 75) og Rosmersholm (1886, s. 63), samt moderne form hos Dag Solstad, T. Singer (1999, s. 98). Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8918,12 +8962,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Evner, interesser eller atferd framstilles som medfødte.",
-      "critical_analysis": "Arv, læring og miljø kan bidra på ulike måter; uttrykket viser ingen årsaksmekanisme.",
+      "critical_analysis": "Metaforen kan tilsløre forskjellen mellom biologisk arv, læring, familiehistorie og kulturelle forventninger. Personlighet og ferdigheter bør ikke forklares med avstamning alene.",
       "cultural_hypothesis": "Uttrykket kan naturalisere kulturelle og familiære mønstre.",
       "alternative": "Undersøk relevante arvelige, miljømessige og erfaringsbaserte forhold.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – blod",
+          "url": "https://naob.no/ordbok/blod",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ordboksartikkel gjengir ordrett det ligger i blodet, fulgt av en eldre formulering om arvelighet. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8932,12 +8985,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "En egenskap forklares med genetiske forhold.",
-      "critical_analysis": "Genetiske bidrag må dokumenteres; komplekse egenskaper kan påvirkes av mange forhold.",
+      "critical_analysis": "Genetiske forhold kan påvirke egenskaper, men miljø og utvikling spiller også inn. Uttrykket er ikke en genetisk forklaring uten spesifikk dokumentasjon.",
       "cultural_hypothesis": "Uttrykket kan gi sosiale forklaringer et biologisk preg.",
       "alternative": "Angi hvilken egenskap og hvilket forskningsgrunnlag som gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gen",
+          "url": "https://naob.no/ordbok/gen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert ordbokssitat om konsentrasjonsevne og hukommelse. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        },
+        {
+          "title": "Forskning.no – Jeg – et formeringsredskap",
+          "url": "https://www.forskning.no/boker-evolusjon-forskningsformidling/jeg---et-formeringsredskap/1084868",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert artikkeltekst som kritiserer genetisk determinisme. Kontrollert mot tilgjengelig indeksert tekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9044,12 +9114,21 @@
       "category": "historie",
       "assessment": "metaforisk",
       "meaning": "En tidligere periode omtales med nostalgi.",
-      "critical_analysis": "En positiv erindring dokumenterer ikke at perioden var god for alle.",
+      "critical_analysis": "Nostalgi kan bevare verdifulle erfaringer, men kan også utelate tidligere lidelser og ulikheter. Spør hvilke forhold som var bedre, for hvem og sammenlignet med når.",
       "cultural_hypothesis": "Uttrykket kan gjøre selektive minner til et felles fortidsbilde.",
       "alternative": "Angi hvilke erfaringer som var gode, for hvem og under hvilke vilkår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – likfett",
+          "url": "https://naob.no/ordbok/likfett",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ordbokssitat bruker de gode, gamle dager ironisk om tidligere medisinske praksiser. Tegnsettingsvariant av hoveduttrykket. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9100,12 +9179,21 @@
       "category": "historie",
       "assessment": "metaforisk",
       "meaning": "Fortidige forhold kan ikke gjenskapes helt.",
-      "critical_analysis": "Enkelte reformer kan reverseres, og tidligere løsninger kan gjeninnføres i ny kontekst.",
+      "critical_analysis": "Fortiden kan ikke gjenskapes nøyaktig, men tidligere institusjoner, regler og praksiser kan gjeninnføres eller tilpasses. Uttrykket bør ikke alene avvise reversering av et tiltak.",
       "cultural_hypothesis": "Uttrykket kan framstille utvikling som irreversibel.",
       "alternative": "Skill uopprettelige hendelser fra beslutninger som kan endres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skru",
+          "url": "https://naob.no/ordbok/skru_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer grunnformen skru klokken tilbake med overført betydning om å reversere utvikling. Hoveduttrykkets nektende setning er ikke ordrett belagt her. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9128,12 +9216,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Egenskaper eller vaner overføres mellom generasjoner.",
-      "critical_analysis": "Genetisk arv, læring, økonomisk arv og sosial overføring er ulike mekanismer.",
+      "critical_analysis": "Eiendeler, vaner og biologiske egenskaper kan overføres på svært forskjellige måter. Angi hvilken form for overføring som menes før uttrykket brukes som forklaring.",
       "cultural_hypothesis": "Uttrykket kan knytte fortidige mønstre til nåtidig identitet.",
       "alternative": "Angi hvilken overføringsmekanisme som menes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå i arv",
+          "url": "https://ordbokene.no/bm/100738",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboksoppslag for grunnformen gå i arv. Hoveduttrykket er en bøyd setningsvariant. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9207,12 +9304,29 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Alder fremstilles som uten betydning for muligheter eller identitet.",
-      "critical_analysis": "Alder alene definerer ikke individet, men kan ha biologisk, juridisk og sosial betydning.",
+      "critical_analysis": "Alder alene sier lite om en persons evner, men alder kan ha praktisk og helsemessig betydning. Unngå både stereotypier og fornektelse av reelle aldersrelaterte forhold.",
       "cultural_hypothesis": "Uttrykket kan uttrykke motstand mot aldersstereotyper.",
       "alternative": "Vurder personens faktiske forutsetninger og relevante aldersgrenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Abelia – Eldre, jeg? (2023)",
+          "url": "https://www.abelia.no/nyheter/2023/november/eldre-jeg/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett innledning i tekst om eldre arbeidstakere og arbeidslivets aldersgrenser. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        },
+        {
+          "title": "Bergens Tidende – Løgnen om at alder bare er et tall",
+          "url": "https://www.bt.no/btmeninger/debatt/i/vgzrKp/vi-maa-slutte-aa-late-som-om-alder-bare-er-et-tall",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet ordstilling i indeksert overskrift og drøfting av alder. Kontrollert mot tilgjengelig indeksert tekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9221,12 +9335,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "En eldre person beskrives med egenskaper som forbindes med ungdom.",
-      "critical_analysis": "Nysgjerrighet og livsglede er ikke forbeholdt unge mennesker.",
+      "critical_analysis": "Metaforen kan uttrykke nysgjerrighet eller vitalitet. Slike kvaliteter er ikke forbeholdt unge, og en eldre person trenger ikke fremstå ungdommelig for å bli verdsatt.",
       "cultural_hypothesis": "Uttrykket kan gjøre ungdom til målestokk for positivitet.",
       "alternative": "Beskriv personens energi, interesser eller nysgjerrighet konkret.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ung",
+          "url": "https://ordbokene.no/bm/ung",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer uttrykket være ung til sinns. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9470,12 +9593,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Kostholdets betydning for kropp og helse framheves.",
-      "critical_analysis": "Mat påvirker kroppen, men identitet og helse avhenger også av andre forhold.",
+      "critical_analysis": "Kosthold påvirker helse, men identitet og helseutfall bestemmes ikke bare av mat. Uttrykket bør ikke brukes til å moralisere over mennesker eller tilskrive enkelttiltak udokumenterte virkninger.",
       "cultural_hypothesis": "Uttrykket kan gjøre kosthold til identitetsmarkør.",
       "alternative": "Kosthold er én av flere faktorer som påvirker helse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Kostholdsgrep har gjort saken biff for Helland: Spiser ikke rødt kjøtt",
+          "url": "https://www.aftenposten.no/sport/fotball/i/Wj8ola/kostholdsgrep-har-gjort-saken-biff-for-helland-spiser-ikke-roedt-kjoett",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert artikkeltekst om en fotballspillers kosthold. Dokumenterer språkbruk, ikke en årsakssammenheng mellom kosthold og prestasjon. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9591,12 +9723,21 @@
       "category": "filosofi",
       "assessment": "metaforisk",
       "meaning": "To forhold fremstilles som gjensidig avhengige eller vanskelige å ordne i tid.",
-      "critical_analysis": "Et tilsynelatende sirkulært forhold kan ha historiske eller eksterne årsaker.",
+      "critical_analysis": "Uttrykket kan synliggjøre gjensidige årsaker eller et problem med tidsrekkefølge. Det innebærer ikke at årsakssammenhengen er umulig å undersøke.",
       "cultural_hypothesis": "Vi bruker et bilde på opphav og gjensidighet.",
       "alternative": "Skill historisk opphav fra gjensidig påvirkning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – høne",
+          "url": "https://naob.no/ordbok/h%C3%B8ne_2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordbokssitat fra Kari Bøge, For alt jeg vet (2000), har varianten med egget først og hønen sist; beslektet formulering, ikke ordrett hoveduttrykk. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9605,12 +9746,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Et problem opprettholdes av konsekvenser som forsterker det.",
-      "critical_analysis": "Uttrykket gir ingen forklaring før de konkrete tilbakekoblingene er angitt.",
+      "critical_analysis": "Metaforen kan presist beskrive en selvforsterkende mekanisme. Men årsakskjeden må forklares; gjentatte problemer er ikke nødvendigvis en tilbakekoblingssløyfe.",
       "cultural_hypothesis": "Vi ser gjentatte problemer som selvforsterkende.",
       "alternative": "Identifiser hvert ledd og hvor kretsløpet kan brytes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sirkel",
+          "url": "https://naob.no/ordbok/sirkel",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ordbokssitat bruker ordrett en ond sirkel om en selvforsterkende utvikling av kulde og tiltaksløshet. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9656,12 +9806,29 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En handling kan utløse uoversiktlige negative konsekvenser.",
-      "critical_analysis": "Bildet angir ikke sannsynlighet, mekanisme eller mulighet til å begrense konsekvensene.",
+      "critical_analysis": "Metaforen advarer mot utilsiktede konsekvenser. Den er ikke i seg selv et bevis på at en undersøkelse eller endring vil utløse ukontrollerbare problemer.",
       "cultural_hypothesis": "Vi bruker fortellinger om irreversibel fare.",
       "alternative": "Identifiser hvilke følger som kan oppstå og hvordan de kan håndteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – eske",
+          "url": "https://naob.no/ordbok/eske_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ordbokssitat bruker ordrett åpne Pandoras eske om psykologiske spekulasjoner. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+        },
+        {
+          "title": "Store norske leksikon – Pandora",
+          "url": "https://snl.no/Pandora",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert leksikontekst forklarer uttrykkets bakgrunn i gresk mytologi og at den opprinnelige beholderen var en krukke, senere fremstilt som eske. Kontrollert mot tilgjengelig indeksert tekst; fulltekstetterkontroll gjenstår."
+        }
+      ],
       "status": "utkast"
     },
     {
