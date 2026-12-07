@@ -2275,12 +2275,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "Fagpersoner fremstilles som samstemte.",
-      "critical_analysis": "Enighet må avgrenses til fagfelt, spørsmål og dokumentasjon.",
+      "critical_analysis": "Enighet blant intervjuede fagpersoner er ikke nødvendigvis enighet i hele forskningsfeltet. Oppgi hvem ekspertene er, hva de er enige om og om systematiske kunnskapsoppsummeringer støtter påstanden.",
       "cultural_hypothesis": "Vi søker autoritet for å håndtere usikkerhet.",
       "alternative": "Angi hvem som er enige, om hva og med hvilket grunnlag.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Psykologistudiet mangler noe",
+          "url": "https://www.forskning.no/medisinske-metoder-psykiske-lidelser/psykologistudiet-mangler-noe/738129",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Indeksert ingress med ordrett formulering om psykologistudenters læring; artikkelen presenterer konkrete fagpersoners vurderinger. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7802,12 +7811,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En aktør presenterer informasjon som fremstilles som skjult eller ny.",
-      "critical_analysis": "Nye påstander er ikke nødvendigvis dokumenterte avsløringer.",
+      "critical_analysis": "En påstand om kommende avsløringer er ikke en dokumentert avsløring. Skill mellom markedsføring, nye opplysninger og uavhengig verifiserte funn.",
       "cultural_hypothesis": "Vi tillegger hemmeligholdt informasjon høy verdi.",
       "alternative": "Skill mellom påstand, ny opplysning og uavhengig dokumentasjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – TV-profil hevder hun kommer med avsløringer i bok om Meghan og Harry",
+          "url": "https://www.vg.no/rampelys/i/g7lxB1/tv-profil-hevder-hun-kommer-med-avsloeringer-i-bok-om-meghan-og-harry",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift, oppdatert 10. mai 2020. Overskriften har uttrykkelig forbehold om at dette er et utsagn fra forfatteren. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7816,12 +7834,21 @@
       "category": "medier",
       "assessment": "kontekstavhengig",
       "meaning": "Informasjon som ikke tidligere er kjent i en bestemt sammenheng.",
-      "critical_analysis": "Opplysningene kan være nye for redaksjonen uten å være nye for alle berørte.",
+      "critical_analysis": "At opplysninger er nye sier ikke noe om deres betydning eller sikkerhet. Beskriv hva som er nytt, hvem som bekrefter det og om det endrer tidligere kunnskap.",
       "cultural_hypothesis": "Vi bruker aktualitet til å begrunne oppmerksomhet.",
       "alternative": "Angi hva som er nytt, for hvem og når det ble kjent.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Kritikken mot NRK etter Mikkel Eskil Mikkelsens selvmord bør diskuteres i alle medier",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/0VzqRM/kritikken-mot-nrk-etter-mikkel-eskil-mikkelsens-selvmord-boer-diskuteres-i-alle-medier",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert debattinnlegg, som omtaler en tidligere nyhetsartikkel. Fulltekstetterkontroll gjenstår. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7853,12 +7880,21 @@
       "category": "medier",
       "assessment": "misvisende",
       "meaning": "Et tema fremstilles som allment omtalt.",
-      "critical_analysis": "Medieomtale eller en synlig gruppe viser ikke at alle er opptatt av temaet.",
+      "critical_analysis": "Alle er ofte en retorisk overdrivelse. Den kan få et tema til å fremstå mer utbredt enn det er. Angi hvilke grupper eller miljøer som faktisk diskuterer saken.",
       "cultural_hypothesis": "Vi bruker antatt felles oppmerksomhet som relevanssignal.",
       "alternative": "Beskriv hvem som omtaler temaet og hvilket grunnlag det finnes for utbredelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Noe er i ferd med å skje på Romsås",
+          "url": "https://www.vg.no/nyheter/i/nyBGOa/slik-forebygges-ungdomskriminalitet-paa-romsaas",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig ingress til kommentar om forebygging av ungdomskriminalitet. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7979,12 +8015,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En sak forbindes med intense reaksjoner.",
-      "critical_analysis": "Uten konkrete reaksjoner eller kilder er det uklart hva som menes.",
+      "critical_analysis": "Formuleringen kan være treffende, men følelsenes styrke og utbredelse krever konkret grunnlag. Beskriv hvem som reagerer og hvorfor.",
       "cultural_hypothesis": "Vi bruker følelsesintensitet som tegn på betydning.",
       "alternative": "Beskriv dokumenterte følelser og hvem som uttrykker dem.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Sodd: Kraftfull nasjonalrett skaper sterke følelser",
+          "url": "https://www.aftenposten.no/historie/i/69QARQ/sodd-er-en-kraftfull-norsk-matrett-som-skaper-sterke-foelelser",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift om matkultur. Dokumenterer overskriftsbruk, ikke følelsenes faktiske utbredelse. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8021,12 +8066,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "Et tema fremstilles som dominerende i offentligheten.",
-      "critical_analysis": "Et temas betydning må ikke forveksles med synlighet i en bestemt krets.",
+      "critical_analysis": "Et fremtredende samtaleemne i en avgrenset gruppe er ikke nødvendigvis dominerende i et større samfunn. Avgrens hvem som omtales.",
       "cultural_hypothesis": "Vi forestiller oss en samlet offentlig samtale.",
       "alternative": "Avgrens hvilke miljøer og hvilken periode temaet dominerer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Skrikende husfarge vekker harme",
+          "url": "https://www.aftenposten.no/norge/i/50OKz/skrikende-husfarge-vekker-harme",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig bildetekst om et hus i et nabolag, 27. mars 2012. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8086,12 +8140,21 @@
       "category": "medier",
       "assessment": "misvisende",
       "meaning": "En hendelse fremstilles som et fullstendig og varig brudd.",
-      "critical_analysis": "Mange forhold kan fortsette uendret, og konsekvensene kan være usikre.",
+      "critical_analysis": "Uttrykket hevder et omfattende brudd med fortiden. Angi hva som faktisk er endret og hva som fortsetter; i fiksjon kan formuleringen være et bevisst dramatisk grep.",
       "cultural_hypothesis": "Vi tillegger dramatiske hendelser total betydning.",
       "alternative": "Angi hvilke forhold som faktisk endres og hvilke som består.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – TV-anmeldelse av Katla: Vill og vakker vulkankrim",
+          "url": "https://www.aftenposten.no/kultur/i/kR2BKj/tv-anmeldelse-av-katla-vill-og-vakker-vulkankrim",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig bildetekst om en fiktiv fortelling, 18. juni 2021. Artikkelens øvrige tekst er delvis bak betalingsmur. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8100,12 +8163,29 @@
       "category": "medier",
       "assessment": "misvisende",
       "meaning": "En bestemt dag fremstilles som avgjørende for hele utviklingen.",
-      "critical_analysis": "Endringer kan skyldes langvarige prosesser og flere hendelser.",
+      "critical_analysis": "Et vendepunkt kan være reelt, men historisk endring har ofte flere årsaker og utviklingsfaser. Angi hva hendelsen endret og hvilke prosesser som startet tidligere.",
       "cultural_hypothesis": "Vi foretrekker fortellinger med tydelige vendepunkter.",
       "alternative": "Plasser dagen i et dokumentert hendelsesforløp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Premier League-historien: Manchester City 2011–21: Dagen som endret alt",
+          "url": "https://www.vg.no/sport/i/KyE6Le/premier-league-historien-manchester-city-2011-21-dagen-som-endret-alt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift om en historisk ligatittel. Resten av artikkelen er ikke fulltekstkontrollert. Dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Forsvaret – 24. februar – dagen som endret alt",
+          "url": "https://www.forsvaret.no/aktuelt-og-presse/aktuelt/24.februar--dagen-som-endret-alt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert tittel om en ukrainsk innbyggers erfaring av invasjonen. Indeksert bruksbelegg; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8137,12 +8217,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En kort periode fremstilles som preget av sterke hendelser.",
-      "critical_analysis": "Dramatikk må skilles fra faktisk risiko eller endring.",
+      "critical_analysis": "Dramatisk beskriver opplevd eller faktisk intensitet, men er ikke en konkret hendelsesbeskrivelse. Skill personens egen karakteristikk fra journalistens vurdering.",
       "cultural_hypothesis": "Vi konsentrerer fortellinger rundt korte tidsrom.",
       "alternative": "Beskriv de relevante hendelsene og deres konsekvenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Henrik Borg har blitt far: Det ble noen dramatiske timer",
+          "url": "https://www.vg.no/rampelys/i/qPqy1L/henrik-og-lisa-borg-har-blitt-foreldre",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig sitat i overskriften, 14. august 2025. Dokumenterer sitert språkbruk. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8151,12 +8240,29 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En aktør forventer alvorlige forstyrrelser.",
-      "critical_analysis": "En prognose er ikke et observert utfall; graden av usikkerhet må fremgå.",
+      "critical_analysis": "Kaos er en sterk karakteristikk av forventede problemer. Oppgi hvilke forstyrrelser som er varslet, hvem som varsler og hvilken usikkerhet prognosen har.",
       "cultural_hypothesis": "Vi bruker framtidig fare til å skape oppmerksomhet.",
       "alternative": "Angi hvem som varsler, hvilke forstyrrelser og hvor sannsynlige de er.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Varsler kaos: Klar oppfordring",
+          "url": "https://www.dagbladet.no/nyheter/varsler-kaos-klar-oppfordring/83415162",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift om trafikk ved konsert; tilgjengelig tekst omtaler omkjøringer og forventede folkemengder. Dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Tungt.no – Ny dieselaksjon fredag: Vegvesenet ber trafikantene beregne ekstra tid",
+          "url": "https://www.tungt.no/article/view/1221345/ny_dieselaksjon_fredag_vegvesenet_ber_trafikantene_beregne_ekstra_tid",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert tekst om aksjonsledernes varsel; Vegvesenets mer konkrete vurdering omtaler kø og forsinkelser. Indeksert bruksbelegg; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8214,12 +8320,29 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En hendelse kan påvirke mange eller få betydelige følger.",
-      "critical_analysis": "Mulighet alene sier lite om sannsynlighet, omfang eller tidshorisont.",
+      "critical_analysis": "Uttrykket beskriver en mulighet uten å angi omfang eller sannsynlighet. Konkretiser konsekvens, berørte grupper og vilkårene for at den kan oppstå.",
       "cultural_hypothesis": "Vi fremhever potensielle utfall for å skape relevans.",
       "alternative": "Beskriv mulige følger, forutsetninger og graden av usikkerhet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Bortfall av domenenavn kan få store konsekvenser",
+          "url": "https://www.regjeringen.no/no/aktuelt/bortfall-av-domenenavn-kan-fa-store-konsekvenser/id3052032/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift, 3. september 2024. Teksten konkretiserer risiko for kommunikasjon og drift. Dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Regjeringen – Digitale angrep mot norske kommuner kan få store konsekvenser",
+          "url": "https://www.regjeringen.no/no/aktuelt/-digitale-angrep-mot-norske-kommuner-kan-fa-store-konsekvenser/id2900215/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift og sitat, 7. februar 2022. Indeksert bruksbelegg; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8228,12 +8351,29 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En nyvinning kan endre etablerte vilkår vesentlig.",
-      "critical_analysis": "Uttrykket sier ikke hvilke vilkår som endres eller hva som skal til.",
+      "critical_analysis": "Uttrykket signaliserer mulig gjennomgripende endring, men spesifiserer sjelden hvilken praksis som endres eller hvor mye. Skill ambisjon fra dokumentert effekt.",
       "cultural_hypothesis": "Vi forventer gjennombrudd og omveltning.",
       "alternative": "Angi hva som kan endres, sammenligningsgrunnlag og nødvendige vilkår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansavisen – Dette kan bli en gamechanger",
+          "url": "https://www.finansavisen.no/nyheter/sjomat/2021/03/22/7645889/sig.-hansen-dette-kan-bli-en-gamechanger",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig overskrift, 22. mars 2021. Bruksbelegg for forventning om teknologisk endring. Dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Anlegg & Transport – Ny sement kan halvere klimautslipp",
+          "url": "https://www.at.no/anlegg/ny-sement-kan-halvere-klimautslipp/1090361",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert gjengivelse av en utbyggingsdirektørs vurdering av sementteknologi. Indeksert bruksbelegg; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8391,12 +8531,21 @@
       "category": "medier",
       "assessment": "kontekstavhengig",
       "meaning": "En undersøkelse brukes som grunnlag for en påstand.",
-      "critical_analysis": "Konklusjonen kan gå lenger enn metode, utvalg eller spørsmål tillater.",
+      "critical_analysis": "Formuleringen kan være presis når undersøkelsens metode og rekkevidde er kjent. Spør om utvalg, frafall, spørsmålsordlyd og om resultatet viser sammenheng eller årsak.",
       "cultural_hypothesis": "Vi søker empirisk autoritet.",
       "alternative": "Oppgi undersøkelsens metode, utvalg, funn og begrensninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Medietilsynet – Ny undersøkelse: Vel én av ti har opplevd netthets",
+          "url": "https://www.medietilsynet.no/nyheter/aktuelt/ny-undersokelse-fra-medietilsynet-vel-en-av-ti-har-opplevd-netthets--de-unge-er-mest-utsatt/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert kildetekst om andel som oppgir å dele meninger på nett. Fulltekstetterkontroll gjenstår. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8431,12 +8580,21 @@
       "category": "medier",
       "assessment": "kontekstavhengig",
       "meaning": "Informasjon tilskrives en eller flere kilder.",
-      "critical_analysis": "Anonyme kilder kan være nødvendige, men leseren trenger nok kontekst til å vurdere grunnlaget.",
+      "critical_analysis": "Kildehenvisning kan være legitim uten navngivning, men uttrykket sier ikke hvor uavhengige eller informerte kildene er. Skill ubekreftede kildeopplysninger fra bekreftede fakta.",
       "cultural_hypothesis": "Vi balanserer kildevern og etterprøvbarhet.",
       "alternative": "Beskriv kildegrunnlag og uavhengig kontroll uten å røpe beskyttet identitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Journalisten – KI-agent skal ha slettet hel TV-produksjon",
+          "url": "https://www.journalisten.no/notice/686023",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig tekst 14. oktober 2026, med henvisning til Aftonbladets kilder og et tydelig forbehold fra TV4. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17547,12 +17705,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En trend fremstilles som kommende gjennombrudd.",
-      "critical_analysis": "Forventning er ikke dokumentasjon av etterspørsel.",
+      "critical_analysis": "En forventning om fremtidig betydning er ikke en prognose uten kriterier. Angi målgruppe, tidshorisont og hva som skulle til for at forventningen slår feil.",
       "cultural_hypothesis": "Vi gir nyhet og størrelse høy verdi.",
       "alternative": "Angi bruksområde og usikkerhet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bypatrioten – Digital teknologi det neste store fra Sunnmøre?",
+          "url": "https://bypatrioten.com/byblogg/er-digital-teknologi-det-neste-store-fra-sunnmore/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i indeksert overskrift i spørsmålsform om digital næringsutvikling. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17587,12 +17754,21 @@
       "category": "medier",
       "assessment": "misvisende",
       "meaning": "En hendelse tillegges omfattende virkning.",
-      "critical_analysis": "Selv store endringer har avgrensede og ulike konsekvenser.",
+      "critical_analysis": "Alt er en sterk generalisering. Nye teknologier kan endre mange oppgaver uten å endre alt. Avgrens hva som endres, tidshorisont, berørte grupper og hva som består.",
       "cultural_hypothesis": "Vi skaper oppmerksomhet med totaliserende språk.",
       "alternative": "Angi hva som endres, for hvem og med hvilket belegg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi.no – Abelia-sjefen: Jeg tror de som sier at dette endrer alt, har rett",
+          "url": "https://www.digi.no/artikler/intervju-abelia-sjefen-jeg-tror-de-som-sier-at-dette-endrer-alt-har-rett/534417?key=A4uS9Y1W",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i synlig sitat i overskriften. Ingressen nyanserer påstanden ved å sammenligne KI med eldre teknologiske endringer. Dokumenterer språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
