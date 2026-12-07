@@ -143,3 +143,35 @@ premisser. Ikke sammenlign resultatet direkte med 3/4 riktige og 3/12
 feil stoppet når det gamle endepunktet får fritekstsvar. En framtidig
 automatisk premissvelger må testes separat mot hele tekster. Ingen
 kobling fra endepunkt eller klient, ingen nye dataskriv og ingen modell.
+
+### Automatisk uttrekk fra registrert Statistikkbank-serie
+
+Det første automatiske uttrekket bruker [SSB tabell 13929](https://www.ssb.no/statbank/table/13929/)
+direkte i [JSON-stat2 fra PxWebApi v2](https://www.ssb.no/api/pxwebapiv2), uten modell
+eller manuelt registrerte celler. Serien er eksplisitt registrert på forhånd:
+`ForbElBolig`, gjennomsnittlig elektrisitet til boliger og fritidsboliger per
+husholdning i Norge, kWh. De alternative radene for per person og all energi
+er med i prøveuttrekket, men skal aldri velges til denne sammenligningen.
+År og celler hentes ved hjelp av tabellens akser, ikke etter fast plassering.
+
+```sh
+node scripts/aha-paired-insight-quality-benchmark.mjs --statbank-record --from=2024 --to=2025
+node --test tests/aha-ssb-13929-annual-pilot.test.mjs
+```
+
+Den lokale testfilen er et minimert utdrag av SSBs åpne datasvar (CC BY 4.0)
+med tall for 2023–2025. Kontakt, tjenestelenker og teksten i forklaringsnoter
+er tatt ut. For å prøve med notene bevart og dagens tall:
+
+```sh
+curl -fsS 'https://data.ssb.no/api/pxwebapi/v2/tables/13929/data?lang=no&valueCodes%5BContentsCode%5D=ForbElBolig,ForbElPers,ForbEnBolig&valueCodes%5BTid%5D=2023,2024,2025&outputFormat=json-stat2' -o /tmp/ssb13929.json
+node scripts/aha-paired-insight-quality-benchmark.mjs --statbank-record --snapshot=/tmp/ssb13929.json
+```
+
+Resultatet viser år, celleposisjoner, kildeserien og fotnoter fra inndata.
+De normaliserte cellene er ikke sitater fra en artikkel. Nye fotnoter,
+endret definisjon, flaggede eller manglende verdier og feil enhet gir
+gjennomgang i stedet for konklusjon. Bruk bare datasvar mottatt fra
+den registrerte kilden; et identisk skjema alene er ikke autentisering.
+Dette finner ikke tabellen fra en fri formulering, tolker ikke artikler
+og er ikke koblet til app, klient eller samtalemodell.

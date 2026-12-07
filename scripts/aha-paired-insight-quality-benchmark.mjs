@@ -20,6 +20,17 @@ const existingCases = [
  ["U1", "withhold", unrelated, null],
  ["U2", "withhold", unrelated, "Forsøket med bokutlån på lørdager og forsøket med nettbanner i august viser et felles sesongmønster.", {why_it_matters:"Planlegg felles sesongdrift."}]
 ];
+if (process.argv.includes("--statbank-record")) {
+  const {readFile} = await import("node:fs/promises");
+  const {compareSsb13929Annual} = await import("../server/ahaSsb13929AnnualPilot.js");
+  const arg = name => process.argv.find(a=>a.startsWith(name+"="))?.slice(name.length+1);
+  const snapshot = await readFile(arg("--snapshot") ??
+     new URL("../tests/fixtures/sourced/ssb-13929-2023-2025.json",import.meta.url),"utf8");
+  const fromYear=Number(arg("--from")??2024),toYear=Number(arg("--to")??2025);
+  const result=compareSsb13929Annual(snapshot,{fromYear,toYear});
+  console.log(JSON.stringify(result,null,2));
+  process.exit(result.status==="derived"?0:1);
+}
 if (process.argv.includes("--reviewed-annual")) {
   const {verifyReviewedAnnualComparison} = await import("../server/ahaReviewedAnnualComparison.js");
   const {annualComparisonCases} = await import("./aha-reviewed-annual-fixtures.mjs");
