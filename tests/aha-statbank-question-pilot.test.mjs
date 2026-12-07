@@ -34,8 +34,8 @@ test("ask for missing scope instead of presuming geography, series or period",()
   assert.deepEqual(answer(question("strømforbruket per husholdning i Norge"),snapshot),
     {status:"needs_review",reason:"missing_scope",missing:["holiday_homes"],message:"Skal fritidsboliger være med?"});
   assert.deepEqual(plan(question("strømforbruket i boliger og fritidsboliger i Norge")),
-    {status:"needs_review",reason:"missing_scope",missing:["household"]});
-  assert.deepEqual(plan(question("strømforbruket")).missing,["household","holiday_homes","country"]);
+    {status:"needs_review",reason:"missing_scope",missing:["denominator"]});
+  assert.deepEqual(plan(question("strømforbruket")).missing,["denominator","holiday_homes","country"]);
   assert.deepEqual(plan(question("strømforbruket per husholdning inkludert fritidsboliger")).missing,["country"]);
   assert.deepEqual(plan(`Hvordan endret ${exact} seg?`).missing,["annual_years"]);
 });
@@ -68,4 +68,38 @@ test("change input, not outcome: a second supported year pair is independent of 
   assert.equal(r.comparison.delta,-56);
   assert.equal(r.source.tableId,"13929");
   assert.equal(r.source.seriesCode,"ForbElBolig");
+});
+
+test("paired questions choose the right denominator, data cells and answer",()=>{
+  for (const [phrase,denominator,code,values,cells] of [
+    ["per husholdning","per husholdning","ForbElBolig",[15660,15277,-383],[1,2]],
+    ["per person","per person","ForbElPers",[7385,7235,-150],[4,5]],
+    ["per innbygger","per person","ForbElPers",[7385,7235,-150],[4,5]],
+  ]) {
+    const question=`Hvordan endret strømforbruket ${phrase} inkludert fritidsboliger i Norge seg fra 2024 til 2025?`;
+    assert.equal(plan(question).seriesCode,code,question);
+    const r=answer(question,snapshot);
+    assert.equal(r.status,"derived",question);
+    assert.deepEqual([r.comparison.fromValue,r.comparison.toValue,r.comparison.delta],values);
+    assert.equal(r.comparison.scope.denominator,denominator);
+    assert.equal(r.source.seriesCode,code);
+    assert.deepEqual(r.evidence.map(e=>e.cellIndex),cells);
+    assert.match(r.explanation,new RegExp(denominator));
+  }
+});
+
+test("don't guess the denominator, even when one matching series is available",()=>{
+  const d=JSON.parse(snapshot);
+  d.size[0]=1;
+  d.dimension.ContentsCode.category.index={ForbElBolig:0};
+  d.value=d.value.slice(0,3);
+  const householdOnly=JSON.stringify(d);
+  for (const given of [snapshot,householdOnly]) {
+    const r=answer(`Hvordan endret strømforbruket inkludert fritidsboliger i Norge seg ${tail}?`,given);
+    assert.equal(r.message,"Mener du per husholdning eller per person?");
+    assert.ok(!r.comparison&&!r.evidence);
+  }
+  const r=answer(`Sammenlign strømforbruk per person i boliger og hytter i Norge ${tail}.`,householdOnly);
+  assert.equal(r.reason,"unexpected_series_scope");
+  assert.ok(!r.comparison&&!r.evidence);
 });

@@ -144,14 +144,16 @@ feil stoppet når det gamle endepunktet får fritekstsvar. En framtidig
 automatisk premissvelger må testes separat mot hele tekster. Ingen
 kobling fra endepunkt eller klient, ingen nye dataskriv og ingen modell.
 
-### Automatisk uttrekk fra registrert Statistikkbank-serie
+### Automatisk uttrekk fra registrerte Statistikkbank-serier
 
 Det første automatiske uttrekket bruker [SSB tabell 13929](https://www.ssb.no/statbank/table/13929/)
 direkte i [JSON-stat2 fra PxWebApi v2](https://www.ssb.no/api/pxwebapiv2), uten modell
-eller manuelt registrerte celler. Serien er eksplisitt registrert på forhånd:
-`ForbElBolig`, gjennomsnittlig elektrisitet til boliger og fritidsboliger per
-husholdning i Norge, kWh. De alternative radene for per person og all energi
-er med i prøveuttrekket, men skal aldri velges til denne sammenligningen.
+eller manuelt registrerte celler. Bare to serier er registrert: `ForbElBolig`
+(per husholdning) og `ForbElPers` (per person). Begge gjelder elektrisitet
+til boliger og fritidsboliger i Norge, kWh. Raden for all energi er med i
+prøveuttrekket, men velges ikke. En manglende eller flagget serie erstattes
+aldri av den andre. Kjøring med `--from`/`--to` alene bruker fortsatt husholdning;
+spørsmålsruten har ikke en standardnevner.
 År og celler hentes ved hjelp av tabellens akser, ikke etter fast plassering.
 
 ```sh
@@ -176,7 +178,7 @@ den registrerte kilden; et identisk skjema alene er ikke autentisering.
 Dette finner ikke tabellen fra en fri formulering, tolker ikke artikler
 og er ikke koblet til app, klient eller samtalemodell.
 
-### Fra et norsk spørsmål til den registrerte serien
+### Fra et norsk spørsmål til riktig serie
 
 ```sh
 node scripts/aha-paired-insight-quality-benchmark.mjs --statbank-record \
@@ -187,11 +189,12 @@ Piloten velger 13929 / ForbElBolig og henter de to årscellene fra det
 lokale Statistikkbank-uttrekket. For eksempel: 15 660 → 15 277 kWh.
 Ta bort «inkludert fritidsboliger» for å få «Skal fritidsboliger være
 med?» i stedet for en utregning. Begge kalenderår, riktig nevner,
-geografisk omfang (Norge) og dekning må være tydelig. Per person, kun
-helårsboliger, strømpris, årsaksforklaringer og spørsmål om utviklingen
-i hvert av to år kobles ikke til denne serien. Ordet «steg» i spørsmålet
-styrer ikke resultatets fortegn.
+geografisk omfang (Norge) og dekning må være tydelig. Bytt bare «per
+husholdning» til «per person» for 13929 / ForbElPers: 7 385 → 7 235 kWh.
+Uten nevner spør piloten «Mener du per husholdning eller per person?».
+Kun helårsboliger, strømpris, årsaksforklaringer og to separate årsvise
+endringer støttes ikke. «Steg» i spørsmålet styrer ikke resultatets fortegn.
 
-Avgrenset ordlyd og én registrert serie, uten søk i resten av
+Avgrenset ordlyd og to serier i samme tabell, uten søk i resten av
 Statistikkbanken. Spørsmålet behandles lokalt i testløypa; det sendes
 ikke videre, og ingen appside eller modell er koblet på.

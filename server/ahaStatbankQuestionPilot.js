@@ -3,7 +3,7 @@
 // default series. No question text is forwarded to an external service.
 import {compareSsb13929Annual} from "./ahaSsb13929AnnualPilot.js";
 
-const planIdentity=Object.freeze({source:"SSB",tableId:"13929",seriesCode:"ForbElBolig"});
+const planIdentity=Object.freeze({source:"SSB",tableId:"13929"});
 const YEAR=String.raw`((?:19|20|21)\d{2})`;
 const endings=[
   ` fra ${YEAR} til ${YEAR}`,
@@ -22,7 +22,12 @@ const complete=heading.flatMap((start,i)=>endings.filter((_,n)=>n!==2||i===1)
   .map(end=>new RegExp(`^${start}${end}$`,"u")));
 const noYears=heading.map(start=>new RegExp(`^${start}$`,"u"));
 const subjectLead=/^(?:det )?(?:gjennomsnittlig(?:e)? )?(?:strømforbruk(?:et)?|elektrisitetsforbruk(?:et)?)(?: |$)/u;
-const household=["per husholdning","per norsk husholdning"];
+const denominators=[
+  ["per husholdning","ForbElBolig",false],
+  ["per norsk husholdning","ForbElBolig",true],
+  ["per person","ForbElPers",false],
+  ["per innbygger","ForbElPers",false],
+];
 const homes=["i boliger og fritidsboliger","i boliger og hytter",
   "inkludert fritidsboliger","inkludert hytter","med fritidsboliger","med hytter",
   "(inkludert fritidsboliger)","(inkludert hytter)"];
@@ -30,19 +35,19 @@ const territory=[""," i norge"];
 const knownScopes=new Map();
 for (const place of territory) {
   const national = place ? [] : ["country"];
-  knownScopes.set(place.trim(),["household","holiday_homes",...national]);
-  for (const h of household) {
-    const region = h==="per norsk husholdning" ? [] : national;
-    knownScopes.set(h+place,["holiday_homes",...region]);
+  knownScopes.set(place.trim(),{missing:["denominator","holiday_homes",...national]});
+  for (const [phrase,seriesCode,implicitCountry] of denominators) {
+    const region=implicitCountry ? [] : national;
+    knownScopes.set(phrase+place,{missing:["holiday_homes",...region]});
     for (const home of homes) {
-      knownScopes.set(h+" "+home+place,region);
-      knownScopes.set(home+" "+h+place,region);
+      knownScopes.set(phrase+" "+home+place,{seriesCode,missing:region});
+      knownScopes.set(home+" "+phrase+place,{seriesCode,missing:region});
     }
   }
-  for (const home of homes) knownScopes.set(home+place,["household",...national]);
+  for (const home of homes) knownScopes.set(home+place,{missing:["denominator",...national]});
 }
 
-function scopeNeeds(subject) {
+function scopePlan(subject) {
   const prefix=subjectLead.exec(subject);
   if (!prefix) return null;
   return knownScopes.get(subject.slice(prefix[0].length))??null;
@@ -57,18 +62,19 @@ export function planStatbankAnnualQuestion(question) {
   if (!match) {
     for (const form of noYears) {
       const subject=form.exec(text)?.[1];
-      const missing=subject&&scopeNeeds(subject);
-      if (missing) return undecided("missing_scope",["annual_years",...missing]);
+      const scope=subject&&scopePlan(subject);
+      if (scope) return undecided("missing_scope",["annual_years",...scope.missing]);
     }
     return undecided("unsupported_question");
   }
   const [,subject,a,b]=match;
-  const missing=scopeNeeds(subject);
-  if (missing===null) return undecided("unsupported_scope");
+  const scope=scopePlan(subject);
+  if (!scope) return undecided("unsupported_scope");
+  const {seriesCode,missing}=scope;
   if (missing.length) return undecided("missing_scope",missing);
   const fromYear=Number(a),toYear=Number(b);
   if (fromYear>=toYear) return undecided("invalid_annual_period");
-  return {status:"routed",...planIdentity,fromYear,toYear};
+  return {status:"routed",...planIdentity,seriesCode,fromYear,toYear};
 }
 
 function reviewMessage(result) {
@@ -76,11 +82,10 @@ function reviewMessage(result) {
     const missing=new Set(result.missing);
     const questions=[];
     if (missing.has("annual_years")) questions.push("Hvilke to kalenderår vil du sammenligne?");
-    if (missing.has("household")&&missing.has("holiday_homes")) {
-      questions.push("Mener du per husholdning, og skal fritidsboliger være med?");
-    } else if (missing.has("household")) {
+    if (missing.has("denominator")) {
       questions.push("Mener du per husholdning eller per person?");
-    } else if (missing.has("holiday_homes")) {
+    }
+    if (missing.has("holiday_homes")) {
       questions.push("Skal fritidsboliger være med?");
     }
     if (missing.has("country")) questions.push("Mener du tall for hele Norge?");
@@ -89,7 +94,7 @@ function reviewMessage(result) {
   if (result.reason==="invalid_annual_period") return "Oppgi to ulike kalenderår, med det tidligste først.";
   if (result.reason==="year_not_available") return "Ett av de valgte årene mangler i dette uttrekket.";
   if (["unsupported_scope","unsupported_question"].includes(result.reason)) {
-    return "Jeg kan foreløpig bare sammenligne strømforbruk per husholdning i Norge, inkludert fritidsboliger, mellom to oppgitte kalenderår.";
+    return "Jeg kan foreløpig bare sammenligne strømforbruk per husholdning eller per person i Norge, inkludert fritidsboliger, mellom to oppgitte kalenderår.";
   }
   return "Tall eller definisjoner i kilden må sjekkes før jeg kan sammenligne dem.";
 }

@@ -56,3 +56,20 @@ test("a new footnote cannot silently alter the registered scope",()=>{
   assert.equal(run(d=>{d.dimension.Tid.category.note={"2025":["2025 gjelder bare helårsboliger."]};}).reason,"unreviewed_footnote");
   assert.equal(run(d=>{d.note=["2025 er foreløpig."];}).reason,"unreviewed_footnote");
 });
+
+test("the chosen series is exact even when another unflagged kWh series exists",()=>{
+  const person={...wanted,seriesCode:"ForbElPers"};
+  const d=JSON.parse(fixture);
+  d.value[5]=7285;
+  const r=compare(JSON.stringify(d),person);
+  assert.equal(r.comparison.delta,-100);
+  d.status={"5":".."};
+  assert.equal(compare(JSON.stringify(d),person).reason,"missing_or_flagged_value");
+  assert.equal(compare(JSON.stringify(d),wanted).comparison.delta,-383);
+  delete d.status;
+  d.dimension.ContentsCode.category.label.ForbElPers="Forbruk av elektrisitet i boliger, per person (kWh)";
+  assert.equal(compare(JSON.stringify(d),person).reason,"unexpected_series_scope");
+  for (const code of ["ForbEnBolig","constructor",null]) {
+    assert.equal(compare(fixture,{...wanted,seriesCode:code}).reason,"unexpected_series_scope");
+  }
+});

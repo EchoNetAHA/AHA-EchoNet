@@ -1,16 +1,14 @@
-// Offline adapter for the one explicitly registered Statbank series below.
+// Offline adapter for explicitly registered Statbank series.
 // Populate from a trusted SSB JSON-stat2 response, not arbitrary client JSON.
 // It does not parse prose or select a topic/table.
 import {deriveReviewedAnnualComparison,sourceSnapshotDigest} from "./ahaReviewedAnnualComparison.js";
 
 const TABLE_URL="https://www.ssb.no/statbank/table/13929/";
-const CODE="ForbElBolig";
-const LABEL="Forbruk av elektrisitet i boliger og fritidsboliger, per husholdning (kWh)";
 const AXES=["ContentsCode","Tid"];
-const scope=Object.freeze({
-  measure:"Gjennomsnittlig strømforbruk",unit:"kWh",denominator:"per husholdning",
-  group:"Norge",coverage:"boliger og fritidsboliger",series:"SSB 13929 ForbElBolig",
-});
+const knownSeries=new Map([
+  ["ForbElBolig","per husholdning"],
+  ["ForbElPers","per person"],
+]);
 // SSB 13929 known definitions: boundaries of energy-balance coverage and
 // inclusion of home charging. New or changed footnotes require review.
 const admittedNoteDigests=new Set([
@@ -51,7 +49,14 @@ function collectNotes(dataset) {
   return [...new Set(all)];
 }
 
-export function compareSsb13929Annual(snapshot,{fromYear,toYear}={}) {
+export function compareSsb13929Annual(snapshot,{fromYear,toYear,seriesCode="ForbElBolig"}={}) {
+  const denominator=knownSeries.get(seriesCode);
+  if (!denominator) return needsReview("unexpected_series_scope");
+  const label=`Forbruk av elektrisitet i boliger og fritidsboliger, ${denominator} (kWh)`;
+  const scope={
+    measure:"Gjennomsnittlig strømforbruk",unit:"kWh",denominator,
+    group:"Norge",coverage:"boliger og fritidsboliger",series:`SSB 13929 ${seriesCode}`,
+  };
   if (!Number.isInteger(fromYear)||!Number.isInteger(toYear)||fromYear>=toYear
       || fromYear<1900||toYear>2199) return needsReview("invalid_annual_period");
   if (typeof snapshot!=="string"||snapshot.length>200000) return needsReview("invalid_snapshot");
@@ -70,15 +75,15 @@ export function compareSsb13929Annual(snapshot,{fromYear,toYear}={}) {
   const size=d.size[0]*d.size[1];
   if (!metricIndex || !yearIndex || !Array.isArray(d.value)||d.value.length!==size
       || (d.status!==undefined && !Array.isArray(d.status) && !isRecord(d.status))) return needsReview("invalid_axis_or_values");
-  if (!metricIndex.has(CODE)||measures.category.label?.[CODE]!==LABEL
-      || measures.category.unit?.[CODE]?.base!=="kWh"||measures.category.unit?.[CODE]?.decimals!==0
-      || measures.extension?.measuringType?.[CODE]!=="Average"||years.label!=="år"
+  if (!metricIndex.has(seriesCode)||measures.category.label?.[seriesCode]!==label
+      || measures.category.unit?.[seriesCode]?.base!=="kWh"||measures.category.unit?.[seriesCode]?.decimals!==0
+      || measures.extension?.measuringType?.[seriesCode]!=="Average"||years.label!=="år"
       || ![...yearIndex.keys()].every(y=>/^(?:19|20|21)\d{2}$/u.test(y)&&years.category.label?.[y]===y)) return needsReview("unexpected_series_scope");
   const notes=collectNotes(d);
   if(!notes) return needsReview("unreviewed_footnote");
   const positions=[fromYear,toYear].map(year=>{
     if (!yearIndex.has(String(year))) return null;
-    const indices=d.id.map(id=>id==="Tid"?yearIndex.get(String(year)):metricIndex.get(CODE));
+    const indices=d.id.map(id=>id==="Tid"?yearIndex.get(String(year)):metricIndex.get(seriesCode));
     return indices[0]*d.size[1]+indices[1];
   });
   if(positions.some(i=>i===null)) return needsReview("year_not_available");
@@ -89,7 +94,7 @@ export function compareSsb13929Annual(snapshot,{fromYear,toYear}={}) {
   // any value/year by hand. Their original cell positions stay in the result.
   const rows=[fromYear,toYear].map((year,i)=>{
     const value=d.value[positions[i]];
-    const quote=`${LABEL}. År ${year}: ${value} kWh.`;
+    const quote=`${label}. År ${year}: ${value} kWh.`;
     return {quote,value,year,index:positions[i]};
   });
   const summary=[...rows.map(r=>r.quote),...notes].join("\n");
@@ -103,6 +108,6 @@ export function compareSsb13929Annual(snapshot,{fromYear,toYear}={}) {
   return {
     ...computed,
     evidence:computed.evidence.map((item,i)=>({...item,cellIndex:positions[i],kind:"normalized_statbank_cell"})),
-    source:{url:TABLE_URL,seriesCode:CODE,tableId:"13929",updated:d.updated??null,snapshotDigest:sourceSnapshotDigest(snapshot),notes},
+    source:{url:TABLE_URL,seriesCode,tableId:"13929",updated:d.updated??null,snapshotDigest:sourceSnapshotDigest(snapshot),notes},
   };
 }
