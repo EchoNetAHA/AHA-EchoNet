@@ -1,0 +1,21 @@
+# Det store språkbiblioteket – kandidatregister
+
+Separat leksikalsk register til Bibliotek og Skrivekunstakademiet. Ikke et nytt klisjeregister. Oppføringer med klisjetreff lenkes til kanoniske kl-ID-er, ikke nye kopier av klisjeanalysen.
+
+## Inntak 2026-12-07
+Tre ord- og notatbolker er redaksjonelt ekstrahert til oppslagsord. 1185 transkriberte forekomster, 1120 unike kandidater, 20 kandidater med treff i eksisterende uttrykksregister, 4 betydninger kildekontrollert. Ikke fullstendig transkripsjon av alle løpende noter. Originalformer bevares for de ekstraherte oppføringene. Lange ordbokutdrag, etymologier, litteratursitater og private notater er ikke republisert. De skal kontrolleres separat og omskrives eller siteres med attribusjon, ikke automatisk presenteres som egne definisjoner.
+
+## Kontrakt
+Stabile sp-ID-er; aldri generer nye ID-er ved sortering av eksisterende register. original_forms viser transkriberte ordformer, batches opprinnelig notatbolk. headword er redaksjonelt forslag, også ved foreløpig normalisering. Status kandidat eller kildekontrollert. Null betydning betyr ikke kontrollert; ingen gjetning. review_flags skiller uavklarte former, normalisering og historisk/sensitiv bruk. related_cliche_ids er eksakte normaliserte hovedform-/varianttreff, ikke ferdig betydningsvalidering. Betydningsnære oppføringer krever manuell dublettkontroll. Ingen automatisk import til produksjonsregister eller UI; ingen brukerdata inn i backend.
+
+## Videre redaksjon
+Kategoriser ordklasse, register, domene og betydningsvarianter; separate felter for etymologi, historiske attestasjoner, egne eksempler, litterære kilder, sitatrett og redaksjonelle advarsler. Ikke bruk historiske beskrivelser av minoriteter, seksualitet eller helse som moderne norm. Ikke slå sammen homonymer eller ulike fagbetydninger. Kildekontrollert betydning er ikke kildekontrollert etymologi. Vurder alfabetvisning, søk og fagfiltre i eksisterende Bibliotek etter godkjent datakontrakt.
+
+## Leseflate V1
+Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenker åpner kanonisk ID. Syv betydninger kontrollert. Ordklasse og fagdomener gjenstår.
+
+## Taksonomi V2
+464 oppføringer har fagområde eller ordklasse. Fagområder er redaksjonell sortering, ikke kildebelagte klassifikasjoner. 14 betydninger og 10 etymologier har kilder. 10 oppføringer med direkte kontrollert ordklasse, etymologi og register, der kilden gir slik informasjon. Uklassifiserte ord har tomme lister; ingen automatisk gjetting. Filtrene kombineres. Alle opprinnelige ID-er og ordformer beholdes.
+
+## Samlingsvisning og ny notatbolk
+50 nye ordkandidater fra brukerens fire nye notatbolker; 1170 totalt. De 14 synlige OneNote-sidetitlene danner redaksjonelle samlinger. Dette er ikke en OneNote-synkronisering. Opprinnelige ordformer og ID-er beholdes, inkludert rettelsen halstarrig → halsstarrig. Faglig kildebelegg er separat. Litterære eller uavklarte former og mulige tvetydigheter må undersøkes før publisering som definisjoner.

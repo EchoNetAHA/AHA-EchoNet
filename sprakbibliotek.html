@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Språkbiblioteket · AHA</title>
+<link rel="stylesheet" href="css/aha-chat.css"><link rel="stylesheet" href="css/aha-dashboard.css"><link rel="stylesheet" href="css/aha-global-nav.css"><link rel="stylesheet" href="css/aha-klisjebibliotek.css"><link rel="stylesheet" href="css/aha-sprakbibliotek.css"></head>
+<body><div id="aha-global-nav"></div><main class="aha-dashboard aha-shell-content kl-page sp-page">
+<header class="aha-workspace-heading"><div><p class="eyebrow">AHA · Bibliotek · Skrivekunstakademiet</p><h1>Språkbiblioteket</h1><p>Ord, uttrykk og språklige lesefunn.</p></div><nav class="aha-tile-actions" aria-label="Språksamlinger"><a class="aha-tile-btn" href="search.html">Bibliotek</a><a class="aha-tile-btn" href="klisjebibliotek.html">Klisjébiblioteket</a></nav></header>
+<section class="aha-panel"><p id="sp-status" role="status">Laster språkbiblioteket …</p><div class="sp-stats" id="sp-stats"></div><p class="module-meta">Kandidater er registrerte ordformer, ikke ferdige ordboksartikler.</p></section>
+<section class="aha-panel" aria-label="Finn ord"><div class="sp-filters">
+<label>Søk<input id="sp-query" type="search" autocomplete="off" placeholder="Ord, originalform, betydning" disabled></label>
+<label>Status<select id="sp-review" disabled><option value="">Alle</option><option value="kildekontrollert">Kildekontrollert</option><option value="kandidat">Kandidater</option></select></label>
+<label>Samling<select id="sp-batch" disabled><option value="">Alle</option><option value="talemater_1">Talemåter</option><option value="ordliste_2">Alfabetisk ordliste</option><option value="lesenotater_3">Lesenotater</option></select></label>
+<label>Fagområde<select id="sp-domain" disabled><option value="">Alle fagområder</option></select></label>
+<label>Ordklasse<select id="sp-wordclass" disabled><option value="">Alle ordklasser</option></select></label>
+<label>Temasamling<select id="sp-collection" disabled><option value="">Alle samlinger</option></select></label>
+<label>Merknad<select id="sp-flag" disabled><option value="">Alle</option><option value="uavklart_form">Usikker ordform</option><option value="normalisering_må_kontrolleres">Normalisering må kontrolleres</option><option value="historisk_eller_sensitiv_bruk">Historisk eller sensitiv bruk</option></select></label></div>
+<div id="sp-alphabet" class="sp-alphabet" role="group" aria-label="Alfabet"></div>
+<div class="kl-split sp-split"><div><p id="sp-count" role="status"></p><div id="sp-results"></div><div class="kl-pages"><button id="sp-prev" disabled>Forrige</button><span id="sp-page"></span><button id="sp-next" disabled>Neste</button></div></div><article id="sp-detail" aria-label="Valgt ord"><p>Velg et ord.</p></article></div></section>
+</main><script src="js/ahaModuleApi.js"></script><script src="js/ahaSprakbibliotek.js"></script><script src="js/ahaSprakbibliotekPage.js"></script><script src="js/ahaModules.js"></script><script src="js/ahaGlobalNav.js"></script></body></html>

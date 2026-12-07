@@ -1,0 +1,31 @@
+const {test,expect}=require("@playwright/test");
+test("Språkbibliotek: navigasjon, alfabet, originalformer og kildekort",async({page})=>{
+ await page.goto("/search.html");await page.locator('a[href="sprakbibliotek.html"]').click();
+ await expect(page.locator("#sp-status")).toContainText("1170");
+ await expect(page.locator("#sp-results button")).toHaveCount(14);
+ await page.locator("#sp-next").click();await expect(page.locator("#sp-page")).toContainText("Side 2");
+ await page.locator("#sp-alphabet").getByRole("button",{name:"Ø",exact:true}).click();
+ await expect(page.locator("#sp-alphabet").getByRole("button",{name:"Ø",exact:true})).toHaveAttribute("aria-pressed","true");
+ await page.locator("#sp-alphabet").getByRole("button",{name:"Alle",exact:true}).click();
+ await page.locator("#sp-query").fill("a capella");await page.locator("#sp-results button").first().click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("a cappella");
+ await expect(page.locator("#sp-detail a[href='https://ordbokene.no/bm/104']")).toBeVisible();
+ await page.locator("#sp-query").fill("kaldvølne");await page.locator("#sp-results button").first().click();
+ await expect(page.locator("#sp-detail")).toContainText("Usikker ordform");
+ await page.locator("#sp-review").selectOption("kildekontrollert");await expect(page.locator("#sp-count")).toHaveText("0 treff");
+ await page.locator("#sp-review").selectOption("");await page.locator("#sp-query").fill("der ligger hunden begravet");await page.locator("#sp-results button[data-entry-id='sp-00125']").click();
+ await page.locator("#sp-detail a[href^='klisjebibliotek.html?entry=']").click();await expect(page.locator("#kl-detail h2")).toHaveText("Der ligger hunden begravet");
+});
+test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
+ await page.route("**/knowledge/sprakbibliotek/intake.nb.json",r=>r.abort());await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("kunne ikke lastes");await expect(page.locator("#sp-query")).toBeDisabled();
+});
+
+test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("20 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
+
+test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
+ await page.locator("#sp-collection").selectOption("farger");await page.locator("#sp-query").fill("korngul");
+ await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail h2")).toHaveText("korngul");
+ await page.locator("#sp-collection").selectOption("arkitektur");await expect(page.locator("#sp-count")).toHaveText("0 treff");
+ await page.locator("#sp-query").fill("strebebue");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Kildekontrollert");
+});
