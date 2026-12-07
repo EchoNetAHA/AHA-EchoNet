@@ -58,3 +58,24 @@ Samlet kandidat mot hovedgrenen med 250 betydninger registrert som kildekontroll
 
 ## Nettleserregresjon – flere betydningsgrupper
 CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: polemikk og demagogi deler to grupper. Begge relasjonene er tilsiktede. Gruppen får en stabil data-meaning-group-id, og nettlesertesten kontrollerer begge gruppene og navigerer eksplisitt gjennom hver. Registeret og visuell utforming er uendret. Ny full CI kreves før merge.
+
+## V15 – tanker og erkjennelse
+25 nye betydninger, 24 med NAOB og én med fagartikkel fra Store norske leksikon (Frode Svartdal, kognitiv dissonans). Forblending har også verbartikkelen som støtte. Totalt 275 registrerte kildekontrollerte betydninger, 59 grupper, 263 medlemskap, 243 egne eksempler og 66 etymologier (+13). Hildet er utsatt fordi direkte NAOB-artikkel ikke kunne åpnes. Ordhistorie beholdt med uttrykkelig usikkerhet der kilden angir det. Tidligere register og gruppe-ID-er bevart. Bygger på den reparerte integrasjonsgrenen #1230. Full CI kreves.
+
+## V16 – menneskelige relasjoner
+25 nye betydninger kontrollert mot direkte NAOB-artikler, fem grupper, 25 egne eksempler og 21 etymologier. Totalt 300 kildekontrollerte betydninger, 64 grupper, 288 medlemskap, 268 egne eksempler og 87 etymologier. Kavalér beholder registerets form og lenker til NAOBs kavaler. Forbindlighet er utsatt fordi direkte artikkel ikke kunne åpnes. Alle 1170 ID-er og originalformer og 59 tidligere grupper er bevart. Bygger på #1233. Full CI kreves.
+
+## V17 – samfunn, makt og ideologi
+25 nye betydninger kontrollert mot åpnete NAOB-artikler, seks redaksjonelle grupper, 25 egne eksempler og 13 etymologier. Totalt 325 registrerte kildekontrollerte betydninger, 70 grupper, 313 medlemskap, 293 egne eksempler og 100 etymologier. Oppslagsform og direkte kildevariant holdes adskilt; bankerott dokumenteres som adjektiv og fallitt som substantiv. Historisk og juridisk kontekst avgrenses; gruppene er ikke synonymsett. Alle 1170 ID-er og originalformer og 64 tidligere grupper bevart. Bygger på #1235. Full CI gjenstår.
+
+## V18 – kunstens språk
+25 betydninger med 24 NAOB-artikler og én fagartikkel av Erik Mørstad i SNL (trompe-l'oeil). Fem grupper, 25 egne eksempler og 22 etymologier. Totalt 350 registrerte kildekontrollerte betydninger, 75 grupper, 338 medlemskap, 318 egne eksempler og 122 etymologier. Muse bruker substantivartikkelen muse_1. Tablå og tableau vivant er kildeklassifisert som substantiv; gobelin er dokumentert variant av gobeleng. Illusjonsmaling og da capo beholdes som kandidater. Alle 1170 ID-er, originalformer og 70 tidligere grupper bevart. Full CI og integrasjon gjenstår.
+
+## V19 – arkitektur og byggeskikk
+25 betydninger kontrollert mot 23 NAOB-artikler og 2 artikler i Bokmålsordboka (møne, vindski). Fem grupper, 25 egne eksempler og 18 etymologier. Totalt 375 registrerte kildekontrollerte betydninger, 80 grupper, 363 medlemskap, 343 egne eksempler og 140 etymologier. Sjalusi bruker artikkel sjalusi_2 om skjerming, ikke følelsen. Berm og ottoman utsettes; utfallsport beholdes i kandidatregisteret til historiske begreper. Alle 1170 ID-er, originalformer og 75 tidligere grupper bevart. Full CI og integrasjon gjenstår.
+
+## V20 – natur og landskap
+25 nye betydninger kontrollert mot 23 NAOB-artikler, Bokmålsordboka (bles) og SNL (fatamorgana). Fem grupper, 25 redaksjonelle eksempler og 17 etymologier. Totalt 400 registrerte kildekontrollerte betydninger, 85 grupper, 388 medlemskap, 368 egne eksempler og 157 etymologier. Ur, skar og springvann bruker presise homonymartikler; lummert dokumenteres under lummer og fata morgana under fatamorgana uten å endre registerets originalform. Alle 1170 ID-er og originalformer og 80 tidligere grupper bevart. Full CI og integrasjon gjenstår.
+
+## Samlet integrasjon V15–V20
+Samler 150 nye registrerte kildekontrollerte betydninger i én pakke mot oppdatert main. 400 betydninger totalt, 85 grupper, 388 medlemskap, 368 redaksjonelle eksempler og 157 etymologier. 815 isolerte kontrollpåstander bestått med faktiske moduler og tilpasset assert/URL-implementasjon. 21 nettlesertester klargjort. Ingen ukjente gruppereferanser. Samtidige designendringer i main er bevart. Tidligere kildestatus beholdes; ingen individuell ny verifisering av V15–V19 i denne integrasjonspakken. Full Node og Playwright kreves før merge.
