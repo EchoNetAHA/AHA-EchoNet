@@ -549,12 +549,12 @@ body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] .kv2-tool-grou
 body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool) svg {
   color: var(--studio-tool-color, #c7ccd1);
 }
-body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] {
+body.aha-route-kunstrommet main#main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] {
   background: var(--studio-tool-color, #f2f0ec);
   color: #151515;
   border-color: var(--studio-tool-color, #f2f0ec);
 }
-body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] svg {
+body.aha-route-kunstrommet main#main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-tool-group .kv2-icon-tool)[aria-pressed="true"] svg {
   color: #151515;
 }
 body.aha-route-kunstrommet main.kv2[data-studio-layout="compact"] :is(.kv2-studio-tabs button,.kv2-icon-tool,.kv2-swatch):focus-visible {
