@@ -4347,10 +4347,18 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som handler overilt; også en overmodig person som mangler faglig grunnlag.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fusentast",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": []
     },
     {
@@ -10837,10 +10845,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Navn dannet av farens fornavn, gjerne med en endelse for sønn eller datter.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/patronymikon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": []
     },
     {
@@ -11781,10 +11797,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Villig og klar til å hjelpe; også om en imøtekommende holdning. Foreldet språkbruk.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/redebon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": []
     },
     {
