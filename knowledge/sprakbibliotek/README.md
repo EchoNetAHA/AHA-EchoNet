@@ -40,3 +40,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V10 – karakterenes mangfold
 22 nye betydninger, 158 totalt. Fem redaksjonelle grupper med 22 egne eksempler; totalt 32 grupper, 146 medlemskap og 126 eksempler. NAOB: 21 betydninger. Bokmålsordboka: ringrev, som var utsatt i V9. Tre nye kildebelagte etymologier (rabagast, prygelknabe, ringrev), totalt 13. Betydninger og etymologier er omskrevet; sammenligningene er redaksjonelle. Ingen nye ID-er, ingen tap av originalformer eller eldre grupper. Bygger på #1219; full CI kreves før integrasjon.
+
+## V11 – de glemte ordene
+21 nye betydninger med direkte NAOB-kilder; totalt 179. Fem redaksjonelle grupper, 21 nye egne eksempler; totalt 37 grupper, 167 medlemskap og 147 eksempler. Seks nye kildebelagte etymologier, totalt 19. Noldus og fillefrans har eksplisitt riktig homonymartikkel; snørrvalp har også kilde til snørrunge. Flettstaur er ikke kildekontrollert og beholdes som kandidat; ingen normalisering uten belegg. Nedsettende personbetegnelser beskrives som språkbruk, ikke diagnoser eller objektive personvurderinger. Alle 1170 ID-er, originalformer og tidligere grupper er bevart. Bygger på #1220. Full CI kreves før integrasjon.
