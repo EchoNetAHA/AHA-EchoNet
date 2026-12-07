@@ -2830,12 +2830,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Atferd forklares eller unnskyldes med kjønn.",
-      "critical_analysis": "En gruppetilhørighet forklarer ikke automatisk individets atferd eller fritar for ansvar.",
+      "critical_analysis": "Kjønn kan ikke frita noen for ansvar for egne handlinger. Uttrykket kan normalisere uønsket atferd ved å fremstille den som uunngåelig. Samtidig må forventninger til oppførsel tilpasses alder og situasjon.",
       "cultural_hypothesis": "Vi kan normalisere forventet kjønnsatferd.",
       "alternative": "Beskriv handlingen og vurder den uavhengig av kjønn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Gutter er gutter (10. april 2021)",
+          "url": "https://www.bt.no/btmeninger/debatt/i/dl14EO/gutter-er-gutter",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett uttrykk i tittel og flere steder i debattinnlegget, der det kritiseres som unnskyldning for dårlig oppførsel. Dokumenterer metalingvistisk omtale, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2844,12 +2853,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Maskulinitet knyttes til å skjule sorg.",
-      "critical_analysis": "Følelsesuttrykk avgjør ikke et menneskes verdi eller kjønnstilhørighet.",
+      "critical_analysis": "Uttrykket gjør en følelsesreaksjon til en prøve på kjønnsidentitet. Det kan hindre åpenhet og støtte; gråt sier ikke i seg selv noe om mot, ansvar eller evne til å handle.",
       "cultural_hypothesis": "Vi kan håndheve snevre følelsesnormer.",
       "alternative": "Gi rom for ulike måter å uttrykke følelser på.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Umulig å oppfylle alle kravene til menn",
+          "url": "https://www.bt.no/btmeninger/debatt/i/15aLdM/umulig-aa-oppfylle-alle-kravene-til-menn",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet kortform Menn gråter ikke i publisert tale om motstridende forventninger til menn. Ikke ordrett hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2949,12 +2967,21 @@
       "category": "livsvisdom",
       "assessment": "upresist",
       "meaning": "En utfordring fremstilles som et spørsmål om viljestyrke.",
-      "critical_analysis": "Helse, ferdigheter, rammer og støtte kan påvirke hva som er mulig.",
+      "critical_analysis": "Som selvoppmuntring kan uttrykket markere vilje til å justere innsatsen. Rettet mot andre kan det redusere sykdom, manglende ressurser eller konkrete hindringer til et spørsmål om viljestyrke.",
       "cultural_hypothesis": "Vi tilskriver kontroll til individet.",
       "alternative": "Undersøk hindringene og finn konkrete tiltak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Weng sterkest i ellevill sekundstrid mot Johaug",
+          "url": "https://www.aftenposten.no/sport/i/xmVplj/weng-sterkest-i-ellevill-sekundstrid-mot-johaug-det-var-raatt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hoveduttrykk i intervju der Johaug omtaler egen prestasjon og neste konkurranse. Konkret selvrettet bruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4402,12 +4429,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "En ytring forklares som humor.",
-      "critical_analysis": "Humoristisk hensikt utelukker ikke skade, men misforståelser kan også oppstå uten vond hensikt.",
+      "critical_analysis": "Humoristisk hensikt kan ha betydning for hvordan en ytring forstås, men opphever ikke virkningen på andre. Avklar hva som var ment og hva som faktisk ble sagt eller gjort.",
       "cultural_hypothesis": "Vi bruker humor til å prøve grenser og håndtere konflikt.",
       "alternative": "Forklar hensikten og lytt til hvordan ytringen ble oppfattet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utrop – Det var bare en spøk! (5. november 2019)",
+          "url": "https://www.utrop.no/nyheter/nytt/194883/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og gjengitt replikk i artikkel om en offentlig meningsutveksling. Dokumenterer bruk, ikke vurdering av personens faktiske intensjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4430,12 +4466,29 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Mottakeren oppfordres til ikke å forstå noe som et personlig angrep.",
-      "critical_analysis": "En ytring kan faktisk være personlig; uttrykket kan også avklare en reell misforståelse.",
+      "critical_analysis": "Et råd om å skille saklig kritikk fra egenverdi kan være nyttig. Men dersom kritikken faktisk er personlig eller urimelig, bør ikke ansvaret legges ensidig på mottakerens reaksjon.",
       "cultural_hypothesis": "Vi forsøker å skille sak og person.",
       "alternative": "Forklar hva kritikken gjelder og hvorfor den ikke er rettet mot personen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – personlig",
+          "url": "https://naob.no/ordbok/personlig",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett eksempel under betydning 4, om kritikk som rammer en bestemt person. Ingen opphavsdatering."
+        },
+        {
+          "title": "Politiforum – Ikke ta det personlig",
+          "url": "https://www.politiforum.no/debattinnlegg-meninger/ikke-ta-det-personlig/131008",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett overskrift på faglig debattinnlegg om instruksjon og tilbakemeldinger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4458,12 +4511,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Et problem relativiseres ved å sammenligne med større problemer.",
-      "critical_analysis": "At andre lider mer, innebærer ikke at den første belastningen er uten betydning.",
+      "critical_analysis": "Andres lidelse kan gi perspektiv, men gjør ikke egne problemer ugyldige. Sammenligning kan bli en avvisningsmekanisme dersom den hindrer en i å be om hjelp eller andre i å ta ansvar.",
       "cultural_hypothesis": "Vi kan bruke sammenligning som trøst eller moralsk press.",
       "alternative": "Anerkjenn problemet samtidig som du setter det i perspektiv.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ung.no – svar fra helsesykepleier 10. mars 2026",
+          "url": "https://www.ung.no/oss/Jyif3jG1v3H5hvJxu8Vfxq",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i fagpersonens svar om sammenligning av egne og andres vanskeligheter. Dokumenterer omtale av uttrykket, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4580,12 +4642,21 @@
       "category": "argumentasjon",
       "assessment": "kontekstavhengig",
       "meaning": "En person fremhever sin egen opplevelse eller forståelse.",
-      "critical_analysis": "Subjektiv erfaring kan være ekte uten at alle påstander om ytre forhold er riktige.",
+      "critical_analysis": "Personlige erfaringer og perspektiver kan være reelle og relevante. Det følger ikke at faktapåstander blir sanne for den som tror på dem. Skill mellom opplevelse, tolkning og etterprøvbare forhold.",
       "cultural_hypothesis": "Vi ønsker anerkjennelse av personlige erfaringer.",
       "alternative": "Skill egen opplevelse fra etterprøvbare påstander.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Skal lære sannheten",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/yRBxJ/skal-laere-sannheten",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i en gjengitt dialog i et debattinnlegg om skolens kunnskapsformidling. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4622,12 +4693,21 @@
       "category": "argumentasjon",
       "assessment": "kontekstavhengig",
       "meaning": "En ytring fremstilles som åpen undersøkelse.",
-      "critical_analysis": "Spørsmål kan inneholde ubegrunnede premisser; oppriktig undersøkelse er samtidig legitim.",
+      "critical_analysis": "Å spørre er sentralt i kritisk tenkning. Men spørsmål kan også inneholde skjulte påstander som krever begrunnelse. Vurder premisset og om spørsmålsstilleren er åpen for motbevis.",
       "cultural_hypothesis": "Vi kan antyde noe uten å ta fullt ansvar for påstanden.",
       "alternative": "Gjør premisset eksplisitt og undersøk om det stemmer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aksel Inge Sinding – offentlig LinkedIn-innlegg om Just Asking Questions",
+          "url": "https://no.linkedin.com/posts/sindpsyk_when-are-we-asking-questions-and-when-are-activity-7521187121655693312-0lPw",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i offentlig innlegg som drøfter forskjellen mellom oppriktig spørsmål og retorisk antydning. Metalingvistisk bruksbelegg, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4830,12 +4910,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Deltakere oppfordres til å stole på en fremgangsmåte.",
-      "critical_analysis": "Tillit kan være begrunnet, men erstatter ikke åpenhet eller mulighet for kontroll.",
+      "critical_analysis": "Tillit kan være begrunnet i en åpen og uavhengig prosess. Den bør ikke erstatte spørsmål om habilitet, mandat, dokumentinnsyn, frister eller resultat.",
       "cultural_hypothesis": "Vi delegerer vurdering til etablerte prosedyrer.",
       "alternative": "Forklar prosess, kontrollmekanismer og klageadgang der relevant.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – referat 28. mai 2026, innlegg kl. 18:47:34",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-05-28/?all=true&s=Ove",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med skal og den prosessen i statsrådens innlegg om en ekstern gjennomgang av helseforetak. Taleren begrunner tillit med konkrete tiltak. Ikke ordrett hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4885,12 +4974,21 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "En regel fremstilles som tilstrekkelig begrunnelse for etterlevelse.",
-      "critical_analysis": "Regelens gyldighet, formål, tolkning og eventuelle unntak må fortsatt vurderes.",
+      "critical_analysis": "Likebehandling og forutsigbarhet er viktige hensyn. Gjentakelse av at en regel finnes, forklarer likevel ikke dens formål eller rimelighet. Skill mellom plikt til å følge regelen og mulighet til å kritisere eller endre den.",
       "cultural_hypothesis": "Vi søker likhet og forutsigbarhet gjennom regler.",
       "alternative": "Angi hvilken regel som gjelder, og hvorfor.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Hva gjør du når Lånekassen påstår at du har hatt 760.000 kroner i inntekt?",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/0pgjaG/hva-gjoer-du-naar-laanekassen-paastaar-at-du-har-hatt-760000-kroner-i-inntekt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i debattinnleggets kritikk av regelanvendelse. Belegger skribentens bruk, ikke riktigheten av sakens juridiske påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4950,12 +5048,29 @@
       "category": "argumentasjon",
       "assessment": "misvisende",
       "meaning": "Vanlig praksis brukes som begrunnelse for egen handling.",
-      "critical_analysis": "Utbredelse er ikke tilstrekkelig bevis på at en handling er forsvarlig.",
+      "critical_analysis": "At mange gjør noe, gjør det ikke riktig eller nødvendig. Uttrykket kan vise til en reell sosial norm, men utbredelse må undersøkes og vurderes uavhengig av handlingens konsekvenser.",
       "cultural_hypothesis": "Vi bruker gruppens atferd som orientering.",
       "alternative": "Vurder handlingen uavhengig av hvor vanlig den er.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ung.no – Statistikk narkotikabruk",
+          "url": "https://www.ung.no/oss/MPRVASC6XhJiZjNFGMvZ7k",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hoveduttrykk i forklaring av sosialt press. Kilden dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Ung.no – Hvorfor er det nesten ingen som bryr seg om andre lenger? (30. januar 2026)",
+          "url": "https://www.ung.no/oss/IvEVi6EFJtm3YLQsv9do40",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i spørsmål og helsesykepleierens svar om sosialt press og ansvar."
+        }
+      ],
       "status": "utkast"
     },
     {
