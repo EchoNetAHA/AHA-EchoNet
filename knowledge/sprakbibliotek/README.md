@@ -19,3 +19,42 @@ Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenke
 
 ## Samlingsvisning og ny notatbolk
 50 nye ordkandidater fra brukerens fire nye notatbolker; 1170 totalt. De 14 synlige OneNote-sidetitlene danner redaksjonelle samlinger. Dette er ikke en OneNote-synkronisering. Opprinnelige ordformer og ID-er beholdes, inkludert rettelsen halstarrig → halsstarrig. Faglig kildebelegg er separat. Litterære eller uavklarte former og mulige tvetydigheter må undersøkes før publisering som definisjoner.
+
+## Betydningsrelasjoner V4
+Fire grupper med 20 ord. 15 nye betydninger kontrollert i NAOB; totalt 35. Hver gruppe har ett kanonisk anker og relasjoner (anker, nærsynonym, nyanse, beslektet, kontrast). Sammenligningen er redaksjonell og relasjonene gjelder ankerordet, ikke alle ordpar. Ingen ord antas å kunne erstatte hverandre i alle sammenhenger. Ordkort viser gruppen og direkte navigasjon til samme eksisterende ID. Eksisterende ID-er og originalformer bevart.
+
+## Betydningsgrupper V5
+Fire nye grupper: tristhet, sinne, merkelighet og varighet. 23 ord, 22 nye kildekontrollerte betydninger, 23 redaksjonelle brukseksempler (ikke sitater). Totalt åtte grupper med 43 ord og 57 kildekontrollerte betydninger. Molefunken normalisert til molefonken, opprinnelig ordform og ID beholdt. Kilder: NAOB og Bokmålsordboka. Relasjoner er redaksjonelle, gjelder ankerord og ikke alle ordpar.
+
+## Betydningsgrupper V6 – samlet integrasjon
+Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontrollerte betydninger, 12 betydningsgrupper med 65 ord. Betydningsnyanser er redaksjonelle sammenligninger og ikke ordrette ordbokdefinisjoner. Makeløst normalisert til makeløs, opprinnelig ordform og ID beholdt. Fortryllende har kilde i verbartikkelen fortrylle. Ordklassene i denne bolken er redaksjonell klassifikasjon. V4–V6 samles på den CI-godkjente V3-hovedgrenen. Ingen ny UI-utforming, ingen endring i de opprinnelige notatene.
+
+## V7 – litterære og retoriske begreper
+21 nye kildekontrollerte betydninger med direkte kontrollerte NAOB-artikler, 100 totalt. Fem nye redaksjonelle sammenligningsgrupper med 21 egne brukseksempler. Totalt 17 grupper med 86 medlemmer og 66 egne eksempler. De faglige gruppene rommer ulike begreper, ikke bare synonymer. Alle 1170 ID-er og originalformer beholdt; ingen nye ord eller sitater importert. Bygger på #1214, som må bestå full CI før integrasjon.
+
+## V8 – filosofiens språk
+15 nye kildekontrollerte betydninger, 115 totalt. Fem nye redaksjonelle sammenligningsgrupper med 17 medlemskap og 17 egne brukseksempler; to tidligere kontrollerte ord inngår også i en ny gruppe. Totalt 22 grupper, 103 medlemskap og 83 egne eksempler. NAOB er betydningskilde; for projeksjon også verbartikkelen projisere. Enkelte oppføringer beskriver bare relevant fagbetydning, ikke alle ordbokbetydninger. Klassifisering og sammenligning er redaksjonell; etymologi er ikke utvidet. Alle 1170 ID-er og originalformer er bevart. V8 bygger på V7 (#1216). Full CI kreves før integrasjon.
+
+## V9 – menneskets karakter
+21 nye betydninger kontrollert mot direkte NAOB-artikler, 136 totalt. Fem grupper med 21 egne brukseksempler: grettenhet, motstand og bråk, uoppdragenhet, latskap og somling, svik og skøyerstreker. Totalt 27 grupper, 124 medlemskap og 104 egne eksempler. Surmule lenker til substantivartikkelen. Brukstoner og sammenligninger er redaksjonelle, ikke psykologiske diagnoser. Alle 1170 ID-er og originalformer og de tidligere 22 gruppene er bevart. Ingen nye etymologier. Ringrev er utsatt fordi direkte kilde ikke kunne åpnes. Bygger på #1217; full CI kreves før integrasjon.
+
+## V10 – karakterenes mangfold
+22 nye betydninger, 158 totalt. Fem redaksjonelle grupper med 22 egne eksempler; totalt 32 grupper, 146 medlemskap og 126 eksempler. NAOB: 21 betydninger. Bokmålsordboka: ringrev, som var utsatt i V9. Tre nye kildebelagte etymologier (rabagast, prygelknabe, ringrev), totalt 13. Betydninger og etymologier er omskrevet; sammenligningene er redaksjonelle. Ingen nye ID-er, ingen tap av originalformer eller eldre grupper. Bygger på #1219; full CI kreves før integrasjon.
+
+## V11 – de glemte ordene
+21 nye betydninger med direkte NAOB-kilder; totalt 179. Fem redaksjonelle grupper, 21 nye egne eksempler; totalt 37 grupper, 167 medlemskap og 147 eksempler. Seks nye kildebelagte etymologier, totalt 19. Noldus og fillefrans har eksplisitt riktig homonymartikkel; snørrvalp har også kilde til snørrunge. Flettstaur er ikke kildekontrollert og beholdes som kandidat; ingen normalisering uten belegg. Nedsettende personbetegnelser beskrives som språkbruk, ikke diagnoser eller objektive personvurderinger. Alle 1170 ID-er, originalformer og tidligere grupper er bevart. Bygger på #1220. Full CI kreves før integrasjon.
+
+## V12 – litterære adjektiver
+21 nye betydninger og ordklasser kontrollert mot 21 direkte åpnete NAOB-artikler; totalt 200 betydninger. Seks redaksjonelle sammenligningsgrupper med 21 egne brukseksempler; totalt 43 grupper, 188 medlemskap og 168 eksempler. Syv nye kildebelagte etymologier, totalt 26. Guttural, somnolent, soporøs og stuporøs beholdes som kandidater fordi de direkte artiklene ikke var tilgjengelige i denne kontrollen. Ingen nye oppslagsord eller endringer i UI. Alle 1170 ID-er, originalformer og tidligere 37 grupper beholdes. Bygger på #1222. Full CI og integrasjon gjenstår.
+
+## V13 – handlinger og bevegelser
+25 nye verbbetydninger og ordklasser kontrollert mot direkte NAOB-artikler; totalt 225 betydninger. Fem redaksjonelle grupper med 25 egne brukseksempler; totalt 48 grupper, 213 medlemskap og 193 eksempler. 13 nye etymologier, totalt 39. Forstille seg dokumenteres i verbartikkelen forstille. Shanghaie beholdes som kandidat fordi direkte kilde ikke var tilgjengelig. Ingen nye oppslagsord eller UI-endringer. Alle 1170 ID-er, originalformer og tidligere 43 grupper beholdt. Bygger på #1224; full CI og integrasjon gjenstår.
+
+## V14 – stemninger og sanseinntrykk
+25 nye betydninger kontrollert i direkte NAOB-artikler, inkludert gremme som betydningskilde for gremmes; totalt 250 registrerte kildekontrollerte betydninger. Seks nye redaksjonelle grupper med 25 egne brukseksempler; totalt 54 grupper, 238 medlemskap og 218 eksempler. 14 nye etymologier, totalt 53. Snurt og fata morgana beholdes som kandidater på grunn av utilgjengelige direkte artikler. Alle 1170 ID-er, originalformer og 48 tidligere grupper bevart. Ingen UI-endringer. Bygger på #1225. Full CI og integrasjon gjenstår.
+
+## Samlet integrasjon V6–V14
+Samlet kandidat mot hovedgrenen med 250 betydninger registrert som kildekontrollert, 54 grupper, 218 redaksjonelle eksempler og 53 etymologier. Oppdatert regresjonskontroll for korngul, som nå har en betydningsgruppe, og kontroll av snurt uten gruppe. 474 kontrollpåstander kjørt mot bibliotekets faktiske moduler i et tilpasset JS-miljø; URL-parseren og Node-assert er erstattet i denne isolerte kjøringen. Full Node- og nettleser-CI kreves før merge. Tidligere kildekontrollstatus er beholdt; ingen ny individuell kildeverifisering i denne integrasjonspakken. Kildeverkstedets samtidige endringer i main er beholdt. Ingen nye ord.
+
+## Nettleserregresjon – flere betydningsgrupper
+CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: polemikk og demagogi deler to grupper. Begge relasjonene er tilsiktede. Gruppen får en stabil data-meaning-group-id, og nettlesertesten kontrollerer begge gruppene og navigerer eksplisitt gjennom hver. Registeret og visuell utforming er uendret. Ny full CI kreves før merge.
