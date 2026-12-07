@@ -170,12 +170,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Hensikten har verdi.",
-      "critical_analysis": "Gode hensikter kan ha skadelige virkninger.",
+      "critical_analysis": "Gode intensjoner kan ha verdi, men de opphever ikke konsekvensene av en handling. Ved skade må både intensjon, virkning og ansvar vurderes.",
       "cultural_hypothesis": "Vi ønsker å anerkjenne velvilje.",
       "alternative": "Både hensikt og konsekvens har betydning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – telle",
+          "url": "https://naob.no/ordbok/telle_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "NAOB registrerer eksakt uttrykk under telle og henviser til tanke. Ingen datering av uttrykkets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -873,12 +882,29 @@
       "category": "arbeidsliv",
       "assessment": "misvisende",
       "meaning": "Kundens perspektiv bør tas alvorlig.",
-      "critical_analysis": "Kunder kan ta feil eller stille urimelige krav.",
+      "critical_analysis": "Som serviceprinsipp oppmuntrer uttrykket til å ta kunden på alvor. Som absolutt regel kan det legitimere urimelige krav og svekke ansattes faglige skjønn eller vern.",
       "cultural_hypothesis": "Vi prioriterer service og salg.",
       "alternative": "Lytt til kunden, men vurder fakta og grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kunde",
+          "url": "https://naob.no/ordbok/kunde",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering som brukseksempel under kunde. Ingen opphavsdatering."
+        },
+        {
+          "title": "NDLA – Når kunden er misfornøyd og klager",
+          "url": "https://ndla.no/nb/r/innovasjon-og-markedsforing-sr-srl-vg2/nar-kunden-er-misfornoyd-og-klager/3dafafe0d7",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordtak brukt i yrkesfaglig undervisning med uttrykkelig forbehold om at det følges så langt det er mulig."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1782,12 +1808,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Krav om perfeksjon kan hindre nyttige resultater.",
-      "critical_analysis": "I kritiske oppgaver kan høy presisjon være nødvendig.",
+      "critical_analysis": "Perfeksjonisme kan blokkere nyttige leveranser, men kvalitetskrav kan også være nødvendige. I sikkerhetskritiske sammenhenger må en skille mellom overflødig finpuss og vesentlige mangler.",
       "cultural_hypothesis": "Vi vil unngå handlingslammelse.",
       "alternative": "Tilpass kvalitetskravet til risiko og formål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Å skrive bedre – Skriftlig.no",
+          "url": "https://skriftlig.no/innlegg/a-skrive-bedre/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering i en tekst med råd om skriving. Belegger moderne bruk, ikke tilskrivning eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1810,12 +1845,21 @@
       "category": "munnhell",
       "assessment": "misvisende",
       "meaning": "Problemet vil løse seg med tiden.",
-      "critical_analysis": "Noen problemer krever aktiv innsats.",
+      "critical_analysis": "Uttrykket kan dempe unødig uro, men kan også skjule at ingen har tatt ansvar for et uløst problem. Avklar hva som kan løse seg selv, og hva som krever tiltak.",
       "cultural_hypothesis": "Vi søker beroligelse under usikkerhet.",
       "alternative": "Undersøk hva som kan løse problemet og når det må følges opp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rute",
+          "url": "https://naob.no/ordbok/rute_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering i Rana Blad 21.02.2019, s. 3, sitert under være i rute."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2432,12 +2476,21 @@
       "category": "argumentasjon",
       "assessment": "upresist",
       "meaning": "En påstand fremstilles som åpenbar.",
-      "critical_analysis": "Det som virker åpenbart for én, kan være omstridt eller uriktig.",
+      "critical_analysis": "Formuleringen framstiller et premiss som selvinnlysende. Det kan spare tid når premisset faktisk er felles, men kan også erstatte begrunnelse og gjøre uenighet sosialt vanskelig.",
       "cultural_hypothesis": "Vi sparer arbeid ved å anta enighet.",
       "alternative": "Forklar hvorfor påstanden følger av premissene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – si",
+          "url": "https://naob.no/ordbok/sagt%2Bman",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "NAOB registrerer si seg selv og gir moderne brukseksempel samt eldre variant hos Ibsen, Hedda Gabler (1890), s. 75. Ikke første belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2608,12 +2661,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Livsutfall fremstilles som fortjente.",
-      "critical_analysis": "Tilfeldigheter og urett kan skape utfall som ikke gjenspeiler handlinger.",
+      "critical_analysis": "Uttrykket kan uttrykke ansvar for egne valg, men gjør lett økonomiske og sosiale utfall til moralsk fortjeneste. Flaks, sykdom, arv og samfunnsforhold påvirker også resultatet.",
       "cultural_hypothesis": "Vi søker en moralsk rettferdig verdensorden.",
       "alternative": "Undersøk årsakene før du tilskriver skyld eller fortjeneste.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagens Næringsliv – Søkkrike på å selge boliger",
+          "url": "https://www.dn.no/sokkrike-pa-a-selge-boliger/1-1-2009917",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering i sitat fra en boligmegler om egen økonomisk suksess. Belegger bruk, ikke opphav eller sannhetsgehalt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2915,12 +2977,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Gavmildhet fremheves som verdifullt.",
-      "critical_analysis": "Mennesker har også legitime behov for hjelp og omsorg.",
+      "critical_analysis": "Gavmildhet kan være verdifull, men mottakere trenger ikke stå i moralsk gjeld. En regel om at det alltid er bedre å gi kan legge urimelige byrder på mennesker med små ressurser.",
       "cultural_hypothesis": "Vi verdsetter uselviskhet.",
       "alternative": "Både å gi og å motta kan være verdifullt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Trondheim Misjonskirke – Vær med å gi",
+          "url": "https://trdmk.no/giver/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering i en oppfordring om givertjeneste med henvisning til Bibelen. Dette er et moderne bruksbelegg, ikke en verifisert ordrett bibeloversettelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3151,12 +3222,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Hastig arbeid kan være upresist.",
-      "critical_analysis": "Raskt arbeid er ikke nødvendigvis dårlig.",
+      "critical_analysis": "Uttrykket setter hastighet opp mot kvalitet. Hurtig utførelse er ikke nødvendigvis dårlig, men det kan være nyttig å synliggjøre hvilke kontroller som utelates når tempo prioriteres.",
       "cultural_hypothesis": "Vi bruker humor om tidspress.",
       "alternative": "Avklar hvor mye presisjon oppgaven krever.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gæli",
+          "url": "https://naob.no/ordbok/g%C3%A6li",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering som eksempel og hos Lars Elling, Ved porten til stillhetens skog (2024), s. 190."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3211,12 +3291,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Oppfordring til å møte utfordringer med mot.",
-      "critical_analysis": "Oppmuntring løser ikke nødvendigvis selve utfordringen.",
+      "critical_analysis": "Oppmuntring kan hjelpe når noen ønsker å prøve igjen. Den bør ikke brukes til å avvise reell frykt, risiko eller behov for praktisk hjelp.",
       "cultural_hypothesis": "Vi bruker språk til å styrke handlekraft.",
       "alternative": "Gi oppmuntring sammen med relevant støtte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – frisk",
+          "url": "https://naob.no/ordbok/frisk_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "NAOB registrerer oppmuntringen friskt mot og viser eldre ortografisk form hos Wergeland. Ingen datering av første bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3616,12 +3705,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Det finnes alltid muligheter for mer læring.",
-      "critical_analysis": "Avgrensede ferdigheter kan likevel mestres tilstrekkelig.",
+      "critical_analysis": "Uttrykket fremmer åpenhet for ny kunnskap, også hos eksperter. Det betyr ikke at all erfaring har samme verdi eller at etablert fagkunnskap skal forkastes uten bevis.",
       "cultural_hypothesis": "Vi verdsetter kontinuerlig utvikling.",
       "alternative": "Fortsett å lære der ny kunnskap har verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lære",
+          "url": "https://naob.no/ordbok/l%C3%A6re_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt formulering brukt som forklaring av ordtaket man lærer så lenge man lever. Ordboksbelegg, ikke dokumentasjon av opphav eller datert selvstendig bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5323,12 +5421,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Bruk mulighetene i nåtiden.",
-      "critical_analysis": "Nåtidsorientering trenger ikke utelukke langsiktig planlegging eller hvile.",
+      "critical_analysis": "En påminnelse om å bruke dagens muligheter kan være verdifull. Som krav om stadig opplevelse og handling kan uttrykket undergrave hvile og langsiktig planlegging.",
       "cultural_hypothesis": "Vi ønsker nærvær og aktiv bruk av tid.",
       "alternative": "Prioriter det som har verdi nå, med hensyn til fremtiden.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – carpe diem",
+          "url": "https://naob.no/ordbok/carpe_diem",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "NAOB oppgir grip dagen som norsk grunnbetydning av latin carpe diem, med bakgrunn i Horats, Odes 1,11. Første norske formulering er ikke datert."
+        }
+      ],
       "status": "utkast"
     },
     {
