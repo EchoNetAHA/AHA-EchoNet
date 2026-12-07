@@ -49,3 +49,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V13 – handlinger og bevegelser
 25 nye verbbetydninger og ordklasser kontrollert mot direkte NAOB-artikler; totalt 225 betydninger. Fem redaksjonelle grupper med 25 egne brukseksempler; totalt 48 grupper, 213 medlemskap og 193 eksempler. 13 nye etymologier, totalt 39. Forstille seg dokumenteres i verbartikkelen forstille. Shanghaie beholdes som kandidat fordi direkte kilde ikke var tilgjengelig. Ingen nye oppslagsord eller UI-endringer. Alle 1170 ID-er, originalformer og tidligere 43 grupper beholdt. Bygger på #1224; full CI og integrasjon gjenstår.
+
+## V14 – stemninger og sanseinntrykk
+25 nye betydninger kontrollert i direkte NAOB-artikler, inkludert gremme som betydningskilde for gremmes; totalt 250 registrerte kildekontrollerte betydninger. Seks nye redaksjonelle grupper med 25 egne brukseksempler; totalt 54 grupper, 238 medlemskap og 218 eksempler. 14 nye etymologier, totalt 53. Snurt og fata morgana beholdes som kandidater på grunn av utilgjengelige direkte artikler. Alle 1170 ID-er, originalformer og 48 tidligere grupper bevart. Ingen UI-endringer. Bygger på #1225. Full CI og integrasjon gjenstår.
