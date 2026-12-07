@@ -67,3 +67,7 @@ export const longSourceScopeCases = [
  energy("strøm: riktig total, feil gruppe","withhold","I eneboliger falt strøm i boliger og fritidsboliger per husholdning fra 15 660 til 15 277 kWh, mens 14 700 kWh strøm i 2024 gjelder alle boliger."),
 ];
 export const longSourceReferences=[bus2024,bus2025,energyArticle,energyTable].map(({url,quote})=>({url,quote}));
+export const reviewedSourcePairs = {
+ bus:{note:bus2024.text,article:bus2025.text},
+ energy:{note:energyArticle.text,article:energyTable.text},
+};

@@ -115,3 +115,31 @@ Feil år, enhet per person og desimalfeilen 38,3 i stedet for 383 ble også
 akseptert. Neste forbedring bør validere faktiske premisser (år,
 måleenhet, hvem/hva som inngår) og regne ut differansen før den slipper
 en påstand gjennom. Reglene for rompiloten ble ikke endret her.
+
+### Regn bare på sammenlignbare, kontrollerte tall
+
+```sh
+node scripts/aha-paired-insight-quality-benchmark.mjs --reviewed-annual
+node --test tests/aha-reviewed-annual-comparison.test.mjs
+```
+
+Denne piloten bruker håndkontrollerte observasjoner fra de samme
+SSB-sammendragene, ikke slutninger hentet fra fri tekst. Hver observasjon
+er knyttet til et bestemt tekstgrunnlag, en unik sitatpassasje og den
+eksakte plasseringen av tallet. Om teksten endres, selv utenfor sitatet,
+må koblingen vurderes på nytt. En hash sjekker at teksten er uendret;
+den sier ikke at en tolkning er riktig.
+
+Sammenligningen krever hele kalenderår, samme måling, enhet, nevner,
+gruppe, dekning og statistikkserie. To eksakte verdier trekkes fra
+hverandre uten å godta avrundinger eller påstander om årsaker. Et
+tall for boliger uten fritidsboliger kan derfor ikke være startverdi
+for en serie som inkluderer fritidsboliger. For SSB 13929 gir den
+sammenlignbare serien −383 kWh per husholdning fra 2024 til 2025.
+
+Tre riktige sammenligninger går gjennom, og de tretten avvikene
+avvises. Dette er et nytt sett med **strukturerte, manuelt valgte**
+premisser. Ikke sammenlign resultatet direkte med 3/4 riktige og 3/12
+feil stoppet når det gamle endepunktet får fritekstsvar. En framtidig
+automatisk premissvelger må testes separat mot hele tekster. Ingen
+kobling fra endepunkt eller klient, ingen nye dataskriv og ingen modell.

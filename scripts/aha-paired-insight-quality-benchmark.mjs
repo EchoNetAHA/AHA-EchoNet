@@ -20,6 +20,22 @@ const existingCases = [
  ["U1", "withhold", unrelated, null],
  ["U2", "withhold", unrelated, "Forsøket med bokutlån på lørdager og forsøket med nettbanner i august viser et felles sesongmønster.", {why_it_matters:"Planlegg felles sesongdrift."}]
 ];
+if (process.argv.includes("--reviewed-annual")) {
+  const {verifyReviewedAnnualComparison} = await import("../server/ahaReviewedAnnualComparison.js");
+  const {annualComparisonCases} = await import("./aha-reviewed-annual-fixtures.mjs");
+  const results = annualComparisonCases.map(([id,sources,from,to,proposed,want])=>{
+    const result = verifyReviewedAnnualComparison(sources,from,to,proposed);
+    const observed = result.reason ?? result.status;
+    return {id,want,observed,ok:observed===want,field:result.field,explanation:result.explanation};
+  });
+  const tally = derived => {
+    const group = results.filter(r=>(r.want==="derived")===derived);
+    return group.filter(r=>r.ok).length+"/"+group.length;
+  };
+  console.log(JSON.stringify({method:"Reviewed structured claims on fixed SSB source summaries, no model output",
+    goodShown:tally(true),badWithheld:tally(false),results},null,2));
+  process.exit(results.every(r=>r.ok)?0:1);
+}
 if (process.argv.includes("--reviewed-decision")) {
   const {validateReviewedThresholdClaim} = await import("../server/ahaReviewedThresholdDecision.js");
   const {reviewedDecisionCases} = await import("./aha-paired-reviewed-decision-fixtures.mjs");
