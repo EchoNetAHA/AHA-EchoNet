@@ -10808,14 +10808,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha større belastning enn man mestrer.",
-      "critical_analysis": "Situasjonen kan skyldes utilstrekkelige ressurser, ikke bare individuelle ferdigheter.",
+      "critical_analysis": "Metaforen viser til at oppgaver kan overstige kapasiteten. Undersøk arbeidsmengde, kompetanse, ressurser og støtte fremfor å anta personlig utilstrekkelighet.",
       "cultural_hypothesis": "Vi beskriver overbelastning som fysisk fare.",
       "alternative": "Angi oppgaver, kapasitet og behov for støtte.",
       "variants": [
         "ha vann over hodet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – idiom",
+          "url": "https://naob.no/ordbok/idiom",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka gir standardformen ta seg vann over hodet som eksempel på idiom. Beslektet uttrykk, ikke ordrett belegg for ha-formen. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11282,14 +11291,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Øke innsats eller tempo kraftig.",
-      "critical_analysis": "Maksimal innsats er ikke nødvendigvis effektiv eller bærekraftig.",
+      "critical_analysis": "Økt innsats kan være nyttig, men maksimal hastighet er ikke alltid optimal. Angi hva som skal økes og hvordan kvalitet, kapasitet og sikkerhet ivaretas.",
       "cultural_hypothesis": "Vi forbinder fart med handlekraft.",
       "alternative": "Tilpass innsats og tempo til risiko, kapasitet og mål.",
       "variants": [
         "gi full gass"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gass",
+          "url": "https://naob.no/ordbok/gass",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Torun Lian, Undrene i vår familie (2008), bruker bøyd form med full gass i konkret kjøresituasjon. Overført bruk av gi gass dokumentert hos Janne S. Drangsholt, Winterferie (2023), s. 166; Ernst Orvil, Hvit uro (1937), s. 111, har full gass i konkret betydning. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – full",
+          "url": "https://naob.no/ordbok/full",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer gi full gass som fast uttrykk med valgfritt verb i parentes og viser til gass. Kontrollert i åpnet kildetekst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11298,14 +11324,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Gjøre relevante opplysninger eller hensikter tydelige.",
-      "critical_analysis": "Full åpenhet kan ha legitime grenser; informasjon må fortsatt etterprøves.",
+      "critical_analysis": "Åpenhet kan redusere usikkerhet og styrke tillit. Det bør likevel skilles mellom opplysninger som er nødvendige for en beslutning og privat eller fortrolig informasjon.",
       "cultural_hypothesis": "Vi bruker kortspill som bilde på åpenhet og strategi.",
       "alternative": "Oppgi relevante opplysninger og begrunn eventuelle begrensninger.",
       "variants": [
         "legge kortene på bordet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – kort",
+          "url": "https://ordbokene.no/bm/31721",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer grunnformen legge kortene på bordet som fast uttrykk. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13782,7 +13817,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Legge egen prestisje til side for å handle eller forsone seg.",
-      "critical_analysis": "Å gi etter kan være klokt, men bør ikke bety å oppgi legitim selvrespekt eller rettigheter.",
+      "critical_analysis": "Å erkjenne feil eller be om hjelp kan være klokt. Uttrykket må ikke innebære at man skal akseptere krenkelser eller gi avkall på legitime grenser.",
       "cultural_hypothesis": "Vi beskriver selvregulering som å svelge noe.",
       "alternative": "Vurder hva som kan innrømmes uten å gi avkall på egne grenser.",
       "variants": [
@@ -13791,7 +13826,16 @@
         "svelget stoltheten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagens Næringsliv – For å komme noe sted i USA må man svelge stoltheten",
+          "url": "https://www.dn.no/studier/laquofor-a-komme-noe-sted-i-usa-ma-man-svelge-stolthetenraquo/1-1-1743288",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og intervju om norsk reklamekompetanse i USA, knyttet til selvpresentasjon og karriere. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13800,14 +13844,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Bevare verdighet eller selvrespekt i en vanskelig situasjon.",
-      "critical_analysis": "Kroppsholdning eller synlig selvsikkerhet er ikke mål på menneskeverd.",
+      "critical_analysis": "Verdighet er ikke avhengig av yrkesstatus, prestasjon eller andres anerkjennelse. Uttrykket kan formidle selvrespekt, men bør ikke gjøre skam til den enkeltes ansvar alene.",
       "cultural_hypothesis": "Vi forbinder oppreist kropp med verdighet.",
       "alternative": "Beskriv hva det innebærer å handle med selvrespekt i situasjonen.",
       "variants": [
         "gå med hodet hevet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Arbeid & Inkludering – Når arbeidslivet mitt ikke ble som jeg hadde tenkt",
+          "url": "https://www.arbeidoginkludering.no/medlemscase/2019/nar-arbeidslivet-mitt-ikke--ble-som-jeg-hadde-tenkt/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett grunnform i personlig beretning om arbeidslivets betydning for identitet og selvfølelse; tilgjengelig fulltekst. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13860,7 +13913,7 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Oppleve skyld eller moralsk ubehag.",
-      "critical_analysis": "Skyldfølelse viser ikke automatisk at man har gjort noe galt.",
+      "critical_analysis": "Skyldfølelse kan gi grunn til refleksjon, men følelsen er ikke bevis for faktisk skyld. Undersøk ansvar, konsekvenser og om forventningene er rimelige.",
       "cultural_hypothesis": "Vi bruker samvittigheten som indre moralsk målestokk.",
       "alternative": "Undersøk handlingen, ansvaret og om skyldfølelsen er begrunnet.",
       "variants": [
@@ -13869,7 +13922,16 @@
         "hadde dårlig samvittighet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – samvittighet",
+          "url": "https://naob.no/ordbok/samvittighet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer ha god, dårlig samvittighet som eksempel under moralsk vurdering av egne handlinger. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13878,14 +13940,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Oppleve at man har handlet i samsvar med egne normer.",
-      "critical_analysis": "Fravær av skyldfølelse beviser ikke at handlingen var forsvarlig.",
+      "critical_analysis": "En opplevelse av å ha handlet riktig er ikke i seg selv bevis på at handlingen var riktig. Vurder konsekvenser, andres perspektiver og relevante moralske prinsipper.",
       "cultural_hypothesis": "Vi forbinder indre ro med moralsk rettferdighet.",
       "alternative": "Vurder også konsekvenser og andres relevante perspektiver.",
       "variants": [
         "ha god samvittighet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – samvittighet",
+          "url": "https://naob.no/ordbok/samvittighet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer ha god, dårlig samvittighet. Beslektet formulering om god samvittighet hos Ibsen, Fru Inger til Østråt (1874), s. 94. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13966,14 +14037,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Holde følelsene tilbake eller unngå å uttrykke dem.",
-      "critical_analysis": "Midlertidig regulering er ikke det samme som vedvarende undertrykking.",
+      "critical_analysis": "Midlertidig følelsesregulering kan være hensiktsmessig. Vedvarende undertrykking er noe annet, og ingen bør tvinges til å dele følelser i utrygge situasjoner.",
       "cultural_hypothesis": "Vi framstiller følelser som trykk i en beholder.",
       "alternative": "Skill bevisst regulering fra uønsket eller langvarig tilbakeholdenhet.",
       "variants": [
         "legge lokk på følelsene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – lokk",
+          "url": "https://ordbokene.no/bm/lokk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk legge lokk på registrert med eksempel om å holde egne følelser skjult. Eksemplet har tillegget sine. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14174,14 +14254,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve en forpliktelse etter å ha mottatt hjelp.",
-      "critical_analysis": "En gave skaper ikke automatisk krav på motytelse eller lydighet.",
+      "critical_analysis": "Takknemlighet kan styrke relasjoner, men hjelp gir ikke automatisk rett til å kontrollere mottakeren. Skill frivillig gjensidighet fra påtvunget gjeld.",
       "cultural_hypothesis": "Vi bruker økonomisk språk om gjensidighet.",
       "alternative": "Skill takknemlighet fra avtalte forpliktelser.",
       "variants": [
         "stå i takknemlighetsgjeld"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – takknemlighetsgjeld",
+          "url": "https://naob.no/ordbok/takknemlighetsgjeld",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk stå i takknemlighetsgjeld til med belegg hos Sonja Henie, Mitt livs eventyr (1938), s. 66, og Max Mauser, En hai følger båten (1939), s. 115. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14626,14 +14715,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Måtte forklare eller svare for egne handlinger.",
-      "critical_analysis": "Ansvarliggjøring bør bygge på relevante regler og en rettferdig prosess.",
+      "critical_analysis": "Ansvarliggjøring krever at konkrete handlinger og faktisk ansvar identifiseres. Det bør være mulig å forklare seg og korrigere feilaktige anklager.",
       "cultural_hypothesis": "Vi forbinder rettferdighet med å måtte svare.",
       "alternative": "Undersøk handling, plikt, dokumentasjon og rett til å bli hørt.",
       "variants": [
         "stå til rette for seg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – stå til rette",
+          "url": "https://ordbokene.no/nob/bm/104597",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer stå til rette med betydning å være ansvarlig for handlinger. Eksemplet har for sine ugjerninger; for seg-formen er ikke ordrett belagt. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14642,14 +14740,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Oppfylle en forpliktelse eller rette opp en skade.",
-      "critical_analysis": "Betaling eller beklagelse kan være utilstrekkelig når skade ikke kan fullt repareres.",
+      "critical_analysis": "Økonomisk oppgjør, soning, erstatning og moralsk reparasjon er forskjellige forhold. Angi hva som er gjort opp, og hva som eventuelt gjenstår.",
       "cultural_hypothesis": "Vi beskriver ansvar som et oppgjør.",
       "alternative": "Avklar forpliktelsen og hvilken oppreisning som er mulig.",
       "variants": [
         "gjøre opp for seg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gjøre",
+          "url": "https://naob.no/ordbok/gj%C3%B8re",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett grunnform i Hilde Hagerup, Lysthuset (2005), i økonomisk betydning. Ordboka gir også en bøyd variant om avsluttet soning. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14876,14 +14983,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Oppleve samme behandling som man selv har gitt andre.",
-      "critical_analysis": "Gjengjeldelse er ikke nødvendigvis rettferdig eller egnet til læring.",
+      "critical_analysis": "Gjengjeldelse kan synliggjøre dobbeltstandarder, men at noen har behandlet andre dårlig gjør ikke tilsvarende behandling automatisk riktig. Vurder forholdsmessighet og formål.",
       "cultural_hypothesis": "Vi bruker symmetri som bilde på moralsk oppgjør.",
       "alternative": "Vurder proporsjonalitet og hva som faktisk kan rette opp uretten.",
       "variants": [
         "få smake sin egen medisin"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – medisin",
+          "url": "https://naob.no/ordbok/medisin",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk med ordrett belegg hos Lars Saabye Christensen, Bernhard Hvals forsnakkelser (2010), om gjensidig ekskludering. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14908,14 +15024,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Håndheve en antatt rett på egen hånd uten ordinær prosess.",
-      "critical_analysis": "En opplevd urett gir ikke uten videre legitim myndighet til å straffe andre.",
+      "critical_analysis": "Misnøye med rettsvesenet legitimerer ikke privat straff. Rettsstatlige prosedyrer beskytter også mennesker som feilaktig mistenkes eller anklages.",
       "cultural_hypothesis": "Vi bruker eierskap til handling som bilde på selvtatt myndighet.",
       "alternative": "Skill beskyttelse av rettigheter fra urettmessig selvtekt.",
       "variants": [
         "ta loven i egne hender"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lov",
+          "url": "https://naob.no/ordbok/Murphys",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer uttrykket og viser til engelsk parallell. Bøyd form med egne hender i Aftenposten Aften 28. august 1986, s. 12; variant med sine i VG 8. august 1970, s. 7. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14924,7 +15049,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Vurdere forskjellige mennesker eller tilfeller som om de var like.",
-      "critical_analysis": "Generelle regler kan være nyttige, men relevante forskjeller må undersøkes.",
+      "critical_analysis": "En gruppetilhørighet er ikke tilstrekkelig grunnlag for å bedømme enkeltmennesker. Bruk relevante individuelle opplysninger og skill mellom statistisk mønster og individuell vurdering.",
       "cultural_hypothesis": "Vi bruker håndverksbilder om ensartet behandling.",
       "alternative": "Identifiser relevante likheter og forskjeller.",
       "variants": [
@@ -14932,7 +15057,16 @@
         "skjære alle over en kam"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kam",
+          "url": "https://naob.no/ordbok/kam",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer skjære alle over én/samme kam. Beslektet kammemetafor hos Henrik Ibsen, Brand (1885), s. 208, uten identisk ordlyd. Kontrollert i åpnet kildetekst; ikke dokumentasjon av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
