@@ -140,3 +140,26 @@ test("editing the excerpt invalidates the group review; uncertainty is usable on
   await expect(decision).toHaveValue("");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(362);
 });
+
+test("context highlights the exact article quote and exposes the sampling caveat next to it", async ({ page }) => {
+  await page.setViewportSize({ width: 834, height: 1140 });
+  await page.goto("/kildeverksted.html");
+  const quote = "40 prosent oppga at de syklet til jobb.";
+  const article = ["Fjern bakgrunnstekst.", "Undersøkelsen sammenlignet to år.", quote, scopeText, "Deltakerne fikk et nyhetsbrev."].join("\n\n");
+  await page.getByLabel("Artikkelutdrag").fill(article);
+  await page.getByLabel("Sitat fra artikkelen").fill(quote);
+  await expect(page.locator("#kw-excerpts")).not.toContainText(quote);
+  await page.getByRole("radio", { name: "Begge", exact: true }).check();
+  await page.getByRole("button", { name: "Sammenlign de tre svarene" }).click();
+  await page.getByText("Vurder hvem artikkelen dekker", { exact: true }).click();
+  await page.getByText("Les rundt artikkelsitatet", { exact: true }).click();
+  const context = page.locator("#kw-article-context");
+  await expect(context.locator("mark")).toHaveText(quote);
+  await expect(context).toContainText(scopeText);
+  await expect(context).not.toContainText("Fjern bakgrunnstekst");
+  if (process.env.AHA_CONTEXT_SCREENSHOT) await page.locator(".kw-context").screenshot({path:process.env.AHA_CONTEXT_SCREENSHOT,animations:"disabled"});
+  await page.locator("#kw-source-editor > summary").click();
+  await page.getByLabel("Artikkelutdrag").fill(article + "\n\n" + quote);
+  await expect(context).toBeHidden();
+  await expect(page.locator("#kw-article-context-hint")).toContainText("ordrett én gang");
+});

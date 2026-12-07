@@ -91,3 +91,30 @@ test("legacy drafts and evidence-free uncertainty remain usable", () => {
   draft.answers.both = "";
   assert.equal(canMarkScope(draft, "unclear"), false);
 });
+
+const { quoteContext } = host.module.exports;
+test("context retains the original neighboring paragraphs around one quote", () => {
+  const source = { text: "Ikke dette.\r\n\r\nFør.\r\n \r\nHer står tallet. Tekst.\r\n\r\nDette gjelder bare klubbmedlemmer.\r\n\r\nIkke dette heller.", quote: "Her står tallet." };
+  const ctx = quoteContext(source);
+  assert.equal(ctx.before, "Før.\n \n");
+  assert.equal(ctx.quote, "Her står tallet.");
+  assert.equal(ctx.after, " Tekst.\n\nDette gjelder bare klubbmedlemmer.");
+  assert.equal(ctx.cutStart, true);
+  assert.equal(ctx.cutEnd, true);
+});
+
+test("unknown or repeated quote does not get an arbitrarily picked context", () => {
+  assert.equal(quoteContext({text:"Gjentatt.\n\nGjentatt.",quote:"Gjentatt."}),null);
+  assert.equal(quoteContext({text:"Dette er kilden.",quote:"Et endret sitat."}),null);
+  assert.equal(quoteContext({text:"abc",quote:" "}),null);
+});
+
+test("a long paragraph is bounded and a quote spanning paragraphs stays unchanged", () => {
+  const q = "Dette var målingen.\n\nMerk resultatet.";
+  const r = quoteContext({text:"x".repeat(800)+q+"y".repeat(800),quote:q});
+  assert.equal(r.before.length,600);
+  assert.equal(r.after.length,600);
+  assert.equal(r.quote,q);
+  assert.equal(r.cutStart,true);
+  assert.equal(r.cutEnd,true);
+});
