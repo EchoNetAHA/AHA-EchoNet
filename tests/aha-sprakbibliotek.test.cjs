@@ -18,3 +18,12 @@ assert.equal(api.safeSource("https://snl.no/tautologi"),"https://snl.no/tautolog
 assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
+
+assert.equal(api.stats(entries).checked,14);
+assert.ok(api.stats(entries).classified>250);
+assert.equal(api.stats(entries).etymologies,10);
+assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
+assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
+assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
+assert.ok(api.search(entries,{domain:"unknown"}).length===0);
+assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
