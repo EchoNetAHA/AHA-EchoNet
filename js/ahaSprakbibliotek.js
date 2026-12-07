@@ -1,0 +1,21 @@
+(function(global){
+"use strict";
+const alphabet=Object.freeze(Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ"));
+const norm=s=>String(s??"").normalize("NFC").toLocaleLowerCase("nb").trim().replace(/\s+/g," ");
+function letter(s){const x=Array.from(norm(s))[0]?.toLocaleUpperCase("nb");return alphabet.includes(x)?x:"Annet";}
+function safeSource(s){try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+function validate(data){
+ if(data?.schema_version!==1||!Array.isArray(data.entries))throw Error("Ugyldig register");
+ const ids=new Set(),words=new Set();
+ for(const e of data.entries){
+  if(!/^sp-\d{5}$/.test(e.id)||ids.has(e.id)||typeof e.headword!=="string"||!norm(e.headword)||words.has(norm(e.headword)))throw Error("Ugyldig ID eller oppslagsord");
+  if(!["kandidat","kildekontrollert"].includes(e.status)||![e.original_forms,e.batches,e.review_flags,e.related_cliche_ids].every(a=>Array.isArray(a)&&a.every(v=>typeof v==="string"))||!e.original_forms.length||!e.batches.length||!Array.isArray(e.sources)||!e.related_cliche_ids.every(id=>/^kl-\d{5}$/.test(id))||(e.status==="kildekontrollert"&&(!(typeof e.meaning==="string"&&e.meaning.trim())||!e.sources.some(s=>s?.verification==="verified"&&typeof s.url==="string"&&s.url.startsWith("https://"))))||(e.status==="kandidat"&&e.meaning!==null))throw Error("Ugyldig oppføring "+e.id);
+  ids.add(e.id);words.add(norm(e.headword));
+ }return data.entries;
+}
+function search(entries,{query="",initial="",status="",batch="",flag=""}={}){
+ const q=norm(query);return entries.filter(e=>(!initial||letter(e.headword)===initial)&&(!status||e.status===status)&&(!batch||e.batches.includes(batch))&&(!flag||e.review_flags.includes(flag))&&(!q||[e.headword,...e.original_forms,e.meaning].some(v=>norm(v).includes(q)))).slice().sort((a,b)=>a.headword.localeCompare(b.headword,"nb")||a.id.localeCompare(b.id));
+}
+function stats(e){return {total:e.length,checked:e.filter(x=>x.status==="kildekontrollert").length,uncertain:e.filter(x=>x.review_flags.includes("uavklart_form")).length,linked:e.filter(x=>x.related_cliche_ids.length).length};}
+global.AHAModuleApi.register("knowledge.sprakbibliotek",{alphabet,letter,safeSource,validate,search,stats},{version:1});
+})(typeof window!=="undefined"?window:globalThis);

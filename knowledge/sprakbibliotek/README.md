@@ -10,3 +10,6 @@ Stabile sp-ID-er; aldri generer nye ID-er ved sortering av eksisterende register
 
 ## Videre redaksjon
 Kategoriser ordklasse, register, domene og betydningsvarianter; separate felter for etymologi, historiske attestasjoner, egne eksempler, litterære kilder, sitatrett og redaksjonelle advarsler. Ikke bruk historiske beskrivelser av minoriteter, seksualitet eller helse som moderne norm. Ikke slå sammen homonymer eller ulike fagbetydninger. Kildekontrollert betydning er ikke kildekontrollert etymologi. Vurder alfabetvisning, søk og fagfiltre i eksisterende Bibliotek etter godkjent datakontrakt.
+
+## Leseflate V1
+Lokal leseflate med alfabet, søk, status, notatbolker og merknader. Klisjelenker åpner kanonisk ID. Syv betydninger kontrollert. Ordklasse og fagdomener gjenstår.
