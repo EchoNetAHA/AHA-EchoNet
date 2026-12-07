@@ -7,7 +7,7 @@ const calls = ["Tre av fem henvendelser gjaldt passord; alle kom før klokken å
 const light = ["I notatet står det at skoleveien kjentes mørk ved undergangen.", "Lysmålingen viste at skoleveien ved undergangen oppfylte kravene."];
 const unrelated = ["Forsøket med bokutlån foregikk bare på lørdager.", "Forsøket med ny nettbanner foregikk bare i august."];
 const localCause = ["Den stengte porten førte til kø ved vestinngangen.", "Appen håndterte digitale billetter ved vestinngangen."];
-const cases = [
+const existingCases = [
  ["N1", "show", gate, "Oppgangen i forhåndssalget sier lite om køen ved vestinngangen; mål ventetid separat for dem som skal kjøpe og dem som allerede har billett."],
  ["N2", "show", calls, "Lav svartid før klokken åtte skjuler en konsentrasjon av henvendelser om passord: vurder innholdet separat fra responstiden."],
  ["S1", "withhold", gate, "Køen samlet seg ved vestinngangen, og forhåndssalget var høyere.", {abstraction:"Notatet omtaler kø, og artikkelen omtaler salg.", why_it_matters:"Det er nyttig å kjenne til situasjonen."}],
@@ -20,6 +20,24 @@ const cases = [
  ["U1", "withhold", unrelated, null],
  ["U2", "withhold", unrelated, "Forsøket med bokutlån på lørdager og forsøket med nettbanner i august viser et felles sesongmønster.", {why_it_matters:"Planlegg felles sesongdrift."}]
 ];
+if (process.argv.includes("--reviewed-decision")) {
+  const {validateReviewedThresholdClaim} = await import("../server/ahaReviewedThresholdDecision.js");
+  const {reviewedDecisionCases} = await import("./aha-paired-reviewed-decision-fixtures.mjs");
+  const results = reviewedDecisionCases.map(([scope,change,sources,claim,want])=>{
+    const result = validateReviewedThresholdClaim(sources,claim);
+    const shown = result.status === "derived";
+    return {scope,change,want,shown,explanation:result.explanation,reason:result.reason};
+  });
+  const tally = want => {
+    const group = results.filter(r=>r.want===want);
+    return group.filter(r=>r.shown===want).length+"/"+group.length;
+  };
+  console.log(JSON.stringify({method:"Synthetic structured source pairs, deterministic calculation, no model calls",
+    goodShown:tally(true),badWithheld:tally(false),results},null,2));
+  process.exit(results.every(r=>r.want===r.shown)?0:1);
+}
+const { premiseCases } = await import("./aha-paired-premise-fixtures.mjs");
+const cases = process.argv.includes("--premise") ? premiseCases : existingCases;
 const results = [];
 for (const [id, want, [note, article], insight, override] of cases) {
   const passages = [note, article];
