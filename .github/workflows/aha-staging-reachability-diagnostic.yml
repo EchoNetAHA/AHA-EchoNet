@@ -1,0 +1,31 @@
+name: AHA staging unauthenticated reachability diagnostic
+on:
+  push:
+    branches: [diagnostics/aha-staging-http-reachability]
+    paths:
+      - '.github/workflows/aha-staging-reachability-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  reachability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Probe existing staging gateway without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE='https://sstuzwppsheivczyqrim.supabase.co'
+          for path in /auth/v1/health /rest/v1/; do
+            printf 'Staging %s: ' "$path"
+            if result=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --connect-timeout 10 --max-time 25 "$BASE$path"); then
+              printf 'HTTP %s\n' "$result"
+              case "$result" in
+                200|401|403) echo 'Gateway responded; unauthenticated probe does not prove database health.' ;;
+                *) echo 'Unexpected service response; further diagnosis required.' ;;
+              esac
+            else
+              echo 'DNS, TLS or connection failure; staging not verified.'
+            fi
+          done
+          echo 'No authenticated request, no writes and no production request performed.'
