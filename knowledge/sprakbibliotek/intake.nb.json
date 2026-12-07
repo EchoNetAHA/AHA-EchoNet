@@ -295,10 +295,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Handle eller opptre; i eldre bruk også spille teater.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/agere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -308,9 +316,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin agere, å handle eller opptre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/agere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -322,10 +338,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig om å drøfte, diskutere eller forhandle om noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/akkedere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -335,7 +359,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -2021,10 +2045,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Foreldet om å tilsmusse fysisk; overført om å krenke eller trekke noe ned i sølen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/besudle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -2034,7 +2066,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -2911,10 +2943,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Flytte et fartøy ved hjelp av et annet; i dagligtale også manøvrere noen eller noe med besvær.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/buksere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -2924,7 +2964,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4520,10 +4560,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært: holde noe skjult, fortie et forhold eller undertrykke synlige tegn på en følelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/d%C3%B8lge",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -4533,9 +4581,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk form via gammeldansk dyliæ, tilsvarende norrønt dylja.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/d%C3%B8lge",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -4931,10 +4987,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Utføre eller lede militære rutineøvelser; overført også drille eller øve.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/eksersere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -4945,9 +5009,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin exercere, som blant annet betegner å øve eller sette i bevegelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/eksersere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -5331,10 +5403,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Særlig i administrativt og juridisk språk: betale et beløp en skylder.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/erlegge",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -5345,7 +5425,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6949,10 +7029,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rote til eller ødelegge noe gjennom klossete fremgangsmåte; også gjøre det vanskelig å gjennomføre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forkludre",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6962,7 +7050,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6976,10 +7064,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spolere eller svekke virkningen av noe gjennom ukyndig behandling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forkvakle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -6989,7 +7085,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -7330,12 +7426,20 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gi uttrykk for holdninger eller følelser som ikke samsvarer med ens virkelige.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forstille",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -7345,7 +7449,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -7637,10 +7741,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Omgås personer på en fiendtlig side; også innlate seg med en motpart eller underordnede.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fraternisere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -7651,9 +7763,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk fraterniser, via latin fraternus og frater, bror.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fraternisere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -8845,10 +8965,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I litteratur og scenekunst: forme en figur og gjøre den levende; refleksivt også ta form.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gestalte",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -8858,9 +8986,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk gestalten, av Gestalt, form.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gestalte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -8872,10 +9008,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Understreke eller uttrykke et budskap ved bevegelser med hender og armer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gestikulere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -8885,9 +9029,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin gesticulari, knyttet til gesticulus, en diminutiv av gestus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gestikulere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -12391,10 +12543,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fremtre i fysisk skikkelse eller legemliggjøre en idé eller egenskap.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/inkarnere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -12404,9 +12564,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra senlatin incarnare, dannet med caro (carnis), kjøtt eller kjød.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/inkarnere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -15961,10 +16129,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Drikke ved å slikke eller slurpe i seg væsken, særlig om dyr.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lepje",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -15974,7 +16150,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16496,10 +16672,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært: rense metall for urenheter; overført om en indre renselse gjennom prøvelser eller motgang.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lutre",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -16509,9 +16693,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk lutteren, å gjøre ren.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/lutre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -17467,10 +17659,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ikke godta eller anerkjenne noe; uttrykke kritikk eller bebreidelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/misbillige",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -17480,7 +17680,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18094,10 +18294,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fremføre noe muntlig eller gi uttrykk for en sak eller oppfatning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/m%C3%A5lb%C3%A6re",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18107,7 +18315,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -20737,10 +20945,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært: overlate noen eller noe til en annens vilkårlige makt eller behandling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/prisgi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -20750,9 +20966,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk preisgeben.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/prisgi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -21432,10 +21656,18 @@
         "talemater_1",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gjøre noen eller noe til gjenstand for hån eller spott.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/raljere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -21445,9 +21677,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk railler, å gjøre narr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/raljere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -24690,10 +24930,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gå med oppreist, gjerne stolt holdning og rolige, avmålte steg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/spankulere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -24703,7 +24951,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -25223,10 +25471,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Klippe kortere; overført også hemme, svekke eller kue.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/stekke",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -25236,7 +25492,7 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27270,10 +27526,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spille på et instrument; også by noen på mat eller drikke. Eldre bruk omfatter behandling av personer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/traktere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -27283,9 +27547,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via norrønt traktera fra latin tractare, å behandle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/traktere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -28856,10 +29128,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Tilegne seg makt eller rettigheter en ikke har legitimt krav på.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/usurpere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -28870,9 +29150,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin usurpare, knyttet til usu rapere, å tilegne seg ved bruk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/usurpere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -28930,10 +29218,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært: utfordre eller provosere; i sjeldnere bruk utfordre til duell.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/uteske",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -28943,9 +29239,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jevnfør middelnedertysk ūteschen, å forlange utlevering.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/uteske",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -32804,6 +33108,226 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Sterk aktivering som kan skyldes både glede og angst.",
           "example": "Han var så oppspilt før premieren at han ikke fikk sove.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "bevegelse",
+      "title": "Bevegelse og kroppslig uttrykk",
+      "summary": "Disse verbene beskriver forskjellige kroppslige handlinger, fra avmålt gange til transport, øvelse og bruk av tunge eller hender. De er ikke synonymer.",
+      "anchor_id": "sp-00890",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00890",
+          "relation_to_anchor": "anker",
+          "nuance": "Gangen og holdningen.",
+          "example": "Hanen spankulerte over tunet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00103",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Transport eller manøvrering.",
+          "example": "De bukserte det tunge skapet gjennom døren.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00175",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Systematisk øvelse.",
+          "example": "Rekruttene ekserserte på plassen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00317",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kroppsspråk som kommunikasjon.",
+          "example": "Hun gestikulerte ivrig mens hun forklarte veien.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00575",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Måten væsken tas opp på.",
+          "example": "Katten lepjet vann fra skålen.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "rolle_og_skinn",
+      "title": "Roller, legemliggjøring og skjulte følelser",
+      "summary": "Agere kan bety å handle eller spille en rolle; gestalte gir en figur form, mens inkarnere gir en idé kroppslig uttrykk. Å forstille seg er å vise noe annet enn det en faktisk føler, mens å dølge kan være å skjule følelsen helt.",
+      "anchor_id": "sp-00011",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00011",
+          "relation_to_anchor": "anker",
+          "nuance": "Handling eller rolle.",
+          "example": "Han agerte mellommann i konflikten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00316",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kunstnerisk utforming.",
+          "example": "Skuespilleren gestaltet den ensomme kongen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00450",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En idé eller ånd får konkret skikkelse.",
+          "example": "Figuren inkarnerte fortellingens frihetsideal.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00260",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å vise et falskt ytre.",
+          "example": "Hun slapp å forstille seg blant sine nærmeste.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00160",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å holde noe tilbake eller skjule det.",
+          "example": "Han forsøkte å dølge sin skuffelse.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "skade_og_renselse",
+      "title": "Å ødelegge, hemme og rense",
+      "summary": "Forkludre og forkvakle overlapper når en ukyndig behandling ødelegger noe. Stekke gjelder begrensning, besudle tilsmussing eller krenkelse, og lutre renselse.",
+      "anchor_id": "sp-00246",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00246",
+          "relation_to_anchor": "anker",
+          "nuance": "Prosessen blir rotet til.",
+          "example": "De motstridende beskjedene forkludret planen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00247",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Virkningen blir forringet.",
+          "example": "Den overdrevne bearbeidingen forkvaklet fortellingens enkle idé.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00910",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En utfoldelse begrenses.",
+          "example": "De nye reglene stekket foreningens handlefrihet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00072",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Vanære eller tilsmussing.",
+          "example": "De falske anklagene besudlet hans ettermæle.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00593",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Renselse snarere enn ødeleggelse.",
+          "example": "Hun opplevde at prøvelsene hadde lutret henne.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "ordhandlinger",
+      "title": "Ordhandlinger: forhandling, kritikk og utfordring",
+      "summary": "Å akkedere gjelder drøfting, å målbære å fremføre et syn, å misbillige å uttrykke motstand, å raljere å gjøre narr og å uteske å utfordre. Kritikk trenger ikke være spott.",
+      "anchor_id": "sp-00012",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00012",
+          "relation_to_anchor": "anker",
+          "nuance": "Drøfting mellom parter.",
+          "example": "De akkederte lenge om prisen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00648",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å gi et syn en stemme.",
+          "example": "Hun målbærte beboernes bekymring.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00625",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En negativ vurdering.",
+          "example": "Han misbilliget måten saken ble håndtert på.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00768",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Latterliggjøring, ikke bare uenighet.",
+          "example": "Kronikøren raljerte over de tomme løftene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01043",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En provoserende utfordring.",
+          "example": "Innlegget utesket motstanderen til svar.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "makt_og_samhandling",
+      "title": "Makt, utlevering og sosial samhandling",
+      "summary": "Disse handlingene angår ulike relasjoner: å tilegne seg makt, overlate andre til en fremmed vilje, pleie omgang med en motpart, betale en forpliktelse eller by på noe.",
+      "anchor_id": "sp-01040",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01040",
+          "relation_to_anchor": "anker",
+          "nuance": "Urettmessig maktovertakelse.",
+          "example": "Han forsøkte å usurpere rådets myndighet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00745",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å gi fra seg beskyttelse eller kontroll.",
+          "example": "De prisgav landsbyen til skjebnen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00271",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kontakt på tvers av et motsetningsforhold.",
+          "example": "Soldatene fraterniserte med folk på den andre siden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00188",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Oppfyllelse av en betalingsplikt.",
+          "example": "Leietakeren måtte erlegge avgiften innen fristen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00981",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Musikkutøvelse eller servering.",
+          "example": "Verten trakterte gjestene med kaffe og kaker.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]

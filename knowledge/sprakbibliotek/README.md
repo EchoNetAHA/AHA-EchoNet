@@ -46,3 +46,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V12 – litterære adjektiver
 21 nye betydninger og ordklasser kontrollert mot 21 direkte åpnete NAOB-artikler; totalt 200 betydninger. Seks redaksjonelle sammenligningsgrupper med 21 egne brukseksempler; totalt 43 grupper, 188 medlemskap og 168 eksempler. Syv nye kildebelagte etymologier, totalt 26. Guttural, somnolent, soporøs og stuporøs beholdes som kandidater fordi de direkte artiklene ikke var tilgjengelige i denne kontrollen. Ingen nye oppslagsord eller endringer i UI. Alle 1170 ID-er, originalformer og tidligere 37 grupper beholdes. Bygger på #1222. Full CI og integrasjon gjenstår.
+
+## V13 – handlinger og bevegelser
+25 nye verbbetydninger og ordklasser kontrollert mot direkte NAOB-artikler; totalt 225 betydninger. Fem redaksjonelle grupper med 25 egne brukseksempler; totalt 48 grupper, 213 medlemskap og 193 eksempler. 13 nye etymologier, totalt 39. Forstille seg dokumenteres i verbartikkelen forstille. Shanghaie beholdes som kandidat fordi direkte kilde ikke var tilgjengelig. Ingen nye oppslagsord eller UI-endringer. Alle 1170 ID-er, originalformer og tidligere 43 grupper beholdt. Bygger på #1224; full CI og integrasjon gjenstår.
