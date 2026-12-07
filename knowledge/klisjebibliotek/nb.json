@@ -1876,12 +1876,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Deltakelse har verdi uavhengig av resultat.",
-      "critical_analysis": "I noen sammenhenger er resultatet avgjørende.",
+      "critical_analysis": "Deltakelse har selvstendig verdi, særlig ved breddeidrett og læring. Men konkurranser kan også ha legitime prestasjonsmål. Uttrykket må ikke brukes til å undervurdere andres ambisjoner eller skjule ekskluderende vilkår.",
       "cultural_hypothesis": "Vi vil dempe prestasjonspress.",
       "alternative": "Vurder både deltakelsens verdi og oppgavens mål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kondis – Når det viktigste er å delta",
+          "url": "https://www.kondis.no/kommentar/nar-det-viktigste-er-a-delta/293345",
+          "supports": "usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Kommentaren bruker den korte formuleringen og gjengir den lengre olympiske trosbekjennelsen. Kilden omtaler London-OL 1908, men er ikke en primærkilde til denne dateringen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2078,12 +2087,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Ulike personligheter kan tiltrekkes av hverandre.",
-      "critical_analysis": "Tiltrekning og samliv avhenger av flere forhold enn ulikhet.",
+      "critical_analysis": "Forskjeller kan utfylle hverandre, men kan også skape konflikt. En metafor om tiltrekning beviser ikke at svært ulike mennesker er mer kompatible.",
       "cultural_hypothesis": "Vi romantiserer kontrast.",
       "alternative": "Forskjeller kan tiltrekke, men er ingen garanti for samspill.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – berøre",
+          "url": "https://naob.no/ordbok/ber%C3%B8re",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka oppgir ordrett hoveduttrykket som betydningsforklaring til ordtaket ytterlighetene berører hverandre, med fransk bakgrunn for sistnevnte. Ikke datert selvstendig bruk av hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2115,12 +2133,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Norsk identitet forbindes med dyktighet.",
-      "critical_analysis": "Nasjonal tilhørighet garanterer ikke kompetanse eller moralsk verdi.",
+      "critical_analysis": "Et nasjonalt fellesskap kan inspirere til innsats. Men kvalitet er ikke en medfødt nasjonal egenskap, og prestasjoner må vurderes konkret. Slagordet kan mobilisere eller gjøre kritikk av nasjonale selvbilder vanskeligere.",
       "cultural_hypothesis": "Vi skaper kollektiv stolthet gjennom generalisering.",
       "alternative": "Beskriv hvilke prestasjoner eller egenskaper som faktisk er dokumentert.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Virksomme ord – Gro Harlem Brundtland, nyttårstalen 1. januar 1992",
+          "url": "https://www.virksommeord.no/talar/det-er-typisk-norsk-a-vaere-god",
+          "supports": "usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering i talen, etter omtale av idrett, kultur og norsk industris internasjonale konkurranseevne; introdusert som forslag til nytt slagord. Dokumenterer den kjente politiske bruken, ikke nødvendigvis første forekomst."
+        },
+        {
+          "title": "Virksomme ord – Gro Harlem Brundtland, regjeringens OL-mottakelse 27. april 1994",
+          "url": "https://www.virksommeord.no/talar/det-ble-typisk-norsk-a-vaere-best",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Talen gjentar slagordet og introduserer best-varianten etter Lillehammer-OL. Den omtaler den tidligere nyttårstalen som ett år tidligere, mens den daterte nyttårstalen er fra 1992."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2874,7 +2909,7 @@
       "category": "historie",
       "assessment": "misvisende",
       "meaning": "Fortiden idealiseres samlet.",
-      "critical_analysis": "Ulike forhold kan ha utviklet seg i motsatte retninger.",
+      "critical_analysis": "Nostalgi kan gjøre tidligere erfaringer synlige, men selektiv hukommelse kan skjule fattigdom, sykdom eller manglende rettigheter. Sammenlign konkrete forhold, perioder og grupper.",
       "cultural_hypothesis": "Vi kan selektivt huske positive erfaringer.",
       "alternative": "Sammenlign avgrensede forhold i bestemte perioder.",
       "variants": [
@@ -2882,7 +2917,16 @@
         "Alt var bedre i gamle dager"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Virksomme ord – Gro Harlem Brundtland, nyttårstalen 1. januar 1992",
+          "url": "https://www.virksommeord.no/talar/det-er-typisk-norsk-a-vaere-god",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering i fortidsform og annen ordstilling (alt var så mye bedre før). Talen utfordrer påstanden med henvisning til velferd og helse. Ikke ordrett hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3245,12 +3289,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Skjulte forhold vil til slutt bli avslørt.",
-      "critical_analysis": "Bevis kan gå tapt og hendelser forbli uoppklarte.",
+      "critical_analysis": "Avsløring er mulig, men ikke uunngåelig. Bevis kan forsvinne og feil kan forbli uoppdaget; rettssikkerhet og åpenhet krever aktive undersøkelser, ikke bare venting.",
       "cultural_hypothesis": "Vi ønsker moralsk oppreisning og avslutning.",
       "alternative": "Sannheten kan bli klarere gjennom dokumentasjon og undersøkelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokklubben – Kate Helen Simonsen, Når alt kommer for en dag (2022)",
+          "url": "https://www.bokklubben.no/serielitteratur/naar-alt-kommer-for-en-dag-kate-helen-simonsen/produkt.do?produktId=45900196",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hoveduttrykk i publisert bokpresentasjon som gjengir en indre replikk; bokutgaven er datert 2022. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4220,12 +4273,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Små individuelle bidrag kan ha betydning.",
-      "critical_analysis": "Mulighet og kapasitet varierer, og bidrag må ha reell effekt.",
+      "critical_analysis": "Kan synliggjøre verdien av små bidrag. Individuelle bidrag kan likevel ikke alltid erstatte kollektiv koordinering, offentlig ansvar eller tiltak fra aktører med større ressurser.",
       "cultural_hypothesis": "Vi søker inkluderende ansvar.",
       "alternative": "Tilpass mulige bidrag til kapasitet og mål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "FNs regionale informasjonskontor – Fordi ingen kan gjøre alt, men alle kan gjøre noe (5. desember 2012)",
+          "url": "https://unric.org/no/fordi-ingen-kan-gjore-alt-men-alle-kan-gjore-noe/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hoveduttrykk i overskriften til artikkel om den internasjonale frivillighetsdagen. Ikke belegg for opphav eller tilskrivning til en bestemt person."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5707,12 +5769,21 @@
       "category": "livsvisdom",
       "assessment": "misvisende",
       "meaning": "Holdning fremstilles som viktigere enn livsvilkår.",
-      "critical_analysis": "Fortolkning kan påvirke mestring, men materielle forhold og skade kan være avgjørende.",
+      "critical_analysis": "Mestringsstrategier kan påvirke hvordan belastninger oppleves. Men materielle forhold, sykdom og tap er reelle; en ensidig vekt på holdning kan flytte ansvar fra omgivelsene til den som rammes.",
       "cultural_hypothesis": "Vi søker kontroll gjennom holdningsendring.",
       "alternative": "Både livsvilkår og måten de håndteres på har betydning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "tilt.work – Atle Øi, Pengetrøbbel, verketann og en smilende kelner (19. april 2020)",
+          "url": "https://tilt.work/pengetrobbel-verketann-og-en-smilende-vert/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett formulering gjentas i en personlig tekst om økonomiske vanskeligheter og mestring under koronapandemien. Dokumenterer bruk, ikke en medisinsk årsakssammenheng."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5777,12 +5848,29 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Enkle løsninger kan ha praktiske fordeler.",
-      "critical_analysis": "Komplekse problemer kan kreve komplekse løsninger; enkelhet er ikke bevis på kvalitet.",
+      "critical_analysis": "Enkelhet kan være en kvalitet dersom løsningen ivaretar relevante behov. Forenkling blir problematisk dersom den fjerner nødvendige nyanser, sikkerhetstiltak eller hensyn til ulike brukere.",
       "cultural_hypothesis": "Vi verdsetter oversikt og lav friksjon.",
       "alternative": "Velg den enkleste løsningen som dekker kravene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "REMA 1000 – Om REMA, vår filosofi",
+          "url": "https://www.rema.no/om-rema/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett slagord på virksomhetens egen side om standardisering og kostnadseffektivitet. Belegger egen bruk, ikke opphav til talemåten."
+        },
+        {
+          "title": "Kampanje – Rema 1000 harselerer med tilbudsjaget",
+          "url": "https://www.kampanje.com/reklame/rema-1000-harselerer-med-tilbudsjaget-kjorer-videre-med-velkjent-konsept/448930",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Tilgjengelig søketekst daterer lansering av REMAs reklameslagord til omkring årtusenskiftet. Dette er ikke det samme som første forekomst av talemåten."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5791,12 +5879,21 @@
       "category": "filosofi",
       "assessment": "upresist",
       "meaning": "Sammenhenger mellom fenomener fremheves.",
-      "critical_analysis": "Uten angitte mekanismer og avgrensning er uttrykket lite etterprøvbart.",
+      "critical_analysis": "Gjensidig avhengighet er viktig, men uttrykket gir ingen konkret årsaksforklaring. Identifiser hvilke sammenhenger som er relevante, hvor sterke de er, og hvilke tiltak som faktisk påvirker dem.",
       "cultural_hypothesis": "Vi søker helhetlige forklaringer.",
       "alternative": "Navngi relevante forbindelser, retning og styrke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Sigurd Røed Kihl, Alt henger sammen med alt, sa Gro, men må vi gjøre alt overalt for det? (17. januar 2014)",
+          "url": "https://www.dagsavisen.no/kultur/alt-henger-sammen-med-alt-sa-gro-men-ma-vi-gjore-alt-overalt-for-det/7538140",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett uttrykk i overskrift og tekst om prioritering av bistand, med tilskrivning til Brundtland. Sekundærkilde til tilskrivningen; historisk opphav ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6361,12 +6458,21 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Et fellesskap eller tiltak skal inkludere alle relevante personer.",
-      "critical_analysis": "Uten avgrensning og tilrettelegging er inkluderingen ikke etterprøvbar.",
+      "critical_analysis": "Slagordet uttrykker et inkluderende ideal, men sier ikke i seg selv hva deltakelse betyr eller hvilke barrierer som skal fjernes. Vurder konkrete rettigheter, tilgjengelighet, tiltak og resultater.",
       "cultural_hypothesis": "Vi uttrykker solidaritet gjennom universelle løfter.",
       "alternative": "Angi målgruppen, barrierene og tiltakene for deltakelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Arbeiderpartiet – Historiske slagord og plakater",
+          "url": "https://www.arbeiderpartiet.no/om/historien-om-arbeiderpartiet/slagord/",
+          "supports": "usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Partiets egen oversikt oppgir ordrett slagord for 2007, 2009, 2013 og 2017. Ikke nødvendigvis første bruk i norsk språk."
+        }
+      ],
       "status": "utkast"
     },
     {
