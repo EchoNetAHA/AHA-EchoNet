@@ -2533,12 +2533,29 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Felles innsats er nødvendig.",
-      "critical_analysis": "Felles innsats sier ikke hvordan byrder eller makt skal fordeles.",
+      "critical_analysis": "Appellen kan mobilisere reelt samarbeid, men fellesskapsmetaforen sier ikke hvem som skal bidra, hvor mye eller hvem som får nytten. Konkretiser ansvar og fordel belastningen etter kapasitet.",
       "cultural_hypothesis": "Vi appellerer til fellesskap.",
       "alternative": "Fordel ansvar, ressurser og mål konkret.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "St. Olav – Felles basar, nr. 25–26 (1940), s. 165",
+          "url": "https://services.katolsk.no/historie/Tidsskriftet%20St.%20Olav/%C3%85rganger/1940/1940_25-26.pdf#page=5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i opprop om støtte til menighetsdrift under krigen. Trykt side 165 kontrollert som sidebilde. Datert bruksbelegg, ikke opphav. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Utdanningsforskning.no – Berekraft i barnehagen må vere meir enn søppelsortering (4. mars 2024)",
+          "url": "https://utdanningsforskning.no/artikler/2024/-berekraft-i-barnehagen-ma-vere-meir-enn-soppelsortering/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i sitat om felles ansvar for å styrke bærekraftundervisning. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3659,12 +3676,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Fellesskap kan øke handlekraft.",
-      "critical_analysis": "Dårlig koordinering eller gruppetenkning kan svekke resultatet.",
+      "critical_analysis": "Fellesskap kan gi større forhandlingsstyrke og ressurser, men styrke følger ikke automatisk av enighet. Gruppens mål, maktfordeling og plass til intern kritikk påvirker resultatet.",
       "cultural_hypothesis": "Vi verdsetter solidaritet.",
       "alternative": "Bygg samarbeid som faktisk styrker deltakerne.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utposten – Sammen er vi sterke. Friskvern som samarbeid mellom frivillige organisasjoner og ansatte i Bydel Stovner (2005)",
+          "url": "https://www.utposten.no/article/2005/07/Sammen-er-vi-sterke-Friskvern-som-samarbeid-mellom-frivillige-organisasjoner-og-ansatte-i-Bydel-Stovner",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i artikkeltittel om samarbeid innen folkehelse. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Fagforbundet – Fagforbundet Tromsø har fått en ny Fane",
+          "url": "https://www.fagforbundet.no/a/351119/fagforbundet-tromso-har-fatt-en-ny-fane/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett omtalt som slagord på fagforeningsfane. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7180,12 +7214,29 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Samordne arbeid mot felles mål.",
-      "critical_analysis": "Enighet om kurs kan skjule faglige innvendinger eller uavklarte mål.",
+      "critical_analysis": "Samordnet innsats kan være nyttig, men felles retning må begrunnes og kunne endres. Metaforen kan gjøre tempo og lydighet viktigere enn måloppnåelse, faglig uenighet og læring.",
       "cultural_hypothesis": "Vi idealiserer koordinert bevegelse.",
       "alternative": "Avklar mål, roller og hvordan kritiske innspill håndteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NHH – Startups trenger rutiner for å lykkes (2021)",
+          "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2021/august/startups-trenger-rutiner-for-a-lykkes/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett infinitivfrase i mellomtittel og bøyd form i intervju om koordinering. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "KS Konsulent – Barnevernet må slutte å løpe fortere i samme retning (20. oktober 2026)",
+          "url": "https://www.kskonsulent.no/artikler/barnevernet-ma-slutte-a-lope-fortere-i-samme-retning",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med fortere i kritikk av ensidig effektivisering og videreføring av eksisterende praksis. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8873,12 +8924,21 @@
       "category": "politikk",
       "assessment": "kontekstavhengig",
       "meaning": "Små stater fremstilles som avhengige av samarbeid.",
-      "critical_analysis": "Samarbeidsbehov varierer med mål, ressurser, institusjoner og partnere.",
+      "critical_analysis": "Små stater kan oppnå større innflytelse og sikkerhet gjennom samarbeid, men felles størrelse gir ikke nødvendigvis felles interesser. Vurder mål, avhengighet, avtalevilkår og hvilke alternativer som finnes.",
       "cultural_hypothesis": "Uttrykket kan knytte politisk samhold til opplevd sårbarhet.",
       "alternative": "Begrunn hvilket samarbeid som gir hvilke fordeler og kostnader.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stiftelsen Akershus festning for Kunst og Kultur – Dronning Margrete gjenoppstår på Akershus festning (15. september 2025)",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18654414/dronning-margrete-gjenoppstar-pa-akershus-festning?lang=no&publisherId=17848722",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i Agnete G. Haalands samtidige refleksjon om nordisk samarbeid. Ikke historisk sitat fra dronning Margrete. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8955,12 +9015,29 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Besøkende oppfordres til å tilpasse seg lokale skikker.",
-      "critical_analysis": "Tilpasning er ikke et ubetinget krav; rettigheter, trygghet og egne grenser kan være relevante.",
+      "critical_analysis": "Hensyn til lokale normer kan gjøre samhandling lettere, men skikker er ikke nødvendigvis rettferdige eller bindende. Skill mellom lovlige krav, praktiske høflighetsnormer og ensidige krav om kulturell tilpasning.",
       "cultural_hypothesis": "Uttrykket kan balansere gjestfrihet og forventning om tilpasning.",
       "alternative": "Vis respekt for lokale skikker innenfor forsvarlige grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – skikk",
+          "url": "https://ordbokene.no/nno/bm/52732",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet fast uttrykk med der en kommer, forklart som å tilpasse seg. Ikke ordrett hoveduttrykk. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Human Rights Service – Ranheims ideologiske temperatur (2014)",
+          "url": "https://www.rights.no/2014/02/ranheims-ideologiske-temperatur/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet formulering med må i gjengitt uttalelse om kulturell tilpasning og religiøse hodeplagg. Kilden er et partsinnlegg og dokumenterer språkbruk, ikke gyldighet av påstandene. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8983,12 +9060,29 @@
       "category": "samfunn",
       "assessment": "upresist",
       "meaning": "En person forventes å samsvare med gruppens normer.",
-      "critical_analysis": "Det er uklart hvilke krav som er nødvendige, og om de utelukker legitim ulikhet.",
+      "critical_analysis": "Behov for tilhørighet kan bli et krav om at individet skal skjule egenskaper eller interesser. Vurder om normene faktisk er nødvendige for fellesskapet, eller om institusjonen selv bør endres for å romme mangfold.",
       "cultural_hypothesis": "Uttrykket kan gjøre gruppens forventninger til individets ansvar.",
       "alternative": "Angi nødvendige samarbeidskrav og gi rom for individuelle forskjeller.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utrop – Lil Halima bruker pensel og sangtalent i debutsingel",
+          "url": "https://www.utrop.no/live-plus/33195/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i intervju der artisten problematiserer press om å tilpasse seg én sjanger eller kategori. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Blå Kors Kristiansand – Blå Kors har et stort potensial (2014)",
+          "url": "https://www.blakors.no/kristiansand/2014/11/03/bla-kors-har-et-stort-potensial/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i omtale av et lavterskeltilbud som ikke stiller krav om å passe inn. Kritisk eller avvisende kontekst. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14181,12 +14275,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "En person oppfordres til å skamme seg over noe.",
-      "critical_analysis": "Skam rettet mot hele personen kan overskygge en konkret vurdering av handling og ansvar.",
+      "critical_analysis": "Imperativet kan rette oppmerksomhet mot en klanderverdig handling, men kan også gjøre menneskets identitet til gjenstand for fordømmelse. Forklar hvilken handling som var skadelig og hva som bør repareres, fremfor å kreve skam.",
       "cultural_hypothesis": "Vi kan bruke følelser til å håndheve normer.",
       "alternative": "Beskriv hvilken handling som kritiseres og hvorfor.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk barnebokinstitutt – Skam deg! Om skam, identitet og tilhørighet (20. april 2017)",
+          "url": "https://barnebokinstituttet.no/aktuelt/skam-deg-om-skam-identitet-og-tilhorighet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i seminartittel som tematiserer skam, tabu og tilhørighet, ikke som oppfordring til å skamme seg. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16878,14 +16981,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Samordne innsats mot et felles mål.",
-      "critical_analysis": "Uenighet om metode eller mål kan forbedre beslutninger og er ikke nødvendigvis illojalitet.",
+      "critical_analysis": "Samarbeid trenger koordinering, men ikke nødvendigvis identiske vurderinger eller interesser. Avklar felles mål, roller og uenighet; ikke bruk retningsmetaforen til å avvise faglig kritikk.",
       "cultural_hypothesis": "Vi forbinder samarbeid med felles bevegelse.",
       "alternative": "Avklar hvilke mål som deles og hvordan uenighet behandles.",
       "variants": [
         "dra i samme retning"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "BI – Fire råd for bedre koordinering i prosjekter (2017)",
+          "url": "https://www.bi.no/forskning/business-review/articles/2017/02/fire-rad-for-bedre-koordinering-i-prosjekter/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i faglig omtale av koordinering mellom prosjektaktører. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        },
+        {
+          "title": "Skolesaga – Samarbeid og beslutningstaking",
+          "url": "https://www.skolesaga.no/komkult-1/komkult-1-7-3-narrativ",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett som mellomtittel i undervisningstekst som også advarer mot gruppetenkning. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17851,12 +17971,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Prosedyrer og normer for demokratisk beslutning framstilles som regler i et spill.",
-      "critical_analysis": "Uformelle normer, rettslige krav og politiske forventninger er forskjellige.",
+      "critical_analysis": "Uttrykket kan betegne nødvendige konstitusjonelle og demokratiske regler, ikke bare en klisjé. Retorisk misbruk oppstår dersom legitim opposisjon eller kritikk likestilles med brudd på spillereglene uten å angi hvilken regel som er brutt.",
       "cultural_hypothesis": "Vi bruker spill som bilde på legitim konkurranse.",
       "alternative": "Presiser hvilken regel eller norm som gjelder og dens status.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget undervisning – Hva er Grunnloven? (oppdatert 30. september 2026)",
+          "url": "https://undervisning.stortinget.no/grunnloven/hva-er-grunnloven/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i avsluttende avsnitt om Grunnloven; konkretisert gjennom folkesuverenitet, maktfordeling og borgerrettigheter. Relevant kildetekst kontrollert. Ikke dokumentert første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
