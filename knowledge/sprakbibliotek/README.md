@@ -61,3 +61,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## V15 – tanker og erkjennelse
 25 nye betydninger, 24 med NAOB og én med fagartikkel fra Store norske leksikon (Frode Svartdal, kognitiv dissonans). Forblending har også verbartikkelen som støtte. Totalt 275 registrerte kildekontrollerte betydninger, 59 grupper, 263 medlemskap, 243 egne eksempler og 66 etymologier (+13). Hildet er utsatt fordi direkte NAOB-artikkel ikke kunne åpnes. Ordhistorie beholdt med uttrykkelig usikkerhet der kilden angir det. Tidligere register og gruppe-ID-er bevart. Bygger på den reparerte integrasjonsgrenen #1230. Full CI kreves.
+
+## V16 – menneskelige relasjoner
+25 nye betydninger kontrollert mot direkte NAOB-artikler, fem grupper, 25 egne eksempler og 21 etymologier. Totalt 300 kildekontrollerte betydninger, 64 grupper, 288 medlemskap, 268 egne eksempler og 87 etymologier. Kavalér beholder registerets form og lenker til NAOBs kavaler. Forbindlighet er utsatt fordi direkte artikkel ikke kunne åpnes. Alle 1170 ID-er og originalformer og 59 tidligere grupper er bevart. Bygger på #1233. Full CI kreves.
