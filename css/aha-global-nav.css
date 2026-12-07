@@ -766,6 +766,82 @@ body.aha-product-shell .aha-lists-layout .aha-list-stat-card strong {
   color: var(--workspace-color);
 }
 
+/* Dark Contrast V2 — typography and spatial rhythm, without changing DOM order. */
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) > .aha-workspace-heading {
+  margin-bottom: clamp(18px, 3vw, 32px);
+  padding-bottom: clamp(14px, 2vw, 22px);
+}
+body.aha-product-shell main:is(.aha-feed-page, .aha-insta-page, .aha-lists-layout) :is(.aha-personal-collection > h2, .insta-grid-heading h2, .aha-collections-intro h2) {
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 660;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+body.aha-product-shell .aha-feed-page .aha-feed-layout {
+  gap: clamp(18px, 3vw, 36px);
+}
+body.aha-product-shell .aha-feed-page .aha-personal-collection {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+body.aha-product-shell .aha-feed-page #feed-list .module-card {
+  border: 0;
+  border-bottom: 1px solid #353535;
+  border-radius: 0;
+  padding: 16px 0;
+}
+body.aha-product-shell .aha-insta-page .insta-profile-shell {
+  border: 0;
+  border-bottom: 1px solid #353535;
+  border-radius: 0;
+  padding-inline: 0;
+}
+body.aha-product-shell .aha-insta-page .insta-grid-section {
+  margin-block: clamp(24px, 4vw, 44px);
+}
+body.aha-product-shell .aha-insta-page .insta-grid-heading {
+  margin-bottom: 16px;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-collections-intro {
+  background: #080808;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-find-controls {
+  border-radius: 12px;
+  border-color: #505050;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats > .aha-list-stat-card {
+  min-width: 0;
+  border: 0;
+  border-top: 3px solid var(--workspace-color);
+  border-radius: 0;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+body.aha-product-shell main.aha-lists-layout > .aha-list-stats strong {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+body.aha-product-shell main.aha-lists-layout > :is(#lists-create, #concept-lists-create) {
+  background: #080808;
+  box-shadow: none;
+}
+@media (max-width: 380px) {
+  body.aha-product-shell main.aha-lists-layout > .aha-list-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
 
 /* The same quiet hierarchy for AHA's reading and writing surfaces.
    Keep structural styling opt-in and leave data and module contracts in place. */
