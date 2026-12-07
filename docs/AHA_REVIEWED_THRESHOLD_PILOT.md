@@ -175,3 +175,23 @@ gjennomgang i stedet for konklusjon. Bruk bare datasvar mottatt fra
 den registrerte kilden; et identisk skjema alene er ikke autentisering.
 Dette finner ikke tabellen fra en fri formulering, tolker ikke artikler
 og er ikke koblet til app, klient eller samtalemodell.
+
+### Fra et norsk spørsmål til den registrerte serien
+
+```sh
+node scripts/aha-paired-insight-quality-benchmark.mjs --statbank-record \
+  '--question=Hvordan endret strømforbruket per husholdning inkludert fritidsboliger i Norge seg fra 2024 til 2025?'
+```
+
+Piloten velger 13929 / ForbElBolig og henter de to årscellene fra det
+lokale Statistikkbank-uttrekket. For eksempel: 15 660 → 15 277 kWh.
+Ta bort «inkludert fritidsboliger» for å få «Skal fritidsboliger være
+med?» i stedet for en utregning. Begge kalenderår, riktig nevner,
+geografisk omfang (Norge) og dekning må være tydelig. Per person, kun
+helårsboliger, strømpris, årsaksforklaringer og spørsmål om utviklingen
+i hvert av to år kobles ikke til denne serien. Ordet «steg» i spørsmålet
+styrer ikke resultatets fortegn.
+
+Avgrenset ordlyd og én registrert serie, uten søk i resten av
+Statistikkbanken. Spørsmålet behandles lokalt i testløypa; det sendes
+ikke videre, og ingen appside eller modell er koblet på.

@@ -27,7 +27,12 @@ if (process.argv.includes("--statbank-record")) {
   const snapshot = await readFile(arg("--snapshot") ??
      new URL("../tests/fixtures/sourced/ssb-13929-2023-2025.json",import.meta.url),"utf8");
   const fromYear=Number(arg("--from")??2024),toYear=Number(arg("--to")??2025);
-  const result=compareSsb13929Annual(snapshot,{fromYear,toYear});
+  const question = arg("--question");
+  if (question !== undefined && (arg("--from")!==undefined || arg("--to")!==undefined)) {
+    throw new Error("Use years in either --question or --from/--to, not both.");
+  }
+  const result=question === undefined ? compareSsb13929Annual(snapshot,{fromYear,toYear}) :
+    (await import("../server/ahaStatbankQuestionPilot.js")).answerStatbankAnnualQuestion(question,snapshot);
   console.log(JSON.stringify(result,null,2));
   process.exit(result.status==="derived"?0:1);
 }
