@@ -379,12 +379,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Tenke på nye måter.",
-      "critical_analysis": "Et krav om kreativitet sier ikke hvordan man skal oppnå den.",
+      "critical_analysis": "Å bryte med etablerte antakelser kan gi nye løsninger, men nyhet er ikke i seg selv et kvalitetskriterium. Identifiser hvilke begrensninger som er reelle, hvilke som er vanebaserte, og prøv forslagene mot konkrete behov.",
       "cultural_hypothesis": "Vi verdsetter innovasjon.",
       "alternative": "Prøv en annen problemformulering eller metode.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – boks",
+          "url": "https://ordbokene.no/nob/bm/6835",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer både tenke utenfor boksen og tenke ut av boksen med forklaringer om utradisjonell tenkning og nye løsninger. Ingen opphavsdatering for uttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -790,12 +799,21 @@
       "category": "munnhell",
       "assessment": "misvisende",
       "meaning": "Tallet tre forbindes med fullstendighet eller hell.",
-      "critical_analysis": "Ingen allmenn regel gjør tre forsøk vellykkede.",
+      "critical_analysis": "Et tredje forsøk kan lykkes dersom erfaring fra de foregående forsøkene forbedrer metoden. Tallet tre gir imidlertid ingen selvstendig grunn til å forvente suksess. Skill kulturell tallsymbolikk fra sannsynlighet.",
       "cultural_hypothesis": "Vi søker mønstre og symbolske tall.",
       "alternative": "Vurder hva hvert forsøk faktisk tilfører.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hans Andreas Tvedt – Alle gode ting er tre, Store norske leksikon",
+          "url": "https://snl.no/alle_gode_ting_er_tre",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer talemåten og knytter den til eldre tallsymbolikk. Leksikonets forklaring er ikke en datering av første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1733,12 +1751,29 @@
       "category": "metafor",
       "assessment": "kontekstavhengig",
       "meaning": "En enkelt sårbarhet kan begrense helheten.",
-      "critical_analysis": "Systemer med redundans kan tåle svakheter i enkelte deler.",
+      "critical_analysis": "I et system der alle ledd må fungere, kan ett svakt ledd begrense helheten. Men parallelle løsninger, reservekapasitet og mulighet til å omgå feil kan endre sammenhengen. Undersøk systemets faktiske avhengigheter før metaforen brukes som generell regel.",
       "cultural_hypothesis": "Vi søker flaskehalser.",
       "alternative": "Undersøk hvilke komponenter som faktisk begrenser systemet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Kundeopplevelser og omdømme",
+          "url": "https://ndla.no/r/okonomi-og-administrasjon-sr-ssr-vg2/kundeopplevelser-og-omdomme/e54f3a97f8",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordlyd i bildetekst til undervisningsoppgave om verdikjeder."
+        },
+        {
+          "title": "Norges Bank – Digitale utfordringer i betalingssystemet, 9. juni 2016",
+          "url": "https://www.norges-bank.no/aktuelt/nyheter/Foredrag-og-taler/2016/2016-06-09-Digitaliseringskonferanse/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Nær variant med det svakeste ledd i argumentasjon for felles standarder og løsninger for mobilbetaling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1803,12 +1838,21 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "En oppgave er mer krevende enn den kan virke.",
-      "critical_analysis": "Uttrykket sier lite om hva som er vanskelig.",
+      "critical_analysis": "Formuleringen anerkjenner at en oppgave kan være vanskeligere enn den ser ut. Den kan også bli en generell unnskyldning dersom hindringene ikke konkretiseres. Spør hvilke problemer som faktisk må løses.",
       "cultural_hypothesis": "Vi varsler kompleksitet uten detaljer.",
       "alternative": "Navngi hindringene og hva som kreves.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bare",
+          "url": "https://naob.no/ordbok/bare_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer både bindestreksform og form uten bindestrek. Espen Søbye (1992), Liv Helene Willumsen (1997), Karl Ove Knausgård (2010) og Helene Uri (2016) gir bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1817,12 +1861,29 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "Prosesser krever tid.",
-      "critical_analysis": "Sier ikke hvor mye tid eller hvorfor; kan dekke over forsinkelser.",
+      "critical_analysis": "Tid kan være nødvendig for grundig arbeid, men tidsforbruk er ikke det samme som fremdrift. Uten milepæler kan uttrykket skjule passivitet eller manglende prioritering. Angi hva tiden skal brukes til og hvordan fremdrift måles.",
       "cultural_hypothesis": "Vi forsøker å regulere forventninger.",
       "alternative": "Forklar avhengigheter, varighet og fremdrift.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget, 8. juni 2017 – Sveinung Stensland (H)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2016-2017/refs-201617-06-08/?m=10&t-id=221010-SVES",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt uttrykk i et innlegg som også omtaler rask komitébehandling."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – bygge",
+          "url": "https://naob.no/ordbok/bygge_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Uttrykket brukes som betydningsforklaring til ordtaket om at Rom ikke ble bygget på én dag. Ikke datering av ting tar tid."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1942,12 +2003,21 @@
       "category": "moral",
       "assessment": "misvisende",
       "meaning": "Streng korrigering tolkes som omsorg.",
-      "critical_analysis": "Skadelig kontroll blir ikke legitim fordi den begrunnes med kjærlighet.",
+      "critical_analysis": "Omsorg kan innebære veiledning og grensesetting, men gir ikke rett til fysisk eller psykisk avstraffelse. Betydningen av tukt har endret seg over tid; det er derfor viktig å skille eldre rettledningsspråk fra moderne begrunnelser for vold.",
       "cultural_hypothesis": "Vi kan forveksle autoritet og omsorg.",
       "alternative": "Omsorg må respektere den andres trygghet og grenser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hans Andreas Tvedt – Den man elsker, tukter man, Store norske leksikon",
+          "url": "https://snl.no/den_man_elsker,_tukter_man",
+          "supports": "meaning, historical background",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Knytter læresetningen til flere bibelsteder, blant annet Ordspråkene 13,24 og 3,12. Redegjør for betydningsendring og Bispemøtets anbefaling før bibelrevisjonen i 2011. Ikke en datering av første norske ordtaksbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2515,12 +2585,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Uskyld fremstilles som tilstrekkelig vern mot mistanke og kontroll.",
-      "critical_analysis": "Uskyldige kan rammes av feil, misbruk og inngrep i privatlivet.",
+      "critical_analysis": "At noen ikke har gjort noe galt, betyr ikke at kontroll eller innsamling av personopplysninger er uten risiko. Feiltolkning, misbruk, diskriminering og tap av privatliv kan ramme også lovlydige personer. Skill mellom legitim kontroll, rettssikkerhet og retten til privatliv.",
       "cultural_hypothesis": "Vi knytter åpenhet til moralsk uskyld.",
       "alternative": "Vurder kontrollens nødvendighet og rettssikkerhet uavhengig av skyld.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – mel",
+          "url": "https://naob.no/ordbok/mel_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer grunnuttrykket ha rent mel i posen. Eldre beslektet bilde hos H. Wiers-Jenssen (1916), bruk hos Aksel Sandemose (1950) og Lars Saabye Christensen (2010). Belegger grunnuttrykket, ikke hele betingelsessetningen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2543,12 +2622,21 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Makt fremstilles som grunnlag for dominans.",
-      "critical_analysis": "At en aktør kan gjennomføre noe gir ikke i seg selv moralsk eller juridisk rett.",
+      "critical_analysis": "Makt kan forklare hvem som får gjennomslag, men gir ikke i seg selv moralsk eller juridisk rett. Uttrykket kan være en kritisk beskrivelse av maktmisbruk eller en legitimering av det. Skill mellom faktisk makt og rettmessig myndighet.",
       "cultural_hypothesis": "Vi kan forveksle faktisk makt med legitimitet.",
       "alternative": "Skill evne til å tvinge fra begrunnet rett.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sterk",
+          "url": "https://naob.no/ordbok/sterk",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer hovedformen og varianter med sterkeres og sterkes. Gir litterære belegg hos Bjørnstjerne Bjørnson og Knut Faldbakken; første bruk er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2910,12 +2998,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Man bør holde fremtidige muligheter åpne.",
-      "critical_analysis": "Noen utelukkelser er logisk, fysisk eller normativt velbegrunnede.",
+      "critical_analysis": "Å unngå bastante spådommer kan være fornuftig når kunnskapen er usikker. Men det betyr ikke at alle muligheter er realistiske, eller at man ikke kan sette tydelige grenser. Graden av sikkerhet bør stå i forhold til bevisene.",
       "cultural_hypothesis": "Vi vil unngå overmot om fremtiden.",
       "alternative": "Skill sikre begrensninger fra usikre forventninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – aldri",
+          "url": "https://naob.no/ordbok/aldri",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordtak registrert; eldre skrivemåte hos Jonas Lie, Faste Forland (1899), s. 12. Ikke dokumentert første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3413,12 +3510,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "En treffende ytring kan gjøre stor forskjell.",
-      "critical_analysis": "Et godt tidspunkt garanterer ikke at budskapet forstås.",
+      "critical_analysis": "Et godt tidspunkt kan gjøre en ytring mer virksom, men riktig timing erstatter ikke korrekt innhold. Uttrykket kan også brukes til å framheve enighet med en taler uten å undersøke argumentasjonen.",
       "cultural_hypothesis": "Vi verdsetter timing.",
       "alternative": "Tilpass budskap og tidspunkt til mottakeren.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – ord",
+          "url": "https://naob.no/ordbok/ord_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Grunnuttrykket forekommer i et ordbokseksempel under betydning 2, om ytringer. Ingen datering av opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3524,12 +3630,21 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "Alder eller erfaring brukes som tegn på forrang.",
-      "critical_analysis": "Alder alene etablerer ikke kvalitet eller relevans.",
+      "critical_analysis": "Lang erfaring kan være verdifull, men alder garanterer ikke relevant kompetanse eller riktig vurdering. Uttrykket kan legitimere hierarkier uten å undersøke kunnskap og resultater.",
       "cultural_hypothesis": "Vi forbinder alder med autoritet.",
       "alternative": "Vurder erfaringens relevans i den konkrete situasjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – gammel",
+          "url": "https://naob.no/ordbok/gammel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Registrerer varianten de gamle er eldst med eksempel fra Paul Lorck Eidem, En herre på nye veier (1942), s. 88. Ikke identisk entallsform eller dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3755,12 +3870,21 @@
       "category": "moral",
       "assessment": "metaforisk",
       "meaning": "Gjengjeldelse kan gi tilfredsstillelse.",
-      "critical_analysis": "Den kan også forlenge konflikt og skape ny skade.",
+      "critical_analysis": "Gjengjeldelse kan oppleves tilfredsstillende, men følelsen er ikke bevis på at handlingen er rettferdig eller at den løser konflikten. Skille mellom hevn, beskyttelse, oppreisning og ansvarliggjøring.",
       "cultural_hypothesis": "Vi søker oppreisning gjennom gjengjeldelse.",
       "alternative": "Skill behov for rettferdighet fra ønsket om hevn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – hevn",
+          "url": "https://naob.no/ordbok/hevn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt hoveduttrykk som ordbokseksempel med henvisning til søt. Ingen datering av selve uttrykket i dette belegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3852,12 +3976,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Håp kan vedvare gjennom motgang.",
-      "critical_analysis": "Mennesker kan miste håpet før en situasjon er avsluttet.",
+      "critical_analysis": "Håp kan støtte utholdenhet, men kan også svikte eller knytte en person til et urealistisk mål. Det er ikke et moralsk krav å opprettholde håp om et bestemt utfall; realistisk omstilling kan være verdifull.",
       "cultural_hypothesis": "Vi verdsetter utholdenhet i usikkerhet.",
       "alternative": "Håp kan støtte utholdenhet uten å være en plikt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Den norske kirke – Misjonskonferansen Håp 2023",
+          "url": "https://www.kirken.no/nn-NO/bispedommer/agder/nyheter/misjonskonferansen%20h%C3%A5p%202023/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Eksakt ordtak i omtale av konferansen. Moderne bruksbelegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
