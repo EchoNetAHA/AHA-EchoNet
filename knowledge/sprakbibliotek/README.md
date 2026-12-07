@@ -37,3 +37,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V9 – menneskets karakter
 21 nye betydninger kontrollert mot direkte NAOB-artikler, 136 totalt. Fem grupper med 21 egne brukseksempler: grettenhet, motstand og bråk, uoppdragenhet, latskap og somling, svik og skøyerstreker. Totalt 27 grupper, 124 medlemskap og 104 egne eksempler. Surmule lenker til substantivartikkelen. Brukstoner og sammenligninger er redaksjonelle, ikke psykologiske diagnoser. Alle 1170 ID-er og originalformer og de tidligere 22 gruppene er bevart. Ingen nye etymologier. Ringrev er utsatt fordi direkte kilde ikke kunne åpnes. Bygger på #1217; full CI kreves før integrasjon.
+
+## V10 – karakterenes mangfold
+22 nye betydninger, 158 totalt. Fem redaksjonelle grupper med 22 egne eksempler; totalt 32 grupper, 146 medlemskap og 126 eksempler. NAOB: 21 betydninger. Bokmålsordboka: ringrev, som var utsatt i V9. Tre nye kildebelagte etymologier (rabagast, prygelknabe, ringrev), totalt 13. Betydninger og etymologier er omskrevet; sammenligningene er redaksjonelle. Ingen nye ID-er, ingen tap av originalformer eller eldre grupper. Bygger på #1219; full CI kreves før integrasjon.
