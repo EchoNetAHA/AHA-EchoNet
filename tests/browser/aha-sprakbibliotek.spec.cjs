@@ -20,7 +20,7 @@ test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
  await page.route("**/knowledge/sprakbibliotek/intake.nb.json",r=>r.abort());await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("kunne ikke lastes");await expect(page.locator("#sp-query")).toBeDisabled();
 });
 
-test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("20 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
+test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("35 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
 
 test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
@@ -28,4 +28,15 @@ test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
  await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail h2")).toHaveText("korngul");
  await page.locator("#sp-collection").selectOption("arkitektur");await expect(page.locator("#sp-count")).toHaveText("0 treff");
  await page.locator("#sp-query").fill("strebebue");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Kildekontrollert");
+});
+
+test("Språkbibliotek: betydningsnyanser og kryssnavigasjon",async({page})=>{
+ await page.goto("/sprakbibliotek.html");
+ await page.locator("#sp-query").fill("sjarlatan");await page.locator("#sp-results button[data-entry-id='sp-00824']").click();
+ await expect(page.locator("#sp-detail")).toContainText("Bedrag, skinnkompetanse og dumdristighet");
+ await expect(page.locator("#sp-detail")).toContainText("Ubesindighet er ikke det samme som svindel");
+ await page.locator("#sp-detail button[data-related-id='sp-00285']").click();
+ await expect(page.locator("#sp-detail h2")).toHaveText("fusentast");
+ await expect(page.locator("#sp-query")).toHaveValue("fusentast");
+ await expect(page.locator("#sp-detail")).toContainText("Kontrast (valgt ord)");
 });
