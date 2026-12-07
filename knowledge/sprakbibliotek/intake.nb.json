@@ -575,22 +575,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En gave til en person som lever i økonomisk nød.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/almisser",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "historie_og_samfunn"
+          "historie_og_samfunn",
+          "juss_og_økonomi"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk og gammelfransk fra gresk eleemosyne (barmhjertighet).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/almisser",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1252,22 +1269,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sammensmeltning med noe annet; i samfunnssammenheng om at en gruppe går opp i en annen kultur. Har også særbetydninger i flere fag.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/assimilasjon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "historie_og_samfunn"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin assimilatio, et verbalsubstantiv til assimilare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/assimilasjon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1279,20 +1313,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk brukt om henrettelse av kjettere på bål; også overført om brenning av bøker.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/autodaf%C3%A9",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra portugisisk auto da fe (troshandling), av latinske ord for handling og tro.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/autodaf%C3%A9",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -1329,18 +1383,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I katolsk teologi ettergivelse av timelig straff for synd etter at skyld er tilgitt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/avlat",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -1549,18 +1613,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Økonomisk ruinert eller konkurs; overført om noe som har mistet sitt grunnlag.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bankerott_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "juss_og_økonomi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -3602,20 +3676,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som søker oppslutning ved å spille på følelser og fordommer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/demagog",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk demagogos, sammensatt av demos (folk) og agogos (leder).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/demagog",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -4559,22 +4651,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kunstnerisk skildring av et skremmende framtidssamfunn eller samfunnssystem.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/Dystopien",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "historie_og_samfunn"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av dys- og et ledd avledet av gresk topos (sted).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/Dystopien",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -5367,18 +5476,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Omreisende lekpredikant utsendt for å forkynne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/emiss%C3%A6r",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6066,18 +6185,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Konkurs; overført også et fullstendig sammenbrudd eller en fiasko.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fallitter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "juss_og_økonomi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6400,18 +6529,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Overført og nedsettende om en person som anses trangsynt eller uten sans for kultur og kunst; historisk også navn på en person av oldtidens filisterfolk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/filister",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -12334,18 +12473,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som bistår ved praktisk arbeid; nedsettende også en som utfører andres tvilsomme oppdrag.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/h%C3%A5ndlanger",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Handlanger.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/h%C3%A5ndlanger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -12980,10 +13139,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fornærmende eller ærekrenkende utsagn, særlig i eldre juridisk språk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/injurie",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -12993,7 +13160,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14339,20 +14506,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som bryter med en vedtatt lære eller etablert oppfatning, særlig religiøst.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kjetter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk eller nederlandsk ketter, fra gresk katharos (ren); knyttet historisk til forfulgte religiøse grupper.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kjetter",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -14364,18 +14549,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lære eller oppfatning som strider mot en vedtatt troslære; også brukt overført.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kjetteri",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -15098,10 +15293,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Offentlig tillatelse til en regulert virksomhet eller erverv; også en innrømmelse i en forhandling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/konsesjon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -15111,7 +15314,7 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18489,24 +18692,41 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Hat mot kvinner.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/misogyni",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "historie_og_samfunn"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk misogyneia.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/misogyni",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -18796,10 +19016,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Pengebot; i juridisk språk også tvangsmulkt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/multa",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -18809,9 +19037,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin mulcta eller multa (bot).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/multa",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -19639,18 +19875,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En fremstående eller høytstående person, særlig i samfunnslivet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/notabel_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -19664,20 +19910,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Det å være fremstående; også om en person med høy sosial anseelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/notabilitet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk og fransk fra senlatin notabilitas.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/notabilitet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -20337,18 +20601,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som tilskynder andre til opprør eller uro.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/oppvigler",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av oppvigle med endelsen -er; jamfør tysk Aufwiegler.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/oppvigler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -20654,18 +20938,30 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som har oppnådd høyere sosial status, ofte omtalt nedsettende som en som mangler fortrolighet med sitt nye miljø.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/parvenu",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -20892,20 +21188,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Omfattende fattigdom og nød i en befolkning eller samfunnsklasse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pauperism",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "historie_og_samfunn"
+          "historie_og_samfunn",
+          "juss_og_økonomi"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -21602,22 +21907,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Organisert voldelig forfølgelse av en religiøs eller etnisk minoritet, historisk særlig jøder.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pogromene",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra russisk pogrom (ødeleggelse).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/pogromene",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -30435,22 +30758,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En skildring eller forestilling om et fullkomment samfunn; også en idé som anses urealiserbar.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/utopi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "historie_og_samfunn"
         ],
         "word_classes": [
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra Thomas Mores Utopia (1516), dannet av greske ledd for ikke og sted.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/utopi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-07"
+          }
+        ]
       }
     },
     {
@@ -30718,20 +31058,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk en person eller fyrste under en lensherres eller annen fyrstes overhøyhet; også overført om en underordnet stat.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vasall",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -35202,6 +35552,235 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Sterk fordømmelse av handling eller opplevelse.",
           "example": "Hun mente at ryktespredningen var nederdrektig.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "maktroller_v17",
+      "title": "Maktroller, påvirkning og underordning",
+      "summary": "Demagogen søker tilhengere gjennom følelsesappeller, oppvigleren egger til opprør, håndlangeren bistår andre, emissæren forkynner, og vasallen står under en herres overhøyhet.",
+      "anchor_id": "sp-00121",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00121",
+          "relation_to_anchor": "anker",
+          "nuance": "Metoden for å vinne tilhengere.",
+          "example": "Fortelleren beskrev taleren som en demagog fordi han spilte på publikums fordommer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00694",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Oppfordring til opprør.",
+          "example": "Myndighetene omtalte taleren som en oppvigler.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00423",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Bistand eller underordnet medvirkning.",
+          "example": "I romanen fungerte han som håndlanger for den korrupte lederen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00182",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Religiøs utsendingsrolle.",
+          "example": "Emissæren besøkte bygdas bedehus.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01054",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Et hierarkisk avhengighetsforhold.",
+          "example": "Vasallen skyldte lensherren tjenester.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "religion_og_forfolgelse_v17",
+      "title": "Religiøs avvikelse, avlat og forfølgelse",
+      "summary": "Kjetter betegner en person, kjetteri et avvikende læresyn. Avlat er et teologisk begrep; autodafé og pogrom angår historisk forfølgelse, men er forskjellige fenomener. Ordene beskrives uten å legitimere stigmatisering.",
+      "anchor_id": "sp-00491",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00491",
+          "relation_to_anchor": "anker",
+          "nuance": "En betegnelse på personen sett fra et rådende læresyn.",
+          "example": "Han ble kalt kjetter av dem som forsvarte den etablerte læren.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00492",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Læren eller oppfatningen, ikke personen.",
+          "example": "Det nye læresynet ble fordømt som kjetteri.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00044",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Et teologisk begrep, ikke selve syndstilgivelsen.",
+          "example": "Historikeren skilte mellom skriftemål og avlat.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00042",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En historisk og overført betegnelse på forfølgelse og ødeleggelse.",
+          "example": "Artikkelen drøftet autodafé som uttrykk for religiøs makt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00736",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kollektiv vold mot et mindretall.",
+          "example": "Museet dokumenterte konsekvensene av pogromen for de overlevende.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sosial_status_v17",
+      "title": "Sosial status og kulturelle skillelinjer",
+      "summary": "Parveny er en ofte nedsettende karakteristikk av sosial oppstigning; notabel og notabilitet betegner fremstående personer. Filister er her brukt i overført betydning, ikke som etnisk betegnelse.",
+      "anchor_id": "sp-00705",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00705",
+          "relation_to_anchor": "anker",
+          "nuance": "Sosial oppstigning sett gjennom klassefordommer.",
+          "example": "Romanen lar overklassen avvise den nyrike som en parveny.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00668",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Den fremstående personen.",
+          "example": "Byens notabler samlet seg til møtet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00669",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kan beskrive både status og person.",
+          "example": "Avisen omtalte gjesten som en lokal notabilitet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00217",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Den overførte betydningen må skilles fra den historiske folkegruppen.",
+          "example": "Kunstneren brukte ordet filister om den selvtilfredse kritikeren.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "rett_og_sanksjon_v17",
+      "title": "Tillatelser, sanksjoner og omdømme",
+      "summary": "Konsesjon kan være en tillatelse eller innrømmelse; mulkt en økonomisk sanksjon; injurie en ærekrenkende ytring. Dette er leksikalske betydninger, ikke vurderinger av gjeldende rett.",
+      "anchor_id": "sp-00518",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00518",
+          "relation_to_anchor": "anker",
+          "nuance": "Tillatelse eller innrømmelse avhengig av kontekst.",
+          "example": "Selskapet søkte konsesjon til virksomheten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00638",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Økonomisk reaksjon eller pressmiddel.",
+          "example": "Virksomheten fikk varsel om løpende mulkt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00449",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En ytring som krenker en annens ære.",
+          "example": "Historikeren undersøkte en eldre rettssak om injurier.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "okonomi_og_nod_v17",
+      "title": "Fattigdom, hjelp og økonomisk sammenbrudd",
+      "summary": "Pauperisme gjelder utbredt fattigdom, almisse en gave til nødlidende, fallitt og bankerott økonomisk sammenbrudd. Fattigdom er ikke det samme som konkurs.",
+      "anchor_id": "sp-00712",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00712",
+          "relation_to_anchor": "anker",
+          "nuance": "Et samfunnsfenomen fremfor enkeltpersonens økonomi.",
+          "example": "Historikeren undersøkte pauperisme under industrialiseringen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00021",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Hjelp til en nødlidende, ikke en rettighet i seg selv.",
+          "example": "Vandreren ba om en almisse.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00205",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Selve sammenbruddet.",
+          "example": "Foretaket sto på fallittens rand.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00052",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Tilstanden snarere enn prosessen.",
+          "example": "Etter tapene var foretaket bankerott.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "samfunnsbilder_v17",
+      "title": "Samfunnsvisjoner, ensretting og diskriminering",
+      "summary": "Utopi og dystopi er motstående samfunnsbilder. Assimilasjon beskriver sammensmeltning eller tilpasning; misogyni betegner hat mot kvinner. De siste to er selvstendige samfunnsbegreper, ikke nødvendige trekk ved enhver dystopi.",
+      "anchor_id": "sp-01046",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01046",
+          "relation_to_anchor": "anker",
+          "nuance": "Det idealiserte samfunnsbildet.",
+          "example": "Forfatteren brukte utopien til å undersøke alternativer til samtiden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00156",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Det avskrekkende samfunnsbildet.",
+          "example": "Dystopien undersøkte følgene av et samfunn uten privatliv.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00041",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kulturell sammensmeltning må skilles fra tvangsmessig assimileringspolitikk.",
+          "example": "Utredningen undersøkte konsekvensene av den tidligere assimileringspolitikken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00627",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En kjønnsrettet fiendtlighet.",
+          "example": "Litteraturanalysen undersøkte misogyni i romanens fortellerstemme.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]

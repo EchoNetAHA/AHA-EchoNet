@@ -20,7 +20,7 @@ test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
  await page.route("**/knowledge/sprakbibliotek/intake.nb.json",r=>r.abort());await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("kunne ikke lastes");await expect(page.locator("#sp-query")).toBeDisabled();
 });
 
-test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
+test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
 
 test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
@@ -68,7 +68,7 @@ test("Språkbibliotek: glede, ros og normalisert oppslagsform",async({page})=>{
 
 test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page})=>{
  await page.goto("/sprakbibliotek.html");
- await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("aforisme");await page.locator("#sp-results button[data-entry-id='sp-00009']").click();
  await expect(page.locator("#sp-detail")).toContainText("Korte litterære former og fyndord");
  await page.locator("#sp-detail button[data-related-id='sp-00187']").click();
@@ -90,7 +90,7 @@ test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page
 });
 
 test("Språkbibliotek: filosofiske begreper og kryssnavigasjon",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("ontologi");await page.locator("#sp-results button[data-entry-id='sp-00688']").click();
  await expect(page.locator("#sp-detail")).toContainText("Væren, eksistens og filosofiske grunnbegreper");
  await page.locator("#sp-detail button[data-related-id='sp-00689']").click();await expect(page.locator("#sp-detail h2")).toHaveText("ontologisk");
@@ -100,7 +100,7 @@ test("Språkbibliotek: filosofiske begreper og kryssnavigasjon",async({page})=>{
 });
 
 test("Språkbibliotek: karakteristikker og brukstoner",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("lathans");await page.locator("#sp-results button[data-entry-id='sp-00569']").click();
  await expect(page.locator("#sp-detail")).toContainText("Latskap og somling");
  await page.locator("#sp-detail button[data-related-id='sp-00887']").click();await expect(page.locator("#sp-detail h2")).toHaveText("somlepave");
@@ -111,7 +111,7 @@ test("Språkbibliotek: karakteristikker og brukstoner",async({page})=>{
 });
 
 test("Språkbibliotek: karakterroller, kilder og ordhistorie",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("ringrev");await page.locator("#sp-results button[data-entry-id='sp-00781']").click();
  await expect(page.locator("#sp-detail")).toContainText("Erfaring, skinnkompetanse og klossethet");
  await expect(page.locator("#sp-detail a[href='https://ordbokene.no/bm/48633']").first()).toBeVisible();
@@ -121,7 +121,7 @@ test("Språkbibliotek: karakterroller, kilder og ordhistorie",async({page})=>{
 });
 
 test("Språkbibliotek: sjeldne ord og homonymkilder",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("fillefrans");await page.locator("#sp-results button[data-entry-id='sp-00218']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/fillefrans_2']").first()).toBeVisible();
  await expect(page.locator("#sp-detail")).toContainText("Etymologi");
@@ -130,7 +130,7 @@ test("Språkbibliotek: sjeldne ord og homonymkilder",async({page})=>{
 });
 
 test("Språkbibliotek: litterære adjektiver og ordhistorie",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("betuttet");await page.locator("#sp-results button[data-entry-id='sp-00075']").click();
  await expect(page.locator("#sp-detail")).toContainText("Forvirring, rådvillhet og forlegenhet");
  await expect(page.locator("#sp-detail")).toContainText("middelnedertysk");
@@ -139,7 +139,7 @@ test("Språkbibliotek: litterære adjektiver og ordhistorie",async({page})=>{
 });
 
 test("Språkbibliotek: handlinger og bevegelser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("spankulere");await page.locator("#sp-results button[data-entry-id='sp-00890']").click();
  await expect(page.locator("#sp-detail")).toContainText("Bevegelse og kroppslig uttrykk");
  await page.locator("#sp-detail button[data-related-id='sp-00103']").click();await expect(page.locator("#sp-detail h2")).toHaveText("buksere");
@@ -148,7 +148,7 @@ test("Språkbibliotek: handlinger og bevegelser",async({page})=>{
 });
 
 test("Språkbibliotek: stemninger, farger og landskap",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("elegisk");await page.locator("#sp-results button[data-entry-id='sp-00177']").click();
  await expect(page.locator("#sp-detail")).toContainText("Vemod, lykkerus og lettelse");
  await page.locator("#sp-detail button[data-related-id='sp-01130']").click();await expect(page.locator("#sp-detail h2")).toHaveText("lise");
@@ -157,7 +157,7 @@ test("Språkbibliotek: stemninger, farger og landskap",async({page})=>{
 });
 
 test("Språkbibliotek: tanker, erkjennelse og fagkilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("klokkertro");await page.locator("#sp-results button[data-entry-id='sp-00501']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='overbevisning_v15']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00508']").click();await expect(page.locator("#sp-detail h2")).toHaveText("kognitiv dissonans");
@@ -165,10 +165,19 @@ test("Språkbibliotek: tanker, erkjennelse og fagkilde",async({page})=>{
 });
 
 test("Språkbibliotek: menneskelige relasjoner og omgangsformer",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("300 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
  await page.locator("#sp-query").fill("beleven");await page.locator("#sp-results button[data-entry-id='sp-00064']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='vennlig_omgang_v16']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00463']").click();await expect(page.locator("#sp-detail h2")).toHaveText("jovial");
  await expect(page.locator("#sp-detail")).toContainText("Jupiter");
  await group.locator("button[data-related-id='sp-00328']").click();await expect(page.locator("#sp-detail h2")).toHaveText("godlynt");
+});
+
+test("Språkbibliotek: samfunnsvisjoner og kontrast",async({page})=>{
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("325 kildekontrollerte");
+ await page.locator("#sp-query").fill("utopi");await page.locator("#sp-results button[data-entry-id='sp-01046']").click();
+ const group=page.locator("#sp-detail [data-meaning-group-id='samfunnsbilder_v17']");await expect(group).toBeVisible();
+ await group.locator("button[data-related-id='sp-00156']").click();await expect(page.locator("#sp-detail h2")).toHaveText("dystopi");
+ await expect(group).toContainText("Kontrast (valgt ord)");
+ await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/Dystopien']").first()).toBeVisible();
 });
