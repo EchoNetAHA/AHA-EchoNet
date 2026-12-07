@@ -603,3 +603,71 @@ body.aha-product-shell main.aha-profile-page > .aha-panel + .aha-panel {
   transform: rotate(225deg);
 }
 .aha-insta-page .module-form :is(input, textarea) { min-width: 0; font-size: 1rem; }
+
+
+/* Dark Contrast V10 — personal profile, not a new account or privacy feature. */
+body.aha-route-profile main.aha-profile-page {
+  background: #080808;
+}
+body.aha-route-profile main.aha-profile-page > .aha-profile-hero-panel {
+  border-bottom: 3px solid #58d9c7;
+}
+body.aha-route-profile main.aha-profile-page > .aha-profile-hero-panel .aha-workspace-kicker {
+  color: #58d9c7;
+}
+body.aha-route-profile main.aha-profile-page > .aha-panel {
+  --profile-section-color: #58d9c7;
+  background: #080808;
+  border: 0;
+  border-top: 1px solid #404040;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0;
+}
+body.aha-route-profile main.aha-profile-page > .aha-profile-account-panel,
+body.aha-route-profile main.aha-profile-page > .aha-profile-card-privacy { --profile-section-color: #74adff; }
+body.aha-route-profile main.aha-profile-page > .aha-profile-card-historygo { --profile-section-color: #ff987d; }
+body.aha-route-profile main.aha-profile-page > .aha-profile-card-meta { --profile-section-color: #aa91f7; }
+body.aha-route-profile main.aha-profile-page > .aha-profile-card-archive { --profile-section-color: #f4c84a; }
+body.aha-route-profile main.aha-profile-page > .aha-panel > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  line-height: 1.25;
+  color: #f8fbff;
+}
+body.aha-route-profile main.aha-profile-page > .aha-panel > h2::before {
+  content: "";
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--profile-section-color);
+}
+body.aha-route-profile main.aha-profile-page > .aha-panel > .eyebrow {
+  color: var(--profile-section-color);
+}
+body.aha-route-profile main.aha-profile-page #aha-check-data-api-rls {
+  background: #f2f0ec;
+  color: #151515;
+  border-color: #f2f0ec;
+  min-height: 44px;
+}
+body.aha-route-profile main.aha-profile-page .aha-profile-local-panel > .aha-status-stack {
+  background: #080808;
+  border: 1px solid #404040;
+  box-shadow: none;
+  border-inline-start: 3px solid #58d9c7;
+  padding: 12px;
+}
+body.aha-route-profile main.aha-profile-page .aha-profile-local-panel #aha-home-profile-name {
+  font-size: 1.25rem;
+}
+body.aha-route-profile main.aha-profile-page :is(a,button):focus-visible {
+  outline: 2px solid #74adff;
+  outline-offset: 3px;
+}
+body.aha-route-profile main.aha-profile-page > .aha-profile-account-panel .aha-tile-actions {
+  flex-wrap: wrap;
+}
