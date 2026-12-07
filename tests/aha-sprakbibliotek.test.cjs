@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,100);
+assert.equal(api.stats(entries).checked,115);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,10);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,17);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,86);
+assert.equal(data.meaning_groups.length,22);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,103);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -61,7 +61,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,66);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,83);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -79,7 +79,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,100);
+assert.equal(api.stats(entries).checked,115);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -87,7 +87,34 @@ assert.equal(api.meaningGroups(data,byWord("demagogi").id)[0].id,"ordstrid");
 assert.equal(api.meaningGroups(data,byWord("diminutiv").id)[0].id,"sprakanalyse");
 assert.ok(byWord("forfekte").lexical.word_classes.includes("verb"));
 assert.ok(byWord("burlesk").lexical.word_classes.includes("adjektiv"));
-assert.ok(data.meaning_groups.slice(-5).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
-assert.equal(data.meaning_groups.slice(-5).flatMap(g=>g.members).length,21);
+assert.ok(data.meaning_groups.slice(12,17).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
+assert.equal(data.meaning_groups.slice(12,17).flatMap(g=>g.members).length,21);
 assert.ok(byWord("aforisme").sources[0].url.endsWith("/aforismer"));
 assert.ok(api.search(entries,{domain:"språk_og_litteratur",query:"metonymi",status:"kildekontrollert"}).some(e=>e.id===byWord("metonymi").id));
+
+// V8: filosofiske begreper
+assert.equal(data.meaning_groups.slice(17).length,5);
+assert.equal(data.meaning_groups.slice(17).flatMap(g=>g.members).length,17);
+assert.equal(byWord("ontologi").status,"kildekontrollert");assert.ok(byWord("ontologi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("ontologisk").status,"kildekontrollert");assert.ok(byWord("ontologisk").lexical.word_classes.includes("adjektiv"));
+assert.equal(byWord("kartesiansk").status,"kildekontrollert");assert.ok(byWord("kartesiansk").lexical.word_classes.includes("adjektiv"));
+assert.equal(byWord("transcendent").status,"kildekontrollert");assert.ok(byWord("transcendent").lexical.word_classes.includes("adjektiv"));
+assert.equal(byWord("transcendere").status,"kildekontrollert");assert.ok(byWord("transcendere").lexical.word_classes.includes("verb"));
+assert.equal(byWord("kvietisme").status,"kildekontrollert");assert.ok(byWord("kvietisme").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("hybris").status,"kildekontrollert");assert.ok(byWord("hybris").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("hovmod").status,"kildekontrollert");assert.ok(byWord("hovmod").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("altruisme").status,"kildekontrollert");assert.ok(byWord("altruisme").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("misantropi").status,"kildekontrollert");assert.ok(byWord("misantropi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("antropomorfisme").status,"kildekontrollert");assert.ok(byWord("antropomorfisme").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("projeksjon").status,"kildekontrollert");assert.ok(byWord("projeksjon").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("alter ego").status,"kildekontrollert");assert.ok(byWord("alter ego").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("katarsis").status,"kildekontrollert");assert.ok(byWord("katarsis").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("sofisme").status,"kildekontrollert");assert.ok(byWord("sofisme").lexical.word_classes.includes("substantiv"));
+assert.equal(api.meaningGroups(data,byWord("ontologi").id)[0].id,"vaeren");
+assert.equal(api.meaningGroups(data,byWord("transcendent").id)[0].id,"overskridelse");
+assert.equal(api.meaningGroups(data,byWord("hybris").id)[0].id,"etiske_holdninger");
+assert.equal(api.meaningGroups(data,byWord("antropomorfisme").id)[0].id,"selv_og_fremstilling");
+assert.equal(api.meaningGroups(data,byWord("sofisme").id)[0].id,"argumentets_holdbarhet");
+assert.equal(api.meaningGroups(data,byWord("polemikk").id).length,2);
+assert.ok(api.search(entries,{domain:"filosofi_og_psykologi",wordClass:"adjektiv",query:"transcendent",status:"kildekontrollert"}).some(e=>e.id===byWord("transcendent").id));
+assert.ok(data.meaning_groups.slice(17).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
