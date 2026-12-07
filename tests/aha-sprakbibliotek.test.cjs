@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,300);
+assert.equal(api.stats(entries).checked,325);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,87);
+assert.equal(api.stats(entries).etymologies,100);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,64);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,288);
+assert.equal(data.meaning_groups.length,70);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,313);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,268);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,293);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,300);
+assert.equal(api.stats(entries).checked,325);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -360,8 +360,8 @@ assert.equal(byWord("hildet").status,"kandidat");
 assert.ok(data.meaning_groups.slice(54,59).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V16: menneskelige relasjoner
-assert.equal(data.meaning_groups.slice(59).length,5);
-assert.equal(data.meaning_groups.slice(59).flatMap(g=>g.members).length,25);
+assert.equal(data.meaning_groups.slice(59,64).length,5);
+assert.equal(data.meaning_groups.slice(59,64).flatMap(g=>g.members).length,25);
 assert.equal(byWord("beleven").status,"kildekontrollert");assert.ok(byWord("beleven").lexical.word_classes.includes("adjektiv"));
 assert.equal(byWord("jovial").status,"kildekontrollert");assert.ok(byWord("jovial").lexical.word_classes.includes("adjektiv"));
 assert.equal(byWord("godlynt").status,"kildekontrollert");assert.ok(byWord("godlynt").lexical.word_classes.includes("adjektiv"));
@@ -390,4 +390,37 @@ assert.equal(byWord("nederdrektig").status,"kildekontrollert");assert.ok(byWord(
 assert.ok(["beleven","jovial","godlynt","forbindtlig","passiar","kutyme","dekorum","flause","nesevis","kurtisere","koketteri","liaison","kavalér","hopehav","koteri","klammeri","håndgemeng","krakilsk","skinnhellig","sjofel","nederdrektig"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
 assert.equal(byWord("kavalér").sources[0].url,"https://naob.no/ordbok/kavaler");
 assert.equal(byWord("forbindlighet").status,"kandidat");
-assert.ok(data.meaning_groups.slice(59).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(59,64).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V17: samfunn, makt og ideologi
+assert.equal(data.meaning_groups.slice(64).length,6);
+assert.equal(data.meaning_groups.slice(64).flatMap(g=>g.members).length,25);
+assert.equal(byWord("demagog").status,"kildekontrollert");assert.ok(byWord("demagog").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("oppvigler").status,"kildekontrollert");assert.ok(byWord("oppvigler").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("håndlanger").status,"kildekontrollert");assert.ok(byWord("håndlanger").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("emissær").status,"kildekontrollert");assert.ok(byWord("emissær").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("vasall").status,"kildekontrollert");assert.ok(byWord("vasall").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kjetter").status,"kildekontrollert");assert.ok(byWord("kjetter").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kjetteri").status,"kildekontrollert");assert.ok(byWord("kjetteri").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("avlat").status,"kildekontrollert");assert.ok(byWord("avlat").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("autodafé").status,"kildekontrollert");assert.ok(byWord("autodafé").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("pogrom").status,"kildekontrollert");assert.ok(byWord("pogrom").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("parveny").status,"kildekontrollert");assert.ok(byWord("parveny").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("notabel").status,"kildekontrollert");assert.ok(byWord("notabel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("notabilitet").status,"kildekontrollert");assert.ok(byWord("notabilitet").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("filister").status,"kildekontrollert");assert.ok(byWord("filister").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("konsesjon").status,"kildekontrollert");assert.ok(byWord("konsesjon").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("mulkt").status,"kildekontrollert");assert.ok(byWord("mulkt").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("injurie").status,"kildekontrollert");assert.ok(byWord("injurie").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("pauperisme").status,"kildekontrollert");assert.ok(byWord("pauperisme").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("almisse").status,"kildekontrollert");assert.ok(byWord("almisse").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("fallitt").status,"kildekontrollert");assert.ok(byWord("fallitt").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("bankerott").status,"kildekontrollert");assert.ok(byWord("bankerott").lexical.word_classes.includes("adjektiv"));
+assert.equal(byWord("utopi").status,"kildekontrollert");assert.ok(byWord("utopi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("dystopi").status,"kildekontrollert");assert.ok(byWord("dystopi").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("assimilasjon").status,"kildekontrollert");assert.ok(byWord("assimilasjon").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("misogyni").status,"kildekontrollert");assert.ok(byWord("misogyni").lexical.word_classes.includes("substantiv"));
+assert.ok(["demagog","oppvigler","håndlanger","kjetter","autodafé","pogrom","notabilitet","mulkt","almisse","utopi","dystopi","assimilasjon","misogyni"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
+assert.equal(api.meaningGroups(data,byWord("dystopi").id)[0].members.find(m=>m.entry_id===byWord("dystopi").id).relation_to_anchor,"kontrast");
+assert.equal(byWord("bankerott").sources[0].url,"https://naob.no/ordbok/bankerott_1");
+assert.ok(data.meaning_groups.slice(64).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));

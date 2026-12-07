@@ -64,3 +64,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## V16 – menneskelige relasjoner
 25 nye betydninger kontrollert mot direkte NAOB-artikler, fem grupper, 25 egne eksempler og 21 etymologier. Totalt 300 kildekontrollerte betydninger, 64 grupper, 288 medlemskap, 268 egne eksempler og 87 etymologier. Kavalér beholder registerets form og lenker til NAOBs kavaler. Forbindlighet er utsatt fordi direkte artikkel ikke kunne åpnes. Alle 1170 ID-er og originalformer og 59 tidligere grupper er bevart. Bygger på #1233. Full CI kreves.
+
+## V17 – samfunn, makt og ideologi
+25 nye betydninger kontrollert mot åpnete NAOB-artikler, seks redaksjonelle grupper, 25 egne eksempler og 13 etymologier. Totalt 325 registrerte kildekontrollerte betydninger, 70 grupper, 313 medlemskap, 293 egne eksempler og 100 etymologier. Oppslagsform og direkte kildevariant holdes adskilt; bankerott dokumenteres som adjektiv og fallitt som substantiv. Historisk og juridisk kontekst avgrenses; gruppene er ikke synonymsett. Alle 1170 ID-er og originalformer og 64 tidligere grupper bevart. Bygger på #1235. Full CI gjenstår.
