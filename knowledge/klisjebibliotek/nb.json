@@ -13341,12 +13341,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "To personer opplever sterk enighet eller samstemthet.",
-      "critical_analysis": "Nærhet innebærer ikke at personer må tenke likt eller ha samme ønsker.",
+      "critical_analysis": "Nærhet og felles tanker kan være verdifulle, men et godt forhold krever ikke at to personer har samme meninger eller mister sin selvstendighet.",
       "cultural_hypothesis": "Vi romantiserer samklang som tegn på nærhet.",
       "alternative": "Beskriv hva personene deler og hvilke forskjeller de har.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sjel",
+          "url": "https://naob.no/ordbok/sjel",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer hovedformen og formen med og. Den viser til tysk parallell og et beslektet litterært belegg hos Britt Karin Larsen, Som steinen skinner (2011). Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13355,14 +13364,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Et par oppleves som særlig godt tilpasset hverandre.",
-      "critical_analysis": "Godt samspill kan utvikles gjennom innsats og endring, ikke bare antatt skjebne.",
+      "critical_analysis": "Uttrykket fremstiller kompatibilitet som forutbestemt. Relasjoner kan utvikles gjennom respekt og samhandling; sterk tiltrekning garanterer ikke et godt forhold.",
       "cultural_hypothesis": "Vi gir kompatibilitet et preg av forutbestemmelse.",
       "alternative": "Beskriv konkrete forhold som gjør at personene fungerer godt sammen.",
       "variants": [
         "være som skapt for hverandre"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skape",
+          "url": "https://naob.no/ordbok/skapte",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordboka registrerer grunnformen være (som) skapt for og gir et eksempel med hverandre. Ikke datert selvstendig bruksbelegg. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13587,14 +13605,23 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Vise egne følelser åpent.",
-      "critical_analysis": "Åpenhet om følelser er ikke nødvendigvis et tegn på større ærlighet eller svakere grenser.",
+      "critical_analysis": "Å vise følelser kan være en styrke, men følelsesmessig åpenhet er ikke et krav om autentisitet. Mennesker har ulike måter å uttrykke engasjement på.",
       "cultural_hypothesis": "Vi gjør følelsesmessig synlighet til et kroppslig bilde.",
       "alternative": "Beskriv hvordan personen uttrykker sine følelser.",
       "variants": [
         "bære hjertet utenpå skjorta"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kongsvinger IL – Det er for evig (17. juni 2021)",
+          "url": "https://www.kil.no/nyheter/det-er-for-evig",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet form uten verbet bære i sitat fra Levi Henriksen om engasjement for fotballklubben. Ikke ordrett hele hoveduttrykket. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13715,12 +13742,21 @@
       "category": "ordtak",
       "assessment": "kontekstavhengig",
       "meaning": "Hjelp i en vanskelig situasjon kan vise kvaliteten på et vennskap.",
-      "critical_analysis": "En venn kan være ute av stand til å hjelpe av legitime grunner.",
+      "critical_analysis": "Støtte i vanskelige situasjoner kan vise omsorg. Men enkeltstående fravær beviser ikke at et vennskap er uekte; kapasitet, kunnskap og omstendigheter spiller også inn.",
       "cultural_hypothesis": "Vi vurderer lojalitet gjennom handling under press.",
       "alternative": "Vurder vennens omsorg, handlinger og faktiske muligheter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nød",
+          "url": "https://naob.no/ordbok/N%C3%B8d",
+          "supports": "historical_context, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektede ordtak om at nød prøver vennskap; NAOB viser til Ennius (239–169 f.Kr.) via Cicero og Ibsens Peer Gynt (1874), s. 13. Ikke ordrett norsk hovedform eller sikkert opphav til denne. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13729,12 +13765,21 @@
       "category": "ordtak",
       "assessment": "misvisende",
       "meaning": "En persons omgangskrets antas å avsløre personens karakter.",
-      "critical_analysis": "Venner påvirker hverandre, men individets karakter kan ikke utledes sikkert fra hvem de omgås.",
+      "critical_analysis": "Sosiale nettverk kan påvirke mennesker, men omgangskretsen er ikke tilstrekkelig grunnlag for å bedømme et individs karakter eller ansvar.",
       "cultural_hypothesis": "Vi bruker sosial tilhørighet som signal om identitet.",
       "alternative": "Vurder personens egne valg og handlinger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Den katolske kirke – Norgesmesterskap i ydmykhet",
+          "url": "https://www.katolsk.no/tro/tema/sakramenter/norgesmesterskap-i-ydmykhet",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hovedform i et avsnitt om fortrolige venner og respekt. Dokumenterer bruk, ikke opprinnelse. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13757,12 +13802,21 @@
       "category": "livsvisdom",
       "assessment": "metaforisk",
       "meaning": "Vennskap kan gi tilhørighet og omsorg som familieforhold.",
-      "critical_analysis": "Vennskap og familie kan innebære ulike former for ansvar, historie og rettigheter.",
+      "critical_analysis": "Valgte nære relasjoner kan ha samme betydning som slektskap. Metaforen bør ikke gjøre alle vennskap til livslange forpliktelser eller nedvurdere andre relasjonsformer.",
       "cultural_hypothesis": "Vi framhever valgt tilhørighet som alternativ til slektskap.",
       "alternative": "Beskriv den konkrete omsorgen og tilhørigheten i relasjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utforsk Sinnet – Venner er familien du velger",
+          "url": "https://utforsksinnet.no/venner-er-familien-du-velger/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i overskrift og brødtekst; siden sist oppdatert 11. juni 2024. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13815,12 +13869,21 @@
       "category": "moral",
       "assessment": "kontekstavhengig",
       "meaning": "Tillit bør bygge på pålitelighet over tid.",
-      "critical_analysis": "Grunnleggende sosial tillit og tillit til særskilt ansvar kan ha ulike krav.",
+      "critical_analysis": "Tillit kan bygges gjennom pålitelig handling og åpenhet, men behøver ikke være en belønning for lydighet. Institusjonell tillit bør kunne etterprøves; i personlige relasjoner må også grenser respekteres.",
       "cultural_hypothesis": "Vi forstår tillit som noe som opparbeides.",
       "alternative": "Tilpass graden av tillit til erfaring, ansvar og risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – referat 1. juni 2026, sak 6",
+          "url": "https://stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2025-2026/refs-202526-06-01/?m=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i innlegg om offentlig tillit og antikorrupsjonsarbeid, konkretisert gjennom kontroll, åpenhet og konsekvenser. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13893,12 +13956,21 @@
       "category": "munnhell",
       "assessment": "misvisende",
       "meaning": "Tidligere utroskap framstilles som garanti for framtidig utroskap.",
-      "critical_analysis": "Tidligere atferd kan være relevant, men fastslår ikke all framtidig atferd.",
+      "critical_analysis": "Tidligere utroskap kan være relevant når man vurderer tillit, men er ikke en sikker prognose for framtidig atferd. Endring krever ansvar og handling; ingen er forpliktet til å gjenoppta et forhold.",
       "cultural_hypothesis": "Vi bruker kategoriske regler for å beskytte oss mot gjentatte tillitsbrudd.",
       "alternative": "Vurder ansvar, mønstre og konkrete tegn på endring uten å kreve forsoning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Klikk – Disse personlighetstrekkene går igjen hos dem som er utro (25. mars 2016)",
+          "url": "https://www.klikk.no/sexogsamliv/personlighet-utro-4585576",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett hovedform i mellomtittel og brødtekst, der intervjuede fagpersoner utfordrer den absolutte påstanden. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13907,12 +13979,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Sjalusi tolkes som bevis på romantisk hengivenhet.",
-      "critical_analysis": "Sjalusi kan ha flere årsaker og rettferdiggjør ikke kontroll eller grensebrudd.",
+      "critical_analysis": "Sjalusi kan oppstå i nære relasjoner, men er ikke bevis på kjærlighet. Kontrollerende handlinger, overvåking og krav om eierskap til en partner er ikke omsorg.",
       "cultural_hypothesis": "Vi kan forveksle emosjonell intensitet med omsorg.",
       "alternative": "Vurder kjærlighet gjennom respekt, omsorg og tillit.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – undervisningshefte, elevark Kjærlighet eller sjalusi?, s. 61–62",
+          "url": "https://www.regjeringen.no/globalassets/upload/kilde/ufd/bro/2004/0001/ddd/pdfv/245426-handbok_film.pdf#page=61",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett påstand i elevarkets første spørsmål, og eksplisitt avvist i lærerens veiledning på s. 62. Begge sidene kontrollert i PDF-tekst og sidebilder. Dokumenterer kritisk omtale, ikke tilslutning. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14152,14 +14233,23 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Uttrykke en følelse eller bearbeide noe som opptar en.",
-      "critical_analysis": "Følelser fungerer ikke nødvendigvis som et lager som tømmes ved utløp.",
+      "critical_analysis": "Følelser og tanker er ikke fremmedstoffer som må fjernes. Å uttrykke eller bearbeide dem kan være nyttig, men behov og måter å håndtere dem på varierer.",
       "cultural_hypothesis": "Vi bruker mekaniske bilder om følelsesmessig bearbeiding.",
       "alternative": "Undersøk hvilken form for uttrykk eller refleksjon som hjelper i situasjonen.",
       "variants": [
         "få det ut av systemet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Anette Marie Antonsen – 10 tips for å komme over eksen (9. august 2026)",
+          "url": "https://anettemarie.no/2026/08/09/10-tips-for-a-komme-over-eksen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Imperativform i punkt 7, om å skrive ned tanker uten å sende dem til en tidligere partner. Ikke dokumentasjon av rådenes generelle effekt. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
