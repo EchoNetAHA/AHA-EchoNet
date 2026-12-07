@@ -2311,16 +2311,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Nedsettende betegnelse for en person som gjerne bløffer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bl%C3%B8ffmaker",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -2806,16 +2816,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en person som lager støy eller bråk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/br%C3%A5keb%C3%B8tte",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -3891,16 +3911,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som ikke vil anstrenge seg eller arbeide.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/dovenpels",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -9059,16 +9089,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som fremstår sur og gretten, særlig brukt om menn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/grinebiter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -9133,16 +9173,26 @@
         "ordliste_2",
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Hovedsakelig litterær betegnelse for en grov og uhøflig person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/grobian",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -10741,16 +10791,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som lett og brått blir sint.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hissigpropp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -13218,16 +13278,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som handler uredelig eller nedrig; også brukt om forbrytere.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kjeltring",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15393,16 +15463,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en person som helst unngår anstrengelser.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lathans",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15418,16 +15498,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en som er lat.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/latsabb",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15966,16 +16056,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en skøyer eller luring.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lurifaks",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -16185,16 +16285,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som har for vane å lyve.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/l%C3%B8gnhals",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -16210,16 +16320,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En frekk og dårlig oppdratt gutt eller mann.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/l%C3%B8mmel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -22822,16 +22942,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ondsinnet person som gjør eller kan gjøre alvorlig nedrige handlinger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/skurk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -23135,16 +23265,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uredelig eller sjofel person; også godmodig om en frekk skøyer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/slyngel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -23800,16 +23940,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en som bruker lang tid eller somler.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/somlepave",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -24334,16 +24484,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en stri og egenrådig person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/stabeis",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -25193,16 +25353,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En person som furter eller virker gretten.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/surmule_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -25218,16 +25388,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Nedsettende, muntlig betegnelse for en person som er sur.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/surpomp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -25266,16 +25446,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en som stadig klager eller sutrer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sutrekopp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -27101,16 +27291,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterær betegnelse for en ubehøvlet eller frekk person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/t%C3%B8lper",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -29118,16 +29318,26 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse for en vrang og vanskelig person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vriompeis",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-07"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -31077,6 +31287,198 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Måten en søker tilslutning på, blant annet ved følelsesappell.",
           "example": "Debattanten kritiserte talen for demagogi fremfor saklig argumentasjon.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "grettenhet",
+      "title": "Grettenhet, furting og klaging",
+      "summary": "Grinebiter, surpomp og surmule overlapper i betydning. Sutrekopp fremhever gjentatt klaging.",
+      "anchor_id": "sp-00331",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00331",
+          "relation_to_anchor": "anker",
+          "nuance": "Den gretne holdningen.",
+          "example": "Grinebiteren ved nabobordet fant noe galt med hver eneste rett.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00934",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Muntlig og uttrykkelig nedsettende.",
+          "example": "Hun kalte seg selv en surpomp etter den mislykkede utflukten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00933",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Furting og synlig misnøye.",
+          "example": "Surmulen i hjørnet nektet å delta i leken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00936",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Gjentatt klaging fremfor bare dårlig humør.",
+          "example": "Han ble omtalt som en sutrekopp fordi han klaget over alle forslag.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "motstand_og_brak",
+      "title": "Bråsinne, egenrådighet og bråk",
+      "summary": "Hissigpropp gjelder hvor lett en blir sint. Stabeis og vriompeis gjelder vanskelig eller stridig opptreden, mens bråkebøtte fremhever støy og uro.",
+      "anchor_id": "sp-00395",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00395",
+          "relation_to_anchor": "anker",
+          "nuance": "Hvor raskt sinnet bryter ut.",
+          "example": "Hissigproppen ropte før han hadde hørt hele forklaringen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00906",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Motvilje mot å gi seg, ikke nødvendigvis sinne.",
+          "example": "Den gamle stabeisen ville ikke endre den opprinnelige planen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01082",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Umedgjørlighet i samhandling.",
+          "example": "Vriompeisen protesterte mot selv de enkleste kompromissene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00102",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uroen personen skaper, ikke nødvendigvis temperamentet.",
+          "example": "Den lille bråkebøtten trommet på alle grytene.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "uoppdragenhet",
+      "title": "Grovhet og uoppdragen opptreden",
+      "summary": "Grobian, tølper og lømmel ligger nær hverandre. Grobian og tølper har et litterært preg; lømmel brukes særlig om en frekk gutt eller mann.",
+      "anchor_id": "sp-00334",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00334",
+          "relation_to_anchor": "anker",
+          "nuance": "Grove manerer.",
+          "example": "Grobianen avbrøt gjesten midt i takketalen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01006",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Litterært skjellsord med betydning nær lømmel.",
+          "example": "Hun oppfattet hans overlegne opptreden som en tølpers oppførsel.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00599",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Frekkhet og mangel på oppdragelse.",
+          "example": "Lømmelen tok den siste stolen uten å spørre.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "latskap_og_somling",
+      "title": "Latskap og somling",
+      "summary": "Dovenpels, lathans og latsabb er i hovedsak synonyme personbetegnelser. Somlepave gjelder treghet; den som somler, er ikke nødvendigvis lat.",
+      "anchor_id": "sp-00569",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00569",
+          "relation_to_anchor": "anker",
+          "nuance": "Latskap; navnet Hans gir ordet en personifisert form.",
+          "example": "Lathansen ble liggende mens de andre ryddet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00142",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Samme kjernebetydning, annen billedlig ordform.",
+          "example": "Jeg var en dovenpels den sommeren, sa hun med et smil.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00570",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "En annen muntlig personbetegnelse for latskap.",
+          "example": "Han kalte broren en latsabb da oppvasken ble stående.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00887",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Tidsbruk snarere enn arbeidsvilje.",
+          "example": "Somlepaven rakk akkurat toget etter å ha lett lenge etter nøklene.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "svik_og_skoyerstreker",
+      "title": "Svik, løgn og skøyerstreker",
+      "summary": "Kjeltring, skurk og slyngel kan uttrykke moralsk fordømmelse. Løgnhals og bløffmaker fremhever bestemte former for bedrag. Lurifaks kan derimot være et godmodig ord om en skøyer; også slyngel har slik bruk.",
+      "anchor_id": "sp-00488",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00488",
+          "relation_to_anchor": "anker",
+          "nuance": "Moralsk kritikk av uredelig opptreden.",
+          "example": "Kjeltringen hadde solgt den samme varen til tre kjøpere.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00848",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Ondsinnethet og nedrige handlinger.",
+          "example": "Skurken i fortellingen forsøkte å forråde sin eneste venn.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00861",
+          "relation_to_anchor": "nærsynonym",
+          "nuance": "Kan variere fra sterk fordømmelse til godmodig erting.",
+          "example": "Din lille slyngel, lo hun da hun oppdaget spøken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00598",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Gjentatte usannheter.",
+          "example": "Løgnhalsen fortalte en ny versjon hver gang noen spurte.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00084",
+          "relation_to_anchor": "nyanse",
+          "nuance": "Bløff og falske inntrykk, ikke all slags uredelighet.",
+          "example": "Bløffmakeren påsto at han kunne løse oppgaven uten å lese den.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00589",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lur eller leken opptreden uten nødvendig moralsk fordømmelse.",
+          "example": "Den lille lurifaksen hadde gjemt alle bursdagskortene.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]

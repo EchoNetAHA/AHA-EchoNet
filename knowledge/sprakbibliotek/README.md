@@ -34,3 +34,6 @@ Fire nye grupper, 22 ord og 22 selvskrevne brukseksempler. Totalt 79 kildekontro
 
 ## V8 – filosofiens språk
 15 nye kildekontrollerte betydninger, 115 totalt. Fem nye redaksjonelle sammenligningsgrupper med 17 medlemskap og 17 egne brukseksempler; to tidligere kontrollerte ord inngår også i en ny gruppe. Totalt 22 grupper, 103 medlemskap og 83 egne eksempler. NAOB er betydningskilde; for projeksjon også verbartikkelen projisere. Enkelte oppføringer beskriver bare relevant fagbetydning, ikke alle ordbokbetydninger. Klassifisering og sammenligning er redaksjonell; etymologi er ikke utvidet. Alle 1170 ID-er og originalformer er bevart. V8 bygger på V7 (#1216). Full CI kreves før integrasjon.
+
+## V9 – menneskets karakter
+21 nye betydninger kontrollert mot direkte NAOB-artikler, 136 totalt. Fem grupper med 21 egne brukseksempler: grettenhet, motstand og bråk, uoppdragenhet, latskap og somling, svik og skøyerstreker. Totalt 27 grupper, 124 medlemskap og 104 egne eksempler. Surmule lenker til substantivartikkelen. Brukstoner og sammenligninger er redaksjonelle, ikke psykologiske diagnoser. Alle 1170 ID-er og originalformer og de tidligere 22 gruppene er bevart. Ingen nye etymologier. Ringrev er utsatt fordi direkte kilde ikke kunne åpnes. Bygger på #1217; full CI kreves før integrasjon.
