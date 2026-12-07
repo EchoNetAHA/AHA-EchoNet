@@ -73,3 +73,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## V19 – arkitektur og byggeskikk
 25 betydninger kontrollert mot 23 NAOB-artikler og 2 artikler i Bokmålsordboka (møne, vindski). Fem grupper, 25 egne eksempler og 18 etymologier. Totalt 375 registrerte kildekontrollerte betydninger, 80 grupper, 363 medlemskap, 343 egne eksempler og 140 etymologier. Sjalusi bruker artikkel sjalusi_2 om skjerming, ikke følelsen. Berm og ottoman utsettes; utfallsport beholdes i kandidatregisteret til historiske begreper. Alle 1170 ID-er, originalformer og 75 tidligere grupper bevart. Full CI og integrasjon gjenstår.
+
+## V20 – natur og landskap
+25 nye betydninger kontrollert mot 23 NAOB-artikler, Bokmålsordboka (bles) og SNL (fatamorgana). Fem grupper, 25 redaksjonelle eksempler og 17 etymologier. Totalt 400 registrerte kildekontrollerte betydninger, 85 grupper, 388 medlemskap, 368 egne eksempler og 157 etymologier. Ur, skar og springvann bruker presise homonymartikler; lummert dokumenteres under lummer og fata morgana under fatamorgana uten å endre registerets originalform. Alle 1170 ID-er og originalformer og 80 tidligere grupper bevart. Full CI og integrasjon gjenstår.
