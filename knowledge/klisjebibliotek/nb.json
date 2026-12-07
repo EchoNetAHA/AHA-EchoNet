@@ -2957,12 +2957,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Alder fremstilles som hinder for ny læring.",
-      "critical_analysis": "Alder utelukker ikke læring; forutsetningene varierer.",
+      "critical_analysis": "Alder kan påvirke læringsvilkår, men uttrykket gjør tidligere vaner til en antatt uforanderlig egenskap. Vurder støtte, motivasjon og konkrete læringsmuligheter fremfor å avskrive mennesker på grunn av alder.",
       "cultural_hypothesis": "Vi kan gjøre alder til en fast egenskapsforklaring.",
       "alternative": "Tilpass læringen til erfaring, behov og kapasitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "forskning.no – Gammel medisin gjorde nytt MS-triks (10. oktober 2013)",
+          "url": "https://www.forskning.no/sykdommer-medisin/gammel-medisin-gjorde-nytt-ms-triks/605551",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett i ingressen, som metafor for gjenbruk av en eldre medisin. Artikkelen dokumenterer språkbruk, ikke en regel om eldre menneskers læring. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15578,12 +15587,21 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Bruke feil som grunnlag for forbedring.",
-      "critical_analysis": "Feil skaper ikke automatisk læring.",
+      "critical_analysis": "Feil gir ikke automatisk innsikt. Læring krever at årsaker undersøkes, tilbakemeldinger forstås og praksis endres. Uttrykket kan også brukes til å bagatellisere skade dersom ansvar og reparasjon utelates.",
       "cultural_hypothesis": "Vi gir tilbakeslag mening gjennom forbedring.",
       "alternative": "Undersøk årsaken og prøv en ny handling.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lære (verb)",
+          "url": "https://naob.no/ordbok/l%C3%A6re_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett eksempel under betydning 3.1, fulgt av preposisjonsfrase. Ordbokseksempelet er ikke datert. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15651,12 +15669,21 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Livshendelser kan gi lærdom.",
-      "critical_analysis": "Ikke alle hendelser har et pedagogisk formål.",
+      "critical_analysis": "Livserfaring kan gi innsikt, men erfaring alene garanterer ikke at slutningene er riktige. Skolemetaforen kan tilsløre at noen erfaringer er skadelige og ikke har en nødvendig pedagogisk hensikt.",
       "cultural_hypothesis": "Vi tolker erfaring som undervisning.",
       "alternative": "Beskriv eventuell læring uten å tillegge hendelsen en hensikt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – liv",
+          "url": "https://naob.no/ordbok/liv",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Beslektet substantivfrase livets skole registrert med overført betydning. Hans E. Kinck, Doktor Gabriel Jahr (1902), s. 18, gir datert bruksbelegg for frasen, ikke for hele hoveduttrykket. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15665,12 +15692,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Kunnskap tilegnet gjennom studier.",
-      "critical_analysis": "Teori er ikke nødvendigvis mindre verdifull enn praksis.",
+      "critical_analysis": "Boklig lærdom er en legitim betegnelse, ikke nødvendigvis en klisjé. Når uttrykket brukes nedsettende i motsetning til praktisk erfaring, skapes et kunstig skille mellom kunnskapsformer som ofte utfyller hverandre.",
       "cultural_hypothesis": "Vi skiller skolekunnskap fra erfaring.",
       "alternative": "Vurder hvilken teori og praksis oppgaven krever.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – brevkurs",
+          "url": "https://naob.no/ordbok/brevkurs",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett substantivfrase hos Kim Småge, Koksbiter og trollsplint (1999), s. 141, i sammenheng med tilgang til studier gjennom kurs og lesesirkler. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15679,12 +15715,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Krevende erfaringer som uformell utdanning.",
-      "critical_analysis": "Motgang garanterer ikke innsikt.",
+      "critical_analysis": "Uttrykket kan anerkjenne krevende erfaring, men også romantisere fattigdom og motgang som nødvendig dannelse. Belastning kan gi læring, men også begrense mulighetene for læring.",
       "cultural_hypothesis": "Vi gir erfaring status gjennom vanskeligheter.",
       "alternative": "Beskriv ferdighetene erfaringen faktisk har utviklet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – liv",
+          "url": "https://naob.no/ordbok/liv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Ordrett frase hos Amalie Christie, Mennesket og musikken (1948), s. 171, om Brahms og trange oppvekstkår. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16135,14 +16180,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Utvikle ferdigheter under veiledning.",
-      "critical_analysis": "Tiden i lære garanterer ikke kompetanse uten passende praksis.",
+      "critical_analysis": "Å gå i lære er en konkret betegnelse for opplæring og kunnskapsoverføring, ikke nødvendigvis en tom klisjé. Metaforisk bruk bør ikke erstatte beskrivelse av hvem som veileder, hva som læres og hvilke muligheter eleven får.",
       "cultural_hypothesis": "Vi knytter mestring til faglig overføring.",
       "alternative": "Vurder veiledning, øving og faktisk fremgang.",
       "variants": [
         "gå i lære"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – joiker",
+          "url": "https://naob.no/ordbok/joiker",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Infinitivfrasen gå i lære hos er dokumentert hos Ella Marie Hætta Isaksen og Randi Helene Svendsen, Derfor må du vite at jeg er same (2021), s. 74. Grammatisk variant uten infinitivsmerket å. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16151,14 +16205,23 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Bruke dyktige utøvere som modeller.",
-      "critical_analysis": "En god utøver er ikke alltid en god lærer.",
+      "critical_analysis": "Suksess kan gi nyttige eksempler, men det er viktig å undersøke om metodene faktisk bidro til resultatet, hvilke ressurser som var tilgjengelige og om erfaringene kan overføres. Studer også mindre vellykkede forsøk for å motvirke overlevelsesskjevhet.",
       "cultural_hypothesis": "Vi forbinder prestisje med pedagogisk autoritet.",
       "alternative": "Vurder fagkunnskap og formidlingsevne hver for seg.",
       "variants": [
         "lære av de beste"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norges idrettsforbund – Idrettsgallaseminar: Lære av de beste (10. januar 2026)",
+          "url": "https://www.idrettsforbundet.no/Kalender/idrettsgallaseminar---lare-av-de-beste/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Infinitivfrasen uten å i seminartittel og programtekst. Dokumenterer institusjonell språkbruk og arrangementets tema, ikke at metoden virker i alle sammenhenger. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20480,14 +20543,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Følge tradisjonelle arbeidsmåter eller normer.",
-      "critical_analysis": "Alder på en metode avgjør ikke kvalitet; nyere og eldre metoder kan ha ulike styrker.",
+      "critical_analysis": "Uttrykket kan beskrive en tradisjon, men alder eller tilhørighet sier lite om kvaliteten på en praksis. Det kan brukes både til å gi autoritet til det etablerte og til å avvise det uten å vurdere konkrete argumenter.",
       "cultural_hypothesis": "Vi knytter praksis til historiske generasjoner.",
       "alternative": "Vurder den konkrete metodens egnethet.",
       "variants": [
         "være av den gamle skolen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skole",
+          "url": "https://naob.no/ordbok/skole_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Fast uttrykk av den gamle skole/skolen. Bøyd form hos Line Baugstø, Skulle du komme tilbake (2000); eldre skole-form hos Rudolf Muus (1918). Grammatiske varianter, ikke belegg for første forekomst. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20562,14 +20634,23 @@
       "category": "historie",
       "assessment": "kontekstavhengig",
       "meaning": "Bruke tidligere hendelser som grunnlag for nye vurderinger.",
-      "critical_analysis": "Historiske paralleller kan være misvisende hvis vilkårene er forskjellige.",
+      "critical_analysis": "Historiske paralleller kan belyse nåtiden, men krever sammenligning av kontekst, kilder og årsaksforhold. En historisk analogi er ikke i seg selv bevis for at en bestemt handling vil få samme konsekvens i dag.",
       "cultural_hypothesis": "Vi søker handlingsveiledning i fortiden.",
       "alternative": "Sammenlign mekanismer, kontekst og relevante forskjeller.",
       "variants": [
         "lære av historien"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lære (verb)",
+          "url": "https://naob.no/ordbok/l%C3%A6re_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-07",
+          "evidence_note": "Infinitiv uten å registrert som eksempel under betydning 3.1. Grammatisk variant; eksempelet er ikke datert. Relevant tekstpassasje kontrollert på åpnet kildeside. Ikke belegg for første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
