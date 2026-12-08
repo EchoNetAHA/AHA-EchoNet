@@ -387,7 +387,24 @@
       "alternative": "Angi hvilke forhold som avhenger av perspektiv.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – relativ II",
+          "url": "https://ordbokene.no/bm,nn/relativ",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka gir uttrykket alt er relativt som eksempel på adjektivets betydning knyttet til sammenligningsgrunnlag. Dette belegger språkbruk, ikke en universell filosofisk tese."
+        },
+        {
+          "title": "Store norske leksikon – relativ (22.02.2025)",
+          "url": "https://snl.no/relativ",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkelen skiller relativ fra absolutt i fagspråket og nevner hoveduttrykket ordrett som allmennspråklig eksempel. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -401,7 +418,16 @@
       "alternative": "Livet rommer endring, valg og tilfeldighet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Akademika – Helge Svare: Livet er en reise",
+          "url": "https://www.akademika.no/en/humaniora/filosofi/livet-er-en-reise/9788253023724",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hovedtittel på en fagbok om metaforer i filosofi, vitenskap og dagligliv (ISBN 9788253023724). Bokhandelens presentasjon og bibliografiske opplysninger er kontrollert, ikke selve boka. Belegger tittelbruk, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -953,7 +979,24 @@
       "alternative": "Et tap kan skape rom for nye valg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk bilsport – Petter Solberg avslutter VM-karrieren (10.04.2019)",
+          "url": "https://bilsport.no/petter-solberg-avslutter-vm-karrieren/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Petter Solberg om avslutning av VM-karrieren og planer om videre deltakelse i enkelte arrangementer. Konkret overgangskontekst, ikke ordtakets opphav."
+        },
+        {
+          "title": "Playground Music Norway – Norsk band med radiotekke: Frimann Frelst",
+          "url": "https://www.mynewsdesk.com/no/playground-music-norway/pressreleases/norsk-band-med-radiotekke-frimann-frelst-872377",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Pressemeldingen omtaler en variant uten aksent og komma som en mulig forslitt klisjé i presentasjonen av vokalistens erfaringer. Dokumenterer både bruk og metakommentar i markedsføring; ikke uavhengig dokumentasjon av livsutfall."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3084,7 +3127,24 @@
       "alternative": "Beskriv konkret atferd og dokumenter forskjeller.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bioingeniøren – Ungdommen nå til dags!",
+          "url": "https://www.bioingenioren.no/meninger/ungdommen-na-til-dags/111975",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift og brødtekst. Redaksjonsteksten problematiserer generaliserende klager over unge og framhever endrede samfunnsforhold. Historisk påstand om antikke filosofer ikke kontrollert."
+        },
+        {
+          "title": "NLA Høgskolen – NLA Lunsjprat: Ungdommen nå til dags (2026)",
+          "url": "https://www.nla.no/forskning-og-utvikling/publikasjoner/nla-lunsjprat-ungdommen-na-til-dags",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i episodetittel; presentasjonen knytter uttrykket til spørsmål om ungdomskultur, identitet og generasjonsforskjeller. Presentasjonssiden, ikke lydopptaket, er kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4829,7 +4889,16 @@
       "alternative": "Skill legitim verdiuenighet fra påstander som kan undersøkes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Innst. 248 S (2012–2013), punkt 7.1.1.3 Enige om å være uenige",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2012-2013/inns-201213-248/7/1/1/3/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet kortform uten Vi får være i kapitteloverskriften. Avsnittet framstiller uenighet som en naturlig del av demokratiet og beskriver spenninger mellom individuelle valg og andre samfunnsverdier. Ikke ordrett belegg for hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
