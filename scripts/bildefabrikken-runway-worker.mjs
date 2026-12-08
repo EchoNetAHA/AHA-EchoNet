@@ -1,6 +1,7 @@
 // Runway adapter for the provider-neutral worker. No new paid submission on error.
 import { createOriginalArchive, checkPng, MAX_IMAGE_BYTES } from './bildefabrikken-archive.mjs';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { supportsSize } from './bildefabrikken-formats.mjs';
 const MODELS=new Set(['gpt_image_2_6_flare','gpt_image_2_6_sunburst']);
 export function createRunwayWorkerAdapter({client,model,archiveDir,allowedOutputHosts,fetchImpl=globalThis.fetch,pollMs=5000,maxPollMs=600000,downloadTimeoutMs=60000}={}){
   if(client?.provider!=='runway'||typeof client.submit!=='function'||typeof client.status!=='function'||
@@ -11,7 +12,7 @@ export function createRunwayWorkerAdapter({client,model,archiveDir,allowedOutput
     throw new Error('Invalid Runway worker configuration');
   const hosts=new Set(allowedOutputHosts.map(h=>h.toLowerCase()));
   const archive=createOriginalArchive(archiveDir);
-  async function download(raw){
+  async function download(raw,size){
     const url=new URL(raw);
     if(url.protocol!=='https:'||url.username||url.password||url.port||!hosts.has(url.hostname))
       throw new Error('Unapproved Runway output host');
@@ -30,17 +31,18 @@ export function createRunwayWorkerAdapter({client,model,archiveDir,allowedOutput
         if(total>MAX_IMAGE_BYTES){await reader.cancel();throw new Error('Asset too large');}
         chunks.push(Buffer.from(value));
       }
-      return checkPng(Buffer.concat(chunks));
+      return checkPng(Buffer.concat(chunks),size);
     }finally{reader.releaseLock();}
   }
-  async function recover(taskId){
+  async function recover(taskId,expectedSize){
     const deadline=Date.now()+maxPollMs;
     // First status read after at least five seconds; no repeated POST.
     while(Date.now()+pollMs<=deadline){
       await sleep(pollMs);
       const status=await client.status(taskId);
       if(status.status==='SUCCEEDED'){
-        return {provider:'runway',model,providerRequestId:status.providerTaskId,bytes:await download(status.outputUrl)};
+        if(status.model!==model||!supportsSize('runway',status.requestedSize)||(expectedSize!==undefined&&expectedSize!==status.requestedSize))throw new Error('Runway receipt format mismatch');
+        return {provider:'runway',model,providerRequestId:status.providerTaskId,size:status.requestedSize,bytes:await download(status.outputUrl,status.requestedSize)};
       }
       if(!['PENDING','THROTTLED','RUNNING'].includes(status.status))throw new Error('Runway terminal failure; reconcile');
     }
@@ -50,7 +52,7 @@ export function createRunwayWorkerAdapter({client,model,archiveDir,allowedOutput
     live:true,provider:'runway',
     async generate(request,{taskId}){
       await client.submit(request,{taskId,model});
-      return recover(taskId);
+      return recover(taskId,request.body.size);
     },
     store:archive.store,
     // Read-only provider recovery, not a new order. Operator must reconcile queue.
