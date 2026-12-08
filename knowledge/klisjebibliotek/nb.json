@@ -20490,14 +20490,23 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Jorden fremheves som felles livsgrunnlag.",
-      "critical_analysis": "Utsagnet begrunner ikke alene en bestemt politikk.",
+      "critical_analysis": "Utsagnet viser til et felles, begrenset livsgrunnlag. Det kan begrunne oppmerksomhet om ressursbruk, men gir ikke alene svar på hvilke tiltak som virker, hvordan kostnader fordeles eller hvilke interesser som bør prioriteres. En kommersiell bruk av utsagnet dokumenterer ikke produktets samlede miljøvirkning.",
       "cultural_hypothesis": "Vi uttrykker felles avhengighet gjennom knapphet.",
       "alternative": "Angi grenser, tiltak og fordelingsvirkninger.",
       "variants": [
         "Vi har bare en planet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Foamit Group – Foamit gruppen",
+          "url": "https://foamitgroup.no/foamit-gruppen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i norsk presentasjon av konsernsjefens uttalelse om resirkulert glass. Dokumenterer bedriftens publiserte norske språkbruk, ikke eventuell originalordlyd på annet språk eller produktets miljøeffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20845,12 +20854,29 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Biologiske ressurser fremstilles som verdifulle.",
-      "critical_analysis": "Økonomisk verdi viser ikke alene økologisk forsvarlighet.",
+      "critical_analysis": "Gullmetaforen gjør naturressurser attraktive ved å knytte dem til rikdom og økonomisk potensial. At en ressurs kan omsettes eller gi inntekter, avgjør ikke hvor mye som bør tas ut eller hvilke verdier som går tapt. Betydningen varierer med ressursen: skog og vannkraft er ulike eksempler.",
       "cultural_hypothesis": "Vi beskriver fornybare ressurser som rikdom.",
       "alternative": "Vurder verdiskaping, regenerering og miljøvirkning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norges Skogeierforbund – Først ut med tømmerfrakt på nullutslippsskip (19.02.2025)",
+          "url": "https://www.skog.no/nyheter/forst-ut-med-tommerfrakt-pa-nullutslippsskip",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i ingressen, som omtaler tømmer. Dokumenterer næringens språkbruk og planlagt transport, ikke realiserte utslippsreduksjoner."
+        },
+        {
+          "title": "Fjord Norway – Det grønne gullet fra Norges katedraler",
+          "url": "https://www.fjordnorway.com/no/reiseinspirasjon/det-gronne-gullet-fra-norges-katedraler",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i artikkeltittel, her om vannkraft og industrihistorie. Dokumenterer en annen referent for samme metafor, ikke opphav eller samlet miljøvurdering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20859,14 +20885,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ta i bruk naturressurser.",
-      "critical_analysis": "Uttak kan overstige gjenvekst.",
+      "critical_analysis": "Høsting kan være en presis beskrivelse av sanking eller bruk av fornybare ressurser. Overført til all ressursutvinning kan ordet gi inntrykk av at naturen automatisk fornyer det som tas ut. Vurder art, uttak, regenerering og økologiske konsekvenser. Skill også småskala sanking fra industriell utvinning.",
       "cultural_hypothesis": "Vi bruker jordbruk som ressursbilde.",
       "alternative": "Undersøk uttak, regenerering og konsekvenser.",
       "variants": [
         "høste av naturen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Statsministerens tale ved åpningen av Svanøya naturreservat",
+          "url": "https://www.regjeringen.no/no/aktuelt/statsministerens-tale-ved-apningen-av-svanoya-naturreservat/id3050867/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i talen om fortsatt sopp- og bærplukking og jakt i forbindelse med vern. Dokumenterer politisk språkbruk om avgrensede aktiviteter, ikke en generell tillatelse til høsting."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20957,12 +20992,21 @@
       "category": "politikk",
       "assessment": "metaforisk",
       "meaning": "Miljøvern fremstilles som beskyttelse av jorden.",
-      "critical_analysis": "Uttrykket angir ikke effektive tiltak.",
+      "critical_analysis": "Redningsmetaforen kan uttrykke alvor og mobilisere til handling, men planeten som fysisk objekt er ikke det samme som artene, økosystemene og samfunnene som trues. Konkretiser hva som skal beskyttes, hvilke skader som må begrenses og hvilke tiltak som faktisk bidrar.",
       "cultural_hypothesis": "Vi mobiliserer gjennom et redningsprosjekt.",
       "alternative": "Definer livsgrunnlag, problemer og beskyttelsesmål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Minsak.no – sak 2079, kommentar 08.03.2020",
+          "url": "https://minsak.no/sak/2079",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i en datert brukerkommentar til et innbyggerforslag om klima- og økologisk krise i Kristiansand. Dokumenterer individuell mobiliserende språkbruk; ikke kommunens eller departementets standpunkt, og ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21013,12 +21057,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Klimavirkninger krysser politiske grenser.",
-      "critical_analysis": "Felles påvirkning betyr ikke likt ansvar eller lik sårbarhet.",
+      "critical_analysis": "Metaforen fremhever at klimaprosesser og mange av konsekvensene krysser landegrenser. Den kan begrunne samarbeid, men geografisk sammenheng innebærer ikke at utslippsansvar, sårbarhet og handlingsrom er likt fordelt. Skill mellom globale årsaksmekanismer og lokale virkninger.",
       "cultural_hypothesis": "Vi fremhever global avhengighet.",
       "alternative": "Skill felles mekanismer fra lokale virkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Innlandet – Spiller brettspill for å unngå samfunnskollaps (20.08.2025)",
+          "url": "https://www.inn.no/om-universitetet/handelshogskolen-innlandet-fakultet-for-okonomi-samfunnsfag/aktuelt-fra-hhs/test-spill-forskningsprosjekt-incredilab/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i redaksjonell mellomtittel om grenseoverskridende beredskapssamarbeid mellom Sverige og Norge. Ikke direkte forskersitat eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21093,12 +21146,29 @@
       "category": "filosofi",
       "assessment": "kontekstavhengig",
       "meaning": "Ubegrenset fysisk ressursvekst kritiseres.",
-      "critical_analysis": "Økonomisk verdi og fysisk materialbruk er ulike størrelser.",
+      "critical_analysis": "En endelig fysisk ressursbase setter grenser for ubegrenset materiell gjennomstrømning. Økonomisk verdiskaping, BNP, velferd og fysisk ressursbruk er likevel forskjellige størrelser. Hvorvidt økonomisk vekst kan frikobles tilstrekkelig fra miljøbelastning, er et empirisk og politisk spørsmål. Presiser hvilken form for vekst som menes.",
       "cultural_hypothesis": "Vi knytter økonomi til materielle grenser.",
       "alternative": "Skill verdiskaping fra fysisk gjennomstrømning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Litteraturhuset i Trondheim – Marie Storli: Økonomiens grenser",
+          "url": "https://litteraturhusetitrondheim.no/studio/marie-storli-okonomiens-grenser/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet spørsmålsform om uendelig økonomisk vekst på en begrenset planet i arrangementsomtalen. Dokumenterer problemstillingen, ikke en ordrett forekomst eller avgjørelse av fagdebatten."
+        },
+        {
+          "title": "Cultura Bank – Et viktig etisk manifest for en bedre verden",
+          "url": "https://www.cultura.no/tema-pengevirke/et-viktig-etisk-manifest-for-en-bedre-verden/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet påstandsform om at uendelig vekst ikke er mulig på en endelig klode, i en bokanmeldelse. Dokumenterer vekstkritisk språkbruk; henvisningen til Limits to Growth fra 1972 er ikke kontrollert i originalboken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21107,14 +21177,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Naturvirkninger gis økonomisk verdi.",
-      "critical_analysis": "Pengeverdier fanger ikke nødvendigvis alle økologiske og kulturelle verdier.",
+      "critical_analysis": "Økonomisk verdsetting kan synliggjøre tap som ellers ikke kommer inn i beslutningsgrunnlaget. Men en beregnet pris er et avgrenset mål, ikke nødvendigvis naturens fulle verdi. Uerstattelige arter, økologiske terskler, kulturell betydning og fordelingsvirkninger kan kreve andre kriterier eller vern uavhengig av pris.",
       "cultural_hypothesis": "Vi gjør ulike hensyn sammenlignbare.",
       "alternative": "Bruk økonomiske og ikke-økonomiske kriterier.",
       "variants": [
         "sette en pris på naturen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Setter verdi på økologi",
+          "url": "https://www.forskning.no/ny-forskningsformidling-forurensning/setter-verdi-pa-okologi/299180",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i gjengitt uttalelse fra Drew Harvell om korallrevenes økosystemtjenester i Indonesia. Dokumenterer fagformidling og argument for verdsetting, ikke en beregnet fullstendig verdi."
+        },
+        {
+          "title": "Regjeringen – Norge i hardt vær, punkt 9.2.2.3",
+          "url": "https://www.regjeringen.no/no/dokumenter/norge-i-hardt-var/id3166099/?ch=5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i drøftingen av eksternaliteter og naturavgift. Dokumenterer utredningens økonomiske argument og foreslåtte virkemiddel, ikke vedtatt avgift eller bevis for at alle naturverdier kan prissettes."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21123,12 +21210,29 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Naturgoder fremstilles som uten kostnad.",
-      "critical_analysis": "Fravær av pris betyr ikke fravær av knapphet eller skade.",
+      "critical_analysis": "Gratis tilgang kan være et viktig gode ved allemannsretten. Fravær av deltakeravgift er likevel ikke det samme som fravær av ressursknapphet, vedlikeholdsbehov eller økologisk skade. Skill mellom retten til å oppholde seg i naturen og kostnaden ved å forbruke eller forringe naturressurser.",
       "cultural_hypothesis": "Vi overser verdier utenfor markedet.",
       "alternative": "Skill pris, økologisk verdi og alternativkostnad.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Naturvernforbundet – På tur med Naturvernforbundet (14.10.2025)",
+          "url": "https://naturvernforbundet.no/pa-tur-med-naturvernforbundet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk som innledning til omtale av tilgjengelige naturopplevelser. Dokumenterer språkbruk om gratis tilgang, ikke påstand om kostnadsfri naturforringelse."
+        },
+        {
+          "title": "Regjeringen – Velkommen statsborger i Norge, kapittel 6",
+          "url": "https://www.regjeringen.no/no/dokumenter/velkommen-statsborger-i-norge-ny-gavebok-til-utdeling-pa-statsborgerseremonier/id3089381/?ch=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering om ideen om gratis og tilgjengelig norsk natur i historisk framstilling av allemannsretten og press på friluftsområder. Ikke ordrett hoveduttrykk eller fullstendig juridisk redegjørelse."
+        }
+      ],
       "status": "utkast"
     },
     {
