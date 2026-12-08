@@ -234,12 +234,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "En praksis er gammel og etablert.",
-      "critical_analysis": "Historisk varighet begrunner ikke at praksisen bør fortsette.",
+      "critical_analysis": "Historisk kontinuitet kan forklare en praksis, men viser ikke alene at den er god eller nødvendig. Ordet alltid kan skjule tidligere variasjon og gjøre endring til et avvik. Undersøk både den faktiske historien og praksisens nåværende konsekvenser.",
       "cultural_hypothesis": "Vi bruker tradisjon som legitimering.",
       "alternative": "Praksisen har en historie; vurder om den fortsatt fungerer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Herman Willis, Slik har det alltid vært (16.01.1998)",
+          "url": "https://www.dagbladet.no/kultur/slik-har-det-alltid-vaert/65434506",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift og gjentatt uttrykk i brødtekst, der forfatteren eksplisitt problematiserer historisk kontinuitet som maktspråk og viser til kvinnekamp. Dokumenterer kritisk bruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17747,12 +17756,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "En praksis begrunnes med tidligere bruk.",
-      "critical_analysis": "Historisk kontinuitet kan være relevant, men erstatter ikke vurdering av nåværende behov.",
+      "critical_analysis": "Erfaring og kontinuitet kan ha verdi, men etablert praksis er ikke tilstrekkelig begrunnelse for å videreføre den. Undersøk hvilke behov praksisen dekker, om vilkårene har endret seg og om alternativer er bedre. Endring er heller ikke automatisk en forbedring.",
       "cultural_hypothesis": "Vi kan gjøre vane til autoritet.",
       "alternative": "Undersøk hvorfor praksisen oppstod og om den fortsatt virker.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Norsk psykologforening – Kallevik og Mathisen, Jakten på personligheten (2009), 46(10), 970–973",
+          "url": "https://www.psykologtidsskriftet.no/artikkel/2009as10ae-Jakten-pa-personligheten",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i intervju med Paul Costa, som drøfter lederes holdninger og behovet for fleksibilitet. Dokumenterer kritisk språkbruk i norsk intervju, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21892,12 +21910,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Noe tilhører en avsluttet fortid.",
-      "critical_analysis": "En institusjon eller vane kan etterlate spor selv om den ikke lenger eksisterer.",
+      "critical_analysis": "Uttrykket kan være treffende om en avsluttet virksomhet eller praksis, men det betyr ikke at virkningene, minnene eller institusjonelle sporene er borte. Skill mellom opphør og faktisk forsvinning.",
       "cultural_hypothesis": "Vi gjør avsluttet historie til fortelling.",
       "alternative": "Angi hva som er opphørt og hvilke virkninger som består.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – blott",
+          "url": "https://naob.no/ordbok/blott",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk med eldre skrivemåte hos Henrik Ibsen, Kærlighedens komedie (1873), s. 95, og Arbeiderbladet 1929/255/1/2–4; moderne form i VG 27.03.2000 og Erika Fatland, Sjøfareren (2024), s. 17. Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21906,12 +21933,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Innlede en fortelling om fortiden.",
-      "critical_analysis": "En fortellende åpning etablerer ikke at hendelsene er dokumenterte.",
+      "critical_analysis": "Fortellingsformelen skaper en avstand til nåtiden og inviterer leseren inn i en fortelling. Den er ikke i seg selv en klisjé i negativ forstand. I historisk framstilling må en likevel skille fortellerkonvensjon fra daterte og etterprøvbare hendelser.",
       "cultural_hypothesis": "Vi rammer inn fortiden gjennom fortellingens konvensjoner.",
       "alternative": "Skill fiksjon, muntlig tradisjon og dokumentert historie.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – være",
+          "url": "https://naob.no/ordbok/v%C3%A6rt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk hos Regine Normann, Nye eventyr (1926), s. 48, og Jon Michelet, Gullgutten (2014), s. 290. Eldre form hos Henrik Ibsen, Hærmændene på Helgeland (1873), s. 97. Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21920,12 +21956,21 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "En tidligere tid omtales uten nærmere avgrensning.",
-      "critical_analysis": "Ulike historiske perioder hadde ulike vilkår; et uklart før skjuler variasjon.",
+      "critical_analysis": "Uttrykket viser til en ubestemt fortid og fungerer godt i dagligtale. Ved historiske sammenligninger kan det skjule store forskjeller mellom steder, grupper og tidsperioder. Angi når og hvor det aktuelle forholdet gjaldt.",
       "cultural_hypothesis": "Vi samler fortiden i en felles forestillingsverden.",
       "alternative": "Angi periode, sted og hvem beskrivelsen gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – før i verden",
+          "url": "https://ordbokene.no/bm/f%C3%B8r%20i%20verden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett fast uttrykk definert som et tidligere tidspunkt, i gamle dager eller før i tiden. Ingen datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21934,12 +21979,29 @@
       "category": "munnhell",
       "assessment": "upresist",
       "meaning": "En tidligere tidsalder omtales generelt.",
-      "critical_analysis": "Uttrykket er brukbart i fortellinger, men for upresist for historiske sammenligninger.",
+      "critical_analysis": "Formuleringen kan være naturlig i minner og fortellinger, men er for vid til å dokumentere at samfunnet var bedre eller dårligere. Det som var vanlig i én periode eller gruppe, kan ha vært ukjent i en annen.",
       "cultural_hypothesis": "Vi gir fortiden en egen kategori.",
       "alternative": "Presiser hvilken tid og praksis som menes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – før i verden",
+          "url": "https://ordbokene.no/bm/f%C3%B8r%20i%20verden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk som synonym i definisjonen av før i verden. Ordboksbelegg, ikke historisk opphav."
+        },
+        {
+          "title": "NAOB – gammel",
+          "url": "https://naob.no/ordbok/gammel",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett fast uttrykk i uttrykksfortegnelsen og henvisning til oppslaget dag. Ikke et datert sitat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21948,12 +22010,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Uttrykke begeistring eller lengsel etter en tidligere periode.",
-      "critical_analysis": "Personlige gode minner viser ikke at perioden var bedre for alle.",
+      "critical_analysis": "Nostalgisk begeistring kan uttrykke verdifulle personlige minner. Den dokumenterer ikke at en periode var bedre for alle. Skill den enkeltes erfaring fra historiske sammenligninger av levekår og muligheter.",
       "cultural_hypothesis": "Vi bruker erindring til å bekrefte identitet og tilhørighet.",
       "alternative": "Skill egen erfaring fra en generell historisk vurdering.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – tid, betydning 4",
+          "url": "https://ordbokene.no/bm/tid",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykksformen det var tider det! uten komma registrert som eksempel under betydningen tidsalder eller epoke. Tegnsettingsvariant, ikke datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21962,14 +22033,23 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Gjenoppleve minner fra tidligere tid.",
-      "critical_analysis": "Erindring er selektiv og kan påvirkes av senere erfaringer.",
+      "critical_analysis": "Erindring kan bevare erfaringer og fellesskap, men minner er selektive og kan endres over tid. Ved historisk rekonstruksjon bør de sammenholdes med samtidige kilder og andre personers erfaringer, uten å avskrive minnets egenverdi.",
       "cultural_hypothesis": "Vi bruker minner til å opprettholde sosial tilhørighet.",
       "alternative": "Skill minnets betydning fra etterprøvbare historiske detaljer.",
       "variants": [
         "mimre om gamle dager"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norea – Mediehøgskolen Gimlekollen 30 år",
+          "url": "https://norea.no/podcast/article/74376",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i personlig jubileumsberetning om møte med tidligere ansatte, studenter og venner. Dokumenterer nostalgisk språkbruk, ikke opphav eller uavhengig kontroll av alle historiske opplysninger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21994,14 +22074,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Noe eller noen oppfattes som foreldet.",
-      "critical_analysis": "Menneskers verdi har ingen utløpsdato; metoder kan vurderes etter funksjon og relevans.",
+      "critical_analysis": "Holdbarhetsmetaforen kan være presis om varer og foreldede metoder, men kan bli nedvurderende når den brukes om mennesker. Personers verdi og kompetanse har ingen generell utløpsdato. Vurder konkrete ferdigheter eller løsninger fremfor alder alene.",
       "cultural_hypothesis": "Vi overfører holdbarhetsmerking til sosiale og faglige vurderinger.",
       "alternative": "Angi hvilke konkrete egenskaper som ikke lenger dekker behovet.",
       "variants": [
         "ha gått ut på dato"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – dato, uttrykket gå ut på dato",
+          "url": "https://naob.no/ordbok/dato",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyde former i overført betydning om person og begreper i Dagbladet 09.05.1997, s. 4, og 20.10.1999, s. 21; også Helene Uri, Hvem sa hva? (2018), s. 275. Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22051,7 +22140,7 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "En idé eller person framstilles som tidligere enn den senere utviklingen.",
-      "critical_analysis": "Senere anerkjennelse beviser ikke at alle tidligere ideer var riktige eller nyskapende.",
+      "critical_analysis": "Uttrykket vurderer tidligere ideer i lys av senere utvikling. Det kan synliggjøre nyskaping, men senere anerkjennelse beviser ikke at alle ideene var riktige eller at samtidens innvendinger var grunnløse. Angi hva som konkret var nytt og hvordan det senere ble tatt i bruk.",
       "cultural_hypothesis": "Vi vurderer fortiden gjennom senere utvikling.",
       "alternative": "Sammenlign ideen med samtidige alternativer og senere dokumentert betydning.",
       "variants": [
@@ -22059,7 +22148,24 @@
         "forut for sin tid"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – forut",
+          "url": "https://naob.no/ordbok/forut",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne som fast uttrykk, med definisjon om å være mer utviklet eller ha friere syn enn samtiden."
+        },
+        {
+          "title": "NAOB – airconditioning",
+          "url": "https://naob.no/ordbok/airconditioning",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd uttrykksform om en leilighet med klimaanlegg i Bergens Tidende 21.09.1954, s. 4. Originalavisen ikke kontrollert; ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22068,7 +22174,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En persons ideer eller praksis forstås i lys av samtidens vilkår.",
-      "critical_analysis": "Historisk kontekst forklarer ikke alt og opphever ikke muligheten for kritikk.",
+      "critical_analysis": "Historisk kontekst kan forklare hvordan holdninger formes, men fritar ikke automatisk mennesker for ansvar. Samtidige motstemmer kan vise at andre valg var mulige. Uttrykket kan også være en påminnelse om at våre egne forestillinger er historisk betingede.",
       "cultural_hypothesis": "Vi knytter identitet til historiske omgivelser.",
       "alternative": "Undersøk samtidens normer, alternativer og individuelt handlingsrom.",
       "variants": [
@@ -22076,7 +22182,24 @@
         "et barn av sin tid"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – barn",
+          "url": "https://naob.no/ordbok/barn",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk med bøyd form hos Jostein Gaarder, Sofies verden (1991), LBK, som også problematiserer nåtidens selvfølgeligheter. Eldre ortografisk variant hos Eilert Sundt gjengitt fra 1992-utgaven. Originalutgavene ikke kontrollert."
+        },
+        {
+          "title": "Bokmålsordboka – tid",
+          "url": "https://ordbokene.no/bm/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk barn av sin tid definert som person formet av tiden vedkommende lever i. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22230,14 +22353,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Markere avslutningen på en periode.",
-      "critical_analysis": "En periode kan slutte gradvis og etterlate videreførte praksiser.",
+      "critical_analysis": "Tegnsettingsmetaforen gjør en overgang til et tydelig sluttpunkt. For avgrensede hendelser kan det være presist, men samfunnsperioder kan slutte gradvis og etterlate videreførte praksiser. Skill mellom formell avslutning og langsiktig endring.",
       "cultural_hypothesis": "Vi fremstiller historisk tid som en skrevet fortelling.",
       "alternative": "Angi hva som opphører og hva som fortsetter.",
       "variants": [
         "sette punktum for en epoke"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kongelig Norsk Seilforening – Jan jakter en sterk junioravslutning (desember 2026)",
+          "url": "https://www.kns.no/jan-jakter-en-sterk-junioravslutning-foler-jeg-har-mer-a-gi/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd uttrykksform med én i stedet for en i journalistens innledning om overgang fra junior- til seniorklasse. Dokumenterer redaksjonell metaforisk bruk, ikke direkte intervjuobjektsitat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22246,12 +22378,21 @@
       "category": "historie",
       "assessment": "kontekstavhengig",
       "meaning": "En hendelse markerer en vesentlig historisk overgang.",
-      "critical_analysis": "Historiske prosesser er ofte gradvise og påvirker grupper ulikt.",
+      "critical_analysis": "Et tidsskille er et nyttig historisk begrep når det avgrenses til en konkret endring. Det blir upresist dersom alle samfunnsforhold fremstilles som om de endres samtidig. Presiser hva som endret seg, for hvem, og over hvilket tidsrom.",
       "cultural_hypothesis": "Vi organiserer historien gjennom tydelige perioder.",
       "alternative": "Begrunn periodiseringen og beskriv kontinuitet så vel som brudd.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – tidsskille",
+          "url": "https://naob.no/ordbok/tidsskille",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppslagsord med historisk bruk hos S.C. Hammer, Wilhelm II (1919), s. 82, Liv Balstad, Nord for det øde hav (1955), s. 282, og ordrett uttrykk hos Karsten Alnæs, Historien om Europa 2 (2004), s. 87. Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22342,12 +22483,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "En ung person vurderes å ha stort framtidig potensial.",
-      "critical_analysis": "Alder er ikke tilstrekkelig grunnlag for å forutsi prestasjon; også eldre kan utvikle seg.",
+      "critical_analysis": "Uttrykket kan være en positiv anerkjennelse av en ung persons potensial. Men alder alene sier ikke hvem som vil utvikle seg eller lykkes, og kan gjøre eldre menneskers potensial mindre synlig. Angi de konkrete ferdighetene og mulighetene som ligger til grunn.",
       "cultural_hypothesis": "Vi knytter håp og utvikling til ungdom.",
       "alternative": "Vurder demonstrerte ferdigheter og relevante utviklingsmuligheter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – ung, betydning 1",
+          "url": "https://naob.no/ordbok/ung",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk som ordbokseksempel under aldersbetydningen. Ingen datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22402,14 +22552,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Den senere delen av livet sammenlignes med høsten.",
-      "critical_analysis": "Årstidsbildet kan snevre inn forestillingen om eldre menneskers muligheter.",
+      "critical_analysis": "Årstidsmetaforen kan gi mening til aldring og livserfaring, men en fast syklus fra blomstring til tilbakegang kan begrense forestillingen om hva eldre mennesker kan gjøre. Livsløp varierer, og alder alene avgjør ikke menneskelig verdi eller muligheter.",
       "cultural_hypothesis": "Vi framstiller livsløpet som naturens årssyklus.",
       "alternative": "Beskriv individuelle muligheter, behov og livsvilkår.",
       "variants": [
         "I livets høst"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – høst, betydning 3.2",
+          "url": "https://naob.no/ordbok/h%C3%B8st",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i J.S. Welhaven, Samlede Digterverker III, s. 51, med forklaring om alderdom. Originalutgaven og publiseringsåret for sitatet ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
