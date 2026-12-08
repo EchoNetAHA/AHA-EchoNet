@@ -6912,12 +6912,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Brukeren skal få en sentral rolle i beslutninger.",
-      "critical_analysis": "Valgmuligheter i et grensesnitt er ikke nødvendigvis reell kontroll.",
+      "critical_analysis": "Metaforen kan uttrykke et reelt mål om selvbestemmelse, men også fungere som en reklamepåstand. Å velge mellom forhåndsdefinerte alternativer er ikke det samme som å kunne endre vilkårene, avslå databehandling eller overprøve en beslutning.",
       "cultural_hypothesis": "Vi framstiller medvirkning som styring.",
       "alternative": "Beskriv hvilke valg og beslutninger brukeren faktisk kontrollerer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ny Teknikk – Lenovo avduker banebrytende personlig AI-superagent (13.01.2026)",
+          "url": "https://www.nyteknikk.no/Forsiden/Lenovo-avduker-banebrytende-personlig-AI-superagent-nye-adaptive-konsepter-og-neste-generasjons-innovasjoner-innen-enheter-for-mobil-gaming-sluttbrukere-og-bedrifter-pa-CES-2026",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i avsnittet om Lenovo Qira, en produktpresentasjon. Dokumenterer markedsføringspreget språkbruk, ikke at brukeren faktisk har full kontroll eller uttrykkets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11553,14 +11562,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Redusere tempoet eller stanse en prosess.",
-      "critical_analysis": "Forsinkelse kan være nødvendig kontroll, ikke bare motstand mot fremgang.",
+      "critical_analysis": "Metaforen gjør endring til en bevegelse med fart og retning. Den kan framstille den som vil stoppe som en hindring, men kan også legitimere nødvendig forsiktighet. Det avgjørende er hvilke konsekvenser en utsettelse eller videreføring har, og hvem som kan avgjøre dette.",
       "cultural_hypothesis": "Vi beskriver prosesser som kjøretøy i bevegelse.",
       "alternative": "Angi hva som bør stanses og hvilke vilkår som må avklares.",
       "variants": [
         "trekke i bremsen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – brems (betydning 1.1)",
+          "url": "https://naob.no/ordbok/brems_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Overført bruk dokumentert med Aftenposten 29.06.1995, s. 31, om Finansdepartementet. Ordrett uttrykkskjerne; originalavisen ikke kontrollert. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Regjeringen – Endrer skolehverdagen for de yngste (16.03.2026)",
+          "url": "https://www.regjeringen.no/no/aktuelt/endrer-skolehverdagen-for-de-yngste/id3152323/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i sitat fra kunnskapsministeren om redusert skjermbruk for de yngste skolebarna. Dokumenterer politisk språkbruk, ikke effekten av tiltaket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17504,7 +17530,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha en avgrenset funksjon i en større organisasjon.",
-      "critical_analysis": "Rollen kan være viktig og romme selvstendige vurderinger, selv om oppgaven er avgrenset.",
+      "critical_analysis": "Uttrykket kan synliggjøre gjensidig avhengighet og verdien av arbeid som ofte overses. Men når mennesker forstås som utskiftbare deler, kan deres dømmekraft, rettigheter og mulighet til å påvirke organiseringen forsvinne fra beskrivelsen. Avgrenset rolle betyr ikke nødvendigvis avgrenset menneskeverd eller ansvar.",
       "cultural_hypothesis": "Vi ser organisasjoner som mekaniske systemer.",
       "alternative": "Beskriv personens bidrag, ansvar og mulighet til å påvirke.",
       "variants": [
@@ -17512,7 +17538,24 @@
         "et tannhjul i maskineriet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – maskineri (betydning 2)",
+          "url": "https://naob.no/ordbok/maskineri",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Overført betydning om samvirkende deler av en virksomhet. H. Wiers-Jenssen, Krøniker fra den gamle By (1916), s. 8, bruker en beslektet hjulmetafor om tjenestepiker; ikke ordrett hoveduttrykk. Originalutgaven ikke kontrollert."
+        },
+        {
+          "title": "Fagforbundet – Helsing frå leiar (23.03.2020)",
+          "url": "https://www.fagforbundet.no/a/345152/helsing-fra-leiar/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet nynorsk formulering med tannhjul i det store maskineriet om samfunnskritiske yrkesgrupper under pandemien. Positiv anerkjennelse av bidrag; ikke ordrett bokmålsform eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19623,12 +19666,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Et avslag begrunnes med et datasystem.",
-      "critical_analysis": "Systemresultatet fritar ikke ansvarlige fra å forklare og vurdere saken.",
+      "critical_analysis": "Formuleringen tillegger teknologien en beslutningsmyndighet den ikke selv kan stå til ansvar for. Et automatisert avslag kan følge legitime regler, men organisasjonen må fortsatt kunne forklare grunnlaget og sørge for at feil kan korrigeres. Skill mellom en teknisk begrensning, en regel og et menneskelig valg.",
       "cultural_hypothesis": "Vi flytter ansvar til tekniske systemer.",
       "alternative": "Angi regelen, beslutningseieren og mulighet for retting.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tendens – KI: Slik blir fremtidens arbeidsmarked (31.10.2023)",
+          "url": "https://tendens.no/ki-slik-blir-fremtidens-arbeidsmarked/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i intervju med Jacob Rubæk Holm om forklaringer på automatiserte avslag ved banklån. Dokumenterer kritisk omtale, ikke historisk opphav eller et generelt rettslig krav."
+        }
+      ],
       "status": "utkast"
     },
     {
