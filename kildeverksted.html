@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/aha-kildeverksted.css">
   <script defer src="js/ahaGlobalNav.js"></script>
   <script defer src="js/ahaKildeverksted.js"></script>
+  <script defer src="js/ahaKildeverkstedRoomPreview.js"></script>
 </head>
 <body>
   <div id="aha-global-nav"></div>
@@ -106,6 +107,26 @@
         </details>
       </div>
     </section>
+    <details class="kw-panel kw-scope" id="kw-room-preview">
+      <summary>Sjekk sitteplasser · lokal prøve</summary>
+      <p>Bruk notatet til behovet og artikkelen til kapasiteten. Sitatene må være hele avsnitt og gjelde samme rom, arrangement og dato.</p>
+      <p>Les begge kildetekstene før du bekrefter dem. En rettelse eller et forbehold kan endre svaret. Ingenting sendes ut av nettleseren.</p>
+      <div class="kw-grid">
+        <label>Forbehold i notatet
+          <select id="kw-room-note-review">
+            <option value="">Ikke vurdert</option><option value="no_effect">Lest: ingen forbehold endrer tallet</option><option value="qualifies">Forbehold eller rettelse</option><option value="unclear">Uklart</option>
+          </select>
+        </label>
+        <label>Forbehold i artikkelen
+          <select id="kw-room-article-review">
+            <option value="">Ikke vurdert</option><option value="no_effect">Lest: ingen forbehold endrer tallet</option><option value="qualifies">Forbehold eller rettelse</option><option value="unclear">Uklart</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" id="kw-room-check">Sjekk sitteplasser</button>
+      <p id="kw-room-result" role="status" aria-live="polite"></p>
+      <ul id="kw-room-evidence" class="kw-context" aria-label="Kilder til romsjekken" hidden></ul>
+    </details>
     <section class="kw-panel" aria-labelledby="kw-save-heading">
       <h2 id="kw-save-heading">3. Ta vare på arbeidet</h2>
       <p class="kw-save-hint">Utkastet inneholder kildeutdragene. Alle som har tilgang til denne nettleserprofilen, kan åpne det.</p>
