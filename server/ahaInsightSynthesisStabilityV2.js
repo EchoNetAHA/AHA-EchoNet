@@ -142,6 +142,8 @@ function explicitCalendarYears(text) {
 const annualInt = String.raw`(?:[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+|0|[1-9]\d*)`;
 const annualYear = String.raw`(?:19|20)\d{2}`;
 const annualRange = new RegExp(String.raw`\bfra\s+(${annualInt})\s+kWh\s+i\s+(${annualYear})\s+til\s+(${annualInt})\s+kWh\s+i\s+(${annualYear})\b`, "giu");
+const datedValueFirst = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${annualInt})\s+kWh\s+i\s+(${annualYear})\b`, "giu");
+const datedYearFirst = new RegExp(String.raw`\bi\s+(${annualYear})\s+(?:var\s+(?:tallet|det|strømforbruket|forbruket|gjennomsnittet)|lå\s+(?:det|strømforbruket|forbruket|gjennomsnittet)\s+på)\s+(${annualInt})\s+kWh\b`, "giu");
 const annualSourceValue = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${annualInt})\s+(?:kWh\s+(?:i|for)|for)\s+(${annualYear})\b`, "giu");
 const annualChange = new RegExp(String.raw`(?<![\p{L}\p{N}])(fall|nedgang|økning|oppgang|endring)\s+på\s+(${annualInt}(?:[,.]\d+)?)\s+kWh\b`, "giu");
 const household = /\bper\s+husholdning\b/iu;
@@ -150,11 +152,31 @@ const annualNumber = value => Number(value.replace(/[ \u00a0\u202f]/gu, "").repl
 function pairedAnnualErrors(insight, supportQuotes) {
   if (!household.test(insight)) return [];
   const ranges = Array.from(insight.matchAll(annualRange));
-  if (!ranges.length) return [];
-  if (ranges.length !== 1) return ["paired_annual_range_unclear"];
-  const [, fromLiteral, fromYear, toLiteral, toYear] = ranges[0];
-  const fromValue = annualNumber(fromLiteral);
-  const toValue = annualNumber(toLiteral);
+  if (ranges.length > 1) return ["paired_annual_range_unclear"];
+  let fromYear, toYear, fromValue, toValue;
+  if (ranges.length) {
+    const [, fromLiteral, start, toLiteral, end] = ranges[0];
+    [fromYear, toYear] = [start, end];
+    [fromValue, toValue] = [annualNumber(fromLiteral), annualNumber(toLiteral)];
+  } else {
+    // Independent year-value phrases may be presented latest year first.
+    // Match grammatically adjacent pairs; never zip two bags of tokens.
+    const pairs = new Map();
+    for (const [year, literal] of [
+      ...Array.from(insight.matchAll(datedValueFirst), ([, value, year]) => [year, value]),
+      ...Array.from(insight.matchAll(datedYearFirst), ([, year, value]) => [year, value])
+    ]) {
+      const values = pairs.get(year) || new Set();
+      values.add(annualNumber(literal));
+      pairs.set(year, values);
+    }
+    if ([...pairs.values()].some(values => values.size !== 1)) return ["paired_annual_range_unclear"];
+    if (pairs.size < 2) return [];
+    if (pairs.size > 2) return ["paired_annual_range_unclear"];
+    [fromYear, toYear] = [...pairs.keys()].sort();
+    [fromValue] = pairs.get(fromYear);
+    [toValue] = pairs.get(toYear);
+  }
   if (!Number.isSafeInteger(fromValue) || !Number.isSafeInteger(toValue) || fromYear >= toYear) {
     return ["paired_annual_range_unclear"];
   }
@@ -177,7 +199,7 @@ function pairedAnnualErrors(insight, supportQuotes) {
     return ["paired_annual_values_not_supported"];
   }
   const delta = toValue - fromValue;
-  const before = insight.slice(0, ranges[0].index).trimEnd();
+  const before = ranges.length ? insight.slice(0, ranges[0].index).trimEnd() : "";
   if ((/(?<![\p{L}\p{N}])(?:falt|sank|gikk ned)$/iu.test(before) && delta >= 0)
       || (/(?<![\p{L}\p{N}])(?:steg|økte|gikk opp)$/iu.test(before) && delta <= 0)) {
     return ["paired_annual_change_incorrect"];

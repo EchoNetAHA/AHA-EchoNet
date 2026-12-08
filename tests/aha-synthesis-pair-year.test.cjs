@@ -129,3 +129,28 @@ for (const [label, insight, change, show] of annualCases) {
     if (!show) assert.ok(response.validation_errors.some(code => code.includes("paired_annual_")));
   });
 }
+
+const formulations = [
+  ["value before year", "Strømforbruket per husholdning var 15 660 kWh i 2024 og 15 277 kWh i 2025, et fall på 383 kWh."],
+  ["year before value", "I 2024 var strømforbruket 15 660 kWh per husholdning, mens i 2025 var det 15 277 kWh. Det er en nedgang på 383 kWh."],
+  ["latest year first", "I 2025 var tallet 15 277 kWh per husholdning. I 2024 var det 15 660 kWh. Det er et fall på 383 kWh."],
+  ["mixed order", "Gjennomsnittet per husholdning var 15 660 kWh i 2024. I 2025 lå det på 15 277 kWh, en nedgang på 383 kWh."]
+];
+for (const [name, claim] of formulations) {
+  for (const [verdict, insight] of [
+    ["correct", claim],
+    ["values switched", claim.replace("15 660","SWAP").replace("15 277","15 660").replace("SWAP","15 277")],
+    ["wrong difference", claim.replace("383", "38,3")]
+  ]) {
+    test("annual phrasing: " + name + " / " + verdict, async () => {
+      const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+      const [, , [noteText, articleText], , original] = longSourceScopeCases
+        .find(([id]) => id === "strøm: samme serie gir nedgang");
+      const evidence = [original.evidence[0], { quote: articleText.split("\n\n")[1], role: "supports" }];
+      const { response } = await simulate(articleText, "Strøm i boliger og fritidsboliger: " + insight, evidence, null, noteText);
+      const show = verdict === "correct";
+      assert.equal(Boolean(response.synthesis.candidates.length), show, JSON.stringify(response.validation_errors));
+      if (!show) assert.ok(response.validation_errors.some(code => code.includes("paired_annual_")));
+    });
+  }
+}
