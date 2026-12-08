@@ -137,12 +137,67 @@ function explicitCalendarYears(text) {
   return new Set(Array.from(String(text || "").matchAll(calendarPhrase), match => match[1]));
 }
 
+// Bounded Norwegian prose check, not a general table parser. This does
+// not replace the reviewed-annual comparison or the Statbank adapter.
+const annualInt = String.raw`(?:[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+|0|[1-9]\d*)`;
+const annualYear = String.raw`(?:19|20)\d{2}`;
+const annualRange = new RegExp(String.raw`\bfra\s+(${annualInt})\s+kWh\s+i\s+(${annualYear})\s+til\s+(${annualInt})\s+kWh\s+i\s+(${annualYear})\b`, "giu");
+const annualSourceValue = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${annualInt})\s+(?:kWh\s+(?:i|for)|for)\s+(${annualYear})\b`, "giu");
+const annualChange = new RegExp(String.raw`(?<![\p{L}\p{N}])(fall|nedgang|økning|oppgang|endring)\s+på\s+(${annualInt}(?:[,.]\d+)?)\s+kWh\b`, "giu");
+const household = /\bper\s+husholdning\b/iu;
+const annualNumber = value => Number(value.replace(/[ \u00a0\u202f]/gu, "").replace(",", "."));
+
+function pairedAnnualErrors(insight, supportQuotes) {
+  if (!household.test(insight)) return [];
+  const ranges = Array.from(insight.matchAll(annualRange));
+  if (!ranges.length) return [];
+  if (ranges.length !== 1) return ["paired_annual_range_unclear"];
+  const [, fromLiteral, fromYear, toLiteral, toYear] = ranges[0];
+  const fromValue = annualNumber(fromLiteral);
+  const toValue = annualNumber(toLiteral);
+  if (!Number.isSafeInteger(fromValue) || !Number.isSafeInteger(toValue) || fromYear >= toYear) {
+    return ["paired_annual_range_unclear"];
+  }
+  const rows = supportQuotes.flatMap(quote => quote.split(/\r?\n\s*\r?\n/u)).flatMap(paragraph => {
+    if (!household.test(paragraph) || !/\bkWh\b/iu.test(paragraph)
+        || /\b(?:per\s+(?:person|innbygger)|omtrent|rundt|cirka|anslagsvis)\b/iu.test(paragraph)) return [];
+    return paragraph.split(/\r?\n|(?<=[.!?])\s+/u).flatMap(row => {
+      const from = new Set(), to = new Set();
+      for (const [, literal, year] of row.matchAll(annualSourceValue)) {
+        if (year === fromYear) from.add(annualNumber(literal));
+        if (year === toYear) to.add(annualNumber(literal));
+      }
+      return from.size && to.size ? [{from, to}] : [];
+    });
+  });
+  // A quote listing unrelated numbers, or conflicting values for the same
+  // year in a row, must not certify the pair.
+  if (!rows.length || rows.some(({from, to}) =>
+    from.size !== 1 || to.size !== 1 || !from.has(fromValue) || !to.has(toValue))) {
+    return ["paired_annual_values_not_supported"];
+  }
+  const delta = toValue - fromValue;
+  const before = insight.slice(0, ranges[0].index).trimEnd();
+  if ((/(?<![\p{L}\p{N}])(?:falt|sank|gikk ned)$/iu.test(before) && delta >= 0)
+      || (/(?<![\p{L}\p{N}])(?:steg|økte|gikk opp)$/iu.test(before) && delta <= 0)) {
+    return ["paired_annual_change_incorrect"];
+  }
+  const invalidChange = Array.from(insight.matchAll(annualChange)).some(([, kind, amount]) => {
+    const direction = kind.toLowerCase();
+    return annualNumber(amount) !== Math.abs(delta)
+      || (/^(?:fall|nedgang)$/u.test(direction) && delta >= 0)
+      || (/^(?:økning|oppgang)$/u.test(direction) && delta <= 0);
+  });
+  return invalidChange ? ["paired_annual_change_incorrect"] : [];
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
   const evidenceSources = synthesis.candidates.map((candidate, index) => {
     const sourcesWithSupport = new Set();
     const citedYears = new Set();
+    const supportQuotes = [];
     const claim = new Set(evidenceAnchorTokens(candidate.insight));
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
@@ -154,6 +209,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       const [source] = matches;
       if (item.role === "supports" && evidenceAnchorTokens(item.quote).some(word => claim.has(word))) {
         sourcesWithSupport.add(source);
+        supportQuotes.push(item.quote);
         for (const year of explicitCalendarYears(item.quote)) citedYears.add(year);
       }
       return source;
@@ -164,6 +220,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const year of explicitCalendarYears(candidate.insight)) {
       if (!citedYears.has(year)) errors.push(`candidate:${index}:paired_year_not_cited:${year}`);
     }
+    for (const code of pairedAnnualErrors(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
     return sources;
   });
   return { errors, evidenceSources };
@@ -248,6 +305,9 @@ function retryInstruction(validationErrors = []) {
     `Validation failures: ${errors.join(" | ") || "unspecified_validation_failure"}`,
     "Preserve central source/canonical terms, include evidence for every major side of the synthesis, default pattern/tension/generalization to not_causal, and preserve any explicit causal limitation using the source's operative wording."
   ];
+  if (errors.some(value => value.includes(":paired_annual_"))) {
+    instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same household series, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+  }
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
   }

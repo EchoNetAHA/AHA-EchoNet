@@ -99,3 +99,33 @@ test("existing SSB comparison recovers once the article quote includes both cale
   assert.deepEqual(response.evidence_sources, [["note", "article"]]);
   assert.equal(response.synthesis.candidates[0].insight, insight);
 });
+
+const consumption = "Sammenlign strøm i boliger og fritidsboliger per husholdning: fra 15 660 kWh i 2024 til 15 277 kWh i 2025, et fall på 383 kWh.";
+const annualCases = [
+  ["right pair and difference", consumption, null, true],
+  ["right pair without a difference", consumption.replace(", et fall på 383 kWh", ""), null, true],
+  ["nonbreaking spaces preserve the same numbers", consumption.replaceAll(/(?<=\d) (?=\d)/gu, "\u202f"), null, true],
+  ["the same years and values in the wrong order", consumption.replace("15 660 kWh i 2024 til 15 277", "15 277 kWh i 2024 til 15 660"), null, false],
+  ["a third supported value attached to the wrong year", consumption.replace("15 660 kWh i 2024", "15 716 kWh i 2024"), null, false],
+  ["correct values with a decimal shift in the difference", consumption.replace("383", "38,3"), null, false],
+  ["correct values with the opposite direction", consumption.replace("fall","økning"), null, false],
+  ["opposite direction stated before the numbers", consumption.replace(": fra", " steg fra").replace(", et fall på 383 kWh", ""), null, false],
+  ["numbers from a per-person quote do not verify a household claim", consumption, s => s.replaceAll("per husholdning", "per person"), false],
+  ["two different rows in two paragraphs do not verify one comparison", consumption,
+    () => "Strøm per husholdning (kWh): 15 660 for 2024.\n\nStrøm per husholdning (kWh) i en annen serie: 15 277 for 2025.", false],
+  ["two rows within one paragraph do not verify one comparison", consumption,
+    () => "Strøm per husholdning (kWh): 15 660 for 2024. Strøm per husholdning (kWh) i en annen serie: 15 277 for 2025.", false]
+];
+for (const [label, insight, change, show] of annualCases) {
+  test("annual value: " + label, async () => {
+    const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+    const [, , [noteText, articleText], , original] = longSourceScopeCases
+      .find(([id]) => id === "strøm: samme serie gir nedgang");
+    const row = articleText.split("\n\n")[1];
+    const changed = change ? change(row) : row;
+    const evidence = [original.evidence[0], { quote: changed, role: "supports" }];
+    const { response } = await simulate(articleText.replace(row, changed), insight, evidence, null, noteText);
+    assert.equal(Boolean(response.synthesis.candidates.length), show, JSON.stringify(response.validation_errors));
+    if (!show) assert.ok(response.validation_errors.some(code => code.includes("paired_annual_")));
+  });
+}
