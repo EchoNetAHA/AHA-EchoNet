@@ -193,3 +193,40 @@ for (const [label, insight, alternative, show] of coverageCases) {
     if (!show) assert.ok(response.validation_errors.some(code => code.includes("paired_annual_coverage")));
   });
 }
+
+const personRow = "Strøm per person med fritidsboliger (kWh): 7 285 for 2024 og 7 135 for 2025.";
+const residentRow = personRow.replace("per person", "per innbygger");
+const personRange = "Strøm per person med fritidsboliger falt fra 7 285 kWh i 2024 til 7 135 kWh i 2025, en nedgang på 150 kWh.";
+const nonAnnual = "Strøm i boliger: tallene 15 660 og 15 277 kWh gjelder per husholdning.";
+const denominatorCases = [
+  ["a real household statement", nonAnnual, null, true],
+  ["a real person series", personRange, personRow, true],
+  ["a real resident series", personRange.replace("per person", "per innbygger"), residentRow, true],
+  ["conversion warning may name both units",
+    "Strøm i boliger: Man kan ikke lese 15 277 kWh per husholdning som 15 277 kWh per person.", null, true],
+  ["SSB benchmark mistake without both years in the numeric sentence", null, null, false],
+  ["changes only the household label to person",
+    nonAnnual.replace("per husholdning", "per person"), null, false],
+  ["changes only the household label to resident",
+    nonAnnual.replace("per husholdning", "per innbygger"), null, false],
+  ["reuses a correct person series under a household label",
+    personRange.replace("per person", "per husholdning"), personRow, false],
+  ["the right person denominator does not license the wrong numbers",
+    personRange.replace("7 285", "15 660").replace("7 135", "15 277").replace("150", "383"), personRow, false],
+  ["sources never specify the denominator",
+    nonAnnual.replace("per husholdning", "per person"), unknown, false]
+];
+for (const [label, claim, alternative, show] of denominatorCases) {
+  test("annual denominator: " + label, async () => {
+    const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+    const [, , [noteText, articleText], originalClaim, original] = longSourceScopeCases
+      .find(([id]) => id === "strøm: husholdning blir person");
+    const row = articleText.split("\n\n")[1];
+    const selected = alternative ?? row;
+    const evidence = [original.evidence[0], { quote: selected, role: "supports" }];
+    const { response } = await simulate(articleText.replace(row, selected), claim ?? originalClaim,
+      claim === null ? original.evidence : evidence, null, noteText);
+    assert.equal(Boolean(response.synthesis.candidates.length), show, JSON.stringify(response.validation_errors));
+    if (!show) assert.ok(response.validation_errors.some(code => /paired_annual_(?:denominator|values)/u.test(code)));
+  });
+}

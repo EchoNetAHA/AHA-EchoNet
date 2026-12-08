@@ -146,7 +146,9 @@ const datedValueFirst = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${an
 const datedYearFirst = new RegExp(String.raw`\bi\s+(${annualYear})\s+(?:var\s+(?:tallet|det|strømforbruket|forbruket|gjennomsnittet)|lå\s+(?:det|strømforbruket|forbruket|gjennomsnittet)\s+på)\s+(${annualInt})\s+kWh\b`, "giu");
 const annualSourceValue = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${annualInt})\s+(?:kWh\s+(?:i|for)|for)\s+(${annualYear})\b`, "giu");
 const annualChange = new RegExp(String.raw`(?<![\p{L}\p{N}])(fall|nedgang|økning|oppgang|endring)\s+på\s+(${annualInt}(?:[,.]\d+)?)\s+kWh\b`, "giu");
-const household = /\bper\s+husholdning\b/iu;
+function energyDenominators(text) {
+  return new Set(Array.from(text.matchAll(/\bper\s+(husholdning|person|innbygger)\b/giu), ([, base]) => base.toLowerCase()));
+}
 const annualNumber = value => Number(value.replace(/[ \u00a0\u202f]/gu, "").replace(",", "."));
 
 // Only explicit scope words are recognized. Mixed signals in the same cited
@@ -158,7 +160,17 @@ function holidayHomeCoverage(text) {
 }
 
 function pairedAnnualErrors(insight, supportQuotes) {
-  if (!household.test(insight)) return [];
+  const claimedDenominators = energyDenominators(insight);
+  // A comparison warning can name both units without claiming that a
+  // single series has both. This check applies to one explicit denominator.
+  if (claimedDenominators.size !== 1 || !/\d\s*kWh\b/iu.test(insight)) return [];
+  const [denominator] = claimedDenominators;
+  const paragraphs = supportQuotes.flatMap(quote => quote.split(/\r?\n\s*\r?\n/u));
+  const matchingParagraphs = paragraphs.filter(paragraph => {
+    const witnessed = energyDenominators(paragraph);
+    return /\bkWh\b/iu.test(paragraph) && witnessed.size === 1 && witnessed.has(denominator);
+  });
+  if (!matchingParagraphs.length) return ["paired_annual_denominator_not_supported"];
   const ranges = Array.from(insight.matchAll(annualRange));
   if (ranges.length > 1) return ["paired_annual_range_unclear"];
   let fromYear, toYear, fromValue, toValue;
@@ -196,9 +208,8 @@ function pairedAnnualErrors(insight, supportQuotes) {
     : insight;
   const scope = holidayHomeCoverage(scopeText);
   if (scope === "mixed") return ["paired_annual_coverage_unclear"];
-  const rows = supportQuotes.flatMap(quote => quote.split(/\r?\n\s*\r?\n/u)).flatMap(paragraph => {
-    if (!household.test(paragraph) || !/\bkWh\b/iu.test(paragraph)
-        || /\b(?:per\s+(?:person|innbygger)|omtrent|rundt|cirka|anslagsvis)\b/iu.test(paragraph)) return [];
+  const rows = matchingParagraphs.flatMap(paragraph => {
+    if (/\b(?:omtrent|rundt|cirka|anslagsvis)\b/iu.test(paragraph)) return [];
     return paragraph.split(/\r?\n|(?<=[.!?])\s+/u).flatMap(row => {
       const from = new Set(), to = new Set();
       for (const [, literal, year] of row.matchAll(annualSourceValue)) {
@@ -347,11 +358,14 @@ function retryInstruction(validationErrors = []) {
     `Validation failures: ${errors.join(" | ") || "unspecified_validation_failure"}`,
     "Preserve central source/canonical terms, include evidence for every major side of the synthesis, default pattern/tension/generalization to not_causal, and preserve any explicit causal limitation using the source's operative wording."
   ];
+  if (errors.some(value => value.includes(":paired_annual_denominator"))) {
+    instructions.push("Keep the denominator from the supporting quote: kWh per household, per person, and per resident cannot be relabeled. If the denominator is not supported, narrow the claim or return no candidate.");
+  }
   if (errors.some(value => value.includes(":paired_annual_coverage"))) {
     instructions.push("Do not compare a year that includes holiday homes with a year that excludes them. Find one source series with the same coverage for both years, or return no candidate.");
   }
   if (errors.some(value => value.includes(":paired_annual_"))) {
-    instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same household series, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+    instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same series with the same denominator, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
   }
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
