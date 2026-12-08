@@ -9862,7 +9862,24 @@
       "alternative": "Tilpass deltakelse til situasjonen og gi barn reell mulighet til å bli hørt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skolelederforbundet – Barns rett til å bli hørt (30.06.2020)",
+          "url": "https://www.skolelederforbundet.no/skolelederen/barns-rett-til-a-bli-hort/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i innledningen som kritisk omtale av tidligere holdninger til barn. Artikkelen knytter endringen til barns rett til medvirkning; ikke en kontroll av gjeldende lovtekst i 2026."
+        },
+        {
+          "title": "Forskning.no – Tale er sølv, taushet er … (25.12.2009)",
+          "url": "https://www.forskning.no/sprak-kjonn-og-samfunn/tale-er-solv-taushet-er/879464",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet kortform uten men i gjengitt forskeruttalelse om taushet og makt. Norsk journalistisk gjengivelse, ikke kontroll av originalspråklig uttalelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10924,7 +10941,24 @@
       "alternative": "Vurder både kritikkens grunnlag og egen praksis.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bibelselskapet – Johannes 8,7, Bokmål 1978/85",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/JHN/JHN.8",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet lengre norsk bibelform med av dere og på henne i fortellingen om kvinnen anklaget for ekteskapsbrudd. Dokumenterer tekstlig bakgrunn i denne oversettelsen, ikke første norske forekomst."
+        },
+        {
+          "title": "iTro – Quiz: Bibel eller babbel? (26.09.2026)",
+          "url": "https://www.itro.no/kultur/quiz/ordtak-fra-bibelen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i spørsmål 4. Quizens fasit knytter uttrykket til Bibelen; dokumenterer moderne kortform, ikke ordrett samsvar med alle bibeloversettelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12258,7 +12292,16 @@
         "flyttet målstengene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Diskusjon.no – Woke i moderne underholdningsindustri, side 397",
+          "url": "https://www.diskusjon.no/topic/1926830-woke-i-moderne-underholdningsindustri/page/397/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i et foruminnlegg av brukeren Gargantua 06.10.2024, om å endre kriteriene underveis i en diskusjon. Dokumenterer individuell språkbruk; ikke en uavhengig vurdering av debattdeltakerne."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -14050,7 +14093,16 @@
       "alternative": "Beskriv hva som skapte opplevelsen av kontakt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NRK – Dette er årets BlimE-artister (2026)",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18841895/dette-er-arets-blime-artister?lang=no&publisherId=89389",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket inngår med anførselstegn rundt klikk i gjengitt uttalelse om umiddelbar kontakt mellom to artister i studio. Pressemelding, ikke uavhengig vurdering av relasjonen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19589,7 +19641,16 @@
         "leve i en boble"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forsvarets forum – Ambassadør til fienden",
+          "url": "https://www.forsvaretsforum.no/russland-utenriks/ambassador-til-fienden/456387",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett infinitivsfrase i bildetekst med gjengitt uttalelse fra Robert Kvile om å bo i Moskva. Bøyd variant i intervjuets brødtekst. Dokumenterer en metafor for en avskjermet tilværelse, ikke en generell vurdering av alle innbyggere."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22051,7 +22112,16 @@
       "alternative": "Angi hva som fortsatt kan forebygges eller begrenses.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Sony Music Norway – Oliver Mathisen slipper For seint å snu (2024)",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18156158/oliver-mathisen-slipper-for-seint-a-snu?lang=no&publisherId=8931514",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i artistens gjengitte forklaring av låtens tema om anger, samt i pressemeldingens avslutning. Låttittelen er en kortform. Dokumenterer markedsføringsspråk og gjengitt uttalelse, ikke at alle valg er irreversible."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22567,7 +22637,24 @@
       "alternative": "Velg neste gjennomførbare steg og behold nødvendig oversikt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Den katolske kirke – Én dag av gangen!",
+          "url": "https://www.katolsk.no/tro/kkk/year",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykk med aksent på én står som overskrift til en leseplan fordelt over 52 uker. Beslektet om gangen-form i avslutningen."
+        },
+        {
+          "title": "ABC Nyheter – Céline Dion om sykdommen: Jeg tar én dag av gangen (24.04.2024)",
+          "url": "https://www.abcnyheter.no/nyheter/celine-dion-om-sykdommen-jeg-tar-en-dag-av-gangen/283064",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Aksentvariant i overskrift og norsk gjengivelse av uttalelse om mestring av sykdom. Originalintervjuet i Vogue ikke kontrollert separat; ingen påstand om behandlingseffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -23095,7 +23182,16 @@
       "alternative": "Undersøk utviklingen over tid og mulige alternative forklaringer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Oslo – IDE2038, Kvinner i idéhistorien",
+          "url": "https://www.uio.no/studier/emner/hf/ifikk/IDE2038/index.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i emnepresentasjon om økende interesse for kvinnelige tenkeres bidrag til idéhistorien. Dokumenterer institusjonell bruk av en vendepunktsmetafor, ikke uavhengig måling av forskningsutviklingen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -23234,7 +23330,24 @@
         "være i sin beste alder"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – alder",
+          "url": "https://naob.no/ordbok/alderen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Verbalfrasen står som eksempel under betydningen livsperiode. Ordboka fastsetter ikke hvilken alder som faktisk er den beste."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – sin",
+          "url": "https://naob.no/ordbok/sin_2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet frase i et sitat fra Sfinx, Sjales og andre (1916), s. 44. Sitatet er kontrollert i ordboka, ikke originalutgaven."
+        }
+      ],
       "status": "utkast"
     },
     {
