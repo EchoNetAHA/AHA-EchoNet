@@ -6534,7 +6534,24 @@
       "alternative": "Vurder marginal nytte, kostnad og formål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NTNU – Pasientinfo: Mer er ikke alltid bedre!",
+          "url": "https://www.ntnu.no/ihg/pasientinfo",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift om unødvendige bildeundersøkelser og ulemper. Avgrenset medisinsk informasjonskontekst, ikke universell påstand om at mindre er bedre."
+        },
+        {
+          "title": "Den norske legeforening – Mer er ikke alltid bedre (16.11.2021)",
+          "url": "https://www.legeforeningen.no/nyheter/2021/mer-er-ikke-alltid-bedre/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift og navn på publikumskampanje mot medisinsk overaktivitet. Kampanjens effekt ikke målt her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6932,7 +6949,16 @@
       "alternative": "Vis hvilke kundebehov som prioriteres og hvordan de måles.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kunnskap Kristiania – Slik oppnår du kundedrevne prosesser (2023)",
+          "url": "https://www.kristiania.no/kunnskap-kristiania/2023/01/7-steg-mot-kundedrevne-prosesser/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsnitt om kundesentrering, fulgt av praktiske krav til leveranse og ansvar. Rådgivende fagtekst, ikke selvstendig effektstudie."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7038,7 +7064,16 @@
       "alternative": "Formuler spørsmålet, avgrensningen og ansvarlig person.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Referat 14. juni 2022, sak 6",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2021-2022/refs-202122-06-14/?c=False&m=7",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet form med adjektivet viktig i innlegg av Marie Sneve Martinussen om jordvern. Parlamentarisk språkbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7086,7 +7121,16 @@
       "alternative": "Angi hvilke forhold som inngår og hvilke som er utelatt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Meld. St. 34 (2012–2013), Folkehelsemeldingen, kap. 4",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld-st-34-20122013/id723818/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsnitt om samordning av tilbud og barns helse og trivsel. Politisk målformulering, ikke oppnådd samordning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7146,7 +7190,16 @@
       "alternative": "Avtal ansvar, krav, ressurser og hvordan avvik håndteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsdirektoratet – Regler for muntlig eksamen og muntlig-praktisk eksamen",
+          "url": "https://www.udir.no/eksamen-og-prover/eksamen/muntlig-eksamen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett under anbefaling om lokale retningslinjer som kan avklare forventninger og ansvar ved eksamen. Institusjonelt språk, ikke selvstendig juridisk vurdering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7311,7 +7364,16 @@
       "alternative": "Definer gruppen, kriteriene og dokumentert resultat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – St.meld. nr. 10 (2008–2009), Næringslivets samfunnsansvar i en global økonomi, kap. 3",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-10-2008-2009-/id542966/?ch=3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett betegnelse på positiv screening der virksomheter rangeres innen bransjer etter samfunnsansvar. Faglig metode med definert sammenligningsgrunnlag."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7348,7 +7410,16 @@
       "alternative": "Beskriv hva som konkret skal forbedres og hvordan det vurderes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Handikapnytt – Sander (17) er klar for å ta det til neste nivå – skal sykle USA på tvers (05.07.2020)",
+          "url": "https://www.handikapnytt.no/sander-17-er-klar-for-a-ta-det-til-neste-niva-skal-sykle-usa-pa-tvers/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift; brødteksten konkretiserer et planlagt sykkelprosjekt med økt distanse. Ambisjonsmetafor, ikke bekreftet gjennomføring."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7510,7 +7581,16 @@
       "alternative": "Undersøk problemet og prøv løsninger mot relevante kriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Teknisk Ukeblad – Multiconsult og Equinor: Slik vurderer vi personlighet når vi ansetter (21.06.2019)",
+          "url": "https://www.tu.no/artikler/multiconsult-og-equinor-slik-vurderer-vi-personlighet-nar-vi-ansetter/466984",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet formulering der løsningsorientert inngår i oppramsing av egenskaper arbeidsgivere etterspør. Synlig ingress kontrollert; brødtekst ikke tilgjengelig i åpnet visning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7596,7 +7676,16 @@
       "alternative": "Skill mellom ferdig leveranse og dokumentert effekt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Norge er på god vei til å nå bærekraftsmålene – teknologi vil være en nøkkel til å komme i mål (20.06.2025)",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-er-pa-god-vei-til-a-na-barekraftsmalene-teknologi-vil-vare-en-nokkel-til-a-komme-i-mal/id3110233/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i pressemeldingens overskrift om bærekraftsmålene. Målmetafor, ikke bekreftelse av måloppnåelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7805,7 +7894,16 @@
       "alternative": "Definer kvalitetskrav, prøv dem og vis resultatene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kongsvinger Venstre – Kvalitet på kommunale tjenester (27.06.2007)",
+          "url": "https://www.venstre.no/artikkel/2007/06/27/kvalitet-pa-kommunale-tjenester/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i lokalpolitisk programtekst om kvalitet, rettssikkerhet og kostnadseffektivisering. Mål og prioritering, ikke dokumentert resultat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8587,12 +8685,38 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "En hendelse fremstilles som uvanlig eller mye omtalt.",
-      "critical_analysis": "Uvanlighet og oppmerksomhet er to forskjellige egenskaper.",
+      "critical_analysis": "Uvanlighet og oppmerksomhet er to forskjellige egenskaper. Uttrykket kan være presist dersom oppmerksomheten er dokumentert. Ved internasjonal oppsikt bør land, medier eller andre konkrete reaksjoner kunne angis.",
       "cultural_hypothesis": "Vi bruker avvik som nyhetskriterium.",
       "alternative": "Forklar hva som er uvanlig og hvem som har reagert.",
-      "variants": [],
+      "variants": [
+        "vekke oppsikt",
+        "vekker oppsikt",
+        "vakte oppsikt",
+        "vakt oppsikt",
+        "vekke internasjonal oppsikt",
+        "vekker internasjonal oppsikt",
+        "vakte internasjonal oppsikt",
+        "vakt internasjonal oppsikt"
+      ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – oppsikt",
+          "url": "https://naob.no/ordbok/oppsikten",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eget uttrykk vekke oppsikt, med bøyningsbelegg. Dokumenterer betydning og grammatisk beslektede former."
+        },
+        {
+          "title": "forskning.no – Omprogrammerer celler uten kloning",
+          "url": "https://www.forskning.no/alzheimer-bioteknologi-celler/omprogrammerer-celler-uten-kloning/1088824",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Indeksert artikkeltekst viser ordrett vakt internasjonal oppsikt. Fulltekst ikke kontrollert; belegget dokumenterer bare formuleringen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10344,7 +10468,16 @@
       "alternative": "Beskriv mekanismen mellom hvert ledd.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Det er lite trolig at allergisk sykdom fører til psykisk lidelse, ifølge ny studie (12.10.2021)",
+          "url": "https://www.forskning.no/allergi-psykiske-lidelser/det-er-lite-trolig-at-allergisk-sykdom-forer-til-psykisk-lidelse-ifolge-ny-studie/1921411",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i journalistisk forklaring av forskjellen mellom sammenheng og årsak. Kritisk språkbruk, ikke selvstendig kontroll av primærstudien."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10555,7 +10688,16 @@
       "alternative": "Undersøk hvordan informasjon og usikkerhet påvirker frykten.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stines notater – Nærmere høst av Marianne Kaurin (2012)",
+          "url": "https://stinema.blogspot.com/2012/11/nrmere-hst-av-marianne-kaurin.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som spørsmål i anmelderens egen refleksjon om kunnskap og frykt. Ikke sitat fra romanen eller dokumentert historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10881,7 +11023,32 @@
       "alternative": "Angi hvilken forskjell som er relevant for den konkrete vurderingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Språkrådet – Forskjellen på eller forskjellen mellom?",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/forskjellen-pa-eller-forskjellen-mellom/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett eksempel i språkråd om preposisjonsbruk, oppdatert 19.11.2024. Ikke normativ begrunnelse for forskjellsbehandling."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – forskjell",
+          "url": "https://naob.no/ordbok/forskjell",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert om ulikhet i rang, klasse og maktforhold. Fortidsvariant hos Tove Nilsen, Etter Kairo (2000), gjengitt i ordboka; originalromanen ikke kontrollert."
+        },
+        {
+          "title": "Bokmålsordboka – forskjell",
+          "url": "https://ordbokene.no/bm/16843",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett eksempel under betydningen ulikhet, ikke historisk førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16481,7 +16648,24 @@
       "alternative": "Kombiner praksis, forklaring og evaluering.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – arbeidsskole",
+          "url": "https://snl.no/arbeidsskole_-_pedagogikk",
+          "supports": "usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett engelsk frase i norsk pedagogikkhistorisk framstilling, knyttet til Dewey og aktivitetspedagogikk. Deweys originaltekst ikke kontrollert."
+        },
+        {
+          "title": "Tidsskrift for Den norske legeforening – Hvilke ord bør vi bruke om utdanning? (2023)",
+          "url": "https://tidsskriftet.no/2023/07/sprakspalten/hvilke-ord-bor-vi-bruke-om-utdanning",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant i språkspalte som problematiserer slagordets forenkling og fremhever refleksjon og kunnskap. Omtalen av Dewey er sekundær."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22098,7 +22282,24 @@
         "Cradle to cradle"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Resirqel – Ombruk, gjenbruk og andre ord og uttrykk i sirkulærøkonomien",
+          "url": "https://www.resirqel.no/nyheter/ombruksord",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i bransjeordliste under sirkulærøkonomi; ideal om fortsatt ressursutnyttelse, ikke dokumentasjon på oppnådd sirkularitet."
+        },
+        {
+          "title": "Nasjonalt senter for kunst og kultur i opplæringen – Livsløpstenkning i håndverksbasert design",
+          "url": "https://kunstkultursenteret.no/ressursbase/livslopstenkning-i-handverksbasert-design/",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett under praksis for sirkulær ressursbruk; også bindestreksform. Skiller designmetoder og begrensninger. Refererte bøker ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -23696,6 +23897,137 @@
           "verification": "verified",
           "checked_at": "2026-12-04",
           "evidence_note": "Oppgir norsk bokmålsbelegg fra 1926 og antar engelsk opphav; den opprinnelige forklaringen er usikker."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01004",
+      "expression": "Sperre opp øynene",
+      "category": "metafor",
+      "assessment": "kontekstavhengig",
+      "meaning": "Å åpne øynene vidt, ofte som reaksjon på noe uventet.",
+      "critical_analysis": "Kroppslig reaksjon kan være bokstavelig. I medietekster kan uttrykket antyde sterk overraskelse uten å dokumentere hvem som reagerte.",
+      "cultural_hypothesis": "Overraskelse kan gjøre en hendelse mer fortellbar.",
+      "alternative": "Beskriv reaksjonen og hvem som faktisk reagerte.",
+      "variants": [
+        "sperrer opp øynene",
+        "sperret opp øynene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – sperre",
+          "url": "https://ordbokene.no/bm/55992",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppslaget bruker uttrykket som eksempel under betydningen å åpne vidt. Dokumenterer formen, ikke at enhver bruk er metaforisk."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01005",
+      "expression": "I skrivende stund",
+      "category": "medier",
+      "assessment": "kontekstavhengig",
+      "meaning": "På tidspunktet teksten blir skrevet.",
+      "critical_analysis": "Formuleringen kan være en nyttig tidsavgrensning. I løpende nyheter er et konkret klokkeslett eller en dato ofte mer etterprøvbart.",
+      "cultural_hypothesis": "Skribenten ønsker å signalisere nærhet til en pågående hendelse.",
+      "alternative": "Angi dato eller klokkeslett når tidspunktet er viktig.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – skrive",
+          "url": "https://naob.no/ordbok/skrive",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eget uttrykk med betydning og daterte belegg fra 2010, 2012 og 2024. Originalutgavene er ikke kontrollert."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01006",
+      "expression": "Ta kaka",
+      "category": "munnhell",
+      "assessment": "metaforisk",
+      "meaning": "Å overgå andre eller utmerke seg, ofte ironisk.",
+      "critical_analysis": "Uttrykket gir en rangering uten nødvendigvis å oppgi kriterier. I muntlig eller humoristisk språk kan det være treffende.",
+      "cultural_hypothesis": "Overdrivelse kan uttrykke indignasjon eller begeistring.",
+      "alternative": "Beskriv konkret hva som skiller tilfellet fra andre.",
+      "variants": [
+        "tar kaka",
+        "tok kaka",
+        "tatt kaka",
+        "ta kaken",
+        "tar kaken",
+        "tok kaken"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – kake",
+          "url": "https://naob.no/ordbok/kake_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eget overført uttrykk, atskilt fra å sikre seg en del av kaka. Ordboken viser blant annet avisbelegg fra 1969; originalavisen er ikke kontrollert."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01007",
+      "expression": "Klø seg i hodet",
+      "category": "metafor",
+      "assessment": "kontekstavhengig",
+      "meaning": "Å fundere eller være rådvill; også mulig bokstavelig handling.",
+      "critical_analysis": "I journalistikk kan bildet tilskrive en gruppe undring uten å vise konkrete reaksjoner. Kroppslig kløe skal ikke tolkes som klisjé.",
+      "cultural_hypothesis": "Synlige bevegelser kan brukes som bilde på mentale tilstander.",
+      "alternative": "Forklar hva som er uklart, og hvem som uttrykker tvil.",
+      "variants": [
+        "klør seg i hodet",
+        "klødde seg i hodet",
+        "klør seg i hodene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – klø",
+          "url": "https://naob.no/ordbok/kl%C3%B8dd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykket står under fundering og rådvillhet. Ordboken viser historisk beslektet ordlyd, blant annet i Dagbladet 1932; originalavisen er ikke kontrollert."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01008",
+      "expression": "All PR er god PR",
+      "category": "medier",
+      "assessment": "misvisende",
+      "meaning": "Påstanden om at all offentlig omtale er fordelaktig.",
+      "critical_analysis": "Omtale kan øke kjennskap, men også skade tillit eller omdømme. Virkningen avhenger av mål, publikum og konsekvenser.",
+      "cultural_hypothesis": "Oppmerksomhet kan bli behandlet som et mål i seg selv.",
+      "alternative": "Skill synlighet fra omdømme og dokumenter effekten.",
+      "variants": [
+        "all publisitet er god publisitet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "VG – Kommentar: Kosekontroversen",
+          "url": "https://www.vg.no/rampelys/i/6xzWz/kommentar-kosekontroversen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett formulering i innledningen til kommentar oppdatert 21. juni 2012. Belegger bruk, ikke påstandens gyldighet eller opphav."
         }
       ],
       "status": "utkast"
