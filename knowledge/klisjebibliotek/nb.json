@@ -3630,7 +3630,16 @@
       "alternative": "Skill manglende erfaring fra dokumenterte begrensninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utforsk Sinnet – 7 oppmuntrende setninger i vanskelige tider",
+          "url": "https://utforsksinnet.no/7-oppmuntrende-setninger-vanskelige-tider/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med virker alltid i artikkel publisert 12.07.2018, oppdatert 11.06.2024. Tilskrevet Mandela i artikkelen; originaluttalelsen ikke kontrollert. Bruksbelegg for oppmuntringsfrase, ikke eksakt hovedform eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5613,7 +5622,24 @@
       "alternative": "Skill faktisk grunnlag fra måten du uttrykker det på.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "LinkedIn – Kan man bli FOR tydelig? (kommentar)",
+          "url": "https://no.linkedin.com/posts/talset_kan-man-bli-for-tydelig-folk-%C3%B8nsker-tydelige-activity-7274658664320245760-yJnP",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i kommentar om forskjellen på retten til å uttale seg og klok kommunikasjon. Kritisk omtale i sosialt medium, ikke forskningsbelegg."
+        },
+        {
+          "title": "Kvinneguiden – Hvorfor har ærlighet blitt en risiko?",
+          "url": "https://forum.kvinneguiden.no/topic/1938429-hvorfor-har-%C3%A6rlighet-blitt-en-risiko/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet variant med jo i anonymt foruminnlegg som problematiserer bruk av ærlighet som begrunnelse for sårende kommentarer. Uformelt bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6550,7 +6576,16 @@
       "alternative": "Små opplevelser kan bidra til livskvalitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Muskelnytt nr. 1 2025 – Hverdagslykke – det finnes alltid tørre sokker",
+          "url": "https://ffm.no/wp-content/uploads/2025/03/Muskelnytt-01.25_WEB_1.pdf#page=23",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 23, brødtekst under illustrasjon: utvidet formulering med den viktigste lykken og det helt vanlige. PDF-sidebildet kontrollert. Personlig refleksjon om hverdagsgleder, ikke eksakt sammenhengende hovedform eller universell påstand."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11192,7 +11227,24 @@
       "alternative": "Undersøk om inndelingen er uttømmende.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Folkehelseinstituttet bør skille tydeligere mellom råd og forskning",
+          "url": "https://www.forskning.no/helse-helsepolitikk-forskningsetikk/folkehelseinstituttet-bor-skille-tydeligere-mellom-rad-og-forskning/301856",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med alt i stedet for det, om tap av nyanser i forskningsformidling. Kritisk omtale, ikke verifikasjon av de helsefaglige påstandene."
+        },
+        {
+          "title": "Politiforum – Vedum ut mot Kallmyr",
+          "url": "https://www.politiforum.no/naerpolitireformen-politireformen-trygve-slagsvold-vedum/vedum-ut-mot-kallmyr---denne-skjonnmalingen-blir-sa-feil/155083",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Negert variant i referat fra politisk debatt om politireformen. Ikke eksakt positiv hovedform eller dokumentasjon av reformens effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15184,7 +15236,16 @@
       "alternative": "Vurder bruddets betydning og hva som eventuelt kan gjenopprette tillit.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – En skandale som ryster Danmark",
+          "url": "https://www.dagbladet.no/meninger/en-skandale-som-ryster-danmark/72798837",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Nær variant med bygge opp og uten bindeord i avslutningen av kommentar om etterretning og offentlig tillit. Bruksbelegg, ikke en målt tidslov eller dokumentasjon av opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17670,7 +17731,16 @@
         "gjøre leksene sine"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – lekse",
+          "url": "https://naob.no/ordbok/leksen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka dokumenterer entallsvarianten gjøre leksen (sin) i overført betydning om å forberede seg grundig. Daterte avisbelegg fra Aftenposten 20.07.1988 og Bergens Tidende 27.11.1997. Originalutgavene ikke kontrollert; ikke eksakt flertallsform."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21092,7 +21162,16 @@
         "flytte grensene for det mulige"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Coulange – Air",
+          "url": "https://coulange1918.com/nb-no/pages/luft-2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt infinitivform i norskspråklig produktpresentasjon om innovasjonsambisjoner. Markedsføringsspråk; oversettelsesstatus og kvalitets- eller innovasjonspåstander ikke verifisert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22025,7 +22104,16 @@
         "gå mot naturen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Verdensdagen for psykisk helse – Ikke la selvfølelsen lure deg",
+          "url": "https://www.verdensdagen.no/gjesteinnlegg/ikke-la-selvfolelsen-lure-deg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Imperativform i gjesteinnlegg om å utfordre innarbeidede holdninger. Mot naturen står i anførselstegn; brukt metaforisk, ikke en biologisk påstand."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22346,7 +22434,24 @@
       "alternative": "Angi mål, tempo og fremgang.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skatteetaten – Klarspråkprisen til Skatteetaten",
+          "url": "https://www.skatteetaten.no/en/press/nyhetsrommet/klarsprakprisen-til-skatteetaten/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Kommunikasjonsdirektørens uttalelse kombinerer mange små steg og steg i riktig retning i to setninger om klarspråkarbeid. Beslektet ordlyd, ikke sammenhengende eksakt hoveduttrykk."
+        },
+        {
+          "title": "Inspekt Norway – LinkedIn-innlegg om NTO-søknad",
+          "url": "https://www.linkedin.com/posts/inspekt-ab_inspekt-ndt-ikkedestruktivtesting-activity-7094373983197773825-YE1_",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt ordsekvens i bedriftsinnlegg om en godkjent søknad. Egenpresentasjon; sertifiseringspåstand ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
