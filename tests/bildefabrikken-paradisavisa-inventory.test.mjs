@@ -22,3 +22,4 @@ test('brief requires exact source hash, grounded motifs, three prior image revie
  assert.equal(validateEditorialBrief(b,{articleHash:h}),true);
  for(const changes of [{fullTextRead:false},{motifs:[]},{previousImageReviews:b.previousImageReviews.slice(0,2)},{preserveExisting:false},{articleSha256:'e'.repeat(64)}])assert.throws(()=>validateEditorialBrief({...b,...changes},{articleHash:h}));
 });
+test('accepts canonical archived notices but rejects arbitrary archive paths',()=>{const [a,n]=fixture();n.queue[1].file='arkiv/notiser-2025-10.json';assert.equal(importParadisavisaInventory(a,n,{revision}).rows[3].source,n.queue[1].file);n.queue[1].file='arkiv/../notiser.json';assert.throws(()=>importParadisavisaInventory(a,n,{revision}));});
