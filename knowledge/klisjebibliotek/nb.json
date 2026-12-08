@@ -5635,7 +5635,24 @@
       "alternative": "Forklar tilsiktet mening og anerkjenn eventuell annen virkning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Erlend Tiller – Av og til er problemet deg",
+          "url": "https://erlendtiller.no/av-og-til-er-problemet-deg/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i mellomtittel og drøfting av forskjellen mellom intensjon og konsekvens. Refleksjon om ledelse, ikke dokumentasjon av at formuleringen alltid er ansvarsfraskrivelse."
+        },
+        {
+          "title": "Bokmålsordboka – altså",
+          "url": "https://ordbokene.no/nno/search?dict=bm&q=av+den+grunn&scope=eif",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som del av et konstruert ordbokseksempel under presisering og utdyping. Dokumenterer også nøytral bruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6858,7 +6875,24 @@
       "alternative": "Undersøk årsaker og angi hva som er usikkert.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Stortinget tar i år frem Grunnloven på 17. mai, 13. mai 2020",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/17885354/stortinget-tar-i-ar-frem-grunnloven-pa-17-mai?publisherId=16587288",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som innledning til en utvidet bildetekst om planleggingen av grunnlovsmarkeringen. Belegger konkret bruk, ikke en generell påstand om skjebne."
+        },
+        {
+          "title": "LillesandHus – Ingenting er tilfeldig",
+          "url": "https://lillesandhus.no/kundehistorier/ingenting-er-tilfeldig/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som første setning i overskriften, særskrivingsvariant i avslutningen. Kundehistorie og markedsføring, ikke uavhengig dokumentasjon av årsakssammenhenger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11326,7 +11360,16 @@
       "alternative": "Vis hvorfor relevante innvendinger ikke endrer konklusjonen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Ordinær spørretime 10. mai 2006, spørsmål 10",
+          "url": "https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2005-2006/060510/ordinarsporretime/10/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett selvstendig setning i statsråd Liv Signe Navarsetes svar om vegvedlikehold og budsjett. Politisk argumentasjon i primærreferat, ikke selvstendig verifikasjon av budsjettpåstandene."
+        }
+      ],
       "status": "utkast"
     },
     {
