@@ -45,3 +45,8 @@ assert.equal(match("Alt var bedre før").filter(h=>h.entry_id==="kl-00129").leng
 assert.equal(match("Å kaste barnet ut med badevannet").filter(h=>h.entry_id==="kl-00063").length,1);
 assert.equal(match("Ser ikke skogen for bare trær").filter(h=>h.entry_id==="kl-00242").length,1);
 assert.equal(match("Alle monner drar").filter(h=>h.entry_id==="kl-00917").length,1);
+
+// Regression cases from Paradisavisas media pilot; all remain contextual candidates.
+for(const [phrase,id] of [["sperre opp øynene","kl-01004"],["i skrivende stund","kl-01005"],["tar kaka","kl-01006"],["klør seg i hodet","kl-01007"],["vakt internasjonal oppsikt","kl-00374"],["All PR er god PR","kl-01008"]]){
+  assert.ok(match(phrase).some(h=>h.entry_id===id),"Missing media-pilot form: "+phrase);
+}
