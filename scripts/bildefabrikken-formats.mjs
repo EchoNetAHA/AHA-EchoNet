@@ -20,6 +20,7 @@ export function projectFormat(project,provider){
  return profiles[project];
 }
 export function validateProjectFormat(project,provider,size,background){
+ projectFormat(project,provider);
  if(!supportsSize(provider,size)||!['opaque','transparent'].includes(background))throw new Error('Unsupported provider format');
  const [w,h]=dimensions(size);
  if(project==='fysen'&&(w<1600||h<1600||background!=='transparent'||w!==h))throw new Error('Fysen requires a transparent square native master >=1600px');
