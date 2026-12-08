@@ -1,0 +1,7 @@
+# Bildefabrikken V12 – Kunstrommet panel
+
+Standalone bildefabrikken.html, linked from Kunstrommet's existing navigation. Responsive two-column panel, one-column fallback for narrow screens. Existing editor logic is untouched. Supports project/provider selection, native format preview, max image count, time window and hypothetical USD budget/price. Import a read-only JSON inventory export from a project adapter; validates source revision, stable IDs, actions and project identity. Shows actual imported review and protected counts, never fabricated progress. Export a planning-only JSON file with review IDs and settings. All imported data stays in page memory; export saves to device. No localStorage, network calls to provider, secrets, production approval or automatic execution.
+
+Start and Stop are visibly disabled. No backend connection, no live archive access, no deployment. Fysen/History Go/Paradisavisa adapter data can be imported; Paradispartiet/AHA inventory adapters are still missing. The displayed prices are user-entered hypothetical estimates, not vendor quotes. The plan does not authorize spending and is not a provider manifest. UI unit and markup tests added; real iPad/browser visual testing of this page remains. Prior V11 CI passed all five checks.
+
+Next: authenticated production API, durable provider/quote binding and total budget, inventory reconciliation, worker lifecycle and mandatory QA; then actual progress and archive view. Only after these gates and explicit budget authorization may a limited live pilot start.
