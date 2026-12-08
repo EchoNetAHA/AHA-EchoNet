@@ -1,13 +1,14 @@
 // Server-only OpenAI image adapter. Activation must be performed by a trusted
 // server after authenticating the operator and binding a verified cost quote.
 import { createOriginalArchive, checkPng, MAX_IMAGE_BYTES as MAX_BYTES } from './bildefabrikken-archive.mjs';
+import { supportsSize } from './bildefabrikken-formats.mjs';
 const ENDPOINT = 'https://api.openai.com/v1/images/generations';
 const MODELS = new Set(['gpt-image-2.5-flare','gpt-image-2.5-sunburst']);
 const ID = /^[a-z0-9][a-z0-9_-]{0,95}$/;
 function validateRequest(request) {
   const b = request?.body;
   if (request?.method !== 'POST' || request?.url !== '/v1/images/generations' ||
-      !b || !MODELS.has(b.model) || b.n !== 1 || b.size !== '1024x1024' ||
+      !b || !MODELS.has(b.model) || b.n !== 1 || !supportsSize('openai',b.size) ||
       b.output_format !== 'png' || !['opaque','transparent'].includes(b.background) ||
       !['low','medium','high'].includes(b.quality) ||
       typeof b.prompt !== 'string' || !b.prompt.trim() || b.prompt.length > 9000)
@@ -18,12 +19,12 @@ function validateRequest(request) {
   const { model, n, size, quality, background, output_format, prompt } = b;
   return { model,n,size,quality,background,output_format,prompt };
 }
-function pngBytes(encoded) {
+function pngBytes(encoded,size) {
   if (typeof encoded !== 'string' || encoded.length > Math.ceil(MAX_BYTES/3)*4 ||
       !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new Error('Invalid image payload');
   const bytes = Buffer.from(encoded,'base64');
   if (bytes.toString('base64') !== encoded) throw new Error('Invalid image payload');
-  return checkPng(bytes);
+  return checkPng(bytes,size);
 }
 async function boundedJson(response) {
   const reader = response.body?.getReader();
@@ -64,8 +65,8 @@ export function createOpenAIImageAdapter({ enabled = false, apiKey, archiveDir, 
       if (!response.ok) { await response.body?.cancel(); throw new Error('Image provider HTTP '+response.status); }
       const data = await boundedJson(response);
       if (!Array.isArray(data.data) || data.data.length!==1) throw new Error('Unexpected image count');
-      const bytes = pngBytes(data.data[0]?.b64_json);
-      return { provider:'openai', bytes, providerRequestId:response.headers.get('x-request-id'), model:body.model };
+      const bytes = pngBytes(data.data[0]?.b64_json,body.size);
+      return { provider:'openai', bytes, providerRequestId:response.headers.get('x-request-id'), model:body.model, size:body.size };
     },
     store: archive.store
   };
