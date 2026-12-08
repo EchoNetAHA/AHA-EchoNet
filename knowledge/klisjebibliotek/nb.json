@@ -1021,12 +1021,29 @@
       "category": "politikk",
       "assessment": "upresist",
       "meaning": "Stå for moderne eller fremtidsrettet utvikling.",
-      "critical_analysis": "Fremtiden har ikke ett standpunkt.",
+      "critical_analysis": "Metaforen fremstiller fremtiden som et lag med felles interesser. Den kan uttrykke åpenhet for endring, men også gjøre uenighet om tempo, eierskap og konsekvenser til et spørsmål om å være på riktig eller feil side. Fremtiden formes av valg; den har ikke ett forhåndsbestemt standpunkt.",
       "cultural_hypothesis": "Vi bruker forestilt fremskritt som legitimering.",
       "alternative": "Beskriv forventede endringer og ønskede tiltak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Innomag – Truls Berg, På lag med fremtiden (09.06.2015)",
+          "url": "https://www.innomag.no/pa-lag-med-fremtiden/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift og brødtekst om entreprenørskap og teknologiske forventninger. Dokumenterer innovasjonsretorikk, ikke at spådommene ble innfridd."
+        },
+        {
+          "title": "Tidsskrift for Den norske legeforening – Christina Svanstrøm, På lag med fremtiden (2019)",
+          "url": "https://tidsskriftet.no/2019/03/intervju/pa-lag-med-fremtiden",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift i intervju om endringsarbeid i helsevesenet. Intervjuet fremhever medvirkning nedenfra; overskriften er ikke direkte sitat fra intervjuobjektet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2321,12 +2338,29 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "En forventet nyvinning er blitt tilgjengelig.",
-      "critical_analysis": "Tilgjengelighet er ikke det samme som utbredelse eller nytte.",
+      "critical_analysis": "Uttrykket visker ut skillet mellom en demonstrert mulighet og en etablert samfunnsvirkelighet. En teknologi kan være tilgjengelig uten å være utbredt, pålitelig, rimelig eller ønskelig. Presiser hva som faktisk finnes, hva som er i bruk og hva som fortsatt er en forventning.",
       "cultural_hypothesis": "Vi forbinder teknologi med fremskritt.",
       "alternative": "Beskriv hva som faktisk er tilgjengelig og hva det kan gjøre.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Computerworld – Fremtiden er her nå",
+          "url": "https://www.cw.no/apple-ibm-infrastruktur/fremtiden-er-her-na/1149270",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket med tillegget nå i overskriften. Teksten omtaler teknologiske endringer og også teknologier som er blitt utdaterte. Dokumenterer redaksjonell språkbruk."
+        },
+        {
+          "title": "VG/Schibsted Partnerstudio – Smakebiter fra metaverset: Fremtiden er her",
+          "url": "https://www.vg.no/annonsorinnhold/accenture/accenture/a/wObabd",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift til annonsørinnhold for Accenture om metaverset og Fjord Trends 2022. Ikke uavhengig journalistikk eller bekreftelse på spådommene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19120,12 +19154,21 @@
       "category": "samfunn",
       "assessment": "upresist",
       "meaning": "Teknologi fremstilles som problemløsning.",
-      "critical_analysis": "Problemet kan skyldes organisering, ressurser eller interesser.",
+      "critical_analysis": "Uttrykket kan snu rekkefølgen mellom problem og løsning. Teknologi kan gi reelle forbedringer, men valg av verktøy bør følge av et konkret behov og vurdering av alternativer. Organisering, ressurser og rettigheter kan være viktigere enn en teknisk endring.",
       "cultural_hypothesis": "Vi forbinder nyvinning med løsning.",
       "alternative": "Definer problemet før verktøyet velges.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tankesmia Pan – Arne Øgaard, Kampen mot teknomaktene",
+          "url": "https://www.tankesmiapan.no/artikler/kampen-mot-teknomaktene.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykkskjernen inngår i et kritisk, betinget spørsmål som artikkelen tilskriver Dag Hareides bok Mennesket og teknomaktene. Dokumenterer kritisk omtale, ikke en ubetinget påstand eller kontroll av originalboken."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19134,12 +19177,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "En teknologi antas å få varig utbredelse.",
-      "critical_analysis": "Varighet avhenger av nytte, kostnad og alternativer.",
+      "critical_analysis": "At en teknologi er oppfunnet, innebærer ikke at alle anvendelser er nødvendige eller varige. Eierskap, regulering, økonomi og konkurrerende løsninger påvirker hvordan teknologien brukes. Skillet mellom kunnskapens eksistens og et bestemt produkts utbredelse er viktig.",
       "cultural_hypothesis": "Vi gir teknologisk endring preg av nødvendighet.",
       "alternative": "Undersøk levedyktige bruksområder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Oslo Sporveiers Arbeiderforening – Teknologien kommer – men hvem skal eie den?",
+          "url": "https://osa-sporveien.no/nytt/aktuelt/klubbsider/bussarbeiderklubben/teknologien-kommer-men-hvem-skal-eie-den",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i tekst om førerløs teknologi og kunstig intelligens. Forfatteren problematiserer styring og konsekvenser; ikke belegg for at alle anvendelser er uunngåelige."
+        },
+        {
+          "title": "Digi – Morten Goodwin, 2022: Året teknologirevolusjonen var i gang (01.01.2023)",
+          "url": "https://www.digi.no/debatt/2022-aret-teknologirevolusjonen-var-i-gang/3408770",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett mellomtittel i kronikk som argumenterer for norsk innflytelse på KI-utviklingen. Dokumenterer debattspråk og forfatterens argument, ikke bekreftelse på alle teknologiske prognoser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19148,12 +19208,21 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Utvikling fremstilles som utenfor menneskelig kontroll.",
-      "critical_analysis": "Investeringer, forskning og regulering påvirker retningen.",
+      "critical_analysis": "Formuleringen kan beskrive en sterk tendens, men gjør samtidig utviklingen til en selvstendig kraft. Beslutninger om finansiering, regulering, innføring og tilgjengelighet tas av mennesker og institusjoner. Skill mellom en trend som er vanskelig å reversere og konkrete valg som fortsatt kan påvirkes.",
       "cultural_hypothesis": "Vi beskriver teknologi som naturkraft.",
       "alternative": "Skill teknisk mulighet fra samfunnets valg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Jeg har aldri blitt fortrolig med nettbank (09.07.2012)",
+          "url": "https://www.aftenposten.no/norge/i/7lMKv/jeg-har-aldri-blitt-fortrolig-med-nettbank",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne med denne foran utviklingen i gjengitt uttalelse fra representant for Seniorsaken om digitalisering og nettbank. Omgivende avsnitt omtaler også personer uten nettilgang. Dokumenterer språkbruk, ikke at utviklingen faktisk var ustoppelig."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19162,12 +19231,29 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Teknisk mulighet fremstilles som garanti for innføring.",
-      "critical_analysis": "Digitalisering kan være uønsket eller ulønnsom.",
+      "critical_analysis": "Teknisk mulighet, forventet utbredelse og ønskelig praksis er forskjellige størrelser. Overgangen fra kan til vil fremstiller en mulighet som en prognose; overgangen til må gjør den til et normativt krav. Vurder nytte, kostnad, tilgjengelighet, personvern og analoge alternativer for hver oppgave.",
       "cultural_hypothesis": "Vi forveksler mulighet med nødvendighet.",
       "alternative": "Vurder behov, risiko og analoge alternativer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Revisjon og regnskap – Kundene styrer digitaliseringen (2016, nr. 11 i nettadressen)",
+          "url": "https://www.revregn.no//article/2016/11/Kundene-styrer-digitaliseringen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i gjengitt uttalelse fra Idar Kreutzer, daværende administrerende direktør i Finans Norge. Teksten skiller samtidig automatisert kundedialog fra endelig beslutningsansvar. Dokumenterer bruk, ikke en universell prognose."
+        },
+        {
+          "title": "Spekter – Spekter ny medeier i Digital Norway (18.03.2025)",
+          "url": "https://www.spekter.no/nyhetsarkiv/spekter-ny-medeier-i-digital-norway",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet normativ formulering med må og med automatisering inkludert, i gjengitt uttalelse fra Anne-Kari Bratten. Dokumenterer et uttalt mål, ikke ordrett hoveduttrykk eller at all digitalisering er lønnsom."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19259,14 +19345,23 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Forberede eller innføre nye løsninger tidlig.",
-      "critical_analysis": "Tidlig innføring kan medføre risiko ved umoden teknologi.",
+      "critical_analysis": "Metaforen beskriver utvikling som en konkurranse med en bestemt retning. Tidlig innføring kan gi læring og fordeler, men også risiko og kostnader dersom løsningen er umoden. Angi hvilken fordel som etterstrebes, sammenligningsgrunnlaget og risikoen ved å innføre tidlig eller vente.",
       "cultural_hypothesis": "Vi forbinder tidlig handling med konkurransekraft.",
       "alternative": "Vurder modenhet, nytte og reverserbarhet.",
       "variants": [
         "ligge i forkant av utviklingen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansforbundet – Sbankens plan for å ligge i forkant av teknologiutvikling",
+          "url": "https://www.finansforbundet.no/folk-og-fag/min-karriere/christoffer-vil-vaere-relevant-for-deg/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i journalistens beskrivelse av digitaldirektørens rolle, med presisering om ny teknologi. Dokumenterer næringslivsspråk, ikke et målt forsprang."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19511,12 +19606,21 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "En løsning fremstilles som robust mot fremtidig endring.",
-      "critical_analysis": "Ukjente krav og avhengigheter kan ikke garanteres bort.",
+      "critical_analysis": "Begrepet kan vise til konkrete tiltak for kompatibilitet, vedlikehold og oppgraderbarhet. Som uavgrenset løfte er det misvisende: fremtidige krav, leverandørvalg og teknologiske avhengigheter kan ikke garanteres bort. Angi hvilke forventede endringer løsningen tåler, støtteperiode og mulighet for utskifting.",
       "cultural_hypothesis": "Vi ønsker kontroll over fremtidig usikkerhet.",
       "alternative": "Beskriv kompatibilitet, vedlikehold og utskiftbarhet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tunstall – Fremtidssikker teknologi når 2G- og 3G-nettverket slås av (04.05.2023)",
+          "url": "https://www.tunstall.no/news-events/nyheter/20232/05/fremtidssikker-teknologi-nar-2g--og-3g-nettverket-slas-av/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i leverandørens overskrift og brødtekst om velferdsteknologi og varslet nettutfasing. Dokumenterer markedsføringsspråk med en konkret avgrensning, ikke verifisert kompatibilitet eller aktuell dato for nettutfasing."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20024,12 +20128,21 @@
       "category": "samfunn",
       "assessment": "metaforisk",
       "meaning": "Negative konsekvenser fremstilles som kostnad ved utvikling.",
-      "critical_analysis": "Skaden er ikke nødvendigvis uunngåelig; nytte og kostnad kan fordeles ulikt.",
+      "critical_analysis": "Metaforen kan synliggjøre reelle kostnader og avveininger, men kan også få skade til å fremstå som en nødvendig betaling for et på forhånd ønskelig fremskritt. Undersøk om kostnaden kan unngås, hvem som får gevinsten og hvem som bærer belastningen.",
       "cultural_hypothesis": "Vi gjør offer til del av utviklingsfortellingen.",
       "alternative": "Vurder alternativer og fordelingsvirkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Den norske legeforening – Medisinske fremskritt – myter og realiteter (2000)",
+          "url": "https://tidsskriftet.no/2000/01/tema/medisinske-fremskritt-myter-og-realiteter",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk gjentatt i kritisk drøfting av medisinske fremskritt, skadevirkninger og verdivalg. Teksten problematiserer uttrykket som talemåte som kan skjule et reelt problem og en valgsituasjon. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
