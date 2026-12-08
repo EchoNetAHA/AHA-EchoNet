@@ -85,3 +85,6 @@ Samler 150 nye registrerte kildekontrollerte betydninger i én pakke mot oppdate
 
 ## V22 – historiske ord og begreper
 25 betydninger kontrollert mot direkte NAOB-artikler 2026-12-08; 20 nye etymologier, seks grupper og 25 egne eksempler. Totalt 450 registrerte kildekontrollerte betydninger, 97 grupper, 438 medlemskap, 418 egne eksempler og 202 etymologier. Kolonial bruker kolonial_1, gemalen bruker gemal. Autovogn og herrekvipering beholdes som kandidater fordi direkte artikler ikke kunne åpnes. Alle 1170 ID-er, originalformer og 91 tidligere grupper bevart. 952 isolerte kontrollpåstander bestått med tilpasset assert/URL. Full Node/Playwright kreves. Bygger på #1241.
+
+## V23 – litterært og poetisk språk
+25 nye betydninger og etymologier kontrollert mot direkte NAOB-artikler 2026-12-08, fem redaksjonelle grupper og 25 egne eksempler. Totalt 475 betydninger, 227 etymologier, 102 grupper, 463 medlemskap og 443 eksempler. Betydningene er avgrenset til relevante bruksområder. Fjetret, fyrrig, guttural og nyss beholdes som kandidater grunnet utilgjengelig eller ikke entydig direkte kilde. Alle 1170 ID-er, originalformer og 97 tidligere grupper bevart; øvrige ord uendret. Struktur- og differansekontroll bestått; full Node/Playwright CI gjenstår. Bygger på #1242.
