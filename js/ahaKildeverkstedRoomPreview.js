@@ -170,15 +170,49 @@ function evaluateProseCapacityPair({note,article} = {}) {
   };
 }
 
+// Preserve date ordinals such as "8. desember" in their original sentence.
+const monthNames = months.join("|");
+const correctionBoundary = new RegExp(
+  String.raw`(?<=[!?])\s+|(?<=\.)(?:(?<!\d\.)|(?!\s+(?:${monthNames})(?!\p{L})))\s+`, "iu");
+const correctionHeading = /^\s*(?:rettelse|korrigering|presisering|oppdatert)\s*[:–—-]\s*/iu;
+const correctionDate = String.raw`(?:20\d{2}-\d{2}-\d{2}|\d{1,2}\. (?:${monthNames}) 20\d{2})`;
+const correctionRoom = "(?:sal|rom|møterom|auditorium) [A-ZÆØÅ0-9][A-ZÆØÅ0-9-]{0,7}";
+const correctionCount = String.raw`(?:bare |kun )?(?<count>\d+|[\p{L}]+) (?:sitte)?plass(?:er)?`;
+const simpleCapacityCorrections = [
+  new RegExp(String.raw`^(?<room>${correctionRoom}) har ${correctionCount}(?: (?<date>${correctionDate}))?\.$`, "iu"),
+  new RegExp(String.raw`^(?<date>${correctionDate}) har (?<room>${correctionRoom}) ${correctionCount}\.$`, "iu"),
+];
+
+function correctionIsElsewhere(paragraph, main, role, patterns) {
+  // Exclude only a complete, separately scoped correction. Extra sentences,
+  // broad qualifiers and ambiguous dates still require a person to review.
+  const heading = correctionHeading.exec(paragraph);
+  if (!heading) return false;
+  const body = label(paragraph.slice(heading[0].length));
+  const full = readPremise(body, patterns);
+  if (full) return comparable(full.room) !== comparable(main.room) ||
+    full.event.date !== main.event.date ||
+    comparable(full.event.name) !== comparable(main.event.name);
+  if (role !== "article") return false;
+  const short = simpleCapacityCorrections.map(pattern => pattern.exec(body)).find(Boolean)?.groups;
+  if (!short ||
+      !Number.isInteger(parseCardinal(short.count.toLocaleLowerCase("nb-NO")))) return false;
+  const dateText = short.date;
+  const event = dateText && datedEvent("Møte " + dateText.toLocaleLowerCase("nb-NO"));
+  if (dateText && !event) return false;
+  return comparable(short.room) !== comparable(main.room) ||
+    Boolean(event && event.date !== main.event.date);
+}
+
 // A possible correction is a reason to stop, not a new premise to calculate from.
-function findPossibleSeatCorrection(paragraphs, quote) {
+function findPossibleSeatCorrection(paragraphs, quote, main, role, patterns) {
   const heading = /(?:^|\n)\s*(?:rettelse|korrigering|presisering|oppdatert)\s*[:–—-]/iu;
   const seats = /(?:^|[^\p{L}])(?:sitteplass(?:en|er|ene)?|plass(?:en|er|ene)?|kapasitet(?:en)?|plassbehov(?:et)?)(?!\p{L})/iu;
   const replacement = /(?:^|\n)\s*det riktige tallet er\s+(?:\d+|[\p{L}]+)/iu;
   const change = /(?:nedjustert|oppjustert|endret|korrigert)\s+til|(?:\d+|[\p{L}]+),\s*ikke\s+(?:\d+|[\p{L}]+),/iu;
   for (const paragraph of paragraphs) {
-    if (paragraph.trim() === quote) continue;
-    for (const raw of paragraph.split(/(?<=[.!?])\s+/u)) {
+    if (paragraph.trim() === quote || correctionIsElsewhere(paragraph.trim(), main, role, patterns)) continue;
+    for (const raw of paragraph.split(correctionBoundary)) {
       const sentence = raw.trim();
       if ((seats.test(sentence) && (heading.test(sentence) || change.test(sentence))) ||
           replacement.test(sentence) ||
@@ -226,7 +260,7 @@ function evaluateReviewedCapacityPair(sources, reviews) {
         comparable(other.room) === comparable(main.room);
     });
     if (conflict) return review("conflicting_source_numbers", role);
-    const cue = main && findPossibleSeatCorrection(paragraphs, quote);
+    const cue = main && findPossibleSeatCorrection(paragraphs, quote, main, role, patterns);
     if (cue) return {...review("possible_source_correction", role), cue};
     excerpts[role]=quote;
     bindings[role]={offset,digest:record.digest};

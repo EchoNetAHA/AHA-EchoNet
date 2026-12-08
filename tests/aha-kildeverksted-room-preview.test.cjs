@@ -67,3 +67,29 @@ for (const ordinary of [
   'Rommet omtales i oppdatert program.',
 ]) test(`uvedkommende rettelse stopper ikke: ${ordinary}`, () =>
   assert.equal(evaluatePair(note, `${article}\n\n${ordinary}`).fits, true));
+
+for (const correction of [
+  'Rettelse: 8. desember 2026 har sal A bare 15 plasser.',
+  'Rettelse: 8.  desember 2026 har sal A bare 15 plasser.',
+  'Rettelse: 2026-12-08 har sal A bare 15 plasser.',
+  'Rettelse: Sal B har bare 15 plasser. Dette gjelder også sal A.',
+  'Rettelse: Sal B erstatter sal A og har bare 15 plasser.',
+  'Rettelse: Sal B har bare 15 plasser for begge rom.',
+  'Rettelse: Det er 15 plasser 8. desember.',
+]) test(`behold stopp ved mulig relevant rettelse: ${correction}`, () => {
+  const result = evaluatePair(note, `${article}\n\n${correction}`);
+  assert.equal(result.reason, 'possible_source_correction');
+  assert.ok(result.cue.includes('15 plasser'));
+});
+
+for (const correction of [
+  'Rettelse: Sal B har bare 15 plasser.',
+  'Rettelse: 9. desember 2026 har sal A bare 15 plasser.',
+  'Rettelse: 2026-12-09 har sal A bare 15 plasser.',
+  'Rettelse: Sal A har bare 15 plasser 9. desember 2026.',
+  'Rettelse: Sal B har 15 sitteplasser til Møte 8. desember 2026.',
+]) test(`en entydig, annen dato eller sal stanser ikke: ${correction}`, () => {
+  const result = evaluatePair(note, `${article}\n\n${correction}`);
+  assert.equal(result.fits, true);
+  assert.equal(result.available, 20);
+});
