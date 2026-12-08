@@ -5421,12 +5421,29 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "En gjennomgang fremstilles som ensidig jakt på svakheter.",
-      "critical_analysis": "Systematisk feilleting kan være nødvendig for sikkerhet og kvalitet.",
+      "critical_analysis": "Å identifisere feil kan være en nødvendig del av tilsyn, vitenskap og kritisk journalistikk. Uttrykket kan imidlertid framstille legitim gransking som smålighet eller mistenksomhet. Vurder formålet med undersøkelsen, dokumentasjonen og om kritikken fører til forbedring.",
       "cultural_hypothesis": "Vi kan oppfatte kritisk kontroll som mistillit.",
       "alternative": "Avklar formålet, metoden og kriteriene for gjennomgangen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsnytt – Geir følger opp familier som har hjemmeskole: Min oppgave er ikke å lete etter feil (25. mars 2025)",
+          "url": "https://www.utdanningsnytt.no/hjemmeundervisning-laerer-tilsyn/geir-folger-opp-familier-som-har-hjemmeskole-min-oppgave-er-ikke-a-lete-etter-feil/436153",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift og Geir Engdahls uttalelse om tilsyn med hjemmeundervisning. Åpnet artikkel og kontrollert relevant passasje. Negert kontekst, ikke opphav."
+        },
+        {
+          "title": "Journalisten – Her og nå-redaksjonen lager journalistikk med løsninger (7. september 2018)",
+          "url": "https://www.journalisten.no/schibsted-aftenposten-espen-egil-hansen/her-og-na-redaksjonen-lager-journalistikk-med-losninger/331883",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i Espen Egil Hansens refleksjon om kritisk og løsningsorientert journalistikk. Åpnet artikkel og kontrollert avsnitt under Evaluerer i Aftenposten. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6806,8 +6823,8 @@
           "url": "https://www.morgenbladet.no/aktuelt/nyslatt-mellomleder-lurer-hva-vil-det-si-a-forankre/9031149",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i en kritisk drøfting av ledelsesspråk. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i humoristisk, kritisk drøfting av forankringsmetaforen i ledelsesspråk. Åpnet artikkel og kontrollert den relevante passasjen, der ordlyden sammenlignes med fysisk forankring og stillstand. Dokumenterer kritisk omtale, ikke opphav."
         }
       ],
       "status": "utkast"
@@ -8153,12 +8170,12 @@
       "origin": null,
       "sources": [
         {
-          "title": "Aftenposten – Sodd: Kraftfull nasjonalrett skaper sterke følelser",
+          "title": "Aftenposten – Sodd: Kraftfull nasjonalrett skaper sterke følelser (17. oktober 2023)",
           "url": "https://www.aftenposten.no/historie/i/69QARQ/sodd-er-en-kraftfull-norsk-matrett-som-skaper-sterke-foelelser",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert overskrift om matkultur. Dokumenterer overskriftsbruk, ikke følelsenes faktiske utbredelse. Dokumenterer språkbruk, ikke opphav."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i den nå synlige overskriften Sodd: Kraftfull nasjonalrett skaper sterke følelser. Publisert 17. oktober 2023, oppdatert 1. mars 2024. Åpnet artikkel og kontrollert overskrift og innledning om sodd som tradisjonsmat. Resterende brødtekst bak abonnement; overskriften dokumenterer språkbruk, ikke følelsenes utbredelse."
         }
       ],
       "status": "utkast"
@@ -8305,8 +8322,8 @@
           "url": "https://www.vg.no/sport/i/KyE6Le/premier-league-historien-manchester-city-2011-21-dagen-som-endret-alt",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i synlig overskrift om en historisk ligatittel. Resten av artikkelen er ikke fulltekstkontrollert. Dokumenterer språkbruk, ikke opphav."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskriften 15. august 2021. Åpnet artikkel og kontrollert overskrift, ingress, synlige bildetekster og dato. Brødteksten er abonnementsbeskyttet; ikke fastslått hvilken hendelse overskriften sikter til ut fra tilgjengelig tekst."
         },
         {
           "title": "Forsvaret – 24. februar – dagen som endret alt",
@@ -8413,8 +8430,8 @@
           "url": "https://www.ioslo.no/a/31WAig/fortvilet-over-det-som-skjer-i-frogner-gata-naa-har-naboen-faatt-nok-f",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i gjengitt overskrift på iOslo; underliggende avisartikkel ikke fulltekstkontrollert. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskriften som iOslo gjengir fra Avisa Oslo, med dato 16. august 2026. Åpnet iOslo og kontrollert overskrift og kort ingress om krav om strakstiltak. Underliggende originalartikkel ikke kontrollert. Belegg for gjengitt overskrift, ikke opphav."
         }
       ],
       "status": "utkast"
@@ -9813,8 +9830,8 @@
           "url": "https://www.aftenposten.no/sport/fotball/i/Wj8ola/kostholdsgrep-har-gjort-saken-biff-for-helland-spiser-ikke-roedt-kjoett",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert artikkeltekst om en fotballspillers kosthold. Dokumenterer språkbruk, ikke en årsakssammenheng mellom kosthold og prestasjon. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i journalistenes brødtekst 29. oktober 2021, ikke i intervjuobjektets sitat. Åpnet artikkel og kontrollert relevant passasje; også andre trenings- og skadeforebyggende tiltak omtales. Dokumenterer språkbruk, ikke årsakssammenheng mellom kosthold og prestasjon."
         }
       ],
       "status": "utkast"
@@ -10290,12 +10307,29 @@
       "category": "argumentasjon",
       "assessment": "kontekstavhengig",
       "meaning": "Egen erfaring framheves som grunnlag for kunnskap.",
-      "critical_analysis": "Erfaring kan være relevant, men må avgrenses når den brukes til å uttale seg om andre.",
+      "critical_analysis": "Egen erfaring er en relevant kilde til kunnskap om egne opplevelser og kan avdekke forhold som formelle undersøkelser overser. Den er ikke nødvendigvis representativ for andre mennesker eller tilstrekkelig til å fastslå årsakssammenhenger. Skill mellom personlig vitnesbyrd og generelle påstander.",
       "cultural_hypothesis": "Vi verdsetter erfaringsbasert autoritet.",
       "alternative": "Beskriv erfaringen og hva den kan og ikke kan vise.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Den norske legeforening – Når kroppen vitner mot deg (2017)",
+          "url": "https://tidsskriftet.no/2017/03/personlige-opplevelser/nar-kroppen-vitner-mot-deg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i et personlig essay om forholdet mellom pasientens opplevelser og medisinske undersøkelser. Åpnet artikkel og kontrollert relevant avsnitt. Dokumenterer erfaringsbasert vitnesbyrd, ikke en medisinsk generell påstand."
+        },
+        {
+          "title": "Norske frisør- og velværebedrifter – Tidløs perfeksjonist (2021)",
+          "url": "https://nfvb.no/content/2021/9/tidlos-perfeksjonist",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i Thomas Mørks uttalelse om erfaring fra konkurransefrisering. Åpnet artikkel og kontrollert relevant avsnitt. Dokumenterer personlig erfaring, ikke en universell virkning av konkurranser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12453,8 +12487,8 @@
           "url": "https://e24.no/norsk-oekonomi/i/gkPp5L/sissener-om-ulikheten-i-norge-har-ikke-noe-problem-med-at-de-rike-blir-rikere",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i synlig overskrift; et annet perspektiv i fordelingsdebatten. Fulltekst ikke kontrollert."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift, redaksjonell brødtekst og Jan Petter Sisseners uttalelse 10. desember 2025. Åpnet artikkel og kontrollert de tre forekomstene. Dokumenterer ulike posisjoner i fordelingsdebatten, ikke uavhengig verifisering av skattelistestatistikk."
         }
       ],
       "status": "utkast"
@@ -19006,12 +19040,12 @@
       "origin": null,
       "sources": [
         {
-          "title": "Bypatrioten – Digital teknologi det neste store fra Sunnmøre?",
+          "title": "Bypatrioten – Digital teknologi det neste store fra Sunnmøre? (9. mai 2026)",
           "url": "https://bypatrioten.com/byblogg/er-digital-teknologi-det-neste-store-fra-sunnmore/",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert overskrift i spørsmålsform om digital næringsutvikling. Dokumenterer språkbruk, ikke opphav."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i spørsmålsform i overskriften Digital teknologi det neste store fra Sunnmøre?, 9. mai 2026. Åpnet artikkel og kontrollert brødtekst om næringsutvikling og regnskapssystemet Conta. Spørsmålet uttrykker forventninger, ikke dokumentasjon på framtidig utvikling."
         }
       ],
       "status": "utkast"
