@@ -4145,12 +4145,29 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Hyggelig samvær kan få tiden til å oppleves kortere.",
-      "critical_analysis": "Tidsopplevelse varierer også med aktivitet og oppmerksomhet.",
+      "critical_analysis": "Uttrykket kan uttrykke glede over fellesskap og en opplevelse av at tiden går fort. Det er ikke en universell regel om tidsopplevelse. Samvær har dessuten verdi uavhengig av hvor raskt tiden oppleves eller hvor mye man rekker.",
       "cultural_hypothesis": "Vi forbinder glede med oppslukthet.",
       "alternative": "Hyggelig samvær kan endre opplevelsen av tid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Engerdal Fjellstyre – Pen okse og driftige damer",
+          "url": "https://www.engerdal-fjellstyre.no/aktuelt/pen-okse-og-driftige-damer",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i innledningen til jaktoppdateringen, med henvisning til at oppdateringen kommer sent på kvelden. Synlig dato 3. oktober; år ikke kontrollert. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Bergensmagasinet – Hadde ikke hørt om Bergen",
+          "url": "https://bergensmagasinet.no/aktuelt/kazuki/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i journalistens tekst under Grieg og Einstein, om et tett reiseprogram. Ikke et direkte sitat fra intervjuobjektet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21488,14 +21505,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Tiden oppleves å gå raskt.",
-      "critical_analysis": "Opplevd varighet er ikke det samme som målt tid; den kan endres med aktivitet og oppmerksomhet.",
+      "critical_analysis": "Metaforen gir tiden fart, men skiller ikke mellom målt og opplevd varighet. Den kan uttrykke glede, travelhet eller bekymring over forgjengelighet. Opplevelsen av at tiden går fort er ikke i seg selv et argument for å fylle den med flere oppgaver.",
       "cultural_hypothesis": "Vi gir tid en egen bevegelse.",
       "alternative": "Skill opplevd tempo fra faktisk tidsbruk.",
       "variants": [
         "Tida flyr"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – fly (verb), betydning 3.5",
+          "url": "https://naob.no/ordbok/flyge",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i ordbokens eksempel. Beslektede former hos Knut Hamsun, Rosa (1908), s. 176, og Dag Solstad, Svik (1977), s. 157. Originalutgavene ikke kontrollert. Ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21504,12 +21530,29 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "En påstand eller forventning kan vurderes bedre senere.",
-      "critical_analysis": "Tid alene gir ikke nødvendigvis svar uten observasjoner og undersøkelse.",
+      "critical_analysis": "Uttrykket kan være en rimelig erkjennelse av usikkerhet, men tidens gang skaper ikke i seg selv kunnskap. Det kan være nødvendig å observere, samle dokumentasjon og undersøke årsaker. Skill mellom det som faktisk må avventes og det som kan avklares nå.",
       "cultural_hypothesis": "Vi bruker framtiden som en forventet prøvestein.",
       "alternative": "Angi hva som må observeres og når vurderingen kan gjøres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Språkskolen Topp Norsk – Tiden vil vise – krevende oppgave med tidsuttrykk og preposisjoner (22.04.2026)",
+          "url": "https://toppnorsk.com/2026/04/22/tiden-vil-vise-krevende-oppgave-med-tidsuttrykk-og-preposisjoner/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i pedagogisk overskrift. Dokumenterer språkbruk, ikke opphav."
+        },
+        {
+          "title": "Vigmostad & Bjørke – Bare tiden vil vise",
+          "url": "https://vigmostadbjorke.no/produkt/9788241955105-bare-tiden-vil-vise",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykkskjerne med tillegget bare i norsk boktittel; forlagets presentasjon oppgir Einar Blomgren som oversetter. Dokumenterer oversatt tittel, ikke uavhengig norsk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21541,14 +21584,23 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "La en prosess utvikle seg gradvis før videre handling.",
-      "critical_analysis": "Ventetid kan være nødvendig, men tid alene løser ikke alle problemer.",
+      "critical_analysis": "Ventetid kan være nødvendig for modning, bedring eller bedre informasjon. Men den bør ikke erstatte handling når et problem kan forebygges eller forverres ved utsettelse. Angi hva man venter på, og når situasjonen bør vurderes på nytt.",
       "cultural_hypothesis": "Vi fremstiller tid som en medhjelper.",
       "alternative": "Angi hva som forventes å utvikle seg og hvordan det følges opp.",
       "variants": [
         "ta tiden til hjelp"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – ta (verb), betydning 4.8.1",
+          "url": "https://naob.no/ordbok/ta_2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i ordbokens eksempelrekke. Ingen datert forekomst for akkurat uttrykket i dette eksemplet; ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21601,14 +21653,23 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "En handling skjer like før det blir for sent.",
-      "critical_analysis": "Det kritiske tidspunktet må være dokumentert og kan variere mellom oppgaver.",
+      "critical_analysis": "Uttrykket dramatiserer en handling som skjer like før en avgjørende frist. Det kan være treffende, men fastslår ikke alene hvor tidskritisk situasjonen var, om fristen kunne flyttes eller hvorfor handlingen kom sent.",
       "cultural_hypothesis": "Vi deler utvikling inn i avgjørende øyeblikk.",
       "alternative": "Beskriv hva som stod på spill ved ytterligere forsinkelse.",
       "variants": [
         "I den ellevte time"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – ellevte",
+          "url": "https://naob.no/ordbok/ellevte",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett fast uttrykk med henvisning til Matt 20,6 og daterte belegg fra Farmand 1968/8/19/2 og Bergljot Hobæk Haff, Sigbrits bålferd (1999), s. 13. Bibelteksten og originalutgavene ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21617,14 +21678,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "En situasjon oppleves å ha begrenset gjenværende varighet.",
-      "critical_analysis": "Varighet og risiko kan være usikre; metaforen etablerer ingen bestemt sluttdato.",
+      "critical_analysis": "Lånemetaforen fremstiller gjenværende tid som noe midlertidig man har fått til rådighet. Den kan uttrykke reell sårbarhet, men fastsetter ingen bestemt sluttdato. Skill mellom dokumenterte prognoser, usikker risiko og opplevelsen av å leve under tidspress.",
       "cultural_hypothesis": "Vi fremstiller tid som noe man midlertidig får disponere.",
       "alternative": "Angi forventet varighet, grunnlaget for den og usikkerheten.",
       "variants": [
         "leve på lånt tid"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – låne",
+          "url": "https://ordbokene.no/bm/34687",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne som eksempel under fast uttrykk på lånt tid. Ordboken beskriver kort gjenværende tid; ingen datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21633,14 +21703,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Bruke ressurser eller midlertidige tiltak for å utsette en frist.",
-      "critical_analysis": "Utsettelse kan være verdifull eller bare flytte problemet videre.",
+      "critical_analysis": "Metaforen gjør utsettelse til en transaksjon. Mer tid kan gi bedre forberedelse, men kan også koste penger, øke risiko eller flytte belastningen til andre. Vurder hva utsettelsen gjør mulig, hvem som betaler og hva som skjer dersom problemet består.",
       "cultural_hypothesis": "Vi behandler tid som en omsettelig ressurs.",
       "alternative": "Avklar hva utsettelsen koster og hva tiden skal brukes til.",
       "variants": [
         "kjøpe seg tid"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk kjøpe (seg) tid og ordrett uttrykkskjerne i Aftenposten 09.05.2017, s. 2, om britiske EU-forhandlinger. Originalavisen ikke kontrollert. Ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21649,14 +21728,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Skape mer tid til å handle eller forberede seg.",
-      "critical_analysis": "En utsatt beslutning kan gi nye risikoer og gevinster.",
+      "critical_analysis": "Metaforen fremstiller tidsmargin som en gevinst. Utsettelse kan være verdifull dersom den brukes til bedre løsninger, men er ikke automatisk en seier. Angi hva som oppnås i perioden og hvilke konsekvenser forsinkelsen får.",
       "cultural_hypothesis": "Vi beskriver tid som en fordel i konkurranse.",
       "alternative": "Vurder nytten av ekstra tid og konsekvensene av utsettelsen.",
       "variants": [
         "vinne tid"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – overforbruk",
+          "url": "https://naob.no/ordbok/overforbruk",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i Torgrim Eggen, Jern (2010), LBK, i en formulering om krise og redusert overforbruk. Originalromanen ikke kontrollert. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21665,14 +21753,31 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Finne noe å gjøre mens man venter.",
-      "critical_analysis": "Hvile, lek og ustrukturert tid er ikke nødvendigvis bortkastet.",
+      "critical_analysis": "Metaforen fremstiller ledig tid som noe man må bli kvitt. Den kan være en uskyldig beskrivelse av venting og kjedsomhet, men hvile, lek, samvær og ustrukturert tid trenger ikke gi et målbart resultat for å ha verdi.",
       "cultural_hypothesis": "Vi kan se ledig tid som et problem som må fjernes.",
       "alternative": "Vurder om tiden skal brukes, nytes eller bare få passere.",
       "variants": [
         "slå i hjel tiden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – i hjel, uttrykket slå i hjel, betydning 3",
+          "url": "https://naob.no/ordbok/i_hjel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet ordstilling og historisk skrivemåte hos Vigdis Hjorth, Fordeler og ulemper ved å være til (2005), s. 195, samt beslektet tidsmetafor hos Arne Garborg, Trætte Mænd (1891), s. 90. Originalutgavene ikke kontrollert."
+        },
+        {
+          "title": "NAOB – tid",
+          "url": "https://naob.no/ordbok/tid",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Nærstående uttrykk slå i hjel tid, med bøyd form hos Simen Ekern, Berlusconis Italia (2006), LBK. Originalboken ikke kontrollert; ikke ordrett hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21681,14 +21786,23 @@
       "category": "livsvisdom",
       "assessment": "kontekstavhengig",
       "meaning": "Gi oppmerksomhet til det som skjer nå.",
-      "critical_analysis": "Nærvær utelukker ikke nødvendig planlegging eller refleksjon over fortiden.",
+      "critical_analysis": "Nærvær kan ha verdi uten at fortiden eller fremtiden må avvises. Uttrykket kan være et nyttig korrektiv til vedvarende prestasjonspress, men planlegging, ettertanke og bearbeiding av erfaringer kan også være nødvendig. Skill mellom nærvær som ideal og et absolutt krav til oppmerksomhet.",
       "cultural_hypothesis": "Vi søker avlastning fra bekymringer gjennom nærvær.",
       "alternative": "Balanser oppmerksomhet på nåtiden med relevante framtidige behov.",
       "variants": [
         "leve i nuet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – bjørn",
+          "url": "https://naob.no/ordbok/bj%C3%B8nn",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i Fredrik Skagen, En by som ingen ainnen (2004), LBK, i sitat under ordtaket om å selge skinnet før bjørnen er skutt. Originalboken ikke kontrollert; ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
