@@ -12,6 +12,12 @@ on:
 permissions:
   contents: read
 
+# Only superseded automatic runs for the same pull request may be canceled.
+# Every main push and manual run retains a unique group.
+concurrency:
+  group: aha-launch-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   launch-gate:
     name: Critical local-first journey
