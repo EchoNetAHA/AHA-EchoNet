@@ -20038,12 +20038,29 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "Naturnær livsførsel som alternativ til moderne samfunn.",
-      "critical_analysis": "Naturnærhet garanterer ikke trygghet eller rettferdighet.",
+      "critical_analysis": "Uttrykket kan uttrykke et begrunnet ønske om mindre forurensning, stress og ressursbruk. Men tilbakevending forutsetter et bilde av en ønskelig fortid. Naturkontakt og tradisjonelle praksiser bør vurderes etter sine konkrete kvaliteter og konsekvenser, ikke automatisk gis forrang fordi de oppfattes som gamle eller naturlige.",
       "cultural_hypothesis": "Vi idealiserer natur som motbilde til samtiden.",
       "alternative": "Angi ønskede praksiser og virkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – demonisere",
+          "url": "https://naob.no/ordbok/demonisere",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i sitat fra Vår Kirke 1970/17/3/4, der det omtales som rousseausk. Dokumenterer norsk bruk og tilskrivning i sitatet, ikke at Rousseau selv formulerte slagordet. Originalutgaven ikke kontrollert."
+        },
+        {
+          "title": "NAOB – stressende",
+          "url": "https://naob.no/ordbok/stressende",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk som del av sammensetning i VG 21.11.1970, s. 22, knyttet til forurensning og stressende bymiljø. Originalavisen ikke kontrollert. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20052,12 +20069,21 @@
       "category": "filosofi",
       "assessment": "misvisende",
       "meaning": "Naturlige prosesser gis autoritet som forbilde.",
-      "critical_analysis": "Naturen har ikke én vilje; naturlige forhold er ikke automatisk ønskelige.",
+      "critical_analysis": "Metaforen gir naturen kunnskap og vurderingsevne. Å lære av økologiske prosesser kan være nyttig, men en naturlig forekomst eller prosess er ikke i seg selv et bevis på at noe er godt, trygt eller etisk riktig. Skill mellom empirisk kunnskap om naturen og menneskelige verdivalg.",
       "cultural_hypothesis": "Vi gir natur moralsk autoritet.",
       "alternative": "Skill naturbeskrivelse fra verdivalg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Oi! Mat og Drikke – Trønderoster til VM!",
+          "url": "https://oimat.no/nyheter/troenderoster-til-vm/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk presentert som Litlvea Gårds motto i produsentomtalen i forbindelse med oste-VM og Matprisen 2018. Dokumenterer omtalt markedsføringsspråk, ikke kvaliteten eller sikkerheten ved produktene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20119,14 +20145,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Leve med hensyn til naturprosesser.",
-      "critical_analysis": "Pakt er et ideal, ikke en målbar tilstand.",
+      "critical_analysis": "Paktmetaforen uttrykker et ideal om gjensidig hensyn og tilpasning. Naturen er imidlertid ikke én avtalepart med entydige interesser. Vurder konkret ressursbruk, naturmangfold, lokale forhold og hvilke avveininger som gjøres, fremfor å behandle idealet som dokumentert miljøtilstand.",
       "cultural_hypothesis": "Vi fremstiller natur som samarbeidspartner.",
       "alternative": "Angi ressursbruk, påvirkning og forbedringskriterier.",
       "variants": [
         "leve i pakt med naturen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – St.meld. nr. 39 (2000–2001), Friluftsliv, kap. 3.3.2",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-39-2000-2001-/id194963/?ch=3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykkskjernen leve i pakt med naturen i nynorsk tekst om friluftsliv, kulturminner og kunnskap om ressursbruk. Dokumenterer politisk språkbruk og ideal, ikke dokumentert bærekraft i alle praksiser."
+        },
+        {
+          "title": "NAOB – økolandsby",
+          "url": "https://naob.no/ordbok/%C3%B8kolandsby",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med bo i stedet for leve i Bergens Tidende 28.06.2008, s. 6, om økolandsbyen i Hurdal. Originalavisen ikke kontrollert. Ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20160,12 +20203,29 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Naturhendelser tolkes som gjengjeldelse.",
-      "critical_analysis": "Fysiske prosesser har ikke dokumentert moralsk vilje.",
+      "critical_analysis": "Metaforen kan gjøre menneskelige årsaker og konsekvenser forståelige, men tillegger naturprosesser en moralsk hensikt. Skill mellom fysiske mekanismer, menneskers bidrag til risiko og etisk ansvar. Naturhendelser innebærer ikke at naturen selv straffer eller fordeler skyld.",
       "cultural_hypothesis": "Vi forteller om konsekvenser som straff.",
       "alternative": "Beskriv mekanismer og årsakssammenhenger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Vagant – Lorraine Daston, Naturkatastrofer som moralske beretninger (utdrag av Mot naturen)",
+          "url": "https://www.vagant.no/mot-naturen-okologi-genmodifisering-miljo-lorraine-daston/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i norsk oversatt bokutdrag som eksplisitt analyserer hevnmetaforen i omtale av naturkatastrofer og Fukushima. Dokumenterer kritisk språkbruk og forfatterens fortolkning, ikke en uavhengig kontroll av alle avisenes ordlyd."
+        },
+        {
+          "title": "Michael 2024; 21: 161–164 – Å takle naturens hevn – antibiotika og resistens",
+          "url": "https://www.michaeljournal.no/article/2024/06/%C3%85%20takle%20naturens%20hevn%20%E2%80%93%20antibiotika%20og%20resistens",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i artikkeltittel. Brødteksten omtaler resistensseleksjon og antibiotikabruk. Dokumenterer metaforisk fagformidling, ikke at bakterier har moralsk vilje. DOI 10.56175/michael.11440."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20200,14 +20260,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Være utsatt for forhold utenfor egen kontroll.",
-      "critical_analysis": "Sårbarheten kan ofte reduseres.",
+      "critical_analysis": "Uttrykket kan være treffende når mennesker møter en fare uten umiddelbar kontroll. Det bør likevel skilles mellom selve naturhendelsen og hvor utsatt mennesker er. Beredskap, arealbruk, varsling og forebygging kan endre sårbarheten uten at naturhendelsen kan stanses.",
       "cultural_hypothesis": "Vi fremstiller naturfare som avmakt.",
       "alternative": "Skill hendelse, eksponering og forebygging.",
       "variants": [
         "være prisgitt naturkreftene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – prisgi",
+          "url": "https://ordbokene.no/bm/46250",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd uttrykksform i ordbokens eksempel om å være prisgitt naturkreftene. Dokumenterer etablert betydning og bruk, ikke opphav."
+        },
+        {
+          "title": "Aftenposten – Dag Olav Hessen: Klimaet vil ikke ordne seg (28.02.2020)",
+          "url": "https://www.aftenposten.no/amagasinet/i/AdgeKE/dag-olav-hessen-klimaet-vil-ikke-ordne-seg-det-er-for-sent-for-det",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i journalistens ingress om en dramatisk fjelltur. Dato, ingress og synlig innledning kontrollert; abonnementsbeskyttet fortsettelse ikke kontrollert. Ikke direkte sitat fra Hessen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20216,12 +20293,21 @@
       "category": "samfunn",
       "assessment": "upresist",
       "meaning": "Økosystemer fremstilles som harmoniske.",
-      "critical_analysis": "Økosystemer forandres også uten menneskelig inngrep.",
+      "critical_analysis": "Balanse kan være en nyttig faglig eller politisk metafor for bestemte økologiske funksjoner. Den blir upresis hvis naturen fremstilles som en opprinnelig, uforanderlig harmoni. Økosystemer endrer seg også uten menneskelige inngrep. Angi hvilke funksjoner, arter, påvirkninger og tidsperioder som menes.",
       "cultural_hypothesis": "Vi idealiserer stabilitet.",
       "alternative": "Angi funksjoner, arter og tidsperiode.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Miljødirektoratet – Samfunnsplanlegging, utdrag av Nordre Follo kommuneplan 2025–2040",
+          "url": "https://www.miljodirektoratet.no/ansvarsomrader/klima/for-myndigheter/klimatilpasning/veiledning-til-statlige-planretningslinjer-for-klimatilpasning/samfunnsplanlegging/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i gjengitt kommuneplan, knyttet til flom, erosjon og skred. Dokumenterer kommunal målformulering i direktoratets gjengivelse, ikke målt økologisk tilstand eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20255,12 +20341,29 @@
       "category": "filosofi",
       "assessment": "upresist",
       "meaning": "Et mønster fremstilles som ufravikelig.",
-      "critical_analysis": "Vitenskapelige lover og moralske regler er forskjellige.",
+      "critical_analysis": "Uttrykket kan vise til vitenskapelige lovmessigheter, men også brukes som moralsk autoritet eller bilde på noe uunngåelig. En beskrivelse av hvordan naturfenomener opptrer, avgjør ikke alene hvordan mennesker bør handle. Presiser om det menes en fysisk lov, et statistisk mønster eller et normativt standpunkt.",
       "cultural_hypothesis": "Vi gir natur autoritet som regelgiver.",
       "alternative": "Presiser hvilken sammenheng som menes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – naturlov",
+          "url": "https://naob.no/ordbok/naturlov",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i Erling Winsnes, Strandhugg (1928), s. 102. Ordboken skiller naturvitenskapelig lovmessighet fra overført betydning. Originalutgaven ikke kontrollert."
+        },
+        {
+          "title": "NAOB – kompass",
+          "url": "https://naob.no/ordbok/kompass",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i Harald Noreng, Christian Braunmann Tullin (1951), s. 112, i en formulering som knytter naturens lov til moralsk rettesnor. Dokumenterer et normativt brukstilfelle, ikke moralsk gyldighet. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20269,14 +20372,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Tilpasse virksomhet til økologiske vilkår.",
-      "critical_analysis": "Miljøhensyn kan også stå mot hverandre.",
+      "critical_analysis": "Metaforen kan uttrykke konkret tilpasning til klima, årstider og økologiske grenser. Men naturens premisser utgjør ikke én ferdig beslutningsregel: ulike miljøhensyn kan stå mot hverandre. Beskriv hvilke begrensninger som gjelder, hvem som berøres, og hvilke avveininger som er nødvendige.",
       "cultural_hypothesis": "Vi ser natur som ramme for handling.",
       "alternative": "Angi konkrete økologiske begrensninger.",
       "variants": [
         "leve på naturens premisser"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk Permakulturforening – En merkedag på Handnesøya (06.03.2026)",
+          "url": "https://www.permakultur.no/en-merkedag-pa-handnesoya-permakulturen-slar-rot-pa-helgeland/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd form lever på naturens premisser i avsnittet Arven fra fiskerbonden, knyttet til vær, vind og behov for robuste systemer i et øysamfunn. Dokumenterer organisasjonens språkbruk, ikke evaluering av tiltakene."
+        }
+      ],
       "status": "utkast"
     },
     {
