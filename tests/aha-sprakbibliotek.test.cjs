@@ -887,8 +887,8 @@ assert.match(byWord("limbo").meaning,/aldri del av offisiell lære/);
 assert.ok(data.meaning_groups.slice(137,142).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V32: kropp, helse og bevissthet
-assert.equal(data.meaning_groups.slice(142).length,5);
-assert.equal(data.meaning_groups.slice(142).flatMap(g=>g.members).length,25);
+assert.equal(data.meaning_groups.slice(142,147).length,5);
+assert.equal(data.meaning_groups.slice(142,147).flatMap(g=>g.members).length,25);
 assert.equal(byWord("fantomsmerter").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("fantomsmerter").lexical.word_classes),["substantiv"]);assert.equal(byWord("fantomsmerter").sources[0].url,"https://naob.no/ordbok/fantomsmerte");assert.equal(byWord("fantomsmerter").lexical.etymology_sources.length,1);
 assert.equal(byWord("høyfeber").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("høyfeber").lexical.word_classes),["substantiv"]);assert.equal(byWord("høyfeber").sources[0].url,"https://naob.no/ordbok/h%C3%B8yfeber");assert.equal(byWord("høyfeber").lexical.etymology_sources.length,1);
 assert.equal(byWord("høysnue").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("høysnue").lexical.word_classes),["substantiv"]);assert.equal(byWord("høysnue").sources[0].url,"https://naob.no/ordbok/h%C3%B8ysnue");assert.equal(byWord("høysnue").lexical.etymology_sources.length,1);
@@ -916,7 +916,7 @@ assert.equal(byWord("gåsegang").status,"kildekontrollert");assert.deepEqual(Arr
 assert.equal(byWord("tafatt").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("tafatt").lexical.word_classes),["adjektiv"]);assert.equal(byWord("tafatt").sources[0].url,"https://naob.no/ordbok/tafatt_1");assert.equal(byWord("tafatt").lexical.etymology_sources.length,1);
 assert.match(byWord("stuporøs").meaning,/psykiske årsaker/);
 assert.match(byWord("tæring").meaning,/tuberkulose/);
-assert.ok(data.meaning_groups.slice(142).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(142,147).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V33 – historiske talemåter og litterære uttrykk
 assert.equal(byWord("der ligger hunden begravet").status,"kildekontrollert");assert.equal(byWord("der ligger hunden begravet").sources[0].url,"https://naob.no/ordbok/hund");assert.equal(byWord("der ligger hunden begravet").lexical.etymology_sources.length,0);
@@ -944,7 +944,7 @@ assert.equal(byWord("en fjær i hatten").status,"kildekontrollert");assert.equal
 assert.equal(byWord("full som en alke").status,"kildekontrollert");assert.equal(byWord("full som en alke").sources[0].url,"https://naob.no/ordbok/alke");assert.equal(byWord("full som en alke").lexical.etymology_sources.length,1);
 assert.equal(byWord("få blod på tann").status,"kildekontrollert");assert.equal(byWord("få blod på tann").sources[0].url,"https://naob.no/ordbok/blod");assert.equal(byWord("få blod på tann").lexical.etymology_sources.length,1);
 assert.equal(byWord("last og brast").status,"kildekontrollert");assert.equal(byWord("last og brast").sources[0].url,"https://naob.no/ordbok/last_2");assert.equal(byWord("last og brast").lexical.etymology_sources.length,1);
-assert.ok(data.meaning_groups.slice(147).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(147,152).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 assert.match(byWord("i grevens tid").lexical.etymology,/ikke entydig/);
 assert.match(byWord("rette baker for smed").lexical.etymology,/Wessel/);
 
@@ -977,7 +977,7 @@ assert.equal(byWord("tumulter").status,"kildekontrollert");assert.deepEqual(Arra
 assert.match(byWord("oppesen").lexical.etymology,/Usikkert/);
 assert.match(byWord("virak").meaning,/røkelse/);
 assert.ok(!byWord("kulse").review_flags.includes("uavklart_form"));
-assert.ok(data.meaning_groups.slice(152).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(152,157).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V35 – substantiver, kulturhistorie og personbetegnelser
 assert.equal(byWord("nikkedukke").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("nikkedukke").lexical.word_classes),["substantiv"]);assert.equal(byWord("nikkedukke").sources[0].url,"https://naob.no/ordbok/nikkedukke");assert.equal(byWord("nikkedukke").lexical.etymology_sources.length,0);
@@ -1008,7 +1008,7 @@ assert.equal(byWord("jobspost").status,"kildekontrollert");assert.deepEqual(Arra
 assert.ok(byWord("gringo").review_flags.includes("historisk_eller_sensitiv_bruk"));
 assert.ok(byWord("vardøgger").review_flags.includes("normalisering_må_kontrolleres"));
 assert.ok(!byWord("serpentiner").review_flags.includes("uavklart_form"));
-assert.ok(data.meaning_groups.slice(157).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(157,162).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V36 – låneord og eldre uttrykksformer
 assert.equal(byWord("sogar").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("sogar").lexical.word_classes),["adverb"]);assert.equal(byWord("sogar").sources[0].url,"https://naob.no/ordbok/sogar");assert.equal(byWord("sogar").lexical.etymology_sources.length,1);
@@ -1038,7 +1038,7 @@ assert.equal(byWord("krumspring").status,"kildekontrollert");assert.deepEqual(Ar
 assert.equal(byWord("ilddåp").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ilddåp").lexical.word_classes),["substantiv"]);assert.equal(byWord("ilddåp").sources[0].url,"https://naob.no/ordbok/ildd%C3%A5p");assert.equal(byWord("ilddåp").lexical.etymology_sources.length,0);
 assert.ok(byWord("køpenickade").review_flags.includes("normalisering_må_kontrolleres"));
 assert.ok(byWord("promiskuøs").review_flags.includes("historisk_eller_sensitiv_bruk"));
-assert.ok(data.meaning_groups.slice(162).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(162,167).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V37 – eldre verb, dialektord og litterære former
 assert.equal(byWord("styve").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("styve").lexical.word_classes),["verb"]);assert.equal(byWord("styve").sources[0].url,"https://naob.no/ordbok/styve");assert.equal(byWord("styve").lexical.etymology_sources.length,1);
@@ -1069,7 +1069,7 @@ assert.equal(byWord("uting").status,"kildekontrollert");assert.deepEqual(Array.f
 assert.ok(byWord("evneveik").review_flags.includes("historisk_eller_sensitiv_bruk"));
 assert.match(byWord("uglesett").lexical.etymology,/usikkert/);
 assert.ok(!byWord("styve").review_flags.includes("normalisering_må_kontrolleres"));
-assert.ok(data.meaning_groups.slice(167).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(167,172).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V38 – historiske munnhell og folkelige vendinger
 assert.equal(byWord("ugler i mosen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ugler i mosen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("ugler i mosen").sources[0].url,"https://naob.no/ordbok/ugler");assert.equal(byWord("ugler i mosen").lexical.etymology_sources.length,1);
@@ -1101,7 +1101,7 @@ assert.match(byWord("ugler i mosen").lexical.etymology,/ulve i mosen/);
 assert.match(byWord("tungen på vektskålen").lexical.etymology,/usikkert/);
 assert.match(byWord("rosinen i pølsa").lexical.etymology,/blodpølsen/);
 assert.ok(!byWord("saken er biff").review_flags.includes("normalisering_må_kontrolleres"));
-assert.ok(data.meaning_groups.slice(172).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(172,177).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V39 – utrop, forsterkende ord og folkelig språk
 assert.equal(byWord("jøye meg").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("jøye meg").lexical.word_classes),["uttrykk"]);assert.equal(byWord("jøye meg").sources[0].url,"https://naob.no/ordbok/j%C3%B8ye_1");assert.equal(byWord("jøye meg").lexical.etymology_sources.length,0);
@@ -1132,7 +1132,7 @@ assert.equal(byWord("få så hatten passer").status,"kildekontrollert");assert.d
 assert.match(byWord("jubalong").lexical.etymology,/ikke sikkert/);
 assert.match(byWord("stas").lexical.etymology,/ikke entydig/);
 assert.equal(byWord("jøye meg").lexical.etymology,null);
-assert.ok(data.meaning_groups.slice(177).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(177,182).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V40 – historiske, bibelske og litterære referanser
 assert.equal(byWord("rubicon").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("rubicon").lexical.word_classes),["substantiv"]);assert.equal(byWord("rubicon").sources[0].url,"https://snl.no/Rubicon");assert.equal(byWord("rubicon").lexical.etymology_sources.length,0);
@@ -1162,4 +1162,4 @@ assert.equal(byWord("trådkors").status,"kildekontrollert");assert.deepEqual(Arr
 assert.equal(byWord("da capo").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("da capo").lexical.word_classes),["uttrykk"]);assert.equal(byWord("da capo").sources[0].url,"https://snl.no/da_capo");assert.equal(byWord("da capo").lexical.etymology_sources.length,0);
 assert.match(byWord("gå over rubicon").lexical.etymology,/49 f.Kr./);
 assert.match(byWord("kilevink").lexical.etymology,/usikkert/);
-assert.ok(data.meaning_groups.slice(182).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(182,187).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
