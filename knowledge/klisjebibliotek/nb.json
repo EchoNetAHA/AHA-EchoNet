@@ -441,7 +441,16 @@
       "alternative": "Dette er situasjonen nå; hva kan endres?",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Annjo Klungervik Greenall – Norsk reality og teksterens virkelighet, s. 100–101",
+          "url": "https://www.ntnu.no/ojs/index.php/ntot/article/download/6499/5789#page=11",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt s. 101, også kontrollert i sidebilde: forskeren gjengir hoveduttrykket som norsk undertekst til engelsk It is what it is og drøfter denne akseptbetydningen som en kalkering. Dokumenterer et oversettelseseksempel; TV-opptaket er ikke kontrollert separat, og norsk førsteforekomst er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -563,7 +572,16 @@
       "alternative": "Beskriv hvem som sørger og hvordan det kommer til uttrykk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – En hel nasjon i sorg (16.04.2007)",
+          "url": "https://www.vg.no/nyheter/i/W9JkQ/en-hel-nasjon-i-sorg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskriften, med utvidet setningsform i ingressen. Artikkelen formidler en amerikansk presidentuttalelse etter en tragedie. Norsk redaksjonell formulering, ikke ordrett sitat på originalspråket eller dokumentasjon av alle innbyggeres følelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1041,7 +1059,24 @@
       "alternative": "Avklar hvordan vi kan støtte hverandres arbeid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Bergen, K2 Nytt – Vi må spille hverandre gode (10.03.2017)",
+          "url": "https://k2info.w.uib.no/nb_no/2017/03/10/vi-ma-spille-hverandre-gode/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift i instituttets ledertekst om konkurransekultur i akademia. Knytter uttrykket til godfot-teorien og foreslår å belønne seniorer som løfter juniorer. Sekundær omtale av fotballteorien, ikke opphavsbelegg."
+        },
+        {
+          "title": "Fagbladet – Helsefagarbeider Oscar: Vi må spille hverandre gode (15.01.2022)",
+          "url": "https://www.fagbladet.no/meninger/helsefagarbeider-oscar-vi-ma-spille-hverandre-gode/156962",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift; beslektet oppfordring i innleggets brødtekst om samarbeid mellom helseprofesjoner. Dokumenterer språkbruk i et meningsinnlegg, ikke en empirisk effektmåling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1109,7 +1144,24 @@
       "alternative": "Navngi utfordringene og de berørte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Norge og Ukraina signerte en ny, modernisert frihandelsavtale",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-og-ukraina-signerte-en-ny-modernisert-frihandelsavtale/id3096094/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett del av norsk gjengivelse av den ukrainske første visestatsministerens uttalelse om forventede fordeler av handelsavtalen. Knyttet til krig og økonomisk samarbeid; originalspråklig uttalelse ikke kontrollert."
+        },
+        {
+          "title": "Regjeringen.no – Norge støtter ukrainske sivilsamfunnsorganisasjoner direkte",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-stotter-ukrainske-sivilsamfunnsorganisasjoner-direkte/id3075324/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett del av norsk gjengivelse av Oleksandra Matviichuks uttalelse om sivilsamfunnets rolle i en krigssituasjon. Dokumenterer konkret krisekontekst; originalspråklig uttalelse ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2385,7 +2437,16 @@
       "alternative": "Vis utviklingen over tid og uttrykk usikkerheten.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Statistisk sentralbyrå – Nå snur det: Normalisering av norsk økonomi i vente (04.06.2021)",
+          "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene/artikler/na-snur-det-normalisering-av-norsk-okonomi-i-vente",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift om forventet økonomisk vendepunkt etter pandemien. Brødteksten angir prognoser og forutsetninger. Belegger prognosespråk, ikke at prognosen faktisk slo til."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3322,7 +3383,24 @@
       "alternative": "Vær vennlig uten å kreve at alle viser bestemte følelser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kristine Aure – Hvorfor smiler du alltid",
+          "url": "https://dedication.blogg.no/hvorfor-smiler-du-alltid.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsluttende oppfordring på personlig blogg med trenings- og produktomtale. Dokumenterer motivasjonsspråk i en personlig og kommersiell kontekst, ikke universell virkning av smil."
+        },
+        {
+          "title": "Birthes rom – Smil (juli 2012)",
+          "url": "https://birthesrom.blogspot.com/2012/07/smil.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett innledning til en gjengitt tekst om smilets verdi. Personlig blogg som videreformidler dikt; forfatter og originalutgave ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5294,7 +5372,24 @@
       "alternative": "Forklar formålet med praksisen og når den kan endres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Hva mener vi med bedriftskultur?",
+          "url": "https://ndla.no/nb/r/kommunikasjon-og-yrkesutovelse-sr-ssh-vg2/hva-mener-vi-med-bedriftskultur/6989d0ba0b",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i mellomtittel og brødtekst om sosialisering av nye ansatte, normer og endring. Læringsressursen er merket med utgått læreplan; brukes som språkbruksbelegg, ikke som aktuell læreplanreferanse."
+        },
+        {
+          "title": "Sykepleien – Disse ordene bør du aldri si til en sykepleier (2024)",
+          "url": "https://sykepleien.no/2024/11/disse-ordene-bor-du-aldri-si-til-en-sykepleier",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i kritisk omtale av uttrykket i en kåring, med kommentar om at det kan begrense faglig autonomi. Belegger kritisk språkbruk; ikke representativ frekvensmåling av hele yrkesgruppen."
+        }
+      ],
       "status": "utkast"
     },
     {
