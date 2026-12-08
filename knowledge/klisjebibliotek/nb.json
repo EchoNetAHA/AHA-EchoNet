@@ -3341,7 +3341,16 @@
       "alternative": "Undersøk faren og anerkjenn opplevelsen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Løpeentusiaster som ikke bryr seg om resultatlisten",
+          "url": "https://www.vg.no/forbruker/i/JOBp27/loepeentusiaster-som-ikke-bryr-seg-om-resultatlisten",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt formulering i intervju under mellomtittelen Ikke noe å være redd for, som oppmuntring til mosjonister som frykter å komme sist. Konkret kontekst, ikke nødvendigvis avvisning av følelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5040,7 +5049,16 @@
       "alternative": "Begrunn hvorfor saken bør prioriteres eller ikke.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "tusentankeriord – september 2016",
+          "url": "https://tusentankeriord.blogg.no/2016/09",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Personlig blogginnlegg fra september 2016 bruker utvidet ordlyd med rett og slett mellom er og ikke, om å avstå fra å forsvare og forklare egen situasjon. Beslektet bruksbelegg, ikke eksakt hovedform eller medisinsk råd."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6800,7 +6818,16 @@
       "alternative": "Beskriv konkret årsakssammenheng eller angi at det er en trosfortolkning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "MEning – Det er karma",
+          "url": "https://kariengesvik.blogg.no/det-er-karma.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Personlig blogg 14.02.2023 bruker eksakt uttrykk i tittel og brødtekst om forestillingen om at handlinger vender tilbake til en selv. Bruksbelegg, ikke dokumentasjon av en universell årsakslov eller religiøs fagdefinisjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10009,7 +10036,24 @@
       "alternative": "Forklar normer, handlingsrom og samtidige motstemmer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Den norske legeforening – Andre tider",
+          "url": "https://tidsskriftet.no/2014/09/tidligere-i-tidsskriftet/andre-tider",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel fra 2014 bruker eksakt ordsekvens i innledningen om levekår og sykehusbehandling beskrevet i en kasuistikk fra 1927. Belegget dateres til 2014, ikke 1927; originalutgaven er ikke kontrollert separat."
+        },
+        {
+          "title": "iLaks – Det var andre tider på 70-tallet",
+          "url": "https://ilaks.no/det-var-andre-tider-pa-70-tallet-og-det-ble-gjort-forsok-som-ikke-ville-sluppet-igjennom-med-dagens-kunnskap/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 25.07.2017 bruker uttrykket i overskrift og forskeruttalelse om tidligere forsøkspraksis. Dokumenterer kontekstualisering av fortiden, ikke verifikasjon av forskningspåstandene."
+        }
+      ],
       "status": "utkast"
     },
     {
