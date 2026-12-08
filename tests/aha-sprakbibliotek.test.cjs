@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,425);
+assert.equal(api.stats(entries).checked,450);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,182);
+assert.equal(api.stats(entries).etymologies,202);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,91);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,413);
+assert.equal(data.meaning_groups.length,97);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,438);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,393);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,418);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,425);
+assert.equal(api.stats(entries).checked,450);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -529,8 +529,8 @@ assert.equal(byWord("fata morgana").sources[0].url,"https://snl.no/fatamorgana")
 assert.ok(data.meaning_groups.slice(80,85).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V21: fremmedord og låneord
-assert.equal(data.meaning_groups.slice(85).length,6);
-assert.equal(data.meaning_groups.slice(85).flatMap(g=>g.members).length,25);
+assert.equal(data.meaning_groups.slice(85,91).length,6);
+assert.equal(data.meaning_groups.slice(85,91).flatMap(g=>g.members).length,25);
 assert.equal(byWord("ad notam").status,"kildekontrollert");assert.ok(byWord("ad notam").lexical.word_classes.includes("adverb"));assert.equal(byWord("ad notam").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("sic").status,"kildekontrollert");assert.ok(byWord("sic").lexical.word_classes.includes("adverb"));assert.equal(byWord("sic").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("apropos").status,"kildekontrollert");assert.ok(byWord("apropos").lexical.word_classes.includes("substantiv"));assert.equal(byWord("apropos").lexical.etymology_sources[0].supports,"etymology");
@@ -558,4 +558,38 @@ assert.equal(byWord("pekuniær").status,"kildekontrollert");assert.ok(byWord("pe
 assert.equal(byWord("poste restante").status,"kildekontrollert");assert.ok(byWord("poste restante").lexical.word_classes.includes("adverb"));assert.equal(byWord("poste restante").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("apropos").sources[0].url,"https://naob.no/ordbok/apropos_1");
 assert.ok(["modus vivendi","summa summarum","kurant"].every(w=>byWord(w).status==="kandidat"));
-assert.ok(data.meaning_groups.slice(85).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(85,91).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V22: historiske ord og begreper
+assert.equal(data.meaning_groups.slice(91).length,6);
+assert.equal(data.meaning_groups.slice(91).flatMap(g=>g.members).length,25);
+assert.equal(byWord("annal").status,"kildekontrollert");assert.ok(byWord("annal").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("forlene").status,"kildekontrollert");assert.ok(byWord("forlene").lexical.word_classes.includes("verb"));
+assert.equal(byWord("vicomte").status,"kildekontrollert");assert.ok(byWord("vicomte").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gemalen").status,"kildekontrollert");assert.ok(byWord("gemalen").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("konstabel").status,"kildekontrollert");assert.ok(byWord("konstabel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kvartermester").status,"kildekontrollert");assert.ok(byWord("kvartermester").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("fylking").status,"kildekontrollert");assert.ok(byWord("fylking").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("batalje").status,"kildekontrollert");assert.ok(byWord("batalje").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("faneflukt").status,"kildekontrollert");assert.ok(byWord("faneflukt").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("harnisk").status,"kildekontrollert");assert.ok(byWord("harnisk").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("bandolær").status,"kildekontrollert");assert.ok(byWord("bandolær").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("utfallsport").status,"kildekontrollert");assert.ok(byWord("utfallsport").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("karjol").status,"kildekontrollert");assert.ok(byWord("karjol").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("jekteskipper").status,"kildekontrollert");assert.ok(byWord("jekteskipper").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("drosjebil").status,"kildekontrollert");assert.ok(byWord("drosjebil").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("kolonial").status,"kildekontrollert");assert.ok(byWord("kolonial").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("manufakturforretning").status,"kildekontrollert");assert.ok(byWord("manufakturforretning").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("hestehandel").status,"kildekontrollert");assert.ok(byWord("hestehandel").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("disponent").status,"kildekontrollert");assert.ok(byWord("disponent").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("gasje").status,"kildekontrollert");assert.ok(byWord("gasje").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("husholderske").status,"kildekontrollert");assert.ok(byWord("husholderske").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("bestyrerinne").status,"kildekontrollert");assert.ok(byWord("bestyrerinne").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("hustru").status,"kildekontrollert");assert.ok(byWord("hustru").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("matrone").status,"kildekontrollert");assert.ok(byWord("matrone").lexical.word_classes.includes("substantiv"));
+assert.equal(byWord("fruentimmer").status,"kildekontrollert");assert.ok(byWord("fruentimmer").lexical.word_classes.includes("substantiv"));
+assert.ok(["annal","forlene","vicomte","gemalen","konstabel","kvartermester","fylking","batalje","faneflukt","harnisk","bandolær","karjol","kolonial","disponent","gasje","husholderske","bestyrerinne","hustru","matrone","fruentimmer"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
+assert.equal(byWord("kolonial").sources[0].url,"https://naob.no/ordbok/kolonial_1");
+assert.equal(byWord("gemalen").sources[0].url,"https://naob.no/ordbok/gemal");
+assert.ok(["autovogn","herrekvipering"].every(w=>byWord(w).status==="kandidat"));
+assert.ok(data.meaning_groups.slice(91).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
