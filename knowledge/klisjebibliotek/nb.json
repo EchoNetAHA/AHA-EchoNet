@@ -20500,12 +20500,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Miljøforbedringer antas å gi markedsfordeler.",
-      "critical_analysis": "Lønnsomhet viser ikke alene bærekraft, og gevinst er ikke garantert.",
+      "critical_analysis": "Miljøforbedringer kan gi konkurransefordeler, men markedsgevinst og miljøgevinst er to forskjellige størrelser. Tiltak kan være nødvendige selv når de ikke øker lønnsomheten. Angi hvilke miljøvirkninger som måles og hvilke økonomiske gevinster som faktisk er dokumentert.",
       "cultural_hypothesis": "Vi forener samfunnsansvar og insentiver.",
       "alternative": "Mål miljøvirkning og økonomisk resultat separat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Prop. 120 S (2021–2022), Jordbruksoppgjøret 2022, vedlegg",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-120-s-20212022/id2913926/?ch=11",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i punkt 1.9.11, arbeidsgrupper og utredninger, om norsk grøntsektor. Avtaleteksten er datert 16.05.2022. Dokumenterer institusjonell språkbruk og et utredningstema, ikke påvist konkurransegevinst eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20514,12 +20523,29 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Hele verdikjeden sies å ivareta bærekraft.",
-      "critical_analysis": "Påstanden krever avgrensning og sporbarhet.",
+      "critical_analysis": "Helhetlig bærekraft kan være et legitimt mål for en verdikjede. Uttrykket blir upresist dersom det ikke angir hvilke ledd, miljøvirkninger, arbeidsforhold og økonomiske hensyn som omfattes. Et mål eller et lovgrunnlag dokumenterer ikke at alle ledd allerede oppfyller kravene.",
       "cultural_hypothesis": "Vi fremstiller ansvar som ubrutt kjede.",
       "alternative": "Dokumenter relevante leverandører og livsløp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Prop. 56 S (2024–2025), Den internasjonale kaffeavtalen",
+          "url": "https://www.regjeringen.no/no/dokumenter/prop.-56-s-20242025/id3091932/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i innledningen om avtalens økonomiske, sosiale og miljømessige formål. Dokumenterer målformulering, ikke oppnådd bærekraft."
+        },
+        {
+          "title": "Regjeringen – Ny lov om bærekraftige produkter (2024)",
+          "url": "https://www.regjeringen.no/no/aktuelt/ny-lov-om-barekraftige-produkter/id3046664/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet adjektivisk formulering om mer bærekraftig produksjon og forbruk i alle ledd, knyttet til levetid, reparasjon og avfall. Dokumenterer offentlig språkbruk, ikke fullstendig gjennomføring av mål eller gjeldende detaljkrav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20553,12 +20579,21 @@
       "category": "medier",
       "assessment": "upresist",
       "meaning": "Et tiltak fremstilles som gunstig for klimaet.",
-      "critical_analysis": "Virkningen avhenger av systemgrenser og alternativ.",
+      "critical_analysis": "Ordet tillegger et produkt eller tiltak en positiv klimaegenskap, men sier ikke alene hvor stor virkningen er, sammenlignet med hva, eller hvilke deler av livsløpet som inngår. Skill dokumenterte utslippsreduksjoner fra en generell positiv karakteristikk.",
       "cultural_hypothesis": "Vi knytter tekniske valg til miljøverdi.",
       "alternative": "Dokumenter utslippsvirkning og metode.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – klimavennlig",
+          "url": "https://naob.no/ordbok/klimavennlig",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboksregistrering og bøyd form i Aftenposten 07.03.1997, s. 14, om råvarer til biodiesel. Originalavisen ikke kontrollert. Sitatet dokumenterer språkbruk, ikke råvarenes faktiske klimavirkning eller første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20621,12 +20656,29 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Fravær av bestemte utslipp.",
-      "critical_analysis": "Fravær i bruksfasen er ikke nødvendigvis fravær gjennom hele livsløpet.",
+      "critical_analysis": "Nullutslipp kan være et presist teknisk begrep når utslippstype, sted og fase er angitt. En utslippsfri bruksfase innebærer ikke automatisk utslippsfri produksjon av maskiner, drivstoff eller energi. Kritikken gjelder uklar avgrensning, ikke all faglig bruk av ordet.",
       "cultural_hypothesis": "Vi knytter null til fullstendig løsning.",
       "alternative": "Angi utslippstype og fase.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nullutslipp",
+          "url": "https://naob.no/ordbok/nullutslipp",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboksdefinisjon og ordrett bruksbelegg fra Bergens Tidende 09.10.1998, s. 6, om kloakkanlegg. Originalavisen ikke kontrollert; ikke første forekomst."
+        },
+        {
+          "title": "Miljødirektoratet – Veileder: Lokale klimakrav til bygge- og anleggsplasser",
+          "url": "https://www.miljodirektoratet.no/ansvarsomrader/klima/for-myndigheter/kutte-utslipp-av-klimagasser/klima-og-energitiltak/lokale-klimakrav-til-bygge-og-anleggsplasser/",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett fagbegrep i avsnittet Nullutslipp eller utslippsfritt; innledningen avgrenser formålet til direkte utslipp fra bygge- og anleggsvirksomhet. Dokumenterer kontekstspesifikk bruk, ikke fravær av utslipp i hele livsløpet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20635,12 +20687,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Netto klimapåvirkning sies å være balansert.",
-      "critical_analysis": "Reduksjon og kompensasjon er ulike tiltak med ulike vilkår.",
+      "critical_analysis": "En balansepåstand krever informasjon om hvilke utslipp som regnes med, tidsperiode og beregningsmetode. Faktisk utslippsreduksjon og kompensasjon er ulike virkemidler; kvaliteten på eventuell kompensasjon må vurderes særskilt. Ordet alene viser ikke at virksomheten er uten utslipp.",
       "cultural_hypothesis": "Vi bruker regnskapsbalanse om klima.",
       "alternative": "Oppgi utslipp, reduksjoner, opptak og kompensasjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – klimanøytral",
+          "url": "https://naob.no/ordbok/kliman%C3%B8ytral",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboksregistrering med bøyde former i NTBtekst 04.05.2007 og Stortingsmelding nr. 34 (2006–07), s. 38, spalte 2. De opprinnelige tekstene er ikke kontrollert. Ikke opphavsbelegg eller bekreftelse av nøytralitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20649,12 +20710,21 @@
       "category": "samfunn",
       "assessment": "upresist",
       "meaning": "Energi omtales som lite forurensende.",
-      "critical_analysis": "Produksjon kan ha ulike natur-, klima- og ressursvirkninger.",
+      "critical_analysis": "Renhet er en positiv karakteristikk som kan skjule forskjeller mellom lave klimagassutslipp, lite lokal forurensning og begrenset naturinngrep. En energikilde kan ha lave utslipp og samtidig påvirke areal, økosystemer eller materialbruk. Beskriv den konkrete fordelen og avgrensningen.",
       "cultural_hypothesis": "Vi bruker renhet som kvalitetsideal.",
       "alternative": "Angi hvilke livsløpsvirkninger som vurderes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Meld. St. 14 (2023–2024), Nasjonal transportplan 2025–2036",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-14-20232024/id3030714/?ch=3",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i punkt 7.7, om energibruk og energieffektivisering i transportsektoren. Teksten knytter omstilling til kraftbehov, fornybar produksjon og effektivisering. Dokumenterer politisk språkbruk, ikke at energiproduksjon er uten miljøvirkninger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20750,14 +20820,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Avfall fremstilles som nyttig materiale.",
-      "critical_analysis": "Ikke alt avfall kan gjenvinnes forsvarlig; forebygging kan være bedre.",
+      "critical_analysis": "Uttrykket kan fremme ombruk og materialgjenvinning, men ikke alt avfall er egnet til ny bruk. Forurensning, materialkvalitet og energibehov må vurderes. Avfallsforebygging kan være viktigere enn å finne økonomisk verdi i allerede oppstått avfall.",
       "cultural_hypothesis": "Vi søker verdi i det forkastede.",
       "alternative": "Vurder forebygging, ombruk og trygg behandling.",
       "variants": [
         "Avfall er ressurser på avveie"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Departementsfellesskapet – Miljørapport 2022, s. 9",
+          "url": "https://files.nettsteder.regjeringen.no/wpuploads01/sites/367/2023/08/Miljorapport-2022.pdf#page=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i punkt 1.3 under kildesortering. Sidebilde av PDF-side 9 kontrollert; rapporten prioriterer først å minimere avfallsmengdene, deretter sortering og materialgjenvinning. Dokumenterer mål og språkbruk, ikke oppnådd resultat eller historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
