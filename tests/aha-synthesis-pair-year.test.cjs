@@ -154,3 +154,42 @@ for (const [name, claim] of formulations) {
     });
   }
 }
+
+const sharedValues = "15 660 for 2024 og 15 277 for 2025.";
+const include = "Strøm per husholdning, inkludert fritidsboliger (kWh): " + sharedValues;
+const exclude = "Strøm per husholdning, uten fritidsboliger (kWh): " + sharedValues;
+const unknown = "Strøm per husholdning (kWh): " + sharedValues;
+const includedClaim = "Strøm per husholdning med fritidsboliger gikk ned fra 15 660 kWh i 2024 til 15 277 kWh i 2025.";
+const excludedClaim = includedClaim.replace("med fritidsboliger", "uten fritidsboliger");
+const bareClaim = includedClaim.replace(" med fritidsboliger", "");
+const coverageCases = [
+  ["included in both periods", includedClaim, include, true],
+  ["excluded in both periods", excludedClaim, exclude, true],
+  ["no explicit claim about cabins", bareClaim, unknown, true],
+  ["actual SSB row name with both dwelling types", consumption, null, true],
+  ["claims inclusion against an excluded series", includedClaim, exclude, false],
+  ["claims exclusion against an included series", excludedClaim, include, false],
+  ["cites a series with unspecified coverage", includedClaim, unknown, false],
+  ["exclusion followed by explicit inclusion in the same quote", includedClaim, exclude + " Fritidsboliger er med.", false],
+  ["claims mixed coverage even though the row is uniform",
+    bareClaim.replace("i 2024 til", "i 2024 uten fritidsboliger til").replace("i 2025.", "i 2025 med fritidsboliger."),
+    include, false],
+  ["compares numbers with different coverage and falsely finds growth",
+    "Strøm per husholdning steg fra 14 700 kWh i 2024 til 15 277 kWh i 2025, en økning på 577 kWh.",
+    "Strøm per husholdning (kWh): 14 700 for 2024 uten fritidsboliger, 15 277 for 2025 med fritidsboliger.", false],
+  ["does not treat explicitly negated inclusion as inclusion",
+    includedClaim, "Strøm per husholdning (kWh), ikke med fritidsboliger: " + sharedValues, false]
+];
+for (const [label, insight, alternative, show] of coverageCases) {
+  test("annual coverage: " + label, async () => {
+    const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+    const [, , [noteText, articleText], , original] = longSourceScopeCases
+      .find(([id]) => id === "strøm: samme serie gir nedgang");
+    const row = articleText.split("\n\n")[1];
+    const selected = alternative ?? row;
+    const evidence = [original.evidence[0], { quote: selected, role: "supports" }];
+    const { response } = await simulate(articleText.replace(row, selected), insight, evidence, null, noteText);
+    assert.equal(Boolean(response.synthesis.candidates.length), show, JSON.stringify(response.validation_errors));
+    if (!show) assert.ok(response.validation_errors.some(code => code.includes("paired_annual_coverage")));
+  });
+}

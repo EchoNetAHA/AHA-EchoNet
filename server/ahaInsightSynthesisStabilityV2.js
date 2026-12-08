@@ -149,6 +149,14 @@ const annualChange = new RegExp(String.raw`(?<![\p{L}\p{N}])(fall|nedgang|øknin
 const household = /\bper\s+husholdning\b/iu;
 const annualNumber = value => Number(value.replace(/[ \u00a0\u202f]/gu, "").replace(",", "."));
 
+// Only explicit scope words are recognized. Mixed signals in the same cited
+// passage are a reason to withhold, not a basis for selecting the nearest one.
+function holidayHomeCoverage(text) {
+  const include = /\b(?:(?:med|inkludert|inklusive)\s+fritidsboliger|boliger\s+og\s+fritidsboliger|fritidsboliger\s+(?:inngår|er\s+med))\b/iu.test(text);
+  const exclude = /\b(?:(?:uten|ekskludert|ikke\s+(?:med|inkludert))\s+fritidsboliger|fritidsboliger\s+(?:inngår\s+ikke|er\s+ikke\s+med))\b/iu.test(text);
+  return include && exclude ? "mixed" : include ? "included" : exclude ? "excluded" : "unspecified";
+}
+
 function pairedAnnualErrors(insight, supportQuotes) {
   if (!household.test(insight)) return [];
   const ranges = Array.from(insight.matchAll(annualRange));
@@ -180,6 +188,14 @@ function pairedAnnualErrors(insight, supportQuotes) {
   if (!Number.isSafeInteger(fromValue) || !Number.isSafeInteger(toValue) || fromYear >= toYear) {
     return ["paired_annual_range_unclear"];
   }
+  // Keep separate reference figures outside the comparison sentence from
+  // overwriting the claimed scope of an explicit from/to pair.
+  const scopeText = ranges.length
+    ? insight.slice(0, ranges[0].index).split(/[.!?]\s+/u).at(-1)
+      + insight.slice(ranges[0].index).split(/[.!?]\s+/u)[0]
+    : insight;
+  const scope = holidayHomeCoverage(scopeText);
+  if (scope === "mixed") return ["paired_annual_coverage_unclear"];
   const rows = supportQuotes.flatMap(quote => quote.split(/\r?\n\s*\r?\n/u)).flatMap(paragraph => {
     if (!household.test(paragraph) || !/\bkWh\b/iu.test(paragraph)
         || /\b(?:per\s+(?:person|innbygger)|omtrent|rundt|cirka|anslagsvis)\b/iu.test(paragraph)) return [];
@@ -189,7 +205,7 @@ function pairedAnnualErrors(insight, supportQuotes) {
         if (year === fromYear) from.add(annualNumber(literal));
         if (year === toYear) to.add(annualNumber(literal));
       }
-      return from.size && to.size ? [{from, to}] : [];
+      return from.size && to.size ? [{from, to, coverage: holidayHomeCoverage(paragraph)}] : [];
     });
   });
   // A quote listing unrelated numbers, or conflicting values for the same
@@ -197,6 +213,10 @@ function pairedAnnualErrors(insight, supportQuotes) {
   if (!rows.length || rows.some(({from, to}) =>
     from.size !== 1 || to.size !== 1 || !from.has(fromValue) || !to.has(toValue))) {
     return ["paired_annual_values_not_supported"];
+  }
+  if (rows.some(({coverage}) => coverage === "mixed" || (scope !== "unspecified" && coverage !== scope))
+      || new Set(rows.map(({coverage}) => coverage).filter(value => value !== "unspecified")).size > 1) {
+    return ["paired_annual_coverage_not_supported"];
   }
   const delta = toValue - fromValue;
   const before = ranges.length ? insight.slice(0, ranges[0].index).trimEnd() : "";
@@ -327,6 +347,9 @@ function retryInstruction(validationErrors = []) {
     `Validation failures: ${errors.join(" | ") || "unspecified_validation_failure"}`,
     "Preserve central source/canonical terms, include evidence for every major side of the synthesis, default pattern/tension/generalization to not_causal, and preserve any explicit causal limitation using the source's operative wording."
   ];
+  if (errors.some(value => value.includes(":paired_annual_coverage"))) {
+    instructions.push("Do not compare a year that includes holiday homes with a year that excludes them. Find one source series with the same coverage for both years, or return no candidate.");
+  }
   if (errors.some(value => value.includes(":paired_annual_"))) {
     instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same household series, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
   }
