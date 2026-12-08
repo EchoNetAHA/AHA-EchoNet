@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kryptert kontohvelv – Psykologirommet | AHA</title>
+  <title>Kryptert kontohvelv – PsykoRom | AHA</title>
   <link rel="stylesheet" href="css/aha-chat.css">
   <link rel="stylesheet" href="css/aha-dashboard.css">
   <link rel="stylesheet" href="css/aha-global-nav.css">
@@ -49,15 +49,15 @@
   <div id="aha-global-nav"></div>
   <main class="aha-dashboard aha-shell-reading psych-vault-shell">
     <section class="aha-panel">
-      <p class="eyebrow">Mitt AHA · Psykologirommet</p>
+      <p class="eyebrow">Mitt AHA · PsykoRom</p>
       <h1>Kryptert kontohvelv</h1>
       <p>Dette er en separat tjeneste for å oppbevare <strong>en allerede kryptert sikkerhetskopifil</strong>.
         AHA skal ikke motta passord eller ukrypterte Tankeverksted-notater.</p>
-      <p>Du oppretter filen i <a href="https://paradispartiet.github.io/History-Go/?room=psychology">Psykologirommet</a>
+      <p>Du oppretter filen i <a href="https://paradispartiet.github.io/History-Go/?room=psychology">PsykoRom</a>
         under «Min oversikt». Filen kan senere lastes ned herfra og gjenopprettes i et
-        <strong>tomt</strong> lokalt Psykologirom-arkiv med det samme passordet.</p>
+        <strong>tomt</strong> lokalt PsykoRom-arkiv med det samme passordet.</p>
       <div class="psych-vault-actions">
-        <a class="aha-tile-btn aha-tile-btn-secondary" href="psykologi.html">Tilbake til Psykologirommet i AHA</a>
+        <a class="aha-tile-btn aha-tile-btn-secondary" href="psykologi.html">Tilbake til PsykoRom i AHA</a>
         <a class="aha-tile-btn aha-tile-btn-secondary" href="index.html?auth=login&amp;source=kontohvelv#login">AHA-innlogging</a>
       </div>
       <p><strong>Avgrensning:</strong> Kontotilhørighet, filstørrelse og opplastingstid er synlige for lagringstjenesten.
@@ -66,13 +66,13 @@
       <p id="aha-psych-vault-shared-origin" hidden>GitHub Pages-domenet deles med History-Go,
         så kontohvelvet kan ikke brukes her. Den separate AHA-adressen er verifisert,
         men kontohvelvet er fortsatt deaktivert.
-        <a href="https://paradispartiet.github.io/History-Go/?room=psychology">Åpne Psykologirommet
+        <a href="https://paradispartiet.github.io/History-Go/?room=psychology">Åpne PsykoRom
         i History-Go for manuell kryptert filbackup</a>. Ikke last opp private notater til en ubekreftet nettside.</p>
       <p id="aha-psych-vault-status" role="status" aria-live="polite"></p>
     </section>
     <section class="aha-panel" aria-labelledby="aha-psych-vault-privacy-heading">
       <h2 id="aha-psych-vault-privacy-heading">Personvern og kontroll</h2>
-      <p><strong>Frivillig og adskilt:</strong> Du kan bruke Psykologirommet og lokal sikkerhetskopiering uten kontohvelvet.
+      <p><strong>Frivillig og adskilt:</strong> Du kan bruke PsykoRom og lokal sikkerhetskopiering uten kontohvelvet.
         I testpiloten skal du ikke laste opp ekte refleksjoner eller helseopplysninger.</p>
       <details>
         <summary>Hva lagres, og hvem kan se det?</summary>
@@ -118,7 +118,7 @@
       <section aria-labelledby="aha-psych-vault-local-heading">
         <h3 id="aha-psych-vault-local-heading">Min lokale sikkerhetskopi</h3>
         <p>Lokale filer og notater styres i History Go. AHA kan ikke se hvilke filer du har på enheten.</p>
-        <a href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">Åpne Psykologirommet for å lage en kryptert fil</a>
+        <a href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">Åpne PsykoRom for å lage en kryptert fil</a>
       </section>
       <section aria-labelledby="aha-psych-vault-recovery-heading">
         <h3 id="aha-psych-vault-recovery-heading">Hent og gjenopprett</h3>
@@ -129,7 +129,7 @@
         <p id="aha-psych-vault-restore-status" role="status" aria-live="polite">Ingen nedlastingslenke klargjort i denne økten. Har du allerede en egen kryptert fil, kan du bruke den i History Go.</p>
         <ol>
           <li>Trykk «Hent kryptert fil» og deretter «Last ned kryptert fil». På iPad finner du vanligvis filen i Filer under Nedlastinger.</li>
-          <li>Åpne <a id="aha-psych-vault-restore-history-go" href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">Psykologirommet i History Go</a> og velg «Oversikt» (Min oversikt).</li>
+          <li>Åpne <a id="aha-psych-vault-restore-history-go" href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">PsykoRom i History Go</a> og velg «Oversikt» (Min oversikt).</li>
           <li>Under «Min krypterte sikkerhetskopi», åpne «Gjenopprett fra kryptert fil». Velg filen og skriv det opprinnelige passordet der, aldri i AHA.</li>
           <li>Bekreft at arkivet er tomt, og trykk «Gjenopprett lokalt». Kontroller refleksjonene og Mitt indre kart i History Go.</li>
         </ol>
@@ -173,14 +173,14 @@
       </details>
       <h4>Last opp en kryptert fil</h4>
       <form id="aha-psych-vault-upload" class="psych-vault-form">
-        <input type="file" name="encrypted_file" accept=".json,application/json" aria-label="Kryptert sikkerhetskopi fra Psykologirommet" required>
+        <input type="file" name="encrypted_file" accept=".json,application/json" aria-label="Kryptert sikkerhetskopi fra PsykoRom" required>
         <label><input type="checkbox" name="consent" required>
-          <span>Jeg har selv laget en kryptert sikkerhetskopi i Psykologirommet og ønsker å lagre
+          <span>Jeg har selv laget en kryptert sikkerhetskopi i PsykoRom og ønsker å lagre
           akkurat denne filen på AHA-kontoen. Ingen automatisk synkronisering.</span></label>
         <button type="submit" class="aha-tile-btn aha-tile-btn-primary">Lagre kryptert fil på kontoen</button>
       </form>
       <h4>Før du lagrer</h4>
-      <p>Bruk bare en kryptert fil du selv har eksportert fra Psykologirommet. Maksimal filstørrelse
+      <p>Bruk bare en kryptert fil du selv har eksportert fra PsykoRom. Maksimal filstørrelse
         er 12 MiB. Den lokale notatlagringen i History Go er ikke kryptert av denne tjenesten.
         Oppbevar også en egen sikkerhetskopi på et trygt sted, og passordet separat.</p>
       <p>Hvis du mister passordet, kan ikke AHA gjenopprette innholdet. Sletting av kontokopien
