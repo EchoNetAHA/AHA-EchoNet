@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createOpenAIImageAdapter } from '../scripts/bildefabrikken-openai.mjs';
 // Synthetic header/end marker fixture. Not a fully decodable image.
 const png=Buffer.from('89504e470d0a1a0a0000000d4948445200000400000004000806000000000000000000000049454e44ae426082','hex');
-const request={method:'POST',url:'/v1/images/generations',custom_id:'fysen:test',body:{model:'gpt-image-2.5-flare',n:1,size:'1024x1024',quality:'medium',background:'transparent',output_format:'png',prompt:'Test dish'}};
+const request={method:'POST',url:'/v1/images/generations',custom_id:'aha:test',body:{model:'gpt-image-2.5-flare',n:1,size:'1024x1024',quality:'medium',background:'transparent',output_format:'png',prompt:'Test dish'}};
 const taskId='test-task';
 async function fixture(fn) {
   const dir=await mkdtemp(join(tmpdir(),'aha-image-adapter-'));
