@@ -5613,7 +5613,24 @@
       "alternative": "Skill faktisk grunnlag fra måten du uttrykker det på.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "LinkedIn – Kan man bli FOR tydelig? (kommentar)",
+          "url": "https://no.linkedin.com/posts/talset_kan-man-bli-for-tydelig-folk-%C3%B8nsker-tydelige-activity-7274658664320245760-yJnP",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i kommentar om forskjellen på retten til å uttale seg og klok kommunikasjon. Kritisk omtale i sosialt medium, ikke forskningsbelegg."
+        },
+        {
+          "title": "Kvinneguiden – Hvorfor har ærlighet blitt en risiko?",
+          "url": "https://forum.kvinneguiden.no/topic/1938429-hvorfor-har-%C3%A6rlighet-blitt-en-risiko/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet variant med jo i anonymt foruminnlegg som problematiserer bruk av ærlighet som begrunnelse for sårende kommentarer. Uformelt bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11192,7 +11209,24 @@
       "alternative": "Undersøk om inndelingen er uttømmende.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Folkehelseinstituttet bør skille tydeligere mellom råd og forskning",
+          "url": "https://www.forskning.no/helse-helsepolitikk-forskningsetikk/folkehelseinstituttet-bor-skille-tydeligere-mellom-rad-og-forskning/301856",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med alt i stedet for det, om tap av nyanser i forskningsformidling. Kritisk omtale, ikke verifikasjon av de helsefaglige påstandene."
+        },
+        {
+          "title": "Politiforum – Vedum ut mot Kallmyr",
+          "url": "https://www.politiforum.no/naerpolitireformen-politireformen-trygve-slagsvold-vedum/vedum-ut-mot-kallmyr---denne-skjonnmalingen-blir-sa-feil/155083",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Negert variant i referat fra politisk debatt om politireformen. Ikke eksakt positiv hovedform eller dokumentasjon av reformens effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17670,7 +17704,16 @@
         "gjøre leksene sine"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – lekse",
+          "url": "https://naob.no/ordbok/leksen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka dokumenterer entallsvarianten gjøre leksen (sin) i overført betydning om å forberede seg grundig. Daterte avisbelegg fra Aftenposten 20.07.1988 og Bergens Tidende 27.11.1997. Originalutgavene ikke kontrollert; ikke eksakt flertallsform."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21092,7 +21135,16 @@
         "flytte grensene for det mulige"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Coulange – Air",
+          "url": "https://coulange1918.com/nb-no/pages/luft-2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt infinitivform i norskspråklig produktpresentasjon om innovasjonsambisjoner. Markedsføringsspråk; oversettelsesstatus og kvalitets- eller innovasjonspåstander ikke verifisert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22346,7 +22398,24 @@
       "alternative": "Angi mål, tempo og fremgang.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skatteetaten – Klarspråkprisen til Skatteetaten",
+          "url": "https://www.skatteetaten.no/en/press/nyhetsrommet/klarsprakprisen-til-skatteetaten/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Kommunikasjonsdirektørens uttalelse kombinerer mange små steg og steg i riktig retning i to setninger om klarspråkarbeid. Beslektet ordlyd, ikke sammenhengende eksakt hoveduttrykk."
+        },
+        {
+          "title": "Inspekt Norway – LinkedIn-innlegg om NTO-søknad",
+          "url": "https://www.linkedin.com/posts/inspekt-ab_inspekt-ndt-ikkedestruktivtesting-activity-7094373983197773825-YE1_",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt ordsekvens i bedriftsinnlegg om en godkjent søknad. Egenpresentasjon; sertifiseringspåstand ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
