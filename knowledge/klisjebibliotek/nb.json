@@ -3864,8 +3864,8 @@
           "url": "https://klisjeer.no/2015/10/02/tomme-tonner-ramler-mest/",
           "supports": "historical_context",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Sekundær språkhistorisk gjennomgang av varianter med kar, tønner og vogner, blant annet Grubbe (1665). De eldre originalkildene er ikke kontrollert her."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Åpnet Hans A. Tvedts sekundære språkhistoriske gjennomgang fra 2. oktober 2015, oppdatert 8. november 2019. Den gjengir beslektede svenske og danske former hos Grubbe (1665), Peder Syv (1682/1688) og Moth (ca. 1700), samt norske former hos Ivar Aasen (1881). Originalutgavene er ikke kontrollert. Dokumenterer varianttradisjon, ikke første norske forekomst."
         }
       ],
       "status": "utkast"
@@ -5330,8 +5330,8 @@
           "url": "https://www.digi.no/sikkerhet/ekspert-ut-mot-datatilsynet-det-blir-for-dumt/2834341",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett formulering i overskrift og sitat i tilgjengelig søketekst, med begrunnelse knyttet til e-postsikkerhet."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i redaksjonell overskrift 30. januar 2026, skrevet av Marius B. Jørgenrud. Åpnet artikkel og kontrollert overskrift, dato og synlig innledning om kritikk av Datatilsynets e-postløsning. Resten av brødteksten er abonnementsbeskyttet; ordlyden som direkte sitat er ikke uavhengig bekreftet."
         }
       ],
       "status": "utkast"
@@ -13681,14 +13681,23 @@
       "category": "ordtak",
       "assessment": "metaforisk",
       "meaning": "Mat og omsorg framstilles som en vei til romantisk nærhet.",
-      "critical_analysis": "Uttrykket bygger på en generalisering om kjønn og overser individuelle ønsker.",
+      "critical_analysis": "Matlaging kan være en omsorgshandling, men ordtaket reduserer kjærlighet til en instrumentell strategi og knytter den til tradisjonelle kjønnsroller. Relasjoner bygger på gjensidighet og individuelle ønsker, ikke en generell oppskrift.",
       "cultural_hypothesis": "Vi kan knytte kjærlighet til kjønnsbestemte omsorgsroller.",
       "alternative": "Spør hvilke uttrykk for omsorg den enkelte verdsetter.",
       "variants": [
         "Veien til en manns hjerte går gjennom magen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vei",
+          "url": "https://naob.no/ordbok/vei",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett registrert som ordtak under uttrykk ved betydning 2. Åpnet ordbok og kontrollert ordlyd og definisjon; ingen datert første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16621,14 +16630,31 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Beskrive noen som dyktig til å tenke.",
-      "critical_analysis": "Kompetanse varierer mellom oppgaver og vilkår.",
+      "critical_analysis": "Uttrykket kan anerkjenne intellektuelle ferdigheter, men samler ulike former for kunnskap og evne i én generell vurdering. Evner påvirkes også av erfaring, opplæring og kontekst. Beskriv helst hvilken ferdighet personen viser.",
       "cultural_hypothesis": "Vi gjør mentale evner til én samlet egenskap.",
       "alternative": "Beskriv konkret ferdighet og situasjon.",
       "variants": [
         "ha et godt hode"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – hode",
+          "url": "https://ordbokene.no/bm/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk ha et godt hode, med bøyd eksempel. Hoveduttrykket inkluderer infinitivsmerket å. Åpnet oppslag og kontrollert definisjon; ikke datert historisk belegg."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – grepa",
+          "url": "https://naob.no/ordbok/grepa",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet substantivfrase med grepa godt hode hos Johan Falkberget, Bør Børson jr. (1920), s. 2. Åpnet NAOB og kontrollert sitat og datering; originalverket ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16701,14 +16727,31 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Tenke før handling.",
-      "critical_analysis": "En oppfordring hjelper lite hvis nødvendige opplysninger mangler.",
+      "critical_analysis": "Oppfordringen kan minne om å vurdere alternativer og konsekvenser, men når den brukes som irettesettelse, antyder den at mottakeren ikke tenker. Det er mer opplysende å forklare hvilken antakelse, risiko eller opplysning som bør vurderes.",
       "cultural_hypothesis": "Vi knytter gode beslutninger til individuell tenkning.",
       "alternative": "Angi hvilke vurderinger og opplysninger som trengs.",
       "variants": [
         "bruke hodet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – hode",
+          "url": "https://ordbokene.no/bm/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk bruke hodet, med oppfordring som eksempel. Grammatisk variant uten å. Åpnet oppslag; ikke datert opphavsbelegg."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – hode",
+          "url": "https://naob.no/ordbok/hode",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Infinitivfrasen uten å under betydning 2 om forstand og tankeliv. Åpnet ordbok og kontrollert eksempel; ikke datert bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17569,14 +17612,31 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Henvende seg til en høyere instans utenom en forventet kontakt.",
-      "critical_analysis": "Omgåelse kan være legitim hvis ordinære kanaler ikke fungerer eller er utrygge.",
+      "critical_analysis": "Å forbigå personer som berøres av en beslutning kan svekke medvirkning og tillit. Samtidig kan det være legitimt å gå utenom en ordinær beslutningslinje ved for eksempel varsling. Skill denne betydningen fra at noe er vanskelig å forstå.",
       "cultural_hypothesis": "Vi bruker vertikale bilder om institusjonell myndighet.",
       "alternative": "Begrunn kanalvalget og vurder relevante prosedyrer.",
       "variants": [
         "gå over hodet på noen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – hode",
+          "url": "https://ordbokene.no/bm/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk over hodet på noen med to betydninger: noe er for vanskelig, eller en beslutning tas uten å rådspørre berørte. Bøyde og beslektede eksempler, ikke identisk hoveduttrykk i begge betydninger. Åpnet oppslag."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – hode",
+          "url": "https://naob.no/ordbok/hode",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk gå over hodet på i betydningen være vanskelig å forstå, med bøyd eksempel hos Ebba Haslund, Med vingehest i manesjen (1989), s. 53. Åpnet ordbok; originalverket ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
