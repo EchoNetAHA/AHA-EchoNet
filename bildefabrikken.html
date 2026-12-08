@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bildefabrikken | AHA</title>
+<link rel="stylesheet" href="css/aha-chat.css">
+<link rel="stylesheet" href="css/aha-dashboard.css">
+<link rel="stylesheet" href="css/aha-global-nav.css">
+<link rel="stylesheet" href="css/aha-bildefabrikken.css">
+</head>
+<body class="aha-product-shell">
+<div id="aha-global-nav"></div>
+<main class="aha-dashboard bf" id="main">
+<header class="aha-panel bf-heading">
+<div><p class="bf-eyebrow">Kunstrommet / Produksjon</p><h1>Bildefabrikken</h1><p>Planlegg, kontroller og organiser større bildeproduksjoner.</p></div>
+<a href="kunstrommet.html" class="bf-back">← Kunstrommet</a>
+</header>
+<p class="bf-notice" role="status">Planleggingsmodus · Ingen leverandør er aktivert. Importerte data behandles lokalt. Ingen bilder bestilles.</p>
+<div class="bf-workspace">
+<section class="aha-panel bf-panel" aria-labelledby="bf-settings-title">
+<h2 id="bf-settings-title">Produksjon</h2>
+<form id="bf-form">
+<div class="bf-fields">
+<label>Prosjekt<select id="bf-project"><option value="fysen">Fysen</option><option value="historygo">History Go</option><option value="paradisavisa">Paradisavisa</option><option value="paradispartiet">Paradispartiet</option><option value="aha">AHA</option></select></label>
+<label>Leverandør<select id="bf-provider"><option value="openai">OpenAI</option><option value="runway">Runway</option></select></label>
+<label>Maks. bilder<input id="bf-count" type="number" min="0" max="1000" step="1" value="100" required></label>
+<label>Arbeidsvindu (minutter)<input id="bf-duration" type="number" min="1" max="1440" step="1" value="120" required></label>
+<label>Ønsket ramme (USD)<input id="bf-budget" type="number" min="0" max="100000" step="0.01" value="0" required></label>
+<label>Antatt øvre pris per bilde (USD)<input id="bf-price" type="number" min="0" max="100000" step="0.01" value="0" required></label>
+</div>
+<p class="bf-format" id="bf-format"></p>
+<p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
+<label class="bf-file">Importer prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
+<p id="bf-import-status" role="status" aria-live="polite">Ingen registerfil valgt.</p>
+<div class="bf-actions"><button type="submit">Lagre plan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
+<p id="bf-message" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="aha-panel bf-panel" aria-labelledby="bf-queue-title">
+<h2 id="bf-queue-title">Kø og fremdrift</h2>
+<div class="bf-metrics">
+<div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
+<div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
+<div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
+<div><span>Bestillinger sendt</span><strong>0</strong></div>
+</div>
+<p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>
+<div class="bf-queue" id="bf-queue"><p>Importer et register for å se faktiske motiver. Ingen oppdiktet fremdrift.</p></div>
+</section>
+<section class="aha-panel bf-panel bf-archive"><h2>Bildearkiv</h2><p>Originaler og kvalitetsrapporter blir tilgjengelige her når den autentiserte serverforbindelsen er etablert. Ingen bilder er generert eller godkjent i denne planleggingsøkten.</p></section>
+</div>
+</main>
+<script type="module" src="js/ahaBildefabrikken.mjs"></script>
+</body></html>
