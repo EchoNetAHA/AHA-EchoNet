@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,775);
+assert.equal(api.stats(entries).checked,800);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,468);
+assert.equal(api.stats(entries).etymologies,492);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,162);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,763);
+assert.equal(data.meaning_groups.length,167);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,788);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,743);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,768);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,775);
+assert.equal(api.stats(entries).checked,800);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1008,3 +1008,33 @@ assert.ok(byWord("gringo").review_flags.includes("historisk_eller_sensitiv_bruk"
 assert.ok(byWord("vardøgger").review_flags.includes("normalisering_må_kontrolleres"));
 assert.ok(!byWord("serpentiner").review_flags.includes("uavklart_form"));
 assert.ok(data.meaning_groups.slice(157).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V36 – låneord og eldre uttrykksformer
+assert.equal(byWord("sogar").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("sogar").lexical.word_classes),["adverb"]);assert.equal(byWord("sogar").sources[0].url,"https://naob.no/ordbok/sogar");assert.equal(byWord("sogar").lexical.etymology_sources.length,1);
+assert.equal(byWord("miskmask").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("miskmask").lexical.word_classes),["substantiv"]);assert.equal(byWord("miskmask").sources[0].url,"https://naob.no/ordbok/miskmask");assert.equal(byWord("miskmask").lexical.etymology_sources.length,1);
+assert.equal(byWord("gefundenes fressen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("gefundenes fressen").lexical.word_classes),["substantiv"]);assert.equal(byWord("gefundenes fressen").sources[0].url,"https://naob.no/ordbok/gefundenes_fressen");assert.equal(byWord("gefundenes fressen").lexical.etymology_sources.length,1);
+assert.equal(byWord("maroder").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("maroder").lexical.word_classes),["adjektiv"]);assert.equal(byWord("maroder").sources[0].url,"https://naob.no/ordbok/maroder");assert.equal(byWord("maroder").lexical.etymology_sources.length,1);
+assert.equal(byWord("slaraffenliv").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("slaraffenliv").lexical.word_classes),["substantiv"]);assert.equal(byWord("slaraffenliv").sources[0].url,"https://naob.no/ordbok/slaraffenliv");assert.equal(byWord("slaraffenliv").lexical.etymology_sources.length,1);
+assert.equal(byWord("pardong").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("pardong").lexical.word_classes),["substantiv"]);assert.equal(byWord("pardong").sources[0].url,"https://naob.no/ordbok/pardong");assert.equal(byWord("pardong").lexical.etymology_sources.length,1);
+assert.equal(byWord("køpenickade").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("køpenickade").lexical.word_classes),["substantiv"]);assert.equal(byWord("køpenickade").sources[0].url,"https://naob.no/ordbok/k%C3%B8penickiade");assert.equal(byWord("køpenickade").lexical.etymology_sources.length,1);
+assert.equal(byWord("bondefanget").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("bondefanget").lexical.word_classes),["verb"]);assert.equal(byWord("bondefanget").sources[0].url,"https://naob.no/ordbok/bondefange");assert.equal(byWord("bondefanget").lexical.etymology_sources.length,1);
+assert.equal(byWord("læstadianer").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("læstadianer").lexical.word_classes),["substantiv"]);assert.equal(byWord("læstadianer").sources[0].url,"https://naob.no/ordbok/l%C3%A6stadianer");assert.equal(byWord("læstadianer").lexical.etymology_sources.length,1);
+assert.equal(byWord("favørpris").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("favørpris").lexical.word_classes),["substantiv"]);assert.equal(byWord("favørpris").sources[0].url,"https://naob.no/ordbok/fav%C3%B8rpris");assert.equal(byWord("favørpris").lexical.etymology_sources.length,1);
+assert.equal(byWord("kokette").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("kokette").lexical.word_classes),["substantiv"]);assert.equal(byWord("kokette").sources[0].url,"https://naob.no/ordbok/kokette");assert.equal(byWord("kokette").lexical.etymology_sources.length,1);
+assert.equal(byWord("promiskuøs").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("promiskuøs").lexical.word_classes),["adjektiv"]);assert.equal(byWord("promiskuøs").sources[0].url,"https://naob.no/ordbok/promisku%C3%B8s");assert.equal(byWord("promiskuøs").lexical.etymology_sources.length,1);
+assert.equal(byWord("fjong").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("fjong").lexical.word_classes),["adjektiv"]);assert.equal(byWord("fjong").sources[0].url,"https://naob.no/ordbok/fjong_2");assert.equal(byWord("fjong").lexical.etymology_sources.length,1);
+assert.equal(byWord("jippo").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("jippo").lexical.word_classes),["substantiv"]);assert.equal(byWord("jippo").sources[0].url,"https://naob.no/ordbok/jippo");assert.equal(byWord("jippo").lexical.etymology_sources.length,1);
+assert.equal(byWord("vaskeekte").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("vaskeekte").lexical.word_classes),["adjektiv"]);assert.equal(byWord("vaskeekte").sources[0].url,"https://naob.no/ordbok/vaskeekte");assert.equal(byWord("vaskeekte").lexical.etymology_sources.length,1);
+assert.equal(byWord("biennal").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("biennal").lexical.word_classes),["adjektiv"]);assert.equal(byWord("biennal").sources[0].url,"https://naob.no/ordbok/biennal");assert.equal(byWord("biennal").lexical.etymology_sources.length,1);
+assert.equal(byWord("presserende").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("presserende").lexical.word_classes),["adjektiv"]);assert.equal(byWord("presserende").sources[0].url,"https://naob.no/ordbok/presserende");assert.equal(byWord("presserende").lexical.etymology_sources.length,1);
+assert.equal(byWord("etterhånden").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("etterhånden").lexical.word_classes),["adverb"]);assert.equal(byWord("etterhånden").sources[0].url,"https://naob.no/ordbok/etterh%C3%A5nden");assert.equal(byWord("etterhånden").lexical.etymology_sources.length,1);
+assert.equal(byWord("flust").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("flust").lexical.word_classes),["adverb"]);assert.equal(byWord("flust").sources[0].url,"https://naob.no/ordbok/flust");assert.equal(byWord("flust").lexical.etymology_sources.length,1);
+assert.equal(byWord("liddelig").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("liddelig").lexical.word_classes),["adverb"]);assert.equal(byWord("liddelig").sources[0].url,"https://naob.no/ordbok/liddelig");assert.equal(byWord("liddelig").lexical.etymology_sources.length,1);
+assert.equal(byWord("alskens").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("alskens").lexical.word_classes),["adjektiv"]);assert.equal(byWord("alskens").sources[0].url,"https://naob.no/ordbok/alskens");assert.equal(byWord("alskens").lexical.etymology_sources.length,1);
+assert.equal(byWord("ymse").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ymse").lexical.word_classes),["adjektiv"]);assert.equal(byWord("ymse").sources[0].url,"https://naob.no/ordbok/ymse");assert.equal(byWord("ymse").lexical.etymology_sources.length,1);
+assert.equal(byWord("akterutseilt").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("akterutseilt").lexical.word_classes),["adjektiv"]);assert.equal(byWord("akterutseilt").sources[0].url,"https://naob.no/ordbok/akterutseilt");assert.equal(byWord("akterutseilt").lexical.etymology_sources.length,1);
+assert.equal(byWord("krumspring").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("krumspring").lexical.word_classes),["substantiv"]);assert.equal(byWord("krumspring").sources[0].url,"https://naob.no/ordbok/krumspring");assert.equal(byWord("krumspring").lexical.etymology_sources.length,1);
+assert.equal(byWord("ilddåp").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ilddåp").lexical.word_classes),["substantiv"]);assert.equal(byWord("ilddåp").sources[0].url,"https://naob.no/ordbok/ildd%C3%A5p");assert.equal(byWord("ilddåp").lexical.etymology_sources.length,0);
+assert.ok(byWord("køpenickade").review_flags.includes("normalisering_må_kontrolleres"));
+assert.ok(byWord("promiskuøs").review_flags.includes("historisk_eller_sensitiv_bruk"));
+assert.ok(data.meaning_groups.slice(162).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
