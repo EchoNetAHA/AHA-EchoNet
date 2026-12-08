@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,650);
+assert.equal(api.stats(entries).checked,675);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,368);
+assert.equal(api.stats(entries).etymologies,388);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,137);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,638);
+assert.equal(data.meaning_groups.length,142);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,663);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,618);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,643);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,650);
+assert.equal(api.stats(entries).checked,675);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -819,8 +819,8 @@ assert.match(byWord("anretning").meaning,/rom/);
 assert.ok(data.meaning_groups.slice(127,132).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V30: beskrivende adjektiver og betydningsnyanser
-assert.equal(data.meaning_groups.slice(132).length,5);
-assert.equal(data.meaning_groups.slice(132).flatMap(g=>g.members).length,25);
+assert.equal(data.meaning_groups.slice(132,137).length,5);
+assert.equal(data.meaning_groups.slice(132,137).flatMap(g=>g.members).length,25);
 assert.equal(byWord("gusten").status,"kildekontrollert");assert.ok(byWord("gusten").lexical.word_classes.includes("adjektiv"));assert.equal(byWord("gusten").sources[0].url,"https://naob.no/ordbok/gusten");assert.equal(byWord("gusten").lexical.etymology_sources.length,1);
 assert.equal(byWord("guffent").status,"kildekontrollert");assert.ok(byWord("guffent").lexical.word_classes.includes("adjektiv"));assert.equal(byWord("guffent").sources[0].url,"https://naob.no/ordbok/guffen");assert.equal(byWord("guffent").lexical.etymology_sources.length,0);
 assert.equal(byWord("nifs").status,"kildekontrollert");assert.ok(byWord("nifs").lexical.word_classes.includes("adjektiv"));assert.equal(byWord("nifs").sources[0].url,"https://naob.no/ordbok/nifs");assert.equal(byWord("nifs").lexical.etymology_sources.length,1);
@@ -849,4 +849,36 @@ assert.equal(byWord("ubetalelig").status,"kildekontrollert");assert.ok(byWord("u
 assert.match(byWord("tarvelig").meaning,/nødvendige/);
 assert.match(byWord("guffent").meaning,/Intetkjønnsformen/);
 assert.match(byWord("ullen").meaning,/uklare/);
-assert.ok(data.meaning_groups.slice(132).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+assert.ok(data.meaning_groups.slice(132,137).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V31: filosofiske, vitenskapelige og samfunnsfaglige begreper
+assert.equal(data.meaning_groups.slice(137).length,5);
+assert.equal(data.meaning_groups.slice(137).flatMap(g=>g.members).length,25);
+assert.equal(byWord("amor fati").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("amor fati").lexical.word_classes),["uttrykk"]);assert.equal(byWord("amor fati").sources[0].url,"https://snl.no/amor_fati");assert.equal(byWord("amor fati").lexical.etymology_sources.length,1);
+assert.equal(byWord("animal laborans").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("animal laborans").lexical.word_classes),["uttrykk"]);assert.equal(byWord("animal laborans").sources[0].url,"https://snl.no/Hannah_Arendt");assert.equal(byWord("animal laborans").lexical.etymology_sources.length,0);
+assert.equal(byWord("homo faber").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("homo faber").lexical.word_classes),["uttrykk"]);assert.equal(byWord("homo faber").sources[0].url,"https://snl.no/homo_faber");assert.equal(byWord("homo faber").lexical.etymology_sources.length,1);
+assert.equal(byWord("cogito, ergo sum").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("cogito, ergo sum").lexical.word_classes),["uttrykk"]);assert.equal(byWord("cogito, ergo sum").sources[0].url,"https://snl.no/Cogito%2C_ergo_sum");assert.equal(byWord("cogito, ergo sum").lexical.etymology_sources.length,1);
+assert.equal(byWord("fenomenal").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("fenomenal").lexical.word_classes),["adjektiv"]);assert.equal(byWord("fenomenal").sources[0].url,"https://naob.no/ordbok/fenomenal");assert.equal(byWord("fenomenal").lexical.etymology_sources.length,1);
+assert.equal(byWord("deiktisk").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("deiktisk").lexical.word_classes),["adjektiv"]);assert.equal(byWord("deiktisk").sources[0].url,"https://naob.no/ordbok/deiktisk");assert.equal(byWord("deiktisk").lexical.etymology_sources.length,1);
+assert.equal(byWord("idiomatisk uttrykk").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("idiomatisk uttrykk").lexical.word_classes),["uttrykk"]);assert.equal(byWord("idiomatisk uttrykk").sources[0].url,"https://naob.no/ordbok/idiomatisk");assert.equal(byWord("idiomatisk uttrykk").lexical.etymology_sources.length,0);
+assert.equal(byWord("didaktikk").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("didaktikk").lexical.word_classes),["substantiv"]);assert.equal(byWord("didaktikk").sources[0].url,"https://naob.no/ordbok/didaktikk");assert.equal(byWord("didaktikk").lexical.etymology_sources.length,1);
+assert.equal(byWord("stråmann").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("stråmann").lexical.word_classes),["substantiv"]);assert.equal(byWord("stråmann").sources[0].url,"https://naob.no/ordbok/str%C3%A5mann");assert.equal(byWord("stråmann").lexical.etymology_sources.length,0);
+assert.equal(byWord("summa summarum").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("summa summarum").lexical.word_classes),["uttrykk"]);assert.equal(byWord("summa summarum").sources[0].url,"https://snl.no/summa_summarum");assert.equal(byWord("summa summarum").lexical.etymology_sources.length,1);
+assert.equal(byWord("aritmetikk").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("aritmetikk").lexical.word_classes),["substantiv"]);assert.equal(byWord("aritmetikk").sources[0].url,"https://naob.no/ordbok/aritmetikk");assert.equal(byWord("aritmetikk").lexical.etymology_sources.length,1);
+assert.equal(byWord("kartesisk").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("kartesisk").lexical.word_classes),["adjektiv"]);assert.equal(byWord("kartesisk").sources[0].url,"https://naob.no/ordbok/kartesisk");assert.equal(byWord("kartesisk").lexical.etymology_sources.length,0);
+assert.equal(byWord("tangential").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("tangential").lexical.word_classes),["adjektiv"]);assert.equal(byWord("tangential").sources[0].url,"https://naob.no/ordbok/tangential");assert.equal(byWord("tangential").lexical.etymology_sources.length,1);
+assert.equal(byWord("synapse").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("synapse").lexical.word_classes),["substantiv"]);assert.equal(byWord("synapse").sources[0].url,"https://naob.no/ordbok/synapse");assert.equal(byWord("synapse").lexical.etymology_sources.length,1);
+assert.equal(byWord("metallurg").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("metallurg").lexical.word_classes),["substantiv"]);assert.equal(byWord("metallurg").sources[0].url,"https://naob.no/ordbok/metallurg");assert.equal(byWord("metallurg").lexical.etymology_sources.length,1);
+assert.equal(byWord("aktivum").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("aktivum").lexical.word_classes),["substantiv"]);assert.equal(byWord("aktivum").sources[0].url,"https://naob.no/ordbok/aktivum");assert.equal(byWord("aktivum").lexical.etymology_sources.length,1);
+assert.equal(byWord("solvent").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("solvent").lexical.word_classes),["adjektiv"]);assert.equal(byWord("solvent").sources[0].url,"https://snl.no/solvent");assert.equal(byWord("solvent").lexical.etymology_sources.length,0);
+assert.equal(byWord("soliditet").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("soliditet").lexical.word_classes),["substantiv"]);assert.equal(byWord("soliditet").sources[0].url,"https://naob.no/ordbok/soliditet");assert.equal(byWord("soliditet").lexical.etymology_sources.length,1);
+assert.equal(byWord("bonitet").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("bonitet").lexical.word_classes),["substantiv"]);assert.equal(byWord("bonitet").sources[0].url,"https://naob.no/ordbok/bonitet");assert.equal(byWord("bonitet").lexical.etymology_sources.length,1);
+assert.equal(byWord("forholdsmessig").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("forholdsmessig").lexical.word_classes),["adjektiv","adverb"]);assert.equal(byWord("forholdsmessig").sources[0].url,"https://naob.no/ordbok/forholdsmessig");assert.equal(byWord("forholdsmessig").lexical.etymology_sources.length,1);
+assert.equal(byWord("modus vivendi").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("modus vivendi").lexical.word_classes),["uttrykk"]);assert.equal(byWord("modus vivendi").sources[0].url,"https://snl.no/modus_vivendi");assert.equal(byWord("modus vivendi").lexical.etymology_sources.length,1);
+assert.equal(byWord("inappellabel").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("inappellabel").lexical.word_classes),["adjektiv"]);assert.equal(byWord("inappellabel").sources[0].url,"https://naob.no/ordbok/inappellabel");assert.equal(byWord("inappellabel").lexical.etymology_sources.length,1);
+assert.equal(byWord("limbo").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("limbo").lexical.word_classes),["substantiv"]);assert.equal(byWord("limbo").sources[0].url,"https://snl.no/limbo");assert.equal(byWord("limbo").lexical.etymology_sources.length,1);
+assert.equal(byWord("mammon").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("mammon").lexical.word_classes),["substantiv"]);assert.equal(byWord("mammon").sources[0].url,"https://naob.no/ordbok/mammon");assert.equal(byWord("mammon").lexical.etymology_sources.length,1);
+assert.equal(byWord("via dolorosa").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("via dolorosa").lexical.word_classes),["substantiv"]);assert.equal(byWord("via dolorosa").sources[0].url,"https://naob.no/ordbok/via_dolorosa");assert.equal(byWord("via dolorosa").lexical.etymology_sources.length,1);
+assert.match(byWord("animal laborans").meaning,/Arendt/);
+assert.match(byWord("limbo").meaning,/aldri del av offisiell lære/);
+assert.ok(data.meaning_groups.slice(137).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
