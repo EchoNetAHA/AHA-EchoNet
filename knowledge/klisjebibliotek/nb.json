@@ -16254,12 +16254,21 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Informasjon oppfattes som raskt glemt.",
-      "critical_analysis": "Manglende gjenkalling kan ha flere årsaker.",
+      "critical_analysis": "Uttrykket fremstiller informasjon som noe som passerer gjennom kroppen uten å bli bearbeidet. Det kan beskrive glemsel, men også tillegge mottakeren manglende interesse uten å undersøke om budskapet var tydelig, relevant eller mulig å huske.",
       "cultural_hypothesis": "Vi ser kunnskap som noe som passerer gjennom kroppen.",
       "alternative": "Undersøk hva som ble oppfattet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – øre",
+          "url": "https://ordbokene.no/bm/%C3%B8re",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk gå inn det ene øret og ut av det andre under øre III. Beslektet form med gå og av, ikke identisk med hoveduttrykkets kortform. Åpnet oppslag; ingen datering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16284,7 +16293,7 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Finne en nøkkel til forståelse eller mestring.",
-      "critical_analysis": "Komplekse ferdigheter kan kreve flere innsikter.",
+      "critical_analysis": "Metaforen kan illustrere et gjennombrudd i forståelsen, men antyder at komplekse problemer har én skjult løsning. Undersøk om ferdigheten krever gradvis læring, støtte og flere strategier fremfor ett avgjørende gjennombrudd.",
       "cultural_hypothesis": "Vi ser forståelse som løsning av en gåte.",
       "alternative": "Angi hvilke prinsipper som er forstått.",
       "variants": [
@@ -16293,7 +16302,16 @@
         "knekte koden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – knekke koden",
+          "url": "https://ordbokene.no/bm/119890",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk registrert med bokstavelig og overført betydning. Infinitivfrase uten å. Åpnet direkte oppslag og kontrollert definisjoner; ikke datert historisk belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16711,14 +16729,31 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "Være selvstendig og bestemt.",
-      "critical_analysis": "Bestemthet garanterer ikke gode beslutninger.",
+      "critical_analysis": "Metaforen beskriver viljestyrke og motstandskraft. Den kan anerkjenne selvstendighet, men også gjøre det til individets ansvar å tåle urimelig press. Vurder både personens handlingsrom og omgivelsenes krav.",
       "cultural_hypothesis": "Vi forbinder synlig styrke med kompetanse.",
       "alternative": "Skill besluttsomhet fra beslutningens kvalitet.",
       "variants": [
         "ha bein i nesa"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – nese",
+          "url": "https://ordbokene.no/bm/nese",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk bein i nesa med definisjon knyttet til vilje og motstandskraft. Hoveduttrykket har verb og infinitivsmerke; ordboken registrerer substantivfrasen. Åpnet oppslag."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – nese",
+          "url": "https://naob.no/ordbok/nese_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk ha ben i nesen med krysshenvisning til ben. Ortografisk variant, uten infinitivsmerket å. Åpnet oppslag; ikke datert bruksbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16787,14 +16822,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha et snevert eller kortsiktig perspektiv.",
-      "critical_analysis": "En avgrensning kan være saklig begrunnet.",
+      "critical_analysis": "Metaforen knytter begrenset fysisk synsrekkevidde til kortsiktighet og snevert perspektiv. Den kan være treffende, men kan også erstatte konkret kritikk med en karakteristikk av personen. Angi hvilke konsekvenser eller perspektiver som overses.",
       "cultural_hypothesis": "Vi knytter forståelse til visuell rekkevidde.",
       "alternative": "Angi hvilke relevante perspektiver som mangler.",
       "variants": [
         "ikke se lenger enn sin egen nesetipp"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – nese",
+          "url": "https://naob.no/ordbok/nese_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektede faste uttrykk med nesen rekker og egen nese. Daterte varianter hos Sigurd Hoel, Jeg er blitt glad i en annen (1951), s. 314, og Aimée Sommerfelt, Bare en jentunge? (1952), s. 73. Åpnet ordbok; originalutgaver ikke kontrollert."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – nesetipp",
+          "url": "https://naob.no/ordbok/nesetipp",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet positiv formulering om å se lenger fremover enn til sin egen nesetipp, i iTromsø 7. desember 2013. Åpnet ordbok; originalartikkelen ikke kontrollert. Ikke ordrett hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17050,14 +17102,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Ha en styrende rolle i en prosess.",
-      "critical_analysis": "Formell ledelse utelukker ikke avhengighet av andres beslutninger og ressurser.",
+      "critical_analysis": "Kjøretøymetaforen illustrerer beslutningsmakt, men kan fremstille sammensatte prosesser som styrt av én fører. Avklar hvem som faktisk har myndighet, hvem som påvirker beslutningene og hvilke begrensninger som gjelder.",
       "cultural_hypothesis": "Vi beskriver styring som kontroll over et kjøretøy.",
       "alternative": "Avklar hvem som styrer hvilke beslutninger.",
       "variants": [
         "sitte i førersetet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – førersete",
+          "url": "https://ordbokene.no/bm/f%C3%B8rersete",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk sitte/være i førersetet med overført betydning om ledelse og bestemmelse av utvikling. Bøyd eksempel om Stavanger kommune. Åpnet oppslag; ikke historisk opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18618,14 +18679,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Være distansert fra praktiske problemer eller alminnelige erfaringer.",
-      "critical_analysis": "Abstrakt forskning eller spesialisering er ikke i seg selv virkelighetsfjern.",
+      "critical_analysis": "Metaforen kan kritisere avstand mellom faglig arbeid og praktiske samfunnsproblemer, men faglig uavhengighet og fordypning er ikke nødvendigvis isolasjon. Konkretiser hvilken relevant virkelighet eller kunnskap som overses.",
       "cultural_hypothesis": "Vi bruker fysisk avstand som bilde på sosial og faglig isolasjon.",
       "alternative": "Vis hvilke relevante erfaringer eller opplysninger som mangler.",
       "variants": [
         "sitte i et elfenbenstårn"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – elfenbenstårn",
+          "url": "https://naob.no/ordbok/elfenbenst%C3%A5rn",
+          "supports": "meaning, usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "NAOB knytter den overførte betydningen til Sainte-Beuve i 1837 og gir beslektede norske belegg hos Jens Bjørneboe, Før hanen galer (1952), s. 195, og Torborg Nedreaas, Stoppested (1953), s. 11. Åpnet ordbok; originalverk og fransk første bruk ikke selvstendig kontrollert. Ikke ordrett hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
