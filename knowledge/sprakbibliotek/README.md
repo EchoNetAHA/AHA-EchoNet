@@ -82,3 +82,6 @@ Samler 150 nye registrerte kildekontrollerte betydninger i én pakke mot oppdate
 
 ## V21 – fremmedord og låneord
 25 betydninger og etymologier kontrollert mot NAOB 2026-12-08, inkludert apropos_1 (substantiv). Seks redaksjonelle grupper, 25 egne eksempler. Totalt 425 registrerte kildekontrollerte betydninger, 91 grupper, 413 medlemskap, 393 egne eksempler og 182 etymologier. Gruppene sammenligner bruk og opphav, ikke bare synonymer. Modus vivendi, summa summarum og kurant utsettes fordi direkte artikler ikke kunne åpnes. Alle 1170 ID-er, originalformer og 85 tidligere grupper er bevart. 895 isolerte kontrollpåstander kjørt med tilpasset assert/URL. Full CI kreves. Bygger på publiseringskandidaten som ble merget i #1240.
+
+## V22 – historiske ord og begreper
+25 betydninger kontrollert mot direkte NAOB-artikler 2026-12-08; 20 nye etymologier, seks grupper og 25 egne eksempler. Totalt 450 registrerte kildekontrollerte betydninger, 97 grupper, 438 medlemskap, 418 egne eksempler og 202 etymologier. Kolonial bruker kolonial_1, gemalen bruker gemal. Autovogn og herrekvipering beholdes som kandidater fordi direkte artikler ikke kunne åpnes. Alle 1170 ID-er, originalformer og 91 tidligere grupper bevart. 952 isolerte kontrollpåstander bestått med tilpasset assert/URL. Full Node/Playwright kreves. Bygger på #1241.
