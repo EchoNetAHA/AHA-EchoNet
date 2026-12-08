@@ -19724,12 +19724,29 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Større datamengde antas å bedre resultatene.",
-      "critical_analysis": "Irrelevante eller feilaktige data kan svekke kvaliteten.",
+      "critical_analysis": "Datamengde er ikke det samme som kunnskapskvalitet. Relevans, representativitet, målefeil og formålet med analysen er avgjørende. Innsamling av opplysninger kan dessuten øke personvernrisiko uten å forbedre resultatet. Dokumenter hvilken marginal nytte ytterligere data gir.",
       "cultural_hypothesis": "Vi forbinder mengde med kunnskap.",
       "alternative": "Prioriter relevante og representative data.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Oslo – Parrot: Privacy Engineering for Real-Time Analytics in Human-Centered Internet of Things",
+          "url": "https://www.mn.uio.no/ifi/forskning/prosjekter/parrot/index.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykkskjernen uten komma i prosjektpresentasjonen, om stordataapplikasjoner. Avsnittet drøfter også personvernrisiko; ikke en universell regel om datakvalitet."
+        },
+        {
+          "title": "Digi – Vi tror ikke at kunstig intelligens blir personvernets undergang",
+          "url": "https://www.digi.no/juss-og-samfunn/vi-tror-ikke-at-kunstig-intelligens-blir-personvernets-undergang/2962726",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykkskjernen med tillegget læring i gjengitt uttalelse fra Christine Dalebø Gjerdevik i Datatilsynet. Kritisk omtale av mantraet i avsnitt om dataminimering og irrelevante opplysninger."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19825,12 +19842,29 @@
       "category": "samfunn",
       "assessment": "misvisende",
       "meaning": "Automatiserte valg fremstilles som verdifrie.",
-      "critical_analysis": "Mål, data og terskler påvirker resultatet.",
+      "critical_analysis": "At et system anvender samme beregningsregel på flere personer, er ikke tilstrekkelig til å vise at utfallet er rettferdig. Målvariabler, treningsdata, terskler og hvordan resultatet brukes, kan påvirke hvem som får fordeler eller belastninger. Presiser hva slags nøytralitet som påstås, og hvordan den er undersøkt.",
       "cultural_hypothesis": "Vi forveksler regelmessig beregning med upartiskhet.",
       "alternative": "Undersøk designvalg og hvem som berøres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Dokument nr. 15:1945 (2019–2020), skriftlig spørsmål 16.06.2020",
+          "url": "https://stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=58120",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet nektende flertallsform i spørsmålsstillerens begrunnelse om algoritmer, innsyn og handelsavtaler. Ikke ministerens svar, og ikke ordrett positiv hovedpåstand."
+        },
+        {
+          "title": "Sophus – Makt, ideologi og medier i sosiologi og sosialantropologi",
+          "url": "https://www.sophus.no/fag/sosiologi-og-sosialantropologi/makt-ideologi-og-medier/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk som del av punkt under Vanlige feil i avsnittet om sosiale medier. Dokumenterer kritisk pedagogisk omtale, ikke støtte for påstanden."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19922,14 +19956,31 @@
       "category": "samfunn",
       "assessment": "kontekstavhengig",
       "meaning": "KI forventes å redusere behovet for arbeid.",
-      "critical_analysis": "Sysselsetting påvirkes også av etterspørsel og omorganisering.",
+      "critical_analysis": "Metaforen gir KI rollen som en aktør som overtar arbeid. Skill mellom automatiserte oppgaver, endrede yrker, faktisk nedbemanning og netto sysselsetting. Virkningene avhenger blant annet av investeringer, etterspørsel, organisering og politiske valg. Risiko for jobbtap bør undersøkes uten å gjøre en prognose til en sikker framtid.",
       "cultural_hypothesis": "Vi uttrykker usikkerhet gjennom forventet tap.",
       "alternative": "Undersøk berørte oppgaver og fordelingsvirkninger.",
       "variants": [
         "AI kommer til å ta jobbene våre"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "LinkedIn – Dan Vigeland, innlegg med gjengitt innlegg av Truls Unholt",
+          "url": "https://no.linkedin.com/posts/danvigeland_truls-unholt-og-jeg-har-kronikk-i-dagens-activity-7507026659296837632-tI2W",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i den synlige gjengivelsen av Unholts innlegg om en kronikk i Klassekampen. Dokumenterer hans uttalte forventning i sosiale medier, ikke kronikkens ordlyd eller framtidig jobbtap. Eksakt dato og kronikken ikke kontrollert."
+        },
+        {
+          "title": "Spekter – Tro på dommedag er ingen god strategi (2026)",
+          "url": "https://www.spekter.no/nyhetsarkiv/tro-pa-dommedag-er-ingen-god-strategi",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering uten våre i kronikkens innledning som eksempel på overskrifter forfatterne kritiserer. Ikke en bekreftet prognose."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19938,7 +19989,7 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "En person inngår i en automatisert prosess.",
-      "critical_analysis": "Tilstedeværelse sikrer ikke reell kontroll uten tid, kompetanse og myndighet.",
+      "critical_analysis": "Menneskelig tilsyn er et legitimt sikkerhetsprinsipp, men en godkjenner må ha innsikt, kompetanse, tid og myndighet til å stoppe eller endre resultatet. Ellers kan kontrollen bli formell og ansvaret flyttes til en person som ikke har reell innflytelse.",
       "cultural_hypothesis": "Vi forbinder menneskelig medvirkning med sikkerhet.",
       "alternative": "Definer hva personen kan kontrollere, endre og stanse.",
       "variants": [
@@ -19946,7 +19997,24 @@
         "Human-in-the-loop"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi – Yngvar Ugland, Når KI gir helseråd, flyttes ansvaret (14.01.2026)",
+          "url": "https://www.digi.no/debatt/nar-ki-gir-helserad-flyttes-ansvaret/3384441",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i mellomtittel og brødtekst om helsepersonells kontroll over KI-råd. Kronikken problematiserer menneskelig tilsyn som ansvarsbuffer, ikke generell dokumentasjon av alle KI-systemer."
+        },
+        {
+          "title": "Heilt ærleg – Knut Petter Dimmen, Mennesket i loopen (Del 2): Konsensus er ikkje sanning (09.07.2026)",
+          "url": "https://knutdimmen.no/posts/mennesket-i-loopen-del-2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift og nynorsk brødtekst i personlig fagblogg. Drøfter verifikasjon når flere KI-modeller er enige. Dokumenterer kritisk bruk, ikke selvstendig testing av modellene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20012,14 +20080,23 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Bedre metode prioriteres fremfor økt innsats.",
-      "critical_analysis": "Belastning kan også skyldes ressurser og krav.",
+      "critical_analysis": "Bedre organisering kan gi mindre unødig arbeid, men uttrykket kan også gjøre manglende bemanning eller urealistiske krav til den enkeltes ansvar. Undersøk hva som faktisk reduserer belastningen, og om gevinsten tilfaller arbeidstakeren eller blir erstattet av økte krav.",
       "cultural_hypothesis": "Vi verdsetter intelligent ressursbruk.",
       "alternative": "Undersøk metode, kapasitet og arbeidsvilkår.",
       "variants": [
         "Work smarter, not harder"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "AJ Produkter – Få orden på verktøyene – jobb smartere, ikke hardere",
+          "url": "https://www.ajprodukter.no/inspirasjon/arbeidsmiljo/fa-orden-pa-verktoyene-jobb-smartere-ikke-hardere",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i leverandørens overskrift. Teksten knytter det til organisering og oppbevaring av utstyr. Dokumenterer kommersielt språkbruk, ikke målt gevinst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20028,12 +20105,21 @@
       "category": "arbeidsliv",
       "assessment": "metaforisk",
       "meaning": "Redusere tidsbruk på en oppgave.",
-      "critical_analysis": "Sparte minutter kan oppveies av nye oppgaver eller kontrollkrav.",
+      "critical_analysis": "Tidsbesparelse kan være en reell gevinst, men tiden blir ikke nødvendigvis tilgjengelig for arbeidstakeren eller brukeren. Nye kontrolloppgaver, feilretting og økte produksjonskrav kan spise opp besparelsen. Mål netto tidsbruk, kvalitet og hvem som disponerer gevinsten.",
       "cultural_hypothesis": "Vi ser tid som en bundet ressurs.",
       "alternative": "Mål faktisk tidsbruk, belastning og kvalitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Spekter – Tro på dommedag er ingen god strategi (2026)",
+          "url": "https://www.spekter.no/nyhetsarkiv/tro-pa-dommedag-er-ingen-god-strategi",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i kronikkens omtale av medlemmenes mål om raskere oppgaveløsning og tid til annet arbeid. Dokumenterer målformulering, ikke at tidsgevinsten er realisert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20070,14 +20156,31 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Utvikle en løsning samtidig som den brukes.",
-      "critical_analysis": "Kritiske funksjoner krever forhåndskontroll og sikker reversering.",
+      "critical_analysis": "Metaforen legitimerer utvikling samtidig med drift. Det kan være forsvarlig når endringer er små, reversible og godt overvåket. Når andre er avhengige av tjenesten, må kritiske funksjoner være kontrollert på forhånd, med avgrenset risiko og mulighet for tilbakeføring.",
       "cultural_hypothesis": "Vi romantiserer omstilling under press.",
       "alternative": "Avgrens eksperimenter og definer sikkerhetsgrenser.",
       "variants": [
         "bygge flyet mens man flyr"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Shifter – House of Math med gjennombrudd i USA",
+          "url": "https://www.shifter.no/nyheter/house-of-math-med-gjennombrudd-i-usa/478673",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i gjengitt uttalelse fra gründeren om hvorfor skoleprodukter må være klare før bruk. Kritisk omtale av oppstartsmantraet, ikke dokumentasjon av produktets effekt."
+        },
+        {
+          "title": "Tripletex – Lyko er raskest voksende i Norge, slik har de skapt en vinnerkultur",
+          "url": "https://www.tripletex.no/fagblogg/kundehistorier/lyko-raskest-voksende-i-norge/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd uttrykksform i gjengitt uttalelse om struktur og vekst. Kundehistorie fra leverandør; dokumenterer metaforisk språkbruk, ikke uavhengig effektmåling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20086,14 +20189,31 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Utviklingshastighet gis prioritet over å unngå alle feil.",
-      "critical_analysis": "Feil kan ha irreversible konsekvenser for andre.",
+      "critical_analysis": "Slagordet prioriterer hurtig eksperimentering, men gir ingen regel for hvem som bærer kostnaden når noe ødelegges. Skill mellom reversible forsøk i testmiljø og endringer som kan skade andre, personvern eller kritiske tjenester. Fart må vurderes sammen med kvalitet, ansvar og tilbakeføring.",
       "cultural_hypothesis": "Vi gir tempo og risikovilje innovasjonsverdi.",
       "alternative": "Tilpass tempo og testkrav til konsekvensene.",
       "variants": [
         "Move fast, break things"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bekk – Kulturen avgjør. Former du den bevisst?",
+          "url": "https://www.bekk.no/fag/artikkel/kulturen-avgjor-former-du-denbevisst-100208",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett engelsk uttrykk i norsk fagartikkel som kritiserer fart uten plan for opprydding. Dokumenterer bruk i norsk teknologidebatt, ikke historisk opphav."
+        },
+        {
+          "title": "Computerworld/Devspace – Move fast and break things — har vi egentlig råd til det nå? (24.03.2026)",
+          "url": "https://cm.cw.no/devspace/move-fast-and-break-things-har-vi-egentlig-rad-til-det-na/2440451",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift og tekst i merket annonsebilag. Kritisk omtale knyttet til KI og programvaresikkerhet; de gjengitte sikkerhetsstatistikkene er ikke selvstendig kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
