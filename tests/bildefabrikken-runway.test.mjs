@@ -4,13 +4,13 @@ import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createRunwayClient,prepareRunwayRequest} from '../scripts/bildefabrikken-runway.mjs';
-const req={method:'POST',url:'/v1/images/generations',custom_id:'fysen:test',body:{model:'gpt-image-2.5-flare',n:1,size:'1024x1024',quality:'medium',background:'transparent',output_format:'png',prompt:'Test dish'}};
+const req={method:'POST',url:'/v1/images/generations',custom_id:'fysen:test',body:{model:'gpt-image-2.5-flare',n:1,size:'1920x1920',quality:'medium',background:'transparent',output_format:'png',prompt:'Test dish'}};
 const model='gpt_image_2_6_flare', taskId='test-task', providerId='17f20503-6c24-4c16-946b-35dbbce2af2f';
 async function fixture(fn){const dir=await mkdtemp(join(tmpdir(),'aha-runway-'));try{await fn(dir)}finally{await rm(dir,{recursive:true,force:true})}}
 const config=(dir,overrides={})=>({enabled:true,apiKey:'fixture-key',receiptDir:dir,authorizeRequest:async()=>true,...overrides});
 test('explicit Runway model preserves requested format, background and quality',()=>{
  const body=prepareRunwayRequest(req,model);
- assert.deepEqual(body,{model,ratio:'1024:1024',promptText:'Test dish',quality:'medium',background:'transparent',outputFormat:'png',outputCount:1});
+ assert.deepEqual(body,{model,ratio:'1920:1920',promptText:'Test dish',quality:'medium',background:'transparent',outputFormat:'png',outputCount:1});
  assert.throws(()=>prepareRunwayRequest(req,undefined),/Unsupported/);
 });
 test('submit writes receipt before POST, persists provider ID and blocks duplicate submission',()=>fixture(async dir=>{
