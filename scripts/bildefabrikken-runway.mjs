@@ -3,7 +3,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { supportsSize } from './bildefabrikken-formats.mjs';
+import { supportsSize, validateProjectFormat } from './bildefabrikken-formats.mjs';
 const BASE='https://api.dev.runwayml.com/v1';
 const ID=/^[a-z0-9][a-z0-9_-]{0,95}$/;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -17,6 +17,7 @@ export function prepareRunwayRequest(request, model) {
     throw new Error('Unsupported Runway image request');
   const [project,id,...extra]=String(request.custom_id).split(':');
   if(!ID.test(project)||!ID.test(id)||extra.length) throw new Error('Invalid asset ID');
+  validateProjectFormat(project,'runway',b.size,b.background);
   // Model choice is explicit, never a silent fallback from the OpenAI model.
   return {model,ratio:b.size.replace('x',':'),promptText:b.prompt,quality:b.quality,background:b.background,outputFormat:'png',outputCount:1};
 }
