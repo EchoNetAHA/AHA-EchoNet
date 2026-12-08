@@ -1,0 +1,18 @@
+.bf{max-width:1260px;margin-inline:auto;padding:16px;--bf-line:rgba(128,128,128,.35)}
+.bf-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px}
+.bf h1,.bf h2,.bf p{margin:0}.bf h1{font-size:clamp(1.6rem,3vw,2.25rem)}.bf h2{font-size:1.15rem;margin-bottom:12px}
+.bf-eyebrow,.bf-muted{font-size:.83rem;opacity:.8}.bf-heading p+ h1{margin:4px 0}.bf-back{white-space:nowrap}
+.bf-notice{border:1px solid var(--bf-line);padding:10px 14px;border-radius:8px;margin:12px 0!important;font-size:.86rem}
+.bf-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bf-panel{min-width:0;padding:16px}.bf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bf label{display:grid;gap:5px;font-size:.82rem;font-weight:600}.bf input,.bf select,.bf button{font:inherit;min-height:44px;border:1px solid var(--bf-line);border-radius:7px;padding:8px;max-width:100%;min-width:0;color:inherit;background:transparent;box-sizing:border-box}
+.bf select option{color:#111;background:#fff}.bf input[type=file]{font-size:.78rem}
+.bf-format{margin:12px 0 5px!important;font-weight:600;font-size:.9rem}.bf-file{margin-top:12px}.bf #bf-import-status,.bf #bf-message{font-size:.8rem;margin-top:8px}
+.bf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bf button{cursor:pointer;font-weight:600}.bf button[type=submit]{background:#d7b957;color:#171717;border-color:#d7b957}.bf button:disabled{opacity:.42;cursor:not-allowed}
+.bf-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.bf-metrics>div{border:1px solid var(--bf-line);border-radius:8px;padding:10px;display:grid;gap:4px}.bf-metrics span{font-size:.78rem}.bf-metrics strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
+.bf-queue{margin-top:12px;max-height:340px;overflow:auto;border-top:1px solid var(--bf-line);font-size:.85rem}
+.bf-queue p{padding:10px 0}.bf-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bf-line);overflow-wrap:anywhere}.bf-row small{flex-shrink:0;opacity:.78}
+.bf-archive{grid-column:1/-1}.bf-archive p{font-size:.88rem}
+@media(max-width:740px){.bf{padding:10px}.bf-workspace{grid-template-columns:1fr}.bf-heading{align-items:flex-start;flex-direction:column;gap:8px}.bf-queue{max-height:260px}}
+@media(max-width:380px){.bf-fields{grid-template-columns:1fr}}
