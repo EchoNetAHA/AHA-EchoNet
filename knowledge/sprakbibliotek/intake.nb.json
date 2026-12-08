@@ -108,22 +108,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I uttrykket ta noe ad notam: merke seg eller ta opplysningen til etterretning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ad_notam",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin ad notam, med grunnbetydning til kjennemerke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ad_notam",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -135,22 +151,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I uttrykket gå ad undas: mislykkes eller gå til grunne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ad_undas",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin ad undas, til eller i bølgene; viser til forlis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ad_undas",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -715,22 +747,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Veksle mellom to eller flere roller, aktiviteter eller personer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/alternere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "handling_og_oppførsel"
+          "handling_og_oppførsel",
+          "fremmedspråklige"
         ],
         "word_classes": [
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin alternare, veksle, av alter, den andre av to.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/alternere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -1153,20 +1202,39 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En bemerkning med tilknytning til samtalens emne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/apropos_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "fremmedspråklige"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Substantivering av adverbet apropos.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/apropos_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -3531,22 +3599,38 @@
         "talemater_1",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Av genuin interesse og glede, ikke av plikt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/con_amore",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Italiensk con amore, med kjærlighet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/con_amore",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -3692,10 +3776,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I faktisk henseende, uavhengig av hva som formelt eller rettslig er bestemt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/de_facto",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -3703,12 +3795,20 @@
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin de facto, med factum, handling eller gjerning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/de_facto",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -3763,18 +3863,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forfalle eller utvikle seg i en dårligere retning; ordet har dessuten faglige og historiske særbetydninger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/degenerere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk dégénérer fra latin degenerare, av de- og en avledning av genus, slekt eller opphav.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/degenerere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -6654,18 +6774,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En kresen kjenner, særlig av mat og vin.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/feinschmecker",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Tysk Feinschmecker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/feinschmecker",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -8367,22 +8507,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært: gjøre sterkt inntrykk på eller overraske noen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frappere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "handling_og_oppførsel"
+          "handling_og_oppførsel",
+          "fremmedspråklige"
         ],
         "word_classes": [
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk frapper, slå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/frappere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -8438,18 +8595,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Besøke et sted ofte eller omgås noen regelmessig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frekventere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk fréquenter fra latin frequentare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/frekventere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -8544,18 +8721,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært om noe lettsindig, vågalt eller uanstendig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frivol",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk frivole fra latin frivolus, betydningsløs eller intetsigende.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/frivol",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -8567,18 +8764,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lettsindighet eller uanstendighet; også en lettsindig ytring eller handling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/frivolitet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter fransk frivolité, knyttet til frivol.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/frivolitet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -13456,20 +13673,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I kjemi: som vanskelig reagerer kjemisk med andre stoffer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/inert",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin iners, med betydninger knyttet til treghet og ubevegelighet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/inert",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -13481,18 +13718,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om voksne: barnlig eller umoden i opptreden eller utvikling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/infantil",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin infantilis, barnlig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/infantil",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -15725,20 +15982,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skade noens anseelse eller bringe vedkommende i et dårlig lys.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kompromittere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "juss_og_økonomi"
+          "juss_og_økonomi",
+          "fremmedspråklige"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin compromittere, om gjensidig løfte om å godta en tredjeparts avgjørelse; en nyere betydning kommer fra engelsk compromise.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kompromittere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -19444,18 +19720,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Elegant og fasjonabel, gjerne preget av velstand og luksus.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/monden",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk mondain fra latin mundanus, av mundus, verden.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/monden",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -20827,18 +21123,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uanstendig eller slibrig, særlig om ord og handlinger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/obsk%C3%B8n",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin obscoenus, knyttet til coenum, smuss; jamfør tysk obszön.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/obsk%C3%B8n",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -21041,18 +21357,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Foreldet: verdiløs eller fortapt; litterært brukt adverbielt om noe som gjøres forgjeves.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/omsonst",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv",
+          "adverb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Tysk umsonst, gratis eller forgjeves.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/omsonst",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -22081,22 +22418,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjelder penger eller økonomiske forhold.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pekuni%C3%A6r",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "juss_og_økonomi"
+          "juss_og_økonomi",
+          "fremmedspråklige"
         ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk pécuniaire fra latin pecuniarius, av pecunia, formue eller penger.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/pekuni%C3%A6r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -22903,22 +23257,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Påskrift som angir at en postsending skal holdes på utleveringsstedet til adressaten henter den.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/poste_restante",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk poste restante, post som holdes tilbake.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/poste_restante",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -24295,20 +24665,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som tilhører et tidlig utviklingsstadium eller bare omfatter det mest grunnleggende.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/rudiment%C3%A6r",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
         "word_classes": [
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk rudimentaire, av rudiment.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/rudiment%C3%A6r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -25099,22 +25487,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Markering ved sitat for å vise at en påfallende formulering er gjengitt slik den står i originalen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sic",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "adverb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin sic, slik.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sic",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -27547,18 +27951,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som forekommer spredt eller med uregelmessige mellomrom.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sporadisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Gresk sporadikos, av speirein, strø eller spre; jamfør fransk sporadique og tysk sporadisch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sporadisk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -28480,18 +28904,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som skjer gradvis eller litt etter litt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/suksessiv",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk successif fra middelalderlatin successivus, knyttet til latin succedere, følge etter.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/suksessiv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -29938,22 +30382,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I fekting: utrop som markerer et treff; overført: anerkjennelse av et treffende motargument.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/touch%C3%A9",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "fremmedspråklige"
         ],
         "word_classes": [
-          "uttrykk"
+          "interjeksjon"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk touché, partisipp av toucher, berøre eller treffe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/touch%C3%A9",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -37609,6 +38069,235 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Resultat av vindpåvirkning.",
           "example": "Et vindfall sperret stien.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "samtale_og_sitat_v21",
+      "title": "Samtale, sitat og virkelighetsbeskrivelse",
+      "summary": "Faste uttrykk og låneord med ulike funksjoner i samtale og skrift: å ta til etterretning, markere sitatets form, kommentere, anerkjenne et poeng, beskrive faktiske forhold eller gjøre inntrykk. De er ikke synonymer.",
+      "anchor_id": "sp-00004",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00004",
+          "relation_to_anchor": "anker",
+          "nuance": "En reaksjon på en opplysning.",
+          "example": "Komiteen tok innvendingen ad notam.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00816",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sitatmarkering, ikke en rettelse av teksten.",
+          "example": "Redaktøren satte sic etter den uvanlige skrivemåten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01163",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En relevant tilleggsbemerkning.",
+          "example": "Som et apropos fortalte hun om en lignende hendelse.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00979",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Anerkjennelse av et godt poeng.",
+          "example": "Touché, svarte hun da han påpekte selvmotsigelsen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00115",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skiller virkelige forhold fra formell status.",
+          "example": "Hun var de facto lederen for gruppen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00270",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Virkningen av et slående inntrykk.",
+          "example": "Det frapperte henne hvor ulike de to forklaringene var.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "hensikt_og_utvikling_v21",
+      "title": "Motivasjon, forgjeves innsats og forfall",
+      "summary": "Con amore beskriver motivasjon; omsonst beskriver nytteløshet; ad undas uttrykker sammenbrudd, degenerere forfall og kompromittere skade på omdømme. Sammenligningen gjelder ulike sider ved handling og resultat.",
+      "anchor_id": "sp-00686",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00686",
+          "relation_to_anchor": "anker",
+          "nuance": "Manglende resultat av en innsats.",
+          "example": "De lette omsonst etter det tapte manuskriptet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00005",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sammenbrudd snarere enn bare bortkastet innsats.",
+          "example": "Hele prosjektet gikk ad undas.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00112",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Motivasjonen for en handling.",
+          "example": "Hun arbeidet con amore med diktantologien.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00117",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Forfallsprosessen.",
+          "example": "Diskusjonen degenererte til personangrep.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00516",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skade på omdømme.",
+          "example": "Den uriktige opplysningen kompromitterte talspersonen.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "smak_og_sed_v21",
+      "title": "Smak, eleganse og sømmelighet",
+      "summary": "Feinschmecker gjelder en kresen kjenner, monden et luksuriøst eller fasjonabelt preg, frivol og frivolitet lettsindighet, og obskøn uanstendighet. Eleganse og god smak er ikke det samme som moralsk sømmelighet.",
+      "anchor_id": "sp-00213",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00213",
+          "relation_to_anchor": "anker",
+          "nuance": "Kunnskap og kresen smak.",
+          "example": "Hun var en feinschmecker når det gjaldt kaffe.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00632",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Miljøets eller fremtoningens luksuspreg.",
+          "example": "De møttes på et mondent hotell.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00276",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lettsindighet og overskridelse av normer.",
+          "example": "Komediens frivole tone vakte oppsikt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00277",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Egenskapen eller den konkrete handlingen.",
+          "example": "Hun beskrev replikken som en unødvendig frivolitet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00678",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uanstendighet snarere enn generell lettsindighet.",
+          "example": "Anmelderen reagerte på den obskøne gesten.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "tid_og_veksling_v21",
+      "title": "Hyppighet, veksling og gradvis utvikling",
+      "summary": "Frekventere innebærer regelmessige besøk, sporadisk beskriver spredte forekomster, alternere veksling, og suksessiv gradvis utvikling. Hyppighet og rekkefølge må holdes fra hverandre.",
+      "anchor_id": "sp-00901",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00901",
+          "relation_to_anchor": "anker",
+          "nuance": "Spredte forekomster i tid eller rom.",
+          "example": "De hadde sporadisk kontakt gjennom vinteren.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00272",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Gjentatte besøk eller omgang.",
+          "example": "Han frekventerte det samme biblioteket hele høsten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00024",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Veksling snarere enn bare gjentakelse.",
+          "example": "To skuespillere alternerte i hovedrollen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00928",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gradvis utvikling i tid.",
+          "example": "En suksessiv utvidelse gjorde anlegget større.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "utvikling_og_reaksjon_v21",
+      "title": "Utviklingsnivå og kjemisk reaksjon",
+      "summary": "Rudimentær beskriver et grunnleggende eller ufullstendig stadium, infantil en barnlig eller umoden opptreden, og inert er her et kjemisk fagord. Begrepene brukes i ulike faglige sammenhenger.",
+      "anchor_id": "sp-00790",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00790",
+          "relation_to_anchor": "anker",
+          "nuance": "Ufullstendig eller elementært nivå.",
+          "example": "Hun hadde bare rudimentære kunnskaper i fransk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00448",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Umodenhet i menneskelig atferd.",
+          "example": "Han kalte den barnslige reaksjonen infantil.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00447",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kjemisk reaksjonsevne, ikke generell umodenhet.",
+          "example": "Forsøket ble gjennomført i en inert atmosfære.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "praktiske_laan_v21",
+      "title": "Låneord i økonomi og postvesen",
+      "summary": "Pekuniær og poste restante er franske lån i ulike praktiske fagområder. Ordene har ikke felles betydning, men viser hvordan fransk har preget formelt og administrativt språk.",
+      "anchor_id": "sp-00716",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00716",
+          "relation_to_anchor": "anker",
+          "nuance": "Økonomisk betydning.",
+          "example": "Avtalen hadde pekuniære konsekvenser.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00742",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Utleveringsmåte for post.",
+          "example": "Han fikk brevet sendt poste restante.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
