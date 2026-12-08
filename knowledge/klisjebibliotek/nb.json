@@ -11005,7 +11005,16 @@
       "alternative": "Definer sammenligningens formål og felles målestokk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sammenligne",
+          "url": "https://naob.no/ordbok/sammenligne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert med pærer og appelsiner som varianter, om sammenligninger uten egnet felles grunnlag. Ordboka gjengir eksakt form fra Finnmark Dagblad 12.08.1988, s. 6, og med-varianten fra Ringsaker Blad 28.01.2019. Originalavisene ikke kontrollert. Engelsk parallell er ikke dokumentasjon av første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11056,7 +11065,16 @@
       "alternative": "Angi hvilken grense som er nådd og hvilken handling som følger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – senior",
+          "url": "https://naob.no/ordbok/Senioren",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i sitat fra Tove Nilsen, Kreta-døgn (2003), om en person som setter en grense. Sitatet er kontrollert i ordboka, ikke i originalromanen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16836,7 +16854,16 @@
         "legger to og to sammen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "ifingo – Samtale: Diskusjon om oppvekst og identitet (B2)",
+          "url": "https://www.ifingo.no/laer-norsk/b2/samtale-diskusjon-om-oppvekst-og-identitet-hvor-kommer-du-egentlig-fra-b2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt verbfrase i ordlisten til en språkøvelse, forklart som å utlede en antakelse fra tilgjengelig informasjon. Pedagogisk eksempel, ikke dokumentasjon på at en slik slutning alltid er riktig eller på historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16868,7 +16895,16 @@
         "hoppe over der gjerdet er lavest"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Gamereactor – Enda en Mario-kart klone på vei til GBA (12.07.2001)",
+          "url": "https://www.gamereactor.no/enda-en-mariokart-klone-pa-vei-til-gba/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i artikkelens innledning om spillutviklere som velger en enklere løsning ved å etterligne et eksisterende spill. Dokumenterer kritisk språkbruk i spilljournalistikk, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17582,7 +17618,16 @@
         "holde i tømmene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – tøm, tømme",
+          "url": "https://ordbokene.no/nno/bm/63354",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert fast uttrykk om å ha styringsmakt. Ordboka skiller dette fra holde i tømme, som gjelder mestring og selvkontroll. Eksempel om en kriseperiode; ingen datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17867,7 +17912,24 @@
         "sette skapet på plass"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Vekslende hell",
+          "url": "https://www.bt.no/nyheter/lokalt/i/LoVl9/vekslende-hell",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt verbfrase i en fortelling om konflikt med en busspassasjer. Bruken signaliserer at fortelleren vil sette en tydelig grense."
+        },
+        {
+          "title": "Hedalen.no – Faste norske uttrykk (12.04.2026)",
+          "url": "https://hedalen.no/2026/04/12/faste-norske-uttrykk-2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i spørsmål 5 i en quiz om idiomer. Dokumenterer metalingvistisk omtale, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21935,7 +21997,24 @@
       "alternative": "Beskriv fristen, utfallet og hva som gjorde tidspunktet avgjørende.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – i grevens tid",
+          "url": "https://ordbokene.no/bm/102428",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk med betydning knyttet til ankomst eller handling akkurat tidsnok. Ordbokseksempel, ikke datert førsteforekomst."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – greve",
+          "url": "https://naob.no/ordbok/grever",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppgir alternative danske og svenske opphavsforklaringer, uten å avgjøre mellom dem. Daterte bruksbelegg fra Vilhelm Krag (1928), Jan Mehlum (1999) og Erika Fatland (2017) er kontrollert i ordboka, ikke i originalutgavene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21949,7 +22028,16 @@
       "alternative": "Angi tilgjengelig margin og hva som kunne gått galt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – henge",
+          "url": "https://naob.no/ordbok/henge_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrerer hovedformen og varianten med et hengende hår. Ordrett belegg hos Bergljot Hobæk Haff, Den guddommelige tragedie (1989); eldre ortografiske varianter hos Ibsen (1877) og Garborg (1891). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21965,7 +22053,16 @@
         "Fem minutter på tolv"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tolv",
+          "url": "https://naob.no/ordbok/Tolv",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert tidsmetafor om å være helt på tampen av en frist. Ordboka viser et belegg om ordning av en oljestreik i Aftenposten (1947); originalavisen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22151,7 +22248,16 @@
       "alternative": "Angi frist, margin og årsak til tidspunktet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lit",
+          "url": "https://naob.no/ordbok/lit_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert fast vending for å rekke noe akkurat tidsnok. Daterte ordboksbelegg fra Arbeiderbladet (1932) og Anne B. Ragde, Berlinerpoplene (2004), samt lita-varianten hos Ingvar Ambjørnsen (1990). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22204,7 +22310,16 @@
         "slå rot"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rot",
+          "url": "https://naob.no/ordbok/rot_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka skiller botanisk rotfeste fra overført etablering av tanker og tilhørighet. Eksakt infinitivsform i Dag Solstad, T. Singer (1999), s. 87; originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
