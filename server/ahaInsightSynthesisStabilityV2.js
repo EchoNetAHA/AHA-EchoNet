@@ -130,11 +130,19 @@ function hasCitedSupportAnchor(candidate) {
     && evidenceAnchorTokens(item.quote).some((word) => claim.has(word)));
 }
 
+// Recognize explicit Norwegian calendar phrases, not an arbitrary four-digit
+// value. This checks citation coverage only, not which event the year belongs to.
+function explicitCalendarYears(text) {
+  const calendarPhrase = /(?:\b(?:i(?:\s+året)?|for|(?:kalender)?året|år)\s+|\b[0-3]?\d\.\s+(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s+)((?:19|20)\d{2})\b(?![.,]\d|\s+(?:kr(?:oner)?|nok|prosent|kwh|mwh|kg|personer|innbyggere)\b|\s*%)/giu;
+  return new Set(Array.from(String(text || "").matchAll(calendarPhrase), match => match[1]));
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
   const evidenceSources = synthesis.candidates.map((candidate, index) => {
     const sourcesWithSupport = new Set();
+    const citedYears = new Set();
     const claim = new Set(evidenceAnchorTokens(candidate.insight));
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
@@ -146,11 +154,15 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       const [source] = matches;
       if (item.role === "supports" && evidenceAnchorTokens(item.quote).some(word => claim.has(word))) {
         sourcesWithSupport.add(source);
+        for (const year of explicitCalendarYears(item.quote)) citedYears.add(year);
       }
       return source;
     });
     for (const source of ["note", "article"]) {
       if (!sourcesWithSupport.has(source)) errors.push(`candidate:${index}:paired_support_missing:${source}`);
+    }
+    for (const year of explicitCalendarYears(candidate.insight)) {
+      if (!citedYears.has(year)) errors.push(`candidate:${index}:paired_year_not_cited:${year}`);
     }
     return sources;
   });
@@ -236,6 +248,9 @@ function retryInstruction(validationErrors = []) {
     `Validation failures: ${errors.join(" | ") || "unspecified_validation_failure"}`,
     "Preserve central source/canonical terms, include evidence for every major side of the synthesis, default pattern/tension/generalization to not_causal, and preserve any explicit causal limitation using the source's operative wording."
   ];
+  if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
+    instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
+  }
   if (hasValidationCode(errors, "source_explicit_causality_not_in_evidence")) {
     instructions.push(
       "MANDATORY CAUSAL CORRECTION: The rejected candidate used causal_status=source_explicit without an evidence quote that explicitly states the whole causal relation.",
