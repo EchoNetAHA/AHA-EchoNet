@@ -10387,7 +10387,16 @@
       "alternative": "Vis hvilken tilbakekobling som kan forsterke utviklingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – snøball",
+          "url": "https://naob.no/ordbok/sn%C3%B8ball",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket registrert med overført betydning om at en utvikling får fart. Beslektet kausativ formulering gjengitt fra Bernt Rougthvedt (2010); originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12313,7 +12322,16 @@
         "stå han av"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – stå",
+          "url": "https://naob.no/ordbok/st%C3%A5_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrerer uttrykket både om å klare seg i uvær og overført om å tåle en påkjenning. Overført bruk belagt i Fiskeribladet 29.03.1966 og Finnmarksposten 12.11.1988; originalavisene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16793,7 +16811,16 @@
         "se lyset"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lys",
+          "url": "https://naob.no/ordbok/lyset",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka skiller religiøs betydning fra overført plutselig innsikt eller overbevisning. Overført perfektumsform gjengitt fra Kjetil Rolness (1998) og Tove Nilsen (2000). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16837,7 +16864,16 @@
         "få opp øynene for noe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Polar Norge – Polar Flow",
+          "url": "https://www.polar.com/nb/flow/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Imperativform i produktpresentasjon om å oppdage søvnanalyse. Dokumenterer overført språkbruk i markedsføring, ikke en uavhengig vurdering av produktet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17188,7 +17224,16 @@
         "ikke være den skarpeste kniven i skuffen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kniv",
+          "url": "https://naob.no/ordbok/sharpest",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert muntlig uttrykk med engelsk parallell og litterært belegg hos Ivo de Figueiredo, Mysteriet Ingeborg Køber (2011), s. 15. Nedsettende karakteristikk, ikke dokumentasjon av intelligens. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17749,7 +17794,24 @@
         "samle troppene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ahlqvist – Erik Gundersen, VikarPartner",
+          "url": "https://www.ahlqvist.no/eirk-gundersen-vikarpartner",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett infinitivsform i kundereferanse om samordning av ansatte mot et felles vekstmål. Markedsføringskontekst, ikke uavhengig effektbelegg."
+        },
+        {
+          "title": "FriFagbevegelse – Fagforeninger samler troppene mot kutt i yrkesfag (09.09.2021)",
+          "url": "https://www.frifagbevegelse.no/i-skolen/fagforeninger-samler-troppene-mot-kutt-i-yrkesfag/942579",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Presensform i overskrift om fagforeningers samarbeid om påvirkning av yrkesfagutdanningen. Dokumenterer kollektiv mobiliseringsmetafor."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17765,7 +17827,16 @@
         "gå i takt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – takt",
+          "url": "https://naob.no/ordbok/takt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett ordbokseksempel om synkron bevegelse; litterært eksempel hos Øystein Lønn (1993). Overført bruk av den utvidede formen med er belagt hos Hamsun (1917). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17852,7 +17923,16 @@
         "slå hardt ned på"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – slå",
+          "url": "https://naob.no/ordbok/checks",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Presensform med forsterkeren hardt i ordbokens eksempel under slå ned på, om å reagere mot slendrian. Dokumenterer uttrykksbruk, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18005,7 +18085,16 @@
         "være en brikke i spillet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bestselgerklubben – Merete Lien, En brikke i spillet",
+          "url": "https://www.bestselgerklubben.no/boker/en-brikke-i-spillet-merete-lien-9788202725020",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Substantivfrasen i boktittel; presentasjonen oppgir papirversjon 2011 og lydbok 2025. Belegger tittelbruk, ikke hele verbalfrasen eller romanens fulltekst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18481,7 +18570,16 @@
         "være konge på haugen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – konge",
+          "url": "https://naob.no/ordbok/konge_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Skiller leken fra metaforen om å ha overtaket. Ordboka gjengir bøyningsvarianter hos Anne Holt og Berit Reiss-Andersen (1997), Pål Gerhard Olsen (2003) og Jo Nesbø (2008). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18977,7 +19075,16 @@
         "selge sjela si"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sjel",
+          "url": "https://naob.no/ordbok/sjel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet standardform selge sin sjel om å svikte idealer; bøyd form hos Agnar Mykle, Lasso rundt fru Luna (1954), s. 236, gjengitt i ordboka. Historisk forklaring knyttet til djevelpakt er uttrykkelig usikker. Sjela si-formen ikke ordrett belagt her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22860,7 +22967,16 @@
         "være kommet opp i årene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tilårskommen",
+          "url": "https://naob.no/ordbok/til%C3%A5rskommen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykkets verbalfrase i ordbokas betydningsforklaring av tilårskommen. Litteratursitatene dokumenterer det beslektede adjektivet, ikke første forekomst av hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
