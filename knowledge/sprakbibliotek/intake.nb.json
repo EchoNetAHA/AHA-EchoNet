@@ -539,10 +539,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En eiendel som inngår i en formue; overført om en ressurs eller fordel.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/aktivum",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -552,9 +560,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin activum, substantivert intetkjønnsform av activus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/aktivum",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -906,10 +922,18 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kjærlighet til egen skjebne; hos Nietzsche et ideal for menneskelig storhet.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/amor_fati",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -921,8 +945,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Latinsk uttrykk for kjærlighet til skjebnen.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/amor_fati",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -1120,10 +1152,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Hos Hannah Arendt: mennesket betraktet som et biologisk vesen som må arbeide for å opprettholde livet.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/Hannah_Arendt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -1407,18 +1447,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Matematisk felt som handler om tall, deres egenskaper og regnemetoder.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/aritmetikk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk arithmetike tekhne, tallkunst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/aritmetikk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -3248,18 +3308,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Jordas eller skogsmarkas kvalitet og produksjonsevne; også om kvaliteten på varer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bonitet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Bonität fra latin bonitas, til bonus (god).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/bonitet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -3993,10 +4073,18 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Descartes' filosofiske utgangspunkt: egen eksistens blir sikker gjennom det at man tenker, selv når man tviler på alt annet.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/Cogito%2C_ergo_sum",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -4008,8 +4096,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Latin: jeg tenker, altså er jeg.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/Cogito%2C_ergo_sum",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -4341,20 +4437,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om uttrykk som peker ut noe i en talesituasjon, for eksempel her, nå eller jeg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/deiktisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk deiktikos, av deiknynai (vise eller henvise).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/deiktisk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -4728,10 +4842,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Felt innen pedagogikk som undersøker undervisningens mål, innhold og framgangsmåter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/didaktikk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -4741,9 +4863,17 @@
           "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk didaktike tekhne, undervisningskunst, til didaskein (undervise).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/didaktikk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -7588,18 +7718,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I filosofi om det som har karakter av et fenomen; i alminnelig språk om noe oppsiktsvekkende eller svært godt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fenomenal",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk phenomenal fra senlatin phaenomenon.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fenomenal",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -8642,18 +8792,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Avpasset etter forholdet mellom flere størrelser; som adverb også relativt eller forholdsvis.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forholdsmessig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "adjektiv",
+          "adverb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med suffikset -messig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/forholdsmessig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -14002,10 +14173,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mennesket som skapende vesen, i stand til å forme seg selv og sine omgivelser.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/homo_faber",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -14017,8 +14196,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Latin homo (menneske) og faber (håndverker).",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/homo_faber",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -14971,16 +15158,26 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et uttrykk som følger språkets naturlige bruk; i språkvitenskap også et idiom der helheten har en etablert betydning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/idiomatisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -15298,18 +15495,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I juridisk språk om en avgjørelse som ikke kan ankes.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/inappellabel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Nydannelse, jf. latin inappellabilis, in- og appellabel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/inappellabel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -16593,18 +16810,29 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I filosofi: knyttet til kartesiansk tenkning; i matematikk blant annet om et rettvinklet koordinatsystem med felles origo.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kartesisk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "natur_og_geografi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -20208,18 +20436,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Religionshistorisk forestilling i katolsk tradisjon om et dødsrike utenfor skjærsilden, aldri del av offisiell lære; i dagligtale en tilstand der man står utenfor eller er glemt.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/limbo",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Latin limbus, knyttet til limen (grense), ifølge SNL.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/limbo",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -21243,18 +21491,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Særlig i bibelsk språk om penger og materiell rikdom.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mammon",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via latin og gresk fra et arameisk ord for eiendom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mammon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -21572,20 +21840,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fagperson som arbeider med utvinning, struktur, egenskaper eller behandling av metaller.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/metallurg",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk metallourgos, metallarbeider.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/metallurg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -21906,23 +22192,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En midlertidig ordning som gjør fredelig sameksistens mulig mens en endelig løsning avventes.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/modus_vivendi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "juss_og_økonomi",
-          "fremmedspråklige"
+          "fremmedspråklige",
+          "historie_og_samfunn"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Latin, måte å leve på.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/modus_vivendi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -30573,18 +30876,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fasthet og holdbarhet, økonomisk robusthet eller pålitelighet og grundighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/soliditet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk solidité og tysk Solidität fra latin soliditas, til solidus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/soliditet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -30596,10 +30919,18 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I økonomi og jus: i stand til å betale sin gjeld.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/solvent",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -31736,16 +32067,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En figur laget av halm; også en person som opptrer på vegne av en skjult aktør, eller en uriktig gjengivelse av en motparts standpunkt i argumentasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/str%C3%A5mann",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -32259,22 +32602,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uttrykk som innleder eller gir en samlet vurdering etter at flere forhold er vurdert.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/summa_summarum",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "fremmedspråklige"
+          "fremmedspråklige",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Latin, summenes sum.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/summa_summarum",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -32696,18 +33056,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kontaktsted der signaler kan overføres mellom nerveceller.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/synapse",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "medisin"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk synapsis, sammenbinding, til syn- og aptein (binde).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/synapse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -33058,18 +33438,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I matematikk om en linje eller retning som følger en tangent.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tangential",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Lånord, jf. engelsk og tysk tangential; tangent og suffikset -al.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tangential",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -36696,22 +37096,39 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I kristen tradisjon lidelsens vei, særlig veien Jesus skal ha gått med korset i Jerusalem; overført om et smertefullt forløp.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/via_dolorosa",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "fremmedspråklige"
+          "fremmedspråklige",
+          "historie_og_samfunn"
         ],
         "word_classes": [
-          "uttrykk"
+          "substantiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Latin via dolorosa, smertefull vei.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/via_dolorosa",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -44289,6 +44706,226 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Stor verdi eller komisk virkning.",
           "example": "Uttrykket i ansiktet hans var ubetalelig.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "filosofi_og_menneske_v31",
+      "title": "Filosofi og menneskesyn",
+      "summary": "Begrepene beskriver ulike sider ved menneskelivet, erkjennelse og livsholdning.",
+      "anchor_id": "sp-00026",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00026",
+          "relation_to_anchor": "anker",
+          "nuance": "Livsholdning.",
+          "example": "I essayet drøfter hun amor fati som alternativ til bitterhet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00031",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Arbeid knyttet til livsnødvendigheter.",
+          "example": "Seminaret tok opp Arendts begrep animal laborans.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00401",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skapende virksomhet.",
+          "example": "Forfatteren undersøker homo faber gjennom håndverkets historie.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00111",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Erkjennelsens utgangspunkt.",
+          "example": "I filosofitimen diskuterte de cogito, ergo sum.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00214",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Filosofisk og alminnelig betydning.",
+          "example": "Hun gjorde en fenomenal innsats.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "spraak_og_argumentasjon_v31",
+      "title": "Språk, undervisning og argumentasjon",
+      "summary": "Skiller henvisning, idiomer, undervisningslære, argumentasjonsfeil og oppsummering.",
+      "anchor_id": "sp-00118",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00118",
+          "relation_to_anchor": "anker",
+          "nuance": "Avhengighet av talesituasjonen.",
+          "example": "Ordet her er deiktisk fordi stedet avhenger av hvem som snakker.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00432",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Språkriktig uttrykk eller idiom.",
+          "example": "Å komme ut å kjøre er et idiomatisk uttrykk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00132",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Undervisningslære.",
+          "example": "Kurset i didaktikk tok opp valg av arbeidsmåter.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00916",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Figur, stedfortreder eller argumentasjonsfeil.",
+          "example": "Hun påpekte at kritikken angrep en stråmann.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00930",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Oppsummering.",
+          "example": "Summa summarum var forsøket vellykket.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "matematikk_og_natur_v31",
+      "title": "Matematikk, natur og teknikk",
+      "summary": "Presise fagbegreper fra tallregning, geometri, fysiologi og metallurgi.",
+      "anchor_id": "sp-00038",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00038",
+          "relation_to_anchor": "anker",
+          "nuance": "Tallregning.",
+          "example": "Elevene øvde på grunnleggende aritmetikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01161",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Filosofi eller koordinatgeometri.",
+          "example": "Punktene ble tegnet inn i et kartesisk koordinatsystem.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00956",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Retning langs en tangent.",
+          "example": "Kraften hadde en tangential komponent.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00943",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kontakt i nervesystemet.",
+          "example": "Illustrasjonen viser en synapse mellom to nerveceller.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00618",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Fagperson innen metallurgi.",
+          "example": "En metallurg undersøkte prøvene fra støperiet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "oekonomi_og_ressurser_v31",
+      "title": "Økonomi, kvalitet og ressurser",
+      "summary": "Skiller eiendeler, betalingsevne, kvalitet, økonomisk robusthet og forholdsmessighet.",
+      "anchor_id": "sp-00015",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00015",
+          "relation_to_anchor": "anker",
+          "nuance": "Eiendel eller fordel.",
+          "example": "Arkivet var et verdifullt aktivum for museet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00885",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Betalingsevne.",
+          "example": "Regnskapet viste at virksomheten fortsatt var solvent.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00884",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Robusthet og stabilitet.",
+          "example": "Banken vurderte bedriftens soliditet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00088",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Markas kvalitet eller varekvalitet.",
+          "example": "Skogbrukeren kartla boniteten før nyplantingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00245",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Proporsjon eller relativ vurdering.",
+          "example": "Utgiftene ble fordelt forholdsmessig.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "rett_og_religion_v31",
+      "title": "Rettslige, religiøse og sosiale begreper",
+      "summary": "Skiller midlertidige avtaler, endelighet og religiøse bilder i litteraturen.",
+      "anchor_id": "sp-00629",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00629",
+          "relation_to_anchor": "anker",
+          "nuance": "Praktisk sameksistens.",
+          "example": "Partene fant en modus vivendi mens forhandlingene fortsatte.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00445",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avgjørelse uten ankemulighet.",
+          "example": "I den historiske teksten var dommen inappellabel.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00580",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Religiøs forestilling og overført tilstand.",
+          "example": "Søknaden ble liggende i limbo.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00608",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Materiell rikdom i religiøst språk.",
+          "example": "Prekenen advarte mot å gjøre mammon til livets mål.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01065",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Religiøst og overført uttrykk.",
+          "example": "Fortelleren beskriver reisen som en via dolorosa.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
