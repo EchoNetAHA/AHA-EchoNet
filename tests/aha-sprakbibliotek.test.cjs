@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,825);
+assert.equal(api.stats(entries).checked,850);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,512);
+assert.equal(api.stats(entries).etymologies,518);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,172);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,813);
+assert.equal(data.meaning_groups.length,177);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,838);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,793);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,818);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,825);
+assert.equal(api.stats(entries).checked,850);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1070,3 +1070,35 @@ assert.ok(byWord("evneveik").review_flags.includes("historisk_eller_sensitiv_bru
 assert.match(byWord("uglesett").lexical.etymology,/usikkert/);
 assert.ok(!byWord("styve").review_flags.includes("normalisering_må_kontrolleres"));
 assert.ok(data.meaning_groups.slice(167).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
+
+// V38 – historiske munnhell og folkelige vendinger
+assert.equal(byWord("ugler i mosen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ugler i mosen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("ugler i mosen").sources[0].url,"https://naob.no/ordbok/ugler");assert.equal(byWord("ugler i mosen").lexical.etymology_sources.length,1);
+assert.equal(byWord("kjøpe katta i sekken").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("kjøpe katta i sekken").lexical.word_classes),["uttrykk"]);assert.equal(byWord("kjøpe katta i sekken").sources[0].url,"https://naob.no/ordbok/sekk");assert.equal(byWord("kjøpe katta i sekken").lexical.etymology_sources.length,0);
+assert.equal(byWord("kjenne lusa på gangen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("kjenne lusa på gangen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("kjenne lusa på gangen").sources[0].url,"https://naob.no/ordbok/lus");assert.equal(byWord("kjenne lusa på gangen").lexical.etymology_sources.length,0);
+assert.equal(byWord("på limpinnen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("på limpinnen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("på limpinnen").sources[0].url,"https://naob.no/ordbok/limpinne");assert.equal(byWord("på limpinnen").lexical.etymology_sources.length,0);
+assert.equal(byWord("ta med en klype salt").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ta med en klype salt").lexical.word_classes),["uttrykk"]);assert.equal(byWord("ta med en klype salt").sources[0].url,"https://naob.no/ordbok/salt_2");assert.equal(byWord("ta med en klype salt").lexical.etymology_sources.length,0);
+assert.equal(byWord("skjegget i postkassen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("skjegget i postkassen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("skjegget i postkassen").sources[0].url,"https://naob.no/ordbok/postkasse");assert.equal(byWord("skjegget i postkassen").lexical.etymology_sources.length,0);
+assert.equal(byWord("stå med ryggen mot veggen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("stå med ryggen mot veggen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("stå med ryggen mot veggen").sources[0].url,"https://naob.no/ordbok/rygg");assert.equal(byWord("stå med ryggen mot veggen").lexical.etymology_sources.length,0);
+assert.equal(byWord("spille fallitt").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("spille fallitt").lexical.word_classes),["uttrykk"]);assert.equal(byWord("spille fallitt").sources[0].url,"https://naob.no/ordbok/fallitt_1");assert.equal(byWord("spille fallitt").lexical.etymology_sources.length,0);
+assert.equal(byWord("klare brasene").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("klare brasene").lexical.word_classes),["uttrykk"]);assert.equal(byWord("klare brasene").sources[0].url,"https://naob.no/ordbok/bras_2");assert.equal(byWord("klare brasene").lexical.etymology_sources.length,0);
+assert.equal(byWord("tort og svie").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("tort og svie").lexical.word_classes),["uttrykk"]);assert.equal(byWord("tort og svie").sources[0].url,"https://naob.no/ordbok/tort");assert.equal(byWord("tort og svie").lexical.etymology_sources.length,0);
+assert.equal(byWord("telle på knappene").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("telle på knappene").lexical.word_classes),["uttrykk"]);assert.equal(byWord("telle på knappene").sources[0].url,"https://naob.no/ordbok/knappen");assert.equal(byWord("telle på knappene").lexical.etymology_sources.length,1);
+assert.equal(byWord("tungen på vektskålen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("tungen på vektskålen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("tungen på vektskålen").sources[0].url,"https://naob.no/ordbok/tunge_1");assert.equal(byWord("tungen på vektskålen").lexical.etymology_sources.length,1);
+assert.equal(byWord("slinger i valsen").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("slinger i valsen").lexical.word_classes),["uttrykk"]);assert.equal(byWord("slinger i valsen").sources[0].url,"https://naob.no/ordbok/slinger");assert.equal(byWord("slinger i valsen").lexical.etymology_sources.length,1);
+assert.equal(byWord("på vidvanke").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("på vidvanke").lexical.word_classes),["uttrykk"]);assert.equal(byWord("på vidvanke").sources[0].url,"https://naob.no/ordbok/vidvanke");assert.equal(byWord("på vidvanke").lexical.etymology_sources.length,0);
+assert.equal(byWord("være på viddene").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("være på viddene").lexical.word_classes),["uttrykk"]);assert.equal(byWord("være på viddene").sources[0].url,"https://naob.no/ordbok/vidde");assert.equal(byWord("være på viddene").lexical.etymology_sources.length,0);
+assert.equal(byWord("rosinen i pølsa").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("rosinen i pølsa").lexical.word_classes),["uttrykk"]);assert.equal(byWord("rosinen i pølsa").sources[0].url,"https://naob.no/ordbok/rosin");assert.equal(byWord("rosinen i pølsa").lexical.etymology_sources.length,1);
+assert.equal(byWord("storm i et vannglass").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("storm i et vannglass").lexical.word_classes),["uttrykk"]);assert.equal(byWord("storm i et vannglass").sources[0].url,"https://naob.no/ordbok/storm");assert.equal(byWord("storm i et vannglass").lexical.etymology_sources.length,0);
+assert.equal(byWord("slå på stortromma").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("slå på stortromma").lexical.word_classes),["uttrykk"]);assert.equal(byWord("slå på stortromma").sources[0].url,"https://naob.no/ordbok/stortromme");assert.equal(byWord("slå på stortromma").lexical.etymology_sources.length,0);
+assert.equal(byWord("spise kirsebær med de store").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("spise kirsebær med de store").lexical.word_classes),["uttrykk"]);assert.equal(byWord("spise kirsebær med de store").sources[0].url,"https://naob.no/ordbok/kirseb%C3%A6r");assert.equal(byWord("spise kirsebær med de store").lexical.etymology_sources.length,0);
+assert.equal(byWord("stum som en østers").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("stum som en østers").lexical.word_classes),["uttrykk"]);assert.equal(byWord("stum som en østers").sources[0].url,"https://naob.no/ordbok/%C3%B8sters");assert.equal(byWord("stum som en østers").lexical.etymology_sources.length,0);
+assert.equal(byWord("på pletten").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("på pletten").lexical.word_classes),["uttrykk"]);assert.equal(byWord("på pletten").sources[0].url,"https://naob.no/ordbok/plett_1");assert.equal(byWord("på pletten").lexical.etymology_sources.length,0);
+assert.equal(byWord("være i vater").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("være i vater").lexical.word_classes),["uttrykk"]);assert.equal(byWord("være i vater").sources[0].url,"https://naob.no/ordbok/vater");assert.equal(byWord("være i vater").lexical.etymology_sources.length,1);
+assert.equal(byWord("ta på kornet").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ta på kornet").lexical.word_classes),["uttrykk"]);assert.equal(byWord("ta på kornet").sources[0].url,"https://naob.no/ordbok/korn");assert.equal(byWord("ta på kornet").lexical.etymology_sources.length,0);
+assert.equal(byWord("lutter øre").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("lutter øre").lexical.word_classes),["uttrykk"]);assert.equal(byWord("lutter øre").sources[0].url,"https://naob.no/ordbok/lutter");assert.equal(byWord("lutter øre").lexical.etymology_sources.length,0);
+assert.equal(byWord("saken er biff").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("saken er biff").lexical.word_classes),["uttrykk"]);assert.equal(byWord("saken er biff").sources[0].url,"https://naob.no/ordbok/biff_2");assert.equal(byWord("saken er biff").lexical.etymology_sources.length,0);
+assert.match(byWord("ugler i mosen").lexical.etymology,/ulve i mosen/);
+assert.match(byWord("tungen på vektskålen").lexical.etymology,/usikkert/);
+assert.match(byWord("rosinen i pølsa").lexical.etymology,/blodpølsen/);
+assert.ok(!byWord("saken er biff").review_flags.includes("normalisering_må_kontrolleres"));
+assert.ok(data.meaning_groups.slice(172).every(g=>g.members.length===5&&g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));

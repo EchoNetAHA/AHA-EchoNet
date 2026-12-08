@@ -18313,14 +18313,23 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gjenkjenne en persons tvilsomme handlemåte fordi man kjenner vedkommende fra før.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -18453,16 +18462,25 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gjøre et kjøp uten å undersøke varen og oppdage at man er blitt lurt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sekk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00502"
       ],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -18707,16 +18725,31 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Komme seg gjennom en vanskelig oppgave eller situasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bras_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -22518,16 +22551,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I vendingen være lutter øre: lytte med stor interesse og full oppmerksomhet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lutter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28554,16 +28600,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I vendingen gå på limpinnen: bli lurt eller falle for et knep.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/limpinne",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28577,16 +28636,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I vendingen være på pletten: være til stede der noe skjer.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/plett_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28600,16 +28672,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "På vandring langt av sted; også på avveier eller langt unna det opprinnelige emnet eller stedet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vidvanke",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29616,22 +29701,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En positiv overraskelse som blir et særlig høydepunkt eller gir en god avslutning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/rosin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "NAOB knytter uttrykket til eldre skikk med å legge rosiner i enden av blodpølsen; den lengre vendingen viste til rosinen i pølseenden.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/rosin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -30113,21 +30215,30 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "normalisering_må_kontrolleres"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Saken er ordnet eller godkjent.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/biff_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
-        "register": [],
+        "register": [
+          "muntlig"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
@@ -31478,16 +31589,31 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I vendingen bli stående med skjegget i postkassen: mislykkes eller ikke komme videre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/postkasse",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -32132,18 +32258,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ustø bevegelse; billedlig uorden, avvik eller vanskeligheter, særlig i nektende vendinger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/slinger",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Uttrykket henspiller ifølge NAOB på vals som dans.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/slinger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -32260,16 +32407,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bruke kraftige ord eller gjøre noe ekstraordinært, gjerne storslått eller gavmildt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/stortromme",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33451,14 +33611,23 @@
         "ordliste_2",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I eldre bruk gå konkurs; i overført bruk vise seg ubrukelig eller ha mistet sin funksjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fallitt_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -33631,14 +33800,23 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Inngå i et forhold eller konkurrere med personer som har større makt eller posisjon; ofte brukt som en advarsel.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kirseb%C3%A6r",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -34246,14 +34424,23 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et kortvarig og kraftig oppstyr omkring noe av liten betydning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -34343,16 +34530,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Helt taus eller uvillig til å si noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8sters",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34516,14 +34716,23 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Befinne seg i en situasjon der man er trengt opp i et hjørne og har svært få utveier.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/rygg",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -35532,14 +35741,23 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forholde seg skeptisk til en påstand fremfor å godta den uten videre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/salt_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
@@ -35582,16 +35800,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Billedlig gjengi en person eller et forhold svært treffende; også en eldre bokstavelig bruk om å sikte på noen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/korn",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -36077,22 +36308,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være usikker på hva man skal velge og vurdere alternativer uten å ha tatt en avgjørelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/knappen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "NAOB viser til å veksle mellom to svar mens man berører knappene på et plagg, slik at den siste knappen avgjør valget.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/knappen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -36504,16 +36752,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Belastning eller lidelse som følger av en krenkelse, skade eller et tap.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tort",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -37226,18 +37487,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Noe eller noen som blir avgjørende for utfallet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tunge_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Opphavet er usikkert. Tunge kan vise til vektens viser; uttrykket er trolig påvirket av tysk das Zünglein an der Wage.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tunge_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -38318,24 +38600,41 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Tegn på at noe mistenkelig eller uredelig foregår.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ugler",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00053"
       ],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Dansk ugler i mosen er en omdannelse av eldre dansk ulve i mosen, altså ulver i myren.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ugler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -40654,22 +40953,39 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være helt vannrett; billedlig også være i mental balanse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vater",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "talemåter",
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "uttrykk"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Det bokstavelige grunnbildet er en vannrett stilling som kan kontrolleres med et vaterpass.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/vater",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-08"
+          }
+        ]
       }
     },
     {
@@ -40704,16 +41020,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ha fjernet seg fra emnet eller oppgaven, eller være på ville veier i resonnementet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vidde",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-08"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -49104,6 +49433,226 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Uønsket forhold.",
           "example": "Det er en uting å endre avtaler uten å varsle.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "skepsis_og_bedrag_v38",
+      "title": "Skepsis, bedrag og erfaring",
+      "summary": "Vendinger om mistanke, kritisk sans og det å bli lurt.",
+      "anchor_id": "sp-01028",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01028",
+          "relation_to_anchor": "anker",
+          "nuance": "Mistanke om skjulte forhold.",
+          "example": "De motstridende forklaringene fikk henne til å ane ugler i mosen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00493",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Risiko ved et ukritisk kjøp.",
+          "example": "Han undersøkte den brukte sykkelen for ikke å kjøpe katta i sekken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00489",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Erfaringsbasert gjenkjennelse.",
+          "example": "Hun kjente lusa på gangen da selgeren kom med den samme unnskyldningen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00756",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å la seg lure.",
+          "example": "Den falske meldingen var troverdig, men hun gikk ikke på limpinnen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00949",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kritisk avstand.",
+          "example": "Anslaget bør tas med en klype salt til tallene er kontrollert.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "motgang_og_utveier_v38",
+      "title": "Motgang, utveier og belastning",
+      "summary": "Vendinger om å stå fast, mislykkes, overvinne problemer eller lide under dem.",
+      "anchor_id": "sp-00838",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00838",
+          "relation_to_anchor": "anker",
+          "nuance": "Å bli stående fast.",
+          "example": "Uten godkjenning ble utbyggeren stående med skjegget i postkassen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00921",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En desperat situasjon.",
+          "example": "Da finansieringen forsvant, sto arrangørene med ryggen mot veggen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00893",
+          "relation_to_anchor": "beslektet",
+          "nuance": "En metode eller idé som har mislyktes.",
+          "example": "Den gamle fordelingsmodellen hadde spilt fallitt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00500",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Mestre vanskeligheter.",
+          "example": "Selv med lite tid klarte laget brasene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00978",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Følgene av en belastning.",
+          "example": "Hun ønsket oppreisning for tort og svie.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "valg_og_avvik_v38",
+      "title": "Valg, avvik og retning",
+      "summary": "Vendinger som beskriver ubesluttsomhet, avgjørende innflytelse, uorden eller avvik fra utgangspunktet.",
+      "anchor_id": "sp-00966",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00966",
+          "relation_to_anchor": "anker",
+          "nuance": "Uavklart beslutning.",
+          "example": "Hun telte på knappene om hun skulle søke stillingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00999",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Den utslagsgivende faktoren.",
+          "example": "Den siste stemmen ble tungen på vektskålen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00858",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avvik fra forventet forløp.",
+          "example": "Det ble ingen slinger i valsen under gjennomføringen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00758",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å ha kommet bort fra utgangspunktet.",
+          "example": "Diskusjonen kom på vidvanke da de begynte å snakke om helt andre saker.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01089",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Faglig eller tematisk avsporing.",
+          "example": "Nå var argumentasjonen helt på viddene.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sosiale_bilder_v38",
+      "title": "Sosiale bilder, oppstyr og høydepunkter",
+      "summary": "Billedlige vendinger om oppmerksomhet, sosiale forhold, taushet og avslutninger.",
+      "anchor_id": "sp-00786",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00786",
+          "relation_to_anchor": "anker",
+          "nuance": "Et ekstra høydepunkt.",
+          "example": "Den uventede ekstrakonserten ble rosinen i pølsa.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00915",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uforholdsmessig reaksjon.",
+          "example": "Uenigheten om fargen viste seg å være en storm i et vannglass.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00862",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Stor markering eller kraftig omtale.",
+          "example": "Koret slo på stortromma til femtiårsjubileet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00898",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Å innlate seg med mektigere personer.",
+          "example": "Den lille klubben fikk erfare hva det innebar å spise kirsebær med de store.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00917",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Fullstendig taushet.",
+          "example": "Da de spurte om overraskelsen, var hun stum som en østers.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "beredskap_og_treff_v38",
+      "title": "Tilstedeværelse, balanse og presisjon",
+      "summary": "Vendinger om å være til stede, ha balanse, treffe en beskrivelse eller lytte konsentrert.",
+      "anchor_id": "sp-00757",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00757",
+          "relation_to_anchor": "anker",
+          "nuance": "Tilstedeværelse.",
+          "example": "Vaktmesteren var raskt på pletten da alarmen gikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01087",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Fysisk eller mental balanse.",
+          "example": "Etter en rolig spasertur følte hun seg i vater igjen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00951",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Presis gjengivelse.",
+          "example": "Satiren tok møtekulturen på kornet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00594",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Konsentrert lytting.",
+          "example": "Fortell videre, jeg er lutter øre.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00801",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Bekreftelse på at noe er i orden.",
+          "example": "Når tillatelsen er på plass, er saken biff.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
