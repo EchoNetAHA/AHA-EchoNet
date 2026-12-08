@@ -79,3 +79,6 @@ CI 47884113490 feilet i Chromium og iPad WebKit på samme flertydige selektor: p
 
 ## Samlet integrasjon V15–V20
 Samler 150 nye registrerte kildekontrollerte betydninger i én pakke mot oppdatert main. 400 betydninger totalt, 85 grupper, 388 medlemskap, 368 redaksjonelle eksempler og 157 etymologier. 815 isolerte kontrollpåstander bestått med faktiske moduler og tilpasset assert/URL-implementasjon. 21 nettlesertester klargjort. Ingen ukjente gruppereferanser. Samtidige designendringer i main er bevart. Tidligere kildestatus beholdes; ingen individuell ny verifisering av V15–V19 i denne integrasjonspakken. Full Node og Playwright kreves før merge.
+
+## V21 – fremmedord og låneord
+25 betydninger og etymologier kontrollert mot NAOB 2026-12-08, inkludert apropos_1 (substantiv). Seks redaksjonelle grupper, 25 egne eksempler. Totalt 425 registrerte kildekontrollerte betydninger, 91 grupper, 413 medlemskap, 393 egne eksempler og 182 etymologier. Gruppene sammenligner bruk og opphav, ikke bare synonymer. Modus vivendi, summa summarum og kurant utsettes fordi direkte artikler ikke kunne åpnes. Alle 1170 ID-er, originalformer og 85 tidligere grupper er bevart. 895 isolerte kontrollpåstander kjørt med tilpasset assert/URL. Full CI kreves. Bygger på publiseringskandidaten som ble merget i #1240.
