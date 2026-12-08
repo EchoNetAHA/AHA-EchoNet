@@ -387,7 +387,24 @@
       "alternative": "Angi hvilke forhold som avhenger av perspektiv.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – relativ II",
+          "url": "https://ordbokene.no/bm,nn/relativ",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka gir uttrykket alt er relativt som eksempel på adjektivets betydning knyttet til sammenligningsgrunnlag. Dette belegger språkbruk, ikke en universell filosofisk tese."
+        },
+        {
+          "title": "Store norske leksikon – relativ (22.02.2025)",
+          "url": "https://snl.no/relativ",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkelen skiller relativ fra absolutt i fagspråket og nevner hoveduttrykket ordrett som allmennspråklig eksempel. Ikke dokumentert opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -401,7 +418,16 @@
       "alternative": "Livet rommer endring, valg og tilfeldighet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Akademika – Helge Svare: Livet er en reise",
+          "url": "https://www.akademika.no/en/humaniora/filosofi/livet-er-en-reise/9788253023724",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hovedtittel på en fagbok om metaforer i filosofi, vitenskap og dagligliv (ISBN 9788253023724). Bokhandelens presentasjon og bibliografiske opplysninger er kontrollert, ikke selve boka. Belegger tittelbruk, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -415,7 +441,16 @@
       "alternative": "Dette er situasjonen nå; hva kan endres?",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Annjo Klungervik Greenall – Norsk reality og teksterens virkelighet, s. 100–101",
+          "url": "https://www.ntnu.no/ojs/index.php/ntot/article/download/6499/5789#page=11",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt s. 101, også kontrollert i sidebilde: forskeren gjengir hoveduttrykket som norsk undertekst til engelsk It is what it is og drøfter denne akseptbetydningen som en kalkering. Dokumenterer et oversettelseseksempel; TV-opptaket er ikke kontrollert separat, og norsk førsteforekomst er ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -537,7 +572,16 @@
       "alternative": "Beskriv hvem som sørger og hvordan det kommer til uttrykk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – En hel nasjon i sorg (16.04.2007)",
+          "url": "https://www.vg.no/nyheter/i/W9JkQ/en-hel-nasjon-i-sorg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskriften, med utvidet setningsform i ingressen. Artikkelen formidler en amerikansk presidentuttalelse etter en tragedie. Norsk redaksjonell formulering, ikke ordrett sitat på originalspråket eller dokumentasjon av alle innbyggeres følelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -953,7 +997,24 @@
       "alternative": "Et tap kan skape rom for nye valg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk bilsport – Petter Solberg avslutter VM-karrieren (10.04.2019)",
+          "url": "https://bilsport.no/petter-solberg-avslutter-vm-karrieren/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Petter Solberg om avslutning av VM-karrieren og planer om videre deltakelse i enkelte arrangementer. Konkret overgangskontekst, ikke ordtakets opphav."
+        },
+        {
+          "title": "Playground Music Norway – Norsk band med radiotekke: Frimann Frelst",
+          "url": "https://www.mynewsdesk.com/no/playground-music-norway/pressreleases/norsk-band-med-radiotekke-frimann-frelst-872377",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Pressemeldingen omtaler en variant uten aksent og komma som en mulig forslitt klisjé i presentasjonen av vokalistens erfaringer. Dokumenterer både bruk og metakommentar i markedsføring; ikke uavhengig dokumentasjon av livsutfall."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -998,7 +1059,24 @@
       "alternative": "Avklar hvordan vi kan støtte hverandres arbeid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Bergen, K2 Nytt – Vi må spille hverandre gode (10.03.2017)",
+          "url": "https://k2info.w.uib.no/nb_no/2017/03/10/vi-ma-spille-hverandre-gode/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift i instituttets ledertekst om konkurransekultur i akademia. Knytter uttrykket til godfot-teorien og foreslår å belønne seniorer som løfter juniorer. Sekundær omtale av fotballteorien, ikke opphavsbelegg."
+        },
+        {
+          "title": "Fagbladet – Helsefagarbeider Oscar: Vi må spille hverandre gode (15.01.2022)",
+          "url": "https://www.fagbladet.no/meninger/helsefagarbeider-oscar-vi-ma-spille-hverandre-gode/156962",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift; beslektet oppfordring i innleggets brødtekst om samarbeid mellom helseprofesjoner. Dokumenterer språkbruk i et meningsinnlegg, ikke en empirisk effektmåling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1066,7 +1144,24 @@
       "alternative": "Navngi utfordringene og de berørte.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Norge og Ukraina signerte en ny, modernisert frihandelsavtale",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-og-ukraina-signerte-en-ny-modernisert-frihandelsavtale/id3096094/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett del av norsk gjengivelse av den ukrainske første visestatsministerens uttalelse om forventede fordeler av handelsavtalen. Knyttet til krig og økonomisk samarbeid; originalspråklig uttalelse ikke kontrollert."
+        },
+        {
+          "title": "Regjeringen.no – Norge støtter ukrainske sivilsamfunnsorganisasjoner direkte",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-stotter-ukrainske-sivilsamfunnsorganisasjoner-direkte/id3075324/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett del av norsk gjengivelse av Oleksandra Matviichuks uttalelse om sivilsamfunnets rolle i en krigssituasjon. Dokumenterer konkret krisekontekst; originalspråklig uttalelse ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -1992,7 +2087,24 @@
       "alternative": "Gode hensikter kan være verdifulle uten å garantere utfall.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Kjører høy glamour-faktor",
+          "url": "https://www.dagbladet.no/sport/kjorer-hoy-glamour-faktor/66118486",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i intervju med en juniorspiller om Norway Cup; spøkefull selvsikkerhet, ikke et faktisk løfte om utfall."
+        },
+        {
+          "title": "Aftenposten – Det ordner seg ikke alltid for snille gutter. Det må noen tørre å si.",
+          "url": "https://www.aftenposten.no/meninger/kommentar/i/VE9PJ/det-ordner-seg-ikke-alltid-for-snille-gutter-det-maa-noen-toerre-aa-si",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Kommentar publisert 21.08.2017. Negert form i overskrift og brødtekst problematiserer forestillingen om at vanskeligheter nødvendigvis går over; ikke eksakt positiv form."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2097,7 +2209,24 @@
       "alternative": "Vurder kostnaden ved å handle tidlig mot å vente.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – Smart å starte nå: Slik kaprer du sommerjobben",
+          "url": "https://e24.no/privatoekonomi/i/Xgznxg/smart-aa-starte-naa-slik-kaprer-du-sommerjobben",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i ingressen til en artikkel med råd om sommerjobbsøking. Rådene fra rekrutteringsaktører er kontekstavhengige, ikke en universell regel."
+        },
+        {
+          "title": "Gardermoen.no – Her lader du bilen din mens du er på reise",
+          "url": "https://www.gardermoen.no/aktuelt/her-lader-du-bilen-din-mens-du-er-pa-reise/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket inngår ordrett i utvidede setninger om forhåndsbestilling av parkering og lading. Reiseråd i kommersiell sammenheng, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2342,7 +2471,16 @@
       "alternative": "Vis utviklingen over tid og uttrykk usikkerheten.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Statistisk sentralbyrå – Nå snur det: Normalisering av norsk økonomi i vente (04.06.2021)",
+          "url": "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene/artikler/na-snur-det-normalisering-av-norsk-okonomi-i-vente",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift om forventet økonomisk vendepunkt etter pandemien. Brødteksten angir prognoser og forutsetninger. Belegger prognosespråk, ikke at prognosen faktisk slo til."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2724,7 +2862,16 @@
       "alternative": "Vurder argumentet uten å nedvurdere personen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Referat 1. juni 2022, sak 2",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2021-2022/refs-202122-06-01/?m=2&s=hoff",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med ville finne på i stedet for kan mene det. Heidi Nordby Lunde siterer en VG-kommentar av Hanne Skartveit om monarki. Belegger den retoriske konstruksjonen i gjengitt tekst; originalkommentaren ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -2998,7 +3145,24 @@
       "alternative": "Anerkjenn konkrete personers bidrag uten kjønnsstereotyper.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Vakttårnets nettbibliotek – Den som er god, blir godkjent av Gud",
+          "url": "https://wol.jw.org/no/wol/d/r3/lp-n/2003047",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett presentert som kjent ordtak i en religiøs tekst om ekteskap og kjønnsroller. Belegger bruken og et normativt syn, ikke påstandens allmenne gyldighet eller bibelsk opphav."
+        },
+        {
+          "title": "VG – Han er som en bestekompis",
+          "url": "https://www.vg.no/rampelys/i/zL15x5/han-er-som-en-bestekompis",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet variant med det i ingressen, brukt som kontrast til farens støtte til sønnen. Synlig ingress kontrollert, ikke hele abonnementsartikkelen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3084,7 +3248,24 @@
       "alternative": "Beskriv konkret atferd og dokumenter forskjeller.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bioingeniøren – Ungdommen nå til dags!",
+          "url": "https://www.bioingenioren.no/meninger/ungdommen-na-til-dags/111975",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i overskrift og brødtekst. Redaksjonsteksten problematiserer generaliserende klager over unge og framhever endrede samfunnsforhold. Historisk påstand om antikke filosofer ikke kontrollert."
+        },
+        {
+          "title": "NLA Høgskolen – NLA Lunsjprat: Ungdommen nå til dags (2026)",
+          "url": "https://www.nla.no/forskning-og-utvikling/publikasjoner/nla-lunsjprat-ungdommen-na-til-dags",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i episodetittel; presentasjonen knytter uttrykket til spørsmål om ungdomskultur, identitet og generasjonsforskjeller. Presentasjonssiden, ikke lydopptaket, er kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3202,7 +3383,16 @@
       "alternative": "Balanser dagens verdi med fremtidige behov.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kjartan Alvestad – personlig WordPress-blogg",
+          "url": "https://kjartanalvestad.wordpress.com/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som fast undertittel på bloggen, ikke som tittel på et individuelt innlegg. Dokumenterer personlig motto; opphav og første forekomst ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -3262,7 +3452,24 @@
       "alternative": "Vær vennlig uten å kreve at alle viser bestemte følelser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kristine Aure – Hvorfor smiler du alltid",
+          "url": "https://dedication.blogg.no/hvorfor-smiler-du-alltid.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsluttende oppfordring på personlig blogg med trenings- og produktomtale. Dokumenterer motivasjonsspråk i en personlig og kommersiell kontekst, ikke universell virkning av smil."
+        },
+        {
+          "title": "Birthes rom – Smil (juli 2012)",
+          "url": "https://birthesrom.blogspot.com/2012/07/smil.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett innledning til en gjengitt tekst om smilets verdi. Personlig blogg som videreformidler dikt; forfatter og originalutgave ikke fastslått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4043,7 +4250,16 @@
       "alternative": "Angi hva du vet, og hva som må undersøkes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Monicha Winther – Å vite alt om noe, 16.04.2021",
+          "url": "https://monichawinther.blogg.no/2021/04",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket inngår i en lengre formulering med om noe og typografisk utheving av ALT. Personlig refleksjon som problematiserer skråsikkerhet, ikke historisk opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4103,7 +4319,16 @@
       "alternative": "Sammenlign gammel og ny løsning etter samme kriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Den norske legeforening – Nytt er ikke alltid bedre ved intravenøs væsketerapi",
+          "url": "https://tidsskriftet.no/2012/08/nyheter/nytt-er-ikke-alltid-bedre-ved-intravenos-vaesketerapi",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som første del av overskrift i forskningsomtale publisert på nett 28.06.2012. Omtalen gjelder et konkret sammenligningsgrunnlag for væsketerapi, ikke alle nye produkter. Originalstudien er ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -4829,7 +5054,16 @@
       "alternative": "Skill legitim verdiuenighet fra påstander som kan undersøkes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Innst. 248 S (2012–2013), punkt 7.1.1.3 Enige om å være uenige",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2012-2013/inns-201213-248/7/1/1/3/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet kortform uten Vi får være i kapitteloverskriften. Avsnittet framstiller uenighet som en naturlig del av demokratiet og beskriver spenninger mellom individuelle valg og andre samfunnsverdier. Ikke ordrett belegg for hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5225,7 +5459,24 @@
       "alternative": "Forklar formålet med praksisen og når den kan endres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Hva mener vi med bedriftskultur?",
+          "url": "https://ndla.no/nb/r/kommunikasjon-og-yrkesutovelse-sr-ssh-vg2/hva-mener-vi-med-bedriftskultur/6989d0ba0b",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i mellomtittel og brødtekst om sosialisering av nye ansatte, normer og endring. Læringsressursen er merket med utgått læreplan; brukes som språkbruksbelegg, ikke som aktuell læreplanreferanse."
+        },
+        {
+          "title": "Sykepleien – Disse ordene bør du aldri si til en sykepleier (2024)",
+          "url": "https://sykepleien.no/2024/11/disse-ordene-bor-du-aldri-si-til-en-sykepleier",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i kritisk omtale av uttrykket i en kåring, med kommentar om at det kan begrense faglig autonomi. Belegger kritisk språkbruk; ikke representativ frekvensmåling av hele yrkesgruppen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5239,7 +5490,16 @@
       "alternative": "Angi normen og begrunnelsen for den.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Doktoronline – venninne som klenger seg på",
+          "url": "https://forum.doktoronline.no/topic/67674-venninne-som-klenger-seg-p%C3%A5/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt formulering i anonymt foruminnlegg datert 14.08.2002, brukt som foreslått indirekte avvisning. Uformelt bruksbelegg, ikke autoritativ norm eller opphavskilde."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5596,7 +5856,16 @@
       "alternative": "Avklar hvem som bestemmer, hvem som bidrar og hvilke begrensninger som finnes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – opp",
+          "url": "https://naob.no/ordbok/opp",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett eksempel under være opp til noen, forklart som at avgjørelsen er overlatt til noen. Ordboka viser engelsk parallell og beslektede daterte avisbelegg fra 1950 og 1985; originalavisene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5754,7 +6023,16 @@
       "alternative": "En tanke trenger ikke være en sann påstand eller en definisjon av deg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Transformasjonsskolen – Historiene du forteller deg selv",
+          "url": "https://transformasjonskolen.substack.com/p/historiene-du-forteller-deg-selv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt mellomtittel i podkasttranskripsjon 25.05.2026 om tanker, følelser og selvbilde. Selvutviklingsinnhold; dokumenterer uttrykksbruk, ikke behandlingseffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6065,7 +6343,16 @@
       "alternative": "Kombiner ambisjon med konkrete planer og realistiske rammer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Nordisk Film Kino – GOAT – Drøm stort",
+          "url": "https://www.nfkino.no/film/goat-drom-stort?city=oslo",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som norsk undertittel til en animasjonsfilm med premiere 20.03.2026. Dokumenterer tittelbruk i filmdistribusjon og motivasjonsspråk, ikke opphav eller effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6079,7 +6366,16 @@
       "alternative": "Velg ambisiøse mål med realistiske delmål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tibber – Om oss",
+          "url": "https://tibber.com/no/om-oss",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett mellomtittel på selskapets presentasjon av egen etablering og ambisjoner. Dokumenterer markedsføringsspråk, ikke uavhengig bekreftelse av selskapets påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6250,7 +6546,16 @@
       "alternative": "Velg hva som bør avgrenses ut fra formålet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skriveakademiet – Kursplan for romankurset vinteren 2026",
+          "url": "https://www.skrivekurs.no/page/682650",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett leksjonstittel i modul 4 om handling og plott, med utropstegn. Kursplanen beskriver avgrensning som del av skrivearbeidet; kursinnholdet er ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6264,7 +6569,24 @@
       "alternative": "Vurder marginal nytte, kostnad og formål.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NTNU – Pasientinfo: Mer er ikke alltid bedre!",
+          "url": "https://www.ntnu.no/ihg/pasientinfo",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift om unødvendige bildeundersøkelser og ulemper. Avgrenset medisinsk informasjonskontekst, ikke universell påstand om at mindre er bedre."
+        },
+        {
+          "title": "Den norske legeforening – Mer er ikke alltid bedre (16.11.2021)",
+          "url": "https://www.legeforeningen.no/nyheter/2021/mer-er-ikke-alltid-bedre/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift og navn på publikumskampanje mot medisinsk overaktivitet. Kampanjens effekt ikke målt her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6363,7 +6685,24 @@
       "alternative": "Skill mening du finner i erfaringen fra en påstand om dens årsak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Sykepleien – Slik kan du møte mennesker i krise (2017)",
+          "url": "https://sykepleien.no/sites/default/files/pdf-export/pdf-export-63735.pdf#page=7",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "PDF-side 7, avsnitt Hva skal vi ikke si?, omtaler eksakt uttrykk kritisk som eksempel på trøst som kan oppleves tom. Sidebildet kontrollert; artikkelens underliggende referanser ikke kontrollert separat."
+        },
+        {
+          "title": "FriFagbevegelse – Historiefortelleren",
+          "url": "https://www.frifagbevegelse.no/kultur/historiefortelleren/1332000",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med finnes i intervju om livserfaringer og mening. Dokumenterer personlig livstolkning, ikke en universell sannhet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6662,7 +7001,16 @@
       "alternative": "Vis hvilke kundebehov som prioriteres og hvordan de måles.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kunnskap Kristiania – Slik oppnår du kundedrevne prosesser (2023)",
+          "url": "https://www.kristiania.no/kunnskap-kristiania/2023/01/7-steg-mot-kundedrevne-prosesser/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsnitt om kundesentrering, fulgt av praktiske krav til leveranse og ansvar. Rådgivende fagtekst, ikke selvstendig effektstudie."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6768,7 +7116,16 @@
       "alternative": "Formuler spørsmålet, avgrensningen og ansvarlig person.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Referat 14. juni 2022, sak 6",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2021-2022/refs-202122-06-14/?c=False&m=7",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet form med adjektivet viktig i innlegg av Marie Sneve Martinussen om jordvern. Parlamentarisk språkbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6816,7 +7173,16 @@
       "alternative": "Angi hvilke forhold som inngår og hvilke som er utelatt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Meld. St. 34 (2012–2013), Folkehelsemeldingen, kap. 4",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld-st-34-20122013/id723818/?ch=4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsnitt om samordning av tilbud og barns helse og trivsel. Politisk målformulering, ikke oppnådd samordning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6876,7 +7242,16 @@
       "alternative": "Avtal ansvar, krav, ressurser og hvordan avvik håndteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsdirektoratet – Regler for muntlig eksamen og muntlig-praktisk eksamen",
+          "url": "https://www.udir.no/eksamen-og-prover/eksamen/muntlig-eksamen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett under anbefaling om lokale retningslinjer som kan avklare forventninger og ansvar ved eksamen. Institusjonelt språk, ikke selvstendig juridisk vurdering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7027,7 +7402,16 @@
       "alternative": "Vis hvilken kvalitetsindikator og sammenligningsgruppe som menes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Securdia – Jobb hos Securdia",
+          "url": "https://securdia.no/karriar/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt formulering i innledningen om bedriftens ambisjoner. Rekrutterings- og markedsføringsbelegg, ikke uavhengig dokumentasjon av kvalitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7041,7 +7425,16 @@
       "alternative": "Definer gruppen, kriteriene og dokumentert resultat.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – St.meld. nr. 10 (2008–2009), Næringslivets samfunnsansvar i en global økonomi, kap. 3",
+          "url": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-10-2008-2009-/id542966/?ch=3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett betegnelse på positiv screening der virksomheter rangeres innen bransjer etter samfunnsansvar. Faglig metode med definert sammenligningsgrunnlag."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7078,7 +7471,16 @@
       "alternative": "Beskriv hva som konkret skal forbedres og hvordan det vurderes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Handikapnytt – Sander (17) er klar for å ta det til neste nivå – skal sykle USA på tvers (05.07.2020)",
+          "url": "https://www.handikapnytt.no/sander-17-er-klar-for-a-ta-det-til-neste-niva-skal-sykle-usa-pa-tvers/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift; brødteksten konkretiserer et planlagt sykkelprosjekt med økt distanse. Ambisjonsmetafor, ikke bekreftet gjennomføring."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7240,7 +7642,16 @@
       "alternative": "Undersøk problemet og prøv løsninger mot relevante kriterier.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Teknisk Ukeblad – Multiconsult og Equinor: Slik vurderer vi personlighet når vi ansetter (21.06.2019)",
+          "url": "https://www.tu.no/artikler/multiconsult-og-equinor-slik-vurderer-vi-personlighet-nar-vi-ansetter/466984",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet formulering der løsningsorientert inngår i oppramsing av egenskaper arbeidsgivere etterspør. Synlig ingress kontrollert; brødtekst ikke tilgjengelig i åpnet visning."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7254,7 +7665,16 @@
       "alternative": "Beskriv hvordan innspill kan gis trygt og hvordan de følges opp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Fellesorganisasjonen – Jeg skulle ønske sosialarbeidere ble mer verdsatt",
+          "url": "https://www.fo.no/nyheter/tillitsvalgt-i-fo/jeg-skulle-onske-sosialarbeidere-ble-mer-verdsatt/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i intervju om kontordør, tilgjengelighet og faglig støtte til kollegaer. Både fysisk dør og overført åpenhet er relevante i denne konkrete sammenhengen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7317,7 +7737,16 @@
       "alternative": "Skill mellom ferdig leveranse og dokumentert effekt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Norge er på god vei til å nå bærekraftsmålene – teknologi vil være en nøkkel til å komme i mål (20.06.2025)",
+          "url": "https://www.regjeringen.no/no/aktuelt/norge-er-pa-god-vei-til-a-na-barekraftsmalene-teknologi-vil-vare-en-nokkel-til-a-komme-i-mal/id3110233/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i pressemeldingens overskrift om bærekraftsmålene. Målmetafor, ikke bekreftelse av måloppnåelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7331,7 +7760,16 @@
       "alternative": "Angi hvilken informasjon som må følges og når respons kreves.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – være på ballen",
+          "url": "https://ordbokene.no/bm/122386",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett registrert uttrykk med både bokstavelig sportsbetydning og overført betydning om aktiv deltakelse og initiativ. Ordbokseksempel viser overført bruk; ikke dokumentert første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7376,7 +7814,24 @@
       "alternative": "Angi omfang, støtte, faktisk bruk og målte virkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "SiO – Suksess med flergangsbokser",
+          "url": "https://www.mynewsdesk.com/no/sio/pressreleases/suksess-med-flergangsbokser-sio-reduserer-engangsemballasje-og-utvider-ordningen-3440521",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Pressemelding bruker utvidet form ruller vi ut en forbedret løsning og bestemt form rulle ut løsningen om innføring ved elleve spisesteder. Ikke uavhengig effektbelegg."
+        },
+        {
+          "title": "Bokmålsordboka – rulle",
+          "url": "https://ordbokene.no/nno/bm/49058",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk rulle ut har betydningen innføre i et større område, med bredbånd som eksempel. Dokumenterer verbforbindelsen, ikke hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7517,7 +7972,16 @@
       "alternative": "Definer kvalitetskrav, prøv dem og vis resultatene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kongsvinger Venstre – Kvalitet på kommunale tjenester (27.06.2007)",
+          "url": "https://www.venstre.no/artikkel/2007/06/27/kvalitet-pa-kommunale-tjenester/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i lokalpolitisk programtekst om kvalitet, rettssikkerhet og kostnadseffektivisering. Mål og prioritering, ikke dokumentert resultat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -8290,7 +8754,16 @@
       "alternative": "Gjengi personens egne ord eller dokumenterte reaksjon.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Hamar Pride – Hvorfor vi trenger Pride",
+          "url": "https://www.hamarpride.no/nyheter/hvorfor-pride",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt ordsekvens i utvidet formulering med hardt, datert 29.07.2026, i organisasjonens reaksjon på en alvorlig nyhet. Bruksbelegg, ikke uavhengig verifikasjon av hendelsesopplysninger eller påstand om uekte følelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9082,7 +9555,16 @@
       "alternative": "Undersøk holdninger og konkrete handlinger hver for seg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Kampen for et fritt Ukraina",
+          "url": "https://www.regjeringen.no/no/aktuelt/kronikk-kampen-for-et-fritt-ukraina/id3150071/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk gjengitt som sitat tilskrevet Einar Gerhardsen i en kronikk fra 2026. Dokumenterer moderne politisk gjenbruk; historisk originaltale og ordrett gjengivelse er ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9096,7 +9578,24 @@
       "alternative": "Angi rangering, indikatorer, år og forhold som ikke måles.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "SSB – «Verdens beste» også til å redusere global fattigdom?",
+          "url": "https://www.ssb.no/offentlig-sektor/artikler-og-publikasjoner/verdens-beste-ogsaa-til-aa-redusere-global-fattigdom",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 30.06.2006 gjengir eksakt påstand og problematiserer måling av samfunnskvalitet fra et globalt perspektiv. Ikke en oppdatert rangering."
+        },
+        {
+          "title": "Morgenbladet – Er Norge verdens beste land å bo i?",
+          "url": "https://www.morgenbladet.no/aktuelt/er-norge-verdens-beste-land-a-bo-i/9042281",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 16.05.2023 drøfter uttrykket fra flere forskerperspektiver, med eksakt ordlyd i brødtekst. Dokumenterer debatt, ikke en entydig rangering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9255,7 +9754,16 @@
       "alternative": "Beskriv konkrete skikker i den relevante sammenhengen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norsk Filatelistisk Tidsskrift nr. 8, 1977 – Speiderpike-frimerker",
+          "url": "https://www.filatelist.no/wp-content/uploads/NFT-1977-08-s257-292.pdf#page=22",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 276, notis om frimerker fra Papua Ny-Guinea, bruker eksakt uttrykk som avsluttende kommentar til kulturelle forskjeller. Originalsidens skann kontrollert. Datert bruksbelegg, ikke påstand om første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9354,7 +9862,24 @@
       "alternative": "Undersøk både medfødte forutsetninger og utviklingsmiljø.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Født sånn eller blitt sånn?",
+          "url": "https://ndla.no/r/tverrfaglige-temaer/puslespillet-meg/ff0166e8f8/14805",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt spørsmålsform i undervisningsoppgave om arv, miljø og identitet; faglig oppdatert 25.10.2020. Oppgaven åpner for samspill og mellomposisjoner."
+        },
+        {
+          "title": "Blikk – Født sånn eller blitt sånn?",
+          "url": "https://www.blikk.no/kulturgayden/fodt-sann-eller-blitt-sann/159849",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Overskrift og formulering i artikkel 15.03.2010 om TV-serien Hjernevask. Dokumenterer datert mediebruk, ikke vitenskapelig støtte for påstander i serien."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9438,7 +9963,16 @@
       "alternative": "Sammenlign bestemte oppgaver og livsvilkår i avgrensede perioder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Helge Marcels skråblikk: Fedrenes svik",
+          "url": "https://www.dagsavisen.no/nyheter/helge-marcels-skrablikk-fedrenes-svik/4538358",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt åpningsformulering 16.09.2016 i humoristisk tilbakeblikk om kjønnsroller og husarbeid. Satirisk bruksbelegg, ikke historisk faktakontroll."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9512,7 +10046,24 @@
       "alternative": "Angi hvilke målbare forhold som forbedres eller forverres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – verden",
+          "url": "https://naob.no/ordbok/verden",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk som redaksjonelt eksempel under betydning 1 om menneskesamfunnets utvikling og forandring. Ikke datert historisk forekomst."
+        },
+        {
+          "title": "Bergens Tidende – Vipps, så hadde jeg solgt handlevognen",
+          "url": "https://www.bt.no/btmeninger/ps/i/jqEmw/vipps-saa-hadde-jeg-solgt-handlevognen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i ingress og brødtekst 03.08.2017 om digitale betalinger. Kommentaren nyanserer fremskrittsforestillingen; ikke allmenn dokumentasjon av samfunnsutvikling."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9549,7 +10100,24 @@
       "alternative": "Beskriv hva som faktisk endres og hvorfor tilpasning trengs.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Lokalhistoriewiki – NEG S29 Spøkeri",
+          "url": "https://dev.lokalhistoriewiki.no/wiki/NEG_S29",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Gjengitt innledning til Norsk etnologisk granskings spørreliste fra 1994 bruker eksakt uttrykk om endringer siden forrige spørreliste. Transkripsjon kontrollert; arkivoriginal ikke kontrollert."
+        },
+        {
+          "title": "Sigve Lauvaas – Tiden flyr, poesi 21/13 (kp.6)",
+          "url": "https://www.lauvaaslyrikk.no/?p=439",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i åpningslinjen til diktet Tiden under punkt 32. Litterært bruksbelegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9586,7 +10154,24 @@
       "alternative": "Beskriv hvilke ferdigheter og erfaringer barnet tilegner seg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Groruddalen – Vil ha slutt på mobbingen",
+          "url": "https://groruddalen.no/nyheter/inviterte-til-apent-foreldremote/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 23.05.2019 bruker uttrykket om hvordan barn plukker opp språk fra omgivelsene, i omtale av foreldremøte om mobbing."
+        },
+        {
+          "title": "Utrop – Barnet preges av hvordan vi voksne har det sammen",
+          "url": "https://www.utrop.no/plenum/ytringer/329322/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Familievernkontorets rådgivningstekst bruker utvidet form med små barn om følelsesmessig atmosfære hjemme. Bruksbelegg, ikke måling av barns læring eller generell vitenskapelig validering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -9600,7 +10185,24 @@
       "alternative": "Tilpass deltakelse til situasjonen og gi barn reell mulighet til å bli hørt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Skolelederforbundet – Barns rett til å bli hørt (30.06.2020)",
+          "url": "https://www.skolelederforbundet.no/skolelederen/barns-rett-til-a-bli-hort/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i innledningen som kritisk omtale av tidligere holdninger til barn. Artikkelen knytter endringen til barns rett til medvirkning; ikke en kontroll av gjeldende lovtekst i 2026."
+        },
+        {
+          "title": "Forskning.no – Tale er sølv, taushet er … (25.12.2009)",
+          "url": "https://www.forskning.no/sprak-kjonn-og-samfunn/tale-er-solv-taushet-er/879464",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet kortform uten men i gjengitt forskeruttalelse om taushet og makt. Norsk journalistisk gjengivelse, ikke kontroll av originalspråklig uttalelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10065,7 +10667,16 @@
       "alternative": "Beskriv mekanismen mellom hvert ledd.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Det er lite trolig at allergisk sykdom fører til psykisk lidelse, ifølge ny studie (12.10.2021)",
+          "url": "https://www.forskning.no/allergi-psykiske-lidelser/det-er-lite-trolig-at-allergisk-sykdom-forer-til-psykisk-lidelse-ifolge-ny-studie/1921411",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i journalistisk forklaring av forskjellen mellom sammenheng og årsak. Kritisk språkbruk, ikke selvstendig kontroll av primærstudien."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10125,7 +10736,16 @@
       "alternative": "Vis hvilken tilbakekobling som kan forsterke utviklingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – snøball",
+          "url": "https://naob.no/ordbok/sn%C3%B8ball",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket registrert med overført betydning om at en utvikling får fart. Beslektet kausativ formulering gjengitt fra Bernt Rougthvedt (2010); originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10267,7 +10887,16 @@
       "alternative": "Undersøk hvordan informasjon og usikkerhet påvirker frykten.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stines notater – Nærmere høst av Marianne Kaurin (2012)",
+          "url": "https://stinema.blogspot.com/2012/11/nrmere-hst-av-marianne-kaurin.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett som spørsmål i anmelderens egen refleksjon om kunnskap og frykt. Ikke sitat fra romanen eller dokumentert historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10593,7 +11222,32 @@
       "alternative": "Angi hvilken forskjell som er relevant for den konkrete vurderingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Språkrådet – Forskjellen på eller forskjellen mellom?",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/forskjellen-pa-eller-forskjellen-mellom/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett eksempel i språkråd om preposisjonsbruk, oppdatert 19.11.2024. Ikke normativ begrunnelse for forskjellsbehandling."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – forskjell",
+          "url": "https://naob.no/ordbok/forskjell",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert om ulikhet i rang, klasse og maktforhold. Fortidsvariant hos Tove Nilsen, Etter Kairo (2000), gjengitt i ordboka; originalromanen ikke kontrollert."
+        },
+        {
+          "title": "Bokmålsordboka – forskjell",
+          "url": "https://ordbokene.no/bm/16843",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett eksempel under betydningen ulikhet, ikke historisk førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10653,7 +11307,24 @@
       "alternative": "Vurder både kritikkens grunnlag og egen praksis.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bibelselskapet – Johannes 8,7, Bokmål 1978/85",
+          "url": "https://bibel.no/nettbibelen/les/nb-1978/JHN/JHN.8",
+          "supports": "historical_context, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet lengre norsk bibelform med av dere og på henne i fortellingen om kvinnen anklaget for ekteskapsbrudd. Dokumenterer tekstlig bakgrunn i denne oversettelsen, ikke første norske forekomst."
+        },
+        {
+          "title": "iTro – Quiz: Bibel eller babbel? (26.09.2026)",
+          "url": "https://www.itro.no/kultur/quiz/ordtak-fra-bibelen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett hoveduttrykk i spørsmål 4. Quizens fasit knytter uttrykket til Bibelen; dokumenterer moderne kortform, ikke ordrett samsvar med alle bibeloversettelser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10743,7 +11414,16 @@
       "alternative": "Definer sammenligningens formål og felles målestokk.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sammenligne",
+          "url": "https://naob.no/ordbok/sammenligne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert med pærer og appelsiner som varianter, om sammenligninger uten egnet felles grunnlag. Ordboka gjengir eksakt form fra Finnmark Dagblad 12.08.1988, s. 6, og med-varianten fra Ringsaker Blad 28.01.2019. Originalavisene ikke kontrollert. Engelsk parallell er ikke dokumentasjon av første norske bruk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10794,7 +11474,16 @@
       "alternative": "Angi hvilken grense som er nådd og hvilken handling som følger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – senior",
+          "url": "https://naob.no/ordbok/Senioren",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i sitat fra Tove Nilsen, Kreta-døgn (2003), om en person som setter en grense. Sitatet er kontrollert i ordboka, ikke i originalromanen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10808,7 +11497,16 @@
       "alternative": "Vurder hvor mye som faktisk gir økt verdi.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Fagbladet 10/2011 – Mer av det gode",
+          "url": "https://fagbladet2.com/fagbladet/PDF/2011/Fagbladet-2011-10-KON.pdf#page=30",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt overskrift på trykt s. 30 i artikkel om ledelse og egenutvikling. PDF-sidebildet kontrollert. Tittelbelegg, ikke dokumentasjon av kurseffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10891,7 +11589,24 @@
       "alternative": "Jeg kjenner noen av grensene for min egen kunnskap.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forskning.no – Abelprisen og historien om brasiliansk fotball",
+          "url": "https://www.forskning.no/matematikk-meninger-fotball/abelprisen--og-historien-om-brasiliansk-fotball/1159394",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Kommentar publisert 23.03.2018 åpner med den eksakte formuleringen og tilskriver den Sokrates. Dokumenterer norsk bruk, ikke et autentisk ordrett sitat eller historisk opphav."
+        },
+        {
+          "title": "Skolesaga – Filosofi og kritisk tenkning",
+          "url": "https://www.skolesaga.no/krle-8/krle-8-5-4",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Undervisningsteksten gjengir uttrykket og forklarer det som erkjennelse av egen uvitenhet. Ingen antikk primærtekst kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10933,7 +11648,16 @@
       "alternative": "Angi hva som endres, hva som består og over hvilket tidsrom.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "EY – EYs styretreff 2026",
+          "url": "https://www.ey.com/no_no/events/2026/06/eys-styretreff-2026",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i arrangementspresentasjon for styremedlemmer, om endring og usikkerhet. Markedsførings-/arrangementsbelegg, ikke dokumentasjon av filosofisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11317,7 +12041,24 @@
         "gå tom for krutt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansavisen – Største GameStop-short på ett år",
+          "url": "https://www.finansavisen.no/nyheter/teknologi/2022/06/07/7878165/storste-gamestop-short-pa-ett-ar-de-tror-smasparerne-har-gatt-tom-for-krutt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 07.06.2022 bruker bøyd form i overskrift og i sitat om småinvestorers avtagende ressurser. Dokumenterer metaforisk bruk, ikke korrektheten i markedsprognosen."
+        },
+        {
+          "title": "NAOB – krutt",
+          "url": "https://naob.no/ordbok/krutt_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Betydning 2 dokumenterer overført energi, kraft og styrke; beslektede kruttuttrykk, ikke eksakt hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11853,7 +12594,16 @@
         "gå all in"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Shifter – Etter milliardexit i europeisk ladestartup går han «all in» i norsk selskap – uten lønn",
+          "url": "https://www.shifter.no/nyheter/etter-milliardexit-i-europeisk-ladestartup-gar-han-all-in-i-norsk-selskap-uten-lonn/367453",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Infinitivsformen med anførselstegn rundt all in står i brødteksten; bøyningsform i overskrift. Bruken gjelder omfattende personlig satsing med økonomisk risiko. Belegger språkbruk, ikke at satsingen vil lykkes eller uttrykkets historiske opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11960,7 +12710,16 @@
         "flyttet målstengene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Diskusjon.no – Woke i moderne underholdningsindustri, side 397",
+          "url": "https://www.diskusjon.no/topic/1926830-woke-i-moderne-underholdningsindustri/page/397/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i et foruminnlegg av brukeren Gargantua 06.10.2024, om å endre kriteriene underveis i en diskusjon. Dokumenterer individuell språkbruk; ikke en uavhengig vurdering av debattdeltakerne."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12033,7 +12792,16 @@
         "stå han av"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – stå",
+          "url": "https://naob.no/ordbok/st%C3%A5_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrerer uttrykket både om å klare seg i uvær og overført om å tåle en påkjenning. Overført bruk belagt i Fiskeribladet 29.03.1966 og Finnmarksposten 12.11.1988; originalavisene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13743,7 +14511,16 @@
       "alternative": "Beskriv hva som skapte opplevelsen av kontakt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NRK – Dette er årets BlimE-artister (2026)",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18841895/dette-er-arets-blime-artister?lang=no&publisherId=89389",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket inngår med anførselstegn rundt klikk i gjengitt uttalelse om umiddelbar kontakt mellom to artister i studio. Pressemelding, ikke uavhengig vurdering av relasjonen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -13833,7 +14610,16 @@
       "alternative": "Anerkjenn tapet samtidig som framtidige muligheter holdes åpne.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Filosofisk supplement 2/2022 – Lærdommer fra den bevingede verden",
+          "url": "https://filosofisksupplement.no/pdfs/2022-2_compressed.pdf#page=58",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt s. 56, høyre spalte, gjengir eksakt uttrykk som et eksempel på en frase som ikke nødvendigvis trøster ved samlivsbrudd. PDF-sidebildet kontrollert. Kritisk omtale, ikke opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15098,7 +15884,16 @@
       "alternative": "Beskriv hvilken uventet belastning handlingen førte til.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Apple TV – As Fast as She Can",
+          "url": "https://tv.apple.com/no/episode/as-fast-as-she-can/umc.cmc.4kxseauxpswd3o08lmtmhh9sr?l=nb&showId=umc.cmc.hrenotb7pqaz2mo61vph1gwj",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt formulering i norsk episodebeskrivelse av How I Met Your Mother, sesong 4 episode 23. Oversatt redaksjonell katalogtekst, ikke kontrollert replikk eller historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15140,7 +15935,16 @@
       "alternative": "Avklar når initiativ er legitimt og når samtykke er nødvendig.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Vladimir & Estragon – Dag 13: Over Passo Stalle",
+          "url": "https://www.vladimirogestragon.com/366-dager-366-sanger-1/13-juli-194366-dag-13",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i reiseblogg fra juli 2024 om å ta med ølbrikker uten å spørre først. Personlig bruksbelegg, ikke en anbefaling eller opphavskilde."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15961,7 +16765,24 @@
         "sette seg i en annens sko"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "UiB – Nye verksteder for NG5",
+          "url": "https://www.uib.no/tjenesteutvikling/158141/nye-verksteder-ng5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i uttalelse fra underdirektør i HR om å forstå en fiktiv stipendiatbrukers behov; også bøyd form i mellomtittel."
+        },
+        {
+          "title": "Den norske kirke – I andres sko",
+          "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/trefoldighetskirken/fredogforsoning/Prekener/Prekener-holdt-i-oslo-domkirke/eldre/0922.09-preken",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Preken 06.12.2015 bruker beslektede former være og gå i andres sko om empati og handling; ikke eksakt hovedform eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16068,7 +16889,24 @@
         "terpe på noe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – terpe",
+          "url": "https://naob.no/ordbok/terpe",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka skiller gjentatt øving fra masende gjentakelse, og registrerer terpe på under overført betydning. Bøyningsbelegg hos Sverre Knudsen (2002) og Kurt Sweeney (2008); originalutgavene ikke kontrollert."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – mønster",
+          "url": "https://naob.no/ordbok/m%C3%B8nster",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Under gå mønster gjengis bruksbelegg for terpe på teknikker i taekwondo fra Stjørdalens Blad 14.08.2012, s. 37. Dokumenterer øvingsbetydningen; originalavisen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16105,7 +16943,24 @@
       "alternative": "Kombiner praksis, forklaring og evaluering.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – arbeidsskole",
+          "url": "https://snl.no/arbeidsskole_-_pedagogikk",
+          "supports": "usage, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett engelsk frase i norsk pedagogikkhistorisk framstilling, knyttet til Dewey og aktivitetspedagogikk. Deweys originaltekst ikke kontrollert."
+        },
+        {
+          "title": "Tidsskrift for Den norske legeforening – Hvilke ord bør vi bruke om utdanning? (2023)",
+          "url": "https://tidsskriftet.no/2023/07/sprakspalten/hvilke-ord-bor-vi-bruke-om-utdanning",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant i språkspalte som problematiserer slagordets forenkling og fremhever refleksjon og kunnskap. Omtalen av Dewey er sekundær."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16316,7 +17171,16 @@
         "pugge utenat"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stavanger Aftenblad – Gjeninnfør Kildekompasset – for elevenes skyld!",
+          "url": "https://www.aftenbladet.no/meninger/debatt/i/GyLW8m/gjeninnfoer-kildekompasset-for-elevenes-skyld",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett verbfrase i debattinnlegg som skiller utenatlæring fra praktisk kompetanse i korrekt kildeføring. Dokumenterer kritisk språkbruk, ikke i seg selv en empirisk effektmåling av læringsmetoder."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16359,7 +17223,16 @@
         "huske som en elefant"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – elefant",
+          "url": "https://naob.no/ordbok/elefant",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med elefantens hukommelse i sitat fra Jan E. Hansen, De døde (1996), s. 36. Dokumenterer dyremetaforen, ikke ordrett huske som en elefant eller zoologisk dokumentasjon. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16375,7 +17248,24 @@
         "ha hukommelse som en gullfisk"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Vårt Land – Voksende respekt for det dyriske",
+          "url": "https://www.vl.no/reportasje/voksende-respekt-for-det-dyriske/232902",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd form i intervju med NMBU-forsker, som forklarer uttrykket om dårlig hukommelse og utfordrer dyremetaforens biologiske premiss. Primærstudiene ikke kontrollert."
+        },
+        {
+          "title": "Bergens Tidende – Idol-Jorun møtte veggen i Bergen",
+          "url": "https://www.bt.no/kultur/i/MA25m/idol-jorun-moette-veggen-i-bergen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd form i intervju 26.08.2005 om egen opplevelse av hukommelsesvansker. Datert bruksbelegg, ikke medisinsk dokumentasjon."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16513,7 +17403,16 @@
         "se lyset"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lys",
+          "url": "https://naob.no/ordbok/lyset",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka skiller religiøs betydning fra overført plutselig innsikt eller overbevisning. Overført perfektumsform gjengitt fra Kjetil Rolness (1998) og Tove Nilsen (2000). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16557,7 +17456,16 @@
         "få opp øynene for noe"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Polar Norge – Polar Flow",
+          "url": "https://www.polar.com/nb/flow/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Imperativform i produktpresentasjon om å oppdage søvnanalyse. Dokumenterer overført språkbruk i markedsføring, ikke en uavhengig vurdering av produktet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16574,7 +17482,16 @@
         "legger to og to sammen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "ifingo – Samtale: Diskusjon om oppvekst og identitet (B2)",
+          "url": "https://www.ifingo.no/laer-norsk/b2/samtale-diskusjon-om-oppvekst-og-identitet-hvor-kommer-du-egentlig-fra-b2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt verbfrase i ordlisten til en språkøvelse, forklart som å utlede en antakelse fra tilgjengelig informasjon. Pedagogisk eksempel, ikke dokumentasjon på at en slik slutning alltid er riktig eller på historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16590,7 +17507,24 @@
         "trekke forhastede slutninger"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Språkrådet – Oversettelseslån fra engelsk",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/oversettelseslan-fra-engelsk/",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Anbefaler trekke forhastede slutninger som norsk alternativ til direkte oversettelse av engelsk jump to conclusions. Språkråd, ikke påstand om historisk opphav."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – slutning",
+          "url": "https://naob.no/ordbok/slutning",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett verbfrase i gjengitt sitat fra Peter Serck, Natten (2010). Ordboka forklarer slutning som logisk utledning. Originalromanen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16606,7 +17540,16 @@
         "hoppe over der gjerdet er lavest"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Gamereactor – Enda en Mario-kart klone på vei til GBA (12.07.2001)",
+          "url": "https://www.gamereactor.no/enda-en-mariokart-klone-pa-vei-til-gba/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i artikkelens innledning om spillutviklere som velger en enklere løsning ved å etterligne et eksisterende spill. Dokumenterer kritisk språkbruk i spilljournalistikk, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16890,7 +17833,16 @@
         "ikke være den skarpeste kniven i skuffen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – kniv",
+          "url": "https://naob.no/ordbok/sharpest",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert muntlig uttrykk med engelsk parallell og litterært belegg hos Ivo de Figueiredo, Mysteriet Ingeborg Køber (2011), s. 15. Nedsettende karakteristikk, ikke dokumentasjon av intelligens. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17166,7 +18118,16 @@
       "alternative": "Avklar hvem som finansierer, hvem som beslutter og hvilke grenser som gjelder.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Joikens hjem – En plan for handling",
+          "url": "https://sametinget.no/_f/p1/i699eb261-1c99-4e11-8762-f97f6db79b94/joikens-hjem-en-plan-for-handling.pdf#page=94",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 94, avsnitt 9.2.3, bruker eksakt uttrykk i parentes om mulig begrensning av samisk autonomi ved statlig finansiering. Sidebildet kontrollert. Dokumenterer argumentasjon om styring, ikke at finansiering alltid medfører kontroll."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17231,7 +18192,16 @@
       "alternative": "Undersøk forholdet mellom koordinering, beslutninger og praktisk arbeid.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Stjernesmell i Forsvaret (27.03.2006)",
+          "url": "https://www.vg.no/nyheter/i/aXAla/stjernesmell-i-forsvaret",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra forsvarsminister Anne-Grethe Strøm-Erichsen om fordeling av lederstillinger og operative stillinger. Metaforen bygger på en generaliserende framstilling av urfolks hierarkier. Dokumenterer språkbruk, ikke faktiske urfolks samfunnsstruktur."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17263,7 +18233,32 @@
         "klatre på karrierestigen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Slik klatrer du på karrièrestigen (01.01.2012)",
+          "url": "https://www.bt.no/nyheter/okonomi/i/W6vBj/slik-klatrer-du-paa-karriegraverestigen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyningsvariant med karrièrestigen i overskrift, utvidet infinitivsform i ingress. Artikkelen handler om karriereutvikling på eksisterende arbeidsplass."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – karrierestige",
+          "url": "https://naob.no/ordbok/karrierestige",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Definerer selve stigemetaforen som et trinnvis karriereforløp. Beslektet bestige-form hos Dag Solstad (1987) og trinnmetafor hos Gunnar Staalesen (1996); originalutgavene ikke kontrollert."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – krokfot",
+          "url": "https://naob.no/ordbok/krokfot",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Substantivert variant klatring på karrierestigen i ordbokas sitat fra Elisabeth Eide, Utviklingens hjul (1997), s. 238. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17320,7 +18315,16 @@
         "holde i tømmene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – tøm, tømme",
+          "url": "https://ordbokene.no/nno/bm/63354",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert fast uttrykk om å ha styringsmakt. Ordboka skiller dette fra holde i tømme, som gjelder mestring og selvkontroll. Eksempel om en kriseperiode; ingen datert førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17364,7 +18368,16 @@
         "være kaptein på egen skute"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Trondheim folkebibliotek – Bokomtale: Kjetil Nordengen, Kaptein på egen skute",
+          "url": "https://biblioteket.trondheim.kommune.no/innhold/voksen/litteratur-til-voksne/ny-norsk-skjonnlitteratur/bokomtale-kjetil-nordengen.--kaptein-pa-egen-skute",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykkets substantivfrase står i romantittelen. Bibliotekets omtale (oppdatert 29.01.2021) knytter tittelen til identitet, handlefrihet og tap av kontroll over offentlig selvframstilling. Ikke belegg for hele verbalfrasen; romanens fulltekst ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17442,7 +18455,24 @@
         "samle troppene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ahlqvist – Erik Gundersen, VikarPartner",
+          "url": "https://www.ahlqvist.no/eirk-gundersen-vikarpartner",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett infinitivsform i kundereferanse om samordning av ansatte mot et felles vekstmål. Markedsføringskontekst, ikke uavhengig effektbelegg."
+        },
+        {
+          "title": "FriFagbevegelse – Fagforeninger samler troppene mot kutt i yrkesfag (09.09.2021)",
+          "url": "https://www.frifagbevegelse.no/i-skolen/fagforeninger-samler-troppene-mot-kutt-i-yrkesfag/942579",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Presensform i overskrift om fagforeningers samarbeid om påvirkning av yrkesfagutdanningen. Dokumenterer kollektiv mobiliseringsmetafor."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17458,7 +18488,16 @@
         "gå i takt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – takt",
+          "url": "https://naob.no/ordbok/takt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett ordbokseksempel om synkron bevegelse; litterært eksempel hos Øystein Lønn (1993). Overført bruk av den utvidede formen med er belagt hos Hamsun (1917). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17545,7 +18584,16 @@
         "slå hardt ned på"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – slå",
+          "url": "https://naob.no/ordbok/checks",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Presensform med forsterkeren hardt i ordbokens eksempel under slå ned på, om å reagere mot slendrian. Dokumenterer uttrykksbruk, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17589,7 +18637,24 @@
         "vise hvem som er sjefen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Ekspert om Northug-vrakingen",
+          "url": "https://www.bt.no/sport/i/zGroav/ekspert-om-northug-vrakingen-en-markering-for-aa-vise-hvem-som-er-sjefen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt infinitivform i overskrift og ekspertuttalelse 13.03.2017 om opplevd maktmarkering i idrettsledelse. Ikke bekreftet motiv."
+        },
+        {
+          "title": "Hest.no – Det handler alltid om å vise hvem som er sjefen",
+          "url": "https://hest.no/2022/06/19/reagerer-pa-rideundervisning-det-handler-alltid-om-a-vise-hvem-som-er-sjefen",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Leserinnlegg 19.06.2022 bruker eksakt uttrykk kritisk om dominans i rideundervisning. Ikke uavhengig kartlegging av undervisningspraksis."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17605,7 +18670,24 @@
         "sette skapet på plass"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Vekslende hell",
+          "url": "https://www.bt.no/nyheter/lokalt/i/LoVl9/vekslende-hell",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt verbfrase i en fortelling om konflikt med en busspassasjer. Bruken signaliserer at fortelleren vil sette en tydelig grense."
+        },
+        {
+          "title": "Hedalen.no – Faste norske uttrykk (12.04.2026)",
+          "url": "https://hedalen.no/2026/04/12/faste-norske-uttrykk-2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i spørsmål 5 i en quiz om idiomer. Dokumenterer metalingvistisk omtale, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17681,7 +18763,16 @@
         "være en brikke i spillet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bestselgerklubben – Merete Lien, En brikke i spillet",
+          "url": "https://www.bestselgerklubben.no/boker/en-brikke-i-spillet-merete-lien-9788202725020",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Substantivfrasen i boktittel; presentasjonen oppgir papirversjon 2011 og lydbok 2025. Belegger tittelbruk, ikke hele verbalfrasen eller romanens fulltekst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18157,7 +19248,16 @@
         "være konge på haugen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – konge",
+          "url": "https://naob.no/ordbok/konge_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Skiller leken fra metaforen om å ha overtaket. Ordboka gjengir bøyningsvarianter hos Anne Holt og Berit Reiss-Andersen (1997), Pål Gerhard Olsen (2003) og Jo Nesbø (2008). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18226,7 +19326,16 @@
       "alternative": "Undersøk både tilgjengelige alternativer og faktiske forutsetninger for valg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utenriksdepartementet – Strategi for ytringsfrihet i utenriks- og utviklingspolitikken",
+          "url": "https://www.regjeringen.no/no/dokumenter/ytringsfrihet_strategi/id2866234/?ch=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Uttrykket inngår i konkret forklaring av retten til å ytre seg eller la være. Dokumenterer legitim rettighetsbruk, ikke at formuleringen i seg selv er tom retorikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18240,7 +19349,16 @@
       "alternative": "Definer tvangen og vurder hvilke tiltak som beskytter selvbestemmelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "TvangsPub – Frihet fra tvang en forutsetning for frivillighet",
+          "url": "https://tvangspub.frivillighetogtvang.no/node/89",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bibliografisk registrering av M. Ellingsdalen, Tidsskrift for psykisk helsearbeid, 2009, bind 6 nr. 3. Uttrykket inngår i tittelen; full artikkel ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18254,7 +19372,16 @@
       "alternative": "Angi hvilke kostnader som er nødvendige og hvorfor.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Parat24 – 80 år i frihet: Frihet er ikke gratis (08.05.2025)",
+          "url": "https://www.parat24.com/nyheter/80-ar-i-frihet-frihet-er-ikke-gratis/293793",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett overskrift ved markering av frigjøringsdagen. Brødteksten omtaler behovet for å verne om fred og frihet med beslektet ordlyd. Overskriften er belegg, ikke historisk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18282,7 +19409,24 @@
       "alternative": "Definer risikoen og vurder forholdsmessige tiltak og andre hensyn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Informasjonshefte om barnefordelingssaker ved påstander om vold",
+          "url": "https://www.regjeringen.no/globalassets/upload/bld/veiledning-og-brosjyrer/2008/info_barnefordsaker_paastand_om_vold.pdf#page=39",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 38, punkt 5.5.5 bruker eksakt uttrykk i overskrift om barnets trygghet ved samvær. PDF-sidebildet kontrollert. Konkret faglig prioritering, ikke nødvendigvis tom retorikk; ikke verifisert som gjeldende juridisk veiledning."
+        },
+        {
+          "title": "Regjeringen – Forventer tiltak etter Meta-forliket i USA",
+          "url": "https://www.regjeringen.no/no/aktuelt/forventer-tiltak-etter-meta-forliket-i-usa/id3172483/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Nyhet 12.09.2026 bruker beslektet utvidet formulering om barns trygghet i statsministerens uttalelse. Dokumenterer politisk språkbruk, ikke gjennomføring."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18341,7 +19485,24 @@
       "alternative": "Skille generell ytringsrett fra eventuelle rollebestemte plikter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Amnesty International Norge – Sport og menneskerettigheter",
+          "url": "https://amnesty.no/sport-og-menneskerettigheter",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering med skal ha ytringsfrihet, ikke ytringsplikt i svar om idrettsutøveres ansvar. Dokumenterer organisasjonens standpunkt, ikke en generell rettslig konklusjon."
+        },
+        {
+          "title": "Portfolio – Formidling og guiding",
+          "url": "https://reiseliv.portfolio.no/read_container/9fe52dad-2732-40e2-b023-f908df05df69",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Utvidet variant med er ikke det samme som i lærestoff om ansattes kommunikasjon. Pedagogisk råd i arbeidslivskontekst, ikke selvstendig juridisk belegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18378,7 +19539,16 @@
       "alternative": "Oppgi hvordan, når og blant hvem preferansen er målt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Mandat for valglovutvalget",
+          "url": "https://www.regjeringen.no/no/dep/kdd/org/styrer-rad-og-utvalg/tidligere-sruer/avsluttede-styrer-rad-og-utvalg-under-kommunal--og-moderniseringsdepartementet/valglovutvalget/mandat-for-valglovutvalget/id2577295/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i mandatets begrunnelse for legitimitet, representasjon og tillit til valg. Dokumenterer institusjonell språkbruk, ikke at en bestemt aktør faktisk representerer hele befolkningens vilje."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18392,7 +19562,16 @@
       "alternative": "Angi hvem som faktisk er representert og hvilke stemmer som mangler.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – vox populi",
+          "url": "https://naob.no/ordbok/vox_populi",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Norsk hoveduttrykk inngår i betydningsforklaringen av det latinske ordtaket vox populi (vox Dei). Daterte sitater hos Ibsen (Brand, utgave 1885, s. 252) og Aksel Sandemose (1931, s. 254) gjelder latin, ikke første norske forekomst. Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18408,7 +19587,16 @@
         "Den tause majoriteten"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – majoritet",
+          "url": "https://naob.no/ordbok/majoritet",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert politisk uttrykk med engelsk parallell. Ordboka presiserer at det dreier seg om et antatt flertall og gjengir VG-belegg fra 01.09.1971, s. 12, og 03.06.1987, s. 39. Originalavisene ikke kontrollert; uttrykket dokumenterer ikke at et slikt flertall faktisk finnes."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18453,7 +19641,16 @@
       "alternative": "Angi beslutningsregel, kompetanse og relevante rettigheter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Modeller for konflikthåndtering",
+          "url": "https://ndla.no/nb/r/kommunikasjon-og-samhandling-hs-hsf-vg1/modeller-for-konflikthandtering/0d74ec1ef5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykket står ordrett i avsnittet om demokratisk konfliktløsning. Neste setning presiserer hensynet til mindretallet. Pedagogisk framstilling av en beslutningsregel, ikke en uttømmende definisjon av demokrati."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18467,7 +19664,16 @@
       "alternative": "Undersøk konkret skade, rettigheter og tilgjengelig prøving.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – demokrati",
+          "url": "https://naob.no/ordbok/demokrati",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt sitat fra Hege Faust mfl., Grunnbok i historie (2021), s. 49, under direkte demokrati. Sitatet omtaler en innvending mot direkte demokrati. Originalboka ikke kontrollert; ikke historisk opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18604,7 +19810,16 @@
       "alternative": "Beskriv hva som skal besluttes, risikoen og begrunnelsen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Møte 15. mai 2012",
+          "url": "https://www.stortinget.no/globalassets/pdf/referater/stortinget/2011-2012/s120515-ny.pdf#page=43",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 3401, Line Henriette Hjemdals innlegg om CO₂-håndtering på Svalbard bruker eksakt uttrykk i oppramsing. PDF-sidebildet kontrollert. Dokumenterer parlamentarisk argumentasjon, ikke tiltakets effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18653,7 +19868,16 @@
         "selge sjela si"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – sjel",
+          "url": "https://naob.no/ordbok/sjel",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet standardform selge sin sjel om å svikte idealer; bøyd form hos Agnar Mykle, Lasso rundt fru Luna (1954), s. 236, gjengitt i ordboka. Historisk forklaring knyttet til djevelpakt er uttrykkelig usikker. Sjela si-formen ikke ordrett belagt her."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18725,7 +19949,32 @@
         "møte hverandre på halvveien"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ung.no – Kan det at kjæresten min drikker, og jeg ikke, skape problemer? (27.07.2022)",
+          "url": "https://www.ung.no/oss/nOWzJM7FlMNCLg49iiiw7s",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett verbfrase i svar fra helsesykepleier om gjensidig respekt og kommunikasjon."
+        },
+        {
+          "title": "Bergens Tidende – Trær, trampoliner, parkering: Dette er de vanligste nabokonfliktene",
+          "url": "https://www.bt.no/bergensbeste/i/Q7ampJ/dette-krangler-vi-med-naboen-om",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt advokatuttalelse om kompromiss og dialog i nabokonflikter."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – halvvei",
+          "url": "https://naob.no/ordbok/halvvei",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrerer de beslektede standardformene møte noen på halvveien og møtes på halvveien om gjensidige innrømmelser. Ikke påstand om første norske forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18741,7 +19990,16 @@
         "bygge bro mellom motsetninger"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ny Tid – James Baldwin – forfatter, aktivist, tidsvitne",
+          "url": "https://www.nytid.no/james-baldwin-forfatter-aktivist-tidsvitne/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet utvidet form med etniske motsetninger står i mellomtittel og brødtekst. Dette er norsk artikkelforfatters beskrivelse av Baldwins essays, ikke et direkte sitat fra Baldwin eller belegg fra 1963."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18757,7 +20015,24 @@
         "grave skyttergraver"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stavanger Aftenblad – Fantastisk for Magnhild, katastrofe for Rogaland",
+          "url": "https://www.aftenbladet.no/lokalt/i/w4g7G/fantastisk-for-magnhild-katastrofe-for-rogaland",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ingress 06.09.2012 bruker eksakt uttrykk overført om motsetninger i Finnøys samferdselsdebatt."
+        },
+        {
+          "title": "NAOB – skyttergrav",
+          "url": "https://naob.no/ordbok/skyttergrav",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppslaget skiller militær betydning fra overført stillingskrig om standpunkter og rettigheter. Beslektet uttrykk gå i skyttergravene belagt hos Christian Borch (2009), ikke kontrollert i original."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18875,7 +20150,24 @@
         "lytte til grasrota"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Norges Bondelag – Bye innstilt som ny fylkesleder",
+          "url": "https://www.bondelaget.no/fylkeslag/ostfold/nyheter/bye-innstilt-som-ny-fylkesleder",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra valgnemnda om en kandidats egenskaper. Dokumenterer organisasjonens språkbruk, ikke en uavhengig måling av medvirkning."
+        },
+        {
+          "title": "Bergens Tidende – Ap må overbevise grasrota i eget parti (01.06.2018)",
+          "url": "https://www.bt.no/btmeninger/debatt/i/G1bJ56/ap-maa-overbevise-grasrota-i-eget-parti",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i debattinnlegg som problematiserer uttrykket som politisk strategi. Dokumenterer kritisk omtale, ikke at den politiske vurderingen er sann."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18932,7 +20224,16 @@
         "leve i en boble"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Forsvarets forum – Ambassadør til fienden",
+          "url": "https://www.forsvaretsforum.no/russland-utenriks/ambassador-til-fienden/456387",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett infinitivsfrase i bildetekst med gjengitt uttalelse fra Robert Kvile om å bo i Moskva. Bøyd variant i intervjuets brødtekst. Dokumenterer en metafor for en avskjermet tilværelse, ikke en generell vurdering av alle innbyggere."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19395,7 +20696,24 @@
         "ta det digitale spranget"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi.no – Alle Bærum-skolene skal over på Linux",
+          "url": "https://www.digi.no/artikler/alle-baerum-skolene-skal-over-pa-linux/319280",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd og utvidet form i artikkel om overgang til felles Linux-baserte løsninger for skolene. Dokumenterer digitaliseringsmetafor, ikke etterfølgende resultat."
+        },
+        {
+          "title": "Stavanger Aftenblad / NTB – Dette skjer med din tv (16.08.2007)",
+          "url": "https://www.aftenbladet.no/innenriks/i/mvMGL/dette-skjer-med-din-tv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Perfektumsform i journalistens omtale av overgang fra analogt til digitalt bakkenett. Belegger historisk bruk i norsk teknologidebatt, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19411,7 +20729,16 @@
         "henge med i den digitale utviklingen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsforskning.no – Bruk av teknologi i undervisningen kan gjøre underverker for motivasjonen til elevene (2018)",
+          "url": "https://utdanningsforskning.no/artikler/2018/bruk-av-teknologi-i-undervisningen-kan-gjore-underverker-for-motivasjonen-til-elevene/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Infinitivsfrase med anførselstegn rundt henge med i lærerens refleksjon om stadig nye digitale verktøy i skolen. Erfaringsbeskrivelse, ikke selvstendig effektstudie."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19574,7 +20901,24 @@
       "alternative": "Angi læringsmål, behov og kriterier for videreføring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "BVM – Pusher grensene for gjenbruk i veibygging",
+          "url": "https://www.bvm-vegbygging.no/post/pusher-grensene-for-gjenbruk-i-veibygging",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Petter Fossheim om at utvikling må føre til praktisk bruk og markedstilgang. Kritisk omtale av innovasjon som selvformål."
+        },
+        {
+          "title": "EMI Solutions – Visjon og verdier",
+          "url": "https://emisolutions.no/visjon-og-verdier/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i bedriftens presentasjon av egne verdier, med avstandtaken fra innovasjon som selvformål. Selvbeskrivelse, ikke uavhengig dokumentasjon på nytte."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19656,7 +21000,16 @@
       "alternative": "Oppgi indikatorer og sammenligningsgrunnlag.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Innovasjon Norge – Innovasjonstalen 2022: Verdensledende på teknologi, men sliter med å oppskalere",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/17935371/innovasjonstalen-2022-verdensledende-pa-teknologi-men-sliter-med-a-oppskalere?publisherId=89989",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse i pressemelding om utvikling og manglende skalering, med Il Tempo Gigante som illustrasjon. Ikke uavhengig bekreftelse av teknologisk rangering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19672,7 +21025,24 @@
         "State-of-the-art"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "USN – Utviklingsorientert master, prosjektskisse",
+          "url": "https://web01.usn.no/~knielsen/kompendier/utviklingsmaster/prosjektskisse.html",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett engelsk uttrykk i norsk faglig veiledning om forskningsstatus og litteratursøk. Veiledningen presiserer at eldre forskning også kan være relevant."
+        },
+        {
+          "title": "Universitetet i Sørøst-Norge – Forskningsgruppen Autonomi",
+          "url": "https://www.usn.no/forskning/forskningsgrupper-og-senter/teknologi/autonomi/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant brukt om avansert teknologi i forskningsgruppens egen presentasjon. Ikke selvstendig sammenlignende test av teknologinivå."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19711,7 +21081,16 @@
         "Plug-and-play"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – USB (IT)",
+          "url": "https://snl.no/USB_-_IT",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant som fagterm for automatisk klargjøring av tilkoblede enheter. Konkret teknisk betydning, ikke løfte om at alle systemer fungerer uten oppsett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19725,7 +21104,24 @@
       "alternative": "Test dataflyt, feiltilstander og kompatibilitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Agder – En dør inn til NAV",
+          "url": "https://www.uia.no/forskning/prosjekter/sv/en-dor-inn-til-nav/index.html",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk med definisjon i prosjektbeskrivelse om samordnede tjenester på tvers av organisatoriske enheter og kontaktkanaler. Forskningsmål, ikke bekreftet måloppnåelse."
+        },
+        {
+          "title": "NAV – Sosiale tjenester",
+          "url": "https://www.nav.no/no/nav-og-samfunn/kunnskap/fou-midler/pagaende-fou-prosjekter2/sosiale-tjenester",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i omtale av samme UiA-prosjekt, om manglende samordning og planlagte anbefalinger. Samme prosjekt som UiA-kilden, ikke uavhengig effektbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19739,7 +21135,16 @@
       "alternative": "Beskriv brukerhandlingen og den underliggende prosessen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Ot.prp. nr. 108 (2000–2001), kapittel 9.4.1",
+          "url": "https://www.regjeringen.no/no/dokumenter/otprp-nr-108-2000-2001-/id166165/?ch=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i departementets historiske drøfting av risiko ved rask elektronisk formidling av oppsigelse. Belegger forenklingens mulige ulemper; ikke kontroll av gjeldende rett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20208,7 +21613,16 @@
       "alternative": "Angi hvilken oppgave som blir enklere og hvilke avhengigheter som oppstår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagens Næringsliv / Elkjøp – Det handler om å gjøre hverdagen enklere (annonsørinnhold)",
+          "url": "https://www.dn.no/staticprojects/annonsorinnhold/verdens-smarteste-land/elkjop/det-handler-om-aa-gjore-hverdagen-enklere/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Elkjøps rådgiver om planlegging av smarthus. Annonsørinnhold, ikke uavhengig dokumentasjon av tidsbesparelse eller livskvalitet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20405,7 +21819,16 @@
       "alternative": "Beskriv prosessen og påvirkningsmulighetene.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bergens Tidende – Katter bør ikke få gå fritt rundt om våren",
+          "url": "https://www.bt.no/btmeninger/debatt/i/oAw667/katter-boer-ikke-faa-gaa-fritt-rundt-om-vaaren",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i bildetekst i debattinnlegg som utfordrer forestillingen om at tamkatters jakt nødvendigvis er en naturlig eller uunngåelig prosess. Dokumenterer kritisk omtale, ikke uavhengig verifikasjon av biologiske tall."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21224,7 +22647,16 @@
       "alternative": "Mål materialstrømmer, tap og energibehov.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagsavisen – Nasjonalromantisk Fosse",
+          "url": "https://www.dagsavisen.no/kultur/nasjonalromantisk-fosse/8159485",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt formulering i bokanmeldelse om opplevelsen av avslutningen i en diktsamling; litterært og metaforisk bruksbelegg, ikke naturvitenskapelig påstand."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21267,7 +22699,24 @@
         "Cradle to cradle"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Resirqel – Ombruk, gjenbruk og andre ord og uttrykk i sirkulærøkonomien",
+          "url": "https://www.resirqel.no/nyheter/ombruksord",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i bransjeordliste under sirkulærøkonomi; ideal om fortsatt ressursutnyttelse, ikke dokumentasjon på oppnådd sirkularitet."
+        },
+        {
+          "title": "Nasjonalt senter for kunst og kultur i opplæringen – Livsløpstenkning i håndverksbasert design",
+          "url": "https://kunstkultursenteret.no/ressursbase/livslopstenkning-i-handverksbasert-design/",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett under praksis for sirkulær ressursbruk; også bindestreksform. Skiller designmetoder og begrensninger. Refererte bøker ikke kontrollert separat."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21357,7 +22806,16 @@
         "kjøre på reservetanken"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Lillasjel – Bli frisk prosjekt oppdatering",
+          "url": "https://lillasjel.blogg.no/1408613188_bli_frisk_prosjekt_op.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt verbforbindelse i personlig blogg fra 2014, brukt som metafor for mangel på energi. Utelukkende språklig bruksbelegg; bloggens medisinske og alternative behandlingspåstander er ikke verifisert eller anbefalt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21394,7 +22852,16 @@
       "alternative": "Angi hva som fortsatt kan forebygges eller begrenses.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Sony Music Norway – Oliver Mathisen slipper For seint å snu (2024)",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18156158/oliver-mathisen-slipper-for-seint-a-snu?lang=no&publisherId=8931514",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i artistens gjengitte forklaring av låtens tema om anger, samt i pressemeldingens avslutning. Låttittelen er en kortform. Dokumenterer markedsføringsspråk og gjengitt uttalelse, ikke at alle valg er irreversible."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21673,7 +23140,24 @@
       "alternative": "Beskriv fristen, utfallet og hva som gjorde tidspunktet avgjørende.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – i grevens tid",
+          "url": "https://ordbokene.no/bm/102428",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk med betydning knyttet til ankomst eller handling akkurat tidsnok. Ordbokseksempel, ikke datert førsteforekomst."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – greve",
+          "url": "https://naob.no/ordbok/grever",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppgir alternative danske og svenske opphavsforklaringer, uten å avgjøre mellom dem. Daterte bruksbelegg fra Vilhelm Krag (1928), Jan Mehlum (1999) og Erika Fatland (2017) er kontrollert i ordboka, ikke i originalutgavene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21687,7 +23171,16 @@
       "alternative": "Angi tilgjengelig margin og hva som kunne gått galt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – henge",
+          "url": "https://naob.no/ordbok/henge_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrerer hovedformen og varianten med et hengende hår. Ordrett belegg hos Bergljot Hobæk Haff, Den guddommelige tragedie (1989); eldre ortografiske varianter hos Ibsen (1877) og Garborg (1891). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21703,7 +23196,16 @@
         "Fem minutter på tolv"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tolv",
+          "url": "https://naob.no/ordbok/Tolv",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert tidsmetafor om å være helt på tampen av en frist. Ordboka viser et belegg om ordning av en oljestreik i Aftenposten (1947); originalavisen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21875,7 +23377,24 @@
       "alternative": "Velg neste gjennomførbare steg og behold nødvendig oversikt.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Den katolske kirke – Én dag av gangen!",
+          "url": "https://www.katolsk.no/tro/kkk/year",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykk med aksent på én står som overskrift til en leseplan fordelt over 52 uker. Beslektet om gangen-form i avslutningen."
+        },
+        {
+          "title": "ABC Nyheter – Céline Dion om sykdommen: Jeg tar én dag av gangen (24.04.2024)",
+          "url": "https://www.abcnyheter.no/nyheter/celine-dion-om-sykdommen-jeg-tar-en-dag-av-gangen/283064",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Aksentvariant i overskrift og norsk gjengivelse av uttalelse om mestring av sykdom. Originalintervjuet i Vogue ikke kontrollert separat; ingen påstand om behandlingseffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21889,7 +23408,16 @@
       "alternative": "Angi frist, margin og årsak til tidspunktet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lit",
+          "url": "https://naob.no/ordbok/lit_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Registrert fast vending for å rekke noe akkurat tidsnok. Daterte ordboksbelegg fra Arbeiderbladet (1932) og Anne B. Ragde, Berlinerpoplene (2004), samt lita-varianten hos Ingvar Ambjørnsen (1990). Originalutgavene ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21942,7 +23470,16 @@
         "slå rot"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – rot",
+          "url": "https://naob.no/ordbok/rot_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordboka skiller botanisk rotfeste fra overført etablering av tanker og tilhørighet. Eksakt infinitivsform i Dag Solstad, T. Singer (1999), s. 87; originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22385,7 +23922,16 @@
       "alternative": "Undersøk utviklingen over tid og mulige alternative forklaringer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Oslo – IDE2038, Kvinner i idéhistorien",
+          "url": "https://www.uio.no/studier/emner/hf/ifikk/IDE2038/index.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i emnepresentasjon om økende interesse for kvinnelige tenkeres bidrag til idéhistorien. Dokumenterer institusjonell bruk av en vendepunktsmetafor, ikke uavhengig måling av forskningsutviklingen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22483,7 +24029,16 @@
         "være kommet opp i årene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – tilårskommen",
+          "url": "https://naob.no/ordbok/til%C3%A5rskommen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Hoveduttrykkets verbalfrase i ordbokas betydningsforklaring av tilårskommen. Litteratursitatene dokumenterer det beslektede adjektivet, ikke første forekomst av hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22499,7 +24054,24 @@
         "ha sine beste år bak seg"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "VG – Amalie Iuel deler planene om fremtiden",
+          "url": "https://www.vg.no/sport/i/bOjnkB/amalie-iuel-deler-planene-om-fremtiden",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt infinitivform i intervju om aldersforventninger i idretten, som utøveren selv utfordrer."
+        },
+        {
+          "title": "Trollheimsporten – God prestasjoner i rikstotoløp på Varig Orkla Arena",
+          "url": "https://www.trollheimsporten.no/rindalsnytt-surnadalsnytt-trav/god-prestasjoner-i-rikstotolop-pa-varig-orkla-arena/271702",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt infinitivform i omtale av en eldre travhest som fremdeles presterer godt. Bruksbelegg, ikke dokumentasjon på en allmenn aldersgrense."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22515,7 +24087,24 @@
         "være i sin beste alder"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – alder",
+          "url": "https://naob.no/ordbok/alderen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Verbalfrasen står som eksempel under betydningen livsperiode. Ordboka fastsetter ikke hvilken alder som faktisk er den beste."
+        },
+        {
+          "title": "Det Norske Akademis ordbok – sin",
+          "url": "https://naob.no/ordbok/sin_2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet frase i et sitat fra Sfinx, Sjales og andre (1916), s. 44. Sitatet er kontrollert i ordboka, ikke originalutgaven."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22584,7 +24173,16 @@
         "få et nytt liv"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagbladet – Jeg takker norsk helsevesen for at jeg har fått et nytt liv som 50-åring",
+          "url": "https://www.dagbladet.no/magasinet/jeg-takker-norsk-helsevesen-for-at-jeg-har-fatt-et-nytt-liv-som-50-aring/62767136",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd form i overskrift og intervju om opplevd bedring etter behandling. Personlig erfaring, ikke generell dokumentasjon av behandlingseffekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22625,7 +24223,16 @@
         "falle i glemsel"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – Det kommunistiske manifest",
+          "url": "https://snl.no/Det_kommunistiske_manifest",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett verbfrase i leksikonets historiske fremstilling av manifestets begrensede innflytelse i 1850-årene og senere betydning. Dokumenterer moderne norsk fagprosa, ikke bruk av uttrykket i 1850-årene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22641,7 +24248,24 @@
         "brenne seg fast i minnet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bodø/Glimt – Vil reise kjerringa mot HamKam",
+          "url": "https://www.glimt.no/nyheter/vil-reise-kjerringa-mot-hamkam",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett verbfrase i retrospektiv klubbartikkel om et minneverdig oppgjør i 2007. Belegger positivt ladet minnemetafor, ikke en måling av supporternes hukommelse."
+        },
+        {
+          "title": "Redningsselskapet – Hjerteskjærende i Middelhavet",
+          "url": "https://rs.no/redningshistorier/hjerteskjaerende-i-middelhavet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra skipsfører om et sterkt inntrykk etter en redningsaksjon. Belegger følelsesladet minnemetafor, ikke en klinisk vurdering."
+        }
+      ],
       "status": "utkast"
     },
     {
