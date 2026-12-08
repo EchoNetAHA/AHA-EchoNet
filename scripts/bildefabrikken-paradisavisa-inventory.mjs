@@ -23,7 +23,7 @@ export function importParadisavisaInventory(articles,notices,{revision,externalH
       action:a.status==='arkivert'?'preserve-archive':a.bilde?'verify-existing':'review-new'});
   }
   for(const n of notices.queue){
-    check(ID.test(n.id??'')&&typeof n.title==='string'&&n.title.trim()&&NOTICE.test(n.imagePath??'')&&['pending','github-ready'].includes(n.status)&&['notiser.json','sport-notiser.json'].includes(n.file),'Invalid notice row');
+    check(ID.test(n.id??'')&&typeof n.title==='string'&&n.title.trim()&&NOTICE.test(n.imagePath??'')&&['pending','github-ready'].includes(n.status)&&(['notiser.json','sport-notiser.json'].includes(n.file)||/^arkiv\/notiser-\d{4}-\d{2}\.json$/.test(n.file??'')),'Invalid notice row');
     check(n.imagePath==='bilder/notiser/'+n.id+'.webp','Notice image identity mismatch');
     if(n.status==='github-ready')check(Number.isSafeInteger(n.localImage?.bytes)&&n.localImage.bytes>0&&/^[a-f0-9]{64}$/.test(n.localImage.sha256??'')&&SHA.test(n.localImage.gitSha1??''),'Missing ready-image evidence');
     add({project:'paradisavisa',id:n.id,name:n.title,kind:'notice',source:n.file,imagePath:n.imagePath,status:n.status,action:n.status==='github-ready'?'recover-or-verify':'review-new'});
