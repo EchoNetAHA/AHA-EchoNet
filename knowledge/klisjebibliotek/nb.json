@@ -4930,12 +4930,21 @@
       "category": "arbeidsliv",
       "assessment": "kontekstavhengig",
       "meaning": "Innsats fremheves som forsvar for et utfall.",
-      "critical_analysis": "God innsats kan ha verdi uten at den dokumenterer forsvarlig metode eller opphever ansvar.",
+      "critical_analysis": "Utsagnet kan være en oppriktig beskrivelse av begrensede ressurser og vanskelige valg. Men det kan også avslutte undersøkelsen av om andre handlinger var mulige, og om noen ble skadelidende. Skill mellom gode intensjoner, tilgjengelige alternativer og faktisk ansvar.",
       "cultural_hypothesis": "Vi vurderer handlinger gjennom intensjon og innsats.",
       "alternative": "Beskriv hva som ble gjort, med hvilke begrensninger og læringspunkter.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "En lovsang til trassen – litterær analyse av Laila Stiens Fuglan veit (Orkana), s. 63",
+          "url": "https://www.orkana.no/wp-content/uploads/2024/01/oa_en-lovsang-til-trassen_140x210_0510.pdf#page=63",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt replikk fra Laila Stiens novelle Den lille franske (1984), s. 75. Analysen knytter replikken til fortellerens og tilhørerens unnlatelsessynd. Trykt side 63 kontrollert både i tekst og sidebilde. Sekundært litteraturbelegg; originalnovellen ikke kontrollert. Ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6728,8 +6737,8 @@
           "url": "https://jaktogfiske.njff.no/nyheter-rype/ma-se-det-store-bildet/274477",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett uttrykk i overskrift om press på utmarksarealer og reindrift. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskrift 22. januar 2026. Åpnet artikkel og kontrollert brødtekst om reingjerder, press på utmarksarealer og flere ansvarlige aktører. Dokumenterer språkbruk og intervjuobjektets vurdering, ikke historisk opphav."
         }
       ],
       "status": "utkast"
@@ -6944,8 +6953,8 @@
           "url": "https://nailster.no/pages/about",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i bedriftens egen omtale av ambisjoner og utvikling. Kontrollert i tilgjengelig indeksert kildetekst; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i avsnittet Skapt med ambisjoner på bedriftens åpne presentasjonsside. Kontrollert relevant tekst om bedriftens uttalte mål; egen markedsføring, ikke dokumentert effekt eller opphav."
         }
       ],
       "status": "utkast"
@@ -7881,16 +7890,16 @@
           "url": "https://www.aftenposten.no/sport/fotball/i/l369xL/martin-andresen-snakker-ut-i-sjeldent-intervju-er-klar-for-ol-i-bridge",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert overskrift om intervju. Fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i redaksjonell overskrift 3. februar 2024. Åpnet artikkel og kontrollert overskrift, dato og ingress. Brødteksten er delvis abonnementsbeskyttet; ikke et dokumentert sitat fra intervjuobjektet."
         },
         {
           "title": "Aftenposten – Eva Sannum: Jeg vil ikke at noen skal tro at jeg snakker ut om min fortid med pressen og prinsen",
           "url": "https://www.aftenposten.no/amagasinet/i/R9Kxkd/eva-sannum-jeg-vil-ikke-at-noen-skal-tro-at-jeg-snakker-ut-om-min-fortid-med-pressen-og-prinsen",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Indeksert ordrett sitat der intervjuobjektet tar avstand fra merkelappen. Fulltekstetterkontroll gjenstår."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i overskriften og i Eva Sannums uttalelse i åpent synlig brødtekst 19. mars 2021, der hun tar avstand fra merkelappen. Resten av artikkelen er abonnementsbeskyttet; den relevante passasjen er kontrollert."
         }
       ],
       "status": "utkast"
@@ -8483,8 +8492,8 @@
           "url": "https://www.at.no/anlegg/ny-sement-kan-halvere-klimautslipp/1090361",
           "supports": "usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordrett i indeksert gjengivelse av en utbyggingsdirektørs vurdering av sementteknologi. Indeksert bruksbelegg; fulltekstetterkontroll gjenstår. Ikke opphavsbelegg."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i journalistens gjengivelse av utbyggingsdirektørens vurdering under Stor betydning framover, 12. juni 2025. Åpnet artikkel og kontrollert avsnitt. Dokumenterer forventninger til sementteknologi under utprøving, ikke påvist framtidig effekt."
         }
       ],
       "status": "utkast"
@@ -9369,11 +9378,11 @@
       "sources": [
         {
           "title": "Det Norske Akademis ordbok – skru",
-          "url": "https://naob.no/ordbok/skru_1",
+          "url": "https://naob.no/ordbok/skru_2",
           "supports": "meaning, usage",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Ordboka registrerer grunnformen skru klokken tilbake med overført betydning om å reversere utvikling. Hoveduttrykkets nektende setning er ikke ordrett belagt her. Kontrollert mot tilgjengelig indeksert kildetekst, ikke fulltekst. Ikke belegg for første norske bruk."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Rettet lenke fra substantiv til verb. Åpnet NAOB og kontrollert uttrykket skru tilbake: klokken tilbake som bokstavelig eksempel, og overført betydning om å reversere utvikling med belegg fra Nationen 1931 og Johan Borgen, Jenny og påfuglen (1949). Den nektende hovedsetningen er ikke ordrett belagt; originalutgaver ikke kontrollert."
         }
       ],
       "status": "utkast"
@@ -9472,12 +9481,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "Høy alder forbindes med innsikt.",
-      "critical_analysis": "Alder kan gi erfaring, men garanterer ikke god dømmekraft.",
+      "critical_analysis": "Alder kan gi omfattende erfaring, men erfaring gir ikke automatisk god dømmekraft. Klokskap avhenger også av refleksjon, åpenhet for ny kunnskap og evne til å bruke erfaring i nye sammenhenger. Uttrykket kan anerkjenne eldre menneskers kompetanse, men bør ikke gjøre alder til et bevis på innsikt.",
       "cultural_hypothesis": "Uttrykket kan uttrykke respekt for erfaring.",
       "alternative": "Vurder hvilken erfaring og refleksjon som underbygger vurderingen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Olga Herbjørnsen – Espedalen, i Biter fra livets puslespill (HiO-rapport 2011 nr. 16), s. 45",
+          "url": "https://skriftserien.oslomet.no/skriftserien/article/download/66/65#page=45",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i innledningen til essayet, der forfatteren undersøker klokskap og hverdagskunnskap. Trykt side 45 kontrollert både i tekst og sidebilde; rapportens tittel og utgivelsesår kontrollert. Ikke historisk første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10007,8 +10025,8 @@
           "url": "https://snl.no/Pandora",
           "supports": "historical_context",
           "verification": "verified",
-          "checked_at": "2026-12-07",
-          "evidence_note": "Indeksert leksikontekst forklarer uttrykkets bakgrunn i gresk mytologi og at den opprinnelige beholderen var en krukke, senere fremstilt som eske. Kontrollert mot tilgjengelig indeksert tekst; fulltekstetterkontroll gjenstår."
+          "checked_at": "2026-12-08",
+          "evidence_note": "Åpnet SNLs artikkel Pandora og kontrollert mytologisk bakgrunn: beholderen er en krukke i myten, senere fremstilt som eske. Kilden forklarer metaforens bakgrunn, ikke første norske forekomst."
         }
       ],
       "status": "utkast"
