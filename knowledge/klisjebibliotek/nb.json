@@ -4723,12 +4723,21 @@
       "category": "munnhell",
       "assessment": "kontekstavhengig",
       "meaning": "En konflikt eller hendelse bør ikke gis større oppmerksomhet.",
-      "critical_analysis": "Kan dempe en ubetydelig konflikt, men også hindre at et reelt problem undersøkes.",
+      "critical_analysis": "Uttrykket kan være en rimelig oppfordring til proporsjonalitet, men kan også legge press på den som vil melde fra. Skill mellom å dempe en konflikt og å hindre dokumentasjon, klage eller undersøkelse av en mulig skade.",
       "cultural_hypothesis": "Vi søker sosial ro og lav konflikt.",
       "alternative": "Vurder om problemet krever avklaring eller tiltak.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten/Bergens Tidende – Han ble utsatt for et Vipps-ran i Bergen sentrum (07.06.2024)",
+          "url": "https://www.aftenposten.no/norge/i/Vz1Gp3/han-ble-utsatt-for-et-vipps-ran-i-bergen-sentrum-de-sa-ikke-lag-en-sak-ut-av-dette",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet ordlyd med dette i stedet for det i synlig overskrift, der utsagnet gjengis som rapportert tale. Publiseringsdato og innledning kontrollert; abonnementsbeskyttet brødtekst ikke kontrollert. Dokumenterer medienes gjengivelse av språkbruk, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7566,12 +7575,29 @@
       "category": "arbeidsliv",
       "assessment": "upresist",
       "meaning": "Flere hensyn er vurdert under ett.",
-      "critical_analysis": "Uten hensyn, vekting og grunnlag er konklusjonen vanskelig å etterprøve.",
+      "critical_analysis": "En helhetsvurdering kan være nødvendig når flere legitime hensyn konkurrerer. Problemet oppstår når selve formuleringen erstatter forklaringen: Hvilke opplysninger ble vurdert, hvordan ble de vektet, og hvem traff beslutningen? Passiv og upersonlig ordlyd kan gjøre beslutningseieren mindre synlig.",
       "cultural_hypothesis": "Vi bruker formell helhet til å uttrykke beslutningsautoritet.",
       "alternative": "Vis vurderte hensyn, grunnlag og hvorfor konklusjonen følger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "DFØ – Veileder til utredningsinstruksen, spørsmål 5",
+          "url": "https://www.dfo.no/node/93776/print",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering i lenketittelen om samlet vurdering og anbefaling. Veilederens omkringliggende tekst understreker synliggjøring av grunnlag, avveininger og forutsetninger. Ikke ordrett hoveduttrykk eller belegg for at helhetsvurderinger i seg selv er problematiske."
+        },
+        {
+          "title": "Sivilombudet – Vurdering av personlig egnethet ved ansettelse i offentlig stilling",
+          "url": "https://www.sivilombudet.no/uttalelser/vurdering-av-personlig-egnethet-ved-ansettelse-i-offentlig-stilling/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Beslektet formulering etter en samlet vurdering i avsnitt 3 om kvalifikasjonsprinsippet. Avsnittet beskriver også krav til saklig begrunnelse og forsvarlig saksbehandling i denne konteksten. Ikke ordrett hoveduttrykk eller generell påstand om innsynsrett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10546,12 +10572,29 @@
       "category": "argumentasjon",
       "assessment": "kontekstavhengig",
       "meaning": "To fenomener framstilles som ulike uttrykk for samme forhold.",
-      "critical_analysis": "Likhet eller sammenheng viser ikke nødvendigvis identitet.",
+      "critical_analysis": "Metaforen kan tydeliggjøre sammenhenger mellom forhold som ofte diskuteres hver for seg. Men sammenheng er ikke det samme som identitet: ulike interesser, kostnader og konsekvenser kan bli usynlige dersom de omtales som én sak. Undersøk hva som faktisk knytter forholdene sammen.",
       "cultural_hypothesis": "Vi søker enhet bak forskjeller.",
       "alternative": "Vis hvilke egenskaper fenomenene deler og hvor de skiller seg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – side",
+          "url": "https://naob.no/ordbok/side",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk registrert som eksempel under betydningen om fremtredelsesmåte, standpunkt og synsvinkel. Beslektede litterære formuleringer finnes i sitatdelen; originalutgavene ikke kontrollert. Ikke opphavsbelegg."
+        },
+        {
+          "title": "Fafo – Inger Marie Hagen, Kompetanse og omstilling (2019:19)",
+          "url": "https://www.fafo.no/en/publications/fafo-notes/kompetanse-og-omstilling-to-sider-av-samme-sak-eller-en-umulig-kombinasjon",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk i tittelen på diskusjonsnotat publisert 13.08.2019. Spørsmålsformen undersøker om målene lar seg kombinere; ikke en påstand om at de nødvendigvis er identiske. Publikasjonens nettside kontrollert, ikke rapportens PDF."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15288,12 +15331,29 @@
       "category": "munnhell",
       "assessment": "metaforisk",
       "meaning": "En leder eller aktør påtar seg endelig ansvar.",
-      "critical_analysis": "Formelt ansvar utelukker ikke undersøkelse av andre aktørers bidrag.",
+      "critical_analysis": "Uttrykket kan være en forpliktelse til å ta ansvar, i motsetning til å skyve det videre. Men erklært toppansvar er ikke nok uten faktisk myndighet, etterprøvbare beslutninger og vilje til å rette feil. Det utelukker heller ikke at flere personer eller institusjoner har ulike former for ansvar.",
       "cultural_hypothesis": "Vi knytter ledelse til tydelig ansvarslinje.",
       "alternative": "Angi beslutningsansvar og hvordan saken følges opp.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Harry S. Truman Presidential Library – The Buck Stops Here Desk sign",
+          "url": "https://www.trumanlibrary.gov/education/trivia/buck-stops-here-sign",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Engelsk parallell, ikke norsk bruksbelegg. Biblioteket dokumenterer at skiltet ble sendt Truman 02.10.1945 og omtaler uttrykkets forbindelse til pass the buck. Første norske forekomst er ikke fastslått."
+        },
+        {
+          "title": "Keith Williams – Buck Stops Here (LinkedIn, 26.08.2021, norsk oversettelsesvisning)",
+          "url": "https://no.linkedin.com/pulse/buck-stops-here-keith-williams?tl=no",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett norsk formulering i plattformens oversettelsesvisning, som har lenke til originaltekst. Dokumenterer en tilgjengelig oversettelse og kritisk omtale av lederspråk, ikke uavhengig norsk originalbruk eller norsk opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18597,14 +18657,23 @@
       "category": "metafor",
       "assessment": "metaforisk",
       "meaning": "Tydeliggjøre motsetninger mellom politiske aktører.",
-      "critical_analysis": "Konfliktlinjer kan forenkle et mangfold av standpunkter og skjule felles interesser.",
+      "critical_analysis": "Krigsmetaforen fremstiller uenighet som motstående leirer. Det kan tydeliggjøre en reell interessekonflikt, men også gjøre kompromisser og overlappende interesser vanskeligere å se. Skill mellom faktiske motsetninger og en todeling som skapes av språket.",
       "cultural_hypothesis": "Vi beskriver politisk uenighet som kamp.",
       "alternative": "Kartlegg konkret enighet, uenighet og ulike grader av standpunkt.",
       "variants": [
         "trekke opp frontlinjene"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Naturpress – Hvis ikke oss, hvem da? (15.02.2019)",
+          "url": "https://www.naturpress.no/2019/02/15/hvis-ikke-oss-hvem-da-ungdom-tyr-til-klimastreik-fordi-de-mangler-noen-som-representerer-dem/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykkskjerne i journalistens norske fremstilling av klimastreiken. Ikke et direkte sitat fra personen som omtales; dokumenterer publisert norsk journalistisk språkbruk, ikke uttrykkets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
