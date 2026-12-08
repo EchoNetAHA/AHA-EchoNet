@@ -7771,7 +7771,24 @@
       "alternative": "Angi omfang, støtte, faktisk bruk og målte virkninger.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "SiO – Suksess med flergangsbokser",
+          "url": "https://www.mynewsdesk.com/no/sio/pressreleases/suksess-med-flergangsbokser-sio-reduserer-engangsemballasje-og-utvider-ordningen-3440521",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Pressemelding bruker utvidet form ruller vi ut en forbedret løsning og bestemt form rulle ut løsningen om innføring ved elleve spisesteder. Ikke uavhengig effektbelegg."
+        },
+        {
+          "title": "Bokmålsordboka – rulle",
+          "url": "https://ordbokene.no/nno/bm/49058",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Fast uttrykk rulle ut har betydningen innføre i et større område, med bredbånd som eksempel. Dokumenterer verbforbindelsen, ikke hele hoveduttrykket."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11885,7 +11902,24 @@
         "gå tom for krutt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Finansavisen – Største GameStop-short på ett år",
+          "url": "https://www.finansavisen.no/nyheter/teknologi/2022/06/07/7878165/storste-gamestop-short-pa-ett-ar-de-tror-smasparerne-har-gatt-tom-for-krutt",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 07.06.2022 bruker bøyd form i overskrift og i sitat om småinvestorers avtagende ressurser. Dokumenterer metaforisk bruk, ikke korrektheten i markedsprognosen."
+        },
+        {
+          "title": "NAOB – krutt",
+          "url": "https://naob.no/ordbok/krutt_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Betydning 2 dokumenterer overført energi, kraft og styrke; beslektede kruttuttrykk, ikke eksakt hoveduttrykk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16565,7 +16599,24 @@
         "sette seg i en annens sko"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "UiB – Nye verksteder for NG5",
+          "url": "https://www.uib.no/tjenesteutvikling/158141/nye-verksteder-ng5",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Eksakt uttrykk i uttalelse fra underdirektør i HR om å forstå en fiktiv stipendiatbrukers behov; også bøyd form i mellomtittel."
+        },
+        {
+          "title": "Den norske kirke – I andres sko",
+          "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/trefoldighetskirken/fredogforsoning/Prekener/Prekener-holdt-i-oslo-domkirke/eldre/0922.09-preken",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Preken 06.12.2015 bruker beslektede former være og gå i andres sko om empati og handling; ikke eksakt hovedform eller opphavsbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19149,7 +19200,24 @@
       "alternative": "Definer risikoen og vurder forholdsmessige tiltak og andre hensyn.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen – Informasjonshefte om barnefordelingssaker ved påstander om vold",
+          "url": "https://www.regjeringen.no/globalassets/upload/bld/veiledning-og-brosjyrer/2008/info_barnefordsaker_paastand_om_vold.pdf#page=39",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 38, punkt 5.5.5 bruker eksakt uttrykk i overskrift om barnets trygghet ved samvær. PDF-sidebildet kontrollert. Konkret faglig prioritering, ikke nødvendigvis tom retorikk; ikke verifisert som gjeldende juridisk veiledning."
+        },
+        {
+          "title": "Regjeringen – Forventer tiltak etter Meta-forliket i USA",
+          "url": "https://www.regjeringen.no/no/aktuelt/forventer-tiltak-etter-meta-forliket-i-usa/id3172483/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Nyhet 12.09.2026 bruker beslektet utvidet formulering om barns trygghet i statsministerens uttalelse. Dokumenterer politisk språkbruk, ikke gjennomføring."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19533,7 +19601,16 @@
       "alternative": "Beskriv hva som skal besluttes, risikoen og begrunnelsen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Møte 15. mai 2012",
+          "url": "https://www.stortinget.no/globalassets/pdf/referater/stortinget/2011-2012/s120515-ny.pdf#page=43",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Trykt side 3401, Line Henriette Hjemdals innlegg om CO₂-håndtering på Svalbard bruker eksakt uttrykk i oppramsing. PDF-sidebildet kontrollert. Dokumenterer parlamentarisk argumentasjon, ikke tiltakets effekt."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19729,7 +19806,24 @@
         "grave skyttergraver"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stavanger Aftenblad – Fantastisk for Magnhild, katastrofe for Rogaland",
+          "url": "https://www.aftenbladet.no/lokalt/i/w4g7G/fantastisk-for-magnhild-katastrofe-for-rogaland",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ingress 06.09.2012 bruker eksakt uttrykk overført om motsetninger i Finnøys samferdselsdebatt."
+        },
+        {
+          "title": "NAOB – skyttergrav",
+          "url": "https://naob.no/ordbok/skyttergrav",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Oppslaget skiller militær betydning fra overført stillingskrig om standpunkter og rettigheter. Beslektet uttrykk gå i skyttergravene belagt hos Christian Borch (2009), ikke kontrollert i original."
+        }
+      ],
       "status": "utkast"
     },
     {
