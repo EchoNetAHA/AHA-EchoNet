@@ -4,6 +4,23 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { buildBatchPlan } from './bildefabrikken-plan.mjs';
 
+// All money is integer USD microdollars. Quotes are trusted server-side inputs,
+// not user-provided provider prices. No live prices are bundled.
+function positiveAmount(value, name) {
+  if (!Number.isSafeInteger(value) || value <= 0) throw new Error('Invalid ' + name);
+  return value;
+}
+function validateBudget(budget, requests) {
+  if (budget == null) return null;
+  const { limitMicros, quoteId, approvedBy, expiresAt, perImageMicros, currency } = budget;
+  positiveAmount(limitMicros, 'budget limit');
+  positiveAmount(perImageMicros, 'image upper bound');
+  if (currency !== 'USD' || typeof quoteId !== 'string' || !quoteId.trim() ||
+      typeof approvedBy !== 'string' || !approvedBy.trim() ||
+      !Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) throw new Error('Invalid budget authorization');
+  if (requests.length && perImageMicros > limitMicros) throw new Error('Budget below one image');
+  return { limitMicros, quoteId, approvedBy, expiresAt, perImageMicros, currency, reservedMicros: 0 };
+}
 export async function openImageQueue(directory) {
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const lockPath = join(directory, 'queue.lock');
@@ -50,29 +67,48 @@ export async function openImageQueue(directory) {
     return job;
   };
   return {
-    enqueue(manifest, { maxDurationMs = 7200000 } = {}) {
+    enqueue(manifest, { maxDurationMs = 7200000, budget = null } = {}) {
       if (!Number.isSafeInteger(maxDurationMs) || maxDurationMs < 1 || maxDurationMs > 86400000) throw new Error('Invalid duration');
       const plan = buildBatchPlan(manifest);
+      const authorization = validateBudget(budget, plan.requests);
       return transact(s => {
         const reserved = new Set(s.jobs.flatMap(j => j.tasks.filter(t => t.status !== 'cancelled').map(t => t.request.custom_id)));
         const tasks = plan.requests.filter(r => !reserved.has(r.custom_id)).map(request => ({ id: randomUUID(), request, status: 'queued' }));
-        const job = { id: randomUUID(), createdAt: Date.now(), maxDurationMs, startedAt: null, stopped: false, tasks, skippedReserved: plan.count - tasks.length };
+        const job = { id: randomUUID(), createdAt: Date.now(), maxDurationMs, startedAt: null, stopped: false, stopReason: null, budget: authorization, tasks, skippedReserved: plan.count - tasks.length };
         s.jobs.push(job);
         return job;
       });
     },
-    claim(jobId) {
+    claim(jobId, { paid = false } = {}) {
       return transact(s => {
         const job = find(s, jobId);
         if (job.stopped || s.jobs.some(j => j.tasks.some(t => t.status === 'running'))) return null;
+        // Budgeted work cannot go through the simulation path.
+        if (paid !== Boolean(job.budget)) throw new Error('Claim mode does not match job authorization');
         const task = job.tasks.find(t => t.status === 'queued');
         if (!task) return null;
         const now = Date.now();
         if (job.startedAt === null) job.startedAt = now;
         if (now - job.startedAt >= job.maxDurationMs) {
           job.stopped = true;
+          job.stopReason = 'time-limit';
           for (const t of job.tasks) if (t.status === 'queued') t.status = 'cancelled';
           return null;
+        }
+        if (paid) {
+          const b = job.budget;
+          const reason = now >= b.expiresAt ? 'quote-expired' :
+            b.perImageMicros > b.limitMicros - b.reservedMicros ? 'budget-limit' : null;
+          if (reason) {
+            job.stopped = true;
+            job.stopReason = reason;
+            for (const t of job.tasks) if (t.status === 'queued') t.status = 'cancelled';
+            return null;
+          }
+          // Persist the full upper bound before returning work to the caller.
+          // Never refund on timeout, failure, or uncertain provider status.
+          b.reservedMicros += b.perImageMicros;
+          task.reservedMicros = b.perImageMicros;
         }
         task.status = 'running';
         task.claimedAt = now;
@@ -94,6 +130,7 @@ export async function openImageQueue(directory) {
       return transact(s => {
         const job = find(s, jobId);
         job.stopped = true;
+        job.stopReason ??= 'manual-stop';
         for (const t of job.tasks) if (t.status === 'queued') t.status = 'cancelled';
         return job;
       });
