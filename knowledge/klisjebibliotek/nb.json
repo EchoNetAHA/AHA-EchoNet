@@ -12692,7 +12692,16 @@
         "sparke ballen videre"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Skriftlig spørsmål fra Odd Einar Dørum til kulturministeren",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=11345",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Begrunnelse i skriftlig spørsmål fra desember 2000 bruker uttrykket overført om å overlate videre arbeid til frivillige organisasjoner. Dokumenterer politisk språkbruk, ikke nødvendigvis ansvarsfraskrivelse."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16149,7 +16158,24 @@
         "skyve skylden over på andre"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – skyte",
+          "url": "https://naob.no/ordbok/skutt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Under skyte skylden på oppgir ordboka skyve eller velte skylden over på som betydningsekvivalent. Dokumenterer verbforbindelsen, ikke hele hoveduttrykket eller opphavet."
+        },
+        {
+          "title": "Vakttårnet – Hvem har skylden?",
+          "url": "https://www.jw.org/no/bibliotek/blader/w19950201/Hvem-har-skylden/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel fra 1995 bruker utvidet form med for våre tabber mellom skylden og over på andre. Religiøs veiledning, kun språklig bruksbelegg; teologiske påstander ikke vurdert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -16321,7 +16347,16 @@
       "alternative": "Vurder behov for ansvarserkjennelse, endring og eventuell oppreisning.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 / Stavanger Aftenblad – Kielland-overlevende kan få statlig kompensasjon",
+          "url": "https://e24.no/energi-og-klima/i/lE9Bkk/kielland-overlevende-kan-faa-statlig-kompensasjon?referer=https://www.aftenbladet.no",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 17.03.2021 gjengir uttrykket ordrett i uttalelse fra Frode Alfheim om behov for dialog og oppfølging av Kielland-nettverket. Konkret krav om handling, ikke nødvendigvis tom retorikk."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17817,7 +17852,16 @@
         "være skarp som en kniv"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – knivskarp",
+          "url": "https://naob.no/ordbok/knivskarp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Betydning 1 forklarer adjektivet med sammenligning med en velslipt kniv; betydning 2.3 dokumenterer overført bruk om intelligens med eksempel fra Hans Fredrik Dahl (1991). Beslektet sammensetning og ordboksforklaring, ikke eksakt hoveduttrykk. Originalutgaven ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19273,7 +19317,16 @@
         "være på toppen av næringskjeden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "E24 – Flest økonomer til topps",
+          "url": "https://e24.no/karriere-og-ledelse/i/OpgqGA/flest-oekonomer-til-topps",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Artikkel 01.05.2010 bruker uttrykkets kjerne i overført betydning om økonomers dominerende stilling i norsk næringsliv. Den omtalte BI-undersøkelsen ikke kontrollert separat; belegget gjelder språkbruk."
+        }
+      ],
       "status": "utkast"
     },
     {
