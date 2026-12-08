@@ -163,3 +163,53 @@ test("context highlights the exact article quote and exposes the sampling caveat
   await expect(context).toBeHidden();
   await expect(page.locator("#kw-article-context-hint")).toContainText("ordrett én gang");
 });
+
+test("room check separates correction scope and removes stale answers and citations", async ({ page }) => {
+  await page.goto("/kildeverksted.html");
+  const requests = [];
+  page.on("request", req => {
+    if (new URL(req.url()).origin !== "http://127.0.0.1:4177" ||
+        !["document", "stylesheet", "script", "image", "font"].includes(req.resourceType())) requests.push(req.url());
+  });
+  const savedState = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const before = await savedState();
+  const note = "Til Møte 2026-12-08 trengs 18 sitteplasser i sal A.";
+  const capacity = "Til Møte 2026-12-08 har sal A 20 sitteplasser.";
+  const smaller = capacity.replace("20 sitteplasser", "15 sitteplasser");
+  const result = page.locator("#kw-room-result");
+  const evidence = page.locator("#kw-room-evidence");
+  const articleText = page.getByLabel("Artikkelutdrag");
+  await page.getByLabel("Notattekst").fill(note);
+  await page.getByLabel("Sitat fra notatet").fill(note);
+  await articleText.fill(capacity);
+  await page.getByLabel("Sitat fra artikkelen").fill(capacity);
+  await page.locator("#kw-room-preview summary").click();
+  const review = async () => {
+    await page.locator("#kw-room-note-review").selectOption("no_effect");
+    await page.locator("#kw-room-article-review").selectOption("no_effect");
+    await page.getByRole("button", { name: "Sjekk sitteplasser" }).click();
+  };
+  await review();
+  await expect(result).toContainText("2 sitteplasser til overs");
+  await expect(evidence.locator("blockquote")).toHaveText([note, capacity]);
+
+  const correction = "Rettelse: 8. desember 2026 har sal A bare 15 plasser.";
+  await articleText.fill(capacity + "\n\n" + correction);
+  await expect(result).toContainText("Vurder begge på nytt");
+  await expect(evidence.locator("blockquote")).toHaveCount(0);
+  await review();
+  await expect(result).toContainText(correction);
+  await expect(evidence).toBeHidden();
+
+  await articleText.fill(capacity + "\n\nRettelse: Sal B har bare 15 plasser.");
+  await review();
+  await expect(result).toContainText("2 sitteplasser til overs");
+
+  await articleText.fill(smaller);
+  await page.getByLabel("Sitat fra artikkelen").fill(smaller);
+  await review();
+  await expect(result).toContainText("Det mangler 3 sitteplasser");
+  await expect(evidence.locator("blockquote")).toHaveText([note, smaller]);
+  expect(await savedState()).toBe(before);
+  expect(requests).toEqual([]);
+});
