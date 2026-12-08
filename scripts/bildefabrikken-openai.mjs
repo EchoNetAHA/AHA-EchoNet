@@ -1,7 +1,7 @@
 // Server-only OpenAI image adapter. Activation must be performed by a trusted
 // server after authenticating the operator and binding a verified cost quote.
 import { createOriginalArchive, checkPng, MAX_IMAGE_BYTES as MAX_BYTES } from './bildefabrikken-archive.mjs';
-import { supportsSize } from './bildefabrikken-formats.mjs';
+import { supportsSize, validateProjectFormat } from './bildefabrikken-formats.mjs';
 const ENDPOINT = 'https://api.openai.com/v1/images/generations';
 const MODELS = new Set(['gpt-image-2.5-flare','gpt-image-2.5-sunburst']);
 const ID = /^[a-z0-9][a-z0-9_-]{0,95}$/;
@@ -15,6 +15,7 @@ function validateRequest(request) {
     throw new Error('Unsupported image request');
   const [project,id,...extra] = String(request.custom_id).split(':');
   if (!ID.test(project) || !ID.test(id) || extra.length) throw new Error('Invalid asset ID');
+  validateProjectFormat(project,'openai',b.size,b.background);
   // Rebuild the body; never forward arbitrary caller-supplied fields.
   const { model, n, size, quality, background, output_format, prompt } = b;
   return { model,n,size,quality,background,output_format,prompt };
