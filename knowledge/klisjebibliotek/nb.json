@@ -20113,7 +20113,24 @@
         "ta det digitale spranget"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Digi.no – Alle Bærum-skolene skal over på Linux",
+          "url": "https://www.digi.no/artikler/alle-baerum-skolene-skal-over-pa-linux/319280",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bøyd og utvidet form i artikkel om overgang til felles Linux-baserte løsninger for skolene. Dokumenterer digitaliseringsmetafor, ikke etterfølgende resultat."
+        },
+        {
+          "title": "Stavanger Aftenblad / NTB – Dette skjer med din tv (16.08.2007)",
+          "url": "https://www.aftenbladet.no/innenriks/i/mvMGL/dette-skjer-med-din-tv",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Perfektumsform i journalistens omtale av overgang fra analogt til digitalt bakkenett. Belegger historisk bruk i norsk teknologidebatt, ikke første forekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20129,7 +20146,16 @@
         "henge med i den digitale utviklingen"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Utdanningsforskning.no – Bruk av teknologi i undervisningen kan gjøre underverker for motivasjonen til elevene (2018)",
+          "url": "https://utdanningsforskning.no/artikler/2018/bruk-av-teknologi-i-undervisningen-kan-gjore-underverker-for-motivasjonen-til-elevene/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Infinitivsfrase med anførselstegn rundt henge med i lærerens refleksjon om stadig nye digitale verktøy i skolen. Erfaringsbeskrivelse, ikke selvstendig effektstudie."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20292,7 +20318,24 @@
       "alternative": "Angi læringsmål, behov og kriterier for videreføring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "BVM – Pusher grensene for gjenbruk i veibygging",
+          "url": "https://www.bvm-vegbygging.no/post/pusher-grensene-for-gjenbruk-i-veibygging",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Petter Fossheim om at utvikling må føre til praktisk bruk og markedstilgang. Kritisk omtale av innovasjon som selvformål."
+        },
+        {
+          "title": "EMI Solutions – Visjon og verdier",
+          "url": "https://emisolutions.no/visjon-og-verdier/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i bedriftens presentasjon av egne verdier, med avstandtaken fra innovasjon som selvformål. Selvbeskrivelse, ikke uavhengig dokumentasjon på nytte."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20374,7 +20417,16 @@
       "alternative": "Oppgi indikatorer og sammenligningsgrunnlag.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Innovasjon Norge – Innovasjonstalen 2022: Verdensledende på teknologi, men sliter med å oppskalere",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/17935371/innovasjonstalen-2022-verdensledende-pa-teknologi-men-sliter-med-a-oppskalere?publisherId=89989",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse i pressemelding om utvikling og manglende skalering, med Il Tempo Gigante som illustrasjon. Ikke uavhengig bekreftelse av teknologisk rangering."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20390,7 +20442,24 @@
         "State-of-the-art"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "USN – Utviklingsorientert master, prosjektskisse",
+          "url": "https://web01.usn.no/~knielsen/kompendier/utviklingsmaster/prosjektskisse.html",
+          "supports": "usage, meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett engelsk uttrykk i norsk faglig veiledning om forskningsstatus og litteratursøk. Veiledningen presiserer at eldre forskning også kan være relevant."
+        },
+        {
+          "title": "Universitetet i Sørøst-Norge – Forskningsgruppen Autonomi",
+          "url": "https://www.usn.no/forskning/forskningsgrupper-og-senter/teknologi/autonomi/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant brukt om avansert teknologi i forskningsgruppens egen presentasjon. Ikke selvstendig sammenlignende test av teknologinivå."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20429,7 +20498,16 @@
         "Plug-and-play"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Store norske leksikon – USB (IT)",
+          "url": "https://snl.no/USB_-_IT",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Bindestreksvariant som fagterm for automatisk klargjøring av tilkoblede enheter. Konkret teknisk betydning, ikke løfte om at alle systemer fungerer uten oppsett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20443,7 +20521,24 @@
       "alternative": "Test dataflyt, feiltilstander og kompatibilitet.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Universitetet i Agder – En dør inn til NAV",
+          "url": "https://www.uia.no/forskning/prosjekter/sv/en-dor-inn-til-nav/index.html",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett uttrykk med definisjon i prosjektbeskrivelse om samordnede tjenester på tvers av organisatoriske enheter og kontaktkanaler. Forskningsmål, ikke bekreftet måloppnåelse."
+        },
+        {
+          "title": "NAV – Sosiale tjenester",
+          "url": "https://www.nav.no/no/nav-og-samfunn/kunnskap/fou-midler/pagaende-fou-prosjekter2/sosiale-tjenester",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i omtale av samme UiA-prosjekt, om manglende samordning og planlagte anbefalinger. Samme prosjekt som UiA-kilden, ikke uavhengig effektbelegg."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20457,7 +20552,16 @@
       "alternative": "Beskriv brukerhandlingen og den underliggende prosessen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Regjeringen.no – Ot.prp. nr. 108 (2000–2001), kapittel 9.4.1",
+          "url": "https://www.regjeringen.no/no/dokumenter/otprp-nr-108-2000-2001-/id166165/?ch=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i departementets historiske drøfting av risiko ved rask elektronisk formidling av oppsigelse. Belegger forenklingens mulige ulemper; ikke kontroll av gjeldende rett."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20926,7 +21030,16 @@
       "alternative": "Angi hvilken oppgave som blir enklere og hvilke avhengigheter som oppstår.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Dagens Næringsliv / Elkjøp – Det handler om å gjøre hverdagen enklere (annonsørinnhold)",
+          "url": "https://www.dn.no/staticprojects/annonsorinnhold/verdens-smarteste-land/elkjop/det-handler-om-aa-gjore-hverdagen-enklere/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-08",
+          "evidence_note": "Ordrett i gjengitt uttalelse fra Elkjøps rådgiver om planlegging av smarthus. Annonsørinnhold, ikke uavhengig dokumentasjon av tidsbesparelse eller livskvalitet."
+        }
+      ],
       "status": "utkast"
     },
     {
