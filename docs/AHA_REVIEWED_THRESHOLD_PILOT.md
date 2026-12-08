@@ -238,3 +238,21 @@ strømspørsmål, og noen kontrollerte plasseringer av forbehold og fylkesnavn.
 Ingen ekstra år eller geografiske forbehold fjernes. «Hvor mange kWh mindre
 brukte hver husholdning …?» blir fortsatt ikke besvart. Grensen var 0 svar
 med feil tall i denne prøven, ikke et bevis på at feil aldri kan forekomme.
+
+### Sitteplassbeslutning gjennom den eksisterende svarløypa
+
+Den lokale testen kaller samme svarhåndtering som AHA med format
+`aha_capacity_decision_pilot_v1`. Valget er avslått som standard og må
+aktiveres eksplisitt i den lokale testinstansen; en forespørsel kan ikke
+aktivere det. Ved gyldig notat og artikkel regnes avgjørelsen på nytt fra
+de to tekstene, med separat kildebelegg. Hvis en måling eller kapasitet
+mangler, avgrensningen ikke stemmer eller teksten er tvetydig, leveres
+kun gjennomgangsstatus. Et modellsvar brukes aldri som reserve.
+
+```sh
+node --test tests/aha-capacity-decision-endpoint.test.mjs
+```
+
+Dette er ikke en automatisk klassifisering av generelle AHA-anbefalinger.
+Vanlige innsikter, appflater, produksjonsoppsett, publisering og lagring
+er uendret. Det er ingen modell- eller nettverkskall i pilotløypa.
