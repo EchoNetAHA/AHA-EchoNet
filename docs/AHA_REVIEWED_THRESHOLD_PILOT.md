@@ -256,3 +256,24 @@ node --test tests/aha-capacity-decision-endpoint.test.mjs
 Dette er ikke en automatisk klassifisering av generelle AHA-anbefalinger.
 Vanlige innsikter, appflater, produksjonsoppsett, publisering og lagring
 er uendret. Det er ingen modell- eller nettverkskall i pilotløypa.
+
+### Test av lengre kilder med manuell gjennomgang
+
+`evaluateReviewedCapacityPair` gjenbruker sitteplassberegningen, men kan
+prøve et avgrenset, entydig avsnitt fra hver kilde etter at en person har
+lest begge fulltekstene. Gjennomgangen knyttes til hele kildeversjonen,
+ikke bare avsnittet. En ny setning utenfor sitatet gjør den gamle
+gjennomgangen ugyldig. Et avsnitt som står flere steder, et utdrag som
+klipper bort resten av avsnittet, og et markert forbehold gir ingen
+konklusjon. Tallet må fremdeles gjelde samme arrangement, rom og dato.
+
+```sh
+node --test tests/aha-reviewed-capacity-pair.test.mjs
+```
+
+I den håndmerkede testen ble åtte av åtte ufarlige kildetekster løst,
+mens ti av ti med forbehold eller uklar kontekst ble holdt tilbake.
+Dette måler hva kontrollen gjør med en menneskelig vurdering, ikke en
+automatisk oppdagelse av forbehold. Kildeverkstedets eksisterende
+sitatvisning er relevant for gjennomgangen, men er ikke koblet til
+testen. Det er ikke noe nytt HTTP-format, klientendring eller modellkall.

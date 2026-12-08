@@ -74,6 +74,7 @@ test("all existing prose cases behave the same through the guarded entry point",
 test("invalid shape, non-strings, an oversized source or supplied stale output cannot fall through",async()=>{
   for(const body of [
     {format,source_pair:{article}},pair(42,article),pair("x".repeat(2001),article),
+    {...pair(note,article),reviews:{note:{verdict:"no_effect"},article:{verdict:"no_effect"}}},
     {...pair(note,article),candidates:[{insight:"Sal A er alltid stor nok."}]},
   ]){
     const r=await request(body);

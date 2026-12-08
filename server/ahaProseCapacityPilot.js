@@ -2,6 +2,7 @@
 // Only complete supported sentences participate. Unparsed surrounding text
 // can contain a qualifier or correction and therefore sends the pair to review.
 import { deriveReviewedThresholdDecision } from "./ahaReviewedThresholdDecision.js";
+import {sourceSnapshotDigest} from "./ahaReviewedAnnualComparison.js";
 
 const slot = String.raw`([\p{L}\p{N}][\p{L}\p{N} .-]{0,64})`;
 // Match a single numeric token, then admit only a closed set of exact cardinal
@@ -108,4 +109,37 @@ export function evaluateProseCapacityPair({note,article} = {}) {
     explanation:`${eventLabel}: ${demand.room} har ${fit ? "nok" : "ikke nok"} sitteplasser for det oppgitte behovet (${demand.n} trengs, ${capacity.n} i oppgitt kapasitet).`,
     evidence:[{ source:"note", quote:demand.quote },{ source:"article", quote:capacity.quote }],
   };
+}
+
+// Local experiment: only the caller that reviewed the complete sources may
+// supply these records. A digest detects edits; it is not reviewer authority.
+// Do not expose this function to an HTTP body or pass model annotations here.
+export function evaluateReviewedCapacityPair(sources, reviews) {
+  const review=(reason,role)=>({status:"needs_review",reason,unresolved:[role]});
+  const excerpts={}, bindings={};
+  for (const role of ["note","article"]) {
+    const source=sources && Object.hasOwn(sources,role) ? sources[role] : undefined;
+    const record=reviews && Object.hasOwn(reviews,role) ? reviews[role] : undefined;
+    if (typeof source!=="string" || !source.trim() || source.length>12000 ||
+        !record || typeof record!=="object" || Array.isArray(record) ||
+        !["quote","digest","verdict"].every(key=>Object.hasOwn(record,key))) {
+      return review("missing_or_invalid_source_review",role);
+    }
+    if (sourceSnapshotDigest(source)!==record.digest) return review("stale_source_review",role);
+    if (record.verdict!=="no_effect") return review("context_not_cleared",role);
+    const quote=record.quote;
+    if (typeof quote!=="string" || !quote || quote.length>2000 || quote.trim()!==quote) {
+      return review("invalid_reviewed_excerpt",role);
+    }
+    const offset=source.indexOf(quote);
+    const paragraphs=source.split(/\r?\n[ \t]*\r?\n/u);
+    if (offset<0 || source.indexOf(quote,offset+1)!==-1 || !paragraphs.some(p=>p.trim()===quote)) {
+      return review("invalid_reviewed_excerpt",role);
+    }
+    excerpts[role]=quote;
+    bindings[role]={offset,digest:record.digest};
+  }
+  const decision=evaluateProseCapacityPair(excerpts);
+  if (decision.status!=="derived") return decision;
+  return {...decision,evidence:decision.evidence.map(row=>({...row,...bindings[row.source]}))};
 }
