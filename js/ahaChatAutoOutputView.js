@@ -876,7 +876,7 @@
         subjectMatches: payload.subjectMatches || payload.subjectLinks,
         analysisBundleV2: payload.analysisBundleV2 || null
       }, activeRun);
-      if (options.persist !== false) {
+      if (options.persist !== false && (typeof options.mayPersist !== "function" || options.mayPersist() === true)) {
         deps.saveAutoOutputs({
           activeRun: activeRun || null,
           payload,
