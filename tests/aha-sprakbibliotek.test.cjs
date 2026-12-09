@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1080);
+assert.equal(api.stats(entries).checked,1083);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,632);
+assert.equal(api.stats(entries).etymologies,634);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1080);
+assert.equal(api.stats(entries).checked,1083);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1400,3 +1400,8 @@ assert.equal(byWord("adobebygning").status,"kildekontrollert");assert.equal(byWo
 assert.equal(byWord("gesjeft(ig)").status,"kildekontrollert");assert.equal(byWord("gesjeft(ig)").sources[0].url,"https://naob.no/ordbok/geskjefter");
 assert.equal(byWord("illusjonsmaling").status,"kildekontrollert");assert.equal(byWord("illusjonsmaling").sources[0].url,"https://snl.no/Enebakk_kirke");
 assert.equal(byWord("krinein").status,"kildekontrollert");assert.equal(byWord("krinein").sources[0].url,"https://snl.no/kriterium");
+
+// V60 – poetisk grunnform, adverb og historisk dansk
+assert.equal(byWord("bevende (hjerte)").status,"kildekontrollert");assert.equal(byWord("bevende (hjerte)").sources[0].url,"https://naob.no/ordbok/bevet");
+assert.equal(byWord("så saktens").status,"kildekontrollert");assert.equal(byWord("så saktens").sources[0].url,"https://naob.no/ordbok/saktens");
+assert.equal(byWord("tvetunge").status,"kildekontrollert");assert.equal(byWord("tvetunge").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Tvetunge");
