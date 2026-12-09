@@ -40,6 +40,20 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-handoff')).toBeHidden();
   await page.locator('#bf-prepare').click();
   await expect(page.locator('#bf-prompt')).toHaveValue(/opptil 2 separate bilder/);
+  const firstId=await page.locator('#bf-receipt-id').inputValue();
+  const original={name:'fixture.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAFUlEQVR4nGM8UWHznwEJMDGgAcICAKOYAoNM89AFAAAAAElFTkSuQmCC','base64')};
+  await page.locator('#bf-receipt-file').setInputFiles(original);
+  await page.locator('#bf-receipt-add').click();
+  await expect(page.locator('#bf-receipt-status')).toContainText('registrert lokalt');
+  await expect(page.locator('#bf-received')).toHaveText('1');
+  await page.locator('#bf-prepare').click();
+  const brief=await page.locator('#bf-prompt').inputValue();
+  expect(brief).not.toContain('"id": "'+firstId+'"');
+  await page.locator('#bf-receipt-file').setInputFiles(original);
+  await page.locator('#bf-receipt-add').click();
+  await expect(page.locator('#bf-receipt-status')).toContainText('duplisert');
+  await page.reload();
+  await expect(page.locator('#bf-received')).toHaveText('1');
   await expect(page.locator('#bf-sim-start')).toBeDisabled();
   async function connect(){
    await page.locator('#bf-sim-token').fill(token);
