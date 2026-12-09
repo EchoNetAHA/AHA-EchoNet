@@ -2866,7 +2866,16 @@
       "alternative": "Oppgi hva som støtter påstanden.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Ordinær spørretime 23. november 2005, spørsmål 22",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2005-2006/051123/ordinarsporretime/22/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett innledning til en setning i statsråd Øystein Djupedals svar om tiltak for bedre læringsutbytte. Primærbelegg for politisk argumentasjon, ikke dokumentasjon av at alle faktisk deler oppfatningen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17003,7 +17012,16 @@
       "alternative": "Skill ubetinget menneskeverd fra vurdering av konkrete egenskaper.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kvinneguiden – Må være sammen med andre, innlegg 28 (13. juli 2024)",
+          "url": "https://forum.kvinneguiden.no/topic/1782601-m%C3%A5-v%C3%A6re-sammen-med-andre/page/2/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant med innskutt jo i offentlig foruminnlegg om at mennesker har ulike sterke sider. Belegger uformell språkbruk, ikke universell gyldighet eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18573,7 +18591,16 @@
         "få perspektiv på ting"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ung.no – Har valgt feil og mistrives, hva gjør jeg? (10. oktober 2025)",
+          "url": "https://www.ung.no/oss/GyrPkc4C22phunj836hYQO",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett infinitivform i helsesykepleiers svar om å få hjelp av foreldre eller en venn til å vurdere situasjonen på skolen. Belegger konkret rådgivningsbruk, ikke førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22023,7 +22050,16 @@
         "AI vet alt"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Snitt Reklamebyrå – KI-chatbots: Nettsiden som besvarer henvendelsen",
+          "url": "https://snittreklame.no/blogg/ki-chatbot-for-nettsider/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Utvidet variant med anførselstegn rundt vet alt i avsnitt om misforståelser. Kilden avviser at KI kjenner all virksomhetsinformasjon. Dokumenterer kritisk omtale av påstanden, ikke en faktisk påstand om allvitenhet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -23674,7 +23710,24 @@
       "alternative": "Undersøk virkninger uten å redusere mennesker til forbrukervalg.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Puss opp med grønn samvittighet (10. august 2007)",
+          "url": "https://www.aftenposten.no/norge/i/KpnWE/puss-opp-med-groenn-samvittighet",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Variant uten ubestemt artikkel i overskriften. Artikkelen gir råd om miljøhensyn ved oppussing. Belegger journalistisk bruk, ikke dokumentasjon av rådenes samlede miljøeffekt eller førsteforekomst."
+        },
+        {
+          "title": "Digi.no – Får jeg grønn samvittighet av å slette bilder etter ferien? (11. august 2024)",
+          "url": "https://www.digi.no/debatt/far-jeg-gronn-samvittighet-av-a-slette-bilder-etter-ferien/3528329",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Variant uten ubestemt artikkel i overskriften til André Brodtkorbs kronikk. Forfatteren problematiserer forholdet mellom opplevd samvittighet og faktisk klimaeffekt. Belegger kritisk bruk, ikke uavhengig kontroll av utslippsberegningene."
+        }
+      ],
       "status": "utkast"
     },
     {
