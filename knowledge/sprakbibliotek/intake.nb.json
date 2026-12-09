@@ -275,13 +275,6 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-09"
-        },
-        {
-          "title": "Store norske leksikon – ubrent leire",
-          "url": "https://snl.no/ubrent_leire",
-          "supports": "meaning",
-          "verification": "verified",
-          "checked_on": "2026-12-09"
         }
       ],
       "related_cliche_ids": [],
@@ -3166,18 +3159,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skjelvende hjerte; i overført bruk et hjerte preget av uro, forventning eller sterke følelser. NAOB dokumenterer ordkombinasjonen med bevende hjerte under verbet beve.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bevet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Grunnverbet beve kommer av norrønt bifa. Opplysningen gjelder grunnverbet, ikke hele ordkombinasjonen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/bevet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -38944,18 +38957,45 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Notatform med adverbet saktens, som uttrykker at noe er rimelig eller nærliggende, omtrent vel eller nok. NAOB dokumenterer grunnordet, ikke den fullstendige notatformen som selvstendig uttrykk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/saktens",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adverb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Saktens er en utvidet form av sakte, som er lånt fra middelnedertysk sacht, sachte. Dette gjelder grunnordene.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/saktens",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sakte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -41127,16 +41167,29 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk dansk substantiv for kløftet tunge, blant annet hos en slange. Dokumentert i Ordbog over det danske Sprog som sjelden form; norsk bruk og eventuell overført betydning i originalnotatet er ikke etablert.",
+      "sources": [
+        {
+          "title": "Ordbog over det danske Sprog – Tvetunge",
+          "url": "https://www.ordnet.dk/ods/ordbog/Tvetunge",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi",
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
