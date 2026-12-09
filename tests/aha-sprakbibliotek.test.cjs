@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1073);
+assert.equal(api.stats(entries).checked,1076);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,628);
+assert.equal(api.stats(entries).etymologies,630);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1073);
+assert.equal(api.stats(entries).checked,1076);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1389,3 +1389,8 @@ assert.equal(byWord("brokadevest").status,"kildekontrollert");assert.equal(byWor
 assert.equal(byWord("utrere").status,"kildekontrollert");assert.equal(byWord("utrere").sources[0].url,"https://naob.no/ordbok/outrere");
 assert.equal(byWord("hogg innpå").status,"kildekontrollert");assert.equal(byWord("hogg innpå").sources[0].url,"https://matogreiser.no/?p=7114");
 assert.ok(byWord("utrere").sources.length>=2);
+
+// V58 – ordkombinasjon og grunnform
+assert.equal(byWord("aldeles fabelaktig").status,"kildekontrollert");assert.equal(byWord("aldeles fabelaktig").sources[0].url,"https://naob.no/ordbok/aldeles");
+assert.equal(byWord("ut på ferd").status,"kildekontrollert");assert.equal(byWord("ut på ferd").sources[0].url,"https://naob.no/ordbok/ferd");
+assert.equal(byWord("å gid a meg").status,"kildekontrollert");assert.equal(byWord("å gid a meg").sources[0].url,"https://snl.no/gid");

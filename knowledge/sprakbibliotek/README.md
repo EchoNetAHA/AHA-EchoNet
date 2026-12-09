@@ -211,3 +211,6 @@ Fem kandidater dokumentert 2026-12-09: pling i bollen, lød (substantiv og to ve
 
 ## V57 – 1073 registrerte kildekontrollerte oppføringer
 Fire eksisterende kandidater kontrollert 2026-12-09: kopparret, brokadevest, utrere, hogg innpå. Bokmålsordboka, Nynorskordboka, Språkrådet, NAOB, Ordbog over det danske Sprog og direkte bruksbelegg i Mat og reiser. Utrere dokumentert som historisk dansk variant, norsk outrere; hogg innpå er redaksjonell konteksttolkning, ikke ordbokdefinisjon. Efemerer og omforlades utsatt for sikrere belegg. 1073/1170, 628 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, originalformer og ID-er bevart. Tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
+
+## V58 – 1076 registrerte kildekontrollerte oppføringer
+Tre eksisterende kandidater kontrollert 2026-12-09: aldeles fabelaktig, ut på ferd, å gid a meg. NAOB, Norsk Ordbok (treff i avansert søk), Store norske leksikon og direkte bruksbelegg hos Z Event. Skiller fri ordkombinasjon, utdrag og grunnform fra originalformen. To etymologiske opplysninger gjelder grunnord, ikke hele uttrykk. Ilddrake og klondrian fortsatt kandidater. 1076/1170, 630 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data og ID-er bevart; tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
