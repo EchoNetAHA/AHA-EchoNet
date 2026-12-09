@@ -11179,7 +11179,16 @@
       "alternative": "Beskriv mønsteret og grunnlaget for å knytte det til gruppen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Oslo Museum – Typisk dem: Gruppetenkning",
+          "url": "https://www.oslomuseum.no/skole/typisk-dem-gruppetenkning/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett uttrykk i utvidet setning om fordommer i introduksjonen til undervisningstilbudet ved Interkulturelt Museum. Brukt selvreflekterende om egen gruppe. Siden er kontrollert 09.12.2026, men tilbudets oppgitte start er mars 2027; ingen tidligere gjennomføring påstått."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11544,7 +11553,16 @@
       "alternative": "Skill eksemplet fra dokumentasjon av et generelt mønster.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ung.no – En venn som låner penger men betaler ikke tilbake, og kaller meg gjerrig (besvart 13.07.2022)",
+          "url": "https://www.ung.no/oss/EM5PGfqpdO3mZPknRVUHgs",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett innledning i anonymt spørsmål der en personlig bekjent brukes til å beskrive en konkret lånesituasjon. Dokumenterer vanlig fortellende bruk, ikke at innsenderen generaliserer eller at hendelsen er uavhengig bekreftet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -18701,7 +18719,16 @@
         "være lys i hodet"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – lys (adjektiv), betydning 7",
+          "url": "https://naob.no/ordbok/lys_3",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Beslektet etablert uttrykk et lyst hode, definert som en person som oppfatter raskt. Ordboken gir eksempel med være et lyst hode og litterære belegg fra Gabriel Støelen (1975) og Mari Osmundsen (1995). Ikke eksakt ordlyd være lys i hodet; originalutgaver ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
