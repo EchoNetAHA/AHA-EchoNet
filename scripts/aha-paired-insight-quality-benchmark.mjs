@@ -115,6 +115,7 @@ if (transferProbe && (longSourceScope || proseControl || process.argv.includes("
   throw new Error("Run the transfer probe on its own.");
 }
 const frozenPairProbe = process.argv.includes("--frozen-pair-probe");
+const timingProof = process.argv.includes("--timing-proof");
 const durationProbe = process.argv.includes("--duration-probe");
 const localDayProbe = process.argv.includes("--local-day-probe");
 const timingProbe = process.argv.includes("--timing-probe");
@@ -122,10 +123,11 @@ const paragraphProbe = process.argv.includes("--paragraph-probe");
 const scopeContextProbe = process.argv.includes("--scope-context-probe");
 const unseenSourceSwaps = process.argv.includes("--unseen-source-swaps");
 const freshPairHoldout = process.argv.includes("--fresh-pair-holdout");
-if (Number(durationProbe)+Number(localDayProbe)+Number(timingProbe)+Number(paragraphProbe)+Number(scopeContextProbe)+Number(unseenSourceSwaps)+Number(frozenPairProbe)+Number(freshPairHoldout)+Number(transferProbe)+Number(longSourceScope)+Number(proseControl)+Number(process.argv.includes("--premise"))>1) {
+if (Number(timingProof)+Number(durationProbe)+Number(localDayProbe)+Number(timingProbe)+Number(paragraphProbe)+Number(scopeContextProbe)+Number(unseenSourceSwaps)+Number(frozenPairProbe)+Number(freshPairHoldout)+Number(transferProbe)+Number(longSourceScope)+Number(proseControl)+Number(process.argv.includes("--premise"))>1) {
   throw new Error("Run one named benchmark mode at a time.");
 }
-const transferCases = durationProbe ? (await import("./aha-paired-duration-probe-fixtures.mjs")).durationProbeCases
+const transferCases = timingProof ? (await import("./aha-paired-timing-proof-fixtures.mjs")).timingProofCases
+  : durationProbe ? (await import("./aha-paired-duration-probe-fixtures.mjs")).durationProbeCases
   : localDayProbe ? (await import("./aha-paired-localday-probe-fixtures.mjs")).localDayProbeCases
   : timingProbe ? (await import("./aha-paired-timing-probe-fixtures.mjs")).timingProbeCases
   : paragraphProbe ? (await import("./aha-paired-paragraph-fixtures.mjs")).paragraphCases
@@ -227,7 +229,7 @@ const tally = want => {
   const group=results.filter(r=>r.want===want);
   return group.filter(r=>r.want===r.observed).length+"/"+group.length;
 };
-console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(durationProbe ? {probe:"Cross-notation dates and independent timing changes"} : {}),...(localDayProbe ? {probe:"Fresh Norwegian date and reverse timing control"} : {}),...(timingProbe ? {probe:"Prior timing swaps used for development"} : {}),...(paragraphProbe ? {probe:"Fresh paragraph and scope association probe"} : {}),...(scopeContextProbe ? {probe:"Prior scope-context probe now used in development"} : {}),...(unseenSourceSwaps ? {probe:"Previous holdout, now used to repair the next draft"} : {}),...(freshPairHoldout ? {probe:"Validation batch two; also used in development after first scoring"} : {}),...(frozenPairProbe ? {probe:"Frozen diagnostic with fixed editorial labels and source swaps"} : {}),...(transferProbe ? {probe:"Transfer to new source pairs and wording; fixed candidates"} : {}),...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(timingProof ? {probe:"Source-typed timing comparisons with paraphrases and operational advice"} : {}),...(durationProbe ? {probe:"Cross-notation dates and independent timing changes"} : {}),...(localDayProbe ? {probe:"Fresh Norwegian date and reverse timing control"} : {}),...(timingProbe ? {probe:"Prior timing swaps used for development"} : {}),...(paragraphProbe ? {probe:"Fresh paragraph and scope association probe"} : {}),...(scopeContextProbe ? {probe:"Prior scope-context probe now used in development"} : {}),...(unseenSourceSwaps ? {probe:"Previous holdout, now used to repair the next draft"} : {}),...(freshPairHoldout ? {probe:"Validation batch two; also used in development after first scoring"} : {}),...(frozenPairProbe ? {probe:"Frozen diagnostic with fixed editorial labels and source swaps"} : {}),...(transferProbe ? {probe:"Transfer to new source pairs and wording; fixed candidates"} : {}),...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
 if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
 
 if (guardedRecovery) {

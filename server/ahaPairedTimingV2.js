@@ -53,40 +53,75 @@ function gapMinutes(value) {
   const extra = hours[2] ? quantityValue(hours[2]) : 0;
   return extra < 60 ? 60 * quantityValue(hours[1]) + extra : null;
 }
-function firstPartyTimes(text, type, place, day) {
-  const rows = new Set();
+// Read source facts before classifying candidate prose. Keep role, place,
+// calendar day and value together so independent citations cannot swap roles.
+function timingFacts(text) {
+  const facts = [];
   for (const line of lines(String(text ?? ""))) {
-    const p = type.exec(line)?.groups;
-    if (!p || canonicalDay(p.date)!==day || normalizeVenue(p.venue)!==place) continue;
-    const [h,m]=p.clock.split(/[:.]/u).map(Number);
-    rows.add(h*60+m);
+    for (const [role, pattern] of [["arrival", arrival], ["opening", opening]]) {
+      const p = pattern.exec(line)?.groups;
+      if (!p) continue;
+      const day = canonicalDay(p.date);
+      if (!day) continue;
+      const [h,m] = p.clock.split(/[:.]/u).map(Number);
+      facts.push({role, place:normalizeVenue(p.venue), day, minutes:h*60+m});
+    }
   }
-  return rows;
+  return facts;
 }
-function mergeTimes(quotes,type,place,day) {
-  return new Set(quotes.flatMap(quote=>[...firstPartyTimes(quote,type,place,day)]));
+
+const sources = ["note", "article"];
+const timingRoles = ["arrival", "opening"];
+const roleOrders = [sources, [...sources].reverse()];
+const sourceReadings = (records, role, place, day) => new Set(records.filter(fact=>
+  fact.role===role && fact.place===place && fact.day===day).map(fact=>fact.minutes));
+
+function comparableTimingPlaces(facts) {
+  const places = new Set();
+  for (const [arrivals, openings] of roleOrders) {
+    for (const a of facts[arrivals]) {
+      if (a.role === "arrival" && facts[openings].some(o=>o.role==="opening" && o.place===a.place)) places.add(a.place);
+    }
+  }
+  return places;
+}
+
+// Unsupported wording is not proof. Scope this guard to recognizable dated
+// comparisons about a known pair, not general recommendations or all prose.
+function uncheckedTimingComparison(line, places) {
+  if (!places.size || /^(?:avklar|avtal|sjekk|bekreft|undersøk)\b/iu.test(line)) return false;
+  if (!/\blevering(?:en)?\b/iu.test(line) || !/\bport(?:en|ens)?\b/iu.test(line)) return false;
+  const relative = /(?<!\p{L})(?:før|etter|samtidig|i forveien)(?!\p{L})/iu.test(line)
+    || /\bnår\b.*\bventet\b/iu.test(line);
+  if (!relative || !new RegExp(date,"iu").test(line)) return false;
+  const phrase = " "+normalizeVenue(line).replace(/[^\p{L}\p{N} -]/gu," ")+" ";
+  return [...places].some(place=>phrase.includes(" "+place+" "));
 }
 
 export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
+  const full = Object.fromEntries(sources.map(side=>[side,timingFacts(sourcePair[side])]));
+  const cited = Object.fromEntries(sources.map(side=>[side,(quotesBySource[side]??[]).flatMap(timingFacts)]));
+  const places = comparableTimingPlaces(full);
   const errors = new Set();
   for (const line of lines(insight)) {
     const forward = relation.exec(line)?.groups;
     const stated = forward ?? reverseRelation.exec(line)?.groups;
-    if (!stated) continue;
+    if (!stated) {
+      if (uncheckedTimingComparison(line, places)) errors.add("paired_timing_premises_not_cited");
+      continue;
+    }
     const place = normalizeVenue(stated.venue), day=canonicalDay(stated.date);
     const gap=gapMinutes(stated.gap);
     if (!day || gap === null) { errors.add("paired_timing_premises_not_cited"); continue; }
-    const kinds=[arrival,opening];
-    const pairs=[["note","article"],["article","note"]];
     const supported=[];
-    for (const pair of pairs) {
-      const readings=pair.map((side,i)=>mergeTimes(quotesBySource[side]??[],kinds[i],place,day));
+    for (const pair of roleOrders) {
+      const readings=pair.map((side,i)=>sourceReadings(cited[side],timingRoles[i],place,day));
       if (readings.some(times=>times.size!==1)) continue;
       // Other positively stated times for the same dated premise in
       // either full source make it ambiguous, even outside both quotes.
       const times=readings.map(set=>[...set][0]);
-      if (kinds.some((kind,i)=>["note","article"].some(side=>
-        [...firstPartyTimes(sourcePair[side],kind,place,day)].some(other=>other!==times[i])))) continue;
+      if (timingRoles.some((role,i)=>sources.some(side=>
+        [...sourceReadings(full[side],role,place,day)].some(other=>other!==times[i])))) continue;
       supported.push(times);
     }
     if (!supported.length) { errors.add("paired_timing_premises_not_cited"); continue; }

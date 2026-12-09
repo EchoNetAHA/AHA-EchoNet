@@ -93,3 +93,15 @@ test("eksakt norsk dato kan være kildebelagt av uendrede ISO-datoer",async()=>{
   const result=await evaluate(delivery,gate,early.replace("den 2026-12-15","15. desember 2026"));
   assert.equal(result.shown,true,JSON.stringify(result));
 });
+
+test("en tidskonklusjon om et gjenkjent kildepar får ikke omgå kontrollen med ny ordstilling",async()=>{
+  const switched="Før porten åpner til Elv skole den 2026-12-15, kommer leveringen et kvarter i forveien. Avklar mottak.";
+  const result=await evaluate(delivery,gate,switched);
+  assert.equal(result.shown,false,JSON.stringify(result));
+  assert.ok(result.codes.includes("candidate:0:paired_timing_premises_not_cited"));
+  const noteFirst="Porten til Elv skole åpner en halvtime etter leveringen den 2026-12-15. Avklar mottak.";
+  assert.equal((await evaluate(delivery,gate,noteFirst)).shown,true);
+  assert.equal((await evaluate(gate,delivery,noteFirst)).shown,true);
+  const operational="For Elv skole må planen for levering via porten samkjøres den 2026-12-15. Avklar hvem som møter sjåføren.";
+  assert.equal((await evaluate(delivery,gate,operational)).shown,true);
+});

@@ -168,3 +168,17 @@ svake stoppet 4/7 → 6/7. Forrige prøve `--local-day-probe` beholder 4/4
 gode og stopper 5/5 svake. Nytt eksempel med leddsetningen først slapp
 fortsatt gjennom. Dette er simulerte modellkandidater gjennom serverruten,
 ikke et mål på modellens egen kvalitet eller generell språkforståelse.
+
+Tidskontrollen leser nå ut rolle, sted, dato og klokkeslett fra kildene
+før den leser tidskonklusjonen. Det hindrer en gjenkjent, datert
+sammenligning av levering og portåpning i å gå gjennom bare fordi
+setningen har friere ordstilling. Når AHA ikke kan sjekke utsagnet,
+holdes det tilbake; den forsøker ikke å godkjenne en ny formulering
+på egen hånd. Rene råd om mottak og planlegging testes separat.
+
+I faste `--timing-proof` (serverrute, simulert modell) ble 5/5 gode
+svar beholdt, og svake stoppet økte fra 1/4 til 4/4. Forrige
+`--duration-probe` beholder 4/4 gode og stopper 7/7 svake. Dette
+dekker bare daterte sammenligninger om gjenkjente leverings- og
+portopplysninger. Manglende eller indirekte språksignaler kan fortsatt
+slippe forbi; korrekt, men fri formulering kan bli sendt til ny vurdering.
