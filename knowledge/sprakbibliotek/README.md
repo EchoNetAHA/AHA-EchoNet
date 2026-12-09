@@ -196,3 +196,6 @@ Seks kandidater dokumentert med åpnete ordbokartikler eller tilgjengelige kilde
 
 ## V52 – 1050 registrerte kildekontrollerte oppføringer
 To eksisterende kandidater kontrollert 2026-12-09 mot NAOB: grimet (bøyd verbform, kontekst uavklart) og tater (historisk og sensitiv bruk, opprinnelse dokumentert). 1050/1170, 620 etymologiske opplysninger, 214 grupper, 968 eksempler. Tvetunge og klondrian utsatt for norsk form- og kontekstkontroll. Alle tidligere data, ID-er, originalformer, grupper og klisjekoblinger bevart; tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
+
+## V53 – 1055 registrerte kildekontrollerte oppføringer
+Fem eksisterende kandidater kontrollert 2026-12-09 mot NAOB, Nynorskordboka og musikkhistoriske kildeutdrag fra Beethoven-Haus og Cambridge University Press: splitte mine bramseil, saft suse, Muss es sein? Es muss sein! Es muss sein!, ugagn(skråke), vaklevorent hus. Skiller grunnform, redaksjonell forklaring og usikker etymologi fra direkte belegg. 1055/1170, 623 etymologiske opplysninger (inkludert uttrykkelig usikker forklaring), 214 grupper, 968 eksempler. Tidligere data og ID-er bevart; tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
