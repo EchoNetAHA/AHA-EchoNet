@@ -38,6 +38,18 @@ const ADDITIONAL_CAUSAL_LIMITATIONS = Object.freeze([
   /(?:limited\s+utility\s+for\s+causal\s+inference)/i,
   /\bremains?\s+open\s+if\b/i
 ]);
+// "Legg derfor ikke begge i samme programuke" is a recommendation,
+// not a claim that one event caused the other. Only the connector in a
+// standalone follow-up imperative is exempt; inspect the rest as before.
+const pairedAdviceConnector = /([.!]\s+)((?:legg|mål|registrer|planlegg|sammenlign|skill|velg|sett)\s+)derfor(?=\s)([^.!?;:\n]+)(?=[.!?]|$)/giu;
+const embeddedAssertion = /\b(?:at|fordi|siden|slik at|for å sikre|for å unngå)\b|\bmerke til\b/iu;
+function causalLanguageInInsight(insight, paired) {
+  if (!paired) return CAUSAL_LANGUAGE.test(insight);
+  const screened = insight.replace(pairedAdviceConnector, (match,boundary,imperative,rest)=>
+    embeddedAssertion.test(rest) ? match : boundary+imperative.trimEnd()+rest);
+  return CAUSAL_LANGUAGE.test(screened);
+}
+
 function sourceLimitsCausalClaim(text) {
   const value = String(text || "");
   return ANTI_CAUSAL_SOURCE.test(value) || ADDITIONAL_CAUSAL_LIMITATIONS.some((pattern) => pattern.test(value));
@@ -406,7 +418,7 @@ function validateSynthesisPayload(payloadInput, sourceText, requirementsInput = 
     const causalStatus = String(candidate?.causal_status || "");
     const confidence = String(candidate?.confidence || "");
     const uncertainty = String(candidate?.uncertainty || "").trim();
-    const usesCausalLanguage = CAUSAL_LANGUAGE.test(insight);
+    const usesCausalLanguage = causalLanguageInInsight(insight, requirements.paired && causalStatus === "not_causal");
     const evidenceHasExplicitCausality = evidence.some((item) => {
       const quote = String(item?.quote || "");
       // Negated causal evidence cannot license source_explicit causality.

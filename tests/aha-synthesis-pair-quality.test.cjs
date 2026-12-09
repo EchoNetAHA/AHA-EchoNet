@@ -183,3 +183,34 @@ for (const [label,note,article,insight,show] of [
   if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_seasonal_scope_not_cited"));
  });
 }
+
+const eventPair = {
+ note:"Markedsdagene i havna arrangeres i juni.",
+ article:"Utstillingen i fabrikkhallen åpner i september."
+};
+const eventContrast = "Markedsdagene går i juni, mens utstillingen åpner i september.";
+for (const [label, tail, show] of [
+  ["ordinary planning suggestion", "Legg derfor ikke begge i samme programuke.",true],
+  ["ordinary measurement suggestion", "Registrer derfor datoene hver for seg.",true],
+  ["still reject cause asserted as a fact", "Derfor ble utstillingen flyttet.",false],
+  ["still reject cause embedded in a planning suggestion", "Legg derfor utstillingen til september fordi markedsdagene reduserte interessen.",false],
+  ["still reject a cause before the planning suggestion", "Markedsdagene førte til at utstillingen ble flyttet. Legg derfor ikke begge i samme programuke.",false],
+  ["raising a causal proposition as an embedded assertion stays guarded", "Legg derfor merke til at markedsdagene alene endret hele besøkstallet.",false]
+]) {
+ test("paired planning recommendation: "+label,async()=>{
+  const candidate=observationCandidate(eventPair,eventContrast+" "+tail);
+  const {response,calls}=await run([[candidate]],undefined,eventPair);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(show) {
+   assert.equal(calls.length,1);
+   assert.equal(response.synthesis.candidates[0].insight,candidate.insight);
+  } else assert.ok(response.validation_errors.includes("candidate:0:not_causal_contains_causal_language"));
+ });
+}
+test("allowing an imperative does not replace the two relevant source quotes",async()=>{
+ const pair={...eventPair,article:"Kalenderen nevner bare kaféens åpningstid."};
+ const candidate=observationCandidate(pair,eventContrast+" Legg derfor ikke begge i samme programuke.");
+ const {response}=await run([[candidate]],undefined,pair);
+ assert.deepEqual(response.synthesis.candidates,[]);
+ assert.ok(response.validation_errors.includes("candidate:0:paired_support_missing:article"));
+});

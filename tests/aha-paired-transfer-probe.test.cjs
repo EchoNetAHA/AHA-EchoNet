@@ -32,7 +32,7 @@ test("probe reuses the paired endpoint and reports all fixed gold labels",async(
     assert.equal(row.observed,"withhold",id);
     assert.ok(row.errors.includes("candidate:0:paired_typed_annual_values_not_cited"),id);
   }
-  for (const id of ["vann: samme nevner og riktige verdier","sol: samme anleggsmål med riktig differanse"]) {
+  for (const id of ["vann: samme nevner og riktige verdier","sol: samme anleggsmål med riktig differanse","festival: ulike måneder er en reell forskjell"]) {
     assert.equal(output.results.find(result=>result.id===id).observed,"show",id);
   }
   const strict = spawnSync(process.execPath,[script,flag,"--strict"],opts);
