@@ -5189,16 +5189,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig uttrykk for at noe overskrider det som er rimelig eller akseptabelt. Ordbokformen er over alle støvelskaft; en nær variant uten alle er belagt i et sitat fra 1989.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/st%C3%B8velskaft",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13814,16 +13826,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om en stemme som blir svært lys eller går over i falsett. Bokmålsordboka dokumenterer den nærliggende formen gå opp i fistel.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/14987",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "musikk_og_dans"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16458,16 +16482,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Del av uttrykket vise eller fortelle noen hvor David kjøpte ølet: sette noen kraftig på plass. Uttrykkets opphav er usikkert.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8l_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -17087,16 +17123,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ikke våge å forsvare egne standpunkter når de møter motstand. Negert form av ordbokens ha sine meningers mot.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/meningen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -43610,16 +43658,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være så sterkt styrt av egne følelser at de tar overhånd. Her har vold den eldre betydningen makt eller rådighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vold",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -44556,16 +44616,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å godta at andre behandler en respektløst eller urettferdig. Ordboka fører først og fremst den negerte formen ikke la seg pille på nesen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pelle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -44823,16 +44895,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skaffe inntekt til det man trenger for å leve.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tjene",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }

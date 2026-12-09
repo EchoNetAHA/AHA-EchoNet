@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1012);
+assert.equal(api.stats(entries).checked,1019);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,611);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1012);
+assert.equal(api.stats(entries).checked,1019);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1303,3 +1303,12 @@ assert.equal(byWord("gi en god dag i").status,"kildekontrollert");assert.equal(b
 assert.equal(byWord("troende til").status,"kildekontrollert");assert.equal(byWord("troende til").sources[0].url,"https://naob.no/ordbok/troendes");assert.equal(Boolean(byWord("troende til").lexical.etymology),false);
 assert.equal(byWord("skrive seg fra").status,"kildekontrollert");assert.equal(byWord("skrive seg fra").sources[0].url,"https://naob.no/ordbok/skrive");assert.equal(Boolean(byWord("skrive seg fra").lexical.etymology),true);
 assert.equal(byWord("øse seg opp").status,"kildekontrollert");assert.equal(byWord("øse seg opp").sources[0].url,"https://naob.no/ordbok/%C3%B8se_3");assert.equal(Boolean(byWord("øse seg opp").lexical.etymology),false);
+
+// V47 – dokumenterte faste uttrykk
+assert.equal(byWord("dette går over støvelskaftene").status,"kildekontrollert");assert.equal(byWord("dette går over støvelskaftene").sources[0].url,"https://naob.no/ordbok/st%C3%B8velskaft");
+assert.equal(byWord("være i sine følelsers vold").status,"kildekontrollert");assert.equal(byWord("være i sine følelsers vold").sources[0].url,"https://naob.no/ordbok/vold");
+assert.equal(byWord("ikke ha sine meningers mot").status,"kildekontrollert");assert.equal(byWord("ikke ha sine meningers mot").sources[0].url,"https://naob.no/ordbok/meningen");
+assert.equal(byWord("å tjene til livets opphold").status,"kildekontrollert");assert.equal(byWord("å tjene til livets opphold").sources[0].url,"https://naob.no/ordbok/tjene");
+assert.equal(byWord("gå i fistel").status,"kildekontrollert");assert.equal(byWord("gå i fistel").sources[0].url,"https://ordbokene.no/nob/bm/14987");
+assert.equal(byWord("hvor david kjøpte ølet").status,"kildekontrollert");assert.equal(byWord("hvor david kjøpte ølet").sources[0].url,"https://naob.no/ordbok/%C3%B8l_2");
+assert.equal(byWord("å la seg pille på nesen").status,"kildekontrollert");assert.equal(byWord("å la seg pille på nesen").sources[0].url,"https://naob.no/ordbok/pelle");
