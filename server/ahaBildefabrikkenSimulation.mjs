@@ -1,6 +1,7 @@
 // Authenticated, simulation-only HTTP service. No provider imports or paid claims.
 // Use a dedicated private queue directory, never the production archive.
 import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
 import { timingSafeEqual, createHash, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openImageQueue } from '../scripts/bildefabrikken-queue.mjs';
@@ -8,6 +9,19 @@ import { runImageJob } from '../scripts/bildefabrikken-worker.mjs';
 const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const digest=s=>createHash('sha256').update(s).digest();
 const MAX_JOBS=100;
+const staticFiles=new Map([
+ ['/bildefabrikken.html','text/html; charset=utf-8'],
+ ...['aha-chat','aha-dashboard','aha-global-nav','aha-bildefabrikken'].map(n=>['/css/'+n+'.css','text/css; charset=utf-8']),
+ ...['ahaBildefabrikken.mjs','ahaBildefabrikkenSimulation.mjs','ahaModules.js','ahaGlobalNav.js'].map(n=>['/js/'+n,'text/javascript; charset=utf-8'])
+]);
+async function servePanelFile(req,res){
+ const type=staticFiles.get(req.url);
+ if(req.method!=='GET'||!type)return false;
+ let bytes=await readFile(new URL('..'+req.url,import.meta.url));
+ if(req.url==='/bildefabrikken.html')bytes=Buffer.from(bytes.toString('utf8').replace('<head>','<head>\n<meta name="bf-private-staging" content="simulation">'));
+ res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
+ res.end(bytes);return true;
+}
 function json(res,status,body){
  res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  res.end(JSON.stringify(body));
@@ -17,7 +31,7 @@ function summary(job){
  for(const t of job.tasks)counts[t.status]++;
  return {id:job.id,mode:'simulation',productionEnabled:false,createdAt:job.createdAt,startedAt:job.startedAt,stopped:job.stopped,stopReason:job.stopReason,counts,simulatedCompleted:counts.ready,realImages:0};
 }
-export async function createBildefabrikkenSimulation({directory,operatorToken,stepMs=100}={}){
+export async function createBildefabrikkenSimulation({directory,operatorToken,stepMs=100,servePanel=false}={}){
  if(typeof directory!=='string'||!directory.trim()||typeof operatorToken!=='string'||operatorToken.length<32||operatorToken.length>512||!Number.isSafeInteger(stepMs)||stepMs<0||stepMs>10000)throw Error('Private simulation configuration required');
  const expected=digest(operatorToken);
  const queue=await openImageQueue(directory);
@@ -42,6 +56,14 @@ export async function createBildefabrikkenSimulation({directory,operatorToken,st
   return typeof h==='string'&&h.startsWith('Bearer ')&&h.length<=519&&timingSafeEqual(digest(h.slice(7)),expected);
  }
  const server=createServer(async(req,res)=>{
+  if(servePanel){
+   const port=server.address()?.port;
+   const host=req.headers.host;
+   if(!['127.0.0.1:'+port,'localhost:'+port,'[::1]:'+port].includes(host)||
+      (req.headers.origin&&req.headers.origin!=='http://'+host))
+    return json(res,403,{error:'loopback_only'});
+   try{if(await servePanelFile(req,res))return;}catch{return json(res,404,{error:'panel_asset_unavailable'});}
+  }
   if(!authorized(req)){json(res,401,{error:'unauthorized'});return;}
   if(closing){json(res,503,{error:'closing'});return;}
   try{
