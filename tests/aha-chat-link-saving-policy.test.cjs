@@ -39,7 +39,7 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
       setStatusNote(value){status.textContent=value;},setProcessing(value){processing.push(value);}}
   });
   const input=direct ? url : `Her er mine observasjoner, med ${url} som referanse.`;
-  return {run:()=>runtime.prepareSubmission(input), submit:(box)=>runtime.submitAhaChatMessage(input,box),
+  return {run:()=>runtime.prepareSubmission(input), prepareText:text=>runtime.prepareSubmission(text), submit:(box)=>runtime.submitAhaChatMessage(input,box),
     prepare:()=>runtime.prepareRetrieval(runtime.prepareSubmission(input)),visible,processing,
     calls:()=>[candidateCalls,modelCalls],
     release, status, writes, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false;}};
@@ -127,4 +127,49 @@ test("tomt fulltekstsvar og transportfeil gir heller ingen konklusjon",async()=>
     assert.deepEqual(x.calls(),[0,0]);
     assert.deepEqual(x.writes,[]);
   }
+});
+
+test("an earlier delayed link cannot replace the latest link status or article",async()=>{
+  let release;
+  const slow = new Promise(resolve=>{release=resolve;});
+  const first = "https://example.invalid/eldre";
+  const second = "https://example.invalid/ny";
+  const status = {textContent:""};
+  const ctx = {console,URL,AHA_AGENT_API:"https://example.invalid",
+    document:{getElementById:()=>status},
+    fetch:async(_endpoint,request)=>{
+      const {url}=JSON.parse(request.body);
+      if(url===first) await slow;
+      return {ok:true,json:async()=>({
+        ok:true,access_status:url===first?"full":"paywall",source:{url,domain:"example.invalid",title:url},
+        analysis:url===first?{main_points:["Et poeng fra den gamle kilden."]}:{}
+      })};
+    }
+  };
+  ctx.window=ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync("js/ahaLinkReader.js","utf8"),ctx);
+  const unfinished = ctx.AHALinkReader.processUrlsFromMessage(first,{mayPersist:()=>false});
+  const denied = await ctx.AHALinkReader.processUrlsFromMessage(second,{mayPersist:()=>false});
+  assert.equal(denied[0].url,second);
+  assert.match(status.textContent,/innlogging|blokkert/iu);
+  release();
+  const prior=await unfinished;
+  assert.equal(prior[0].url,first,"each caller still gets its own read result");
+  assert.match(status.textContent,/innlogging|blokkert/iu,"earlier read must not overwrite the latest visible status");
+  assert.equal(ctx.AHALinkReader.getLastLinkReadResults()[0].url,second);
+  assert.equal(ctx.AHALinkReader.getLatestArticleAnalysis()?.url,second);
+});
+
+test("a new pasted-text submission clears the previous link status even during a read",async()=>{
+  const x=setup({saving:false,delayed:true});
+  const p=x.run().linkReadPromise;
+  assert.match(x.status.textContent,/leser kilden/i);
+  x.prepareText("Dette er en ny innlimt tekst uten lenke.");
+  assert.equal(x.status.textContent,"");
+  x.release();
+  const result=await p;
+  assert.equal(result[0].analysis.main_points[0],clue);
+  assert.equal(x.status.textContent,"","the old link must not replace the pasted-text state");
+  assert.deepEqual(x.writes,[]);
 });

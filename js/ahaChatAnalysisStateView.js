@@ -67,6 +67,7 @@
       deps.clearAutoOutputs();
       const host = documentRef.getElementById("aha-auto-output");
       if (host) {
+        delete host.dataset.sourceText;
         host.dataset.analysisId = run?.analysisId || "";
         host.dataset.analysisRunId = run?.analysisRunId || run?.runId || "";
         host.dataset.runId = run?.runId || run?.analysisRunId || "";
@@ -79,7 +80,12 @@
       deps.renderAhaAnswerComposer(null);
       deps.renderPanel("");
       const afterworkPanel = documentRef.getElementById("afterwork-panel");
-      if (afterworkPanel) afterworkPanel.innerHTML = "";
+      if (afterworkPanel) {
+        delete afterworkPanel.dataset.sourceText;
+        delete afterworkPanel.dataset.sourceTextHash;
+        delete afterworkPanel.dataset.sourceTextPreview;
+        afterworkPanel.innerHTML = "";
+      }
       try { global.AHAExplorer?.clear?.(run); } catch (error) { global.console?.warn?.("AHA Explorer clear feilet", error); }
       const evaluationStatus = documentRef.getElementById("aha-answer-evaluation-status");
       if (evaluationStatus) evaluationStatus.textContent = "Svar-evaluering venter på aktiv analyse.";

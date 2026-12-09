@@ -250,3 +250,23 @@ In Chat, the active knowledge view and research brief read the same article-deri
 evidence flag as the interpretation output does. Neither displays
 processed article evidence as a direct quotation when the user switches
 views; exact excerpts from pasted text retain quotation marks.
+
+The active Chat renderer checks a readable link against only the processed
+evidence handed off by that exact analysis run. The submit URL stays the
+analysis identity, export key and cached reference. The in-memory evidence
+handoff is never serialized; it cannot be reused after switching source,
+starting another run with the same URL, or restoring a copied payload.
+
+During a source switch, the Chat view clears stale text before any new
+evidence has been displayed. A save action from an old afterwork card
+cannot bind its analysis to a new run or URL, even when reopening the same
+source. If the renderer refuses a mismatched result, the runtime does not
+re-enable export; correctly bound diagnostic exports remain supported.
+When a restored link analysis lacks that transient evidence, the research
+brief directs the reader to submit the link again instead of reconstructing
+or turning cached points into quotations.
+
+The link reader returns each asynchronous read to its own caller. Only
+the newest link submission may set the current status and article snapshot.
+A subsequent submission without a link invalidates that display handoff;
+it does not grant or revoke any existing saving permission.

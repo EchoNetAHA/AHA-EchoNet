@@ -11,6 +11,11 @@
   "use strict";
 
   const AUTO_OUTPUT_STORAGE_KEY = "aha_chat_auto_outputs_v1";
+  // Readable link analysis uses derived evidence while the run still
+  // belongs to its original URL. This handoff is never serialized.
+  const transientArticleEvidence = new WeakMap();
+  const runIdentity = run => String(run?.analysisRunId || run?.runId || "");
+
 
   function displayText(value) {
     if (value == null) return "";
@@ -520,8 +525,15 @@
 
     function renderAutoOutputPayload(payload) {
       const host = global.document.getElementById("aha-auto-output");
-      if (!host || !payload) return;
-      payload = deps.enforceCanonicalSourceGrounding(payload, host.dataset.sourceText || "");
+      if (!host || !payload) return false;
+      const activeRun = deps.getActiveAnalysisRun();
+      const sourceIdentity = host.dataset.sourceText || "";
+      const transient = transientArticleEvidence.get(payload);
+      const hasActiveEvidence = transient && transient.submittedText === sourceIdentity
+        && transient.runId === runIdentity(activeRun)
+        && deps.artifactMatchesActiveRun(payload, activeRun);
+      const reviewSource = hasActiveEvidence ? transient.text : sourceIdentity;
+      payload = deps.enforceCanonicalSourceGrounding(payload, reviewSource);
       const bundleView = deps.analysisBundleV2?.toLegacyView?.(payload.analysisBundleV2);
       if (bundleView) {
         payload = Object.assign({}, payload, bundleView, {
@@ -531,19 +543,23 @@
           analysisBundleV2: bundleView.analysisBundleV2
         });
       }
-      const activeRun = deps.getActiveAnalysisRun();
       if (activeRun && !deps.artifactMatchesActiveRun(payload, activeRun)) {
         global.console.warn(`Skipped stale AHA analysis payload: expected ${activeRun.analysisRunId || activeRun.runId || activeRun.sourceHash}, got ${payload.analysisRunId || payload.runId || payload.sourceHash || payload.sourceTextHash || "unknown"}.`);
         host.innerHTML = '<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Venter på etterarbeid for aktiv analyse.</p></div>' + deps.renderAnalysisDebugPanel(payload);
         deps.setExportButtonsEnabled(false);
-        return;
+        return false;
       }
-      if (deps.analysisTopicMismatch(payload, activeRun, host.dataset.sourceText || "")) {
+      if (deps.analysisTopicMismatch(payload, activeRun, reviewSource)) {
         host.innerHTML = '<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Analyseobjektet matcher ikke aktiv tekst. Kjør analysen på nytt.</p></div>' + deps.renderAnalysisDebugPanel(payload);
         deps.setExportButtonsEnabled(false);
-        return;
+        return false;
       }
-      const researchBriefMarkup = buildSourceResearchBriefMarkup(payload, host.dataset.sourceText || "");
+      const researchBrief = payload?.canonicalAnalysis?.sourceResearchBrief;
+      const restoreNotice = !hasActiveEvidence && payload?.articleEvidenceDerived === true
+        && researchBrief?.status === "source_bound_review" && researchBrief?.verifiedInterpretation === false
+        ? '<section class="auto-output-group" data-group="source-research-brief-status"><h3>Kildegrunnlag ikke tilgjengelig her</h3><p>Send lenken på nytt for å se de bearbeidede kildepunktene.</p></section>'
+        : "";
+      const researchBriefMarkup = buildSourceResearchBriefMarkup(payload, reviewSource) || restoreNotice;
       const bundleStatus = String(payload?.analysisBundleV2?.status || "");
       const bundleReasons = Array.isArray(payload?.analysisBundleV2?.quality?.reasons)
         ? payload.analysisBundleV2.quality.reasons.filter(Boolean)
@@ -599,7 +615,7 @@
           </section>${researchBriefMarkup}${deps.renderAnalysisDebugPanel(payload)}`;
         deps.setExportButtonsEnabled(false);
         deps.refreshAhaExplorer();
-        return;
+        return false;
       }
       const supplementalResearchBrief = researchBriefMarkup;
       const safeSortItems = safeMarkupSortItems(payload.sortItems);
@@ -672,8 +688,12 @@
           if (statusEl) statusEl.textContent = "Kildetekst mangler. Analyser teksten på nytt for å kunne lagre etterarbeid.";
         }
         saveButton.addEventListener("click", () => {
-          const filteredPayload = filterCrossDomainAutoPayload(payload, host.dataset.sourceText || "");
-          const result = deps.saveAutoOutputAsAfterwork(filteredPayload, host.dataset.sourceText || "", { subjectMatches: payload?.subjectMatches });
+          const latest = deps.getActiveAnalysisRun();
+          if (host.querySelector("#btn-save-afterwork") !== saveButton
+              || String(host.dataset.sourceText || "").trim() !== sourceText
+              || !sourceText || !latest || !deps.artifactMatchesActiveRun(payload, latest)) return;
+          const filteredPayload = filterCrossDomainAutoPayload(payload, sourceText);
+          const result = deps.saveAutoOutputAsAfterwork(filteredPayload, sourceText, { subjectMatches: payload?.subjectMatches });
           if (result?.entry) deps.updateAnalysisRun({ afterwork: result.entry }, activeRun);
           if (result.reason === "missing_source_text") {
             deps.setStatusNote("Kan ikke lagre: kildetekst mangler. Send teksten på nytt.");
@@ -904,8 +924,12 @@
         host.dataset.sourceTextHash = deps.sourceHash(sourceText);
         host.dataset.sourceTextPreview = sourceText.replace(/\s+/g, " ").slice(0, 180);
       }
-      deps.renderAutoOutputPayload(payload);
-      deps.setExportButtonsEnabled(true);
+      const renderedRunId = runIdentity(activeRun);
+      if (articleAnalysis && renderedRunId && effectiveSourceText.trim()) {
+        transientArticleEvidence.set(payload, {submittedText:sourceText, runId:renderedRunId, text:effectiveSourceText});
+      }
+      const visible = deps.renderAutoOutputPayload(payload);
+      deps.setExportButtonsEnabled(visible !== false);
     }
 
     function focusAutoCard(action) {
@@ -1019,8 +1043,8 @@
         host.dataset.sourceTextHash = deps.sourceHash(sourceText);
         host.dataset.sourceTextPreview = sourceText.replace(/\s+/g, " ").slice(0, 180);
       }
-      deps.renderAutoOutputPayload(payload);
-      deps.setExportButtonsEnabled(true);
+      const visible = deps.renderAutoOutputPayload(payload);
+      deps.setExportButtonsEnabled(visible !== false);
     }
 
     return { renderAutoOutputs, focusAutoCard, restoreAutoOutputFromStorage };

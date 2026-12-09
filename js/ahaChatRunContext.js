@@ -263,6 +263,10 @@
         }).catch((err) => {
           global.console.warn("AHA Link Reader feilet", err?.message || err);
         });
+      } else {
+        // A new plain-text turn must not inherit status from a delayed link.
+        global.AHALinkReader?.clearLatestArticleAnalysis?.();
+        global.AHALinkReader?.renderLinkStatus?.("");
       }
       if (mayPersist() && urlInfo.isSourceAction) {
         const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;

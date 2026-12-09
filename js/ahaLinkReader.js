@@ -6,6 +6,7 @@
   const MAX_URLS = 3;
   let lastLinkReadResults = [];
   let latestArticleAnalysis = null;
+  let presentedRead = 0;
 
   function normalizeUrlCandidate(raw) {
     const cleaned = String(raw || "").trim().replace(/[),.;!?]+$/g, "");
@@ -145,6 +146,8 @@
   }
 
   function clearLatestArticleAnalysis() {
+    presentedRead++;
+    lastLinkReadResults = [];
     latestArticleAnalysis = null;
     return latestArticleAnalysis;
   }
@@ -193,7 +196,6 @@
     const full = compact(data.access_status, "metadata_only") === "full";
     const candidates = full && context?.reference_only !== true ? safeCandidates(data.candidates) : [];
     const safeAnalysis = buildSafeArticleAnalysis(data, url, candidates);
-    setLatestArticleAnalysis(safeAnalysis);
     // A current opt-in is needed after the asynchronous article read, not
     // merely at submission time. Keep transient analysis available either way.
     let ingestResult = null;
@@ -209,6 +211,7 @@
     const urls = detectUrls(text);
     if (!urls.length) return [];
     clearLatestArticleAnalysis();
+    const readId = presentedRead;
     renderLinkStatus("Lenke oppdaget – AHA leser kilden …");
     const results = [];
     for (const url of urls) {
@@ -218,7 +221,7 @@
         results.push({ url, error: err?.message || "lenkeanalyse_feilet" });
       }
     }
-    lastLinkReadResults = results.map((item) => ({
+    const readResults = results.map((item) => ({
       url: item.url,
       ok: !item.error,
       access_status: item.data?.access_status || "error",
@@ -228,7 +231,12 @@
       analysis: item.analysis || null,
       policy: item.data?.policy || { raw_article_stored: false, raw_article_returned: false }
     }));
-    const first = lastLinkReadResults.find((item) => item.ok) || lastLinkReadResults[0];
+    // Each caller gets its own results, but only the current submission
+    // may change what Chat reports as the current source.
+    if (readId !== presentedRead) return readResults;
+    lastLinkReadResults = readResults;
+    const first = (context?.reference_only ? readResults.find(item=>item.ok) : null) || readResults[0];
+    setLatestArticleAnalysis(first?.analysis);
     if (!first || !first.ok) renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
     else if (first.access_status === "full") {
       const where = first.persisted
@@ -240,7 +248,7 @@
     else renderLinkStatus(first.persisted
       ? "Kun metadata tilgjengelig – full artikkel kunne ikke leses."
       : "Kun metadata tilgjengelig, ikke lagret lokalt.");
-    return lastLinkReadResults;
+    return readResults;
   }
 
   function getLastLinkReadResults() {

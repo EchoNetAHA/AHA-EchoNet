@@ -187,6 +187,42 @@ assert.match(blockedView.buildClaimEvidenceMarkup({
   analysisQuality:{claims:assertArticleEvidence}
 }), /«Et bearbeidet kildepunkt»/);
 
+const clickSaves = [];
+let clickRun = {runId:"click_a"};
+const statusEl = {textContent:""};
+const newButton = () => ({disabled:false,addEventListener(_name,action){this.onClick=action;}});
+let button = newButton();
+const oldQuery = host.querySelector;
+host.querySelector = selector => selector === "#btn-save-afterwork" ? button : statusEl;
+const clickView = api.create({...deps,getActiveAnalysisRun:()=>clickRun,
+  artifactMatchesActiveRun:(p,r)=>p.runId===r.runId,
+  saveAutoOutputAsAfterwork:(p,source)=>{clickSaves.push([p.runId,source]);return {saved:true};}
+});
+host.dataset.sourceText="Artikkel A";
+clickView.renderAutoOutputPayload({runId:"click_a"});
+const staleButton = button;
+clickRun={runId:"click_b"};
+host.dataset.sourceText="Artikkel B";
+button=newButton();
+clickView.renderAutoOutputPayload({runId:"click_b"});
+staleButton.onClick();
+assert.deepEqual(clickSaves,[],"a callback belonging to article A must not file it under article B");
+button.onClick();
+assert.deepEqual(clickSaves,[["click_b","Artikkel B"]]);
+const previousUseOfB = button;
+clickRun={runId:"click_b_again"};
+button=newButton();
+clickView.renderAutoOutputPayload({runId:"click_b_again"});
+previousUseOfB.onClick();
+assert.deepEqual(clickSaves,[["click_b","Artikkel B"]],"the same URL or input cannot authorize an old callback");
+const currentButton = button;
+host.dataset.sourceText="";
+currentButton.onClick();
+assert.deepEqual(clickSaves,[["click_b","Artikkel B"]],"an interim/blank source must not save afterwork");
+
+host.querySelector=oldQuery;
+host.dataset.sourceText="Aktiv kildetekst";
+
 const originalSource = host.dataset.sourceText;
 host.dataset.sourceText = "Målingen omfatter tre skoler. Utvalget var ikke tilfeldig.";
 const exactParts = {runId:"run_current", canonicalAnalysis:{
@@ -202,28 +238,45 @@ blockedView.renderAutoOutputPayload({...exactParts,articleEvidenceDerived:true})
 assert.match(host.innerHTML,/Bearbeidet kildegrunnlag \(ikke ordrette sitater\)/);
 assert.match(host.innerHTML,/Målingen omfatter tre skoler/);
 assert.doesNotMatch(host.innerHTML,/«Målingen omfatter tre skoler|hentet ordrett fra den aktive teksten/);
+host.dataset.sourceText = "https://example.invalid/arkiv";
+blockedView.renderAutoOutputPayload({...exactParts,articleEvidenceDerived:true});
+assert.match(host.innerHTML,/Send lenken på nytt for å se de bearbeidede kildepunktene/);
+assert.doesNotMatch(host.innerHTML,/«Målingen omfatter tre skoler|hentet ordrett fra den aktive teksten/);
 host.dataset.sourceText = originalSource;
 
 (async()=>{
   const run = {runId:"probe_article"};
-  let bundleOptions, renderCalls = 0, generated=0;
+  let bundleOptions, renderCalls = 0, generated=0, saves=0, latestPayload;
+  const analysisText = "Målingen omfatter tre skoler. Utvalget var ikke tilfeldig.";
+  const inputUrl = "https://example.invalid/synthetic";
+  const articleCanonical = {analysisEvidenceStatus:"extractive_only",sourceResearchBrief:{
+    status:"source_bound_review",verifiedInterpretation:false,
+    observation:{quote:"Målingen omfatter tre skoler."},
+    limitation:{quote:"Utvalget var ikke tilfeldig."}
+  }};
+  let viewRun=run;
+  const evidenceView = api.create({...deps, getActiveAnalysisRun:()=>viewRun,
+    analysisTopicMismatch:(p,r,text)=>p.articleEvidenceDerived===true && text!==analysisText
+  });
   const no=()=>{};
-  const rt = api.createRuntime({
+  const rtDeps = {
     getActiveAnalysisRun:()=>run,sourceHash:()=>"test-source",
     buildAutoOutputs:(_source,_answer,options={})=>{generated++;return {articleAnalysis:options.articleAnalysis,sortItems:[]};},
     detectTextType:()=>"short_note",short:v=>v,buildAutoOutputFallbackPayload:()=>({}),
     getUrlDominanceInfo:v=>({isSourceAction:v.startsWith("https://")}),
-    buildArticleSourceTextFromAnalysis:()=> "Lesbar artikkel ga et bearbeidet kildepunkt. Det er ikke et ordrett sitat.",
+    buildArticleSourceTextFromAnalysis:()=>analysisText,
     detectAutoAnalysisDomain:()=>"general",normalizeSubjectMatches:v=>v,subjectMatchesFromCalibration:()=>[],
     getLiterarySubjectMatches:()=>[],getLiteraryAttachmentLearningPath:()=>[],isSportsArticleAnalysis:()=>false,
     applyRuntimeKnowledgePolicy:v=>v,filterCrossDomainAutoPayload:v=>v,enforceCanonicalSourceGrounding:v=>v,
-    buildCanonicalAnalysis:()=>({}),resolveCanonicalAnalysisWithOptionalPythonEngine:async()=>({analysis:{},meta:{}}),
+    buildCanonicalAnalysis:()=>({}),resolveCanonicalAnalysisWithOptionalPythonEngine:async()=>({analysis:articleCanonical,meta:{}}),
     isActiveAnalysisRun:r=>r===run,bindAnalysisArtifact:no,artifactMatchesActiveRun:()=>true,
-    renderAutoOutputPayload:()=>{renderCalls++;},setExportButtonsEnabled:no,loadAutoOutputs:no,saveAutoOutputs:no,
+    renderAutoOutputPayload:p=>{renderCalls++;latestPayload=p;evidenceView.renderAutoOutputPayload(p);},
+    setExportButtonsEnabled:v=>{exportEnabled=v;},loadAutoOutputs:no,saveAutoOutputs:()=>{saves++;},
     setActiveAnalysisRun:no,updateAnalysisRun:no,takeKeywords:()=>[],refreshAhaExplorer:no,runtimeKnowledgePolicy:{},
     analysisBundleV2:{build:options=>{bundleOptions=options;return {validation:{valid:true}};}}
-  });
-  const url="https://example.invalid/synthetic";
+  };
+  const rt = api.createRuntime(rtDeps);
+  const url=inputUrl;
   context.AHALinkReader={getLatestArticleAnalysis:()=>({url:"https://example.invalid/stale",access_status:"full"})};
   await rt.renderAutoOutputs(url,"",{persist:false});
   await rt.renderAutoOutputs(url,"",{articleAnalysis:{url,access_status:"paywall"},persist:false});
@@ -234,7 +287,31 @@ host.dataset.sourceText = originalSource;
   assert.equal(bundleOptions.acquisitionStatus,"derived_source_used");
   assert.equal(bundleOptions.sourceReferences[0].url,url);
   assert.equal(bundleOptions.payload.articleEvidenceDerived,true);
+  assert.equal(host.dataset.sourceText,url,"the source identity remains the submitted URL");
+  assert.match(host.innerHTML,/Bearbeidet kildegrunnlag \(ikke ordrette sitater\)/);
+  assert.doesNotMatch(host.innerHTML,/«Målingen omfatter tre skoler|matcher ikke aktiv tekst/);
+  assert.equal(saves,0,"processed article trace must remain transient with saving off");
+  viewRun={runId:"new_run_same_url"};
+  evidenceView.renderAutoOutputPayload(latestPayload);
+  assert.doesNotMatch(host.innerHTML,/Målingen omfatter tre skoler/,"same URL is not proof that the analysis run is still active");
+  viewRun=run;
+  evidenceView.renderAutoOutputPayload(JSON.parse(JSON.stringify(latestPayload)));
+  assert.doesNotMatch(host.innerHTML,/Målingen omfatter tre skoler/,"restoring a serialized copy must not recreate transient proof");
+  host.dataset.sourceText="https://example.invalid/another-article";
+  evidenceView.renderAutoOutputPayload(latestPayload);
+  assert.doesNotMatch(host.innerHTML,/Målingen omfatter tre skoler/,"transient proof cannot be used after a source change");
+
+  await rt.renderAutoOutputs(url,"",{articleAnalysis:{url,access_status:"full"},persist:true,mayPersist:()=>false});
+  assert.equal(saves,0,"changing the saving toggle also prevents caching the readable link result");
+  assert.match(host.innerHTML,/Bearbeidet kildegrunnlag/);
   await rt.renderAutoOutputs("Innhold brukeren limte inn", "", {persist:false});
   assert.equal(bundleOptions.acquisitionStatus,"full_text_used");
   assert.equal(bundleOptions.payload.articleEvidenceDerived,false);
+  viewRun={runId:"wrong-for-renderer"};
+  const closedView=api.create({...deps,getActiveAnalysisRun:()=>viewRun,
+    artifactMatchesActiveRun:(p,r)=>p.runId===r.runId});
+  const keepOff=api.createRuntime({...rtDeps,renderAutoOutputPayload:closedView.renderAutoOutputPayload});
+  await keepOff.renderAutoOutputs("Dette er en separat kildetekst.", "", {persist:false});
+  assert.equal(exportEnabled,false,"runtime cannot re-enable export which the renderer closed");
+
 })().catch(err=>{console.error(err);process.exitCode=1;});

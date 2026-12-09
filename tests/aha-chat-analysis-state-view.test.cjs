@@ -84,9 +84,13 @@ const run = {
   sourceHash: 'hash_1',
   sourcePreview: 'Kilde én'
 };
+elements.get('aha-auto-output').dataset.sourceText = 'tidligere artikkeltekst';
+elements.get('afterwork-panel').dataset.sourceText = 'tidligere etterarbeid';
 stateView.clearActiveAnalysisState(run, 'Ny <kilde>');
 const host = elements.get('aha-auto-output');
 assert.equal(activeRun, run);
+assert.equal(host.dataset.sourceText,undefined);
+assert.equal(elements.get('afterwork-panel').dataset.sourceText,undefined);
 assert.equal(cacheClears, 1);
 assert.equal(host.dataset.analysisId, 'analysis_1');
 assert.equal(host.dataset.analysisRunId, 'run_1');
