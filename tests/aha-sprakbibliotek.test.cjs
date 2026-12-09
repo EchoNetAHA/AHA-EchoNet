@@ -624,7 +624,8 @@ assert.equal(byWord("dog").status,"kildekontrollert");assert.deepEqual(Array.fro
 assert.equal(byWord("aldeles").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("aldeles").lexical.word_classes),["adverb"]);assert.equal(byWord("aldeles").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("ymte").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("ymte").lexical.word_classes),["verb"]);assert.equal(byWord("ymte").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("uanselig").status,"kildekontrollert");assert.deepEqual(Array.from(byWord("uanselig").lexical.word_classes),["adjektiv"]);assert.equal(byWord("uanselig").lexical.etymology_sources[0].supports,"etymology");
-assert.ok(["fjetret","fyrrig","guttural"].every(w=>byWord(w).status==="kandidat"));
+assert.ok(["fjetret","guttural"].every(w=>byWord(w).status==="kildekontrollert"));
+assert.equal(byWord("fyrrig").status,"kandidat");
 assert.equal(byWord("nyss").status,"kildekontrollert");
 assert.ok(data.meaning_groups.slice(97,102).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
