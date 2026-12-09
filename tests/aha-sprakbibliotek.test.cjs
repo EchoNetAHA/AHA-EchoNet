@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1050);
+assert.equal(api.stats(entries).checked,1055);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,620);
+assert.equal(api.stats(entries).etymologies,623);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1050);
+assert.equal(api.stats(entries).checked,1055);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1354,3 +1354,10 @@ assert.equal(byWord("nå gir jeg meg ende over").status,"kildekontrollert");asse
 assert.equal(byWord("grimet").status,"kildekontrollert");assert.equal(byWord("grimet").sources[0].url,"https://naob.no/ordbok/grime_2");
 assert.equal(byWord("tater").status,"kildekontrollert");assert.equal(byWord("tater").sources[0].url,"https://naob.no/ordbok/tater");
 assert.ok(byWord("tater").review_flags.includes("historisk_eller_sensitiv_bruk"));
+
+// V53 – utrop, tysk motto og kildeformer
+assert.equal(byWord("splitte mine bramseil").status,"kildekontrollert");assert.equal(byWord("splitte mine bramseil").sources[0].url,"https://naob.no/ordbok/bramseil");
+assert.equal(byWord("saft suse").status,"kildekontrollert");assert.equal(byWord("saft suse").sources[0].url,"https://naob.no/ordbok/saft");
+assert.equal(byWord("muss es sein? es muss sein! es muss sein!").status,"kildekontrollert");assert.equal(byWord("muss es sein? es muss sein! es muss sein!").sources[0].url,"https://www.beethoven.de/en/media/view/5328396112363520");
+assert.equal(byWord("ugagn(skråke)").status,"kildekontrollert");assert.equal(byWord("ugagn(skråke)").sources[0].url,"https://naob.no/ordbok/ugagn");
+assert.equal(byWord("vaklevorent hus").status,"kildekontrollert");assert.equal(byWord("vaklevorent hus").sources[0].url,"https://naob.no/ordbok/vaklevoren");
