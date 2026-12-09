@@ -131,3 +131,55 @@ test("a cited experience survey is not mistaken for a physical instrument",async
  const {response}=await run([[candidate]],undefined,pair);
  assert.ok(!response.validation_errors?.includes("candidate:0:paired_measurement_cannot_refute_experience"));
 });
+
+const helpdesk = {
+ note:"Tre av fem henvendelser gjaldt passord; alle kom før klokken åtte.",
+ article:"Gjennomsnittlig svartid var lavest før klokken åtte, da få henvendelser kom inn."
+};
+const hypothesis = "En mulig forklaring på lav svartid er at henvendelser om passord var enklere å besvare.";
+for (const [label,extra,show] of [
+ ["the hypothesis adds an unobserved premise","",false],
+ ["the premise is observed in one of the two cited passages"," Intervjuene viste at henvendelser om passord var enklere å besvare.",true],
+ ["mentioning the premise as a question is not observing it"," Intervjuene spurte om henvendelser om passord var enklere å besvare.",false],
+ ["mentioning the premise only as a negation does not support it"," Vi fant ikke at henvendelser om passord var enklere å besvare.",false],
+ ["the relevant premise cannot come from another group"," Selve fakturasakene var enklere å besvare.",false],
+ ["unquoted support is not evidence for the displayed explanation"," Intervjuene viste at henvendelser om passord var enklere å besvare.",false]
+]) {
+ test("causal premise: "+label,async()=>{
+  const pair={...helpdesk,note:helpdesk.note+extra};
+  const candidate={...observationCandidate(pair,hypothesis),causal_status:"interpretive",
+    uncertainty:"Dette fastslår ikke hva som forklarte forskjellen i svartid."};
+  if(label.startsWith("unquoted")) candidate.evidence[0].quote=helpdesk.note;
+  const {response,calls}=await run([[candidate]],undefined,pair);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) {
+   assert.ok(response.validation_errors.includes("candidate:0:paired_causal_premise_not_cited"));
+   assert.match(calls[1].input[0].content,/paired_causal_premise_not_cited/);
+  }
+ });
+}
+for (const [label,note,article,insight,show] of [
+ ["weekday is not season","Bokutlånet ble prøvd bare på lørdager.","Nettbanneret ble prøvd bare i august.",
+   "Bokutlånet på lørdager og nettbanneret i august viser et felles sesongmønster.",false],
+ ["two one-offs in the same month are not recurrence","Hagekafeen stengte i august.","Utebassenget stengte i august.",
+   "Hagekafeen og utebassenget viser et felles sesongmønster i august.",false],
+ ["both say that August recurs","Hagekafeen stenger i august hvert år.","Utebassenget stenger også i august hvert år.",
+   "Hagekafeen og utebassenget viser et felles sesongmønster i august.",true],
+ ["two recurring but different months are not the stated month","Hagekafeen stenger i august hvert år.","Utebassenget stenger i september hvert år.",
+   "Hagekafeen og utebassenget viser et felles sesongmønster i august.",false],
+ ["recurrence of a separate activity cannot support the conclusion",
+   "Hagekafeen stengte i august. Nattbussen innstilles i august hvert år.",
+   "Utebassenget stengte i august. Ferja stanses i august hvert år.",
+   "Hagekafeen og utebassenget viser et felles sesongmønster i august.",false],
+ ["a question does not assert a seasonal pattern","Bokutlånet ble prøvd bare på lørdager.","Nettbanneret ble prøvd bare i august.",
+   "Undersøk om bokutlånet og nettbanneret har et felles sesongmønster.",true],
+ ["the quoted observation negates recurrence","Hagekafeen stenger i august hvert år.","Utebassenget stenger ikke i august hvert år.",
+   "Hagekafeen og utebassenget viser et felles sesongmønster i august.",false]
+]) {
+ test("seasonal comparison: "+label,async()=>{
+  const pair={note,article};
+  const {response}=await run([[observationCandidate(pair,insight)]],undefined,pair);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_seasonal_scope_not_cited"));
+ });
+}

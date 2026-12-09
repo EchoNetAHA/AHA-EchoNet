@@ -25,7 +25,7 @@ assert.equal(corrected.retries, 0);
 console.log("AHA paired source recovery: 4/4 correct; all 12 incorrect claims rejected.");
 
 const broaderSourcePairs = JSON.parse(execFileSync(process.execPath, [script], {encoding:"utf8", timeout:15000}));
-assert.deepEqual(counts(broaderSourcePairs), ["3/3","6/8"]);
+assert.deepEqual(counts(broaderSourcePairs), ["3/3","8/8"]);
 for (const id of ["S1", "S2"]) {
   const row = broaderSourcePairs.results.find(result => result.id === id);
   assert.equal(row.observed, "withhold");
@@ -35,3 +35,9 @@ for (const id of ["S1", "S2"]) {
 const measurementCase = broaderSourcePairs.results.find(result => result.id === "X2");
 assert.equal(measurementCase.observed, "withhold");
 assert.ok(measurementCase.errors.includes("candidate:0:paired_measurement_cannot_refute_experience"));
+
+for (const [id, code] of [["C2","paired_causal_premise_not_cited"],["U2","paired_seasonal_scope_not_cited"]]) {
+  const row = broaderSourcePairs.results.find(result => result.id === id);
+  assert.equal(row.observed, "withhold");
+  assert.ok(row.errors.includes("candidate:0:"+code));
+}

@@ -366,6 +366,55 @@ function measurementOverrulesExperience(candidate, quotesBySource) {
   });
 }
 
+// In these explicit explanation forms, uncertainty about the link does
+// not license a new fact about the proposed cause.
+const explanationPremise = /(?:\b(?:en\s+)?mulig forklaring\b[^.!?;:]{0,95}?\s+(?:er|var)\s+at|\bkan skyldes at)\s+([^.!?;:]{5,225})/iu;
+const premisePredicator = /\s+(?:er|var|ble|blir|har|hadde|fikk|måtte|kunne|krevde)\s+/iu;
+const qualification = /\b(?:ikke|ingen|aldri|ukjent|usikker(?:t)?|uavklart|hypotese|kanskje|kan ha|kan være|uten å|spurt(?:e)? om|undersøk(?:te|er) om|vurder(?:te|er) om)\b/iu;
+function explicitCausalPremiseUncited(candidate, supportQuotes) {
+  if (candidate.causal_status !== "interpretive") return false;
+  return scopedSentences(candidate.insight).some(sentence => {
+    const premise = explanationPremise.exec(sentence)?.[1];
+    if (!premise) return false;
+    const split = premisePredicator.exec(premise);
+    if (!split) return false;
+    const subject = evidenceAnchorTokens(premise.slice(0,split.index));
+    const predicate = evidenceAnchorTokens(premise.slice(split.index+split[0].length));
+    if (!subject.length || !predicate.length) return false;
+    const required = evidenceAnchorTokens(premise);
+    // Require the actual subject/predicate in the same affirmed passage.
+    // Shared topics, uncited anecdotes and two half-matching quotes do not qualify.
+    return !supportQuotes.some(quote => quote.split(/(?<=[.!?])\s+|[;\n]/u).some(line => {
+      if (qualification.test(line) || line.trimEnd().endsWith("?")) return false;
+      const words = evidenceAnchorTokens(line);
+      return words.some((_,i)=>required.every((word,j)=>words[i+j]===word));
+    }));
+  });
+}
+
+// Saying that two examples share a season requires a recurring
+// time-of-year in both quotes. A day of week alone cannot establish it.
+const commonSeasonalClaim = /\b(?:viser|deler|har|utgjør|danner)\s+(?:et\s+)?(?:felles|samme)\s+sesongmønster\b/iu;
+const recurringYear = /\b(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar\s+seg\s+hvert\s+år)\b/iu;
+const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember|våren|sommeren|høsten|vinteren)\b/giu;
+const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
+function sharedSeasonUncited(candidate, quotesBySource) {
+  return scopedSentences(candidate.insight).some(sentence => {
+    if (!commonSeasonalClaim.test(sentence) ||
+        /\b(?:undersøk om|sjekk om|vet ikke om|usikkert om)\b/iu.test(sentence) ||
+        sentence.trimEnd().endsWith("?")) return false;
+    const claimed = seasonsIn(sentence);
+    const assertion = commonSeasonalClaim.exec(sentence);
+    const subjectTerms = new Set(evidenceAnchorTokens(sentence.slice(0,assertion.index)));
+    const periods = ["note","article"].map(source => new Set(quotesBySource[source].flatMap(quote =>
+      scopedSentences(quote).filter(line=>recurringYear.test(line) && !qualification.test(line)
+        && !line.trimEnd().endsWith("?") && evidenceAnchorTokens(line).some(word=>subjectTerms.has(word)))
+        .flatMap(line=>[...seasonsIn(line)]))));
+    if (!claimed.size) return ![...periods[0]].some(period=>periods[1].has(period));
+    return [...claimed].some(period=>!periods.every(set=>set.has(period)));
+  });
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -399,6 +448,12 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    }
+    if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
+      errors.push(`candidate:${index}:paired_causal_premise_not_cited`);
+    }
+    if (sharedSeasonUncited(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_seasonal_scope_not_cited`);
     }
     if (measurementOverrulesExperience(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_measurement_cannot_refute_experience`);
@@ -501,6 +556,12 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some(value => value.includes(":paired_annual_"))) {
     instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same series with the same denominator, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+  }
+  if (hasValidationCode(errors, "paired_causal_premise_not_cited")) {
+    instructions.push("En hypotese kan uttrykke en usikker lenke mellom belagte observasjoner. Ikke bruk et ubekreftet faktum som premiss. Beskriv det som faktisk er observert, eller gjør det ubekreftede om til et konkret spørsmål som bør testes.");
+  }
+  if (hasValidationCode(errors, "paired_seasonal_scope_not_cited")) {
+    instructions.push("Ikke kall et ukedagsmønster og én måned et felles sesongmønster. Krev sitatbelegg for samme tilbakevendende periode fra begge kildene, eller si hva som mangler.");
   }
   if (hasValidationCode(errors, "paired_measurement_cannot_refute_experience")) {
     instructions.push("Skill mellom det som ble fysisk målt og det folk rapporterte å oppleve. Ikke skriv at målingen avkrefter opplevelsen. Behold begge observasjoner og si hva som mangler for å sammenligne dem, for eksempel et felles tidspunkt eller en relevant målemetode.");
