@@ -14236,18 +14236,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Presens av gå på klosettet: gå på toalettet. Ordboken dokumenterer infinitivsformen. Klosett betegner et avtrede eller rom med slik innretning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/klosett",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Grunnordet klosett kom via tysk eller engelsk fra gammelfransk closet, knyttet til latin clausus (lukket).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/klosett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -14658,16 +14678,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I overført betydning: et trekk som kjennetegner en person. NAOB har den nøyaktige registerformen i et litterært belegg fra Dag Solstad, Genanse og verdighet (1994). Varemerke har også en konkret handelsrettslig betydning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/varemerke",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -15970,16 +16003,36 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bryske oppfordringer om å tie stille. NAOB dokumenterer hold snavla, og Bokmålsordboka dokumenterer hold tåta på deg. Kildene dokumenterer vendingene hver for seg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/snavl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/eng/bm/63564",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "utrop"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -15993,16 +16046,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Holde seg til strenge regler eller krav, for eksempel i moralsk eller praktisk sammenheng. Bokmålsordboka dokumenterer grunnformen holde seg på den smale sti.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/smal",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16768,16 +16834,36 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig, humoristisk uttrykk for livlig fest og stor stemning. Dokumentert i redaksjonell omtale av fest i Dagbladet og Norsk Tipping; betydningen er redaksjonelt utledet fra konteksten, ikke en ordbokdefinisjon.",
+      "sources": [
+        {
+          "title": "Dagbladet – På fest med Bon Jovi (indeksert utdrag)",
+          "url": "https://www.dagbladet.no/nyheter/pa-fest-med-bon-jovi/65672076",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Norsk Tipping – Ektepar alene med 12 rette",
+          "url": "https://www.norsk-tipping.no/artikler/alene-med-12-rette-vant-over-250-000-kroner",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18153,16 +18239,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En truende eller spøkefull beskjed om å gi noen en kraftig irettesettelse. NAOB dokumenterer grunnformen vise noen hvor David kjøpte ølet, blant annet i litteratur fra 1934 og 1954; uttrykkets opphav er ukjent.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8l_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -24301,20 +24399,56 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som substantiv: farge eller særpreg, særlig ved stemme eller tone. Formen er også preteritum av to verb lyde: å gi lyd eller ha en bestemt ordlyd, og å adlyde. Uten originalkontekst kan betydningen ikke avgjøres.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/l%C3%B8d",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lyde_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lyde_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "farger_og_former",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv",
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Substantivet lød er en dansk form av gammeldansk lyt, tilsvarende norrønt litr. Verbformene har andre ordhistorier.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/l%C3%B8d",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -24396,14 +24530,22 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Unndra seg ansvaret man har for noe. Bokmålsordboka dokumenterer formen løpe fra ansvaret sitt.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/34484",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "talemåter"
+          "handling_og_oppførsel"
         ],
         "word_classes": [
           "uttrykk"
@@ -25299,16 +25441,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Tiltaleform til en mann, som kan virke fortrolig eller nedlatende avhengig av sammenhengen. NAOB dokumenterer både moderne eksempel og eldre skrivemåte hos Ibsen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/min_4",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27678,16 +27833,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med svært høy fart. Originalformen er et utdrag av sammenligningen som et olja lyn; NAOB dokumenterer også som olja lyn i Tidens Tegn i 1928.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lynet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29746,16 +29913,36 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig og nedsettende eller spøkefull karakteristikk av noen som oppfattes som sprø eller gal. Ikke en medisinsk betegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pling_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bolle_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31923,16 +32110,35 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uttrykke stor begeistring eller anerkjennelse av noen. NAOB dokumenterer nærvarianten rose i høye toner; Gamereactor bruker rose i høye ordelag i omtale av en fotballspiller.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tone_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Gamereactor – Toni Kroos om Barcelona",
+          "url": "https://www.gamereactor.no/toni-kroos-hansi-flick-har-forvandlet-barcelona-1769933/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34475,18 +34681,46 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Registerformen omfatter skøyer, en person som gjerne spøker, og skøyerstreker, humoristiske påfunn som kan narre eller overraske andre. Begge grunnordene er dokumentert i Bokmålsordboka.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/sk%C3%B8yer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/54088",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Bokmålsordboka fører skøyer tilbake til et nederlandsk ord med betydningen omstreifer.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka",
+            "url": "https://ordbokene.no/bm/sk%C3%B8yer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -43371,20 +43605,40 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Oppfordring til å samarbeide og bidra til et felles mål. Dokumentert som hel formulering i Nasjonalforeningen for folkehelsens historikk og i frisørbransjens omtale av fellessatsing. Betydningen er en redaksjonell tolkning av bruksbelegg.",
+      "sources": [
+        {
+          "title": "Nasjonalforeningen for folkehelsen – organisasjonens historie",
+          "url": "https://nasjonalforeningen.no/om-oss/nasjonalforeningen-for-folkehelsens-historie/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Frisørfaget – Vi må trekke lasset sammen",
+          "url": "https://frisorfaget.no/content/vi-ma-trekke-lasset-sammen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00109"
       ],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
