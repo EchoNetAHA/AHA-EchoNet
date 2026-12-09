@@ -1,0 +1,21 @@
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { join } = require("node:path");
+const script = join(__dirname, "../scripts/aha-paired-insight-quality-benchmark.mjs");
+const run = (...flags) => JSON.parse(execFileSync(process.execPath, [script, "--long-source-scope", ...flags], {encoding:"utf8", timeout:15000}));
+const baseline = run(), broader = run("--context-quotes","--neutral-comparison"), targeted = run("--repair-kwh-context"), guarded = run("--guarded-recovery");
+const counts = ({goodShown,badWithheld}) => [goodShown,badWithheld];
+assert.deepEqual(counts(baseline), ["2/4","9/12"]);
+assert.deepEqual(counts(broader), ["4/4","5/12"]);
+assert.deepEqual(counts(targeted), ["3/4","9/12"]);
+assert.deepEqual(counts(guarded), ["4/4","9/12"]);
+const byId = new Map(guarded.results.map(row => [row.id,row]));
+for (const previous of baseline.results) {
+  const next = byId.get(previous.id);
+  assert.equal(next.want, previous.want);
+  if (previous.want === "withhold" || previous.observed === "show") {
+    assert.equal(next.observed, previous.observed, previous.id);
+  }
+}
+assert.equal(guarded.results.filter(row => row.gapRepaired).length, 1);
+console.log("AHA paired source recovery: 4/4 correct; all 9 previously rejected cases remain rejected.");

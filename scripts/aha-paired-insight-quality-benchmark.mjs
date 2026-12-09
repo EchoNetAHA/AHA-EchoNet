@@ -112,6 +112,26 @@ const proseControlCases = proseControl ? proseCapacityCases.filter(([id])=>prose
 const longSourceScope = process.argv.includes("--long-source-scope");
 const sourcedBench = longSourceScope ? await import("./aha-long-source-scope-fixtures.mjs") : null;
 const neutralComparison = longSourceScope && process.argv.includes("--neutral-comparison");
+const contextQuotes = longSourceScope && process.argv.includes("--context-quotes");
+const repairKwhContext = longSourceScope && (process.argv.includes("--repair-kwh-context") || process.argv.includes("--guarded-recovery"));
+const guardedRecovery = longSourceScope && process.argv.includes("--guarded-recovery");
+if (guardedRecovery && neutralComparison) throw new Error("Guarded recovery must use the original candidates.");
+let checkedBusGap = null;
+if (guardedRecovery) {
+  const {readFile} = await import("node:fs/promises");
+  const {compareSsb06669Gap} = await import("../server/ahaSsb06669GapPilot.js");
+  const snapshot = await readFile(new URL("../tests/fixtures/sourced/ssb-06669-2024-2025.json", import.meta.url), "utf8");
+  checkedBusGap = compareSsb06669Gap(snapshot, {fromYear: 2024, toYear: 2025});
+  assert.equal(checkedBusGap.status, "derived");
+}
+
+function regionalQuotes(note, article) {
+  return [note, article].map(text => text.slice(
+    text.indexOf("kalenderåret"),
+    text.indexOf(".", text.indexOf("Finnmark")) + 1
+  ));
+}
+if (contextQuotes && repairKwhContext) throw new Error("Run the two quote policies separately.");
 const cases = sourcedBench ? sourcedBench.longSourceScopeCases.map(row => {
   if (!neutralComparison || !["buss: sammenlignbar regional differanse","buss: fire tall men feil differanse"].includes(row[0])) return row;
   const [id,want,pair,insight,override] = row;
@@ -125,10 +145,53 @@ for (const [id, want, [note, article], insight, override] of cases) {
     why_it_matters:"Velg hva som bør undersøkes før en endring planlegges.", uncertainty:"Dette er observasjoner, ikke et forsøk.",
     confidence:"medium", causal_status:"not_causal", insight,
     evidence:passages.map(quote=>({quote,role:"supports"})), ...override };
+  if (contextQuotes) {
+    // Use the same exact, contiguous passages for every candidate on a pair,
+    // regardless of whether its ground-truth label says show or withhold.
+    const pair = sourcedBench.reviewedSourcePairs;
+    const quotes = note === pair.energy.note
+      ? [candidate.evidence[0].quote, article.split("\n\n")[1]]
+      : regionalQuotes(note, article);
+    for (const [i, quote] of quotes.entries()) {
+      assert.ok(quote.length > 0 && quote.length <= 420 && passages[i].includes(quote));
+    }
+    candidate.evidence = quotes.map(quote=>({quote,role:"supports"}));
+  }
   let attempts = 0;
-  const handler = createSemanticModelHandler({ model:"offline-fixture", hasOpenAIKey:true, openai:{ responses:{ create:async()=>{
+  let quoteRepaired = false;
+  let gapRepaired = false;
+  const handler = createSemanticModelHandler({ model:"offline-fixture", hasOpenAIKey:true, openai:{ responses:{ create:async(request)=>{
     attempts++;
-    return {output_parsed:{schema:format,candidates:insight?[candidate]:[]}};
+    let output = candidate;
+    const instructions = request.input[0]?.content ?? "";
+    // Simulate this one targeted retry, based on the endpoint's actual
+    // validation error. Never use want/id or substitute a different claim.
+    if (repairKwhContext && attempts > 1 && note === sourcedBench.reviewedSourcePairs.energy.note
+        && instructions.includes("candidate:0:paired_annual_values_not_supported")) {
+      const originalQuote = candidate.evidence[1].quote;
+      const paragraphs = article.split("\n\n").filter(paragraph => paragraph.includes(originalQuote));
+      if (paragraphs.length === 1 && paragraphs[0].length <= 420 && paragraphs[0] !== originalQuote) {
+        output = {...candidate,evidence:[candidate.evidence[0],{...candidate.evidence[1],quote:paragraphs[0]}]};
+        quoteRepaired = true;
+      }
+    }
+    if (guardedRecovery && attempts > 1 &&
+        note === sourcedBench.reviewedSourcePairs.bus.note && article === sourcedBench.reviewedSourcePairs.bus.article &&
+        instructions.includes("candidate:0:not_causal_contains_causal_language")) {
+      // The shadow check is bound to the existing reviewed pair and saved
+      // snapshot, not a regex-based rewrite of general-purpose prose.
+      const match = /^Forskjellen mellom Oslo og Finnmark i reiser med fylkeskommunale bussruter per innbygger økte fra (\d+) i (\d{4}) til (\d+) i (\d{4})\.$/u.exec(insight);
+      const {fromGap,fromYear,toGap,toYear,delta} = checkedBusGap.comparison;
+      const expected = [fromGap,fromYear,toGap,toYear];
+      const quotes = regionalQuotes(note,article);
+      if (match && delta > 0 && match.slice(1).every((value,index) => Number(value) === expected[index])
+          && quotes.every((quote,i) => quote.length > 0 && quote.length <= 420 && passages[i].includes(quote))) {
+        output = {...candidate,insight:insight.replace("økte fra","var").replace(`til ${toGap}`,`og ${toGap}`),
+          evidence:quotes.map((quote,i) => ({...candidate.evidence[i],quote}))};
+        gapRepaired = true;
+      }
+    }
+    return {output_parsed:{schema:format,candidates:insight?[output]:[]}};
   } } } });
   const res = {statusCode:200,status(code){this.statusCode=code;return this;},json(body){this.body=body;return this;}};
   await handler({body:{format,source_pair:{note,article},semantic_context:{entities:[],concepts:[],relations:[],source_claims:candidate.evidence.map(({quote:text})=>({text}))}}},res);
@@ -142,11 +205,17 @@ for (const [id, want, [note, article], insight, override] of cases) {
     assert.equal(res.body.validation_status,"passed");
     assert.equal(attempts,1);
   }
-  results.push({id,want,observed,validation:res.body.validation_status,retries:attempts-1,errors:res.body.validation_errors??[]});
+  results.push({id,want,observed,validation:res.body.validation_status,retries:attempts-1,...(repairKwhContext ? {quoteRepaired,gapRepaired} : {}),errors:res.body.validation_errors??[]});
 }
 const tally = want => {
   const group=results.filter(r=>r.want===want);
   return group.filter(r=>r.want===r.observed).length+"/"+group.length;
 };
-console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
 if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
+
+if (guardedRecovery) {
+  assert.equal(tally("show"), "4/4");
+  assert.equal(tally("withhold"), "9/12");
+  assert.equal(results.filter(r => r.gapRepaired && r.want === "withhold").length, 0);
+}
