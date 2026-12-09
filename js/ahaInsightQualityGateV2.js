@@ -151,6 +151,10 @@
 
     if (evidence.length < 2 || evidence.length > 3) reasons.push("evidence_count_invalid");
     const uniqueQuotes = new Set();
+    // A limitation can qualify a claim, but cannot substitute for positive support.
+    if (!evidence.some((item) => item?.role === "supports" && typeof item.quote === "string" && item.quote.trim() && source.includes(item.quote))) {
+      reasons.push("evidence_support_missing");
+    }
     evidence.forEach((item, evidenceIndex) => {
       const quote = String(item?.quote || "");
       if (!quote || !source.includes(quote)) reasons.push(`evidence_not_exact:${evidenceIndex}`);
@@ -172,7 +176,7 @@
     if (groundingScore < 0.08) reasons.push("evidence_semantic_disconnect");
 
     const usesCausalLanguage = CAUSAL_LANGUAGE.test(insight);
-    const evidenceHasExplicitCausality = evidence.some((item) => EXPLICIT_CAUSAL_SOURCE.test(String(item?.quote || "")));
+    const evidenceHasExplicitCausality = evidence.some((item) => item?.role === "supports" && EXPLICIT_CAUSAL_SOURCE.test(String(item?.quote || "")));
     const sourceRejectsSimpleCausality = ANTI_CAUSAL_SOURCE.test(source);
     if (sourceRejectsSimpleCausality && (causalStatus !== "not_causal" || usesCausalLanguage)) {
       reasons.push("causality_contradicted_by_source");
