@@ -729,6 +729,9 @@ function retryInstruction(validationErrors = []) {
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
   }
+  if (hasValidationCode(errors, "paired_measurement_weather_not_supported")) {
+    instructions.push("WEATHER OF INSPECTION: Quote the documented weather for the inspection at that exact site and, if named, the same room. A proposed inspection, a different room or conflicting sources do not prove the observed condition. Omit the unsupported statement or ask which conditions were measured.");
+  }
   if (["paired_observation_outside_measurement_scope","paired_measurement_scope_gap_not_proven"]
       .some(code => hasValidationCode(errors,code))) {
     instructions.push("WEATHER SCOPE: Compare what was reported and measured at the same site, with each explicit weather condition in its own verbatim quotation. Do not dismiss a report from another condition or assert a coverage gap that the sources do not establish. If ambiguous, ask what was measured rather than making a finding.");
@@ -758,6 +761,12 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_qualification")) {
     instructions.push("SCOPE CHECK: The nearby context for the cited figure limits the measured group. Do not compare it with an unqualified figure or apply it to a broader group.");
+  }
+  if (hasValidationCode(errors, "paired_typed_annual_equality_precision_unclear")) {
+    instructions.push("ROUNDING: Equal rounded figures are not evidence of an unchanged underlying measure. Report only that the displayed figures match, or ask for sufficiently precise values.");
+  }
+  if (hasValidationCode(errors, "paired_typed_annual_test_result_not_cited")) {
+    instructions.push("STATISTICAL TEST: Quote the reported test outcome for the same metric, site, denominator and years. Do not infer significance from two displayed values, nor equality from non-significance.");
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_correction")) {
     instructions.push("CORRECTED SOURCE VALUE: Read the next sentence after the cited measurement. Do not compare the old or out-of-scope value. Cite the correction; omit the comparison if either value is no longer established.");

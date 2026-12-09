@@ -12,6 +12,11 @@ const sourceWeather = {
   rain: /\b(?:i|under)\s+(?:regn(?:et|vær)?|nedbør)\b|\bnår\s+det\s+regner\b/iu
 };
 const directGap = /\b(?:dekker|omfatter|testet|målte)\s+ikke\b|\b(?:ble|er)\s+ikke\s+(?:testet|målt)\b/iu;
+// The weather of an observed inspection is itself an assertion, independent
+// of whether a follow-up question draws a conclusion from it.
+const recordedWeather = /\b(?:ble|var)\s+(?:gjennomført|utført|foretatt|gjort)\s+(?:i|under)\s+(?:tørt\s+vær|regn(?:et|vær)?|nedbør)\b/iu;
+const correctedWeather = /^\s*(?:rettelse|oppdatert|korrigering):\s*(?:målingen|kontrollen|testen)\s+var\s+(?:i|under)\s+(?:tørt\s+vær|regn(?:et|vær)?|nedbør)\b/iu;
+const notObserved = /\b(?:ikke|aldri|kunne|ville|skulle|skal|bør|dersom|hvis)\b/iu;
 const dismisses = /\b(?:viser|beviser|betyr|slår fast)\s+at\b[^.!?]{0,160}\b(?:ikke\s+(?:trenger|behøver|er\s+nødvendig)|ikke\s+lenger\s+er\s+et\s+problem)\b|\b(?:avkrefter|avfeier|utelukker)\b/iu;
 const rainWords = /\b(?:regn(?:et|vær|situasjonen)?|regner|nedbør)\b/iu;
 const dryWords = /\btørt\s+vær\b/iu;
@@ -33,24 +38,46 @@ function scopes(line, vocabulary = sourceWeather) {
   }
   return [...found];
 }
-function rows(text, marker) {
+function observedScopes(line) {
+  const results = splitPairedContrasts(line).flatMap(clause=>{
+    const observation=recordedWeather.exec(clause) ?? correctedWeather.exec(clause);
+    if (!observation || notObserved.test(clause.slice(0,observation.index))) return [];
+    return scopes(observation[0]);
+  });
+  return [...new Set(results)];
+}
+function rows(text, marker, forRecordedWeather = false) {
   return String(text ?? "").split(/\r?\n[\t ]*\r?\n/u).flatMap(paragraph=>{
-    let prior = [];
+    let prior = [], priorRooms = [];
     return lines(paragraph).flatMap(line=>{
-      const conditions = scopes(line);
-      const explicit = !line.endsWith("?") && marker.test(line) ? sitesOf(line) : [];
+      const conditions = forRecordedWeather ? observedScopes(line) : scopes(line);
+      const explicitRooms = forRecordedWeather ? roomsOf(line) : [];
+      const explicit = !line.endsWith("?") && marker.test(line)
+        ? (forRecordedWeather ? observedWeatherSites(line) : sitesOf(line)) : [];
       // A nearby explicit correction can contradict a quote without
       // repeating the site. Do not silently choose one of the two readings.
       const names = explicit.length ? explicit : marker===measurement && scopedCorrection.test(line)
         && conditions.length && prior.length===1 ? prior : [];
+      const rooms = explicitRooms.length || explicit.length ? explicitRooms : priorRooms;
       prior = explicit;
-      return names.map(name=>({name,conditions}));
+      priorRooms = explicitRooms;
+      return names.map(name=>({name,conditions,rooms}));
     });
   });
 }
 function explicitCondition(rows,name) {
   const sameSite = rows.filter(row=>row.name===name).flatMap(row=>row.conditions);
   return [...new Set(sameSite)];
+}
+
+function observedWeatherSites(line) {
+  const roomWords = roomsOf(line);
+  return [...new Set(sitesOf(line))].filter(name=>!roomsOf(name).some(room=>roomWords.includes(room)));
+}
+function observedWeatherConditions(source, name, rooms) {
+  const scoped = rows(source,measurement,true).filter(row=>row.name===name
+    && (rooms.length===0 ? row.rooms.length===0 : row.rooms.length===1 && row.rooms[0]===rooms[0]));
+  return explicitCondition(scoped,name);
 }
 
 export function pairedConditionErrors(candidate, quotesBySource, sourcePair) {
@@ -64,6 +91,19 @@ export function pairedConditionErrors(candidate, quotesBySource, sourcePair) {
     const gap=directGap.test(statement);
     const named = [rainWords.test(statement) && "rain", dryWords.test(statement) && "dry"].filter(Boolean);
     const dismissal=!gap && dismisses.test(statement) && !/\b(?:viser|betyr|avkrefter|utelukker)\s+ikke\b/iu.test(statement);
+    const observed = !gap && !dismissal && recordedWeather.test(statement) ? observedScopes(statement) : [];
+    const names = observedWeatherSites(statement);
+    if (observed.length === 1 && names.length === 1) {
+      const name = names[0];
+      const rooms = roomsOf(statement);
+      const supported = rooms.length <= 1 && sides.some(side=>{
+        const cited = [...new Set((quotesBySource[side] || []).flatMap(quote=>observedWeatherConditions(quote,name,rooms)))];
+        const actual = observedWeatherConditions(sourcePair[side],name,rooms);
+        return cited.length === 1 && actual.length === 1
+          && cited[0] === observed[0] && actual[0] === observed[0];
+      });
+      if (!supported) errors.add("paired_measurement_weather_not_supported");
+    }
     if (!gap && !dismissal) continue;
     for (const name of sitesOf(statement)) {
       for (const [i,measured] of sides.entries()) {

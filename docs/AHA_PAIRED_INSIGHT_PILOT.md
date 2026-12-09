@@ -305,3 +305,14 @@ Likewise, a request to measure booked and walk-in customers separately
 must be grounded in the quoted customer groups and the same service
 location. A mention of those groups without a wait-time measure is not a
 basis for the comparison.
+
+An explicit “unchanged” or “no difference” conclusion for an annual
+measure needs two independent, matching values, one unit and population,
+and the same site. The same displayed rounded numbers may be stated as
+such but do not prove the underlying measure was unchanged. This check
+does not infer statistical significance or compare unspecified populations.
+For explicit statistical significance claims, quote a reported test
+outcome for the same measure, site, group and years, with no conflicting
+reported outcome elsewhere in context. Matching observed values do not
+establish statistical non-significance, and reporting non-significance
+does not establish equality.

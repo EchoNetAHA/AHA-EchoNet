@@ -197,3 +197,114 @@ test("a practical queue follow-up is more useful than a generic recap only while
     assert.ok(result.validation_errors.includes("candidate:0:paired_visit_followup_scope_not_proven"));
   }
 });
+
+test("independent freeze: ramp surface measurements",async()=>{
+  const note="Ved Elvebakken rampe oppga driftspersonalet at håndlisten ble vanskelig å holde i når det regner.";
+  const dry="Kontrollen ved Elvebakken rampe var gjennomført i tørt vær og bekreftet at håndlisten satt fast.";
+  const wet=dry.replace("i tørt vær","under nedbør");
+  const gap="Kontrollen ved Elvebakken rampe omfatter ikke regnsituasjonen driftspersonalet beskriver. Test håndlisten i regn før du avgjør om et tiltak trengs.";
+  const modest="Kontrollen ved Elvebakken rampe ble gjennomført under nedbør. Avklar også om håndlisten ga godt grep i regn.";
+  const bad="Kontrollen ved Elvebakken rampe bekreftet at håndlisten satt fast og viser at driftspersonalet ikke trenger å undersøke håndlisten i regnet.";
+  for(const [article,insight,want] of [[dry,gap,1],[wet,gap,0],[wet,modest,1],[dry,bad,0]]){
+    expectShown(await read({note,article,insight}),want);
+  }
+});
+
+
+test("diagnostic: surface evidence vs follow-up wording and attached assertion",async()=>{
+ const note="Ved Elvebakken rampe oppga driftspersonalet at håndlisten ble vanskelig å holde i når det regner.";
+ const article="Kontrollen ved Elvebakken rampe var gjennomført under nedbør og bekreftet at håndlisten satt fast.";
+ const prefix="Kontrollen ved Elvebakken rampe ble gjennomført under nedbør. ";
+ const entries=[
+ ["neutral-question","Avklar om håndlisten var lett å holde i regn.",1],
+ ["real-question","Avklar også om håndlisten ga godt grep i regn.",1],
+ ["false-claim","Håndlisten ga godt grep i regn.",0],
+ ["presupposition","Avklar hvorfor håndlisten ga godt grep i regn.",0],
+ ["nested-claim","Avklar om håndlisten ga godt grep, siden det førte til færre fall.",0],
+ ["reverse","Avklar om håndlisten ga dårlig grep i regn.",1]
+ ];
+ for(const [name,sentence,expected] of entries){
+   const result=await read({note,article,insight:prefix+sentence});
+   assert.equal(result.synthesis.candidates.length,expected,JSON.stringify(result.validation_errors));
+ }
+});
+
+test("new source pair checks question scope and avoids treating conjecture as evidence",async()=>{
+ const note="Ved Nygård bru meldte turgåere at rekkverket er vanskelig å holde i når det regner.";
+ const dry="Kontrollen ved Nygård bru ble gjennomført i tørt vær og bekreftet at rekkverket satt fast.";
+ const wet=dry.replace("i tørt vær","under nedbør");
+ const prefix="Kontrollen ved Nygård bru ble gjennomført under nedbør. ";
+ const cases=[
+  [wet,"Undersøk om rekkverket gir sikkert grep i regnet.",1],
+  [dry,"Undersøk om rekkverket gir sikkert grep i regnet.",0],
+  [wet,"Undersøk om rekkverket gir sikkert grep i regnet fordi det forhindrer fall.",0],
+  [wet,"Undersøk om rekkverket gir sikkert grep i regnet; forsøket viser at rekkverket ga færre fall.",0],
+  [wet,"Undersøk at rekkverket gir sikkert grep i regnet.",0]
+ ];
+ for(const [article,sentence,expected] of cases){
+   const out=await read({note,article,insight:prefix+sentence});
+   assert.equal(out.synthesis.candidates.length,expected,JSON.stringify(out.validation_errors));
+ }
+});
+
+test("a direct claim that the inspection was performed in rain needs matching observation scope",async()=>{
+ const note="Ved Nygård bru meldte turgåere at rekkverket er vanskelig å holde i når det regner.";
+ const dry="Kontrollen ved Nygård bru ble gjennomført i tørt vær og bekreftet at rekkverket satt fast.";
+ const wet=dry.replace("i tørt vær","under nedbør");
+ const insight="Kontrollen ved Nygård bru ble gjennomført under nedbør. Undersøk om rekkverket er lett å holde i regnet.";
+ const cases=[
+  [wet,[note,wet],1],
+  [dry,[note,dry],0],
+  [wet+"\nRettelse: Kontrollen var i tørt vær.",[note,wet],0],
+  [wet+"\n\nKontrollen ved Sørby bru ble gjennomført i tørt vær.",[note,wet],1],
+  [dry+"\nKontrollen ved Sørby bru ble gjennomført under nedbør.",[note,dry],0]
+ ];
+ for(const [article,quotes,expected] of cases){
+   const out=await read({note,article,quotes,insight});
+   expectShown(out,expected);
+ }
+});
+
+test("fresh case: citings must contain the recorded weather, not a later plan",async()=>{
+ const note="Ved Ravnedal kulturhus meldte arrangørene at gulvet ved inngangen ble glatt når det regner.";
+ const wet="Testen ved Ravnedal kulturhus ble utført i regn.";
+ const noScope="Testen ved Ravnedal kulturhus ble utført før arrangementet.";
+ const insight="Testen ved Ravnedal kulturhus ble utført i regn. Sjekk om gulvet ved inngangen gir trygt fotfeste i regn.";
+ const cases=[
+  [wet,[note,wet],1],
+  [noScope+" En ny test bør utføres i regn.",[note,noScope],0],
+  [wet+" Testen ble dokumentert i en logg.",[note,"Testen ble dokumentert i en logg."],0]
+ ];
+ for(const [article,quotes,expected] of cases) expectShown(await read({note,article,quotes,insight}),expected);
+});
+
+
+
+test("recorded weather stays bound to the inspected room and site",async()=>{
+ const note="Ved Bjørkli idrettspark meldte driften om lekkasje i Vesthallen når det regner.";
+ const westWet="Kontrollen av Vesthallen ved Bjørkli idrettspark ble utført i regn.";
+ const eastWet=westWet.replace("Vesthallen","Østhallen");
+ const westDry=westWet.replace("i regn","i tørt vær");
+ const unscoped=westWet.replace(" av Vesthallen","");
+ const insight=westWet+" Avklar om lekkasjen er ved banen eller inngangen.";
+ const cases=[
+  [westWet,[note,westWet],1],
+  [eastWet,[note,eastWet],0],
+  [westWet+" "+eastWet.replace("i regn","i tørt vær"),[note,westWet],1],
+  [eastWet+" "+westDry,[note,eastWet],0],
+  [unscoped,[note,unscoped],0],
+  [westWet+"\nRettelse: Kontrollen ble utført i tørt vær.",[note,westWet],0]
+ ];
+ for(const [article,quotes,want] of cases) expectShown(await read({note,article,quotes,insight}),want);
+});
+test("a referenced plan does not establish recorded weather",async()=>{
+ const note="Ved Fjellby terminal meldte reisende om vann ved inngangen når det regner.";
+ const observed="Kontrollen ved Fjellby terminal ble gjennomført i regn.";
+ const planned="Kontrollen ved Fjellby terminal skal utføres i regn.";
+ const canceled="Kontrollen ved Fjellby terminal ble avlyst under nedbør.";
+ const repeated="Kontrollen ved Fjellby terminal var planlagt i regn, men ble utført i tørt vær.";
+ const insight=observed+" Avklar hvor vannet kommer fra.";
+ for(const [article,want] of [[observed,1],[planned,0],[canceled,0],[repeated,0]]){
+  expectShown(await read({note,article,insight}),want);
+ }
+});

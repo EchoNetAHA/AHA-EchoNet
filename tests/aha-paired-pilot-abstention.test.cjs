@@ -71,3 +71,15 @@ test("a proposed control tells the user which evidence is missing",async()=>{
 test("a proposed queue follow-up names the same desk and the two customer groups",async()=>{
   assert.match(await evaluate("blocked",["candidate:0:paired_visit_followup_scope_not_proven"]),/samme servicested.*med og uten timebestilling/iu);
 });
+
+test("equal rounded numbers are explained without asserting no change",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_equality_precision_unclear"]),/avrundede tall.*uavrundede tall/iu);
+});
+
+test("statistical significance needs the actual test result",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_test_result_not_cited"]),/statistiske testen.*like/iu);
+});
+
+test("an unsupported weather assertion asks for a matching inspection",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_measurement_weather_not_supported"]),/hvilket vær.*samme sted.*rom/iu);
+});

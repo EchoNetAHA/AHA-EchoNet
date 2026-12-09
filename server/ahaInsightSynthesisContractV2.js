@@ -43,11 +43,20 @@ const ADDITIONAL_CAUSAL_LIMITATIONS = Object.freeze([
 // standalone follow-up imperative is exempt; inspect the rest as before.
 const pairedAdviceConnector = /([.!]\s+)((?:legg|mål|registrer|planlegg|sammenlign|skill|velg|sett)\s+)derfor(?=\s)([^.!?;:\n]+)(?=[.!?]|$)/giu;
 const embeddedAssertion = /\b(?:at|fordi|siden|slik at|for å sikre|for å unngå)\b|\bmerke til\b/iu;
+// A standalone "avklar om" asks for a measurement; it does not claim the result.
+const pairedOpenCheck = /(^|[.!?]\s+)((?:avklar|undersøk|sjekk)\s+(?:også\s+)?om\s+)([^.!?,:;\n]+)(?=[.!?]|$)/giu;
+const ambiguousGiving = /(?<![\p{L}\p{N}_])(?:ga|gir)(?![\p{L}\p{N}_])/giu;
+const ambiguousGivingToken = /(?<![\p{L}\p{N}_])(?:ga|gir)(?![\p{L}\p{N}_])/iu;
+const openCheckExtraClause = /\b(?:og|eller|men|som|der|uten|selv)\b/iu;
 function causalLanguageInInsight(insight, paired) {
   if (!paired) return CAUSAL_LANGUAGE.test(insight);
   const screened = insight.replace(pairedAdviceConnector, (match,boundary,imperative,rest)=>
     embeddedAssertion.test(rest) ? match : boundary+imperative.trimEnd()+rest);
-  return CAUSAL_LANGUAGE.test(screened);
+  const openChecksScreened = screened.replace(pairedOpenCheck, (match,boundary,question,clause)=>{
+    if (embeddedAssertion.test(clause) || openCheckExtraClause.test(clause) || !ambiguousGivingToken.test(clause)) return match;
+    return boundary + question + clause.replace(ambiguousGiving, "");
+  });
+  return CAUSAL_LANGUAGE.test(openChecksScreened);
 }
 
 function sourceLimitsCausalClaim(text) {

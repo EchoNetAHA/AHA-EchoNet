@@ -78,3 +78,85 @@ test("an open lead cannot shield a new conclusion after a contrast", async () =>
   const result = await deliver("uncertainty",claim,[paper[0],article],paperHeadline,paper);
   assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
 });
+
+const unchanged = "Papirforbruket ved Ås skole var uendret per elev fra 2023 til 2024.";
+const equalPaper = [paper[0],paper[1].replace("10 kg","13 kg")];
+
+test("an unchanged measure requires the same two cited values and the same group", async () => {
+  for(const [article,count] of [
+    [equalPaper[1],1],[paper[1],0],[equalPaper[1].replace("per elev","per person"),0],
+    [equalPaper[1].replace("kg","liter"),0],[equalPaper[1].replace("Ås skole","Eik skole"),0]
+  ]){
+    const r=await deliver("insight",unchanged,[paper[0],article],paperHeadline);
+    assert.equal(r.synthesis.candidates.length,count,JSON.stringify(r.validation_errors));
+  }
+});
+
+test("unchanged is still an assertion in the explanation but not in an open question",async()=>{
+  const r=await deliver("why_it_matters",unchanged,paper,paperHeadline);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+  assert.ok(r.validation_errors.includes("candidate:0:paired_typed_annual_change_incorrect"));
+  const question="Avklar om papirforbruket ved Ås skole var uendret per elev fra 2023 til 2024.";
+  const open=await deliver("uncertainty",question,paper,paperHeadline);
+  assert.equal(open.synthesis.candidates.length,1,JSON.stringify(open.validation_errors));
+});
+
+test("matching rounded display values do not prove the underlying result was unchanged",async()=>{
+  const sources=[equalPaper[0],equalPaper[1]+" Tallene er avrundet."];
+  const r=await deliver("insight",unchanged,sources,paperHeadline,equalPaper);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+  const report=await deliver("insight","De oppgitte tallene for papirforbruket ved Ås skole er like per elev i 2023 og 2024.",sources,paperHeadline,equalPaper);
+  assert.equal(report.synthesis.candidates.length,1,JSON.stringify(report.validation_errors));
+});
+
+test("saying there was no difference does not bypass an independently cited annual comparison",async()=>{
+  const noDifference="Det var ingen forskjell i papirforbruket ved Ås skole per elev mellom 2023 og 2024.";
+  for(const [sources,want] of [[equalPaper,1],[paper,0]]){
+    const r=await deliver("abstraction",noDifference,sources,paperHeadline);
+    assert.equal(r.synthesis.candidates.length,want,JSON.stringify(r.validation_errors));
+  }
+});
+
+test("an equally plausible different same-scope reading outside a short quote makes equality unproven",async()=>{
+  const article=equalPaper[1]+"\n\nI 2024 var papirforbruket ved Ås skole 12 kg per elev.";
+  const r=await deliver("insight",unchanged,[paper[0],article],paperHeadline,equalPaper);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+});
+
+test("rounded values cannot prove equality even when the note comes between the exact quote and next paragraph",async()=>{
+  const source=equalPaper[1]+" Verdiene er rundet av til nærmeste heltall.\n\nUtlånet økte.";
+  const r=await deliver("insight",unchanged,[paper[0],source],paperHeadline,equalPaper);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+});
+
+const noTestClaim = "Det var ingen statistisk signifikant forskjell i papirforbruket ved Ås skole per elev mellom 2023 og 2024.";
+const matchedTest = "Testen viste ingen statistisk signifikant forskjell i papirforbruket ved Ås skole per elev mellom 2023 og 2024.";
+test("annual amounts alone do not establish the result of a statistical test",async()=>{
+  for(const sources of [paper,equalPaper]){
+    const r=await deliver("abstraction",noTestClaim,sources,paperHeadline);
+    assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+    assert.ok(r.validation_errors.includes("candidate:0:paired_typed_annual_test_result_not_cited"));
+  }
+});
+test("a cited scoped test outcome may be reported, but not for another population or from hidden context",async()=>{
+  for(const [extra,count] of [[matchedTest,1],[matchedTest.replace("per elev","per person"),0]]){
+    const sources=[paper[0],paper[1]+" "+extra];
+    const r=await deliver("insight",noTestClaim,sources,paperHeadline,sources);
+    assert.equal(r.synthesis.candidates.length,count,JSON.stringify(r.validation_errors));
+  }
+  const hidden=[paper[0],paper[1]+" "+matchedTest];
+  const notCited=await deliver("insight",noTestClaim,hidden,paperHeadline,paper);
+  assert.equal(notCited.synthesis.candidates.length,0,JSON.stringify(notCited.validation_errors));
+});
+test("an exact no-change statement must not borrow kind from a non-significant test",async()=>{
+  const sources=[paper[0],paper[1]+" "+matchedTest];
+  const r=await deliver("insight",unchanged,sources,paperHeadline,sources);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+});
+
+test("a revision in source context cannot be hidden by quoting the earlier test",async()=>{
+  const original=paper[1]+" "+matchedTest;
+  const revised=original+" Rettelse: "+matchedTest.replace("ingen statistisk","en statistisk");
+  const r=await deliver("insight",noTestClaim,[paper[0],revised],paperHeadline,[paper[0],original]);
+  assert.equal(r.synthesis.candidates.length,0,JSON.stringify(r.validation_errors));
+});

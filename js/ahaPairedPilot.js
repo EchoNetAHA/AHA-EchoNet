@@ -61,12 +61,15 @@
       return "Tidskonklusjonen kunne ikke bekreftes. Sjekk klokkeslett, dato og sted for leveringen og åpningen.";
     }
     const nextSteps = [
+      [["paired_typed_annual_test_result_not_cited"], "Finn en kilde som oppgir resultatet av den statistiske testen for samme gruppe. At en forskjell ikke er signifikant, betyr ikke at gruppene er like."],
+      [["paired_typed_annual_equality_precision_unclear"], "Like avrundede tall betyr ikke nødvendigvis at målingen er uendret. Si at de oppgitte tallene er like, eller finn uavrundede tall."],
       [["paired_visit_followup_scope_not_proven"], "Finn belegg fra samme servicested og sjekk hvem som ble målt, før du foreslår å sammenligne dem med og uten timebestilling."],
       [["paired_followup_scope_not_proven"], "Sjekk at kildene gjelder samme rom, og finn belegg for begge tidspunktene før du foreslår en sammenligning."],
       [["paired_visit_group_outside_measurement_scope", "paired_visit_group_gap_not_proven"], "Sjekk hvem som faktisk ble målt. Sammenlign ventetiden for dem med og uten timebestilling hver for seg."],
       [["paired_observation_outside_daypart_scope"], "Sjekk om målingen gjelder samme tidspunkt som situasjonen folk beskriver."],
       [["paired_measurement_daypart_gap_not_proven"], "Finn utdrag fra begge kildene som viser både sted og tidspunkt før du slår fast at målingen gjaldt en annen del av dagen."],
       [["paired_observation_outside_measurement_scope"], "Sjekk om været under målingen samsvarer med situasjonen folk beskriver. Bruk ikke målingen til å avfeie et annet værforhold."],
+      [["paired_measurement_weather_not_supported"], "Sjekk hvilket vær kilden oppgir for kontrollen på samme sted og i samme rom, hvis et rom er nevnt."],
       [["paired_measurement_scope_gap_not_proven"], "Sjekk hvilket vær begge kildene beskriver før du konkluderer med at målingen ikke dekket situasjonen."],
       [["paired_typed_annual_visible_correction"], "Kilden har en rettelse. Bruk den korrigerte verdien i stedet for det eldre tallet."],
       [["paired_annual_coverage_unclear", "paired_annual_coverage_not_supported"], "Sjekk om fritidsboliger er med i begge tallene. Bruk samme avgrensning."],
