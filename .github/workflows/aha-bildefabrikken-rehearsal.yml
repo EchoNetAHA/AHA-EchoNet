@@ -63,5 +63,9 @@ jobs:
       - name: Native scanner dependency (no install scripts)
         run: |
           npm install --prefix "$RUNNER_TEMP/bf-fysen-deps" --ignore-scripts --no-audit --no-fund --save-exact typescript@5.9.2
-          ln -s "$RUNNER_TEMP/bf-fysen-deps/node_modules" .bf-fysen-verify/apps/web/node_modules
+          mkdir -p .bf-fysen-verify/apps/web/node_modules
+          ln -s "$RUNNER_TEMP/bf-fysen-deps/node_modules/typescript" .bf-fysen-verify/apps/web/node_modules/typescript
+          git -C .bf-fysen-verify check-ignore apps/web/node_modules/typescript
+          git -C .bf-fysen-verify status --porcelain --untracked-files=all
+          test -z "$(git -C .bf-fysen-verify status --porcelain --untracked-files=all)"
       - run: node scripts/bildefabrikken-verify-fysen-snapshot.mjs .bf-fysen-verify
