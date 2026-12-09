@@ -34,13 +34,13 @@ const result = {
 };
 const source_pair = { note, article };
 
-for (const scenario of ["valid", "empty", "wrong-label", "provider-error"]) {
+for (const scenario of ["valid", "empty", "unsupported", "wrong-label", "provider-error"]) {
   test("pilot separates sources and handles " + scenario, async ({ page }) => {
     const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
     const handler = createSemanticModelHandler({ hasOpenAIKey:true, model:"fake-model",
       openai:{ responses:{ async create() {
         if (scenario === "provider-error") throw Object.assign(new Error("quota"), { status:429, code:"insufficient_quota" });
-        return { output_parsed:{ schema:"aha_insight_synthesis_output_v2", candidates:scenario === "empty" ? [] : [result] } };
+        return { output_parsed:{ schema:"aha_insight_synthesis_output_v2", candidates:scenario === "empty" ? [] : scenario === "unsupported" ? [{...result,evidence:[result.evidence[0],{...result.evidence[1],role:"limits"}]}] : [result] } };
       } } }
     });
     const posted = [];
@@ -69,10 +69,12 @@ for (const scenario of ["valid", "empty", "wrong-label", "provider-error"]) {
     } else {
       await expect(page.getByRole("status")).toContainText({
         empty:"Ingen godt nok underbygd innsikt",
+        unsupported:"Finn ett relevant utdrag fra hver kilde",
         "wrong-label":"Kunne ikke verifisere kildesitatene",
         "provider-error":"Modellen svarte ikke"
       }[scenario]);
       await expect(card).toBeHidden();
+      if (scenario === "unsupported") await expect(page.getByRole("status")).not.toContainText("candidate:");
     }
     expect(posted).toHaveLength(1);
     expect(posted[0].source_pair).toEqual(source_pair);

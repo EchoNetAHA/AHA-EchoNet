@@ -121,3 +121,10 @@ retting (mot 5/5 og 5/7 på `86014bd`). Ny uendret
 Neste robuste kontroll bør skille en metodesetning fra et nytt emne og
 knytte også muntlige avgrensninger til korrekt mål, uten å arve dem fra
 andre målinger. Ingen ekte modellkall i disse målingene.
+
+I nettleserpiloten får kildeavvisning et neste steg: finn et relevant
+utdrag fra hver kilde, sjekk at tallene gjelder samme gruppe og tidsrom,
+eller se hva én kilde faktisk endrer ved lesningen av den andre.
+Piloten viser ikke rå valideringskoder eller kandidaten som ble avvist.
+Tomt, godkjent modellsvar er fortsatt forskjellig fra en avvisning
+og fra at leverandøren ikke svarte. Piloten lagrer ikke kildetekstene.

@@ -44,6 +44,24 @@
     }
     $("result").hidden = false;
   }
+  function abstentionMessage(payload) {
+    if (payload.validation_status !== "blocked") return "Ingen godt nok underbygd innsikt fra begge kildene.";
+    // Translate known error codes, never show raw diagnostics or model text.
+    const codes = new Set((Array.isArray(payload.validation_errors) ? payload.validation_errors : [])
+      .filter(error => typeof error === "string")
+      .map(error => error.replace(/^candidate:\d+:/u, "")));
+    if (["paired_typed_annual_visible_qualification", "paired_typed_annual_scope_unclear",
+         "paired_sample_ratio_cannot_scale_population"].some(code => codes.has(code))) {
+      return "Kildene gir ikke grunnlag for sammenligningen. Sjekk om tallene gjelder samme gruppe og tidsrom.";
+    }
+    if (["paired_support_missing:note", "paired_support_missing:article"].some(code => codes.has(code))) {
+      return "Påstanden mangler støtte fra begge kildene. Finn ett relevant utdrag fra hver kilde.";
+    }
+    if (codes.has("paired_summary_only")) {
+      return "Kildene ble bare oppsummert. Se etter hva den ene kilden endrer i hvordan du leser den andre.";
+    }
+    return "Forslaget besto ikke kildekontrollen. Ingen innsikt vises.";
+  }
   function validateEvidence(payload, pair) {
     const candidate = payload.synthesis.candidates[0];
     const entries = candidate?.evidence;
@@ -122,7 +140,7 @@
         || data.policy?.canonical_write !== false || data.policy?.chamber_write !== false || data.policy?.meta_write !== false) {
         status("Kunne ikke verifisere kildesitatene. Ingen innsikt vises."); return;
       }
-      if (!candidates.length) { status("Ingen godt nok underbygd innsikt fra begge kildene."); return; }
+      if (!candidates.length) { status(abstentionMessage(data)); return; }
       const evidence = validateEvidence(data, pair);
       const candidate = candidates[0];
       if (!evidence || typeof candidate.insight !== "string" || typeof candidate.why_it_matters !== "string") {

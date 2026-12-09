@@ -1,0 +1,38 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const source=fs.readFileSync(path.join(__dirname,"../js/ahaPairedPilot.js"),"utf8");
+function element() {
+  return {handlers:{},textContent:"",value:"",hidden:false,disabled:false,
+    addEventListener(name,callback){this.handlers[name]=callback;},replaceChildren(){}};
+}
+async function evaluate(validation_status,validation_errors,ok=true) {
+  const nodes=new Map();
+  const pick=id=>{ if(!nodes.has(id)) nodes.set(id,element()); return nodes.get(id); };
+  let requests=0;
+  const response={ok:true,validation_status,validation_errors,synthesis:{candidates:[]},
+    policy:{persistent_write:false,canonical_write:false,chamber_write:false,meta_write:false}};
+  vm.runInNewContext(source,{
+    document:{getElementById:pick},location:{search:"?modell=1"},URLSearchParams,AbortController,
+    window:{AHA_AGENT_API:"https://aha.invalid"},fetch:async()=>{requests++;return {ok,json:async()=>response};}
+  });
+  pick("note").value="Notatet beskriver åpningstider og kø ved inngangen.";
+  pick("article").value="Artikkelen angir hva som ble målt ved inngangen.";
+  await pick("sources").handlers.submit({preventDefault(){}});
+  assert.equal(requests,1);
+  assert.equal(pick("result").hidden,true);
+  assert.equal(pick("evidence").textContent,"");
+  return pick("status").textContent;
+}
+test("mapped abstention reasons give a next step without exposing raw output",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_support_missing:article"]),/Finn ett relevant utdrag fra hver kilde/);
+  assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_visible_qualification"]),/sjekk om tallene gjelder samme gruppe/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_summary_only"]),/hva den ene kilden endrer/iu);
+  const unknown=await evaluate("blocked",["uhåndtert detalj fra leverandøren"]);
+  assert.match(unknown,/Ingen innsikt vises/);
+  assert.doesNotMatch(unknown,/leverandøren/);
+  assert.match(await evaluate("passed",[]),/Ingen godt nok underbygd innsikt/);
+  assert.match(await evaluate("blocked",[],false),/Modellen svarte ikke/);
+});
