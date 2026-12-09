@@ -76,7 +76,7 @@ export async function openCostLedger(directory,{accountLimitMicros}={}){
     const q=s.quotes.find(x=>x.id===quoteId);
     if(!q||provider!=='runway'||q.provider!==provider||!ID.test(taskId??'')||!ASSET.test(assetId??'')||q.expiresAt<=Date.now())return false;
     const e=q.entries.find(x=>x.assetId===assetId);
-    if(!e||!SHA.test(e.bodyHash)||e.bodyHash!==hash(body)||body.model!==q.model)return false;
+    if(!e||!body||typeof body!=='object'||!SHA.test(e.bodyHash)||e.bodyHash!==hash(body)||body.model!==q.model)return false;
     if(s.reservations.some(r=>r.taskId===taskId||r.assetId===assetId))return false;
     const total=s.reservations.reduce((n,r)=>n+r.maxMicros,0),quoteTotal=s.reservations.filter(r=>r.quoteId===quoteId).reduce((n,r)=>n+r.maxMicros,0);
     if(e.maxMicros>s.accountLimitMicros-total||e.maxMicros>q.limitMicros-quoteTotal)return false;
