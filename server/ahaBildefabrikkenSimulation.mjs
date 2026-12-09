@@ -31,9 +31,12 @@ function summary(job){
  for(const t of job.tasks)counts[t.status]++;
  return {id:job.id,mode:'simulation',productionEnabled:false,createdAt:job.createdAt,startedAt:job.startedAt,stopped:job.stopped,stopReason:job.stopReason,counts,simulatedCompleted:counts.ready,realImages:0};
 }
-export async function createBildefabrikkenSimulation({directory,operatorToken,stepMs=100,servePanel=false}={}){
- if(typeof directory!=='string'||!directory.trim()||typeof operatorToken!=='string'||operatorToken.length<32||operatorToken.length>512||!Number.isSafeInteger(stepMs)||stepMs<0||stepMs>10000)throw Error('Private simulation configuration required');
- const expected=digest(operatorToken);
+export async function createBildefabrikkenSimulation({directory,operatorToken,stepMs=100,servePanel=false,verifyOperator=null,allowedOrigin=null}={}){
+ const remote=typeof verifyOperator==='function';
+ if(typeof directory!=='string'||!directory.trim()||!Number.isSafeInteger(stepMs)||stepMs<0||stepMs>10000||
+    (remote?(servePanel||operatorToken!==undefined||allowedOrigin!=='https://paradispartiet.github.io'):(verifyOperator!==null||allowedOrigin!==null||typeof operatorToken!=='string'||operatorToken.length<32||operatorToken.length>512)))
+    throw Error('Private simulation configuration required');
+ const expected=remote?null:digest(operatorToken);
  const queue=await openImageQueue(directory);
  let active=null,closing=false,tail=Promise.resolve();
  const serialized=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p;};
@@ -51,9 +54,11 @@ export async function createBildefabrikkenSimulation({directory,operatorToken,st
   for await(const part of req){bytes+=part.length;if(bytes>4096)throw Error('Body too large');parts.push(part);}
   return JSON.parse(Buffer.concat(parts).toString('utf8'));
  }
- function authorized(req){
+ async function authorized(req){
   const h=req.headers.authorization;
-  return typeof h==='string'&&h.startsWith('Bearer ')&&h.length<=519&&timingSafeEqual(digest(h.slice(7)),expected);
+  if(typeof h!=='string'||!h.startsWith('Bearer '))return false;
+  if(remote){if(h.length>8199)return false;try{return await verifyOperator(h.slice(7))===true;}catch{return false;}}
+  return h.length<=519&&timingSafeEqual(digest(h.slice(7)),expected);
  }
  const server=createServer(async(req,res)=>{
   if(servePanel){
@@ -64,7 +69,18 @@ export async function createBildefabrikkenSimulation({directory,operatorToken,st
     return json(res,403,{error:'loopback_only'});
    try{if(await servePanelFile(req,res))return;}catch{return json(res,404,{error:'panel_asset_unavailable'});}
   }
-  if(!authorized(req)){json(res,401,{error:'unauthorized'});return;}
+  if(remote){
+   const origin=req.headers.origin;
+   if(origin&&origin!==allowedOrigin)return json(res,403,{error:'origin_denied'});
+   if(origin===allowedOrigin){
+    res.setHeader('Access-Control-Allow-Origin',allowedOrigin);
+    res.setHeader('Vary','Origin');
+    res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');
+   }
+   if(req.method==='OPTIONS')return origin===allowedOrigin?json(res,204,{}):json(res,403,{error:'origin_denied'});
+  }
+  if(!await authorized(req)){json(res,401,{error:'unauthorized'});return;}
   if(closing){json(res,503,{error:'closing'});return;}
   try{
    const path=req.url;
