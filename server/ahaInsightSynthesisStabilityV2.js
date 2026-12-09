@@ -244,6 +244,62 @@ function pairedAnnualErrors(insight, supportQuotes) {
   return invalidChange ? ["paired_annual_change_incorrect"] : [];
 }
 
+// Target explicit from/to claims. A reference to an alternate measure or
+// housing type in a separate sentence is not the series being compared.
+const energyScopeRange = new RegExp(String.raw`\bfra\s+(${annualInt})(?:\s+kWh)?(?:\s+i\s+${annualYear})?\s+til\s+(${annualInt})\s+kWh\b`, "giu");
+const totalEnergyScope = /(?<!\p{L})(?:samlet|total[et]?)\s+energi(?:forbruk(?:et)?)?\b|\binkludert\s+ved\b/iu;
+const housingTypes = [
+  /\benebolig(?:en|er|ene)?\b/iu,
+  /\brekkehus(?:et|ene)?\b/iu,
+  /\bblokkleilighet(?:en|er|ene)?\b/iu
+];
+const scopedSentences = text => text.split(/(?<=[.!?])\s+|\r?\n/u);
+const kwhFigure = new RegExp(String.raw`(?<![\d.,]|\d[ \u00a0\u202f])(${annualInt})(?!\d|[.,]\d)`, "gu");
+
+function pairedEnergyScopeErrors(insight, supportQuotes) {
+  const rows = supportQuotes.flatMap(scopedSentences).flatMap(sentence => sentence.split(";"));
+  const errors = new Set();
+  for (const sentence of scopedSentences(insight)) {
+    for (const [, start, end] of sentence.matchAll(energyScopeRange)) {
+      const housing = housingTypes.filter(pattern => pattern.test(sentence));
+      if (!housing.length && !totalEnergyScope.test(sentence)) continue;
+      const matchingRows = rows.filter(row => {
+        if (!/\bkWh\b/iu.test(row) || /\b(?:ikke|unntatt|utenom|ekskludert)\b/iu.test(row)) return false;
+        const values = new Set(Array.from(row.matchAll(kwhFigure), ([, amount]) => annualNumber(amount)));
+        return values.has(annualNumber(start)) && values.has(annualNumber(end));
+      });
+      const hasMeasure = totalEnergyScope.test(sentence);
+      const measureRows = hasMeasure ? matchingRows.filter(row => totalEnergyScope.test(row)
+        && !/\b(?:elektrisitet|strømforbruk(?:et)?)\b/iu.test(row)) : matchingRows;
+      if (hasMeasure && !measureRows.length) errors.add("paired_energy_measure_not_supported");
+      if (housing.length && !measureRows.some(row => housing.every(pattern => pattern.test(row))
+          && housingTypes.filter(pattern => pattern.test(row)).length === housing.length)) {
+        errors.add("paired_energy_population_not_supported");
+      }
+    }
+  }
+  return [...errors];
+}
+
+// A reiser-per-innbygger range in this form must cite a value attached
+// to the same place and year within one sentence, not just cite both figures.
+const busAnnualClaim = /(?:^|[.!?]\s+)([\p{Lu}][\p{L}-]+)\s+gikk\s+fra\s+(\d+)\s+til\s+(\d+)\s+reiser\s+med\s+fylkeskommunale\s+bussruter\s+per\s+innbygger\s+fra\s+((?:19|20)\d{2})\s+til\s+((?:19|20)\d{2})\b/gu;
+const busAnnualEvidence = /\bi\s+((?:19|20)\d{2})\s+hadde\s+([\p{L}-]+)\s+(\d+)\s+reiser\s+med\s+fylkeskommunale\s+bussruter\s+per\s+innbygger\b/giu;
+
+function pairedBusAnnualErrors(insight, supportQuotes) {
+  const claims = [...insight.matchAll(busAnnualClaim)];
+  if (!claims.length) return [];
+  const evidence = supportQuotes.flatMap(quote => Array.from(quote.matchAll(busAnnualEvidence)));
+  const isSupported = (place, year, amount) => {
+    const fits = new Set(evidence.filter(([, y, area]) => y === year && area.toLowerCase() === place.toLowerCase())
+      .map(([, , , value]) => value));
+    return fits.size === 1 && fits.has(amount);
+  };
+  return claims.some(([, place, start, end, from, to]) =>
+    from >= to || !isSupported(place, from, start) || !isSupported(place, to, end))
+    ? ["paired_bus_annual_values_not_supported"] : [];
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -273,7 +329,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const year of explicitCalendarYears(candidate.insight)) {
       if (!citedYears.has(year)) errors.push(`candidate:${index}:paired_year_not_cited:${year}`);
     }
-    for (const code of pairedAnnualErrors(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
+      for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    }
     return sources;
   });
   return { errors, evidenceSources };
@@ -366,6 +424,12 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some(value => value.includes(":paired_annual_"))) {
     instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same series with the same denominator, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+  }
+  if (errors.some(value => value.includes(":paired_energy_"))) {
+    instructions.push("Cite the figures together with the exact measure and housing population. Electricity is not total energy; a national household series does not establish the value for a specific housing type.");
+  }
+  if (errors.some(value => value.includes(":paired_bus_annual_"))) {
+    instructions.push("For a regional bus comparison, cite the region, the number of trips per resident and its year together for each year. Do not reverse the years or borrow figures from another region.");
   }
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");

@@ -254,3 +254,46 @@ test("recovery leaves an ambiguous or oversized source paragraph blocked", async
     assert.deepEqual(response.synthesis.candidates, []);
   }
 });
+
+const energyMeasure = "Forbruk av elektrisitet i boliger og fritidsboliger per husholdning (kWh)";
+const homeShort = "Strømforbruket per husholdning gikk fra 15 660 til 15 277 kWh.";
+for (const [label, title, claim, show, reason] of [
+  ["same measure", energyMeasure, homeShort, true],
+  ["all energy cannot borrow electricity figures", energyMeasure, homeShort.replace("Strømforbruket","Samlet energiforbruk, inkludert ved,"), false,"energy_measure"],
+  ["a housing subtype cannot borrow national figures", energyMeasure, "I eneboliger: " + homeShort, false,"energy_population"],
+  ["matching housing subtype is permitted", energyMeasure.replace("boliger og fritidsboliger","eneboliger"), "I eneboliger: " + homeShort, true],
+  ["matching total energy series is permitted", energyMeasure.replace("elektrisitet","samlet energi"), homeShort.replace("Strømforbruket","Samlet energiforbruk"), true],
+  ["a later sentence may discuss a different category", energyMeasure, homeShort+" Samlet energi bør vurderes separat.", true],
+  ["a scoped label in another quote is not enough", energyMeasure,
+    homeShort.replace("Strømforbruket","Samlet energiforbruk"), false,"energy_measure"],
+  ["mentioned but explicitly excluded from scope",
+    energyMeasure + ", ikke bare eneboliger", "I eneboliger: " + homeShort, false,"energy_population"],
+  ["a second clause cannot lend its category to the first",
+    energyMeasure.replace("Forbruk av elektrisitet","Samlet energiforbruk er ikke oppgitt; forbruk av elektrisitet"),
+    homeShort.replace("Strømforbruket","Samlet energiforbruk"), false,"energy_measure"]
+]) {
+  test("energy series: " + label, async () => {
+    const control = "Husholdning og strømforbruk: Samlet energiforbruk var 17 200 kWh per husholdning, inkludert ved.";
+    const series = title + ": 15 660 for 2024 og 15 277 for 2025.";
+    const evidence = [control, series].map(quote => ({quote,role:"supports"}));
+    const { response } = await simulate(series, claim, evidence, null, control);
+    assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+    if (reason) assert.ok(response.validation_errors.includes("candidate:0:paired_" + reason + "_not_supported"));
+  });
+}
+
+for (const [label, first, last, show, full] of [
+  ["swapped despite both years and both values being cited",165,157,false,true],
+  ["both values linked to their actual years",157,165,true,true],
+  ["correct values but no year-value link in the passages",157,165,false,false]
+]) {
+  test("bus series: " + label, async () => {
+    const old = "I 2024 hadde Oslo 157 reiser med fylkeskommunale bussruter per innbygger.";
+    const now = "I 2025 hadde Oslo 165 reiser med fylkeskommunale bussruter per innbygger.";
+    const evidence = (full ? [old,now] : ["157 reiser med fylkeskommunale bussruter","165 reiser med fylkeskommunale bussruter"]).map(quote => ({quote,role:"supports"}));
+    const insight = `Oslo gikk fra ${first} til ${last} reiser med fylkeskommunale bussruter per innbygger fra 2024 til 2025.`;
+    const { response } = await simulate(now,insight,evidence,null,old);
+    assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+    if (!show) assert.ok(response.validation_errors.includes("candidate:0:paired_bus_annual_values_not_supported"));
+  });
+}

@@ -216,6 +216,6 @@ if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) p
 
 if (guardedRecovery) {
   assert.equal(tally("show"), "4/4");
-  assert.equal(tally("withhold"), "9/12");
+  assert.equal(tally("withhold"), "12/12");
   assert.equal(results.filter(r => r.gapRepaired && r.want === "withhold").length, 0);
 }
