@@ -395,11 +395,12 @@
       const claims = (Array.isArray(payload?.analysisQuality?.claims) ? payload.analysisQuality.claims : [])
         .filter((claim) => claim?.kind === "interpretation");
       if (!claims.length) return "";
+      const derived = payload?.articleEvidenceDerived === true;
       return `<details class="aha-claim-evidence"><summary>Belegg, tolkning og usikkerhet</summary><div class="aha-claim-evidence-list">
         ${claims.map((claim) => `<article class="aha-claim-evidence-item">
           <h5>${safeMarkupText(claim.label)}</h5>
           <p><strong>Tolkning:</strong> ${safeMarkupText(claim.text)}</p>
-          <p><strong>Kildebelegg:</strong> ${claim.evidenceText ? `«${safeMarkupText(claim.evidenceText)}»` : "Mangler direkte kildebelegg."}</p>
+          <p><strong>${derived ? "Bearbeidet kildegrunnlag (ikke ordrett sitat)" : "Kildebelegg"}:</strong> ${claim.evidenceText ? (derived ? safeMarkupText(claim.evidenceText) : `«${safeMarkupText(claim.evidenceText)}»`) : "Mangler direkte kildebelegg."}</p>
           <p><strong>Usikkerhet:</strong> ${safeMarkupText(claim.uncertainty || "Tolkningen må prøves mot kilden.")}</p>
         </article>`).join("")}
       </div></details>`;
@@ -735,9 +736,18 @@
         }
         return;
       }
+      const linkInfo = deps.getUrlDominanceInfo(sourceText);
+      const article = linkInfo.isSourceAction ? options.articleAnalysis : null;
+      const articleAnalysis = article?.access_status === "full" ? article : null;
+      // A caller that bypasses Chat's retrieval gate must not generate an
+      // analysis bundle for a URL that never supplied a readable article.
+      if (linkInfo.isSourceAction && !articleAnalysis) {
+        deps.setExportButtonsEnabled(false);
+        return;
+      }
       let payload;
       try {
-        payload = deps.buildAutoOutputs(userText, ahaReply);
+        payload = deps.buildAutoOutputs(userText, ahaReply, { articleAnalysis });
       } catch (err) {
         global.console.warn("buildAutoOutputs feilet; bruker fallback-payload", {
           error: err?.message || String(err),
@@ -747,8 +757,6 @@
         });
         payload = deps.buildAutoOutputFallbackPayload(userText, ahaReply, options);
       }
-      const linkInfo = deps.getUrlDominanceInfo(sourceText);
-      const articleAnalysis = linkInfo.isSourceAction ? (payload.articleAnalysis || global.AHALinkReader?.getLatestArticleAnalysis?.()) : null;
       const effectiveSourceText = articleAnalysis ? deps.buildArticleSourceTextFromAnalysis(articleAnalysis) : sourceText;
       const domain = deps.detectAutoAnalysisDomain(effectiveSourceText, payload);
       const primarySubjectMatches = deps.normalizeSubjectMatches(Array.isArray(options.subjectMatches) ? options.subjectMatches : []);
@@ -807,6 +815,7 @@
         deps.bindAnalysisArtifact(payload.ahaSer, activeRun, "ahaSer", { producer: "current_analysis_run" });
       }
       payload = finalizeAnalysisQuality(payload, effectiveSourceText);
+      payload.articleEvidenceDerived = Boolean(articleAnalysis);
       payload.insightCandidatesV2 = Array.isArray(options.insightCandidatesV2)
         ? cloneSemanticGate(options.insightCandidatesV2) || []
         : [];
@@ -855,9 +864,9 @@
           payload,
           sourceText: effectiveSourceText,
           semanticDocument,
-          primarySourceKind: articleAnalysis ? "transient_article_full_text" : (linkInfo.isSourceAction ? "unavailable_full_text" : "pasted_text"),
-          acquisitionStatus: articleAnalysis ? "full_text_used" : (linkInfo.isSourceAction ? "reference" : "full_text_used"),
-          sourceReferences: articleAnalysis?.source ? [articleAnalysis.source] : []
+          primarySourceKind: articleAnalysis ? "transient_article_analysis" : "pasted_text",
+          acquisitionStatus: articleAnalysis ? "derived_source_used" : "full_text_used",
+          sourceReferences: articleAnalysis?.url ? [{ url: articleAnalysis.url, status: "derived_source_used" }] : []
         });
         if (payload.analysisBundleV2.validation?.valid !== true) {
           payload.qualityGate = Object.assign({}, payload.qualityGate, {

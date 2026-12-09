@@ -5,15 +5,17 @@ const vm=require("node:vm");
 
 const url="https://example.invalid/aha-synthetic-article";
 const clue="Prøvekilden beskriver to forskjellige køer.";
-function setup({saving, direct = true, access="full", delayed=false}) {
-  const writes=[], storage=new Map(), status={textContent:""};
+function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[]}) {
+  const writes=[], storage=new Map(), status={textContent:""}, visible=[], processing=[];
+  let activeRun, candidateCalls=0, modelCalls=0;
+  const draft={id:"run-synthetic"};
   let allow=saving, release=()=>{}, fetches=0;
   const ready=delayed ? new Promise(resolve=>{release=resolve;}) : Promise.resolve();
   const ctx={
     console, URL, AHA_AGENT_API:"https://example.invalid",
     document:{getElementById:()=>status},
     localStorage:{getItem:key=>storage.get(key)??null,setItem(key,value){writes.push(key);storage.set(key,value);}},
-    fetch:async()=>{fetches++;await ready;return {ok:true,json:async()=>({ok:true,access_status:access,source:{url,title:"Prøvekilde"},analysis:{main_points:[clue]}})};}
+    fetch:async()=>{fetches++;await ready;return {ok:httpOk,status:httpOk ? 200 : 503,json:async()=>({ok:true,access_status:access,source:{url,title:"Prøvekilde"},policy:{transient_fulltext_read:true},analysis:hasContent ? {main_points:[clue]} : {claims:ungroundedClaims}})};}
   };
   ctx.window=ctx;
   vm.createContext(ctx);
@@ -22,10 +24,24 @@ function setup({saving, direct = true, access="full", delayed=false}) {
   }
   const runtime=ctx.AHAChatRunContext.createSubmissionRuntime({
     config:{},input:{getUrlDominanceInfo:()=>({isSourceAction:direct,urlOnly:direct,urlDominated:direct}),
-      isTransientAnalysisDocument:()=>direct,isAhaSavingEnabled:()=>allow,getThemeId:()=>"",getFieldId:()=>""},
-    ui:{renderChatMemoryStatus(){}, appendChat(){}}
+      isTransientAnalysisDocument:()=>direct,isAhaSavingEnabled:()=>allow,getThemeId:()=>"",getFieldId:()=>"",
+      generateAnalysisInsightCandidates(){candidateCalls++;return [];}
+    },
+    memory:{isMemoryQuestion:()=>false,isMemoryUseEnabled:()=>false,buildMemoryOffContext:()=>({}),
+      filterMemoryContextForActiveSource:v=>v,updateMemoryStatus(){}},
+    retrieval:{filterForActiveSource:v=>v,buildPersonalMessageContext:()=>null,buildAnswerPackage:()=>null,
+      renderPersonalRetrieval(){},renderAnswerComposer(){},renderPersonalContextStatus(){},renderPersonalAiLoopStatus(){}},
+    analysis:{createAnalysisRun:()=>draft,setActiveAnalysisRun:run=>{activeRun=run;},
+      clearActiveAnalysisState(){},isActiveAnalysisRun:run=>run===activeRun,
+      buildArticleSourceTextFromAnalysis:v=>[v.title,...(v.main_points||[])].filter(Boolean).join(" "),
+      askAgent(){modelCalls++;throw Error("ikke kall modellen i denne testen");}},
+    ui:{renderChatMemoryStatus(){}, appendChat(role,value){visible.push([role,value]);},
+      setStatusNote(value){status.textContent=value;},setProcessing(value){processing.push(value);}}
   });
-  return {run:()=>runtime.prepareSubmission(direct ? url : `Her er mine observasjoner, med ${url} som referanse.`),
+  const input=direct ? url : `Her er mine observasjoner, med ${url} som referanse.`;
+  return {run:()=>runtime.prepareSubmission(input), submit:(box)=>runtime.submitAhaChatMessage(input,box),
+    prepare:()=>runtime.prepareRetrieval(runtime.prepareSubmission(input)),visible,processing,
+    calls:()=>[candidateCalls,modelCalls],
     release, status, writes, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false;}};
 }
 
@@ -62,4 +78,53 @@ test("lagring på beholder eksisterende kildelogg",async()=>{
   const x=setup({saving:true,access:"metadata_only"});
   await x.run().linkReadPromise;
   assert.deepEqual(x.saved(),["chat_source_action","web_article"]);
+});
+
+
+test("utilgjengelig artikkel blir et synlig neste steg, ikke en usikret analyse",async()=>{
+  for(const access of ["metadata_only","paywall","blocked"]){
+    const x=setup({saving:false,access});
+    const box={value:url};
+    const result=await x.submit(box);
+    assert.deepEqual(x.calls(),[0,0],access);
+    assert.equal(result.type,"source_unavailable",access);
+    assert.match(x.visible.at(-1)[1],/lim inn .*tekst|lim inn .*utdrag/iu);
+    assert.doesNotMatch(x.visible.at(-1)[1],new RegExp(clue,"u"));
+    assert.equal(x.processing.at(-1),false);
+    assert.equal(box.value,"");
+    assert.deepEqual(x.writes,[]);
+  }
+});
+
+test("metadataobjekter inneholder aldri analyseutsagn fra utilgjengelig kildetekst",async()=>{
+  for(const access of ["metadata_only","paywall","blocked"]){
+    const x=setup({saving:false,access});
+    const [result]=await x.run().linkReadPromise;
+    assert.equal(result.analysis.access_status,access);
+    assert.equal(result.analysis.title,"Prøvekilde");
+    assert.equal(result.analysis.main_points.length,0);
+    assert.equal(result.analysis.transient_fulltext_read,false);
+  }
+});
+
+test("lesbar lenke og innlimt tekst beholder eksisterende analyseflyt",async()=>{
+  const full=setup({saving:false});
+  const fromArticle=await full.prepare();
+  assert.match(fromArticle.analysisInputText,new RegExp(clue,"u"));
+  assert.deepEqual(full.calls(),[1,0]);
+  const mixed=setup({saving:false,direct:false,access:"blocked"});
+  const fromText=await mixed.prepare();
+  assert.match(fromText.analysisInputText,/mine observasjoner/u);
+  assert.deepEqual(mixed.calls(),[1,0]);
+});
+
+
+test("tomt fulltekstsvar og transportfeil gir heller ingen konklusjon",async()=>{
+  for(const scenario of [{hasContent:false}, {httpOk:false}]){
+    const x=setup({saving:false,...scenario});
+    const result=await x.submit();
+    assert.equal(result.type,"source_unavailable");
+    assert.deepEqual(x.calls(),[0,0]);
+    assert.deepEqual(x.writes,[]);
+  }
 });

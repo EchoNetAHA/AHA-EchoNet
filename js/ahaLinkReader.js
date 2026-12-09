@@ -115,9 +115,10 @@
   function buildSafeArticleAnalysis(result, url, candidates) {
     const data = result && typeof result === "object" ? result : {};
     const source = data.source && typeof data.source === "object" ? data.source : {};
-    const analysis = data.analysis && typeof data.analysis === "object" ? data.analysis : {};
-    const policy = data.policy && typeof data.policy === "object" ? data.policy : {};
     const accessStatus = compact(data.access_status, "metadata_only");
+    const full = accessStatus === "full";
+    // Never copy apparently extracted content from a denied source.
+    const analysis = full && data.analysis && typeof data.analysis === "object" ? data.analysis : {};
     return {
       source_id: compact(source.source_id || source.id || source.canonical_url || url, url),
       source_type: "web_article",
@@ -132,9 +133,9 @@
       claims: safeList(analysis.claims, 8, 260),
       concepts: safeList(analysis.concepts, 12, 80),
       conflict_lines: safeList(analysis.conflict_lines, 8, 220),
-      candidates: safeCandidates(candidates || data.candidates).slice(0, 5),
+      candidates: full ? safeCandidates(candidates).slice(0, 5) : [],
       raw_article_stored: false,
-      transient_fulltext_read: policy.transient_fulltext_read === true || accessStatus === "full"
+      transient_fulltext_read: full
     };
   }
 

@@ -176,3 +176,48 @@ assert.match(host.innerHTML, /Ingen analysepåstander vises som kvalitetssikret/
 assert.doesNotMatch(host.innerHTML, /Uverifisert innsikt|Denne påstanden skal ikke vises/);
 
 console.log("aha-chat-auto-output-view-boundary.test.cjs passed");
+
+const assertArticleEvidence = [{
+  kind: "interpretation", evidenceText:"Et bearbeidet kildepunkt", text:"En tolkning"
+}];
+assert.match(blockedView.buildClaimEvidenceMarkup({
+  articleEvidenceDerived:true, analysisQuality:{claims:assertArticleEvidence}
+}), /Bearbeidet kildegrunnlag \(ikke ordrett sitat\).*Et bearbeidet kildepunkt/);
+assert.match(blockedView.buildClaimEvidenceMarkup({
+  analysisQuality:{claims:assertArticleEvidence}
+}), /«Et bearbeidet kildepunkt»/);
+
+(async()=>{
+  const run = {runId:"probe_article"};
+  let bundleOptions, renderCalls = 0, generated=0;
+  const no=()=>{};
+  const rt = api.createRuntime({
+    getActiveAnalysisRun:()=>run,sourceHash:()=>"test-source",
+    buildAutoOutputs:(_source,_answer,options={})=>{generated++;return {articleAnalysis:options.articleAnalysis,sortItems:[]};},
+    detectTextType:()=>"short_note",short:v=>v,buildAutoOutputFallbackPayload:()=>({}),
+    getUrlDominanceInfo:v=>({isSourceAction:v.startsWith("https://")}),
+    buildArticleSourceTextFromAnalysis:()=> "Lesbar artikkel ga et bearbeidet kildepunkt. Det er ikke et ordrett sitat.",
+    detectAutoAnalysisDomain:()=>"general",normalizeSubjectMatches:v=>v,subjectMatchesFromCalibration:()=>[],
+    getLiterarySubjectMatches:()=>[],getLiteraryAttachmentLearningPath:()=>[],isSportsArticleAnalysis:()=>false,
+    applyRuntimeKnowledgePolicy:v=>v,filterCrossDomainAutoPayload:v=>v,enforceCanonicalSourceGrounding:v=>v,
+    buildCanonicalAnalysis:()=>({}),resolveCanonicalAnalysisWithOptionalPythonEngine:async()=>({analysis:{},meta:{}}),
+    isActiveAnalysisRun:r=>r===run,bindAnalysisArtifact:no,artifactMatchesActiveRun:()=>true,
+    renderAutoOutputPayload:()=>{renderCalls++;},setExportButtonsEnabled:no,loadAutoOutputs:no,saveAutoOutputs:no,
+    setActiveAnalysisRun:no,updateAnalysisRun:no,takeKeywords:()=>[],refreshAhaExplorer:no,runtimeKnowledgePolicy:{},
+    analysisBundleV2:{build:options=>{bundleOptions=options;return {validation:{valid:true}};}}
+  });
+  const url="https://example.invalid/synthetic";
+  context.AHALinkReader={getLatestArticleAnalysis:()=>({url:"https://example.invalid/stale",access_status:"full"})};
+  await rt.renderAutoOutputs(url,"",{persist:false});
+  await rt.renderAutoOutputs(url,"",{articleAnalysis:{url,access_status:"paywall"},persist:false});
+  assert.equal(generated,0,"blocked text must not enter the analysis builder");
+  assert.equal(renderCalls,0);
+  await rt.renderAutoOutputs(url,"",{articleAnalysis:{url,access_status:"full"},persist:false});
+  assert.equal(renderCalls,1);
+  assert.equal(bundleOptions.acquisitionStatus,"derived_source_used");
+  assert.equal(bundleOptions.sourceReferences[0].url,url);
+  assert.equal(bundleOptions.payload.articleEvidenceDerived,true);
+  await rt.renderAutoOutputs("Innhold brukeren limte inn", "", {persist:false});
+  assert.equal(bundleOptions.acquisitionStatus,"full_text_used");
+  assert.equal(bundleOptions.payload.articleEvidenceDerived,false);
+})().catch(err=>{console.error(err);process.exitCode=1;});
