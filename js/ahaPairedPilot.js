@@ -61,6 +61,11 @@
       return "Tidskonklusjonen kunne ikke bekreftes. Sjekk klokkeslett, dato og sted for leveringen og åpningen.";
     }
     const nextSteps = [
+      [["paired_visit_group_outside_measurement_scope", "paired_visit_group_gap_not_proven"], "Sjekk hvem som faktisk ble målt. Sammenlign ventetiden for dem med og uten timebestilling hver for seg."],
+      [["paired_observation_outside_daypart_scope"], "Sjekk om målingen gjelder samme tidspunkt som situasjonen folk beskriver."],
+      [["paired_measurement_daypart_gap_not_proven"], "Finn utdrag fra begge kildene som viser både sted og tidspunkt før du slår fast at målingen gjaldt en annen del av dagen."],
+      [["paired_observation_outside_measurement_scope"], "Sjekk om været under målingen samsvarer med situasjonen folk beskriver. Bruk ikke målingen til å avfeie et annet værforhold."],
+      [["paired_measurement_scope_gap_not_proven"], "Sjekk hvilket vær begge kildene beskriver før du konkluderer med at målingen ikke dekket situasjonen."],
       [["paired_typed_annual_visible_correction"], "Kilden har en rettelse. Bruk den korrigerte verdien i stedet for det eldre tallet."],
       [["paired_annual_coverage_unclear", "paired_annual_coverage_not_supported"], "Sjekk om fritidsboliger er med i begge tallene. Bruk samme avgrensning."],
       [["paired_energy_measure_not_supported"], "Sjekk om begge kildene måler strøm eller samlet energi. Ikke bland målene."],

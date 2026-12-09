@@ -3,6 +3,7 @@
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
 import { explicitIsoCalendarYears, pairedTimingErrors } from "./ahaPairedTimingV2.js";
+import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
@@ -538,6 +539,12 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const supportQuotes = [];
     const quotesBySource = {note:[],article:[]};
     const claim = new Set(evidenceAnchorTokens(candidate.insight));
+    const exactQuotes = {note:[],article:[]};
+    for (const item of candidate.evidence) {
+      const owners = ["note","article"].filter(side=>sourcePair[side].includes(item.quote));
+      if (owners.length===1 && item.role==="supports") exactQuotes[owners[0]].push(item.quote);
+    }
+    const daypart = pairedDaypartReview(candidate,exactQuotes,sourcePair);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -546,7 +553,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && evidenceAnchorTokens(item.quote).some(word => claim.has(word))) {
+      if (item.role === "supports" && (daypart.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -580,6 +587,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         }
       }
     }
+    for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
+    for (const code of daypart.errors) composedErrors.add(code);
+    for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
     if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
       errors.push(`candidate:${index}:paired_causal_premise_not_cited`);
@@ -718,6 +728,18 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
+  }
+  if (["paired_observation_outside_measurement_scope","paired_measurement_scope_gap_not_proven"]
+      .some(code => hasValidationCode(errors,code))) {
+    instructions.push("WEATHER SCOPE: Compare what was reported and measured at the same site, with each explicit weather condition in its own verbatim quotation. Do not dismiss a report from another condition or assert a coverage gap that the sources do not establish. If ambiguous, ask what was measured rather than making a finding.");
+  }
+  if (["paired_measurement_daypart_gap_not_proven","paired_observation_outside_daypart_scope"]
+      .some(code => hasValidationCode(errors,code))) {
+    instructions.push("TIME OF DAY: Identify the same site and room, cite the reported and measured time independently, and do not infer one part of the day from another. Ask when the test was taken if the coverage gap cannot be established.");
+  }
+  if (["paired_visit_group_outside_measurement_scope","paired_visit_group_gap_not_proven"]
+      .some(code=>hasValidationCode(errors,code))) {
+    instructions.push("VISIT GROUP: Keep complaints separate from wait measurements and quote exactly whether measured visitors had appointments. Do not apply that result to walk-ins or everyone unless they are measured too.");
   }
   if (hasValidationCode(errors, "paired_sample_ratio_cannot_scale_population")) {
     instructions.push("SAMPLE CHECK: The respondent-group rate cannot be multiplied by the population count in a separate quote. Name the actual respondent group; do not estimate a population total.");

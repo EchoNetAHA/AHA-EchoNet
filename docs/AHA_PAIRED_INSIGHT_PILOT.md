@@ -270,3 +270,25 @@ The link reader returns each asynchronous read to its own caller. Only
 the newest link submission may set the current status and article snapshot.
 A subsequent submission without a link invalidates that display handoff;
 it does not grant or revoke any existing saving permission.
+
+A direct weather-coverage comparison now uses separate, exact reports and
+measurements at a named site. A dry-weather test does not refute a problem
+reported in rain. If the test was in rain or its method is unclear, the
+same claim that rain was not covered is not accepted. An explicit nearby
+correction can make an otherwise exact quotation insufficient. This is a
+bounded weather-scope check, not a general way to resolve disagreement.
+A weather condition that was explicitly not used, or only proposed, does
+not count as a measured condition.
+
+Reported and measured times of day are compared only for the same room
+at the same named site. Explicit morning and end-of-day observations can
+support a follow-up; a measurement moved to the reported time invalidates
+the same scope-gap assertion. Another room or a correction cannot silently
+replace the needed premise. Explicit afternoon/evening conditions are
+grouped as later in the day, not treated as automatically disjoint.
+
+The visit-group comparison keeps waiting-time measurements separate from
+complaints and from other groups mentioned in neighboring clauses. Wait
+times measured for people with appointments cannot settle the walk-in
+queue. An explicit correction of the measured group can invalidate a
+previous citation without changing the quoted sentence.

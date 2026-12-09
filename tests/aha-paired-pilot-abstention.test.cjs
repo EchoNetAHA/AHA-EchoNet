@@ -47,3 +47,19 @@ test("comparisons give concrete next steps for missing measurements and inconsis
   assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_change_incorrect"]),/beregn forskjellen på nytt/iu);
   assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_visible_correction"]),/rettelse.*eldre tallet/iu);
 });
+
+test("condition mismatches suggest what to check in the sources",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_observation_outside_measurement_scope"]),/været.*målingen.*situasjonen/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_measurement_scope_gap_not_proven"]),/hvilket vær.*begge kildene/iu);
+});
+
+test("a time-of-day mismatch tells the reader what to verify",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_observation_outside_daypart_scope"]),/samme tidspunkt.*situasjonen/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_measurement_daypart_gap_not_proven"]),/både sted og tidspunkt/iu);
+});
+
+test("wait-time scope prompts an independent check of both groups",async()=>{
+  for(const reason of ["paired_visit_group_outside_measurement_scope","paired_visit_group_gap_not_proven"]){
+    assert.match(await evaluate("blocked",["candidate:0:"+reason]),/med og uten timebestilling/iu);
+  }
+});
