@@ -15,28 +15,27 @@
 <div><p class="bf-eyebrow">Kunstrommet / Produksjon</p><h1>Bildefabrikken</h1><p>Planlegg, kontroller og organiser større bildeproduksjoner.</p></div>
 <a href="kunstrommet.html" class="bf-back">← Kunstrommet</a>
 </header>
-<p class="bf-notice" role="status">Planleggingsmodus · Ingen leverandør er aktivert. Importerte data behandles lokalt. Ingen bilder bestilles.</p>
+<p class="bf-notice" role="status">ChatGPT-modus · Bruk ditt eksisterende ChatGPT-abonnement. Ingen betalte API-bestillinger. Bildene lages i ChatGPT, ikke automatisk på denne siden.</p>
 <div class="bf-workspace">
 <section class="aha-panel bf-panel" aria-labelledby="bf-settings-title">
 <h2 id="bf-settings-title">Produksjon</h2>
 <form id="bf-form">
 <div class="bf-fields">
 <label>Prosjekt<select id="bf-project"><option value="fysen">Fysen</option><option value="historygo">History Go</option><option value="paradisavisa">Paradisavisa</option><option value="paradispartiet">Paradispartiet</option><option value="aha">AHA</option></select></label>
-<label>Leverandør<select id="bf-provider"><option value="openai">OpenAI</option><option value="runway">Runway</option></select></label>
+<label>Bildemotor<input value="ChatGPT" readonly></label>
 <label>Maks. bilder<input id="bf-count" type="number" min="0" max="1000" step="1" value="100" required></label>
-<label>Arbeidsvindu (minutter)<input id="bf-duration" type="number" min="1" max="1440" step="1" value="120" required></label>
-<label>Ønsket ramme (USD)<input id="bf-budget" type="number" min="0" max="100000" step="0.01" value="0" required></label>
-<label>Antatt øvre pris per bilde (USD)<input id="bf-price" type="number" min="0" max="100000" step="0.01" value="0" required></label>
+<label>Motiver per omgang<select id="bf-batch"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label>
 </div>
 <label class="bf-package-label">Produksjonspakke<select id="bf-package-select" disabled><option value="1">Henter register …</option></select></label>
 <p id="bf-package-status" class="bf-muted" role="status" aria-live="polite">Ingen pakke valgt.</p>
 <p class="bf-format" id="bf-format"></p>
-<p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
+<p class="bf-muted">ChatGPT bestemmer tilgjengelig bildekvote og oppløsning. AHA kan ikke lese kvoten eller starte bildegeneratoren direkte.</p>
 <div class="bf-actions"><button type="button" id="bf-load">Hent prosjektregister</button></div>
 <p class="bf-muted">Fysen lastes automatisk fra et publisert, datert register. Manuell import er bare et alternativ. Registeret er ikke en sanntidskontroll av åpne bestillinger.</p>
 <label class="bf-file">Importer alternativt prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
 <p id="bf-import-status" role="status" aria-live="polite">Henter tilgjengelig prosjektregister …</p>
-<div class="bf-actions"><button type="submit">Lagre pakkeplan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
+<div class="bf-actions"><button type="submit" id="bf-prepare" disabled>Klargjør ChatGPT-pakke</button><button type="button" id="bf-save" disabled>Lagre pakkeplan</button></div>
+<div id="bf-handoff" hidden><label for="bf-prompt">Produksjonsinstruks til ChatGPT</label><textarea id="bf-prompt" readonly rows="10" spellcheck="false"></textarea><div class="bf-actions"><button type="button" id="bf-copy">Kopier pakke</button><a class="bf-back" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Åpne ChatGPT</a></div><p class="bf-muted">Lim inn pakken i ChatGPT og send den. Ingen automatisk innsending. Kontroller arkiv og åpne utviklingspakker før du lager nye bilder.</p></div>
 <p id="bf-message" role="status" aria-live="polite"></p>
 </form>
 </section>
@@ -45,15 +44,14 @@
 <div class="bf-metrics">
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
-<div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
 <div><span>Valgte motiver</span><strong id="bf-package">—</strong></div>
-<div><span>Bestillinger sendt</span><strong>0</strong></div>
+<div><span>Produksjonsomganger</span><strong id="bf-rounds">—</strong></div>
 </div>
 <p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>
 <div class="bf-queue" id="bf-queue"><p>Importer et register for å se faktiske motiver. Ingen oppdiktet fremdrift.</p></div>
 </section>
 <section class="aha-panel bf-panel bf-archive" aria-labelledby="bf-hosted-title">
-<h2 id="bf-hosted-title">Selvstendig serverprøve</h2>
+<h2 id="bf-hosted-title">Teknisk køprøve (valgfritt)</h2>
 <p>GitHub Actions kjører prøvekøen selv om denne siden lukkes. Ingen bilder bestilles. Ordinære Actions-minutter kan påløpe.</p>
 <div class="bf-actions"><a class="bf-back" id="bf-hosted-open" href="https://github.com/EchoNetAHA/AHA-EchoNet/actions/workflows/aha-bildefabrikken-rehearsal.yml" target="_blank" rel="noopener noreferrer">Åpne prøvejobben på GitHub</a></div>
 <p class="bf-muted">På GitHub: velg Run workflow, grenen main og deretter Run workflow. Du må være innlogget med nødvendig tilgang. Samme side viser køstatus, logger, avbrudd og ferdig kontrollrapport under Artifacts.</p>
@@ -74,7 +72,7 @@
 <progress id="bf-sim-progress" aria-label="Avsluttede prøveoppgaver" max="1" value="0"></progress>
 <div class="bf-sim-metrics"><span>Venter <strong id="bf-sim-queued">0</strong></span><span>Pågår <strong id="bf-sim-running">0</strong></span><span>Simulert ferdig <strong id="bf-sim-ready">0</strong></span><span>Uavklart <strong id="bf-sim-uncertain">0</strong></span><span>Avbrutt <strong id="bf-sim-cancelled">0</strong></span></div>
 </section>
-<section class="aha-panel bf-panel bf-archive"><h2>Bildearkiv</h2><p>Originaler og kvalitetsrapporter blir tilgjengelige her når den autentiserte serverforbindelsen er etablert. Ingen bilder er generert eller godkjent i denne planleggingsøkten.</p></section>
+<section class="aha-panel bf-panel bf-archive"><h2>Bildearkiv</h2><p>Behold hvert originalbilde fra ChatGPT med motivets ID. Bildene må overføres og kontrolleres før publisering. Ingen bilder er generert eller godkjent i denne planleggingsøkten.</p></section>
 </div>
 </main>
 <script type="module" src="js/ahaBildefabrikken.mjs"></script>
