@@ -13,7 +13,7 @@ function png(){
  function chunk(type,body){const name=Buffer.from(type),crc=Buffer.alloc(4),size=Buffer.alloc(4);size.writeUInt32BE(body.length);crc.writeUInt32BE(crc32(Buffer.concat([name,body])));return Buffer.concat([size,name,body,crc]);}
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
-const options=root=>({enabled:true,storageRoot:root,accountLimitMicros:110000,apiKey:'test-only',maxDurationMs:60000,allowedOutputHosts:['images.example.invalid'],manifest:{model:'gpt-image-2.5-flare',formatProvider:'runway',quality:'medium',existing:[],maxImages:2,candidates:['a','b'].map(id=>({project:'fysen',id,size:'1920x1920',prompt:'Reviewed fixture dish'}))},approval:{model,approvedBy:'fixture-only',limitMicros:110000,expiresAt:Date.now()+60000,priceVerifiedAt:Date.now(),extraMicrosPerImage:20000}});
+const options=root=>({enabled:true,storageRoot:root,accountLimitMicros:110000,apiKey:'test-only',maxDurationMs:60000,allowedOutputHosts:['images.example.invalid'],manifest:{model:'gpt-image-2.5-flare',formatProvider:'runway',quality:'medium',existing:[],maxImages:2,candidates:['a','b'].map(id=>({project:'fysen',id,size:'1920x1920',prompt:'Reviewed fixture dish'}))},approval:{model,approvedBy:'fixture-only',limitMicros:110000,expiresAt:Date.now()+60000,priceVerifiedAt:Date.now(),extraMicrosPerImage:80000}});
 async function fixture(fn){const d=await mkdtemp(join(tmpdir(),'bf-approved-'));try{await fn(d)}finally{await rm(d,{recursive:true,force:true})}}
 test('authorized worker reserves exact cost before mocked POST, archives and checks image, then stops at limit',()=>fixture(async root=>{
  let posts=0;const opts=options(root);
