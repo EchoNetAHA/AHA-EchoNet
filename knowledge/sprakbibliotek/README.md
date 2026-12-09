@@ -214,3 +214,6 @@ Fire eksisterende kandidater kontrollert 2026-12-09: kopparret, brokadevest, utr
 
 ## V58 – 1076 registrerte kildekontrollerte oppføringer
 Tre eksisterende kandidater kontrollert 2026-12-09: aldeles fabelaktig, ut på ferd, å gid a meg. NAOB, Norsk Ordbok (treff i avansert søk), Store norske leksikon og direkte bruksbelegg hos Z Event. Skiller fri ordkombinasjon, utdrag og grunnform fra originalformen. To etymologiske opplysninger gjelder grunnord, ikke hele uttrykk. Ilddrake og klondrian fortsatt kandidater. 1076/1170, 630 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data og ID-er bevart; tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
+
+## V59 – 1080 registrerte kildekontrollerte oppføringer
+Fire eksisterende kandidater kontrollert 2026-12-09: adobebygning, gesjeft(ig), illusjonsmaling og krinein. SNL og NAOB. Skiller sammensetningsforklaring, normaliserte oppslagsformer, direkte bruksbelegg og gresk grunnform. To nye etymologiske opplysninger. 1080/1170, 632 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og originalformer bevart. Full CI gjenstår; tidligere kilder er ikke individuelt reverifisert.
