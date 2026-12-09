@@ -45,7 +45,10 @@
       // Only retain IDs; source text is re-read after consent is checked again.
       pending.add(id);
     }
-    function onSourceOnly(event){pending.delete(event?.detail?.sourceEvent?.id);}
+    function onSourceOnly(event){
+      const id=event?.detail?.sourceEvent?.id;
+      pending.delete(id);completed.delete(id);allowed.delete(id);
+    }
     function stop(){
       enabled=false;allowed.clear();pending.clear();completed.clear();
       if(bound){target.removeEventListener("aha:ingested",onIngest);target.removeEventListener("aha:source-only",onSourceOnly);bound=false;}
@@ -72,7 +75,8 @@
       }
       return null;
     }
-    return Object.freeze({start,stop,status,readNext});
+    function readCurrent(id){return completed.has(id)?resolve(id):null;}
+    return Object.freeze({start,stop,status,readNext,readCurrent});
   }
   global.AHADialecticalSourceBridge=Object.freeze({create});
 })(window);
