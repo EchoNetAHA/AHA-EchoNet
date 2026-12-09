@@ -5013,7 +5013,16 @@
       "alternative": "Undersøk alvorlighetsgraden før du vurderer den.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Rus & samfunn – Jeg svartmaler ikke. Det er ille i «skammens gate».",
+          "url": "https://www.rus.no/tema/ruspolitikk/article-5836",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett innledning i utvidet formulering, både i mellomtittel og brødtekst. Forfatteren avviser selv den bagatelliserende formuleringen. Personlig kommentar, ikke uavhengig kontroll av øvrige påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5277,7 +5286,24 @@
       "alternative": "Vis konkret hva som er misforstått og hvorfor.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Aftenposten – Halvorsen mener Lae misforstår med vilje (2. mars 2010)",
+          "url": "https://www.aftenposten.no/norge/i/dl86J/halvorsen-mener-lae-misforstaar-med-vilje",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant i tredje person i overskrift og ingress. Politisk anklage om bevisst misforståelse i debatt om hijab i skolen. Dokumenterer attribusjon av hensikt, ikke at hensikten faktisk er bevist."
+        },
+        {
+          "title": "Studenter spør – Hvordan håndtere vansker med foreleser?",
+          "url": "https://www.studenterspor.no/psykisk-helse/hvordan-h%C3%A5ndtere-vansker-med-foreleser/484152",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant i tredjeperson med innskutt meg, i anonymt studentinnlegg. Uttrykker en opplevelse av bevisst misforståelse. Ingen uavhengig verifikasjon av hendelsen."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5291,7 +5317,16 @@
       "alternative": "Pek på den konkrete gjengivelsen som er feil.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NAOB – vende, betydning 7",
+          "url": "https://naob.no/ordbok/vendte",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Betydningen fordreie eller forvanske; litterært sitat i Kari Bøge, For alt jeg vet (2000), med han i stedet for du og avsluttende ledd om at det passer ham. Romanoriginalen ikke kontrollert. Belegger betydning og bruk, ikke førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -5539,7 +5574,16 @@
       "alternative": "Undersøk instruksens innhold og aktørens handlingsrom.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Tidsskrift for Norsk psykologforening – Fattigdommens lukt og smak (2009)",
+          "url": "https://www.psykologtidsskriftet.no/artikkel/2009as12ae-Fattigdommens-lukt-og-smak",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Bøyd variant i preteritum, jeg fulgte bare ordre, i intervjuets drøfting av moralsk ansvar og lydighet. Gjengitt kritisk. Ikke originaldokumentasjon fra Nürnberg-prosessene."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -6221,7 +6265,16 @@
       "alternative": "Tanker kan påvirke selvforståelsen uten å definere hele personen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Cappelen Damm – Liv Serine Helgesen, bibliografi",
+          "url": "https://www.cappelendamm.no/forfatter/liv-serine-helgesen-843",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant med «hva» i stedet for «det» i boktittelen Du er hva du tenker (2000). Forlagets bibliografi dokumenterer tittelen og utgivelsesåret, ikke bokas innhold, tankers helseeffekt eller uttrykkets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10300,6 +10353,14 @@
           "verification": "verified",
           "checked_at": "2026-12-09",
           "evidence_note": "Nær variant med konkret subjekt og innskutt også i transkribert samtale om omgangsform på arbeidsplassen. Eksempel på saklig, avgrenset bruk, ikke dokumentasjon av klisjehyppighet."
+        },
+        {
+          "title": "NDLA – Språk, kultur og identitet (Norsk SF vg3)",
+          "url": "https://ndla.no/nb/r/norwegian-sf-vg3/sprak-kultur-og-identitet/99f7fdfdad",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Utvidet formulering i innledningen om at språket er formet av og inngår i kulturen vår. Dokumenterer konkret, faglig bruk av uttrykksmønsteret med eksplisitt subjekt og eiendomsord; ikke nødvendigvis klisjé eller forsvar for en praksis."
         }
       ],
       "status": "utkast"
@@ -15241,7 +15302,16 @@
       "alternative": "Angi hvilken dimensjon av kjærlighet som sammenlignes.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortingets referat 16. juni 2011, s. 4937",
+          "url": "https://www.stortinget.no/globalassets/pdf/referater/stortinget/2010-2011/s110616.pdf#page=65",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant med omvendt ordstilling i Håkon Hauglis innlegg om antisemittisme, tilskrevet Elie Wiesel. Trykt side 4937 / PDF-side 65 kontrollert visuelt. Dokumenterer politisk sitatbruk, ikke originalkilde, opphav eller psykologisk gyldighet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -15628,7 +15698,16 @@
       "alternative": "Vær åpen for kontakt samtidig som personlige grenser respekteres.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ali Mohammed – En fremmed er en venn du ikke kjenner (Utrop, 14.03.2021)",
+          "url": "https://www.utrop.no/plenum/ytringer/250156/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant i overskrift og avsluttende formulering i et personlig debattinnlegg om inkludering og tilhørighet. Dokumenterer norsk bruk, ikke opphav eller universell gyldighet."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19609,7 +19688,7 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-09",
-          "evidence_note": "Ordrett innledning i utvidet variant med og ned, i et lærerutsagn om styring og planer. Trykt side 91 (PDF-side 92) kontrollert visuelt. Dokumenterer informantens uttrykte erfaring, ikke at alle beslutninger kommer ovenfra."
+          "evidence_note": "Ordrett innledning i utvidet variant med og ned, i et lærerutsagn om styring og planer. Trykt side 91 (PDF-side 92) kontrollert visuelt. Dokumenterer informantens uttrykte erfaring, ikke at alle beslutninger kommer ovenfra. Ordrett innledning til utvidet formulering med «og ned» i lærersitat om detaljstyring og begrenset handlingsrom. Trykt side 91 (PDF-side 92) visuelt kontrollert. Dokumenterer informantens opplevelse, ikke generell konklusjon om beslutningsprosesser."
         }
       ],
       "status": "utkast"
@@ -20196,6 +20275,22 @@
           "supports": "usage",
           "verification": "verified",
           "checked_at": "2026-12-09"
+        },
+        {
+          "title": "Stortinget – Budsjettinnstilling 2004–2005 nr. 5, punkt 4.2.1",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Budsjett/2004-2005/innb-200405-005/5/2/1/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett gjengitt som Fremskrittspartiets motto i komitémerknader. Primærbelegg for politisk bruk i 2004–2005, ikke dokumentasjon av filosofisk opphav eller universell gyldighet."
+        },
+        {
+          "title": "Manifest Tidsskrift – Haltende frihet",
+          "url": "https://www.manifesttidsskrift.no/haltende-frihet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett som del av en kritisk drøfting av frihet forstått som nullsumspill, med henvisning til Hegel og Jonas. Dokumenterer kritisk filosofisk bruk, ikke førsteforekomst eller at formuleringen er et direkte sitat fra filosofene."
         }
       ],
       "status": "utkast"
