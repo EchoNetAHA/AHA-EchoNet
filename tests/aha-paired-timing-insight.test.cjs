@@ -105,3 +105,14 @@ test("en tidskonklusjon om et gjenkjent kildepar får ikke omgå kontrollen med 
   const operational="For Elv skole må planen for levering via porten samkjøres den 2026-12-15. Avklar hvem som møter sjåføren.";
   assert.equal((await evaluate(delivery,gate,operational)).shown,true);
 });
+
+test("åpne spørsmål beholdes; tidsgrunner, faktisk venting og senere rettelser kontrolleres",async()=>{
+  const {assertionCases}=await import("../scripts/aha-paired-timing-assertion-fixtures.mjs");
+  for(const [id,want,[note,article],insight,override] of assertionCases){
+    const quotes=override?.evidence?.map(item=>item.quote) ?? [note,article];
+    const result=await evaluate(note,article,insight,quotes);
+    assert.equal(result.shown,want==="show",id+": "+JSON.stringify(result));
+  }
+  const wrong="Sjekk om mottakeren er på plass siden leveringen til Elv skole kommer 30 minutter før porten åpner den 2026-12-15.";
+  assert.equal((await evaluate(delivery,gate.replace("08:00","07:00"),wrong)).shown,false);
+});

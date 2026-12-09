@@ -192,3 +192,20 @@ Resultatet kan fortsatt brukes i den aktive analysen. Statusen skiller
 en midlertidig lesing fra at kildeopplysninger ble lagret. Kontrollene
 bruker ekte klientmoduler, en simulert nettleserlagring og et simulert
 svar fra lenketjenesten; de dekker ikke alle lagringsveier i Chat.
+
+### Tidsopplysninger inne i råd og senere kildeforbehold
+
+Et råd med en påstand om tidspunkt i begrunnelsen må sjekkes som en
+påstand. Et åpent spørsmål om rekkefølgen får fortsatt stå. Et planlagt
+tidspunkt dokumenterer ikke hva sjåføren faktisk gjorde; venting
+er derfor ikke bekreftet. En ny nedre grense for portåpning i neste
+setning kan gjøre det siterte klokkeslettet ubrukelig. Den gir ikke et
+nytt eksakt klokkeslett; kilden må avklares. En rettelse om servering
+er ikke en rettelse om porten.
+
+`--timing-assertions` gjenskaper en uavhengig, fryst prøve med
+simulert modell: 5/5 gode beholdt, svake stoppet 2/7 → 7/7.
+`--timing-assertion-transfer` ble frosset før endringen: 5/6 gode
+beholdt, 1/4 → 4/4 svake stoppet. Det riktige rådet med «fordi»
+stoppes fortsatt av den separate årsakssperren. Prøvene tester
+port/levering og de angitte kildeformene, ikke all tidsforståelse.

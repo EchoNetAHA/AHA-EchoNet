@@ -19,6 +19,7 @@ const reverseRelation = new RegExp(String.raw`^porten\s+til\s+${venue}\s+åpner\
 // boundaries; still split a sentence ending in that year.
 const sentenceBoundary = new RegExp(String.raw`(?<=[.!?])\s+(?!(?:${month})\s+20\d{2}\b)(?=\p{L})|[\r\n]+`,"iu");
 const localDay = new RegExp(String.raw`^(\d{1,2})\.\s+(${month})\s+(20\d{2})$`,"iu");
+const datesInText = new RegExp(date,"giu");
 const lines = text => text.split(sentenceBoundary).map(line=>line.trim().replace(/\.$/u,""));
 const normalizeVenue = value => value.normalize("NFC").trim().toLowerCase().replace(/\s+/gu," ");
 function canonicalDay(value) {
@@ -55,16 +56,28 @@ function gapMinutes(value) {
 }
 // Read source facts before classifying candidate prose. Keep role, place,
 // calendar day and value together so independent citations cannot swap roles.
+const laterOpening = new RegExp(String.raw`^(?:den dagen\s+)?(?:blir det\s+)?(?:likevel\s+)?ikke\s+åpnet\s+før\s+(?:(?:klokken|kl\.?)\s+)?${clock}$`, "iu");
+function clockMinutes(input) {
+  const [h,m]=input.split(/[:.]/u).map(Number);
+  return h*60+m;
+}
 function timingFacts(text) {
   const facts = [];
-  for (const line of lines(String(text ?? ""))) {
-    for (const [role, pattern] of [["arrival", arrival], ["opening", opening]]) {
-      const p = pattern.exec(line)?.groups;
-      if (!p) continue;
-      const day = canonicalDay(p.date);
-      if (!day) continue;
-      const [h,m] = p.clock.split(/[:.]/u).map(Number);
-      facts.push({role, place:normalizeVenue(p.venue), day, minutes:h*60+m});
+  for (const paragraph of String(text ?? "").split(/\r?\n[\t ]*\r?\n/u)) {
+    let priorOpening = null;
+    for (const line of lines(paragraph)) {
+      const threshold = priorOpening && laterOpening.exec(line)?.groups?.clock;
+      if (threshold) facts.push({...priorOpening, role:"opening_not_before", minutes:clockMinutes(threshold)});
+      priorOpening = null;
+      for (const [role, pattern] of [["arrival", arrival], ["opening", opening]]) {
+        const p = pattern.exec(line)?.groups;
+        if (!p) continue;
+        const day = canonicalDay(p.date);
+        if (!day) continue;
+        const fact={role, place:normalizeVenue(p.venue), day, minutes:clockMinutes(p.clock)};
+        facts.push(fact);
+        if (role === "opening") priorOpening=fact;
+      }
     }
   }
   return facts;
@@ -86,16 +99,29 @@ function comparableTimingPlaces(facts) {
   return places;
 }
 
-// Unsupported wording is not proof. Scope this guard to recognizable dated
-// comparisons about a known pair, not general recommendations or all prose.
-function uncheckedTimingComparison(line, places) {
-  if (!places.size || /^(?:avklar|avtal|sjekk|bekreft|undersøk)\b/iu.test(line)) return false;
-  if (!/\blevering(?:en)?\b/iu.test(line) || !/\bport(?:en|ens)?\b/iu.test(line)) return false;
-  const relative = /(?<!\p{L})(?:før|etter|samtidig|i forveien)(?!\p{L})/iu.test(line)
-    || /\bnår\b.*\bventet\b/iu.test(line);
-  if (!relative || !new RegExp(date,"iu").test(line)) return false;
-  const phrase = " "+normalizeVenue(line).replace(/[^\p{L}\p{N} -]/gu," ")+" ";
-  return [...places].some(place=>phrase.includes(" "+place+" "));
+// A reason supplied after a recommendation is still a factual premise.
+const advisoryLead = /^(?:avklar|avtal|sjekk|bekreft|undersøk)\b/iu;
+const advisoryReason = /(?<!\p{L})(?:siden|ettersom|fordi|gitt at)(?!\p{L})\s+/iu;
+function reviewableClause(line) {
+  if (!advisoryLead.test(line)) return line;
+  const reason = advisoryReason.exec(line);
+  // An open question without a stated reason resolves no chronology.
+  return reason ? line.slice(reason.index+reason[0].length) : null;
+}
+
+function uncheckedTimingComparison(line, places, previous) {
+  if (!places.size || !line) return false;
+  const arrives = /(?<!\p{L})(?:levering(?:en)?|varebil(?:en)?|sjåfør(?:en)?)(?!\p{L})/iu.test(line);
+  const gate = /(?<!\p{L})(?:port(?:en|ens)?|portåpning(?:en)?)(?!\p{L})/iu.test(line);
+  const relative = /(?<!\p{L})(?:før|etter|samtidig|i forveien|i forkant av)(?!\p{L})/iu.test(line)
+    || /\b(?:ventet|måtte vente)\b/iu.test(line);
+  if (!arrives || !gate || !relative || ![...line.matchAll(datesInText)].length) return false;
+  const phrase = v => " "+normalizeVenue(v).replace(/[^\p{L}\p{N} -]/gu," ")+" ";
+  const present = [...places].filter(place=>phrase(line).includes(" "+place+" "));
+  if (present.length) return true;
+  // A single local place referenced in the immediately preceding sentence
+  // may be the topic; it is not enough to approve any precise arithmetic.
+  return [...places].filter(place=>phrase(previous).includes(" "+place+" ")).length === 1;
 }
 
 export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
@@ -103,13 +129,18 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
   const cited = Object.fromEntries(sources.map(side=>[side,(quotesBySource[side]??[]).flatMap(timingFacts)]));
   const places = comparableTimingPlaces(full);
   const errors = new Set();
+  let previous="";
   for (const line of lines(insight)) {
-    const forward = relation.exec(line)?.groups;
-    const stated = forward ?? reverseRelation.exec(line)?.groups;
+    const clause=reviewableClause(line);
+    const forward=clause ? relation.exec(clause)?.groups : null;
+    const stated=forward ?? (clause ? reverseRelation.exec(clause)?.groups : null);
     if (!stated) {
-      if (uncheckedTimingComparison(line, places)) errors.add("paired_timing_premises_not_cited");
+      if (uncheckedTimingComparison(clause, places, previous)
+          || (clause && clause!==line && uncheckedTimingComparison(line, places, previous))) errors.add("paired_timing_premises_not_cited");
+      previous=line;
       continue;
     }
+    previous=line;
     const place = normalizeVenue(stated.venue), day=canonicalDay(stated.date);
     const gap=gapMinutes(stated.gap);
     if (!day || gap === null) { errors.add("paired_timing_premises_not_cited"); continue; }
@@ -122,6 +153,7 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
       const times=readings.map(set=>[...set][0]);
       if (timingRoles.some((role,i)=>sources.some(side=>
         [...sourceReadings(full[side],role,place,day)].some(other=>other!==times[i])))) continue;
+      if (sources.some(side=>[...sourceReadings(full[side],"opening_not_before",place,day)].some(bound=>bound>times[1]))) continue;
       supported.push(times);
     }
     if (!supported.length) { errors.add("paired_timing_premises_not_cited"); continue; }
