@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readInventory,estimatePlan,createLocalPlan,loadProjectInventory} from '../js/ahaBildefabrikken.mjs';
+import {readInventory,estimatePlan,createLocalPlan,loadProjectInventory,selectReviewPackage} from '../js/ahaBildefabrikken.mjs';
 const data=()=>({project:'fysen',revision:'a'.repeat(40),productionEnabled:false,rows:[
  {project:'fysen',id:'a',name:'Existing',action:'preserve'},
  {project:'fysen',id:'b',name:'Recover',action:'recover'},
@@ -62,4 +62,23 @@ test('published Fysen inventory loads from fixed relative path and is planning o
 test('published inventory rejects unavailable or production-enabled records',async()=>{
  await assert.rejects(loadProjectInventory('fysen',{fetchImpl:async()=>new Response('',{status:404})}));
  await assert.rejects(loadProjectInventory('fysen',{fetchImpl:async()=>new Response(JSON.stringify({...data(),productionEnabled:true}))}));
+});
+
+test('197 Fysen review IDs form non-overlapping packages, excluding protected candidates',async()=>{
+ const source=JSON.parse(await readFile(new URL('../data/bildefabrikken/fysen.json',import.meta.url),'utf8'));
+ const inv=readInventory(source,'fysen');
+ const first=selectReviewPackage(inv,100,1),second=selectReviewPackage(inv,100,2);
+ assert.equal(first.rows.length,100);assert.equal(second.rows.length,97);
+ assert.equal(first.totalPackages,2);assert.equal(new Set([...first.rows,...second.rows].map(r=>r.id)).size,197);
+ assert.ok([...first.rows,...second.rows].every(r=>r.action==='review-new'));
+ const packages=Array.from({length:10},(_,i)=>selectReviewPackage(inv,20,i+1));
+ assert.deepEqual(packages.map(p=>p.rows.length),[20,20,20,20,20,20,20,20,20,17]);
+ assert.throws(()=>selectReviewPackage(inv,100,3));assert.throws(()=>selectReviewPackage(inv,0,1));
+});
+test('selected package survives zero budget as review-only IDs; payable estimate is restricted to chosen package',()=>{
+ const inv=readInventory(data(),'fysen');
+ const p=createLocalPlan({...settings,count:1,packageNumber:2,budget:0},inv);
+ assert.deepEqual(p.selectedIds,['d']);assert.deepEqual(p.reviewIds,[]);assert.equal(p.productionEnabled,false);
+ const q=createLocalPlan({...settings,count:1,packageNumber:2,budget:0.1},inv);
+ assert.deepEqual(q.reviewIds,['d']);assert.equal(q.packageNumber,2);
 });

@@ -19,6 +19,10 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-review')).toHaveText('197');
   await expect(page.locator('#bf-held')).toHaveText('104');
   await expect(page.locator('#bf-package')).toHaveText('100');
+  await page.locator('#bf-package-select').selectOption('2');
+  await expect(page.locator('#bf-package')).toHaveText('97');
+  await expect(page.locator('#bf-queue .bf-row')).toHaveCount(97);
+  await expect(page.locator('#bf-package-status')).toContainText('Pakke 2 av 2');
   await page.locator('#bf-count').fill('10');
   await expect(page.locator('#bf-package')).toHaveText('10');
   await page.locator('#bf-project').selectOption('historygo');

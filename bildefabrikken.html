@@ -28,23 +28,25 @@
 <label>Ønsket ramme (USD)<input id="bf-budget" type="number" min="0" max="100000" step="0.01" value="0" required></label>
 <label>Antatt øvre pris per bilde (USD)<input id="bf-price" type="number" min="0" max="100000" step="0.01" value="0" required></label>
 </div>
+<label class="bf-package-label">Produksjonspakke<select id="bf-package-select" disabled><option value="1">Henter register …</option></select></label>
+<p id="bf-package-status" class="bf-muted" role="status" aria-live="polite">Ingen pakke valgt.</p>
 <p class="bf-format" id="bf-format"></p>
 <p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
 <div class="bf-actions"><button type="button" id="bf-load">Hent prosjektregister</button></div>
 <p class="bf-muted">Fysen lastes automatisk fra et publisert, datert register. Manuell import er bare et alternativ. Registeret er ikke en sanntidskontroll av åpne bestillinger.</p>
 <label class="bf-file">Importer alternativt prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
 <p id="bf-import-status" role="status" aria-live="polite">Henter tilgjengelig prosjektregister …</p>
-<div class="bf-actions"><button type="submit">Lagre plan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
+<div class="bf-actions"><button type="submit">Lagre pakkeplan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
 <p id="bf-message" role="status" aria-live="polite"></p>
 </form>
 </section>
 <section class="aha-panel bf-panel" aria-labelledby="bf-queue-title">
-<h2 id="bf-queue-title">Kø og fremdrift</h2>
+<h2 id="bf-queue-title">Valgt pakke og registerstatus</h2>
 <div class="bf-metrics">
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
 <div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
-<div><span>Motiver i planlagt pakke</span><strong id="bf-package">—</strong></div>
+<div><span>Valgte motiver</span><strong id="bf-package">—</strong></div>
 <div><span>Bestillinger sendt</span><strong>0</strong></div>
 </div>
 <p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>

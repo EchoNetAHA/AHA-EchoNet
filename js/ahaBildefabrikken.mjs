@@ -28,32 +28,57 @@ export function estimatePlan({count,duration,budget,price}){
  const cents=Math.round(budget*100),unit=Math.round(price*100);
  return {count,duration,budget,price,estimatedLimit:unit?Math.min(count,Math.floor(cents/unit)):0};
 }
+// Partition the review queue without overlaps at a fixed package size.
+// These are review packages only, not approvals or reservations.
+export function selectReviewPackage(inventory,count,packageNumber=1){
+ if(!inventory||!Array.isArray(inventory.rows)||!Number.isSafeInteger(count)||count<1||count>1000||
+    !Number.isSafeInteger(packageNumber)||packageNumber<1)throw Error('Ugyldig pakkevalg.');
+ const rows=inventory.rows.filter(r=>r.action==='review-new');
+ const totalPackages=Math.ceil(rows.length/count);
+ if(packageNumber>Math.max(1,totalPackages))throw Error('Pakken finnes ikke i dette registeret.');
+ const start=(packageNumber-1)*count;
+ return {packageNumber,totalPackages,totalReview:rows.length,rows:rows.slice(start,start+count)};
+}
 export function createLocalPlan(settings,inventory){
  if(!projects.includes(settings.project)||!providers.includes(settings.provider))throw Error('Ugyldig prosjekt eller leverandør.');
  if(!inventory||inventory.project!==settings.project)throw Error('Importer riktig prosjektregister først.');
  const estimate=estimatePlan(settings);
- return {mode:'planning-only',productionEnabled:false,project:settings.project,provider:settings.provider,revision:inventory.revision,...estimate,reviewIds:inventory.rows.filter(r=>r.action==='review-new').slice(0,estimate.estimatedLimit).map(r=>r.id)};
+ const selected=estimate.count===0?[]:selectReviewPackage(inventory,estimate.count,settings.packageNumber??1).rows;
+ return {mode:'planning-only',productionEnabled:false,project:settings.project,provider:settings.provider,revision:inventory.revision,...estimate,packageNumber:settings.packageNumber??1,selectedIds:selected.map(r=>r.id),reviewIds:selected.slice(0,estimate.estimatedLimit).map(r=>r.id)};
 }
 export function mountPanel(doc){
  const el=id=>doc.getElementById('bf-'+id),project=el('project'),provider=el('provider');
  if(!project||!provider)return;
  let inventory=null,importVersion=0;
- const settings=()=>({project:project.value,provider:provider.value,count:el('count').valueAsNumber,duration:el('duration').valueAsNumber,budget:el('budget').valueAsNumber,price:el('price').valueAsNumber});
+ const settings=()=>({project:project.value,provider:provider.value,count:el('count').valueAsNumber,duration:el('duration').valueAsNumber,budget:el('budget').valueAsNumber,price:el('price').valueAsNumber,packageNumber:Number(el('package-select').value||1)});
  function render(){
   const f=formats[project.value];el('format').textContent='Standard: '+f[provider.value==='openai'?0:1]+' · '+f[2];
-  try{el('limit').textContent=String(estimatePlan(settings()).estimatedLimit)}catch{el('limit').textContent='—'}
   el('review').textContent=inventory?String(inventory.rows.filter(r=>r.action==='review-new').length):'—';
   el('held').textContent=inventory?String(inventory.rows.filter(r=>r.action!=='review-new').length):'—';
-  const count=settings().count;
-  el('package').textContent=inventory&&Number.isSafeInteger(count)&&count>=0&&count<=1000?String(Math.min(count,inventory.rows.filter(r=>r.action==='review-new').length)):'—';
+  const count=settings().count,select=el('package-select'),previous=Number(select.value||1);
+  const totalReview=inventory?inventory.rows.filter(r=>r.action==='review-new').length:0;
+  const valid=inventory&&Number.isSafeInteger(count)&&count>0&&count<=1000;
+  const packages=valid?Math.ceil(totalReview/count):0;
+  select.replaceChildren();
+  if(packages===0){const opt=doc.createElement('option');opt.value='1';opt.textContent='Ingen pakker';select.append(opt);}
+  else for(let n=1;n<=packages;n++){
+   const opt=doc.createElement('option');opt.value=String(n);
+   opt.textContent='Pakke '+n+' · motiv '+((n-1)*count+1)+'–'+Math.min(n*count,totalReview);
+   select.append(opt);
+  }
+  select.disabled=packages===0;select.value=String(Math.min(previous,Math.max(1,packages)));
+  const selected=valid?selectReviewPackage(inventory,count,Number(select.value)).rows:[];
+  el('package').textContent=inventory?String(selected.length):'—';
+  try{el('limit').textContent=String(Math.min(selected.length,estimatePlan(settings()).estimatedLimit));}catch{el('limit').textContent='—';}
+  el('package-status').textContent=packages?'Pakke '+select.value+' av '+packages+' · '+selected.length+' motiver til gjennomgang.':'Ingen pakke valgt.';
   el('revision').textContent=inventory?'Kildecommit: '+inventory.revision:'Ingen kildeversjon importert.';
   const queue=el('queue');queue.replaceChildren();
   if(!inventory){const p=doc.createElement('p');p.textContent='Hent prosjektregisteret for å vise motiver.';queue.append(p);return;}
-  for(const r of [...inventory.rows].sort((a,b)=>Number(b.action==='review-new')-Number(a.action==='review-new')).slice(0,250)){
+  for(const r of selected){
    const row=doc.createElement('div'),name=doc.createElement('span'),status=doc.createElement('small');
-   row.className='bf-row';name.textContent=r.name;status.textContent=labels[r.action];row.append(name,status);queue.append(row);
+   row.className='bf-row';name.textContent=r.name;status.textContent='Valgt til gjennomgang';row.append(name,status);queue.append(row);
   }
-  if(inventory.rows.length>250){const p=doc.createElement('p');p.textContent='Viser 250 av '+inventory.rows.length+' oppføringer.';queue.append(p);}
+  if(!selected.length){const p=doc.createElement('p');p.textContent='Ingen motiver i valgt pakke.';queue.append(p);}
  }
  async function loadPublished(){
   const version=++importVersion,selected=project.value;
@@ -68,7 +93,9 @@ export function mountPanel(doc){
  }
  project.addEventListener('change',()=>void loadPublished());
  el('load').addEventListener('click',()=>void loadPublished());
- for(const id of ['provider','count','duration','budget','price'])el(id).addEventListener('input',render);
+ for(const id of ['provider','duration','budget','price'])el(id).addEventListener('input',render);
+ el('count').addEventListener('input',()=>{el('package-select').value='1';render();});
+ el('package-select').addEventListener('change',render);
  el('import').addEventListener('change',async()=>{
   const version=++importVersion,file=el('import').files[0],selected=project.value;inventory=null;render();
   try{

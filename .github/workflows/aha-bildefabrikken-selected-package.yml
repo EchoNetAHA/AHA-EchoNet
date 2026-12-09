@@ -1,0 +1,57 @@
+name: Bildefabrikken – valgt Fysen-pakke (prøve)
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Maks motiver per pakke
+        required: true
+        default: '100'
+        type: string
+      package_number:
+        description: Pakkenummer
+        required: true
+        default: '1'
+        type: string
+      duration_minutes:
+        description: Maksimal arbeidstid i minutter (1–120)
+        required: true
+        default: '120'
+        type: string
+      revision:
+        description: Eksakt Fysen-kilderevisjon fra kontrollpanelet
+        required: true
+        default: ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: bildefabrikken-selected-review-package
+  cancel-in-progress: false
+jobs:
+  simulate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rehearse exact chosen review IDs (no provider)
+        env:
+          BF_COUNT: ${{ inputs.count }}
+          BF_PACKAGE: ${{ inputs.package_number }}
+          BF_DURATION: ${{ inputs.duration_minutes }}
+          BF_REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote https://github.com/Paradispartiet/fysen.git refs/heads/main | cut -f1)" = "$BF_REVISION" || { echo "::error::Fysen main has changed; refresh snapshot before running a package."; exit 1; }
+          node scripts/bildefabrikken-review-package.mjs "$RUNNER_TEMP/bf-selected-report" "$BF_COUNT" "$BF_PACKAGE" "$BF_DURATION" "$BF_REVISION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selected-package-report
+          path: ${{ runner.temp }}/bf-selected-report/bildefabrikken-package-report.json
+          if-no-files-found: error
+          retention-days: 7
