@@ -19,6 +19,18 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-review')).toHaveText('197');
   await expect(page.locator('#bf-held')).toHaveText('104');
   await expect(page.locator('#bf-package')).toHaveText('100');
+  await expect(page.locator('#bf-provider')).toHaveValue('runway');
+  await expect(page.locator('#bf-price')).toHaveValue('0.16');
+  await expect(page.locator('#bf-price-total')).toContainText('16.00');
+  await page.locator('#bf-quality').selectOption('medium');
+  await expect(page.locator('#bf-price')).toHaveValue('0.04');
+  await expect(page.locator('#bf-price-total')).toContainText('4.00');
+  await page.locator('#bf-budget').fill('2');
+  await expect(page.locator('#bf-limit')).toHaveText('50');
+  await page.locator('#bf-provider').selectOption('openai');
+  await expect(page.locator('#bf-limit')).toHaveText('0');
+  await expect(page.locator('#bf-price-total')).toContainText('Ingen verifisert OpenAI-pris');
+  await page.locator('#bf-provider').selectOption('runway');
   await page.locator('#bf-package-select').selectOption('2');
   await expect(page.locator('#bf-package')).toHaveText('97');
   await expect(page.locator('#bf-queue .bf-row')).toHaveCount(97);
