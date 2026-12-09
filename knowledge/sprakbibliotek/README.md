@@ -217,3 +217,6 @@ Tre eksisterende kandidater kontrollert 2026-12-09: aldeles fabelaktig, ut på f
 
 ## V59 – 1080 registrerte kildekontrollerte oppføringer
 Fire eksisterende kandidater kontrollert 2026-12-09: adobebygning, gesjeft(ig), illusjonsmaling og krinein. SNL og NAOB. Skiller sammensetningsforklaring, normaliserte oppslagsformer, direkte bruksbelegg og gresk grunnform. To nye etymologiske opplysninger. 1080/1170, 632 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og originalformer bevart. Full CI gjenstår; tidligere kilder er ikke individuelt reverifisert.
+
+## V60 – 1083 registrerte kildekontrollerte oppføringer
+Tre kandidater kontrollert 2026-12-09: bevende (hjerte), så saktens og tvetunge. NAOB og Ordbog over det danske Sprog. Tvetunge dokumentert som sjelden historisk dansk form, ikke etablert norsk bruk. Saktens dokumentert som grunnord. To nye etymologiske opplysninger om grunnord. Fjernet sekundærlenken til ubrent leire som ikke lot seg verifisere; SNLs adobe-artikkel dekker betydning og etymologi. 1083/1170, 634 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere oppføringer og ID-er bevart. Full CI gjenstår.
