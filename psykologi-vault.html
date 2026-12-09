@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kryptert kontohvelv – PsykoRom | AHA</title>
+  <title>Kryptert kontohvelv – Psyko | AHA</title>
   <link rel="stylesheet" href="css/aha-chat.css">
   <link rel="stylesheet" href="css/aha-dashboard.css">
   <link rel="stylesheet" href="css/aha-global-nav.css">
@@ -49,15 +49,15 @@
   <div id="aha-global-nav"></div>
   <main class="aha-dashboard aha-shell-reading psych-vault-shell">
     <section class="aha-panel">
-      <p class="eyebrow">Mitt AHA · PsykoRom</p>
+      <p class="eyebrow">Mitt AHA · Psyko</p>
       <h1>Kryptert kontohvelv</h1>
       <p>Dette er en separat tjeneste for å oppbevare <strong>en allerede kryptert sikkerhetskopifil</strong>.
         AHA skal ikke motta passord eller ukrypterte Tankeverksted-notater.</p>
-      <p>Du oppretter filen i <a href="https://paradispartiet.github.io/History-Go/?room=psychology">PsykoRom</a>
+      <p>Du oppretter filen i <a href="https://aha-echonet.github.io/Psyko/">Psyko</a>
         under «Min oversikt». Filen kan senere lastes ned herfra og gjenopprettes i et
-        <strong>tomt</strong> lokalt PsykoRom-arkiv med det samme passordet.</p>
+        <strong>tomt</strong> lokalt Psyko-arkiv med det samme passordet.</p>
       <div class="psych-vault-actions">
-        <a class="aha-tile-btn aha-tile-btn-secondary" href="psykologi.html">Tilbake til PsykoRom i AHA</a>
+        <a class="aha-tile-btn aha-tile-btn-secondary" href="psykologi.html">Tilbake til Psyko i AHA</a>
         <a class="aha-tile-btn aha-tile-btn-secondary" href="index.html?auth=login&amp;source=kontohvelv#login">AHA-innlogging</a>
       </div>
       <p><strong>Avgrensning:</strong> Kontotilhørighet, filstørrelse og opplastingstid er synlige for lagringstjenesten.
@@ -72,12 +72,12 @@
     </section>
     <section class="aha-panel" aria-labelledby="aha-psych-vault-privacy-heading">
       <h2 id="aha-psych-vault-privacy-heading">Personvern og kontroll</h2>
-      <p><strong>Frivillig og adskilt:</strong> Du kan bruke PsykoRom og lokal sikkerhetskopiering uten kontohvelvet.
+      <p><strong>Frivillig og adskilt:</strong> Du kan bruke Psyko og lokal sikkerhetskopiering uten kontohvelvet.
         I testpiloten skal du ikke laste opp ekte refleksjoner eller helseopplysninger.</p>
       <details>
         <summary>Hva lagres, og hvem kan se det?</summary>
         <p>Kontohvelvet lagrer en kryptert fil, konto-ID og tidspunkt. Lagringstjenesten kan se
-          metadata og den krypterte filen. Passordet skal bare brukes i History Go; AHA har ingen
+          metadata og den krypterte filen. Passordet skal bare brukes i Psyko eller det tidligere lokale rommet; AHA har ingen
           funksjon for å dekryptere kontokopien. Oppbevar passordet separat. Kryptering gjør ikke
           kontoopplysningene anonyme.</p>
       </details>
@@ -117,24 +117,25 @@
       </section>
       <section aria-labelledby="aha-psych-vault-local-heading">
         <h3 id="aha-psych-vault-local-heading">Min lokale sikkerhetskopi</h3>
-        <p>Lokale filer og notater styres i History Go. AHA kan ikke se hvilke filer du har på enheten.</p>
-        <a href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">Åpne PsykoRom for å lage en kryptert fil</a>
+        <p>Lokale filer og notater styres i Psyko eller det tidligere rommet i History Go. AHA kan ikke se hvilke filer du har på enheten.</p>
+        <a href="https://aha-echonet.github.io/Psyko/" target="_blank" rel="noopener noreferrer">Åpne Psyko for å lage en kryptert fil</a>
+        <p><a href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">Tidligere PsykoRom i History Go</a> – hent kryptert sikkerhetskopi av gamle lokale data før overgang.</p>
       </section>
       <section aria-labelledby="aha-psych-vault-recovery-heading">
         <h3 id="aha-psych-vault-recovery-heading">Hent og gjenopprett</h3>
         <button type="button" id="aha-psych-vault-download-button" class="aha-tile-btn aha-tile-btn-primary">Hent kryptert fil</button>
         <div id="aha-psych-vault-download"></div>
       <details id="aha-psych-vault-restore-guide">
-        <summary>Gjenopprett i History Go – steg for steg</summary>
-        <p id="aha-psych-vault-restore-status" role="status" aria-live="polite">Ingen nedlastingslenke klargjort i denne økten. Har du allerede en egen kryptert fil, kan du bruke den i History Go.</p>
+        <summary>Gjenopprett i Psyko – steg for steg</summary>
+        <p id="aha-psych-vault-restore-status" role="status" aria-live="polite">Ingen nedlastingslenke klargjort i denne økten. Har du allerede en egen kryptert fil, kan du bruke den i et tomt lokalt arkiv i Psyko.</p>
         <ol>
           <li>Trykk «Hent kryptert fil» og deretter «Last ned kryptert fil». På iPad finner du vanligvis filen i Filer under Nedlastinger.</li>
-          <li>Åpne <a id="aha-psych-vault-restore-history-go" href="https://paradispartiet.github.io/History-Go/?room=psychology" target="_blank" rel="noopener noreferrer">PsykoRom i History Go</a> og velg «Oversikt» (Min oversikt).</li>
+          <li>Åpne <a id="aha-psych-vault-restore-history-go" href="https://aha-echonet.github.io/Psyko/" target="_blank" rel="noopener noreferrer">Psyko</a> og velg «Oversikt» (Min oversikt).</li>
           <li>Under «Min krypterte sikkerhetskopi», åpne «Gjenopprett fra kryptert fil». Velg filen og skriv det opprinnelige passordet der, aldri i AHA.</li>
-          <li>Bekreft at arkivet er tomt, og trykk «Gjenopprett lokalt». Kontroller refleksjonene og Mitt indre kart i History Go.</li>
+          <li>Bekreft at arkivet er tomt, og trykk «Gjenopprett lokalt». Kontroller refleksjonene og Mitt indre kart i Psyko.</li>
         </ol>
         <p><strong>Ikke slett eksisterende notater for å gjøre plass.</strong> Gjenoppretting krever et tomt lokalt arkiv og overskriver ikke et eksisterende. Behold egen kryptert fil og passord separat. AHA kan ikke bekrefte at filen er lagret på enheten eller at gjenopprettingen har lykkes.</p>
-        <p>Å åpne veiviseren eller History Go overfører ikke filen, passordet eller kontokopien automatisk.</p>
+        <p>Å åpne veiviseren eller Psyko overfører ikke filen, passordet eller kontokopien automatisk.</p>
       </details>
       </section>
       <section aria-labelledby="aha-psych-vault-activity-heading">
