@@ -2195,7 +2195,16 @@
       "alternative": "Vurder samlet verdi og kostnad.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bjørn Svela – SparTi har «festa grepet» på Jæren, Norsk Bridge nr. 1/2007, s. 20",
+          "url": "https://www.bridge.no/var/fckeditor/bridgeno/file/PDF/publikasjoner/norsk%20bridge/NB-2007-1.pdf#page=20",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett mellomoverskrift på trykt side 20, visuelt kontrollert. Artikkelen omtaler valg av gratis klubbprogram og presiserer også andre viktige egenskaper ved programmet. Dokumenterer bruk i fagpresse, ikke universell kvalitetsregel eller førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11417,7 +11426,16 @@
       "alternative": "Undersøk artikkelens kilder og hva den faktisk dokumenterer.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Yan Friis – Teigen-kronikene, intervjuarkiv",
+          "url": "https://www.yanfriis.no/blogg/teigen-kronikene",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett som del av et sitat med innledende «for» i Jahn Teigens kritikk av avisenes negative nyhetsutvalg. Nettsiden gjengir eldre intervju; den opprinnelige trykte utgaven er ikke kontrollert direkte. Belegger ironisk eller kritisk gjengivelse av autoritetsargumentet, ikke opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -24733,7 +24751,16 @@
         "ha levd et langt liv"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Alt om din helse – Forlat ikke gleden ved livet, men grip den – og behold den!",
+          "url": "https://www.altomdinhelse.no/seniorhelse/forlat-ikke-gleden-ved-livet-men-grip-den-og-behold-den/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett infinitivform i en lengre setning om en eldre bonde som fortsatt arbeider. Refleksjon om alder og livsglede, ikke dokumentasjon av universell sammenheng mellom alder og erfaring eller førsteforekomst."
+        }
+      ],
       "status": "utkast"
     },
     {
