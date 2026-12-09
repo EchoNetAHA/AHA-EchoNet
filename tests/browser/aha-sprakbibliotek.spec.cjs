@@ -383,7 +383,7 @@ test("Språkbibliotek: V41 delpakke med gem og kilder",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1012 kildekontrollerte");
  await page.locator("#sp-query").fill("gem");await page.locator("#sp-results button[data-entry-id='sp-00310']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/gem']").first()).toBeVisible();
- const group=page.locator("#sp-detail [data-meaning-group-id='sinnelag_domm ekraft_v41']".replace(" ",""));await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00682']").click();await expect(page.locator("#sp-detail h2")).toHaveText("olm");
+ const group=page.locator("#sp-detail [data-meaning-group-id='sinnelag_dommekraft_v41']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00682']").click();await expect(page.locator("#sp-detail h2")).toHaveText("olm");
 });
 
 
