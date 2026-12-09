@@ -8356,7 +8356,16 @@
       "alternative": "Angi bærekraftsdimensjon, tidshorisont, terskler og måling.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Brønnøy kommune – Økonomi- og finansreglementet 2020–2024, s. 6, punkt 2.4 a",
+          "url": "https://www.bronnoy.kommune.no/_f/p1/i8c5bec6a-e312-491f-b61d-0a42a51db62c/okonomi-og-finansreglementet-2020-2024.pdf#page=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett formulering i kommunens krav til kommuneøkonomien. Trykt side 6 / PDF-side 6 kontrollert visuelt. Reglementet konkretiserer kravet med langsiktig perspektiv, indikatorer og finansielle måltall; dokumenterer bruk, ikke at økonomien faktisk er bærekraftig."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17695,7 +17704,24 @@
       "alternative": "Undersøk erfaringen uten å romantisere tap.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Jostein Vik – Learning the hard way (Læring om læring, 23.11.2020)",
+          "url": "https://www.ntnu.no/ojs/index.php/lol/article/view/3813",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett engelsk uttrykk i tittel på fagartikkel om overføring av pedagogiske erfaringer fra kampsport til samfunnsvitenskap. Tittel og sammendrag kontrollert; full artikkel ikke kontrollert."
+        },
+        {
+          "title": "Diskusjon.no – pcmax.no’s RAM-DDR 256Mb 266MHz Elixir (31.10.2002)",
+          "url": "https://www.diskusjon.no/topic/63654-pcmaxnos-ram-ddr-256mb-266mhz-elixir/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett engelsk uttrykk i norsk foruminnlegg om en negativ erfaring med dataminne. Dokumenterer uformell bruk i norsk kontekst, ikke teknisk gyldighet eller opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -22183,7 +22209,16 @@
       "alternative": "Vurder dokumentert ytelse i den konkrete oppgaven.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Datatilsynet – Å lykkes med åpenhet: hvordan informere om bruk av kunstig intelligens?",
+          "url": "https://www.datatilsynet.no/regelverk-og-verktoy/rapporter-og-utredninger/rapporter-fra-sandkassa/a-lykkes-med-apenhet-hvordan-informere-om-bruk-av-kunstig-intelligens/?print=true",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Utvidet nær variant i avsnittet Stoler vi på algoritmen?, i et hypotetisk spørsmål om en NAV-veileder kan anta at algoritmen vet best fordi den har mye data. Kritisk omtale av risiko for overtiltro, ikke påstand om at algoritmen faktisk vet best."
+        }
+      ],
       "status": "utkast"
     },
     {
