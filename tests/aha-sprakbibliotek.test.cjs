@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1055);
+assert.equal(api.stats(entries).checked,1060);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,623);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1055);
+assert.equal(api.stats(entries).checked,1060);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1361,3 +1361,10 @@ assert.equal(byWord("saft suse").status,"kildekontrollert");assert.equal(byWord(
 assert.equal(byWord("muss es sein? es muss sein! es muss sein!").status,"kildekontrollert");assert.equal(byWord("muss es sein? es muss sein! es muss sein!").sources[0].url,"https://www.beethoven.de/en/media/view/5328396112363520");
 assert.equal(byWord("ugagn(skråke)").status,"kildekontrollert");assert.equal(byWord("ugagn(skråke)").sources[0].url,"https://naob.no/ordbok/ugagn");
 assert.equal(byWord("vaklevorent hus").status,"kildekontrollert");assert.equal(byWord("vaklevorent hus").sources[0].url,"https://naob.no/ordbok/vaklevoren");
+
+// V54 – tiltale og faste vendinger
+assert.equal(byWord("jeg skal vise deg hvor david kjøpte ølet!").status,"kildekontrollert");assert.equal(byWord("jeg skal vise deg hvor david kjøpte ølet!").sources[0].url,"https://naob.no/ordbok/%C3%B8l_2");
+assert.equal(byWord("løpe fra ansvaret").status,"kildekontrollert");assert.equal(byWord("løpe fra ansvaret").sources[0].url,"https://ordbokene.no/bm/34484");
+assert.equal(byWord("holde deg på den smale sti").status,"kildekontrollert");assert.equal(byWord("holde deg på den smale sti").sources[0].url,"https://ordbokene.no/bm/smal");
+assert.equal(byWord("min gode mann").status,"kildekontrollert");assert.equal(byWord("min gode mann").sources[0].url,"https://naob.no/ordbok/min_4");
+assert.equal(byWord("hæla i taket og tenna i tapeten").status,"kildekontrollert");assert.equal(byWord("hæla i taket og tenna i tapeten").sources[0].url,"https://www.dagbladet.no/nyheter/pa-fest-med-bon-jovi/65672076");
