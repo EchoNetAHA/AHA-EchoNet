@@ -298,7 +298,8 @@ test("manual upload, account isolation, download, decrypt and delete in Chromium
   await expect(guide).toContainText("Gjenopprett lokalt");
   await expect(guide).toContainText("Ikke slett eksisterende notater");
   await expect(guide.locator("input")).toHaveCount(0);
-  await expect(guide.locator("a")).toHaveAttribute("href", "https://paradispartiet.github.io/History-Go/?room=psychology");
+  await expect(guide.locator("a")).toHaveAttribute("href", "https://aha-echonet.github.io/Psyko/");
+  await expect(center.locator('a[href="https://paradispartiet.github.io/History-Go/?room=psychology"]')).toBeVisible();
   expect(await page.evaluate(() => window.__vaultSyntheticRequests)).toEqual([]);
   const overview = page.locator("#aha-psych-vault-overview");
   await expect(overview).toContainText("Ikke sjekket");
