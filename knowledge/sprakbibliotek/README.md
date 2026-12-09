@@ -199,3 +199,12 @@ To eksisterende kandidater kontrollert 2026-12-09 mot NAOB: grimet (bøyd verbfo
 
 ## V53 – 1055 registrerte kildekontrollerte oppføringer
 Fem eksisterende kandidater kontrollert 2026-12-09 mot NAOB, Nynorskordboka og musikkhistoriske kildeutdrag fra Beethoven-Haus og Cambridge University Press: splitte mine bramseil, saft suse, Muss es sein? Es muss sein! Es muss sein!, ugagn(skråke), vaklevorent hus. Skiller grunnform, redaksjonell forklaring og usikker etymologi fra direkte belegg. 1055/1170, 623 etymologiske opplysninger (inkludert uttrykkelig usikker forklaring), 214 grupper, 968 eksempler. Tidligere data og ID-er bevart; tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
+
+## V54 – 1060 registrerte kildekontrollerte oppføringer
+Fem kandidater kontrollert 2026-12-09: jeg skal vise deg hvor David kjøpte ølet!, løpe fra ansvaret, holde deg på den smale sti, min gode mann, hæla i taket og tenna i tapeten. NAOB, Bokmålsordboka, indeksert Dagbladet-utdrag og Norsk Tipping. Skiller ordbokform og bruksbelegg fra redaksjonell forklaring. Ingen ny sikker etymologi påstått. 1060/1170, 623 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data, ID-er, originalformer og grupper bevart. Tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
+
+## V55 – 1064 registrerte kildekontrollerte oppføringer
+Fire kandidater dokumentert 2026-12-09 mot NAOB, Bokmålsordboka og redaksjonelt bruksbelegg i Gamereactor: olja lyn, hold snavla, hold tåta (én oppføring), rose deg i høye ordelag, skøyer(streker). Originalformer bevart; utdrag, kombinerte former og nærvarianter forklart. 1064/1170, 624 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data bevart; tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
+
+## V56 – 1069 registrerte kildekontrollerte oppføringer
+Fem kandidater dokumentert 2026-12-09: pling i bollen, lød (substantiv og to verbformer), hans varemerke, går på klosettet, vi må løfte i flokk. NAOB og direkte bruksbelegg fra Nasjonalforeningen for folkehelsen og Frisørfaget. Skiller bøyd form, flertydighet og redaksjonell konteksttolkning. Klondrian og ilddrake fortsatt kandidater fordi de åpnete NAOB-artiklene dokumenterer andre stavemåter. 1069/1170, 626 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og originalformer bevart; tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
