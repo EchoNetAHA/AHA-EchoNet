@@ -265,20 +265,45 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bygning av soltørkede, ubrente leirstein. SNL dokumenterer materialet adobe og bruken i hus; sammensetningen er redaksjonelt forklart, ikke dokumentert som eget oppslagsord.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – adobe",
+          "url": "https://snl.no/adobe",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Store norske leksikon – ubrent leire",
+          "url": "https://snl.no/ubrent_leire",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "SNL angir spansk-amerikansk opphav for grunnordet adobe, ikke hele sammensetningen.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon – adobe",
+            "url": "https://snl.no/adobe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -12686,18 +12711,54 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Notatform for geskjeft (forretning eller virksomhet, også ironisk om en syssel) og geskjeftig (travelt virksom, ofte overivrig eller utidig foretaksom). NAOB dokumenterer de normaliserte formene med kj; notatformen beholdes.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/geskjefter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/geskjeftig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi",
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv",
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Geskjeft er fra tysk Geschäft; geskjeftig fra tysk geschäftig, avledet av Geschäft. Dette gjelder de normaliserte ordene.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/geskjefter",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/geskjeftig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -17800,16 +17861,33 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Maleteknikk som skaper synsbedrag, for eksempel en malt flate som ser ut som tredimensjonal stein eller arkitektur. SNL bruker selve ordet om dekorasjonen i Enebakk kirke.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – Enebakk kirke",
+          "url": "https://snl.no/Enebakk_kirke",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Store norske leksikon – illusjonsmaleri",
+          "url": "https://snl.no/illusjonsmaleri",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -21630,16 +21708,36 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gresk verb i translitterert infinitivsform, med betydninger som å skjelne, velge ut, avgjøre eller dømme. Dokumentert som grunnlag for kriterium og krise, ikke som et vanlig norsk verb.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – kriterium",
+          "url": "https://snl.no/kriterium",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/krise_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur",
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
