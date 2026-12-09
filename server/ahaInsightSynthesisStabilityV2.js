@@ -2,6 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
+import { pairedTimingErrors } from "./ahaPairedTimingV2.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap } from "./ahaPairedBusGapV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
@@ -559,6 +560,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
     }
     for (const code of pairedTypedAnnualErrors(candidate.insight, supportQuotes, sourcePair)) errors.push(`candidate:${index}:${code}`);
+    for (const code of pairedTimingErrors(candidate.insight, quotesBySource, sourcePair)) errors.push(`candidate:${index}:${code}`);
     if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
       errors.push(`candidate:${index}:paired_causal_premise_not_cited`);
     }
@@ -705,6 +707,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_typed_annual_sources_not_independent")) {
     instructions.push("INDEPENDENT PREMISES: For this paired comparison, align the two measurements to verbatim support from distinct source texts. A second quote that supplies neither measurement does not suffice.");
+  }
+  if (errors.some(error=>/:paired_timing_(?:premises_not_cited|difference_incorrect)$/u.test(error))) {
+    instructions.push("TIMING CHECK: Cite the exact planned arrival from one source and the exact gate opening from the other for the same place/date. Recompute whether arrival is before or after opening and the number of minutes. If either premise is unclear, omit the timing conclusion.");
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_qualification")) {
     instructions.push("SCOPE CHECK: The nearby context for the cited figure limits the measured group. Do not compare it with an unqualified figure or apply it to a broader group.");

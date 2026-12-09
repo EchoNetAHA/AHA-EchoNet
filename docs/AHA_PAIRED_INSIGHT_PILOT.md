@@ -128,3 +128,18 @@ eller se hva én kilde faktisk endrer ved lesningen av den andre.
 Piloten viser ikke rå valideringskoder eller kandidaten som ble avvist.
 Tomt, godkjent modellsvar er fortsatt forskjellig fra en avvisning
 og fra at leverandøren ikke svarte. Piloten lagrer ikke kildetekstene.
+
+### Test av ny konklusjon ved bytte av én kilde
+
+En avgrenset tidskontroll kan etterprøve hvor mange minutter en planlagt
+levering er før eller etter at en port åpner. Begge klokkeslettene må
+komme fra hvert sitt sitat om samme sted og dato. Hvis tidspunktet i
+én kilde endres, må retning og differanse regnes på nytt. Motstridende
+tidspunkt andre steder i teksten stopper konklusjonen. Åpningstid er
+ikke det samme som bekreftet bemanning eller faktisk levering.
+
+På `--timing-probe` (nye, faste prøver med simulert modell og ekte
+serverrute) ble alle fire gode svar beholdt. Svake svar som ble
+stoppet: 0/6 → 5/6. Dato på ISO-form og eksplisitte klokkeslett er
+avgrensningen. Et feil svar med en annen setningsstruktur slapp
+fortsatt gjennom; testen viser ikke generell forståelse av tid.

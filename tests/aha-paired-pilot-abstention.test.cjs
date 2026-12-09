@@ -30,6 +30,7 @@ test("mapped abstention reasons give a next step without exposing raw output",as
   assert.match(await evaluate("blocked",["candidate:0:paired_support_missing:article"]),/Finn ett relevant utdrag fra hver kilde/);
   assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_visible_qualification"]),/sjekk om tallene gjelder samme gruppe/iu);
   assert.match(await evaluate("blocked",["candidate:0:paired_summary_only"]),/hva den ene kilden endrer/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_timing_difference_incorrect"]),/sjekk klokkeslett, dato og sted/iu);
   const unknown=await evaluate("blocked",["uhåndtert detalj fra leverandøren"]);
   assert.match(unknown,/Ingen innsikt vises/);
   assert.doesNotMatch(unknown,/leverandøren/);

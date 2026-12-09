@@ -57,6 +57,9 @@
     if (["paired_support_missing:note", "paired_support_missing:article"].some(code => codes.has(code))) {
       return "Påstanden mangler støtte fra begge kildene. Finn ett relevant utdrag fra hver kilde.";
     }
+    if (codes.has("paired_timing_premises_not_cited") || codes.has("paired_timing_difference_incorrect")) {
+      return "Tidskonklusjonen kunne ikke bekreftes. Sjekk klokkeslett, dato og sted for leveringen og åpningen.";
+    }
     if (codes.has("paired_summary_only")) {
       return "Kildene ble bare oppsummert. Se etter hva den ene kilden endrer i hvordan du leser den andre.";
     }

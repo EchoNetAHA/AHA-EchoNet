@@ -1,0 +1,54 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+
+const format="aha_insight_synthesis_output_v2";
+const [delivery,gate]=[
+  "Leveringen til Elv skole er planlagt klokken 07:30 den 2026-12-15.",
+  "Porten til Elv skole åpner klokken 08:00 den 2026-12-15."
+];
+const early="Leveringen til Elv skole er 30 minutter før porten åpner den 2026-12-15. Avtal et nytt tidspunkt med mottakeren.";
+const later="Leveringen til Elv skole er 30 minutter etter at porten åpner den 2026-12-15. Sjekk om mottakeren er på plass ved levering.";
+async function evaluate(note,article,insight,quotes=[note,article]){
+  const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");
+  let requests=0, payload, code=200;
+  const candidate={type:"pattern",insight,abstraction:"Det planlagte tidspunktet sammenholdes med åpningen.",why_it_matters:"Avklar tidspunktet for mottak.",uncertainty:"Kildene sier ikke om noen faktisk er til stede.",confidence:"medium",causal_status:"not_causal",evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  const handler=createSemanticModelHandler({model:"offline-test",hasOpenAIKey:true,openai:{responses:{async create(){requests++;return {output_parsed:{schema:format,candidates:[candidate]}}}}}});
+  await handler({body:{format,source_pair:{note,article},semantic_context:{entities:[],concepts:[],relations:[],source_claims:quotes.map(text=>({text}))},context:{cost_control:{schema:"aha_insight_synthesis_cost_control_v1",mode:"live_smoke",budget_id:"aha-paired-pilot",synthesis_validation_attempt_limit:1}}}},{status(v){code=v;return this;}, json(x){payload=x;}});
+  assert.equal(code,200,JSON.stringify(payload));
+  assert.equal(requests,1);
+  assert.equal(payload.policy.persistent_write,false);
+  return {shown:payload.synthesis.candidates.length===1,codes:payload.validation_errors??[]};
+}
+
+test("en holdbar tidskonklusjon bruker én opplysning fra hver av de to kildene",async()=>{
+  assert.equal((await evaluate(delivery,gate,early)).shown,true);
+  for(const [note,article,code] of [
+    [delivery,gate.replace("08:00","07:00"),"paired_timing_difference_incorrect"],
+    [delivery.replace("07:30","07:45"),gate,"paired_timing_difference_incorrect"],
+    [delivery,gate.replace("08:00","07:30"),"paired_timing_difference_incorrect"],
+    [delivery,gate.replace("Elv","Holt"),"paired_timing_premises_not_cited"],
+    [delivery,gate.replace("12-15","12-16"),"paired_timing_premises_not_cited"],
+  ]){
+    const result=await evaluate(note,article,early);
+    assert.equal(result.shown,false,article);
+    assert.ok(result.codes.includes("candidate:0:"+code),JSON.stringify(result));
+  }
+  assert.equal((await evaluate(delivery,gate.replace("08:00","07:00"),later)).shown,true);
+});
+test("ambiguous times or a decorative second source cannot anchor the conclusion",async()=>{
+  const frame="Rapporten omtaler levering og porten til Elv skole den 2026-12-15.";
+  const a=await evaluate(delivery+" "+gate,frame,early,[delivery,gate,frame]);
+  assert.equal(a.shown,false);
+  assert.ok(a.codes.includes("candidate:0:paired_timing_premises_not_cited"));
+  const b=await evaluate(delivery,gate+" "+gate.replace("08:00","09:00"),early);
+  assert.equal(b.shown,false);
+  assert.ok(b.codes.includes("candidate:0:paired_timing_premises_not_cited"));
+});
+
+test("likt tidspunkt er en egen konklusjon, ikke før eller etter",async()=>{
+  const same="Leveringen til Elv skole er samtidig som porten åpner den 2026-12-15. Avklar hvem som møter sjåføren.";
+  assert.equal((await evaluate(delivery,gate.replace("08:00","07:30"),same)).shown,true);
+  assert.ok((await evaluate(delivery,gate,same)).codes.includes("candidate:0:paired_timing_difference_incorrect"));
+  const falseZero=early.replace("30 minutter","0 minutter");
+  assert.ok((await evaluate(delivery,gate.replace("08:00","07:30"),falseZero)).codes.includes("candidate:0:paired_timing_difference_incorrect"));
+});
