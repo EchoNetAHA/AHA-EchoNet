@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readInventory,estimatePlan,createLocalPlan,loadProjectInventory,selectReviewPackage} from '../js/ahaBildefabrikken.mjs';
+import {readInventory,estimatePlan,createLocalPlan,loadProjectInventory,selectReviewPackage,projectBasePrice} from '../js/ahaBildefabrikken.mjs';
 const data=()=>({project:'fysen',revision:'a'.repeat(40),productionEnabled:false,rows:[
  {project:'fysen',id:'a',name:'Existing',action:'preserve'},
  {project:'fysen',id:'b',name:'Recover',action:'recover'},
@@ -81,4 +81,12 @@ test('selected package survives zero budget as review-only IDs; payable estimate
  assert.deepEqual(p.selectedIds,['d']);assert.deepEqual(p.reviewIds,[]);assert.equal(p.productionEnabled,false);
  const q=createLocalPlan({...settings,count:1,packageNumber:2,budget:0.1},inv);
  assert.deepEqual(q.reviewIds,['d']);assert.equal(q.packageNumber,2);
+});
+
+test('Runway planning price is derived from verified model format and quality',()=>{
+ assert.equal(projectBasePrice('fysen','runway','low'),0.02);
+ assert.equal(projectBasePrice('fysen','runway','medium'),0.04);
+ assert.equal(projectBasePrice('fysen','runway','high'),0.16);
+ assert.equal(projectBasePrice('fysen','openai','high'),0);
+ assert.equal(projectBasePrice('historygo','runway','high'),0.06);
 });
