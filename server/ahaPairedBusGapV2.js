@@ -4,7 +4,7 @@ const place = String.raw`[\p{Lu}][\p{L}-]{1,45}`;
 const year = String.raw`(?:19|20)\d{2}`;
 const number = String.raw`(?:0|[1-9]\d{0,3})`;
 const route = "reiser med fylkeskommunale bussruter per innbygger";
-const claimStart = String.raw`^Forskjellen mellom (?<left>${place}) og (?<right>${place}) i ${route} `;
+const claimStart = String.raw`^[Ff]orskjellen mellom (?<left>${place}) og (?<right>${place}) i ${route} `;
 const claimYears = String.raw`(?<start>${number}) i (?<from>${year})`;
 const claimEnd = String.raw`(?<end>${number}) i (?<to>${year})\.$`;
 const directionalClaim = new RegExp(claimStart + "økte fra " + claimYears + " til " + claimEnd, "u");
@@ -47,6 +47,15 @@ export function checkDescriptiveBusGap(insight, sourcePair, supportQuotes) {
   const match = descriptiveClaim.exec(insight);
   if (!match) return true;
   const rows = verifiedRows(match,sourcePair);
+  return Boolean(rows?.every(({row}) => supportQuotes.some(quote => quote.includes(row.quote))));
+}
+
+export function checkSecondaryBusGap(assertion, sourcePair, supportQuotes) {
+  const sentence = assertion.endsWith(".") ? assertion : assertion + ".";
+  const directional = directionalClaim.exec(sentence);
+  if (!directional) return checkDescriptiveBusGap(sentence, sourcePair, supportQuotes);
+  if (Number(directional.groups.end) <= Number(directional.groups.start)) return false;
+  const rows = verifiedRows(directional, sourcePair);
   return Boolean(rows?.every(({row}) => supportQuotes.some(quote => quote.includes(row.quote))));
 }
 

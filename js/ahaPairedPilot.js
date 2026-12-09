@@ -60,6 +60,19 @@
     if (codes.has("paired_timing_premises_not_cited") || codes.has("paired_timing_difference_incorrect")) {
       return "Tidskonklusjonen kunne ikke bekreftes. Sjekk klokkeslett, dato og sted for leveringen og åpningen.";
     }
+    const nextSteps = [
+      [["paired_typed_annual_visible_correction"], "Kilden har en rettelse. Bruk den korrigerte verdien i stedet for det eldre tallet."],
+      [["paired_annual_coverage_unclear", "paired_annual_coverage_not_supported"], "Sjekk om fritidsboliger er med i begge tallene. Bruk samme avgrensning."],
+      [["paired_energy_measure_not_supported"], "Sjekk om begge kildene måler strøm eller samlet energi. Ikke bland målene."],
+      [["paired_annual_denominator_not_supported", "paired_energy_population_not_supported"], "Sjekk at begge tallene gjelder samme gruppe og enhet, for eksempel per husholdning."],
+      [["paired_bus_gap_not_supported"], "Finn reiser per innbygger for begge fylkene i begge årene. Bruk bare fylkeskommunale bussruter."],
+      [["paired_bus_annual_values_not_supported"], "Sjekk at begge årene gjelder samme fylke og samme type bussruter."],
+      [["paired_typed_annual_change_incorrect", "paired_annual_change_incorrect"], "Sjekk verdien for hvert år, og beregn forskjellen på nytt."],
+      [["paired_annual_values_not_supported", "paired_typed_annual_values_not_cited", "paired_typed_annual_sources_not_independent"], "Finn et kildeutdrag som viser verdi og år for hvert tall. Sjekk at tallene kommer fra samme serie."]
+    ];
+    for (const [keys, message] of nextSteps) {
+      if (keys.some(key => codes.has(key))) return message;
+    }
     if (codes.has("paired_summary_only")) {
       return "Kildene ble bare oppsummert. Se etter hva den ene kilden endrer i hvordan du leser den andre.";
     }

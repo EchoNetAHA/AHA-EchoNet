@@ -209,3 +209,28 @@ simulert modell: 5/5 gode beholdt, svake stoppet 2/7 → 7/7.
 beholdt, 1/4 → 4/4 svake stoppet. Det riktige rådet med «fordi»
 stoppes fortsatt av den separate årsakssperren. Prøvene tester
 port/levering og de angitte kildeformene, ikke all tidsforståelse.
+
+The timing guard also applies to the abstraction, explanation and uncertainty
+delivered with the candidate. A sound headline cannot license a conflicting
+clock comparison or a claim of observed waiting elsewhere in the answer.
+Explicit open questions and statements that a source does not answer a
+question remain eligible; distinct assertions after a semicolon or a
+contrast such as “, men” are checked separately.
+The endpoint replays in `tests/aha-paired-timing-visible-fields.test.cjs`
+exercise this using fixed synthetic source pairs and no remote model.
+This is bounded to the timing relationships and source forms supported by the
+pilot, not a general verifier of every assertion in those fields.
+
+Explicitly grouped annual comparisons in the explanation fields now use the
+same typed evidence checks as the main claim. A change to the measured group
+in adjacent source text invalidates the statement even if both quoted values
+are unchanged. Open questions are not treated as comparisons; an independent
+claim after a contrast is checked. This reuses the typed annual parser and
+does not broaden its metric coverage or the separate SSB electricity/bus paths.
+
+Bounded checks for the registered electricity comparison and regional bus
+gap also cover secondary assertions. Regional figures need the cited,
+verbatim year-and-place rows before they can support a gap, even if the gap
+happens to be correct. Open uncertainty is retained; a separate numeric
+assertion after a contrast is checked. No new table selection or general
+statistical language parsing is implied.

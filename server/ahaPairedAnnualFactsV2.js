@@ -1,3 +1,5 @@
+import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
+
 // Recognize explicitly scoped annual observations in short Norwegian prose.
 // No unit conversion or inferred populations. Only explicit ordinal references resolve across citations.
 const amount = String.raw`(?:[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+|0|[1-9]\d{0,8})(?:,\d{1,3})?`;
@@ -141,10 +143,12 @@ function independentYears(rows, from, to) {
     rows.some(second=>second.year===to && second.sourceKey && second.sourceKey!==first.sourceKey));
 }
 
-export function pairedTypedAnnualErrors(insight, supportQuotes, sourcePair) {
+export function pairedTypedAnnualErrors(insight, supportQuotes, sourcePair, {secondary = false} = {}) {
   let rows;
   const errors = new Set();
-  for (const sentence of sentences(insight)) {
+  const chunks = sentences(insight);
+  const claims = secondary ? chunks.flatMap(splitPairedContrasts).map(reviewablePairedClause).filter(Boolean) : chunks;
+  for (const sentence of claims) {
     const inverse = scopedClaimInversion.exec(sentence)?.groups;
     const comparable = inverse ? `${inverse.subject} ${inverse.prefix[0].toLowerCase()}${inverse.prefix.slice(1)} ${inverse.verb} ${inverse.rest}` : sentence;
     const relative = relativeClaim.exec(comparable)?.groups;

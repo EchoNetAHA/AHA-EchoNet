@@ -37,3 +37,13 @@ test("mapped abstention reasons give a next step without exposing raw output",as
   assert.match(await evaluate("passed",[]),/Ingen godt nok underbygd innsikt/);
   assert.match(await evaluate("blocked",[],false),/Modellen svarte ikke/);
 });
+
+test("comparisons give concrete next steps for missing measurements and inconsistent scope",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_bus_gap_not_supported"]),/begge fylkene.*begge årene/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_bus_annual_values_not_supported"]),/samme fylke.*samme type bussruter/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_annual_values_not_supported"]),/verdi og år.*samme serie/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_annual_coverage_unclear"]),/fritidsboliger.*begge tallene/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_energy_measure_not_supported"]),/strøm.*samlet energi/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_change_incorrect"]),/beregn forskjellen på nytt/iu);
+  assert.match(await evaluate("blocked",["candidate:0:paired_typed_annual_visible_correction"]),/rettelse.*eldre tallet/iu);
+});

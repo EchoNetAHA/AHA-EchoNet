@@ -1,3 +1,5 @@
+import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
+
 // Compare two dated local times, with one cited premise per source.
 // This does not infer a date, time zone, opening interval or availability.
 const venue = String.raw`(?<venue>[\p{L}][\p{L} -]{2,79}?)`;
@@ -20,7 +22,7 @@ const reverseRelation = new RegExp(String.raw`^porten\s+til\s+${venue}\s+åpner\
 const sentenceBoundary = new RegExp(String.raw`(?<=[.!?])\s+(?!(?:${month})\s+20\d{2}\b)(?=\p{L})|[\r\n]+`,"iu");
 const localDay = new RegExp(String.raw`^(\d{1,2})\.\s+(${month})\s+(20\d{2})$`,"iu");
 const datesInText = new RegExp(date,"giu");
-const lines = text => text.split(sentenceBoundary).map(line=>line.trim().replace(/\.$/u,""));
+const lines = text => String(text ?? "").split(sentenceBoundary).map(line=>line.trim().replace(/\.$/u,""));
 const normalizeVenue = value => value.normalize("NFC").trim().toLowerCase().replace(/\s+/gu," ");
 function canonicalDay(value) {
   const local = localDay.exec(value);
@@ -99,16 +101,6 @@ function comparableTimingPlaces(facts) {
   return places;
 }
 
-// A reason supplied after a recommendation is still a factual premise.
-const advisoryLead = /^(?:avklar|avtal|sjekk|bekreft|undersøk)\b/iu;
-const advisoryReason = /(?<!\p{L})(?:siden|ettersom|fordi|gitt at)(?!\p{L})\s+/iu;
-function reviewableClause(line) {
-  if (!advisoryLead.test(line)) return line;
-  const reason = advisoryReason.exec(line);
-  // An open question without a stated reason resolves no chronology.
-  return reason ? line.slice(reason.index+reason[0].length) : null;
-}
-
 function uncheckedTimingComparison(line, places, previous) {
   if (!places.size || !line) return false;
   const arrives = /(?<!\p{L})(?:levering(?:en)?|varebil(?:en)?|sjåfør(?:en)?)(?!\p{L})/iu.test(line);
@@ -130,8 +122,8 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
   const places = comparableTimingPlaces(full);
   const errors = new Set();
   let previous="";
-  for (const line of lines(insight)) {
-    const clause=reviewableClause(line);
+  for (const line of lines(insight).flatMap(splitPairedContrasts)) {
+    const clause=reviewablePairedClause(line);
     const forward=clause ? relation.exec(clause)?.groups : null;
     const stated=forward ?? (clause ? reverseRelation.exec(clause)?.groups : null);
     if (!stated) {
