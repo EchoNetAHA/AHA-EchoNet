@@ -193,9 +193,14 @@
     const candidates = full && context?.reference_only !== true ? safeCandidates(data.candidates) : [];
     const safeAnalysis = buildSafeArticleAnalysis(data, url, candidates);
     setLatestArticleAnalysis(safeAnalysis);
-    const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
-    const ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
-    global.refreshAhaExplorer?.();
+    // A current opt-in is needed after the asynchronous article read, not
+    // merely at submission time. Keep transient analysis available either way.
+    let ingestResult = null;
+    if (context?.mayPersist?.() === true) {
+      const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
+      ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
+      global.refreshAhaExplorer?.();
+    }
     return { url, data, sourcePayload, analysis: safeAnalysis, candidate_count: candidates.length, ingestResult };
   }
 
@@ -218,14 +223,22 @@
       access_status: item.data?.access_status || "error",
       source: item.data?.source || null,
       candidate_count: item.candidate_count || 0,
+      persisted: Boolean(item.ingestResult?.sourceEvent),
       analysis: item.analysis || null,
       policy: item.data?.policy || { raw_article_stored: false, raw_article_returned: false }
     }));
     const first = lastLinkReadResults.find((item) => item.ok) || lastLinkReadResults[0];
     if (!first || !first.ok) renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
-    else if (first.access_status === "full") renderLinkStatus(`Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}. Full tekst ble brukt midlertidig til analyse, men rå artikkeltekst er ikke lagret. ${first.candidate_count} innsikter lagt i Utforsk det AHA fant.`);
+    else if (first.access_status === "full") {
+      const where = first.persisted
+        ? `Rå artikkeltekst er ikke lagret. ${first.candidate_count} mulige innsikter i Utforsk det AHA fant.`
+        : "Kildeopplysninger fra lenkelesingen ble ikke lagret lokalt.";
+      renderLinkStatus(`Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}. ${where}`);
+    }
     else if (first.access_status === "paywall" || first.access_status === "blocked") renderLinkStatus("Kilden krever innlogging eller er blokkert.");
-    else renderLinkStatus("Kun metadata tilgjengelig – full artikkel kunne ikke leses.");
+    else renderLinkStatus(first.persisted
+      ? "Kun metadata tilgjengelig – full artikkel kunne ikke leses."
+      : "Kun metadata tilgjengelig, ikke lagret lokalt.");
     return lastLinkReadResults;
   }
 

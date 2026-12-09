@@ -252,12 +252,13 @@
           theme_id: input.getThemeId(),
           field_id: input.getFieldId(),
           reference_only: !urlInfo.isSourceAction,
+          mayPersist: () => savingEnabled && input.isAhaSavingEnabled() === true,
           primary_source_kind: urlInfo.isSourceAction ? "url" : "pasted_text"
         }).catch((err) => {
           global.console.warn("AHA Link Reader feilet", err?.message || err);
         });
       }
-      if (urlInfo.isSourceAction) {
+      if (savingEnabled && urlInfo.isSourceAction) {
         const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
         ingest?.ingest?.({
           source_type: "chat_source_action",

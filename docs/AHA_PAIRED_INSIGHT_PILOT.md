@@ -182,3 +182,13 @@ svar beholdt, og svake stoppet økte fra 1/4 til 4/4. Forrige
 dekker bare daterte sammenligninger om gjenkjente leverings- og
 portopplysninger. Manglende eller indirekte språksignaler kan fortsatt
 slippe forbi; korrekt, men fri formulering kan bli sendt til ny vurdering.
+
+### AHA Chat: respekter avskrudd lagring ved lenkelesing
+
+Lenkeleseren kunne skrive både den innlimte lenken og kildeopplysninger
+til den lokale kildeloggen selv om lagring var slått av. Begge veier
+følger nå lagringsvalget, også når det slås av mens lenken leses.
+Resultatet kan fortsatt brukes i den aktive analysen. Statusen skiller
+en midlertidig lesing fra at kildeopplysninger ble lagret. Kontrollene
+bruker ekte klientmoduler, en simulert nettleserlagring og et simulert
+svar fra lenketjenesten; de dekker ikke alle lagringsveier i Chat.
