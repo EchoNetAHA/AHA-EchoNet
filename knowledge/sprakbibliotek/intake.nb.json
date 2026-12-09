@@ -24314,18 +24314,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I folketroen et overnaturlig kvinnelig vesen som trykker på brystet til sovende mennesker. Brukes også billedlig om noe plagsomt; NAOB oppgir dessuten særbetydninger som mareritt og dialektalt en tung ryggsekk. Her avgrenset fra den astronomiske homonymen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mare_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mara.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mare_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -30179,18 +30199,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Det å pakke noe på; i overført bruk en streng irettesettelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/p%C3%A5pakning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "For betydningen irettesettelse sammenligner NAOB med svensk dialekt påpackning, av packa på (gi juling).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/p%C3%A5pakning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -39217,18 +39257,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Dokumentert som bøyd form av adjektivet trøsken: om trevirke som er morkent og smuldrer på grunn av råte eller insektangrep.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tr%C3%B8sken",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Grunnformen trøsken er ifølge NAOB trolig avledet av trøske med endelsen -en.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tr%C3%B8sken",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -39785,20 +39847,44 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Eldre eller dialektal betegnelse på en jente. I en annen, nedsettende betydning en seksuelt stigmatiserende betegnelse på en kvinne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/t%C3%B8s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "foreldet",
+          "dialektalt",
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra den danske formen tøs, tilsvarende norsk taus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/t%C3%B8s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -43513,16 +43599,30 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Eldre betegnelse på et lite skjelignende redskap til å fjerne ørevoks.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8reskje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "historisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -43614,18 +43714,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig uttrykk for et svært stort, ubestemt antall. Ordklassen er determinativ (kvantor), tradisjonelt tallord; registerets ordklassetaksonomi har foreløpig ingen slik kategori.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8rten",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Opphavet er usikkert. NAOB sammenligner med svensk aderton (atten) i muntlig uttale, uten å slå fast en avledning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/%C3%B8rten",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -44187,18 +44307,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om klær: så trange at de sitter svært tett inntil kroppen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%A5letrang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "klaer"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til åle som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/%C3%A5letrang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     }
   ],
@@ -52914,6 +53054,66 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Avslutning med positiv oppmerksomhet.",
           "example": "Den siste etappen ble en sjarmøretappe gjennom sentrum.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "folketro_vesener_v44",
+      "title": "Vesener i folketroen",
+      "summary": "Folketroens ulike forestillinger om overnaturlige vesener; ikke synonymer.",
+      "anchor_id": "sp-00611",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00611",
+          "relation_to_anchor": "anker",
+          "nuance": "Vesen som plager den sovende.",
+          "example": "I folkeeventyret ble den sovende plaget av en mare.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01053",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ledsagende ånd eller forvarsel.",
+          "example": "Hun mente at hun hadde hørt et vardøgger før gjesten kom.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01049",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skremmende eller farlig vesen.",
+          "example": "I fortellingen ventet et utyske i mørket.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "irettesettelse_v44",
+      "title": "Irettesettelse og kritikk",
+      "summary": "Ord for å uttrykke kritikk av oppførsel eller handlinger.",
+      "anchor_id": "sp-00760",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00760",
+          "relation_to_anchor": "anker",
+          "nuance": "Skarp kritikk.",
+          "example": "Redaktøren fikk en påpakning for de upresise formuleringene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00779",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ofte formell irettesettelse.",
+          "example": "Den ansatte fikk en reprimande etter regelbruddet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00839",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Muntlig uttrykt misnøye.",
+          "example": "Barnet fikk skjenn for å ha knust vinduet.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
