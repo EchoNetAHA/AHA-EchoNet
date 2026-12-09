@@ -231,11 +231,12 @@
       if (!cleanText) return null;
       const urlInfo = input.getUrlDominanceInfo(cleanText);
       const transientAnalysisDocument = input.isTransientAnalysisDocument(cleanText, urlInfo);
-      // A turn cannot gain saving permission retroactively. Once a write
-      // boundary observes revocation, the rest of that turn stays transient.
+      // The concrete memory-controls provider can revoke a submission
+      // immediately; the local latch also supports simple embedding callers.
+      const savingGuard = input.createAhaSavingGuard?.();
       let savingAllowed = input.isAhaSavingEnabled() === true;
       const mayPersist = () => {
-        savingAllowed = savingAllowed && input.isAhaSavingEnabled() === true;
+        savingAllowed = savingAllowed && input.isAhaSavingEnabled() === true && (!savingGuard || savingGuard() === true);
         return savingAllowed;
       };
       const persistedUserMessage = mayPersist()

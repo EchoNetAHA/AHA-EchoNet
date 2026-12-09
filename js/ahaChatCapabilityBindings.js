@@ -67,7 +67,7 @@
     )),
     memoryControls: group(functions(
       "bindView", "normalizeAhaMemoryControls", "loadAhaMemoryControls", "saveAhaMemoryControls",
-      "setAhaMemoryControl", "resetAhaMemoryControls", "isAhaSavingEnabled", "isAhaMemoryUseEnabled",
+      "setAhaMemoryControl", "resetAhaMemoryControls", "isAhaSavingEnabled", "createAhaSavingGuard", "isAhaMemoryUseEnabled",
       "buildAhaMemoryOffContext", "loadAhaMemoryExclusions", "saveAhaMemoryExclusions",
       "getAhaMemoryInsightStableKey", "getAhaMemoryInsightKey", "isAhaMemoryInsightExcluded",
       "excludeAhaMemoryInsight", "includeAhaMemoryInsight", "resetAhaMemoryExclusions",

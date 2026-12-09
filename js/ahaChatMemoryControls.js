@@ -19,6 +19,7 @@
       .replace(/\s+/g, " ")
       .trim();
     const loadChamber = dependencies.loadChamber;
+    let savingRevocation = 0;
     let viewBindings = Object.freeze({ renderControls: null, updateStatus: null });
 
     function bindView(bindings = {}) {
@@ -252,6 +253,9 @@
 
     function saveAhaMemoryControls(controls) {
       const next = normalizeAhaMemoryControls(controls);
+      // Revocation affects this tab's pending work immediately, even if the
+      // setting is turned back on before an asynchronous response returns.
+      if (next.saveNewInsights === false) savingRevocation++;
       next.lastUpdated = new Date().toISOString();
       try { global.localStorage?.setItem(controlsKey, JSON.stringify(next)); } catch {}
       notifyUi(next);
@@ -272,6 +276,15 @@
 
     function isAhaSavingEnabled() {
       return loadAhaMemoryControls().saveNewInsights !== false;
+    }
+
+    function createAhaSavingGuard() {
+      const revision = savingRevocation;
+      let allowed = isAhaSavingEnabled();
+      return () => {
+        allowed = allowed && revision === savingRevocation && isAhaSavingEnabled();
+        return allowed;
+      };
     }
 
     function isAhaMemoryUseEnabled() {
@@ -311,6 +324,7 @@
       setAhaMemoryControl,
       resetAhaMemoryControls,
       isAhaSavingEnabled,
+      createAhaSavingGuard,
       isAhaMemoryUseEnabled,
       buildAhaMemoryOffContext,
       bindView

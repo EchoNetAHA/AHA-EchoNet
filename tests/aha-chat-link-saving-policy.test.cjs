@@ -5,7 +5,7 @@ const vm=require("node:vm");
 
 const url="https://example.invalid/aha-synthetic-article";
 const clue="Prøvekilden beskriver to forskjellige køer.";
-function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[]}) {
+function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[], managed=false}) {
   const writes=[], storage=new Map(), status={textContent:""}, visible=[], processing=[];
   let activeRun, candidateCalls=0, modelCalls=0;
   const draft={id:"run-synthetic"};
@@ -19,12 +19,15 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
   };
   ctx.window=ctx;
   vm.createContext(ctx);
-  for(const mod of ["ahaSources","ahaIngest","ahaLinkReader","ahaChatRunContext"]) {
+  for(const mod of ["ahaSources","ahaIngest","ahaLinkReader","ahaChatMemoryControls","ahaChatRunContext"]) {
     vm.runInContext(fs.readFileSync(`js/${mod}.js`,"utf8"),ctx);
   }
+  const controls=managed ? ctx.AHAChatMemoryControls.create() : null;
+  if (controls) controls.setAhaMemoryControl("saveNewInsights",saving);
   const runtime=ctx.AHAChatRunContext.createSubmissionRuntime({
     config:{},input:{getUrlDominanceInfo:()=>({isSourceAction:direct,urlOnly:direct,urlDominated:direct}),
-      isTransientAnalysisDocument:()=>direct,isAhaSavingEnabled:()=>allow,getThemeId:()=>"",getFieldId:()=>"",
+      isTransientAnalysisDocument:()=>direct,isAhaSavingEnabled:controls?.isAhaSavingEnabled || (()=>allow),
+      createAhaSavingGuard:controls?.createAhaSavingGuard,getThemeId:()=>"",getFieldId:()=>"",
       generateAnalysisInsightCandidates(){candidateCalls++;return [];}
     },
     memory:{isMemoryQuestion:()=>false,isMemoryUseEnabled:()=>false,buildMemoryOffContext:()=>({}),
@@ -42,7 +45,8 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
   return {run:()=>runtime.prepareSubmission(input), prepareText:text=>runtime.prepareSubmission(text), submit:(box)=>runtime.submitAhaChatMessage(input,box),
     prepare:()=>runtime.prepareRetrieval(runtime.prepareSubmission(input)),visible,processing,
     calls:()=>[candidateCalls,modelCalls],
-    release, status, writes, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false;}};
+    release, status, writes, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false; controls?.setAhaMemoryControl("saveNewInsights",false);},
+    start:()=>{allow=true; controls?.setAhaMemoryControl("saveNewInsights",true);}};
 }
 
 test("med lagring av kan Chat lese en artikkel uten å skrive kildeloggen",async()=>{
@@ -172,4 +176,27 @@ test("a new pasted-text submission clears the previous link status even during a
   assert.equal(result[0].analysis.main_points[0],clue);
   assert.equal(x.status.textContent,"","the old link must not replace the pasted-text state");
   assert.deepEqual(x.writes,[]);
+});
+
+test("off then on only applies to new work while a reference is loading",async()=>{
+  const x=setup({saving:true,delayed:true,direct:false,managed:true});
+  const old=x.run();
+  x.stop();
+  x.start();
+  x.release();
+  const result=await old.linkReadPromise;
+  assert.equal(result[0].analysis.main_points[0],clue);
+  assert.equal(result[0].persisted,false);
+  assert.deepEqual(x.saved(),[]);
+  await x.run().linkReadPromise;
+  assert.deepEqual(x.saved(),["web_article"]);
+});
+
+test("enabling for the first time does not authorize an already running private read",async()=>{
+  const x=setup({saving:false,delayed:true,direct:false,managed:true});
+  const old=x.run();
+  x.start();
+  x.release();
+  assert.equal((await old.linkReadPromise)[0].persisted,false);
+  assert.deepEqual(x.saved(),[]);
 });
