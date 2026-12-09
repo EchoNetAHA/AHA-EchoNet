@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readInventory,estimatePlan,createLocalPlan} from '../js/ahaBildefabrikken.mjs';
+import {readInventory,estimatePlan,createLocalPlan,loadProjectInventory} from '../js/ahaBildefabrikken.mjs';
 const data=()=>({project:'fysen',revision:'a'.repeat(40),productionEnabled:false,rows:[
  {project:'fysen',id:'a',name:'Existing',action:'preserve'},
  {project:'fysen',id:'b',name:'Recover',action:'recover'},
@@ -46,4 +46,20 @@ test('hosted rehearsal entry uses fixed GitHub workflow and clearly describes si
  assert.match(page,/starter ikke en jobb automatisk/);
  assert.match(page,/Ordinære Actions-minutter kan påløpe/);
  assert.match(page,/grenen main/);
+});
+
+test('published Fysen inventory loads from fixed relative path and is planning only',async()=>{
+ const snapshot=JSON.parse(await readFile(new URL('../data/bildefabrikken/fysen.json',import.meta.url),'utf8'));
+ const calls=[];
+ const inv=await loadProjectInventory('fysen',{fetchImpl:async(path,opts)=>{calls.push({path,opts});return new Response(JSON.stringify(snapshot));}});
+ assert.equal(inv.revision,'ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb');
+ assert.equal(inv.rows.length,301);assert.equal(inv.rows.filter(r=>r.action==='review-new').length,197);
+ assert.equal(inv.rows.filter(r=>r.action==='recover').length,60);assert.equal(inv.rows.filter(r=>r.action==='preserve').length,44);
+ assert.equal(snapshot.candidates.length,0);assert.equal(snapshot.productionEnabled,false);
+ assert.equal(calls[0].path,'data/bildefabrikken/fysen.json');assert.equal(calls[0].opts.credentials,'omit');assert.equal(calls[0].opts.redirect,'error');
+ await assert.rejects(loadProjectInventory('historygo',{fetchImpl:async()=>{throw Error('must not fetch');}}),/ikke tilgjengelig/);
+});
+test('published inventory rejects unavailable or production-enabled records',async()=>{
+ await assert.rejects(loadProjectInventory('fysen',{fetchImpl:async()=>new Response('',{status:404})}));
+ await assert.rejects(loadProjectInventory('fysen',{fetchImpl:async()=>new Response(JSON.stringify({...data(),productionEnabled:true}))}));
 });
