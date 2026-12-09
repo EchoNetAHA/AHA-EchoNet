@@ -159,7 +159,6 @@ for (const [id, want, [note, article], insight, override] of cases) {
   }
   let attempts = 0;
   let quoteRepaired = false;
-  let gapRepaired = false;
   const handler = createSemanticModelHandler({ model:"offline-fixture", hasOpenAIKey:true, openai:{ responses:{ create:async(request)=>{
     attempts++;
     let output = candidate;
@@ -173,22 +172,6 @@ for (const [id, want, [note, article], insight, override] of cases) {
       if (paragraphs.length === 1 && paragraphs[0].length <= 420 && paragraphs[0] !== originalQuote) {
         output = {...candidate,evidence:[candidate.evidence[0],{...candidate.evidence[1],quote:paragraphs[0]}]};
         quoteRepaired = true;
-      }
-    }
-    if (guardedRecovery && attempts > 1 &&
-        note === sourcedBench.reviewedSourcePairs.bus.note && article === sourcedBench.reviewedSourcePairs.bus.article &&
-        instructions.includes("candidate:0:not_causal_contains_causal_language")) {
-      // The shadow check is bound to the existing reviewed pair and saved
-      // snapshot, not a regex-based rewrite of general-purpose prose.
-      const match = /^Forskjellen mellom Oslo og Finnmark i reiser med fylkeskommunale bussruter per innbygger økte fra (\d+) i (\d{4}) til (\d+) i (\d{4})\.$/u.exec(insight);
-      const {fromGap,fromYear,toGap,toYear,delta} = checkedBusGap.comparison;
-      const expected = [fromGap,fromYear,toGap,toYear];
-      const quotes = regionalQuotes(note,article);
-      if (match && delta > 0 && match.slice(1).every((value,index) => Number(value) === expected[index])
-          && quotes.every((quote,i) => quote.length > 0 && quote.length <= 420 && passages[i].includes(quote))) {
-        output = {...candidate,insight:insight.replace("økte fra","var").replace(`til ${toGap}`,`og ${toGap}`),
-          evidence:quotes.map((quote,i) => ({...candidate.evidence[i],quote}))};
-        gapRepaired = true;
       }
     }
     return {output_parsed:{schema:format,candidates:insight?[output]:[]}};
@@ -205,7 +188,16 @@ for (const [id, want, [note, article], insight, override] of cases) {
     assert.equal(res.body.validation_status,"passed");
     assert.equal(attempts,1);
   }
-  results.push({id,want,observed,validation:res.body.validation_status,retries:attempts-1,...(repairKwhContext ? {quoteRepaired,gapRepaired} : {}),errors:res.body.validation_errors??[]});
+  const gapRepaired = Boolean(res.body.synthesis.candidates[0]?.insight !== insight
+    && res.body.synthesis.candidates[0]?.insight);
+  if (guardedRecovery && gapRepaired) {
+    // Independent cross-check against the reviewed Statbank table, not a
+    // simulated second answer or an input to the server's evidence parser.
+    const {fromGap,fromYear,toGap,toYear} = checkedBusGap.comparison;
+    assert.ok(res.body.synthesis.candidates[0].insight.endsWith(`var ${fromGap} i ${fromYear} og ${toGap} i ${toYear}.`));
+    assert.equal(attempts,1);
+  }
+  results.push({id,want,observed,validation:res.body.validation_status,retries:attempts-1,...(repairKwhContext ? {quoteRepaired} : {}),...(longSourceScope ? {gapRepaired} : {}),errors:res.body.validation_errors??[]});
 }
 const tally = want => {
   const group=results.filter(r=>r.want===want);

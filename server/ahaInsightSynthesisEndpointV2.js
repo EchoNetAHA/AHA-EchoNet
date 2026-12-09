@@ -7,6 +7,7 @@ import {
   synthesisResponseRequirements,
   buildSynthesisResponsesRequest,
   requireValidSynthesisPayload,
+  parseSynthesisPayload,
   buildSynthesisResponseEnvelope
 } from "./ahaInsightSynthesisContractV2.js";
 import {
@@ -16,6 +17,7 @@ import {
   resolvePairedEvidence,
   addRetryInstruction
 } from "./ahaInsightSynthesisStabilityV2.js";
+import { repairDirectionalBusGap } from "./ahaPairedBusGapV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
 import { classifyOpenAIError } from "./ahaOpenAIError.js";
 import {
@@ -192,6 +194,19 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       } catch (error) {
         synthesis = null;
         lastValidationErrors = safeValidationErrors(error);
+        // Only repair descriptive growth mistaken for causality, never a
+        // candidate with any other existing contract error.
+        if (paired && lastValidationErrors.length === 1 &&
+            lastValidationErrors[0] === "candidate:0:not_causal_contains_causal_language") {
+          const corrected = repairDirectionalBusGap(parseSynthesisPayload(rawPayload), sourcePair);
+          if (corrected) {
+            try {
+              synthesis = requireValidSynthesisPayload(corrected, sourceText, responseRequirements);
+            } catch {
+              // Keep the original error and continue along the ordinary retry path.
+            }
+          }
+        }
       }
 
       if (synthesis) {

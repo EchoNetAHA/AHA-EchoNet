@@ -5,9 +5,9 @@ const script = join(__dirname, "../scripts/aha-paired-insight-quality-benchmark.
 const run = (...flags) => JSON.parse(execFileSync(process.execPath, [script, "--long-source-scope", ...flags], {encoding:"utf8", timeout:15000}));
 const baseline = run(), broader = run("--context-quotes","--neutral-comparison"), targeted = run("--repair-kwh-context"), guarded = run("--guarded-recovery");
 const counts = ({goodShown,badWithheld}) => [goodShown,badWithheld];
-assert.deepEqual(counts(baseline), ["3/4","12/12"]);
-assert.deepEqual(counts(broader), ["4/4","8/12"]);
-assert.deepEqual(counts(targeted), ["3/4","12/12"]);
+assert.deepEqual(counts(baseline), ["4/4","12/12"]);
+assert.deepEqual(counts(broader), ["4/4","9/12"]);
+assert.deepEqual(counts(targeted), ["4/4","12/12"]);
 assert.deepEqual(counts(guarded), ["4/4","12/12"]);
 assert.equal(baseline.results.find(row => row.id === "strøm: samme serie gir nedgang").retries, 0);
 const byId = new Map(guarded.results.map(row => [row.id,row]));
@@ -19,4 +19,7 @@ for (const previous of baseline.results) {
   }
 }
 assert.equal(guarded.results.filter(row => row.gapRepaired).length, 1);
+const corrected = baseline.results.find(row => row.gapRepaired);
+assert.equal(corrected.id, "buss: sammenlignbar regional differanse");
+assert.equal(corrected.retries, 0);
 console.log("AHA paired source recovery: 4/4 correct; all 12 incorrect claims rejected.");

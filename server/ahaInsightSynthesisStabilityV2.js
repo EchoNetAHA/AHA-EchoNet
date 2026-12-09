@@ -2,6 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
+import { checkDescriptiveBusGap } from "./ahaPairedBusGapV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
 const MAX_VALIDATION_ATTEMPTS = 4;
@@ -331,6 +332,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    }
+    if (!checkDescriptiveBusGap(candidate.insight, sourcePair, supportQuotes)) {
+      errors.push(`candidate:${index}:paired_bus_gap_not_supported`);
     }
     return sources;
   });

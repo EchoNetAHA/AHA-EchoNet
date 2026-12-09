@@ -297,3 +297,43 @@ for (const [label, first, last, show, full] of [
     if (!show) assert.ok(response.validation_errors.includes("candidate:0:paired_bus_annual_values_not_supported"));
   });
 }
+
+test("a documented gap becomes a descriptive comparison on the first model response", async () => {
+  const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+  const [, , [noteText, articleText], insight, original] = longSourceScopeCases[0];
+  const { response, calls } = await simulate(articleText, insight, original.evidence, null, noteText);
+  assert.equal(calls.length,1);
+  assert.match(response.synthesis.candidates[0].insight, /var 137 i 2024 og 143 i 2025\.$/u);
+  assert.deepEqual(response.evidence_sources,[["note","article"]]);
+  const [a,b] = response.synthesis.candidates[0].evidence;
+  assert.ok(noteText.includes(a.quote) && /2024.*Finnmark.*20/su.test(a.quote));
+  assert.ok(articleText.includes(b.quote) && /2025.*Finnmark.*22/su.test(b.quote));
+});
+
+for (const [label, first, second, claimFirst, claimSecond, show, variation] of [
+  ["different places and numbers", [90,50],[110,60],40,50,true],
+  ["reverse years but cite both correct gaps", [90,50],[110,60],50,40,false],
+  ["wrong gap with descriptive wording and full passages", [90,50],[110,60],40,55,false,"neutral-full"],
+  ["correct gap in descriptive wording needs full proof", [90,50],[110,60],40,50,false,"neutral"],
+  ["full proof already cited in descriptive wording", [90,50],[110,60],40,50,true,"neutral-full"],
+  ["valid pair in swapped source order", [90,50],[110,60],40,50,true,"swapped"],
+  ["correction elsewhere prevents repair", [90,50],[110,60],40,50,false,"correction"],
+  ["a second conflicting full statement blocks repair", [90,50],[110,60],40,50,false,"conflict"],
+  ["two source statements about the same year do not form a gap", [90,50],[110,60],40,50,false,"same-year"],
+  ["different route scope prevents repair", [90,50],[110,60],40,50,false,"other-scope"],
+  ["different places prevent repair", [90,50],[110,60],40,50,false,"other-place"],
+  ["wrong direction cannot be rewritten", [90,50],[110,60],40,50,false,"fall"]
+]) {
+  test("gap: "+label, async () => {
+    const make = ([a,b],year,place="Bergen") => `I ${year} var det ${a} reiser med fylkeskommunale bussruter per innbygger i Oslo og ${b} i ${place}.`;
+    const note = make(first,2021), article = make(second,variation==="same-year"?2021:2022,variation==="other-place"?"Trondheim":"Bergen")
+      .replace(variation==="other-scope"?"fylkeskommunale":"unmatchable","kommunale");
+    const original = [note,article].map(text=>({quote:variation==="neutral-full"?text:text.slice(text.indexOf("var det"),text.indexOf(" i Oslo")),role:"supports"}));
+    const sentence = `Forskjellen mellom Oslo og Bergen i reiser med fylkeskommunale bussruter per innbygger ${variation?.startsWith("neutral")?`var ${claimFirst} i 2021 og ${claimSecond} i 2022`:`${variation==="fall"?"falt":"økte"} fra ${claimFirst} i 2021 til ${claimSecond} i 2022`}.`;
+    const a = variation==="swapped"?note:article+(variation==="correction"?" Rettelse: Riktig verdi i Oslo er 95.":variation==="conflict"?" "+make([111,58],2022):"");
+    const n = variation==="swapped"?article:note;
+    const { response, calls } = await simulate(a,sentence,original,null,n);
+    assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+    if(show) assert.equal(calls.length,1);
+  });
+}
