@@ -457,7 +457,7 @@ assert.equal(byWord("kakofoni").status,"kildekontrollert");assert.ok(byWord("kak
 assert.ok(["relieff","basrelieff","hautrelieff","torso","ornament","siselere","patinere","sjablong","vignett","gobelin","batikk","damask","staffasje","kontrafeier","nimbus","trompe l'oeil","jugend","muse","tablå","tableau vivant","pavane","kakofoni"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
 assert.equal(byWord("muse").sources[0].url,"https://naob.no/ordbok/muse_1");
 assert.equal(byWord("tablå").lexical.word_classes[0],"substantiv");
-assert.equal(byWord("illusjonsmaling").status,"kandidat");assert.equal(byWord("da capo").status,"kildekontrollert");
+assert.equal(byWord("illusjonsmaling").status,"kildekontrollert");assert.equal(byWord("da capo").status,"kildekontrollert");
 assert.ok(data.meaning_groups.slice(70,75).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V19: arkitektur og byggeskikk
