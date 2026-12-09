@@ -110,6 +110,11 @@ const proseControlCases = proseControl ? proseCapacityCases.filter(([id])=>prose
       }];
   }) : [];
 const longSourceScope = process.argv.includes("--long-source-scope");
+const transferProbe = process.argv.includes("--transfer-probe");
+if (transferProbe && (longSourceScope || proseControl || process.argv.includes("--premise"))) {
+  throw new Error("Run the transfer probe on its own.");
+}
+const transferCases = transferProbe ? (await import("./aha-transfer-probe-fixtures.mjs")).transferProbeCases : null;
 const sourcedBench = longSourceScope ? await import("./aha-long-source-scope-fixtures.mjs") : null;
 const neutralComparison = longSourceScope && process.argv.includes("--neutral-comparison");
 const contextQuotes = longSourceScope && process.argv.includes("--context-quotes");
@@ -132,12 +137,12 @@ function regionalQuotes(note, article) {
   ));
 }
 if (contextQuotes && repairKwhContext) throw new Error("Run the two quote policies separately.");
-const cases = sourcedBench ? sourcedBench.longSourceScopeCases.map(row => {
+const cases = transferCases ?? (sourcedBench ? sourcedBench.longSourceScopeCases.map(row => {
   if (!neutralComparison || !["buss: sammenlignbar regional differanse","buss: fire tall men feil differanse"].includes(row[0])) return row;
   const [id,want,pair,insight,override] = row;
   // Keep the numbers, but do not use "økte"; tests sensitivity to wording.
   return [id,want,pair,insight.replace("økte fra 137 i 2024 til","var 137 i 2024 og"),override];
-}) : proseControl ? proseControlCases : process.argv.includes("--premise") ? premiseCases : existingCases;
+}) : proseControl ? proseControlCases : process.argv.includes("--premise") ? premiseCases : existingCases);
 const results = [];
 for (const [id, want, [note, article], insight, override] of cases) {
   const passages = [note, article];
@@ -203,7 +208,7 @@ const tally = want => {
   const group=results.filter(r=>r.want===want);
   return group.filter(r=>r.want===r.observed).length+"/"+group.length;
 };
-console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(transferProbe ? {probe:"Transfer to new source pairs and wording; fixed candidates"} : {}),...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
 if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
 
 if (guardedRecovery) {
