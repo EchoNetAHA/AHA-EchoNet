@@ -6221,7 +6221,16 @@
       "alternative": "Tanker kan påvirke selvforståelsen uten å definere hele personen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Cappelen Damm – Liv Serine Helgesen, bibliografi",
+          "url": "https://www.cappelendamm.no/forfatter/liv-serine-helgesen-843",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Nær variant med «hva» i stedet for «det» i boktittelen Du er hva du tenker (2000). Forlagets bibliografi dokumenterer tittelen og utgivelsesåret, ikke bokas innhold, tankers helseeffekt eller uttrykkets opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10266,7 +10275,16 @@
       "alternative": "Beskriv praksisens utbredelse, variasjon og historiske sammenheng.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NDLA – Språk, kultur og identitet (Norsk SF vg3)",
+          "url": "https://ndla.no/nb/r/norwegian-sf-vg3/sprak-kultur-og-identitet/99f7fdfdad",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Utvidet formulering i innledningen om at språket er formet av og inngår i kulturen vår. Dokumenterer konkret, faglig bruk av uttrykksmønsteret med eksplisitt subjekt og eiendomsord; ikke nødvendigvis klisjé eller forsvar for en praksis."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19542,7 +19560,16 @@
       "alternative": "Navngi beslutningsnivå, mandat og mulighet for avklaring.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Sølvi Mausethagen mfl. – Regelverksetterlevelse i grunnopplæringen, OsloMet, januar 2019, s. 91",
+          "url": "https://www.regjeringen.no/contentassets/3a08b44df1e347619e32db47d13ac0cd/no/sved/2.pdf#page=92",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett innledning til utvidet formulering med «og ned» i lærersitat om detaljstyring og begrenset handlingsrom. Trykt side 91 (PDF-side 92) visuelt kontrollert. Dokumenterer informantens opplevelse, ikke generell konklusjon om beslutningsprosesser."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -20111,7 +20138,24 @@
       "alternative": "Angi hvilke friheter som berøres og begrunn avveiningen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Stortinget – Budsjettinnstilling 2004–2005 nr. 5, punkt 4.2.1",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Budsjett/2004-2005/innb-200405-005/5/2/1/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett gjengitt som Fremskrittspartiets motto i komitémerknader. Primærbelegg for politisk bruk i 2004–2005, ikke dokumentasjon av filosofisk opphav eller universell gyldighet."
+        },
+        {
+          "title": "Manifest Tidsskrift – Haltende frihet",
+          "url": "https://www.manifesttidsskrift.no/haltende-frihet/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-09",
+          "evidence_note": "Ordrett som del av en kritisk drøfting av frihet forstått som nullsumspill, med henvisning til Hegel og Jonas. Dokumenterer kritisk filosofisk bruk, ikke førsteforekomst eller at formuleringen er et direkte sitat fra filosofene."
+        }
+      ],
       "status": "utkast"
     },
     {
