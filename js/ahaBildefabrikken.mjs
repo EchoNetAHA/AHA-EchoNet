@@ -13,6 +13,16 @@ export function readInventory(data,project){
  });
  return {project,revision:data.revision,rows};
 }
+// Fixed published snapshot paths. Never accept URLs from imports or user input.
+const snapshotPaths=Object.freeze({fysen:'data/bildefabrikken/fysen.json'});
+export async function loadProjectInventory(project,{fetchImpl=globalThis.fetch}={}){
+ if(!Object.hasOwn(snapshotPaths,project))throw Error('Automatisk register er ikke tilgjengelig for dette prosjektet ennå.');
+ const response=await fetchImpl(snapshotPaths[project],{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw Error('Kunne ikke hente publisert prosjektregister.');
+ const body=await response.text();
+ if(body.length>8*1024*1024)throw Error('Prosjektregisteret er for stort.');
+ return readInventory(JSON.parse(body),project);
+}
 export function estimatePlan({count,duration,budget,price}){
  if(!Number.isSafeInteger(count)||count<0||count>1000||!Number.isSafeInteger(duration)||duration<1||duration>1440||![budget,price].every(v=>Number.isFinite(v)&&v>=0&&v<=100000&&Math.abs(v*100-Math.round(v*100))<1e-6))throw Error('Kontroller antall, tid og prisramme.');
  const cents=Math.round(budget*100),unit=Math.round(price*100);
@@ -34,16 +44,30 @@ export function mountPanel(doc){
   try{el('limit').textContent=String(estimatePlan(settings()).estimatedLimit)}catch{el('limit').textContent='—'}
   el('review').textContent=inventory?String(inventory.rows.filter(r=>r.action==='review-new').length):'—';
   el('held').textContent=inventory?String(inventory.rows.filter(r=>r.action!=='review-new').length):'—';
+  const count=settings().count;
+  el('package').textContent=inventory&&Number.isSafeInteger(count)&&count>=0&&count<=1000?String(Math.min(count,inventory.rows.filter(r=>r.action==='review-new').length)):'—';
   el('revision').textContent=inventory?'Kildecommit: '+inventory.revision:'Ingen kildeversjon importert.';
   const queue=el('queue');queue.replaceChildren();
-  if(!inventory){const p=doc.createElement('p');p.textContent='Importer et prosjektregister for å vise motiver.';queue.append(p);return;}
-  for(const r of inventory.rows.slice(0,250)){
+  if(!inventory){const p=doc.createElement('p');p.textContent='Hent prosjektregisteret for å vise motiver.';queue.append(p);return;}
+  for(const r of [...inventory.rows].sort((a,b)=>Number(b.action==='review-new')-Number(a.action==='review-new')).slice(0,250)){
    const row=doc.createElement('div'),name=doc.createElement('span'),status=doc.createElement('small');
    row.className='bf-row';name.textContent=r.name;status.textContent=labels[r.action];row.append(name,status);queue.append(row);
   }
   if(inventory.rows.length>250){const p=doc.createElement('p');p.textContent='Viser 250 av '+inventory.rows.length+' oppføringer.';queue.append(p);}
  }
- project.addEventListener('change',()=>{importVersion++;inventory=null;el('import').value='';el('import-status').textContent='Importer register for valgt prosjekt.';el('message').textContent='';render();});
+ async function loadPublished(){
+  const version=++importVersion,selected=project.value;
+  inventory=null;el('import').value='';el('message').textContent='';render();
+  el('import-status').textContent='Henter publisert prosjektregister …';
+  try{
+   const next=await loadProjectInventory(selected);
+   if(version!==importVersion)return;
+   inventory=next;el('import-status').textContent=next.rows.length+' oppføringer · publisert øyeblikksbilde, ikke sanntid.';
+  }catch(error){if(version!==importVersion)return;el('import-status').textContent=error.message;}
+  render();
+ }
+ project.addEventListener('change',()=>void loadPublished());
+ el('load').addEventListener('click',()=>void loadPublished());
  for(const id of ['provider','count','duration','budget','price'])el(id).addEventListener('input',render);
  el('import').addEventListener('change',async()=>{
   const version=++importVersion,file=el('import').files[0],selected=project.value;inventory=null;render();
@@ -65,5 +89,6 @@ export function mountPanel(doc){
   }catch(error){el('message').textContent=error.message;}
  });
  render();
+ void loadPublished();
 }
 if(typeof document!=='undefined')mountPanel(document);
