@@ -1,4 +1,5 @@
 // Local-only planning UI. No provider requests or persistent secrets.
+import {runwayBaseCents,runwayPriceDate} from './ahaBildefabrikkenPricing.mjs';
 const projects=['fysen','historygo','paradisavisa','paradispartiet','aha'];
 const providers=['openai','runway'];
 const labels={'preserve':'Behold','preserve-archive':'Behold arkiv','review-existing':'Kontroller kandidat','verify-existing':'Kontroller fil','recover-or-verify':'Gjenfinn','recover':'Gjenfinn','repair':'Reparer','upgrade':'Oppgrader','review-new':'Vurder nytt motiv'};
@@ -23,6 +24,10 @@ export async function loadProjectInventory(project,{fetchImpl=globalThis.fetch}=
  if(body.length>8*1024*1024)throw Error('Prosjektregisteret er for stort.');
  return readInventory(JSON.parse(body),project);
 }
+export function projectBasePrice(project,provider,quality){
+ if(provider!=='runway'||!Object.hasOwn(formats,project))return 0;
+ return runwayBaseCents(formats[project][1].replace(' × ',':'),quality)/100;
+}
 export function estimatePlan({count,duration,budget,price}){
  if(!Number.isSafeInteger(count)||count<0||count>1000||!Number.isSafeInteger(duration)||duration<1||duration>1440||![budget,price].every(v=>Number.isFinite(v)&&v>=0&&v<=100000&&Math.abs(v*100-Math.round(v*100))<1e-6))throw Error('Kontroller antall, tid og prisramme.');
  const cents=Math.round(budget*100),unit=Math.round(price*100);
@@ -44,13 +49,13 @@ export function createLocalPlan(settings,inventory){
  if(!inventory||inventory.project!==settings.project)throw Error('Importer riktig prosjektregister først.');
  const estimate=estimatePlan(settings);
  const selected=estimate.count===0?[]:selectReviewPackage(inventory,estimate.count,settings.packageNumber??1).rows;
- return {mode:'planning-only',productionEnabled:false,project:settings.project,provider:settings.provider,revision:inventory.revision,...estimate,packageNumber:settings.packageNumber??1,selectedIds:selected.map(r=>r.id),reviewIds:selected.slice(0,estimate.estimatedLimit).map(r=>r.id)};
+ return {mode:'planning-only',productionEnabled:false,project:settings.project,provider:settings.provider,revision:inventory.revision,quality:settings.quality??'high',priceDate:settings.provider==='runway'?runwayPriceDate:null,...estimate,packageNumber:settings.packageNumber??1,selectedIds:selected.map(r=>r.id),reviewIds:selected.slice(0,estimate.estimatedLimit).map(r=>r.id)};
 }
 export function mountPanel(doc){
  const el=id=>doc.getElementById('bf-'+id),project=el('project'),provider=el('provider');
  if(!project||!provider)return;
  let inventory=null,importVersion=0;
- const settings=()=>({project:project.value,provider:provider.value,count:el('count').valueAsNumber,duration:el('duration').valueAsNumber,budget:el('budget').valueAsNumber,price:el('price').valueAsNumber,packageNumber:Number(el('package-select').value||1)});
+ const settings=()=>({project:project.value,provider:provider.value,count:el('count').valueAsNumber,duration:el('duration').valueAsNumber,budget:el('budget').valueAsNumber,price:projectBasePrice(project.value,provider.value,el('quality').value),quality:el('quality').value,packageNumber:Number(el('package-select').value||1)});
  function render(){
   const f=formats[project.value];el('format').textContent='Standard: '+f[provider.value==='openai'?0:1]+' · '+f[2];
   el('review').textContent=inventory?String(inventory.rows.filter(r=>r.action==='review-new').length):'—';
@@ -69,6 +74,10 @@ export function mountPanel(doc){
   select.disabled=packages===0;select.value=String(Math.min(previous,Math.max(1,packages)));
   const selected=valid?selectReviewPackage(inventory,count,Number(select.value)).rows:[];
   el('package').textContent=inventory?String(selected.length):'—';
+  const price=settings().price;
+  el('price').value=price.toFixed(2);
+  el('price-total').textContent=provider.value==='runway'?'Grunnpris for valgt pakke: USD '+(Math.round(price*100)*selected.length/100).toFixed(2)+' (ekskl. tillegg og avgifter).':'Ingen verifisert OpenAI-pris. Bestilling sperret.';
+  el('selected-instructions').textContent=inventory?.project==='fysen'&&selected.length?'Run workflow: count '+count+', package_number '+select.value+', duration_minutes '+settings().duration+', revision '+inventory.revision+'. Kun simulering.':'Velg en Fysen-pakke først. Kun simulering.';
   try{el('limit').textContent=String(Math.min(selected.length,estimatePlan(settings()).estimatedLimit));}catch{el('limit').textContent='—';}
   el('package-status').textContent=packages?'Pakke '+select.value+' av '+packages+' · '+selected.length+' motiver til gjennomgang.':'Ingen pakke valgt.';
   el('revision').textContent=inventory?'Kildecommit: '+inventory.revision:'Ingen kildeversjon importert.';
@@ -93,7 +102,7 @@ export function mountPanel(doc){
  }
  project.addEventListener('change',()=>void loadPublished());
  el('load').addEventListener('click',()=>void loadPublished());
- for(const id of ['provider','duration','budget','price'])el(id).addEventListener('input',render);
+ for(const id of ['provider','duration','budget','quality'])el(id).addEventListener('input',render);
  el('count').addEventListener('input',()=>{el('package-select').value='1';render();});
  el('package-select').addEventListener('change',render);
  el('import').addEventListener('change',async()=>{
