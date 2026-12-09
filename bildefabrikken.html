@@ -30,8 +30,10 @@
 </div>
 <p class="bf-format" id="bf-format"></p>
 <p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
-<label class="bf-file">Importer prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
-<p id="bf-import-status" role="status" aria-live="polite">Ingen registerfil valgt.</p>
+<div class="bf-actions"><button type="button" id="bf-load">Hent prosjektregister</button></div>
+<p class="bf-muted">Fysen lastes automatisk fra et publisert, datert register. Manuell import er bare et alternativ. Registeret er ikke en sanntidskontroll av åpne bestillinger.</p>
+<label class="bf-file">Importer alternativt prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
+<p id="bf-import-status" role="status" aria-live="polite">Henter tilgjengelig prosjektregister …</p>
 <div class="bf-actions"><button type="submit">Lagre plan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
 <p id="bf-message" role="status" aria-live="polite"></p>
 </form>
@@ -42,6 +44,7 @@
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
 <div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
+<div><span>Motiver i planlagt pakke</span><strong id="bf-package">—</strong></div>
 <div><span>Bestillinger sendt</span><strong>0</strong></div>
 </div>
 <p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>
