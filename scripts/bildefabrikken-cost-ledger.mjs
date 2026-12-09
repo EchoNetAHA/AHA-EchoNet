@@ -5,25 +5,17 @@ import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { buildBatchPlan } from './bildefabrikken-plan.mjs';
 import { prepareRunwayRequest } from './bildefabrikken-runway.mjs';
+import { runwayBaseCents,runwayPriceSource as PRICE_SOURCE,runwayPriceDate as PRICE_DATE } from '../js/ahaBildefabrikkenPricing.mjs';
 const ID=/^[a-z0-9][a-z0-9_-]{0,95}$/;
 const ASSET=/^(fysen|historygo|paradisavisa|paradispartiet|aha):[a-z0-9][a-z0-9_-]{0,95}$/;
 const SHA=/^[a-f0-9]{64}$/;
-const PRICE_SOURCE='https://docs.dev.runwayml.com/guides/pricing/';
-const PRICE_DATE='2026-12-09';
-const rates={
- '1920:1920':[5,9,11], '1920:1280':[3,5,6], '1280:1920':[3,5,6],
- '2560:2560':[8,13,16], '2560:1712':[4,7,8], '1712:2560':[4,7,8],
- '2560:1440':[3,5,6], '1440:2560':[3,5,6]
-};
 function check(ok,msg){if(!ok)throw Error(msg);}
 const positive=n=>Number.isSafeInteger(n)&&n>0;
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
 const hash=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
 export function estimateRunwayBaseMicros(body){
  check(['gpt_image_2_6_flare','gpt_image_2_6_sunburst'].includes(body?.model)&&Object.keys(body).sort().join(',')==='background,model,outputCount,outputFormat,promptText,quality,ratio'&&body.outputCount===1&&body.outputFormat==='png'&&['transparent','opaque'].includes(body.background)&&typeof body.promptText==='string'&&body.promptText.trim(),'Unsupported priced payload');
- const index=['low','medium','high'].indexOf(body.quality);
- check(index>=0&&Object.hasOwn(rates,body.ratio),'Unsupported priced format');
- return rates[body.ratio][index]*10000;
+ return runwayBaseCents(body.ratio,body.quality)*10000;
 }
 export function prepareRunwayQuote(manifest,{model,limitMicros,expiresAt,approvedBy,priceVerifiedAt,extraMicrosPerImage}={}){
  const now=Date.now();
