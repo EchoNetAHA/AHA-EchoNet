@@ -330,6 +330,42 @@ function isPairedSummaryOnly(candidate, quotesBySource) {
   return owner.every(Boolean) && owner[0] !== owner[1];
 }
 
+// A physical reading can disprove another physical reading, not a
+// separately reported perception. Catch explicit, narrow refutation forms.
+const perceptionReport = /\b(?:kjentes|føltes|opplevde|opplevdes|oppfattet|oppfattes)\b/iu;
+const physicalInstrument = /(?<!\p{L})(?:(?:lys|lyd|støy|temperatur|fukt|fuktighets|luftkvalitets)måling(?:en|ene|er)?|termometer(?:et|et[s])?)\b/giu;
+const physicalReading = /\b(?:målt til|målte|holdt|oppfylte|oppfyller|overholdt|under grenseverdien|over grenseverdien)\b|\d\s*(?:lux|dB|desibel|grader|°\s*C)\b/iu;
+const objectiveTarget = /\b(?:grenseverdien|kravene|terskelen|standardkravet|lå over|lå under|målt til)\b|\d\s*(?:lux|dB|desibel|grader|°\s*C)\b/iu;
+const directRefutation = /^(?<subject>[^.!?;:]{1,110}?)\s+(?:avkrefter|avkreftet|motbeviser|motbeviste|utelukker|utelukket)\s+at\s+(?<target>[^.!?;:]{1,340})/iu;
+const instruments = text => Array.from(text.matchAll(physicalInstrument), ([word]) => word.toLowerCase().replace(/(?:en|ene|er)$/u,""));
+
+function measurementOverrulesExperience(candidate, quotesBySource) {
+  return scopedSentences(candidate.insight).some(sentence => {
+    const refutation = directRefutation.exec(sentence);
+    if (!refutation) return false;
+    const {subject,target} = refutation.groups;
+    if (/\b(?:ikke|ingen)\b/iu.test(subject) || (!perceptionReport.test(target) && objectiveTarget.test(target))) return false;
+    const claimedInstrument = instruments(subject);
+    if (!claimedInstrument.length) return false;
+    const targetTerms = new Set(evidenceAnchorTokens(target));
+    return [["note","article"],["article","note"]].some(([measured,reported]) => {
+      const standardized = quotesBySource[measured].some(quote =>
+        physicalReading.test(quote) && !perceptionReport.test(quote) &&
+        instruments(quote).some(word => claimedInstrument.includes(word)));
+      if (!standardized) return false;
+      return quotesBySource[reported].some(quote => scopedSentences(quote).some(statement => {
+        const reportedPerception = perceptionReport.exec(statement);
+        if (!reportedPerception) return false;
+        const description = statement.slice(reportedPerception.index+reportedPerception[0].length);
+        const descriptionTerms = new Set(evidenceAnchorTokens(description));
+        const sourceTerms = new Set(evidenceAnchorTokens(statement));
+        return [...targetTerms].filter(word=>sourceTerms.has(word)).length >= 2
+          && [...targetTerms].some(word=>descriptionTerms.has(word));
+      }));
+    });
+  });
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -363,6 +399,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    }
+    if (measurementOverrulesExperience(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_measurement_cannot_refute_experience`);
     }
     if (isPairedSummaryOnly(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_summary_only`);
@@ -462,6 +501,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some(value => value.includes(":paired_annual_"))) {
     instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same series with the same denominator, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+  }
+  if (hasValidationCode(errors, "paired_measurement_cannot_refute_experience")) {
+    instructions.push("Skill mellom det som ble fysisk målt og det folk rapporterte å oppleve. Ikke skriv at målingen avkrefter opplevelsen. Behold begge observasjoner og si hva som mangler for å sammenligne dem, for eksempel et felles tidspunkt eller en relevant målemetode.");
   }
   if (hasValidationCode(errors, "paired_summary_only")) {
     instructions.push("To separate gjenfortellinger er ikke en innsikt. Beskriv en konkret forskjell, grense eller praktisk konsekvens som krever begge kildene. Hvis den ene kilden kan fjernes uten at konklusjonen endres, eller du ikke finner en slik sammenheng, returner ingen kandidat.");

@@ -88,3 +88,46 @@ test("a concrete rationale is not swallowed by a generic opening",async()=>{
  assert.equal(calls.length,1);
  assert.deepEqual(response.synthesis.candidates,[candidate]);
 });
+
+const observation = {
+ note:"På kveldsvakten opplevde de ansatte at lageret var kaldt.",
+ article:"Temperaturmålingen viste at lageret holdt 20 grader på dagtid og oppfylte kravene."
+};
+function observationCandidate(pair, insight) {
+ return {...grounded,type:"tension",insight,
+   abstraction:"Skill måling fra observasjon.",
+   why_it_matters:"Undersøk om målingen ble tatt da de ansatte merket problemet.",
+   uncertainty:"Tidspunktene kan være ulike.",
+   evidence:[pair.note,pair.article].map(quote=>({quote,role:"supports"}))};
+}
+const misread = "Temperaturmålingen avkrefter at lageret var kaldt på kveldsvakten.";
+const careful = "Temperaturmålingen avkrefter ikke at lageret opplevdes kaldt på kveldsvakten.";
+for (const [label, insight, show] of [
+ ["measured temperature does not disprove perceived cold",misread,false],
+ ["reversed so that an explicit limitation remains valid",careful,true],
+ ["a direct report of perception also cannot be refuted","Temperaturmålingen motbeviser at de ansatte opplevde lageret som kaldt.",false],
+ ["refuting a specific measured reading is not the same thing","Temperaturmålingen avkrefter at lageret holdt 16 grader på dagtid.",true]
+]) {
+ test(label,async()=>{
+   const {response}=await run([[observationCandidate(observation,insight)]],undefined,observation);
+   assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+   if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_measurement_cannot_refute_experience"));
+ });
+}
+test("retry can retain the experience and measurement as separate findings",async()=>{
+ const {response,calls}=await run([[observationCandidate(observation,misread)],[observationCandidate(observation,careful)]],undefined,observation);
+ assert.equal(calls.length,2);
+ assert.match(calls[1].input[0].content,/paired_measurement_cannot_refute_experience/);
+ assert.equal(response.synthesis.candidates[0].insight,careful);
+});
+test("source order is irrelevant for the measurement boundary",async()=>{
+ const inverse={note:observation.article,article:observation.note};
+ const {response}=await run([[observationCandidate(inverse,misread)]],undefined,inverse);
+ assert.deepEqual(response.synthesis.candidates,[]);
+});
+test("a cited experience survey is not mistaken for a physical instrument",async()=>{
+ const pair={...observation,article:"Opplevelsesmålingen viste at ingen av de ansatte beskrev lageret som kaldt på kveldsvakten."};
+ const candidate=observationCandidate(pair,"Opplevelsesmålingen avkrefter at alle de ansatte opplevde lageret som kaldt på kveldsvakten.");
+ const {response}=await run([[candidate]],undefined,pair);
+ assert.ok(!response.validation_errors?.includes("candidate:0:paired_measurement_cannot_refute_experience"));
+});
