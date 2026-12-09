@@ -38,9 +38,12 @@ test('private staging serves marked page and real authenticated start/status/sto
   const stopped=await client.stop(started.id);assert.equal(stopped.stopped,true);assert.equal(stopped.realImages,0);
  }finally{await service?.close();await rm(directory,{recursive:true,force:true});}
 });
-test('ordinary static page cannot activate simulation panel and retains disabled paid controls',async()=>{
+test('ordinary static page cannot activate simulation panel and exposes only ChatGPT handoff',async()=>{
  const page=await readFile(new URL('../bildefabrikken.html',import.meta.url),'utf8');
  assert.doesNotMatch(page,/name="bf-private-staging"/);
  assert.match(page,/id="bf-sim-panel" hidden/);
- assert.match(page,/<button type="button" disabled[^>]*>Start produksjon/);
+ assert.match(page,/id="bf-prepare" disabled/);
+ assert.doesNotMatch(page,/id="bf-(price|budget|provider)"/);
+ assert.match(page,/Ingen betalte API-bestillinger/);
+ assert.match(page,/href="https:\/\/chatgpt\.com\/"/);
 });

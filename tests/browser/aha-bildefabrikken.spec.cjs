@@ -19,6 +19,10 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-review')).toHaveText('197');
   await expect(page.locator('#bf-held')).toHaveText('104');
   await expect(page.locator('#bf-package')).toHaveText('100');
+  await page.locator('#bf-package-select').selectOption('2');
+  await expect(page.locator('#bf-package')).toHaveText('97');
+  await expect(page.locator('#bf-queue .bf-row')).toHaveCount(97);
+  await expect(page.locator('#bf-package-status')).toContainText('Pakke 2 av 2');
   await page.locator('#bf-count').fill('10');
   await expect(page.locator('#bf-package')).toHaveText('10');
   await page.locator('#bf-project').selectOption('historygo');
@@ -26,7 +30,16 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-review')).toHaveText('—');
   await page.locator('#bf-project').selectOption('fysen');
   await expect(page.locator('#bf-review')).toHaveText('197');
-  await expect(page.getByRole('button',{name:'Start produksjon',exact:true})).toBeDisabled();
+  await expect(page.locator('#bf-prepare')).toBeEnabled();
+  await page.locator('#bf-prepare').click();
+  await expect(page.locator('#bf-handoff')).toBeVisible();
+  await expect(page.locator('#bf-prompt')).toHaveValue(/ChatGPT-kvote/);
+  await expect(page.locator('#bf-prompt')).toHaveValue(/opptil 3 separate bilder/);
+  await expect(page.locator('#bf-budget')).toHaveCount(0);
+  await page.locator('#bf-batch').selectOption('2');
+  await expect(page.locator('#bf-handoff')).toBeHidden();
+  await page.locator('#bf-prepare').click();
+  await expect(page.locator('#bf-prompt')).toHaveValue(/opptil 2 separate bilder/);
   await expect(page.locator('#bf-sim-start')).toBeDisabled();
   async function connect(){
    await page.locator('#bf-sim-token').fill(token);
@@ -49,6 +62,7 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await expect(page.locator('#bf-sim-job')).toContainText('Stoppet');
   await expect(page.locator('#bf-sim-queued')).toHaveText('0');
   await expect(page.locator('#bf-sim-cancelled')).not.toHaveText('0');
-  await expect(page.getByRole('button',{name:'Start produksjon',exact:true})).toBeDisabled();
+  await expect(page.locator('#bf-prepare')).toBeEnabled();
+  await expect(page.locator('#bf-provider')).toHaveCount(0);
  }finally{await service?.close();await rm(directory,{recursive:true,force:true});}
 });
