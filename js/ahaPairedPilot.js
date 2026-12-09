@@ -61,6 +61,8 @@
       return "Tidskonklusjonen kunne ikke bekreftes. Sjekk klokkeslett, dato og sted for leveringen og åpningen.";
     }
     const nextSteps = [
+      [["paired_visit_followup_scope_not_proven"], "Finn belegg fra samme servicested og sjekk hvem som ble målt, før du foreslår å sammenligne dem med og uten timebestilling."],
+      [["paired_followup_scope_not_proven"], "Sjekk at kildene gjelder samme rom, og finn belegg for begge tidspunktene før du foreslår en sammenligning."],
       [["paired_visit_group_outside_measurement_scope", "paired_visit_group_gap_not_proven"], "Sjekk hvem som faktisk ble målt. Sammenlign ventetiden for dem med og uten timebestilling hver for seg."],
       [["paired_observation_outside_daypart_scope"], "Sjekk om målingen gjelder samme tidspunkt som situasjonen folk beskriver."],
       [["paired_measurement_daypart_gap_not_proven"], "Finn utdrag fra begge kildene som viser både sted og tidspunkt før du slår fast at målingen gjaldt en annen del av dagen."],

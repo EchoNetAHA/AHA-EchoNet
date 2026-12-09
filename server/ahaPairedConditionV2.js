@@ -119,18 +119,44 @@ function locatedDayRows(value, marker) {
   });
 }
 const placeKey = row => row.name+"\u0000"+row.room;
+const focusedComparison = line => /^(?:sammenlign|mål|registrer)\b/iu.test(line)
+  && /\b(?:støynivå(?:et)?|lydnivå(?:et)?|støy|lyd|temperatur(?:en)?|måling(?:en)?)\b/iu.test(line)
+  && scopes(line,dayParts).length===2;
+const genericInvestigation = /^(?:velg|avklar|vurder|undersøk|se på)\s+hva\s+som\s+(?:bør|skal|må)\s+(?:undersøkes|måles|vurderes|sjekkes)(?:\s+før\s+(?:en\s+)?(?:endring(?:er)?|tiltak)(?:\s+planlegges|\s+velges)?)?[.!?]?$/iu;
+const genericQuestion = /^hva\s+(?:bør|må|skal)\s+(?:undersøkes|måles|vurderes|sjekkes)\s*\?$/iu;
+const groundedScopeQuestion = line=>line.endsWith("?") && measurement.test(line)
+  && (roomsOf(line).length || sitesOf(line).length)
+  && (scopes(line,dayParts).length || /\b(?:når|tidspunkt(?:et)?|slutten av (?:skole|arbeids)?dagen|morgenen|formiddagen|ettermiddagen|kvelden)\b/iu.test(line));
+const reportedFact = /\b(?:meldte|rapporterte|fortalte|oppga|sa)\s+(?:om|at)\b/iu;
+const measuredFact = /\b(?:lå|var|holdt seg)\s+(?:over|under)\s+(?:grensen|grenseverdien|terskelen|anbefalt nivå)\b/iu;
+function merelyRecapsPerceptionAndMeasurement(candidate) {
+  const sentences=lines(candidate.insight).filter(Boolean);
+  const reason = String(candidate.why_it_matters ?? "").trim();
+  if (candidate.causal_status!=="not_causal" || sentences.length!==2
+      || !(genericInvestigation.test(reason) || genericQuestion.test(reason))) return false;
+  const [a,b]=sentences;
+  if (sentences.some(line=>separateTimes.test(line) || dismisses.test(line))) return false;
+  if (lines(candidate.abstraction).concat(lines(candidate.uncertainty))
+      .some(line=>separateTimes.test(line) || focusedComparison(line) || groundedScopeQuestion(line))) return false;
+  return roomsOf(a).some(room=>roomsOf(b).includes(room))
+    && ((reportedFact.test(a) && measurement.test(b) && measuredFact.test(b))
+      || (reportedFact.test(b) && measurement.test(a) && measuredFact.test(a)));
+}
+
 
 export function pairedDaypartReview(candidate, exactQuotes, sourcePair) {
   const errors = new Set(), anchors = new Set();
+  if (merelyRecapsPerceptionAndMeasurement(candidate)) errors.add("paired_summary_only");
   const statements = ["insight","abstraction","why_it_matters","uncertainty"].flatMap(field=>
     lines(candidate[field]).flatMap(splitPairedContrasts).map(reviewablePairedClause)
-      .filter(line=>line && measurement.test(line) && !line.endsWith("?") && !/^(?:hvis|dersom)\b/iu.test(line))
+      .filter(line=>line && (measurement.test(line) || focusedComparison(line)) && !line.endsWith("?") && !/^(?:hvis|dersom)\b/iu.test(line))
       .map(line=>({line,field})));
   for (const {line,field} of statements) {
     const gap=separateTimes.test(line);
     const dismissal=!gap && (dismisses.test(line) || saysTooSmall.test(line)) &&
       !/\b(?:viser|betyr|avkrefter|utelukker)\s+ikke\b/iu.test(line);
-    if (!gap && !dismissal) continue;
+    const followup=focusedComparison(line);
+    if (!gap && !dismissal && !followup) continue;
     const rooms=roomsOf(line), sites=sitesOf(line);
     if (!rooms.length && !sites.length) continue;
     const relevant = row=>(!rooms.length || rooms.includes(row.room)) && (!sites.length || sites.includes(row.name));
@@ -158,6 +184,9 @@ export function pairedDaypartReview(candidate, exactQuotes, sourcePair) {
       }
     }
     const resolved=pairs.length>0 && new Set(pairs.map(row=>row.key)).size===1;
+    if (followup && roleContext && !(resolved && pairs.every(row=>row.disjoint))) {
+      errors.add("paired_followup_scope_not_proven");
+    }
     if (gap && roleContext && !(resolved && pairs.every(row=>row.disjoint))) {
       errors.add("paired_measurement_daypart_gap_not_proven");
     }
@@ -183,6 +212,25 @@ const reportedQueue = /\b(?:klager|klaget|meldte|rapporterte|oppga|beskrev|forta
 const visitScopeGap = /\b(?:sier|viser)\s+ikke\s+om\b|\b(?:dekker|omfatter|måler)\s+ikke\b/iu;
 const visitInference = /\b(?:underbygger|viser|beviser|betyr|fastslår)\b[^.!?]{0,190}\b(?:ikke\s+lenger|alle\s+besøkende|kortere\s+ventetid\s+for\s+alle)\b/iu;
 const broadVisits = /\balle\s+(?:besøkende|brukere|kunder)\b|\bfor\s+alle\b/iu;
+const groupWise = /\b(?:hver for seg|separat|som to grupper)\b/iu;
+const remeasureVisits = line => /^(?:mål|registrer|sammenlign)\s+(?!ikke\b)/iu.test(line)
+  && waitMeasure.test(line) && groupWise.test(line)
+  && (/\bmed\s+og\s+uten\s+(?:timebestilling|timeavtale|time)\b/iu.test(line)
+    || (visitGroups.booked.test(line) && visitGroups.walkIn.test(line)));
+function merelyRecapsVisitGroups(candidate) {
+  const reason=String(candidate.why_it_matters ?? "").trim();
+  if (candidate.causal_status!=="not_causal" || !(genericInvestigation.test(reason) || genericQuestion.test(reason))) return false;
+  const statements=lines(candidate.insight).filter(Boolean);
+  if (statements.length!==2 || statements.some(line=>visitScopeGap.test(line) || visitInference.test(line))) return false;
+  if (lines(candidate.abstraction).concat(lines(candidate.uncertainty)).some(line=>visitScopeGap.test(line) ||
+    remeasureVisits(line) || (line.endsWith("?") && waitMeasure.test(line) && (visitGroups.booked.test(line) || visitGroups.walkIn.test(line))))) return false;
+  const doesReport = line => reportedQueue.test(line) && visitGroups.walkIn.test(line);
+  const doesMeasure = line => waitMeasure.test(line) && visitGroups.booked.test(line);
+  const [a,b]=statements;
+  return serviceSites(a).some(site=>serviceSites(b).includes(site)) &&
+    ((doesReport(a) && doesMeasure(b)) || (doesMeasure(a) && doesReport(b)));
+}
+
 
 const serviceSites = line=>[...new Set([...sitesOf(line),...[...line.matchAll(serviceVenue)].map(([,term])=>term.toLowerCase())])];
 const waitingCorrection=/^(?:rettelse|oppdatert|korrigering):\s*(?:ventetiden|køtiden)\b/iu;
@@ -206,13 +254,16 @@ export function pairedVisitGroupErrors(candidate, exactQuotes, sourcePair) {
     lines(candidate[field]).flatMap(splitPairedContrasts).map(reviewablePairedClause).filter(Boolean)
   ).filter(line=>waitMeasure.test(line) && !line.endsWith("?") && !/^(?:hvis|dersom)\b/iu.test(line));
   const errors=new Set();
+  if (merelyRecapsVisitGroups(candidate)) errors.add("paired_summary_only");
   for (const statement of assertions) {
     const parts = statement.split(visitScopeGap);
     const gap=parts.length===2 && visitGroups.booked.test(parts[0]) && visitGroups.walkIn.test(parts[1]);
+    const followup=remeasureVisits(statement);
+    const followupSites=new Set();
     const conclusion=statement.split(/\bat\s+/iu).at(-1);
     const expands=!gap && visitInference.test(statement) &&
       (visitGroups.walkIn.test(conclusion) || broadVisits.test(conclusion));
-    if (!gap && !expands) continue;
+    if (!gap && !expands && !followup) continue;
     const named=serviceSites(statement);
     for (const [i,measured] of sides.entries()) {
       const reported=sides[1-i];
@@ -230,15 +281,16 @@ export function pairedVisitGroupErrors(candidate, exactQuotes, sourcePair) {
       const measuredCohorts=explicitCondition(queueRows(sourcePair[measured],waitMeasure),name);
       const citedCohorts=explicitCondition(m,name);
       const reports=explicitCondition(queueRows(sourcePair[reported],reportedQueue),name);
-      if (gap && !(citedCohorts.includes("booked") && measuredCohorts.length===1
-          && measuredCohorts[0]==="booked" && reports.includes("walkIn"))) {
-        errors.add("paired_visit_group_gap_not_proven");
-      }
+      const distinctCohort=citedCohorts.length===1 && citedCohorts[0]==="booked" && measuredCohorts.length===1
+          && measuredCohorts[0]==="booked" && reports.includes("walkIn");
+      if (gap && !distinctCohort) errors.add("paired_visit_group_gap_not_proven");
+      if (followup && distinctCohort) followupSites.add(name);
       if (expands && (broadVisits.test(conclusion) ? !["booked","walkIn"].every(g=>citedCohorts.includes(g))
           : !citedCohorts.includes("walkIn"))) {
         errors.add("paired_visit_group_outside_measurement_scope");
       }
     }
+    if (followup && followupSites.size!==1) errors.add("paired_visit_followup_scope_not_proven");
   }
   return [...errors];
 }

@@ -292,3 +292,16 @@ complaints and from other groups mentioned in neighboring clauses. Wait
 times measured for people with appointments cannot settle the walk-in
 queue. An explicit correction of the measured group can invalidate a
 previous citation without changing the quoted sentence.
+
+A short recap of each source does not become an insight merely by adding
+a generic instruction to investigate. For concrete morning/later
+remeasurement advice, the two cited premises must refer to the same room
+and named site, and must establish distinct day-parts. A question asking
+what was measured is still useful when the comparison is not supported.
+A general “what should we investigate?” question is not enough for this
+recap case; a question tied to the actual measurement, place and time can
+remain eligible without claiming the answer is known.
+Likewise, a request to measure booked and walk-in customers separately
+must be grounded in the quoted customer groups and the same service
+location. A mention of those groups without a wait-time measure is not a
+basis for the comparison.

@@ -149,3 +149,51 @@ test("an explicit same-paragraph correction can invalidate an unchanged quote",a
     [" Rettelse: Døren åpnet senere enn planlagt.",1]
   ]) expectShown(await read({note,article:article+addon,insight:deskGap,quotes:[note,article]}),want);
 });
+
+const recap = "Elevene på lesesalen meldte om støy. Lydmålingen på lesesalen var under grensen.";
+const work = "Sammenlign støynivået på lesesalen om morgenen med målt støynivå ved slutten av dagen.";
+test("a generic verb cannot turn two adjacent source recaps into an insight",async()=>{
+  const [note,article]=library;
+  const result=await read({note,article,insight:recap,override:{why_it_matters:"Velg hva som bør undersøkes før endringer."}});
+  expectShown(result,0);
+  assert.ok(result.validation_errors.includes("candidate:0:paired_summary_only"));
+});
+test("a practical follow-up needs the two scope premises from the same room and site",async()=>{
+  const [note,article]=library;
+  const make=src=>read({note,article:src,insight:recap,override:{why_it_matters:work}});
+  expectShown(await make(article),1);
+  for(const changed of [
+    article.replace("Tangen","Sand"),
+    article.replace("om morgenen, før elevene hadde kommet","ved slutten av skoledagen")
+  ]){
+    const result=await make(changed);
+    expectShown(result,0);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_followup_scope_not_proven"));
+  }
+});
+test("an explicit question asking which scope was measured is distinct from a resolved comparison",async()=>{
+  const [note,article]=library;
+  expectShown(await read({note,article,insight:"Ved Tangen skole meldte elevene om støy. Avklar om lydmålingen på lesesalen ble gjort om morgenen."}),1);
+});
+
+test("an open question can make a recap useful only if it names the source problem",async()=>{
+  const [note,article]=library;
+  const why_it_matters="Velg hva som bør undersøkes før endringer.";
+  expectShown(await read({note,article,insight:recap,override:{why_it_matters,uncertainty:"Hva bør undersøkes?"}}),0);
+  expectShown(await read({note,article,insight:recap,override:{why_it_matters,uncertainty:"Gjaldt lydmålingen på lesesalen også slutten av dagen?"}}),1);
+});
+
+const deskRecap = "Kunder uten timebestilling klaget på køen ved servicetorget. Ventetiden ved servicetorget falt for besøkende med timebestilling.";
+const separately = "Mål ventetiden for dem med og uten timebestilling hver for seg.";
+test("a practical queue follow-up is more useful than a generic recap only while the group evidence holds",async()=>{
+  const [note,article]=desk;
+  const go=(a,why)=>read({note,article:a,insight:deskRecap,override:{why_it_matters:why}});
+  expectShown(await go(article,"Velg hva som bør undersøkes før endringer."),0);
+  expectShown(await go(article,separately),1);
+  for (const wrong of [article.replace("med timebestilling","uten timebestilling"),
+    article.replace("falt gjennomsnittlig ventetid blant besøkende","fikk mange brosjyrer, også besøkende")]) {
+    const result = await go(wrong,separately);
+    expectShown(result,0);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_visit_followup_scope_not_proven"));
+  }
+});

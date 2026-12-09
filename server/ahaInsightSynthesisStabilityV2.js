@@ -737,9 +737,12 @@ function retryInstruction(validationErrors = []) {
       .some(code => hasValidationCode(errors,code))) {
     instructions.push("TIME OF DAY: Identify the same site and room, cite the reported and measured time independently, and do not infer one part of the day from another. Ask when the test was taken if the coverage gap cannot be established.");
   }
-  if (["paired_visit_group_outside_measurement_scope","paired_visit_group_gap_not_proven"]
+  if (["paired_visit_group_outside_measurement_scope","paired_visit_group_gap_not_proven","paired_visit_followup_scope_not_proven"]
       .some(code=>hasValidationCode(errors,code))) {
     instructions.push("VISIT GROUP: Keep complaints separate from wait measurements and quote exactly whether measured visitors had appointments. Do not apply that result to walk-ins or everyone unless they are measured too.");
+  }
+  if (hasValidationCode(errors, "paired_followup_scope_not_proven")) {
+    instructions.push("FOLLOW-UP SCOPE: When asking to compare morning and later readings as a next step, verify that both premises concern the same room and site and cite both day-parts. Otherwise ask what room or time the source covers.");
   }
   if (hasValidationCode(errors, "paired_sample_ratio_cannot_scale_population")) {
     instructions.push("SAMPLE CHECK: The respondent-group rate cannot be multiplied by the population count in a separate quote. Name the actual respondent group; do not estimate a population total.");

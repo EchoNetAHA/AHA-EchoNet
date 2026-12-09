@@ -63,3 +63,11 @@ test("wait-time scope prompts an independent check of both groups",async()=>{
     assert.match(await evaluate("blocked",["candidate:0:"+reason]),/med og uten timebestilling/iu);
   }
 });
+
+test("a proposed control tells the user which evidence is missing",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_followup_scope_not_proven"]),/samme rom.*begge tidspunktene/iu);
+});
+
+test("a proposed queue follow-up names the same desk and the two customer groups",async()=>{
+  assert.match(await evaluate("blocked",["candidate:0:paired_visit_followup_scope_not_proven"]),/samme servicested.*med og uten timebestilling/iu);
+});
