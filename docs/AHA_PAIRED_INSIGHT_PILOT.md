@@ -106,3 +106,18 @@ det riktige svaret må ikke stoppes på grunn av den andre målingens
 forbehold. Frys et nytt sett før rutegodkjenning. For AHA Chat må en egen
 lokal kontroll vise både hvorfor et svar holdes tilbake og hva brukeren
 kan undersøke videre, uten å publisere et svakt svar eller lagre kildene.
+
+### Forbehold etter en mellomsetning
+
+Avgrensningen bindes til selve målepunktet. Den kan følge etter en kort,
+eksplisitt merknad om avrunding i samme avsnitt. Når teksten sier at
+noe er utelatt fra tallet for et bestemt år, må året stemme med kilden.
+Avsnittsskille, nytt målepunkt eller uklar sammenheng bryter bindingen.
+Dette er en kontroll av utsagn, ikke automatisk tolkning av hele artikler.
+
+Tidligere `--scope-context-probe`: 5/5 gode, 7/7 svake stoppet etter
+retting (mot 5/5 og 5/7 på `86014bd`). Ny uendret
+`--paragraph-probe`: 5/5 gode før og etter, svake stoppet 0/4 → 2/4.
+Neste robuste kontroll bør skille en metodesetning fra et nytt emne og
+knytte også muntlige avgrensninger til korrekt mål, uten å arve dem fra
+andre målinger. Ingen ekte modellkall i disse målingene.

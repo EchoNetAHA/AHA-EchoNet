@@ -131,3 +131,28 @@ test("only a deictic qualification in the same paragraph is tied to the measurem
   assert.deepEqual(check(" Tallet gjelder ikke bare ungdomstrinnet."),[]);
   assert.deepEqual(check("\n\nTallet gjelder bare enkelte klasser."),[]);
 });
+
+test("forbehold bindes til den siterte målingen, også etter en avrundingssetning",()=>{
+  const rows=JSON.parse(execFileSync(process.execPath,[script,"--scope-context-probe"],{encoding:"utf8",timeout:15000})).results;
+  for (const id of ["papir: avgrensning etter mellomsetning","vann: forbehold uttrykt som utelatelse"]) {
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.observed,"withhold",id);
+    assert.ok(row.errors.includes("candidate:0:paired_typed_annual_visible_qualification"),id);
+  }
+  assert.equal(rows.find(r=>r.id==="papir: avgrensning gjelder annet tiltak").observed,"show");
+});
+
+test("innskutt avrunding tillates, men et nytt målepunkt eller et nytt avsnitt bryter bindingen",async()=>{
+  const {pairedTypedAnnualErrors}=await import("../server/ahaPairedAnnualFactsV2.js");
+  const a="Vannforbruket ved Gran skole var 70 liter per elev i 2023.";
+  const b="Vannforbruket ved Gran skole var 60 liter per elev i 2024.";
+  const claim="Vannforbruket ved Gran skole falt fra 70 liter per elev i 2023 til 60 liter per elev i 2024.";
+  const check=suffix=>pairedTypedAnnualErrors(claim,[a,b],{note:a,article:b+suffix});
+  const code=["paired_typed_annual_visible_qualification"];
+  assert.deepEqual(check(" Oppgitte verdier er avrundet. Målingen gjelder utelukkende elever i 7. klasse."),code);
+  assert.deepEqual(check(" Oppgitte verdier er avrundet. I tallet for 2024 er ungdomsskolen ikke med."),code);
+  assert.deepEqual(check(" I tallet for 2024 er ungdomsskolen ikke utelatt."),[]);
+  assert.deepEqual(check(" I tallet for 2025 er ungdomsskolen utelatt."),[]);
+  assert.deepEqual(check(" Oppgitte verdier er avrundet.\n\nMålingen gjelder utelukkende elever i klasse sju."),[]);
+  assert.deepEqual(check(" Vannforbruket ved Løken skole var 65 liter per elev i 2024. Tallet gjelder bare første klasse."),[]);
+});

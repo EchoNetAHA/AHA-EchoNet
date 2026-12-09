@@ -45,6 +45,25 @@ function splitScope(subject) {
   if (trailing) return trailing;
   return {topic:subject,place:""};
 }
+const presentationNote = /^(?:tallet|tallene|verdien|verdiene|det oppgitte tallet|de oppgitte verdiene|oppgitte verdier)\s+(?:er|ble)\s+avrundet(?:\s+til\s+(?:nærmeste\s+heltall|\d{1,2}\s+desimal(?:er)?))?$/iu;
+const datedExclusion = /^(?:men\s+)?i\s+(?:tallet|verdien|målingen|estimatet)\s+for\s+(?<year>(?:19|20)\d{2})\s+er\s+(?<excluded>[\p{L}][\p{L} -]{1,82}?)\s+(?:utelatt|holdt utenfor|ikke med|ikke inkludert)(?=$|[,;])/iu;
+
+function measurementContextNarrowsScope(after, measurementYear) {
+  if (!/^[.!?]/u.test(after)) return false;
+  const [withinParagraph] = after.slice(1).split(/\r?\n[ \t]*\r?\n/u,1);
+  const neighbors = sentences(withinParagraph).filter(Boolean).slice(0,3);
+  for (const neighbor of neighbors) {
+    if (measurementQualification.test(neighbor)) return true;
+    const excluded = datedExclusion.exec(neighbor)?.groups;
+    if (excluded) return excluded.year===measurementYear && !/(?:^|\s)(?:ikke|ingen)(?:\s|$)/iu.test(excluded.excluded);
+    // Only explicitly non-substantive text preserves ownership. Once a new
+    // metric, action or other subject is mentioned, a later “tallet” could
+    // refer to it instead. Never jump over that sentence.
+    if (!presentationNote.test(neighbor)) break;
+  }
+  return false;
+}
+
 function getRows(supportQuotes, sourcePair) {
   const results = [], scopedReadings = [];
   const append = (fields, quote, line) => {
@@ -60,10 +79,7 @@ function getRows(supportQuotes, sourcePair) {
       const rowOffset = quote.indexOf(line);
       if (!line || rowOffset<0) return false;
       for (let at=source.indexOf(quote); at>=0; at=source.indexOf(quote,at+1)) {
-        const after = source.slice(at+rowOffset+line.length);
-        const boundary = /^[.!?][ \t]*(?:\r?\n[ \t]*)?/u.exec(after)?.[0];
-        if (!boundary || /^[.!?][ \t]*\r?\n[ \t]*\r?\n/u.test(after)) continue;
-        if (measurementQualification.test(sentences(after.slice(boundary.length))[0] ?? "")) return true;
+        if (measurementContextNarrowsScope(source.slice(at+rowOffset+line.length),year)) return true;
       }
       return false;
     });

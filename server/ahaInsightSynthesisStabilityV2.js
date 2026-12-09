@@ -707,7 +707,7 @@ function retryInstruction(validationErrors = []) {
     instructions.push("INDEPENDENT PREMISES: For this paired comparison, align the two measurements to verbatim support from distinct source texts. A second quote that supplies neither measurement does not suffice.");
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_qualification")) {
-    instructions.push("SCOPE CHECK: The sentence immediately after the cited figure limits the measured group. Do not compare it with an unqualified figure or apply it to a broader group.");
+    instructions.push("SCOPE CHECK: The nearby context for the cited figure limits the measured group. Do not compare it with an unqualified figure or apply it to a broader group.");
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_correction")) {
     instructions.push("CORRECTED SOURCE VALUE: Read the next sentence after the cited measurement. Do not compare the old or out-of-scope value. Cite the correction; omit the comparison if either value is no longer established.");
