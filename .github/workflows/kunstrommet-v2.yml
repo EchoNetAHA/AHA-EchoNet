@@ -11,6 +11,12 @@ on:
       - 'css/aha-kunstrommet-v2.css'
       - 'tests/aha-kunstrommet-v2-contract.test.cjs'
       - 'tests/browser/aha-kunstrommet-v2.spec.cjs'
+      - 'tests/browser/aha-bildefabrikken.spec.cjs'
+      - 'bildefabrikken.html'
+      - 'css/aha-bildefabrikken.css'
+      - 'js/ahaBildefabrikken*.mjs'
+      - 'server/ahaBildefabrikken*.mjs'
+      - 'scripts/bildefabrikken-*.mjs'
       - '.github/workflows/kunstrommet-v2.yml'
   workflow_dispatch:
 
@@ -48,7 +54,7 @@ jobs:
           cache: 'npm'
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
-      - run: npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs tests/browser/aha-kunstrommet.spec.cjs --config=playwright.config.cjs --project="${{ matrix.project }}"
+      - run: npx playwright test tests/browser/aha-kunstrommet-v2.spec.cjs tests/browser/aha-kunstrommet.spec.cjs tests/browser/aha-bildefabrikken.spec.cjs --config=playwright.config.cjs --project="${{ matrix.project }}"
       - name: Test artifacts on failure
         if: failure()
         uses: actions/upload-artifact@v4
