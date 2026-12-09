@@ -13,7 +13,7 @@ const staticFiles=new Map([
  ['/bildefabrikken.html','text/html; charset=utf-8'],
  ['/data/bildefabrikken/fysen.json','application/json; charset=utf-8'],
  ...['aha-chat','aha-dashboard','aha-global-nav','aha-bildefabrikken'].map(n=>['/css/'+n+'.css','text/css; charset=utf-8']),
- ...['ahaBildefabrikken.mjs','ahaBildefabrikkenSimulation.mjs','ahaModules.js','ahaGlobalNav.js'].map(n=>['/js/'+n,'text/javascript; charset=utf-8'])
+ ...['ahaBildefabrikken.mjs','ahaBildefabrikkenPricing.mjs','ahaBildefabrikkenSimulation.mjs','ahaModules.js','ahaGlobalNav.js'].map(n=>['/js/'+n,'text/javascript; charset=utf-8'])
 ]);
 async function servePanelFile(req,res){
  const type=staticFiles.get(req.url);
