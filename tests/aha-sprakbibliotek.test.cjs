@@ -253,7 +253,7 @@ assert.equal(api.meaningGroups(data,byWord("prosaisk").id)[0].id,"litteraer_funk
 assert.equal(api.meaningGroups(data,byWord("uutsigelig").id)[0].id,"klang_og_uttrykk");
 assert.equal(api.meaningGroups(data,byWord("stillfaren").id)[0].id,"fremtoning_og_aktivering");
 assert.ok(["betuttet","perpleks","forlegen","bornert","servil","polemisk","didaktisk"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
-assert.equal(byWord("guttural").status,"kandidat");
+assert.equal(byWord("guttural").status,"kildekontrollert");
 assert.ok(["somnolent","soporøs","stuporøs"].every(w=>byWord(w).status==="kildekontrollert"));
 assert.ok(data.meaning_groups.slice(37,43).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
@@ -357,7 +357,7 @@ assert.equal(byWord("eklektiker").status,"kildekontrollert");assert.ok(byWord("e
 assert.equal(byWord("overlegning").status,"kildekontrollert");assert.ok(byWord("overlegning").lexical.word_classes.includes("substantiv"));
 assert.ok(["plausibel","tilforlatelig","vitterlig","klokkertro","galimatias","visvas","vrøvl","snikksnakk","vidd","fiffig","interpretasjon","dechiffrere","eklektiker"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
 assert.equal(byWord("kognitiv dissonans").sources[0].url,"https://snl.no/kognitiv_dissonans");
-assert.equal(byWord("hildet").status,"kandidat");
+assert.equal(byWord("hildet").status,"kildekontrollert");
 assert.ok(data.meaning_groups.slice(54,59).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V16: menneskelige relasjoner
@@ -558,7 +558,7 @@ assert.equal(byWord("inert").status,"kildekontrollert");assert.ok(byWord("inert"
 assert.equal(byWord("pekuniær").status,"kildekontrollert");assert.ok(byWord("pekuniær").lexical.word_classes.includes("adjektiv"));assert.equal(byWord("pekuniær").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("poste restante").status,"kildekontrollert");assert.ok(byWord("poste restante").lexical.word_classes.includes("adverb"));assert.equal(byWord("poste restante").lexical.etymology_sources[0].supports,"etymology");
 assert.equal(byWord("apropos").sources[0].url,"https://naob.no/ordbok/apropos_1");
-assert.equal(byWord("kurant").status,"kandidat");
+assert.equal(byWord("kurant").status,"kildekontrollert");
 assert.ok(["modus vivendi","summa summarum"].every(w=>byWord(w).status==="kildekontrollert"));
 assert.ok(data.meaning_groups.slice(85,91).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
