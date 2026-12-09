@@ -358,8 +358,35 @@ const directRefutation = /^(?<subject>[^.!?;:]{1,110}?)\s+(?:avkrefter|avkreftet
 const reportedExperienceWrong = /^(?<subject>[^.!?;:]{1,110}?)\s+(?:viser|beviser|fastslår|slår fast)\s+at\s+(?<target>[^.!?;:]{1,300}?)\s*,?\s+(?:tok feil|har tatt feil)(?=[.!?]|$)/iu;
 const instruments = text => Array.from(text.matchAll(physicalInstrument), ([word]) => word.toLowerCase().replace(/(?:en|ene|er)$/u,""));
 
+const numericalTemperature = /(?<!\d)(?<degrees>\d{1,2}(?:,\d)?)\s*(?:grader|°\s*C)(?!\p{L})/iu;
+const temperaturesDismiss = /^siden\s+(?<premise>[^.!?]{3,100}?),\s*(?:kan|bør)\s+(?:vi|man)\s+se bort fra\s+(?<target>[^.!?]{6,160})/iu;
+const reportedTemperature = /\b(?:kulde|varme|kaldt|varmt|kjølig)\b/iu;
+const reportedTemperatureKey = text => /\b(?:kulde|kaldt|kjølig)\b/iu.test(text) ? "cold" :
+  /\b(?:varme|varmt)\b/iu.test(text) ? "warm" : null;
+const perceivedWords = /\b(?:opplevelse(?:n|r)?|følelse(?:n|r)?)\s+av\b/iu;
+const normalizedExperienceToken = word => word.replace(/(?<=\p{L}{6})(?:enes|ene|ets|et)$/u,"");
+function numericReadingDismissesExperience(sentence, quotesBySource) {
+  const refutation = temperaturesDismiss.exec(sentence);
+  if (!refutation) return false;
+  const degrees = numericalTemperature.exec(refutation.groups.premise)?.groups?.degrees;
+  const target = refutation.groups.target;
+  if (!degrees || !perceivedWords.test(target) || !reportedTemperature.test(target) ||
+      /\b(?:ikke|ingen)\b/iu.test(target)) return false;
+  const theme = reportedTemperatureKey(target);
+  const terms = new Set(evidenceAnchorTokens(target).map(normalizedExperienceToken));
+  return [["note","article"],["article","note"]].some(([measured,reported])=>
+    quotesBySource[measured].some(quote=>scopedSentences(quote).some(line=>
+      numericalTemperature.exec(line)?.groups?.degrees===degrees &&
+      instruments(line).length>0 && physicalReading.test(line) && !perceptionReport.test(line) &&
+      !qualification.test(line))) &&
+    quotesBySource[reported].some(quote=>scopedSentences(quote).some(line=>
+      (perceptionReport.test(line) || /\bsyntes\b/iu.test(line)) && reportedTemperatureKey(line)===theme &&
+      evidenceAnchorTokens(line).map(normalizedExperienceToken).some(word=>terms.has(word)))));
+}
+
 function measurementOverrulesExperience(candidate, quotesBySource) {
   return scopedSentences(candidate.insight).some(sentence => {
+    if (numericReadingDismissesExperience(sentence, quotesBySource)) return true;
     const refutation = directRefutation.exec(sentence) ?? reportedExperienceWrong.exec(sentence);
     if (!refutation) return false;
     const {subject,target} = refutation.groups;
@@ -415,7 +442,7 @@ function explicitCausalPremiseUncited(candidate, supportQuotes) {
 // Saying that two examples share a season requires a recurring
 // time-of-year in both quotes. A day of week alone cannot establish it.
 const commonSeasonalClaim = /\b(?:viser|deler|har|utgjør|danner)\s+(?:et\s+)?(?:felles|samme)\s+sesongmønster\b/iu;
-const recurringYear = /\b(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar\s+seg\s+hvert\s+år)\b/iu;
+const recurringYear = /(?<!\p{L})(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar\s+seg\s+hvert\s+år)(?!\p{L})/iu;
 const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember|våren|sommeren|høsten|vinteren)\b/giu;
 const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
 const namedSharedMonth = /^(?<month>[\p{L}]+)\s+er\s+(?:en\s+)?(?:fast\s+)?fellesmåned\s+for\s+(?<subjects>[^.!?;:]{3,160})/iu;
@@ -435,6 +462,65 @@ function sharedSeasonUncited(candidate, quotesBySource) {
         .flatMap(line=>[...seasonsIn(line)]))));
     if (!claimed.size) return ![...periods[0]].some(period=>periods[1].has(period));
     return [...claimed].some(period=>!periods.every(set=>set.has(period)));
+  });
+}
+
+// An exact ordinal weekend is finer-grained than the month (or annual
+// recurrence) alone. Each distinct cited schedule must match the slot.
+const ordinalWeekend = /(?<!\p{L})(?:den\s+)?(første|andre|tredje|fjerde|siste)\s+helgen\s+i\s+(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)(?!\p{L})/giu;
+const eventSchedule = /\b(?:arranger(?:es|er)|hold(?:es|er sted|er åpent)|finner sted|foregår|går av stabelen)\b/iu;
+function ordinalWeekendKeys(text) {
+  return [...new Set([...text.matchAll(ordinalWeekend)].map(([,ordinal,month])=>
+    ordinal.toLowerCase()+":"+month.toLowerCase()))];
+}
+function explicitScheduleOverlapUncited(candidate, quotesBySource) {
+  return scopedSentences(candidate.insight).some(sentence=>{
+    if (sentence.endsWith("?") || qualification.test(sentence) || /\b(?:undersøk om|sjekk om)\b/iu.test(sentence)) return false;
+    const claim = /^(?<subjects>[\p{L} -]{3,150}?)\s+(?:faller sammen|finner sted samtidig|overlapper)\s+(?<period>.+)$/iu.exec(sentence)?.groups;
+    if (!claim) return false;
+    const slots = ordinalWeekendKeys(claim.period);
+    if (slots.length!==1) return false;
+    const genericPair = /^(?:de to|begge)\s+(?:arrangementene|arrangementer|festivalene)$/iu.test(claim.subjects);
+    const subjectTerms = new Set(evidenceAnchorTokens(claim.subjects));
+    return ["note","article"].some(source=>!quotesBySource[source].some(quote=>scopedSentences(quote).some(line=>{
+      const supported = ordinalWeekendKeys(line);
+      return eventSchedule.test(line) && recurringYear.test(line) && !qualification.test(line) &&
+        (genericPair || evidenceAnchorTokens(line).some(term=>subjectTerms.has(term))) &&
+        supported.length===1 && supported[0]===slots[0];
+    })));
+  });
+}
+
+// A rate from an expressly restricted respondent group is not an
+// estimate for a known larger population without independent support.
+const restrictedSample = /\b(?:alle som svarte (?:var med|deltok)|(?:alle )?respondentene var (?:medlemmer|med))\s+i\s+([\p{L} -]{3,78})(?=[.!?]|$)/iu;
+const sampleRatio = /(?:^|[^\p{L}])(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+av\s+(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+(?:svarte|oppga)\b|\b\d{1,3}\s*(?:prosent|%)\s+(?:svarte|oppga)\b/iu;
+const sampleCount = /(?<group>[\p{L} -]{3,78})\s+(?:har|hadde|teller)\s+(?<size>\d[\d ]{0,11})\s+medlemmer\b/iu;
+const populationExtrapolation = /^(?:omtrent\s+|rundt\s+|anslagsvis\s+)?(?<count>\d[\d ]{0,11})\s+av\s+(?:[\p{L}-]+s\s+)?(?<headcount>\d[\d ]{0,11})\s+(?<people>[\p{L}-]{4,40})\s+(?<behavior>[^.!?]{4,150})/iu;
+function sampleExtrapolationUncited(candidate, quotesBySource) {
+  return scopedSentences(candidate.insight).some(sentence=>{
+    if (sentence.endsWith("?") || qualification.test(sentence)) return false;
+    const claim = populationExtrapolation.exec(sentence)?.groups;
+    if (!claim) return false;
+    const headcount = Number(claim.headcount.replace(/\s/gu,""));
+    const behavior = new Set(evidenceAnchorTokens(claim.behavior).map(recapNoun));
+    return [["note","article"],["article","note"]].some(([sample,frame])=>{
+      for (const quote of quotesBySource[sample]) {
+        const restricted = restrictedSample.exec(quote)?.[1]?.toLowerCase().trim();
+        if (!restricted || !scopedSentences(quote).some(line=>sampleRatio.test(line) &&
+            evidenceAnchorTokens(line).map(recapNoun).some(word=>behavior.has(word)))) continue;
+        for (const population of quotesBySource[frame]) {
+          const lines = scopedSentences(population);
+          const counts = lines.map(line=>sampleCount.exec(line)?.groups).filter(Boolean);
+          const size = counts.find(row=>row.group.toLowerCase().trim()===restricted)?.size;
+          if (!size || Number(size.replace(/\s/gu,""))>=headcount) continue;
+          const hasFrame = lines.some(line=>line.toLowerCase().replace(/(\d)\s+(?=\d)/gu,"$1")
+            .includes(`${headcount} ${claim.people.toLowerCase()}`));
+          if (hasFrame) return true;
+        }
+      }
+      return false;
+    });
   });
 }
 
@@ -469,11 +555,18 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const year of explicitCalendarYears(candidate.insight)) {
       if (!citedYears.has(year)) errors.push(`candidate:${index}:paired_year_not_cited:${year}`);
     }
-    for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors, pairedTypedAnnualErrors]) {
+    for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
     }
+    for (const code of pairedTypedAnnualErrors(candidate.insight, supportQuotes, sourcePair)) errors.push(`candidate:${index}:${code}`);
     if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
       errors.push(`candidate:${index}:paired_causal_premise_not_cited`);
+    }
+    if (sampleExtrapolationUncited(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
+    }
+    if (explicitScheduleOverlapUncited(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_schedule_overlap_not_cited`);
     }
     if (sharedSeasonUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_seasonal_scope_not_cited`);
@@ -603,6 +696,18 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some((value) => /:paired_year_not_cited:\d{4}$/u.test(value))) {
     instructions.push("EACH CALENDAR YEAR IN THE CLAIM MUST BE EXPLICITLY SUPPORTED by a relevant, verbatim support quote. Do not use an unrelated or limiting quote to justify a year. Narrow the claim or return no candidate when the timeframe cannot be supported.");
+  }
+  if (hasValidationCode(errors, "paired_sample_ratio_cannot_scale_population")) {
+    instructions.push("SAMPLE CHECK: The respondent-group rate cannot be multiplied by the population count in a separate quote. Name the actual respondent group; do not estimate a population total.");
+  }
+  if (hasValidationCode(errors, "paired_schedule_overlap_not_cited")) {
+    instructions.push("SCHEDULE CHECK: Each source must explicitly establish the very same calendar slot. A recurring month does not prove the same weekend. Correct the slot or omit the overlap.");
+  }
+  if (hasValidationCode(errors, "paired_typed_annual_sources_not_independent")) {
+    instructions.push("INDEPENDENT PREMISES: For this paired comparison, align the two measurements to verbatim support from distinct source texts. A second quote that supplies neither measurement does not suffice.");
+  }
+  if (hasValidationCode(errors, "paired_typed_annual_visible_correction")) {
+    instructions.push("CORRECTED SOURCE VALUE: Read the next sentence after the cited measurement. Do not compare the old or out-of-scope value. Cite the correction; omit the comparison if either value is no longer established.");
   }
   if (hasValidationCode(errors, "source_explicit_causality_not_in_evidence")) {
     instructions.push(

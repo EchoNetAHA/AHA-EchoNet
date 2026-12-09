@@ -1,16 +1,28 @@
 // Recognize explicitly scoped annual observations in short Norwegian prose.
-// No cross-sentence extraction, unit conversion or inferred populations.
+// No unit conversion or inferred populations. Only explicit ordinal references resolve across citations.
 const amount = String.raw`(?:[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+|0|[1-9]\d{0,8})(?:,\d{1,3})?`;
-const unit = String.raw`(?:liter|m³|kg|kWh)`;
+const unit = String.raw`(?:liter|m³|kg|kWh|tonn|minutter)`;
 const group = "innbygger|husholdning|person|anlegg|elev|bedrift";
 const year = String.raw`(?:19|20)\d{2}`;
 const metric = String.raw`[\p{L}][\p{L} -]{1,99}?`;
 const groupTail = new RegExp(String.raw`\s+per\s+(${group})$`,"iu");
-const claimPattern = new RegExp(String.raw`^(?<subject>${metric})\s+(?<direction>falt|sank|steg|økte|gikk ned|gikk opp|gikk)\s+fra\s+(?<start>${amount})\s+(?<unitA>${unit})(?:\s+per\s+(?<groupA>${group}))?\s+i\s+(?<yearA>${year})\s+til\s+(?<end>${amount})\s+(?<unitB>${unit})(?:\s+per\s+(?<groupB>${group}))?\s+i\s+(?<yearB>${year})(?:\s+per\s+(?<groupEnd>${group}))?(?<tail>[, ].+)?$`,"iu");
+const fromToClaim = new RegExp(String.raw`^(?<subject>${metric})\s+(?<direction>falt|sank|steg|økte|gikk ned|gikk opp|gikk)\s+fra\s+(?<start>${amount})\s+(?<unitA>${unit})(?:\s+per\s+(?<groupA>${group}))?\s+i\s+(?<yearA>${year})\s+til\s+(?<end>${amount})\s+(?<unitB>${unit})(?:\s+per\s+(?<groupB>${group}))?\s+i\s+(?<yearB>${year})(?:\s+per\s+(?<groupEnd>${group}))?(?<tail>[, ].+)?$`,"iu");
+const neutralClaim = new RegExp(String.raw`^(?<subject>${metric})\s+(?:var|lå på|ble målt til)\s+(?<start>${amount})\s+(?<unitA>${unit})(?:\s+per\s+(?<groupA>${group}))?\s+i\s+(?<yearA>${year})\s+og\s+(?<end>${amount})\s+(?<unitB>${unit})(?:\s+per\s+(?<groupB>${group}))?\s+i\s+(?<yearB>${year})(?:\s+per\s+(?<groupEnd>${group}))?(?<tail>[, ].+)?$`,"iu");
+const smallWords = ["null","en","to","tre","fire","fem","seks","sju","åtte","ni","ti","elleve","tolv"];
+const relativeClaim = new RegExp(String.raw`^(?<subject>${metric})\s+var\s+(?<average>i snitt |i gjennomsnitt )?(?<difference>${amount}|${smallWords.join("|")}|syv|ett)\s+(?<unit>${unit})\s+(?<direction>kortere|lengre|mindre|mer|lavere|høyere)\s+per\s+(?<group>${group})\s+i\s+(?<yearB>${year})\s+enn\s+(?:i\s+)?(?<yearA>${year})$`,"iu");
+const scope = String.raw`(?:ved|på|i)\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)`;
 const observation = String.raw`(?<value>${amount})\s+(?<unit>${unit})\s+per\s+(?<group>${group})`;
-const rowEndYear = new RegExp(String.raw`^(?<metric>${metric})\s+(?:var|lå på|ble målt til)\s+${observation}\s+(?:i|for)\s+(?<year>${year})$`,"iu");
-const rowStartYear = new RegExp(String.raw`^i\s+(?<year>${year})\s+var\s+(?<metric>${metric})\s+${observation}$`,"iu");
-const deltaPattern = new RegExp(String.raw`\b(?<kind>fall|nedgang|økning|oppgang|endring)\s+på\s+(?<value>${amount})\s+(?<unit>${unit})(?=\s|$)`,"giu");
+const rowEndYear = new RegExp(String.raw`^(?<metric>${metric})\s+(?:var|lå på|ble målt til)\s+${observation}\s+(?:i|for)\s+(?<year>${year})(?:\s+${scope})?$`,"u");
+const rowStartYear = new RegExp(String.raw`^[Ii]\s+(?<year>${year})\s+var\s+(?<metric>${metric})\s+${observation}(?:\s+${scope})?$`,"u");
+const scopedClaimInversion = /^(?<prefix>(?:[Vv]ed|[Pp]å|[Ii])\s+\p{Lu}[\p{L} -]{1,70}?)\s+(?<verb>falt|sank|steg|økte|gikk ned|gikk opp|gikk|var|lå på|ble målt til)\s+(?<subject>[\p{L}][\p{L} -]+?)\s+(?<rest>(?:fra\s+)?\d.+|i (?:snitt|gjennomsnitt) .+)$/u;
+const recordedAt = new RegExp(String.raw`^[Pp]å\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+ble\s+det\s+registrert\s+(?<value>${amount})\s+(?<unit>${unit})\s+(?<metric>${metric})\s+per\s+(?<group>${group})\s+i\s+(?<year>${year})$`,"u");
+const usedWater = new RegExp(String.raw`^[Ii]\s+(?<year>${year})\s+brukte\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+(?<value>${amount})\s+(?<unit>liter)\s+vann\s+per\s+(?<group>${group})$`,"u");
+const comparisonHeader = new RegExp(String.raw`^[Bb]egge målingene gjelder (?<metric>${metric}) per (?<group>${group}) i (?<unit>${unit}) ${scope}$`,"u");
+const firstReading = new RegExp(String.raw`^[Dd]en første (?:viste|målte)\s+${observation}\s+i\s+(?<year>${year})$`,"u");
+const secondReading = new RegExp(String.raw`^[Vv]ed\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+målte den andre\s+${observation}\s+i\s+(?<year>${year})$`,"u");
+const trailingPlace = /^(?<topic>[\p{L}][\p{L} -]+?)\s+(?:ved|på|i)\s+(?<place>\p{Lu}[\p{L} -]{1,70})$/u;
+const deltaPattern = new RegExp(String.raw`\b(?:(?<kind>fall|nedgang|økning|oppgang|endring)\s+på\s+(?<value>${amount})\s+(?<unit>${unit})|(?<value2>${amount})\s+(?<unit2>${unit})\s+(?<kind2>mindre|mer|lavere|høyere))(?:\s+per\s+(?<deltaGroup>[\p{L}]+))?(?=\s|$)`,"giu");
+const revisedScopedValue = new RegExp(String.raw`^[Rr]iktig\s+tall\s+for\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+i\s+(?<year>${year})\s+er\s+${observation}$`,"u");
 const lateQualification = /\b(?:rettelse|korrigering|korrigert|revidert|gjelder bare|omfatter bare|kun for|oppdatert tall)\b/iu;
 
 const sentences = text => text.split(/(?<=[.!?])\s+|[\r\n]+/u).map(line=>line.trim().replace(/\.$/u,""));
@@ -20,23 +32,123 @@ function thousandths(text) {
   const result = Number(whole)*1000 + Number(fraction.padEnd(3,"0"));
   return Number.isSafeInteger(result) ? result : NaN;
 }
-function getRows(quotes) {
-  return quotes.flatMap(quote => {
-    if (lateQualification.test(quote)) return [];
-    return sentences(quote).flatMap(line=>{
-      const m = rowEndYear.exec(line) ?? rowStartYear.exec(line);
-      if (!m) return [];
-      const {metric,year,value,unit,group}=m.groups;
-      return [{metric:metricKey(metric),year,value:thousandths(value),unit:unit.toLowerCase(),group:group.toLowerCase()}];
+const placeKey = text => (text ?? "").toLowerCase().trim().replace(/\s+/gu," ");
+const metricAliases = new Map([["matavfall","matavfallet"],["utslippsmengde","utslippet"],["sykkeltid","sykkeltiden"],["reisetid","reisetiden"]]);
+const canonicalMetric = text => {
+  const label = metricKey(text);
+  const key = label.replace(/^gjennomsnittlig /u,"");
+  return metricAliases.get(key) ?? key;
+};
+function splitScope(subject) {
+  const trailing = trailingPlace.exec(subject)?.groups;
+  if (trailing) return trailing;
+  return {topic:subject,place:""};
+}
+function getRows(supportQuotes, sourcePair) {
+  const results = [], scopedReadings = [];
+  const append = (fields, quote) => {
+    const {metric,year,value,unit,group,place} = fields;
+    const {topic,place:metricPlace} = splitScope(metric);
+    if (place && metricPlace && placeKey(place)!==placeKey(metricPlace)) return;
+    const scope = placeKey(place || metricPlace), measurement = unit.toLowerCase();
+    const sources = Object.entries(sourcePair??{}).filter(([,source])=>typeof source==="string"&&source.includes(quote));
+    const sourceKey = sources.length===1 ? sources[0][0] : null;
+    const corrected = sources.some(([,source]) => {
+      const at = source.indexOf(quote);
+      const after = source.slice(at+quote.length).replace(/^\s*\.\s*/u,"");
+      const next = sentences(after)[0] ?? "";
+      // Only an adjacent correction is recognized. Use either the old
+      // figure explicitly repeated, or a revised figure with the same
+      // named place, year, unit and denominator. Do not infer a new value.
+      const cue = /^(?:en\s+)?(?:rettelse|korrigering|oppdatert tall)\s*:\s*/iu.exec(next);
+      if (!cue) return false;
+      const repeated = new RegExp(String.raw`(?:^|[^\d.,])${value}\s+${unit}(?=[\s,;:]|$)`,"iu");
+      const correctedRow = revisedScopedValue.exec(next.slice(cue[0].length))?.groups;
+      if (correctedRow && scope) {
+        return placeKey(correctedRow.place)===scope && correctedRow.year===year &&
+          correctedRow.unit.toLowerCase()===measurement && correctedRow.group.toLowerCase()===group.toLowerCase() &&
+          thousandths(correctedRow.value)!==thousandths(value);
+      }
+      return repeated.test(next);
     });
-  });
+    results.push({metric:canonicalMetric(topic),year,value:thousandths(value),unit:measurement,group:group.toLowerCase(),place:scope,sourceKey,corrected,average:/^gjennomsnittlig /iu.test(topic)});
+  };
+  for (const quote of supportQuotes) {
+    if (lateQualification.test(quote)) continue;
+    const lines = sentences(quote);
+    for (const line of lines) {
+      const m = rowEndYear.exec(line) ?? rowStartYear.exec(line) ?? recordedAt.exec(line);
+      if (m) append(m.groups,quote);
+      const water = usedWater.exec(line)?.groups;
+      if (water) append({...water,metric:"vannforbruket"},quote);
+      const second = secondReading.exec(line)?.groups;
+      if (second) scopedReadings.push({second,quote});
+    }
+    for (let i=0; i<lines.length-1; i++) {
+      const header = comparisonHeader.exec(lines[i])?.groups;
+      const first = firstReading.exec(lines[i+1])?.groups;
+      if (header && first && first.unit===header.unit && first.group===header.group) {
+        scopedReadings.push({header,first,quote});
+      }
+    }
+  }
+  // Resolve "the second [measurement]" only in this explicit two-measure
+  // construction, across uniquely anchored quotes at the same site.
+  const starts = scopedReadings.filter(r=>r.first), ends = scopedReadings.filter(r=>r.second);
+  if (starts.length===1 && ends.length===1) {
+    const [{first,header,quote:firstQuote}] = starts, [{second,quote:secondQuote}] = ends;
+    if (firstQuote!==secondQuote && placeKey(header.place)===placeKey(second.place) &&
+        first.group===second.group && first.unit===second.unit && first.year<second.year) {
+      append({...first,metric:header.metric,place:header.place},firstQuote);
+      append({...second,metric:header.metric},secondQuote);
+    }
+  }
+  return results;
 }
 
-export function pairedTypedAnnualErrors(insight, supportQuotes) {
+function independentYears(rows, from, to) {
+  return rows.some(first=>first.year===from && first.sourceKey &&
+    rows.some(second=>second.year===to && second.sourceKey && second.sourceKey!==first.sourceKey));
+}
+
+export function pairedTypedAnnualErrors(insight, supportQuotes, sourcePair) {
   let rows;
   const errors = new Set();
   for (const sentence of sentences(insight)) {
-    const claim = claimPattern.exec(sentence)?.groups;
+    const inverse = scopedClaimInversion.exec(sentence)?.groups;
+    const comparable = inverse ? `${inverse.subject} ${inverse.prefix[0].toLowerCase()}${inverse.prefix.slice(1)} ${inverse.verb} ${inverse.rest}` : sentence;
+    const relative = relativeClaim.exec(comparable)?.groups;
+    if (relative) {
+      const scope = splitScope(relative.subject);
+      rows ??= getRows(supportQuotes, sourcePair);
+      const topic = canonicalMetric(scope.topic), place = placeKey(scope.place);
+      const matching = rows.filter(row=>row.metric===topic && row.place===place &&
+        row.unit===relative.unit.toLowerCase() && row.group===relative.group.toLowerCase() &&
+        row.average===Boolean(relative.average || /^gjennomsnittlig /iu.test(scope.topic)) &&
+        [relative.yearA,relative.yearB].includes(row.year));
+      if (matching.some(row=>row.corrected)) {
+        errors.add("paired_typed_annual_visible_correction");
+        continue;
+      }
+      const distinct = year => [...new Set(matching.filter(row=>row.year===year).map(row=>row.value))];
+      const before = distinct(relative.yearA), after = distinct(relative.yearB);
+      if (relative.yearA>=relative.yearB || before.length!==1 || after.length!==1) {
+        errors.add("paired_typed_annual_values_not_cited");
+        continue;
+      }
+      if (sourcePair && !independentYears(matching,relative.yearA,relative.yearB)) {
+        errors.add("paired_typed_annual_sources_not_independent");
+        continue;
+      }
+      const label = relative.difference.toLowerCase().replace(/^syv$/u,"sju").replace(/^ett$/u,"en");
+      const magnitude = /^\d/u.test(label) ? thousandths(label) : smallWords.indexOf(label)*1000;
+      const direction = /^(?:kortere|mindre|lavere)$/iu.test(relative.direction) ? -1 : 1;
+      if (magnitude<=0 || after[0]-before[0]!==direction*magnitude) {
+        errors.add("paired_typed_annual_change_incorrect");
+      }
+      continue;
+    }
+    const claim = (fromToClaim.exec(comparable) ?? neutralClaim.exec(comparable))?.groups;
     if (!claim) continue;
     const prefixGroup = groupTail.exec(claim.subject)?.[1];
     const groups = new Set([prefixGroup,claim.groupA,claim.groupB,claim.groupEnd].filter(Boolean).map(word=>word.toLowerCase()));
@@ -51,10 +163,15 @@ export function pairedTypedAnnualErrors(insight, supportQuotes) {
       continue;
     }
     const [population] = groups;
-    const topic = metricKey(claim.subject.replace(groupTail,""));
+    const scope = splitScope(claim.subject.replace(groupTail,""));
+    const topic = canonicalMetric(scope.topic), place = placeKey(scope.place);
     const first = thousandths(claim.start), second = thousandths(claim.end);
-    rows ??= getRows(supportQuotes);
-    const appropriate = rows.filter(row=>row.metric===topic && row.unit===measurement && row.group===population);
+    rows ??= getRows(supportQuotes, sourcePair);
+    const appropriate = rows.filter(row=>row.metric===topic && row.unit===measurement && row.group===population && row.place===place && row.average===/^gjennomsnittlig /iu.test(scope.topic));
+    if (appropriate.some(row=>row.corrected && (row.year===claim.yearA || row.year===claim.yearB))) {
+      errors.add("paired_typed_annual_visible_correction");
+      continue;
+    }
     const matches = (year, amount) => {
       const candidates = new Set(appropriate.filter(row=>row.year===year).map(row=>row.value));
       return Number.isSafeInteger(amount) && candidates.size===1 && candidates.has(amount);
@@ -63,13 +180,19 @@ export function pairedTypedAnnualErrors(insight, supportQuotes) {
       errors.add("paired_typed_annual_values_not_cited");
       continue;
     }
-    const change = second - first, direction = claim.direction.toLowerCase();
+    if (sourcePair && !independentYears(appropriate,claim.yearA,claim.yearB)) {
+      errors.add("paired_typed_annual_sources_not_independent");
+      continue;
+    }
+    const change = second - first, direction = (claim.direction??"").toLowerCase();
     if ((["falt","sank","gikk ned"].includes(direction) && change>=0) ||
         (["steg","økte","gikk opp"].includes(direction) && change<=0) ||
-        Array.from((claim.tail??"").matchAll(deltaPattern), m=>m.groups).some(({kind,value,unit})=>{
-          const sign = kind.toLowerCase();
-          return unit.toLowerCase()!==measurement || thousandths(value)!==Math.abs(change) ||
-            (["fall","nedgang"].includes(sign)&&change>=0) || (["økning","oppgang"].includes(sign)&&change<=0);
+        Array.from((claim.tail??"").matchAll(deltaPattern), m=>m.groups).some(({kind,kind2,value,value2,unit,unit2,deltaGroup})=>{
+          const sign = (kind??kind2).toLowerCase();
+          return (unit??unit2).toLowerCase()!==measurement || thousandths(value??value2)!==Math.abs(change) ||
+            Boolean(deltaGroup && deltaGroup.toLowerCase()!==population) ||
+            (["fall","nedgang","mindre","lavere"].includes(sign)&&change>=0) ||
+            (["økning","oppgang","mer","høyere"].includes(sign)&&change<=0);
         })) errors.add("paired_typed_annual_change_incorrect");
   }
   return [...errors];

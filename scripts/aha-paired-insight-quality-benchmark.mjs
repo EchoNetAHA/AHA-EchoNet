@@ -114,7 +114,16 @@ const transferProbe = process.argv.includes("--transfer-probe");
 if (transferProbe && (longSourceScope || proseControl || process.argv.includes("--premise"))) {
   throw new Error("Run the transfer probe on its own.");
 }
-const transferCases = transferProbe ? (await import("./aha-transfer-probe-fixtures.mjs")).transferProbeCases : null;
+const frozenPairProbe = process.argv.includes("--frozen-pair-probe");
+const unseenSourceSwaps = process.argv.includes("--unseen-source-swaps");
+const freshPairHoldout = process.argv.includes("--fresh-pair-holdout");
+if (Number(unseenSourceSwaps)+Number(frozenPairProbe)+Number(freshPairHoldout)+Number(transferProbe)+Number(longSourceScope)+Number(proseControl)+Number(process.argv.includes("--premise"))>1) {
+  throw new Error("Run one named benchmark mode at a time.");
+}
+const transferCases = unseenSourceSwaps ? (await import("./aha-unseen-source-swaps-fixtures.mjs")).unseenSourceSwapCases
+  : freshPairHoldout ? (await import("./aha-fresh-pair-holdout-fixtures.mjs")).freshPairHoldoutCases
+  : frozenPairProbe ? (await import("./aha-frozen-pair-quality-fixtures.mjs")).frozenPairCases
+  : transferProbe ? (await import("./aha-transfer-probe-fixtures.mjs")).transferProbeCases : null;
 const sourcedBench = longSourceScope ? await import("./aha-long-source-scope-fixtures.mjs") : null;
 const neutralComparison = longSourceScope && process.argv.includes("--neutral-comparison");
 const contextQuotes = longSourceScope && process.argv.includes("--context-quotes");
@@ -208,7 +217,7 @@ const tally = want => {
   const group=results.filter(r=>r.want===want);
   return group.filter(r=>r.want===r.observed).length+"/"+group.length;
 };
-console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(transferProbe ? {probe:"Transfer to new source pairs and wording; fixed candidates"} : {}),...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
+console.log(JSON.stringify({method:sourcedBench ? "Editorial summaries of four SSB primary sources, fixed human-labeled claims, mocked model; real synthesis endpoint" : "Hand-labeled synthetic cases; mocked model; real synthesis endpoint",...(unseenSourceSwaps ? {probe:"Untouched final holdout; no engine changes after scoring"} : {}),...(freshPairHoldout ? {probe:"Validation batch two; also used in development after first scoring"} : {}),...(frozenPairProbe ? {probe:"Frozen diagnostic with fixed editorial labels and source swaps"} : {}),...(transferProbe ? {probe:"Transfer to new source pairs and wording; fixed candidates"} : {}),...(sourcedBench ? {references:sourcedBench.longSourceReferences,neutralComparison,contextQuotes,repairKwhContext,guardedRecovery} : {}),goodShown:tally("show"),badWithheld:tally("withhold"),results},null,2));
 if (process.argv.includes("--strict") && results.some(r=>r.want!==r.observed)) process.exitCode=1;
 
 if (guardedRecovery) {

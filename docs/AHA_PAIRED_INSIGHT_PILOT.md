@@ -56,3 +56,28 @@ på tvers av versjoner. Vurder svar uten å se hvilken versjon de kom fra:
 (3) er omfang, usikkerhet og årsak behandlet riktig,
 (4) avstår motoren der kildene ikke kan kobles meningsfullt?
 Et grammatisk velformulert sammendrag teller ikke som nyttig innsikt.
+
+## Samme påstand før og etter bytte av kilde
+
+Den utvidede kontrollen sammenligner eksplisitt sted, år, måleenhet og
+nevner i de siterte premissene. Hver årsverdi må kunne knyttes til en
+egen kilde, og forskjellen regnes med heltallsaritmetikk (tusendeler).
+En eksplisitt rettelse rett etter det siterte tallet kan stoppe svaret;
+koden dikter ikke opp en ny verdi. Særregelen gjelder gjenkjente
+setningsformer, ikke fritekst generelt.
+
+Kjør disse med samme testfiler på begge revisjonene. Tallene nedenfor
+sammenligner med `54dab4a2`. Alle bruker simulerte kandidater mot den
+ordinære, skrivebeskyttede par-ruten.
+
+| Datasett | Gode vist før → etter | Svake stoppet før → etter |
+| --- | ---: | ---: |
+| `--frozen-pair-probe` (brukt til feilretting) | 8/10 → 9/10 | 5/13 → 13/13 |
+| `--fresh-pair-holdout` (målt først, deretter brukt til feilretting) | 4/6 → 6/6 | 3/10 → 10/10 |
+| `--unseen-source-swaps` (urørt etter måling) | 6/6 → 5/6 | 0/6 → 4/6 |
+
+Ikke bruk siste datasett som grønt produksjonskrav. Det slapp gjennom
+en utvalgsavgrensning uten eksplisitt rettelsesord og et befolkningsanslag
+fra en smal spørregruppe med annen ordlyd. Det avviste også en riktig
+ventetidssammenligning. Første datasett har fortsatt én avvist
+sammenstilling om leveranser ved en stengt skoleport.
