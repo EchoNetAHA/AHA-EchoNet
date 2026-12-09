@@ -52,3 +52,19 @@ test("likt tidspunkt er en egen konklusjon, ikke før eller etter",async()=>{
   const falseZero=early.replace("30 minutter","0 minutter");
   assert.ok((await evaluate(delivery,gate.replace("08:00","07:30"),falseZero)).codes.includes("candidate:0:paired_timing_difference_incorrect"));
 });
+
+test("norske datoer og språklig snudd rekkefølge sjekkes mot samme to klokkeslett",async()=>{
+  const note=delivery.replace("den 2026-12-15","15. desember 2026").replace("07:30","7.30");
+  const article=gate.replace("2026-12-15","15. desember 2026");
+  const isoPairClaim=early.replace("den 2026-12-15","15. desember 2026");
+  const inverted="Porten til Elv skole åpner en halvtime etter leveringen 15. desember 2026. Avtal et nytt tidspunkt.";
+  assert.equal((await evaluate(note,article,inverted)).shown,true);
+  assert.equal((await evaluate(note,article,isoPairClaim)).shown,true);
+  assert.equal((await evaluate(note,gate,inverted)).shown,true);
+  const changed=await evaluate(note,article.replace("08:00","07:50"),inverted);
+  assert.equal(changed.shown,false);
+  assert.ok(changed.codes.includes("candidate:0:paired_timing_difference_incorrect"));
+  const invalid=await evaluate(note,article,inverted.replace("15. desember","31. november"));
+  assert.equal(invalid.shown,false);
+  assert.ok(invalid.codes.includes("candidate:0:paired_timing_premises_not_cited"));
+});

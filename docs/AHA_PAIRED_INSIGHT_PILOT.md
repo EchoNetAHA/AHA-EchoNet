@@ -143,3 +143,15 @@ serverrute) ble alle fire gode svar beholdt. Svake svar som ble
 stoppet: 0/6 → 5/6. Dato på ISO-form og eksplisitte klokkeslett er
 avgrensningen. Et feil svar med en annen setningsstruktur slapp
 fortsatt gjennom; testen viser ikke generell forståelse av tid.
+
+Tidskontrollen bruker nå samme datonøkkel for «den 2027-06-30» og
+«30. juni 2027», og sjekker at datoen finnes. Den normaliserer hvem som
+kommer først, også når svaret begynner med porten i stedet for
+leveringen. «En halvtime» og «en time» regnes som henholdsvis 30 og 60
+minutter; det gjør ikke fritekst generelt etterprøvbar.
+
+`--timing-probe` (nå brukt til feilretting) består 4/4 gode og 6/6 svake.
+Ny, urørt `--local-day-probe`: 4/4 gode bevart, svake stoppet 0/5 → 4/5.
+«Et kvarter» var fortsatt utenfor kontrollen. Alle vurderinger brukte
+simulerte kandidater. Før bredere bruk bør tid og varighet normaliseres
+som egne, siterte premisser, uavhengig av formuleringen i svaret.

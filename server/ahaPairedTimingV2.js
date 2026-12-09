@@ -1,24 +1,44 @@
 // Compare two dated local times, with one cited premise per source.
 // This does not infer a date, time zone, opening interval or availability.
 const venue = String.raw`(?<venue>[\p{L}][\p{L} -]{2,79}?)`;
-const date = String.raw`(?<date>20\d{2}-\d{2}-\d{2})`;
-const clock = String.raw`(?<clock>(?:[01]\d|2[0-3])[:.][0-5]\d)`;
+const monthNames = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+const month = monthNames.join("|");
+const date = String.raw`(?<date>20\d{2}-\d{2}-\d{2}|\d{1,2}\.\s+(?:${month})\s+20\d{2})`;
+const dayMarker = String.raw`(?:den\s+)?${date}`;
+const clock = String.raw`(?<clock>(?:[01]?\d|2[0-3])[:.][0-5]\d)`;
+const duration = String.raw`(?<gap>en halvtime|en time|(?:0|[1-9]\d{0,3})\s+minutter?)`;
+const order = String.raw`(?<direction>før|etter(?:\s+at)?)`;
 const prefix = String.raw`(?:(?:rettelse|oppdatert|korrigering):\s*)?`;
-const arrival = new RegExp(String.raw`^${prefix}leveringen\s+til\s+${venue}\s+(?:er\s+planlagt|er\s+satt\s+til|kommer)\s+(?:klokken|kl\.?)\s+${clock}\s+den\s+${date}$`,"iu");
-const opening = new RegExp(String.raw`^${prefix}porten\s+til\s+${venue}\s+åpner\s+(?:klokken|kl\.?)\s+${clock}\s+den\s+${date}$`,"iu");
-const relation = new RegExp(String.raw`^leveringen\s+til\s+${venue}\s+(?:er|kommer)\s+(?:(?<gap>0|[1-9]\d{0,3})\s+minutter?\s+(?<direction>før|etter(?:\s+at)?)|samtidig\s+som)\s+porten\s+åpner\s+den\s+${date}$`,"iu");
-const lines = text => text.split(/(?<=[.!?])\s+(?=\p{L})|[\r\n]+/u)
-  .map(line=>line.trim().replace(/\.$/u,""));
+const arrival = new RegExp(String.raw`^${prefix}leveringen\s+til\s+${venue}\s+(?:er\s+planlagt|er\s+satt\s+til|kommer)\s+(?:klokken|kl\.?)\s+${clock}\s+${dayMarker}$`,"iu");
+const opening = new RegExp(String.raw`^${prefix}porten\s+til\s+${venue}\s+åpner\s+(?:klokken|kl\.?)\s+${clock}\s+${dayMarker}$`,"iu");
+const relation = new RegExp(String.raw`^leveringen\s+til\s+${venue}\s+(?:er|kommer)\s+(?:${duration}\s+${order}|samtidig\s+som)\s+porten\s+åpner\s+${dayMarker}$`,"iu");
+const reverseRelation = new RegExp(String.raw`^porten\s+til\s+${venue}\s+åpner\s+(?:${duration}\s+${order}\s+leveringen|samtidig\s+som\s+leveringen)\s+${dayMarker}$`,"iu");
+// Preserve a day ordinal (e.g., “15. desember 2026”) when finding sentence
+// boundaries; still split a sentence ending in that year.
+const sentenceBoundary = new RegExp(String.raw`(?<=[.!?])\s+(?!(?:${month})\s+20\d{2}\b)(?=\p{L})|[\r\n]+`,"iu");
+const localDay = new RegExp(String.raw`^(\d{1,2})\.\s+(${month})\s+(20\d{2})$`,"iu");
+const lines = text => text.split(sentenceBoundary).map(line=>line.trim().replace(/\.$/u,""));
 const normalizeVenue = value => value.normalize("NFC").trim().toLowerCase().replace(/\s+/gu," ");
-function validDay(value) {
-  const t = new Date(value+"T00:00:00Z");
-  return !Number.isNaN(t.valueOf()) && t.toISOString().slice(0,10)===value;
+function canonicalDay(value) {
+  const local = localDay.exec(value);
+  const iso = local
+    ? `${local[3]}-${String(monthNames.indexOf(local[2].toLowerCase())+1).padStart(2,"0")}-${local[1].padStart(2,"0")}`
+    : value;
+  const t = new Date(iso+"T00:00:00Z");
+  return !Number.isNaN(t.valueOf()) && t.toISOString().slice(0,10)===iso ? iso : null;
+}
+function gapMinutes(value) {
+  if (value===undefined) return 0;
+  const label=value.toLowerCase();
+  if (label==="en halvtime") return 30;
+  if (label==="en time") return 60;
+  return Number(label.split(/\s/u)[0]);
 }
 function firstPartyTimes(text, type, place, day) {
   const rows = new Set();
   for (const line of lines(String(text ?? ""))) {
     const p = type.exec(line)?.groups;
-    if (!p || p.date!==day || normalizeVenue(p.venue)!==place) continue;
+    if (!p || canonicalDay(p.date)!==day || normalizeVenue(p.venue)!==place) continue;
     const [h,m]=p.clock.split(/[:.]/u).map(Number);
     rows.add(h*60+m);
   }
@@ -31,10 +51,11 @@ function mergeTimes(quotes,type,place,day) {
 export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
   const errors = new Set();
   for (const line of lines(insight)) {
-    const stated = relation.exec(line)?.groups;
+    const forward = relation.exec(line)?.groups;
+    const stated = forward ?? reverseRelation.exec(line)?.groups;
     if (!stated) continue;
-    const place = normalizeVenue(stated.venue), day=stated.date;
-    if (!validDay(day)) { errors.add("paired_timing_premises_not_cited"); continue; }
+    const place = normalizeVenue(stated.venue), day=canonicalDay(stated.date);
+    if (!day) { errors.add("paired_timing_premises_not_cited"); continue; }
     const kinds=[arrival,opening];
     const pairs=[["note","article"],["article","note"]];
     const supported=[];
@@ -49,8 +70,9 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
       supported.push(times);
     }
     if (!supported.length) { errors.add("paired_timing_premises_not_cited"); continue; }
-    const signed=stated.gap===undefined?0:Number(stated.gap)*(stated.direction.toLowerCase()==="før"?-1:1);
-    if (stated.gap==="0" || !supported.every(([arrives,opens])=>arrives-opens===signed)) errors.add("paired_timing_difference_incorrect");
+    const gap=gapMinutes(stated.gap);
+    const signed=gap*(stated.direction?.toLowerCase()==="før"?-1:1)*(forward?1:-1);
+    if ((stated.gap!==undefined && gap===0) || !supported.every(([arrives,opens])=>arrives-opens===signed)) errors.add("paired_timing_difference_incorrect");
   }
   return [...errors];
 }
