@@ -17319,16 +17319,31 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull, men potensielt nedsettende karakteristikk av noen som oppfattes som lite fornuftig. Ikke en medisinsk betegnelse.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/104069",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "spøkefullt",
+          "kan være nedsettende"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27399,16 +27414,49 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Utrop som kan uttrykke at man er overveldet eller gir opp. NAOB og Bokmålsordboka dokumenterer selve vendingen gi seg ende over; to supplerende ordlister forklarer henholdsvis overveldelse og resignasjon.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/12589",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ende_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Livs Verden – norske ord og uttrykk",
+          "url": "https://www.livsverden.com/norske-ord-og-utrykk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Slangordboka – gamle uttrykk",
+          "url": "https://www.slangordboka.no/hva-betyr-liten-label/gammelt-uttrykk/page/7/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "utrop"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -35610,20 +35658,43 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Historisk og belastet betegnelse med skiftende betydning. NAOB dokumenterer eldre nedsettende bruk om mannlig homoseksualitet eller seksuell omgang mellom en mann og unge gutter, samt en egen betydning om seksuell omgang med dyr. Dette er historisk språkbruk, ikke en moderne likestilling av homoseksualitet med overgrep eller omgang med dyr.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sodomi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "historisk",
+          "nedsettende i eldre betydning"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra senlatin sodomia, dannet av stedsnavnet Sodoma.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sodomi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -37557,18 +37628,52 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fransk infinitiv: tenke eller uttrykke seg med overdreven finurlighet; også stjele noe ubemerket. Formen kan dessuten være norsk imperativ av subtilisere, et sjeldent litterært verb for å trekke spissfindige skiller. Originalspråket i lesenotatet er ikke avklart.",
+      "sources": [
+        {
+          "title": "Dictionnaire de l’Académie française, 9e édition",
+          "url": "https://www.dictionnaire-academie.fr/article/A9S3214",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/subtilise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fransk subtiliser er avledet av subtil; belagt fra 1300-tallet med en eldre betydning. Norsk subtilisere er trolig formidlet via fransk fra middelalderlatin subtilisare.",
+        "etymology_sources": [
+          {
+            "title": "Dictionnaire de l’Académie française, 9e édition",
+            "url": "https://www.dictionnaire-academie.fr/article/A9S3214",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/subtilise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -37580,18 +37685,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fransk substantiv: intellektuell finhet, evne til å oppfatte nyanser, eller en detalj som er vanskelig å forstå; kan også brukes om overdreven spissfindighet.",
+      "sources": [
+        {
+          "title": "Dictionnaire de l’Académie française, 9e édition",
+          "url": "https://www.dictionnaire-academie.fr/article/A9S3215",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "fremmedspråklige"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Belagt fra 1100-tallet som omforming av gammelfransk sotilité, fra latin subtilitas.",
+        "etymology_sources": [
+          {
+            "title": "Dictionnaire de l’Académie française, 9e édition",
+            "url": "https://www.dictionnaire-academie.fr/article/A9S3215",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -44694,18 +44819,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært uttrykk for å være passende eller sømmelig i en situasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/anst%C3%A5",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Grunnverbet anstå kommer fra middelnedertysk anstān; jf. tysk anstehen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/anst%C3%A5",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {

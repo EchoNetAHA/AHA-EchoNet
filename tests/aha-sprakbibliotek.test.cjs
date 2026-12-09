@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1042);
+assert.equal(api.stats(entries).checked,1048);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,614);
+assert.equal(api.stats(entries).etymologies,618);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1042);
+assert.equal(api.stats(entries).checked,1048);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1341,3 +1341,11 @@ assert.equal(byWord("forgifte brønnen").status,"kildekontrollert");assert.equal
 assert.equal(byWord("herre i eget hus").status,"kildekontrollert");assert.equal(byWord("herre i eget hus").sources[0].url,"https://www.psykologtidsskriftet.no/artikkel/2008as02ae-Herre-i-eget-hus");
 assert.equal(byWord("a pie in the sky").status,"kildekontrollert");assert.equal(byWord("a pie in the sky").sources[0].url,"https://www.collinsdictionary.com/dictionary/english/pie-in-the-sky");
 assert.equal(byWord("only a whisker away").status,"kildekontrollert");assert.equal(byWord("only a whisker away").sources[0].url,"https://www.collinsdictionary.com/dictionary/english/whisker");
+
+// V51 – franske oppslagsord og historisk språkbruk
+assert.equal(byWord("å anstå seg").status,"kildekontrollert");assert.equal(byWord("å anstå seg").sources[0].url,"https://naob.no/ordbok/anst%C3%A5");
+assert.equal(byWord("subtiliser").status,"kildekontrollert");assert.equal(byWord("subtiliser").sources[0].url,"https://www.dictionnaire-academie.fr/article/A9S3214");
+assert.equal(byWord("subtilité").status,"kildekontrollert");assert.equal(byWord("subtilité").sources[0].url,"https://www.dictionnaire-academie.fr/article/A9S3215");
+assert.equal(byWord("ikke rett navla").status,"kildekontrollert");assert.equal(byWord("ikke rett navla").sources[0].url,"https://ordbokene.no/bm/104069");
+assert.equal(byWord("sodomi").status,"kildekontrollert");assert.equal(byWord("sodomi").sources[0].url,"https://naob.no/ordbok/sodomi");
+assert.equal(byWord("nå gir jeg meg ende over").status,"kildekontrollert");assert.equal(byWord("nå gir jeg meg ende over").sources[0].url,"https://ordbokene.no/bm/12589");
