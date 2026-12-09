@@ -2721,18 +2721,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bunnfall etter gjæring av drikke; overført og nedsettende om folk som omtales som pøbel.",
+      "sources": [
+        {
+          "title": "Nynorskordboka",
+          "url": "https://ordbokene.no/nob/nn/5502",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra lavtysk, beslektet med latin fermentum.",
+        "etymology_sources": [
+          {
+            "title": "Nynorskordboka",
+            "url": "https://ordbokene.no/nob/nn/5502",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -5169,16 +5189,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig uttrykk for at noe overskrider det som er rimelig eller akseptabelt. Ordbokformen er over alle støvelskaft; en nær variant uten alle er belagt i et sitat fra 1989.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/st%C3%B8velskaft",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -5641,16 +5673,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøke på andres bekostning eller gjøre noen til gjenstand for latter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gj%C3%B8n",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -8563,18 +8607,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Så fascinert eller overrasket at oppmerksomheten er helt fanget; partisipp av fjetre.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/nob/bm/15088",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Fra norrønt fjǫtra, med betydningen å binde.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/nob/bm/15088",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -8803,18 +8867,53 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som verb: fjase eller veksle mellom flørter, i eldre bruk særlig om kvinner; som substantiv en nedsettende karakteristikk av en kvinne som oppfører seg slik.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/flokse_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/flokse_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb",
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbets opphav er usikkert: mulig middelhøytysk vlokzen/vlogzen eller avlydsform av flakse. Substantivet er knyttet til verbet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/flokse_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/flokse_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -9114,18 +9213,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Økonomisk forpliktelse eller, i litterær bruk, en tjeneste som gjør mottakeren skyldig takk. Kildens oppslagsform er forbindtlighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forbindtlighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Oppslagsformen forbindtlighet er avledet av forbindtlig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/forbindtlighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -9615,18 +9736,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forskrudd eller skadet i sin utvikling; også om noe som er ødelagt gjennom dårlig behandling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forkvakle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Fra verbet forkvakle, lånt fra tysk verquackeln, dannet til quackeln (sludre).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/forkvakle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -11232,18 +11373,42 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Livlig, glødende eller temperamentsfull; skrivemåten fyrrig forekommer i NAOBs sitatmateriale under fyrig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fyrig",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Normalformen fyrig er lånt fra middelnedertysk vūrich, avledet av vūr (ild).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fyrig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -11255,18 +11420,43 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Muntlig, gjerne spøkefull eller nedsettende betegnelse på en mann. Ordboken har skrivemåten fysak.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fysak",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig",
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Usikkert opphav; muligens fy og et ledd fra tysk Sack (sekk).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fysak",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -11899,20 +12089,38 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Behandling av dyrehud med blant annet garvestoffer, slik at den blir bestandig og kan brukes til lær eller skinnvarer.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/garving",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Store norske leksikon oppgir middelnedertysk opphav.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/garving",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -12099,18 +12307,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Hyggelig, grei eller villig til å være med på noe; også brukt om noe morsomt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gem",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk game brukt som adjektiv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gem",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -12404,18 +12634,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vide plagg med mange folder; i overført bruk en ytre drakt eller fremtoning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gevant",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Gewand, knyttet til wenden (vende).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gevant",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -12427,18 +12679,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ikke bry seg om noe eller noen i det hele tatt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/god",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Utviklet fra en avskjedshilsen, å gi noen en god dag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/god",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -13140,18 +13412,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Flott, staselig eller svært bra. Her brukes adjektivet, ikke det likt stavede folketroordet.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/grom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med grim og av samme opphav som grum.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/grom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -13418,10 +13710,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om lyd eller uttale som er knyttet til strupen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/guttur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -13431,9 +13731,17 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nylatin gutturalis, til latin guttur (strupe eller svelg).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/guttur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -13518,16 +13826,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om en stemme som blir svært lys eller går over i falsett. Bokmålsordboka dokumenterer den nærliggende formen gå opp i fistel.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/14987",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "musikk_og_dans"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13541,16 +13861,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om planter: avslutte blomstringen og danne frø. Overført: miste evnen til fornyelse; eldre spøkefull bruk om å bli gammel uten å gifte seg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fr%C3%B8_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13729,16 +14061,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mislykkes eller få et uheldig forløp.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/52678",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13810,16 +14156,30 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være urolig for at noe uheldig kommer til å skje.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/107489",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13856,16 +14216,30 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ønske å fortelle eller formidle noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hjerte_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -13879,16 +14253,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ha et svar klart til å gi med én gang.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/h%C3%A5nd",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14022,18 +14408,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Stahet eller motvilje mot å gi etter. Kildens oppslagsform er halsstarrighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/halsstarrighet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Normalformen halsstarrighet er dannet av halsstarrig med endelsen -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/halsstarrighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -14292,16 +14700,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Det å gjøre narr av noen eller noe, ofte i en spottende tone.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/harselere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14607,16 +15027,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Arbeide med stor innsats over tid.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/stropper",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14700,18 +15132,30 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I biologien et individ med både hannlig og hunnlig reproduktiv funksjon, samtidig eller i ulike livsfaser. Historisk brukt om mennesker; unngås som moderne personbetegnelse.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/hermafrodittisme_-_biologi",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14827,18 +15271,36 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Originalform bevart; ordbokformen herreekvipering betegner ferdigsydde herreklær og tilbehør, eller forretningen som selger dem.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/herreekvipering",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Proff – Gran Herrekvipering AS",
+          "url": "https://www.proff.no/selskap/gran-herrekvipering-as/gran/detaljhandel/IF3076M10MN-1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "historie_og_samfunn"
+          "historie_og_samfunn",
+          "klaer"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14852,18 +15314,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Andpusten eller oppjaget; kan også beskrive et stressende tempo. Kilden bruker formen heseblesende.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/heseblesende",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Fra dansk hæseblæsende; sammensetningen er trolig knyttet til pusting og blåsing, med mulig tysk påvirkning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/heseblesende",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15000,18 +15484,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forblindet eller villedet, slik at en ikke ser en sak klart. Partisipp av hilde.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hilde",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Partisipp av hilde, en dansk form som svarer til helde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/hilde",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15171,18 +15675,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Svært ivrig eller pågående, ofte mer enn situasjonen tilsier.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gr%C3%B8ter",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB nevner at uttrykket først var særlig kjent som norsk tittel på en filmkomedie fra 1970, og viser til svensk het på gröten. Dette fastslår ikke uttrykkets opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/gr%C3%B8ter",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15546,18 +16072,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Stor fart eller sterk hast; særlig kjent fra vendingen i hui og hast.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hui_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens fra middelnedertysk huie eller tysk hui, som substantivert utrop.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/hui_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15893,20 +16439,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse på en helt alminnelig person eller hvem som helst. Ordbokformen er hvermannsen; den opprinnelige skrivemåten i registeret er også belagt i et eldre sitat.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hvermannsen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av hvermann med Hermansen som mønster.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/hvermannsen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15918,16 +16482,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Del av uttrykket vise eller fortelle noen hvor David kjøpte ølet: sette noen kraftig på plass. Uttrykkets opphav er usikkert.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8l_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16233,16 +16809,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bokstavelig rett i ansiktet; overført om noe som møter en direkte, ofte brått eller brutalt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fleis",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16294,16 +16882,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I komplett uniform eller med alt utstyret på plass.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mundur",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16317,16 +16919,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Stå i full brann; overført være svært begeistret eller oppglødd.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/nob/bm/113635",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16386,18 +17002,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uten at det finnes noen nødvendig eller presserende grunn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/utrengsm%C3%A5l",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Lånt fra svensk (ut) i oträngt mål, om noe som skjer uten tvingende grunn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/utrengsm%C3%A5l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -16487,16 +17123,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ikke våge å forsvare egne standpunkter når de møter motstand. Negert form av ordbokens ha sine meningers mot.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/meningen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -16728,16 +17376,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Føle seg ubekvem eller ha det vanskelig følelsesmessig.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nno/bm/ILLE",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -17168,18 +17828,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bøyd form av innforlive: helt opptatt av eller fortrolig med noe; også om noe som er blitt en integrert del av ens liv.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/26433",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbet innforlive kommer fra tysk.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka",
+            "url": "https://ordbokene.no/nob/bm/26433",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -17745,18 +18425,53 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Substantiv: bakverk, dialektalt ovnsbakt brød, eller en flat eller sammenpresset masse. Verb: kake seg, feste seg eller hope seg opp i lag.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kake_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kake_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv",
+          "verb"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Substantivet knyttes til norrønt *kaka, belagt i sammensetninger; verbet er dannet av substantivet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kake_3",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kake_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -17967,20 +18682,42 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ha større ferdigheter eller kunnskaper enn man først skulle tro. Kildens infinitivsform er kunne mer enn sitt fadervår.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/faderv%C3%A5r",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB forklarer eldre bruk om blant annet prester som også kjente til svartebokens trolldom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/faderv%C3%A5r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -19084,16 +19821,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fri fra et hinder, uten å støte borti det; i overført bruk slippe unna eller bli kvitt noe. Brukes blant annet med gå, styre eller være.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/klar",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -19290,16 +20039,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig skjellsord for en som mangler mot; også et hardt knestøt. Foreldet anatomisk betydning: kvinnens kjønnsorgan.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kneh%C3%B8ne",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -20506,18 +21267,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Avgjørende vendepunkt ved sykdom; også eldre betegnelse for en krise.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/krisis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "medisin"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk krisis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/krisis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -20648,20 +21429,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sørafrikansk gullmynt, først utgitt i 1967, opprinnelig for å gjøre landets gull tilgjengelig for investorer.",
+      "sources": [
+        {
+          "title": "Gullbanken",
+          "url": "https://www.gullbanken.no/kjope-gullmynter/krugerrand/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "juss_og_økonomi"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Navnet kombinerer etternavnet til Paul Kruger og valutaenheten rand.",
+        "etymology_sources": [
+          {
+            "title": "Gullbanken",
+            "url": "https://www.gullbanken.no/kjope-gullmynter/krugerrand/",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -20998,18 +21797,52 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "To ulike adjektiver: muntlig om noe lubbent og kraftig; også om noe ubehagelig, dårlig eller en usympatisk handling.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kulten_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/kulten_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første adjektiv er dannet av kult med endelsen -en. Det andre kommer fra dialektord med betydning delvis råtten eller muggen; videre opphav usikkert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kulten_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/kulten_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21099,18 +21932,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vanlig, gangbar eller lett å håndtere; om penger også gjeldende som betalingsmiddel.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/32833",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk og italiensk fra latin currere, å løpe.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/32833",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21543,18 +22396,40 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "La utviklingen gå av seg selv og legge plikter og bekymringer til side.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/humle_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB oppgir at uttrykkets opprinnelse er ukjent.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/humle_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21601,16 +22476,32 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Rydde opp og sette fart i arbeidet på en effektiv måte. NAOB har formen gjøre vei i vellinga.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vei",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -21659,18 +22550,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kjærlig eller barnespråklig ord for hånd, også brukt spøkefullt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lanke_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "barnespråk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra nedertysk lank, muligens via dansk barnespråk for fot.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/lanke_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21717,18 +22630,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kledd eller oppført på en måte som minner om en laps; partisipp av det sjeldne verbet lapse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lapsing",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "sjelden"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Grunnverbet lapse er dannet av substantivet laps.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/lapsing",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21998,20 +22933,34 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gjøre en vanskelig situasjon enda tyngre for noen. Kilden har også formen sten.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/byrde",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00516"
       ],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -22146,10 +23095,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om noe som er enkelt å få til og krever liten anstrengelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -22160,8 +23117,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Bildet viser til hvor enkelt det er å tre en strømpe på foten.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fot",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -22296,18 +23261,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Grov, usømmelig eller seksuelt slibrig; også skrevet liderlig.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/35088",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk liederlich.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/35088",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -23671,18 +24656,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I folketroen et overnaturlig kvinnelig vesen som trykker på brystet til sovende mennesker. Brukes også billedlig om noe plagsomt; NAOB oppgir dessuten særbetydninger som mareritt og dialektalt en tung ryggsekk. Her avgrenset fra den astronomiske homonymen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mare_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mara.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mare_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -23742,10 +24747,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mat man setter særlig pris på, eller noe som passer ens interesser svært godt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mons_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -23756,8 +24769,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Uttrykkets grunnbilde er mat som faller i smak hos katten; Mons er et tradisjonelt kattenavn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mons_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -23835,18 +24856,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Nedsettende om en uselvstendig person som føyer seg etter andre uten egen vilje.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mehe",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. dansk mæhæ og svensk mähä; kan være dannet etter breking.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mehe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -24657,20 +25698,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En liten sukkerbrødlignende kake som bakes i en egen porsjonsform.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/muffins",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "mat"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Lånt fra engelsk.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/muffins",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -26335,18 +27394,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sint eller truende, særlig om et blikk eller ansiktsuttrykk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/olm_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt olmr, brukt om sinne og villskap.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/olm_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -26650,18 +27729,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lang og hengslete, særlig om ungdom; også om umoden eller ungdommelig opptreden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/oppl%C3%B8pen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av opp og perfektum partisipp av løpe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/oppl%C3%B8pen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -26829,20 +27928,38 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En lav, bred sofa, opprinnelig uten ryggstø; også navn på et kamgarnsstoff og en historisk betegnelse på en osman.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/bm/ottoman",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk fra navnet Othman, den arabiske formen av Osman.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/bm/ottoman",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -26854,10 +27971,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I store mengder eller uten tilbakeholdenhet, ofte med kritisk undertone.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sko_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -26866,10 +27991,20 @@
         "word_classes": [
           "uttrykk"
         ],
-        "register": [],
+        "register": [
+          "muntlig"
+        ],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "NAOB foreslår at uttrykket opprinnelig kan ha vist til drikking av et skoformet beger; opphavet er ikke sikkert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sko_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -27585,16 +28720,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Erte eller håne noen, eventuelt gjennom en spottende gest.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/nese_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28509,18 +29658,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fast uttrykk for et bråkete og uoversiktlig møte preget av uenighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/polsk_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB knytter uttrykket til den historiske polske riksdagens krav om enstemmige vedtak i perioden 1572–1795.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/polsk_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -28532,16 +29701,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Stor seremoniell stas og overdådig utsmykning.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/POMP",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -28986,18 +30167,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Fysisk avstraffelse ved å slå noen.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/nob/bm/pryl",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Prügel, som betegner en stokk eller kjepp.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/nob/bm/pryl",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -29053,16 +30254,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Et kort avbrekk i arbeid eller annen aktivitet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pust_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29358,18 +30573,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Det å pakke noe på; i overført bruk en streng irettesettelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/p%C3%A5pakning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "For betydningen irettesettelse sammenligner NAOB med svensk dialekt påpackning, av packa på (gi juling).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/p%C3%A5pakning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -29381,18 +30616,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig, overført betegnelse på å være påvirket av alkohol.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/p%C3%A5seilet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Perfektum partisipp av påseile.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/p%C3%A5seilet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -29560,16 +30817,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Helt uten penger; fullstendig blakk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/raka",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -29752,18 +31023,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Det å holde seg ute og feste, ofte med alkohol og til langt på natt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/rangel_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet til verbet rangle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/rangel_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -30214,16 +31505,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bokstavelig skade i et lakkert underlag; overført en mindre svekkelse av omdømme etter en feil eller uheldig opptreden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ripen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -30688,16 +31991,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Havne i et hissig sammenstøt eller en krangel, fysisk eller verbalt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ryke",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -30754,10 +32071,18 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Avhjelpe en mangel eller rette opp et problem.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/7143",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -30767,7 +32092,7 @@
           "uttrykk"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31328,10 +32653,25 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Formvariant av sjanghaie: skaffe sjøfolk til et skip ved bedrag eller tvang; senere også overrumple noen til å ta på seg et arbeid eller verv.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nno/bm/51843",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Slangordboka",
+          "url": "https://www.slangordboka.no/hva-betyr-shanghaie/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -31341,9 +32681,17 @@
           "verb"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Oppkalt etter den kinesiske havnebyen Shanghai.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka",
+            "url": "https://ordbokene.no/nno/bm/51843",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -31355,16 +32703,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Japansk massasjeteknikk med trykk på bestemte punkter på kroppen. Brukes i alternativ behandling; kilden oppgir at effekten ikke er naturvitenskapelig dokumentert.",
+      "sources": [
+        {
+          "title": "Store medisinske leksikon",
+          "url": "https://sml.snl.no/shiatsu",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "medisin"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31759,18 +33119,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Etappe, gjerne den avsluttende, hvor en deltaker får positiv oppmerksomhet fra publikum. Brukes også overført om en forventet lett avslutning.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sjarm%C3%B8retappe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er sjarmør.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/sjarm%C3%B8retappe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -32512,16 +33892,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gradvis, ved å gjennomføre én del av en prosess om gangen.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nno/bm/105055",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -32535,20 +33927,40 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Legge merke til noe med tanke på å huske det senere.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/skrive",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Etter tysk sich etwas hinter die Ohren schreiben.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/skrive",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -32560,18 +33972,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ha sitt opphav i en tidligere hendelse, person eller omstendighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/skrive",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Etter tysk sich (her) schreiben; tidligere også brukt om personer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/skrive",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -32661,10 +34093,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bruke uforholdsmessig kraftige virkemidler mot et lite problem.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/nno/bm/103216",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00054"
       ],
@@ -32675,7 +34115,9 @@
         "word_classes": [
           "uttrykk"
         ],
-        "register": [],
+        "register": [
+          "muntlig"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
@@ -32791,18 +34233,52 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Småmynt, pengesum eller en liten væskerest. Et annet, dialektalt substantiv betegner en lang og slengete person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/slant_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/slant_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Pengebetydningen er fra svensk slant; væskebetydningen kan være påvirket av slatt. Personbetydningen er knyttet til verbet slante.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/slant_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/slant_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -32858,18 +34334,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Slurvete utført arbeid, eller upålitelig og løst snakk om andre.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/slarv_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet til verbet slarve.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/slarv_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -33110,16 +34606,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gir inntrykk av god kvalitet eller et lovende resultat. Kildens infinitivsform er smake av fugl.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fugl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33559,16 +35067,28 @@
         "talemater_1",
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Brått legge om fremgangsmåten og gjøre ting annerledes enn før.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/flis_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33582,10 +35102,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litt fornærmet eller sur etter en skuffelse. Dette er adjektivbetydningen.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+          "url": "https://ordbokene.no/nno/bm/snurt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -33595,9 +35123,17 @@
           "adjektiv"
         ],
         "register": [],
-        "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med snerpe og snurpe.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka – Språkrådet og Universitetet i Bergen",
+            "url": "https://ordbokene.no/nno/bm/snurt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -33695,16 +35231,30 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Meget sterkt beruset av alkohol.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/snydens",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33718,18 +35268,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig betegnelse på en nese; kan også brukes om en person med lang, spiss nese.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/snyteskaft",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av snyte og skaft.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/snyteskaft",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -33968,18 +35540,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig, særlig i vendingene selge eller gå som hakka møkk: være lett å selge og bli omsatt i stort omfang.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/m%C3%B8kk_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Usikkert opphav. NAOB nevner både opphakking av importert guano og eldre maskinell behandling av naturgjødsel som mulige forklaringer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/m%C3%B8kk_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -34131,18 +35723,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Brukt i vendingen ta på seg spanderbuksene: være rausere med penger enn til vanlig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/spanderbukser",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Spendierhosen; sammensatt med spandere og bukser.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/spanderbukser",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -35398,10 +37012,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være i en utsatt posisjon der andre lett kan rette angrep eller kritikk mot en. NAOB bruker skrivemåten hugg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/hugg",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -35412,8 +37034,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Bygger ifølge NAOB på norrønt standa vel til hǫggsins.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/hugg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -35461,12 +37091,20 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "normalisering_må_kontrolleres"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vise at noe holder mål under krevende forhold.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pr%C3%B8ve_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -35475,7 +37113,9 @@
         "word_classes": [
           "uttrykk"
         ],
-        "register": [],
+        "register": [
+          "muntlig"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
@@ -35888,18 +37528,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Nedsettende betegnelse på et organ som anses som virkningsløst eller unyttig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/supper%C3%A5d",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter den fiktive organisasjonen Norsk Supperåd i en TV-sketsj fra 1969 av Harald Heide-Steen jr. og Rolv Wesenlund.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/supper%C3%A5d",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -36413,18 +38075,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "En som fremstiller såpe eller historisk eier et såpekokeri; muntlig nedsettende også om en sløv og udugelig person.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/s%C3%A5pekoker",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med koker som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/s%C3%A5pekoker",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -36436,16 +38118,30 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skaffe seg overtaket på noen gjennom rask eller smart taktikk.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/innersving",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -36554,16 +38250,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Minske seilflaten på en seilbåt; billedlig å dempe ambisjonene eller opptre mer forsiktig.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/48434",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -37355,16 +39063,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Svært hyppig eller om og om igjen.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nno/bm/titt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -37832,16 +39552,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om noe svært vanlig eller middelmådig, som ikke utmerker seg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/dusin",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -37942,16 +39674,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om noen man mener er i stand til å gjøre noe bestemt, særlig noe kritikkverdig eller tvilsomt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/troendes",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -38088,18 +39832,40 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "normalisering_må_kontrolleres"
+      ],
+      "meaning": "Dokumentert som bøyd form av adjektivet trøsken: om trevirke som er morkent og smuldrer på grunn av råte eller insektangrep.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tr%C3%B8sken",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Grunnformen trøsken er ifølge NAOB trolig avledet av trøske med endelsen -en.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tr%C3%B8sken",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -38393,18 +40159,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Tåpelig eller forvirret; kan også betegne sterk begeistring eller forelskelse.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tussete",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av tuss med endelsen -ete; jamfør dansk tosset.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/tussete",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -38591,18 +40377,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Voksen eller selvstendig; ofte brukt i nektende form om en som ennå ikke er moden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/t%C3%B8rr",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Etter et tilsvarende tysk uttrykk, opprinnelig med bilde fra et nyfødt barn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/t%C3%B8rr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -38614,20 +40422,44 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Eldre eller dialektal betegnelse på en jente. I en annen, nedsettende betydning en seksuelt stigmatiserende betegnelse på en kvinne.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/t%C3%B8s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "foreldet",
+          "dialektalt",
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra den danske formen tøs, tilsvarende norsk taus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/t%C3%B8s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -38761,16 +40593,28 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Noe som ikke kan aksepteres, særlig i juridiske sammenhenger.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/uantagelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -39564,20 +41408,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Om kropp eller bevegelser: hengslete og lite smidig; sjeldnere om noe som ikke kan lenkes sammen, eller om ubestemt og tafatt opptreden.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/ulenkelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av lenke med prefikset u- og suffikset -lig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ulenkelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -40903,10 +42765,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Noe som ikke passer i noen av de aktuelle kategoriene, ofte med en kritisk vurdering av resultatet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fisk_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -41087,18 +42957,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Litterært ord for ubehagelighet, motgang eller noe som gjør tilværelsen vanskelig.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/viderverdighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Widerwärtigkeit; jamfør viderverdig og endelsen -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/viderverdighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -41729,18 +43621,30 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Lene kroppen fremover; overført vise initiativ og handlekraft.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/framoverlent",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [
         "kl-00305"
       ],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -41754,16 +43658,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Være så sterkt styrt av egne følelser at de tar overhånd. Her har vold den eldre betydningen makt eller rådighet.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/vold",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -41821,16 +43737,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Befinne seg i en usikker situasjon eller bygge på et svakt grunnlag.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/engster",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42258,16 +44186,30 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Eldre betegnelse på et lite skjelignende redskap til å fjerne ørevoks.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8reskje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "historisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42359,18 +44301,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig uttrykk for et svært stort, ubestemt antall. Ordklassen er determinativ (kvantor), tradisjonelt tallord; registerets ordklassetaksonomi har foreløpig ingen slik kategori.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8rten",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
         "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Opphavet er usikkert. NAOB sammenligner med svensk aderton (atten) i muntlig uttale, uten å slå fast en avledning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/%C3%B8rten",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -42382,16 +44344,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bli stadig mer opphisset, sint eller følelsesmessig oppjaget.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%B8se_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42428,16 +44402,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Falle brått og ukontrollert. I uttrykket falle pladask for noen betyr det å bli umiddelbart og sterkt betatt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pladask",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42630,16 +44616,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Å godta at andre behandler en respektløst eller urettferdig. Ordboka fører først og fremst den negerte formen ikke la seg pille på nesen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pelle",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42698,16 +44696,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gjøre en særlig innsats for å oppnå noe.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/sele_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42850,16 +44860,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gripe inn i en situasjon og gjøre noe med den.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/aff%C3%A6re",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42873,16 +44895,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Skaffe inntekt til det man trenger for å leve.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tjene",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42896,18 +44930,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Om klær: så trange at de sitter svært tett inntil kroppen.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/%C3%A5letrang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "klaer"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til åle som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/%C3%A5letrang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     }
   ],
@@ -50929,6 +52983,866 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Musikalsk gjentakelse.",
           "example": "Dirigenten ba koret følge da capo-anvisningen.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sinnelag_dommekraft_v41",
+      "title": "Sinnelag og dømmekraft",
+      "summary": "Ord som beskriver forskjellige holdninger og mentale tilstander, ikke synonymer.",
+      "anchor_id": "sp-00248",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00248",
+          "relation_to_anchor": "anker",
+          "nuance": "Forstyrret utvikling.",
+          "example": "Romanen skildrer et forkvaklet forhold til makt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00310",
+          "relation_to_anchor": "kontrast",
+          "nuance": "Positiv og medgjørlig.",
+          "example": "Hun var gem og hjalp oss med flyttingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01002",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Forvirring eller begeistring.",
+          "example": "Han ble helt tussete etter den nye hobbyen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00682",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Synlig sinne.",
+          "example": "Hun sendte ham et olmt blikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00389",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Svekket dømmekraft.",
+          "example": "Han var hildet av egne interesser.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "fremtoning_v41",
+      "title": "Språklige beskrivelser av fremtoning",
+      "summary": "Ord for drakt, kropp, lyd, tone og tempo i beskrivende språk.",
+      "anchor_id": "sp-00318",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00318",
+          "relation_to_anchor": "anker",
+          "nuance": "Synlig drakt.",
+          "example": "Skuespillerne bar fargerike gevanter.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00343",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lydkarakter.",
+          "example": "Han svarte med en dyp, guttural lyd.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00564",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kroppsdel i fortrolig språk.",
+          "example": "Barnet la lanken sin i bestefars hånd.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00369",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Spottende fremstilling.",
+          "example": "Innlegget inneholdt mye harselering med forslaget.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00385",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Oppjaget fremtoning.",
+          "example": "De kom hesblesende inn etter å ha løpt til møtet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "personbeskrivelser_v41",
+      "title": "Personer, inntrykk og reaksjoner",
+      "summary": "Beskrivende ord med ulike nyanser; ikke synonymer.",
+      "anchor_id": "sp-00220",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00220",
+          "relation_to_anchor": "anker",
+          "nuance": "Sterkt fanget oppmerksomhet.",
+          "example": "Elevene satt fjetret under fortellingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00335",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Positiv vurdering.",
+          "example": "Det var en grom sykkel du hadde fått.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00875",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Mild fornærmelse.",
+          "example": "Hun ble snurt da hun ikke fikk være med.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00290",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Karakteriserende personbetegnelse.",
+          "example": "For en underlig fysakk, sa han og lo.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00565",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Utpreget påkledning eller opptreden.",
+          "example": "Han møtte lapset kledd til selskapet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "oppforsel_og_hast_v41",
+      "title": "Oppførsel, handling og hast",
+      "summary": "Ulike beskrivelser av handlinger og væremåter, ikke synonymer.",
+      "anchor_id": "sp-00856",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00856",
+          "relation_to_anchor": "anker",
+          "nuance": "Manglende nøyaktighet eller pålitelighet.",
+          "example": "Redaktøren ville ikke godta slarv i korrekturen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00771",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Festing over lengre tid.",
+          "example": "Etter en helg på rangel trengte han hvile.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00750",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Historisk kroppslig avstraffelse.",
+          "example": "Fortellingen beskriver hvordan elever før kunne få pryl.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00406",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skynding.",
+          "example": "De pakket kofferten i hui og hast.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00579",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Nedsettende vurdering av språk eller oppførsel.",
+          "example": "Fortelleren brukte en lidderlig vits for å provosere.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "hverdags_og_fagord_v41",
+      "title": "Hverdagsord og fagbegreper",
+      "summary": "Tematisk samling av ord fra handel, hjem og fag; ikke synonymer.",
+      "anchor_id": "sp-00549",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00549",
+          "relation_to_anchor": "anker",
+          "nuance": "Alminnelig eller gangbar.",
+          "example": "Det var en kurant løsning for begge parter.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01149",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Møbelbetegnelse og historisk flertydighet.",
+          "example": "I salongen sto en ottoman trukket i fløyel.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00637",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Porsjonsbakst.",
+          "example": "Hun bakte muffins til skoleavslutningen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00814",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Alternativ behandling, ikke dokumentert effekt.",
+          "example": "Artikkelen beskrev shiatsu som en alternativ massasjeteknikk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00380",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Biologisk reproduksjonsbegrep.",
+          "example": "En meitemark er et eksempel på en hermafroditt.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "kropp_og_karakter_v42",
+      "title": "Kropp, karakter og livsbesvær",
+      "summary": "Beskrivende eldre ord med forskjellige betydninger, ikke synonymer.",
+      "anchor_id": "sp-00691",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00691",
+          "relation_to_anchor": "anker",
+          "nuance": "Kroppsvekst eller ungdommelig opptreden.",
+          "example": "Den oppløpne gutten hadde vokst ut av jakken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01032",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Hengslete kroppsholdning.",
+          "example": "Han bøyde den ulenkelige kroppen gjennom den lave døren.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00879",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Spøkefull kroppsbeskrivelse.",
+          "example": "Figuren på tegningen fikk et langt snyteskaft.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00947",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Yrke og overført personbetegnelse.",
+          "example": "En såpekoker hadde verksted i den gamle industrigaten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01068",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Motgang og besvær.",
+          "example": "Hun fortalte om reisens mange viderverdigheter.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "penger_og_anseelse_v42",
+      "title": "Penger, forpliktelser og omdømme",
+      "summary": "Tematisk samling om økonomi og sosial opptreden, ikke synonymer.",
+      "anchor_id": "sp-00234",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00234",
+          "relation_to_anchor": "anker",
+          "nuance": "Forpliktelse eller takknemlighetsgjeld.",
+          "example": "Han ville ikke påta seg en økonomisk forbindlighet uten å lese avtalen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00889",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uvanlig gavmildhet.",
+          "example": "I anledning jubileet tok hun på seg spanderbuksene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00766",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Pengemangel.",
+          "example": "Etter flyttingen var han raka fant.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00739",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uordnet forsamling.",
+          "example": "Møtet utviklet seg til en polsk riksdag da alle snakket samtidig.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00782",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Omdømmetap.",
+          "example": "Feilberegningen ble en ripe i lakken for arrangøren.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "folelser_og_pauser_v42",
+      "title": "Følelser, uttrykk og avbrekk",
+      "summary": "Tematisk sammenligning av uttrykk om reaksjoner og situasjoner.",
+      "anchor_id": "sp-00355",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00355",
+          "relation_to_anchor": "anker",
+          "nuance": "Uro før en hendelse.",
+          "example": "Jeg hadde bange anelser før resultatet kom.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00357",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ønske om å ytre seg.",
+          "example": "Hun ba om ordet fordi hun hadde noe på hjertet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00428",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Sterk begeistring.",
+          "example": "Barna var i fyr og flamme over teaterbesøket.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00752",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Hvilepause.",
+          "example": "Etter flyttingen trengte vi en pust i bakken.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00427",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Full utrustning.",
+          "example": "Brannfolkene møtte i full mundur.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "motgang_og_taktikk_v42",
+      "title": "Motgang, belastning og taktikk",
+      "summary": "Uttrykk om utfordringer, virkemidler og utfall.",
+      "anchor_id": "sp-00352",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00352",
+          "relation_to_anchor": "anker",
+          "nuance": "Uheldig utfall.",
+          "example": "Planen gikk skeis da toget ble innstilt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00922",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Holdbarhet under belastning.",
+          "example": "Den nye konstruksjonen sto sin prøve i uværet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00572",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Økt belastning.",
+          "example": "En ny regning ville bare legge stein til byrden.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00850",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Manglende forholdsmessighet.",
+          "example": "Å avlyse hele arrangementet på grunn av den ene feilen er å skyte spurv med kanoner.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00948",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Taktisk overtak.",
+          "example": "Den lille bedriften tok innersvingen på konkurrenten.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "sosial_opptreden_v42",
+      "title": "Sosial opptreden og erfaring",
+      "summary": "Uttrykk om konflikt, overdrivelse, kunnskap og modenhet.",
+      "anchor_id": "sp-00715",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00715",
+          "relation_to_anchor": "anker",
+          "nuance": "Erting og hån.",
+          "example": "Guttene pekte nese av hverandre.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00796",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Konflikt.",
+          "example": "De røk i tottene på hverandre under diskusjonen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00696",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Overdrivelse.",
+          "example": "På møtet ble det delt ut løfter over en lav sko.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00475",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uventet dyktighet.",
+          "example": "Håndverkeren viste at hun kunne mer enn sitt fadervår.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01007",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Modenhet.",
+          "example": "Han var knapt tørr bak ørene da han tok på seg ansvaret.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "handling_og_tilbakeholdenhet_v43",
+      "title": "Handling og tilbakeholdenhet",
+      "summary": "Vendinger om å gripe inn, avstå eller spøke.",
+      "anchor_id": "sp-00144",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00144",
+          "relation_to_anchor": "anker",
+          "nuance": "Erting eller latterliggjøring.",
+          "example": "De drev gjøn med den høytidelige talen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00430",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Unødvendig handling.",
+          "example": "Hun ville ikke forstyrre naboene i utrengsmål.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01118",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Aktivt inngrep.",
+          "example": "Da lekkasjen ble oppdaget, måtte styret ta affære.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00560",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avslappet passivitet.",
+          "example": "I ferien ville de bare la humla suse.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "interesse_og_reaksjon_v43",
+      "title": "Interesse, kvalitet og reaksjon",
+      "summary": "Vendinger med ulike konkrete og overførte betydninger.",
+      "anchor_id": "sp-00613",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00613",
+          "relation_to_anchor": "anker",
+          "nuance": "Noe som treffer ens interesser.",
+          "example": "En gammel kartbok er mat for mons for en lokalhistoriker.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00863",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lovende kvalitet.",
+          "example": "Den første prøven smaker av fugl.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01106",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Brått fall; også overført om forelskelse.",
+          "example": "Hun falt pladask på det glatte gulvet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "laerbearbeiding_v43",
+      "title": "Lær og hudbearbeiding",
+      "summary": "Begreper knyttet til hud og lær.",
+      "anchor_id": "sp-01144",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01144",
+          "relation_to_anchor": "anker",
+          "nuance": "Bearbeiding av hud til lær.",
+          "example": "Museet viste hvordan garving gjorde rå hud til lær.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01143",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Garving eller virksomhet og lokaler for behandling av huder til lær.",
+          "example": "I utstillingen ble garveri omtalt i forbindelse med eldre håndverk.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "innsats_og_initiativ_v43",
+      "title": "Innsats og initiativ",
+      "summary": "Ulike uttrykk om arbeidsinnsats og pågåenhet.",
+      "anchor_id": "sp-00377",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00377",
+          "relation_to_anchor": "anker",
+          "nuance": "Vedvarende hardt arbeid.",
+          "example": "De måtte henge i stroppen hele uka for å bli ferdige.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01114",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ekstra anstrengelse.",
+          "example": "Elevene la seg i selen før forestillingen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00394",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Pågåenhet.",
+          "example": "Han var litt for hissig på grøten under forhandlingene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00562",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Handle effektivt.",
+          "example": "Den nye lederen laget vei i vellinga.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01085",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Initiativ.",
+          "example": "Gruppen ville være framoverlent i møte med nye ideer.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "stagnasjon_og_kritikk_v43",
+      "title": "Stagnasjon, usikkerhet og kritikk",
+      "summary": "Uttrykk og ord som beskriver forskjellige svakheter ved resultater og virksomhet.",
+      "anchor_id": "sp-00347",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00347",
+          "relation_to_anchor": "anker",
+          "nuance": "Stagnasjon.",
+          "example": "Prosjektet risikerte å gå i frø uten nye ideer.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01063",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Uavklart eller mislykket mellomform.",
+          "example": "Kompromisset ble verken fugl eller fisk.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01088",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Usikkerhet.",
+          "example": "Uten dokumentasjon var påstanden på gyngende grunn.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00987",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Manglende særpreg.",
+          "example": "Slike standardfortellinger går det tretten av på dusinet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00932",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kritikk av ineffektiv organisering.",
+          "example": "Kritikerne kalte komiteen et supperåd.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "beruselse_v43",
+      "title": "Beruselse",
+      "summary": "To muntlige uttrykk om alkoholpåvirkning.",
+      "anchor_id": "sp-00878",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00878",
+          "relation_to_anchor": "anker",
+          "nuance": "Sterk beruselse.",
+          "example": "I romanen kom han snydens full hjem.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00761",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Beruset.",
+          "example": "Romanfiguren var tydelig påseilet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "temperament_og_stahet_v43",
+      "title": "Temperament og stahet",
+      "summary": "Beskrivelser av personers engasjement og motstand.",
+      "anchor_id": "sp-00289",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00289",
+          "relation_to_anchor": "anker",
+          "nuance": "Glød og temperament.",
+          "example": "Han holdt en fyrrig tale.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00362",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Stahet.",
+          "example": "Halstarrigheten gjorde forhandlingene vanskelige.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "vurdering_og_vendepunkt_v43",
+      "title": "Vurdering og vendepunkt",
+      "summary": "Tematisk sammenstilling av ord for vurderinger og faser; ikke synonymer.",
+      "anchor_id": "sp-01012",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01012",
+          "relation_to_anchor": "anker",
+          "nuance": "Uakseptabelt.",
+          "example": "Vilkåret var uantagelig for motparten.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00534",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Kritisk vendepunkt.",
+          "example": "I den gamle legeboken omtales sykdommens krisis.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00825",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avslutning med positiv oppmerksomhet.",
+          "example": "Den siste etappen ble en sjarmøretappe gjennom sentrum.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "folketro_vesener_v44",
+      "title": "Vesener i folketroen",
+      "summary": "Folketroens ulike forestillinger om overnaturlige vesener; ikke synonymer.",
+      "anchor_id": "sp-00611",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00611",
+          "relation_to_anchor": "anker",
+          "nuance": "Vesen som plager den sovende.",
+          "example": "I folkeeventyret ble den sovende plaget av en mare.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01053",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ledsagende ånd eller forvarsel.",
+          "example": "Hun mente at hun hadde hørt et vardøgger før gjesten kom.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01049",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Skremmende eller farlig vesen.",
+          "example": "I fortellingen ventet et utyske i mørket.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "irettesettelse_v44",
+      "title": "Irettesettelse og kritikk",
+      "summary": "Ord for å uttrykke kritikk av oppførsel eller handlinger.",
+      "anchor_id": "sp-00760",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00760",
+          "relation_to_anchor": "anker",
+          "nuance": "Skarp kritikk.",
+          "example": "Redaktøren fikk en påpakning for de upresise formuleringene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00779",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ofte formell irettesettelse.",
+          "example": "Den ansatte fikk en reprimande etter regelbruddet.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00839",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Muntlig uttrykt misnøye.",
+          "example": "Barnet fikk skjenn for å ha knust vinduet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "personkarakteristikk_v45",
+      "title": "Mot og selvstendighet",
+      "summary": "Ulike negative karakteristikker, ikke synonymer.",
+      "anchor_id": "sp-00505",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00505",
+          "relation_to_anchor": "anker",
+          "nuance": "Manglende mot.",
+          "example": "Han nektet å la seg kalle en knehøne.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00616",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Manglende selvstendighet.",
+          "example": "Hun ville ikke være et mehe som sa ja til alt.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "tempo_v45",
+      "title": "Tempo og fremgangsmåte",
+      "summary": "Vendinger for ulike former for fremdrift og justering.",
+      "anchor_id": "sp-00845",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00845",
+          "relation_to_anchor": "anker",
+          "nuance": "Gradvis fremdrift.",
+          "example": "Vi gikk gjennom planen skritt for skritt.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00952",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Dempe tempo eller ambisjon.",
+          "example": "Da kostnadene steg, måtte de ta rev i seilene.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00798",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Utbedre en mangel.",
+          "example": "Den nye ordningen skulle råde bot på mangelen på plasser.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "omlegging_v46",
+      "title": "Omlegging og mestring",
+      "summary": "Ulike vendinger om å endre fremgangsmåte, unngå hindringer eller gjennomføre noe.",
+      "anchor_id": "sp-00874",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00874",
+          "relation_to_anchor": "anker",
+          "nuance": "Endre fremgangsmåte.",
+          "example": "Etter forsøket måtte vi snu på flisa.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00499",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Unngå hindringer.",
+          "example": "Båten styrte klar av skjæret.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00576",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Gjennomføre uten vansker.",
+          "example": "Da vi fikk riktig utstyr, gikk arbeidet lett som fot i hose.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "hukommelse_v46",
+      "title": "Hukommelse og beredskap",
+      "summary": "Vendinger om å huske noe og ha kunnskap parat.",
+      "anchor_id": "sp-00846",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00846",
+          "relation_to_anchor": "anker",
+          "nuance": "Merke seg noe for senere bruk.",
+          "example": "Dette rådet skal jeg skrive meg bak øret.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00358",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Ha svar klart.",
+          "example": "Hun hadde svar på rede hånd da læreren spurte.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
