@@ -30,8 +30,10 @@
 </div>
 <p class="bf-format" id="bf-format"></p>
 <p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
-<label class="bf-file">Importer prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
-<p id="bf-import-status" role="status" aria-live="polite">Ingen registerfil valgt.</p>
+<div class="bf-actions"><button type="button" id="bf-load">Hent prosjektregister</button></div>
+<p class="bf-muted">Fysen lastes automatisk fra et publisert, datert register. Manuell import er bare et alternativ. Registeret er ikke en sanntidskontroll av åpne bestillinger.</p>
+<label class="bf-file">Importer alternativt prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
+<p id="bf-import-status" role="status" aria-live="polite">Henter tilgjengelig prosjektregister …</p>
 <div class="bf-actions"><button type="submit">Lagre plan lokalt</button><button type="button" disabled title="Serveraktivering kreves">Start produksjon</button><button type="button" disabled title="Ingen aktiv produksjon">Stopp</button></div>
 <p id="bf-message" role="status" aria-live="polite"></p>
 </form>
@@ -42,10 +44,18 @@
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
 <div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
+<div><span>Motiver i planlagt pakke</span><strong id="bf-package">—</strong></div>
 <div><span>Bestillinger sendt</span><strong>0</strong></div>
 </div>
 <p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>
 <div class="bf-queue" id="bf-queue"><p>Importer et register for å se faktiske motiver. Ingen oppdiktet fremdrift.</p></div>
+</section>
+<section class="aha-panel bf-panel bf-archive" aria-labelledby="bf-hosted-title">
+<h2 id="bf-hosted-title">Selvstendig serverprøve</h2>
+<p>GitHub Actions kjører prøvekøen selv om denne siden lukkes. Ingen bilder bestilles. Ordinære Actions-minutter kan påløpe.</p>
+<div class="bf-actions"><a class="bf-back" id="bf-hosted-open" href="https://github.com/EchoNetAHA/AHA-EchoNet/actions/workflows/aha-bildefabrikken-rehearsal.yml" target="_blank" rel="noopener noreferrer">Åpne prøvejobben på GitHub</a></div>
+<p class="bf-muted">På GitHub: velg Run workflow, grenen main og deretter Run workflow. Du må være innlogget med nødvendig tilgang. Samme side viser køstatus, logger, avbrudd og ferdig kontrollrapport under Artifacts.</p>
+<p class="bf-muted">Dette er en simulering med 20 oppgaver og en separat stopptest, ikke den lokale bildeplanen ovenfor. Den åpner GitHub, men starter ikke en jobb automatisk.</p>
 </section>
 <section class="aha-panel bf-panel bf-archive" id="bf-sim-panel" hidden aria-labelledby="bf-sim-title">
 <h2 id="bf-sim-title">Kostnadsfri serverprøve</h2>

@@ -1,0 +1,4671 @@
+{
+  "project": "fysen",
+  "revision": "ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb",
+  "counts": {
+    "total": 301,
+    "master": 44,
+    "thumbnail": 4,
+    "missing": 253,
+    "broken": 0
+  },
+  "rows": [
+    {
+      "project": "fysen",
+      "id": "ramen",
+      "name": "Ramen",
+      "status": "master",
+      "imageId": "ramen",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sushi",
+      "name": "Sushi",
+      "status": "master",
+      "imageId": "sushi",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gyoza",
+      "name": "Gyoza",
+      "status": "master",
+      "imageId": "gyoza",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "katsu",
+      "name": "Katsu",
+      "status": "master",
+      "imageId": "katsu",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bao",
+      "name": "Bao",
+      "status": "master",
+      "imageId": "bao",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mapo-tofu",
+      "name": "Mapo tofu",
+      "status": "master",
+      "imageId": "mapo-tofu",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pad-thai",
+      "name": "Pad thai",
+      "status": "master",
+      "imageId": "pad-thai-reker",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tom-yum",
+      "name": "Tom yum",
+      "status": "master",
+      "imageId": "tom-yum",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pho",
+      "name": "Phở",
+      "status": "master",
+      "imageId": "pho",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-mi",
+      "name": "Bánh mì",
+      "status": "master",
+      "imageId": "banh-mi",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "butter-chicken",
+      "name": "Butter chicken",
+      "status": "master",
+      "imageId": "butter-chicken",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tandoori",
+      "name": "Tandoori",
+      "status": "master",
+      "imageId": "tandoori",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chana-masala",
+      "name": "Chana masala",
+      "status": "master",
+      "imageId": "chana-masala",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "dal-makhani",
+      "name": "Dal makhani",
+      "status": "master",
+      "imageId": "dal-makhani",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "dosa",
+      "name": "Dosa",
+      "status": "master",
+      "imageId": "dosa",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "biryani",
+      "name": "Biryani",
+      "status": "master",
+      "imageId": "biryani",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "carbonara",
+      "name": "Carbonara",
+      "status": "master",
+      "imageId": "pasta-carbonara",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "cacio-e-pepe",
+      "name": "Cacio e pepe",
+      "status": "master",
+      "imageId": "cacio-e-pepe",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pizza-margherita",
+      "name": "Pizza margherita",
+      "status": "master",
+      "imageId": "pizza-margherita",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "arancini",
+      "name": "Arancini",
+      "status": "master",
+      "imageId": "arancini",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pasta-alla-norma",
+      "name": "Pasta alla Norma",
+      "status": "master",
+      "imageId": "pasta-alla-norma",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "falafel",
+      "name": "Falafel",
+      "status": "master",
+      "imageId": "falafel",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "hummus",
+      "name": "Hummus",
+      "status": "master",
+      "imageId": "hummus",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "shawarma",
+      "name": "Shawarma",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "shawarma",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "manakish",
+      "name": "Manakish",
+      "status": "master",
+      "imageId": "manakish",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "koshari",
+      "name": "Koshari",
+      "status": "master",
+      "imageId": "koshari",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pide",
+      "name": "Pide",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "pide",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tacos-al-pastor",
+      "name": "Tacos al pastor",
+      "status": "master",
+      "imageId": "tacos-al-pastor",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "birria",
+      "name": "Birria",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "birria",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "cochinita-pibil",
+      "name": "Cochinita pibil",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "cochinita-pibil",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pozole",
+      "name": "Pozole",
+      "status": "thumbnail",
+      "imageId": "pozole",
+      "action": "recover",
+      "candidateHold": {
+        "id": "pozole",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "fish-taco",
+      "name": "Fish taco",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "fish-taco",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "smashburger",
+      "name": "Smashburger",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "smashburger",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sambar",
+      "name": "Sambar",
+      "status": "master",
+      "imageId": "sambar",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "idli",
+      "name": "Idli",
+      "status": "master",
+      "imageId": "idli",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "vada",
+      "name": "Vada",
+      "status": "master",
+      "imageId": "vada",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "naan",
+      "name": "Naan",
+      "status": "master",
+      "imageId": "naan",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "yakitori",
+      "name": "Yakitori",
+      "status": "master",
+      "imageId": "yakitori",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "green-curry",
+      "name": "Grønn curry",
+      "status": "master",
+      "imageId": "green-curry",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "udon",
+      "name": "Udon",
+      "status": "master",
+      "imageId": "udon",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "dumplings",
+      "name": "Dumplings",
+      "status": "master",
+      "imageId": "dumplings",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pad-kra-pao",
+      "name": "Pad kra pao",
+      "status": "master",
+      "imageId": "pad-kra-pao",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-cha",
+      "name": "Bún chả",
+      "status": "master",
+      "imageId": "bun-cha",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "vietnamese-spring-rolls",
+      "name": "Vietnamesiske vårruller",
+      "status": "master",
+      "imageId": "vietnamese-spring-rolls",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pizza-marinara",
+      "name": "Pizza marinara",
+      "status": "master",
+      "imageId": "pizza-marinara",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "peking-duck",
+      "name": "Pekingand",
+      "status": "master",
+      "imageId": "peking-duck",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "dan-dan-noodles",
+      "name": "Dan dan-nudler",
+      "status": "master",
+      "imageId": "dan-dan-noodles",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "amatriciana",
+      "name": "Amatriciana",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "amatriciana",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "saltimbocca",
+      "name": "Saltimbocca",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "saltimbocca",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "cannoli",
+      "name": "Cannoli",
+      "status": "master",
+      "imageId": "cannoli",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "quesadilla",
+      "name": "Quesadilla",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "quesadilla",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bibimbap",
+      "name": "Bibimbap",
+      "status": "master",
+      "imageId": "bibimbap",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bulgogi",
+      "name": "Bulgogi",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bulgogi",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "japchae",
+      "name": "Japchae",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "japchae",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kimchi-jjigae",
+      "name": "Kimchi jjigae",
+      "status": "thumbnail",
+      "imageId": "kimchi-jjigae",
+      "action": "recover",
+      "candidateHold": {
+        "id": "kimchi-jjigae",
+        "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+        "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tteokbokki",
+      "name": "Tteokbokki",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "tteokbokki",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk tteokbokki i svart skål.png (1 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "samgyeopsal",
+      "name": "Samgyeopsal",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "samgyeopsal",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk samgyeopsal på svart tallerken.png (1 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-xeo",
+      "name": "Bánh xèo",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-xeo",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Sprø bánh xèo med reker.png (3 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-bo-hue",
+      "name": "Bún bò Huế",
+      "status": "thumbnail",
+      "imageId": "bun-bo-hue",
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-bo-hue",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 b94c26ca3c48adb9323e1e091a9548d934dd7c458b72dca65f205a48f0501bb7",
+        "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "cao-lau",
+      "name": "Cao lầu",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "cao-lau",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cao lầu med svinekjøtt og sprø topping.png (4 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "com-tam",
+      "name": "Cơm tấm",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "com-tam",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cơm tấm med svinekotelett og speilegg.png (2 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-rieu",
+      "name": "Bún riêu",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-rieu",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bún riêu med krabbe, tomat og tofu.png (1 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-cuon",
+      "name": "Bánh cuốn",
+      "status": "thumbnail",
+      "imageId": "banh-cuon",
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-cuon",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9e6c94d1c6afbff4288620df835d6f87c31ccbbd1608487b9f10be9c48547a2c",
+        "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "massaman-curry",
+      "name": "Massaman curry",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "panang-curry",
+      "name": "Panang curry",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "som-tam",
+      "name": "Som tam",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tom-kha-gai",
+      "name": "Tom kha gai",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pad-see-ew",
+      "name": "Pad see ew",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "khao-pad",
+      "name": "Khao pad",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-tikka-masala-pakistan",
+      "name": "Kylling tikka masala",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "palak-paneer",
+      "name": "Palak paneer",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "rogan-josh",
+      "name": "Rogan josh",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "vindaloo",
+      "name": "Vindaloo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "malai-kofta",
+      "name": "Malai kofta",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "aloo-gobi",
+      "name": "Aloo gobi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lasagne-alla-bolognese",
+      "name": "Lasagne alla bolognese",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "risotto-alla-milanese",
+      "name": "Risotto alla milanese",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ossobuco",
+      "name": "Ossobuco",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gnocchi-al-pesto",
+      "name": "Gnocchi al pesto",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tiramisu",
+      "name": "Tiramisu",
+      "status": "master",
+      "imageId": "tiramisu",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "focaccia",
+      "name": "Focaccia",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tempura",
+      "name": "Tempura",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "okonomiyaki",
+      "name": "Okonomiyaki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "takoyaki",
+      "name": "Takoyaki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sukiyaki",
+      "name": "Sukiyaki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "shabu-shabu",
+      "name": "Shabu-shabu",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "katsudon",
+      "name": "Katsudon",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kung-pao-chicken",
+      "name": "Kung pao chicken",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "xiaolongbao",
+      "name": "Xiaolongbao",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "char-siu",
+      "name": "Char siu",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chow-mein",
+      "name": "Chow mein",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "wonton-soup",
+      "name": "Wontonsuppe",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sweet-and-sour-pork",
+      "name": "Sursøtt svinekjøtt",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "enchiladas",
+      "name": "Enchiladas",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "burrito",
+      "name": "Burrito",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tamales",
+      "name": "Tamales",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chilaquiles",
+      "name": "Chilaquiles",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mole-poblano",
+      "name": "Mole poblano",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ceviche",
+      "name": "Ceviche",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "ceviche",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 72f26481c4933c6b5d04c3609a493dd600c94b2c1cb383539772ba4afba7c534",
+        "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lahmacun",
+      "name": "Lahmacun",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "manti",
+      "name": "Mantı",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "doner",
+      "name": "Döner",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kofte",
+      "name": "Köfte",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "baba-ganoush",
+      "name": "Baba ganoush",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tabbouleh",
+      "name": "Tabbouleh",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "farikal",
+      "name": "Fårikål",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kjottkaker",
+      "name": "Kjøttkaker",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kottbullar",
+      "name": "Svenske kjøttboller",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "smorrebrod",
+      "name": "Dansk smørrebrød",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lohikeitto",
+      "name": "Lohikeitto",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "plokkfiskur",
+      "name": "Plokkfiskur",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "boeuf-bourguignon",
+      "name": "Bœuf bourguignon",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "coq-au-vin",
+      "name": "Coq au vin",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ratatouille",
+      "name": "Ratatouille",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bouillabaisse",
+      "name": "Bouillabaisse",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "quiche-lorraine",
+      "name": "Quiche lorraine",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "croque-monsieur",
+      "name": "Croque monsieur",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "paella-valenciana",
+      "name": "Paella valenciana",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "patatas-bravas",
+      "name": "Patatas bravas",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tortilla-espanola",
+      "name": "Tortilla española",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gazpacho",
+      "name": "Gazpacho",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gambas-al-ajillo",
+      "name": "Gambas al ajillo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "croquetas",
+      "name": "Croquetas",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "moussaka",
+      "name": "Moussaka",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "souvlaki",
+      "name": "Souvlaki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gyros",
+      "name": "Gyros",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "spanakopita",
+      "name": "Spanakopita",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tzatziki",
+      "name": "Tzatziki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pastitsio",
+      "name": "Pastitsio",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "nasi-goreng",
+      "name": "Nasi goreng",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mie-goreng",
+      "name": "Mie goreng",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "rendang",
+      "name": "Rendang",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "satay",
+      "name": "Satay",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "nasi-lemak",
+      "name": "Nasi lemak",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "laksa",
+      "name": "Laksa",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pork-adobo",
+      "name": "Pork adobo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sinigang",
+      "name": "Sinigang",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sisig",
+      "name": "Sisig",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lechon",
+      "name": "Lechon",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pancit",
+      "name": "Pancit",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kare-kare",
+      "name": "Kare-kare",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "injera",
+      "name": "Injera",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "doro-wat",
+      "name": "Doro wat",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "shiro",
+      "name": "Shiro",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tibs",
+      "name": "Tibs",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kitfo",
+      "name": "Kitfo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "zigni",
+      "name": "Zigni",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tajine",
+      "name": "Tajine",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "couscous",
+      "name": "Couscous",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "harira",
+      "name": "Harira",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pastilla",
+      "name": "Pastilla",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "shakshuka",
+      "name": "Shakshuka",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "merguez",
+      "name": "Merguez",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "feijoada",
+      "name": "Feijoada",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "moqueca",
+      "name": "Moqueca",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "coxinha",
+      "name": "Coxinha",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pao-de-queijo",
+      "name": "Pão de queijo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "acaraje",
+      "name": "Acarajé",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "brigadeiro",
+      "name": "Brigadeiro",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bacalhau-a-bras",
+      "name": "Bacalhau à Brás",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "francesinha",
+      "name": "Francesinha",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "caldo-verde",
+      "name": "Caldo verde",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "arroz-de-marisco",
+      "name": "Arroz de marisco",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bifana",
+      "name": "Bifana",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pastel-de-nata",
+      "name": "Pastel de nata",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pierogi",
+      "name": "Pierogi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bigos",
+      "name": "Bigos",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "zurek",
+      "name": "Żur",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "golabki",
+      "name": "Gołąbki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "borsjtsj",
+      "name": "Borsjtsj",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "varenyky",
+      "name": "Varenyky",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "khachapuri",
+      "name": "Khachapuri",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "khinkali",
+      "name": "Khinkali",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lobio",
+      "name": "Lobio",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chakhokhbili",
+      "name": "Chakhokhbili",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "khorovats",
+      "name": "Khorovats",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "dolma",
+      "name": "Dolma",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ghormeh-sabzi",
+      "name": "Ghormeh sabzi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "fesenjan",
+      "name": "Fesenjan",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chelo-kebab",
+      "name": "Chelo kebab",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kabuli-palaw",
+      "name": "Kabuli palaw",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ashak",
+      "name": "Ashak",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bolani",
+      "name": "Bolani",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mac-and-cheese",
+      "name": "Mac and cheese",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "buffalo-wings",
+      "name": "Buffalo wings",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pulled-pork",
+      "name": "Pulled pork",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "jambalaya",
+      "name": "Jambalaya",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gumbo",
+      "name": "Gumbo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "philly-cheesesteak",
+      "name": "Philly cheesesteak",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lomo-saltado",
+      "name": "Lomo saltado",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "lomo-saltado",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 7c873f567874a145421b7a405f722b5964b046e3f830279bb09176ea355f6fe1",
+        "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "aji-de-gallina",
+      "name": "Ají de gallina",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "aji-de-gallina",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f3655003b847d927f302957b5b42931062e24960ee0beece42257e2f8d8a53c2",
+        "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "anticuchos",
+      "name": "Anticuchos",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "empanadas",
+      "name": "Empanadas",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "asado",
+      "name": "Asado",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pastel-de-choclo",
+      "name": "Pastel de choclo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kibbeh",
+      "name": "Kibbeh",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "fattoush",
+      "name": "Fattoush",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "masgouf",
+      "name": "Masgouf",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kabsa",
+      "name": "Kabsa",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mandi",
+      "name": "Mandi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "haleem",
+      "name": "Haleem",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kebab-india",
+      "name": "Kebab",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mirchi-ka-salan",
+      "name": "Mirchi ka salan",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "cheeseburger",
+      "name": "Cheeseburger",
+      "status": "master",
+      "imageId": "cheeseburger",
+      "action": "preserve",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-burger",
+      "name": "Kyllingburger",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "veggie-burger",
+      "name": "Vegetarburger",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "fried-chicken",
+      "name": "Fried chicken",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-wings",
+      "name": "Chicken wings",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-tenders",
+      "name": "Chicken tenders",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "hot-chicken",
+      "name": "Hot chicken",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "hot-dog",
+      "name": "Hot dog",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chili-dog",
+      "name": "Chili dog",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "corn-dog",
+      "name": "Corn dog",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "frittatina",
+      "name": "Frittatina",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sfogliatella",
+      "name": "Sfogliatella",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "caponata",
+      "name": "Caponata",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "taameya",
+      "name": "Ta'ameya",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ful-medames",
+      "name": "Ful medames",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "fattah",
+      "name": "Fattah",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tlacoyo",
+      "name": "Tlacoyo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "torta-ahogada",
+      "name": "Torta ahogada",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "carne-en-su-jugo",
+      "name": "Carne en su jugo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pozole-rojo",
+      "name": "Pozole rojo",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "pozole-rojo",
+        "evidence": "ChatGPT file library, 2026-12-08 title inventory: Pozole rojo med reddik og lime.png (1 title-matched file entries).",
+        "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sopa-de-lima",
+      "name": "Sopa de lima",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "panuchos",
+      "name": "Panuchos",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "papadzules",
+      "name": "Papadzules",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "shrimp-taco",
+      "name": "Shrimp taco",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "tostada",
+      "name": "Tostada",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mandu",
+      "name": "Mandu",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-inasal",
+      "name": "Chicken inasal",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sinuglaw",
+      "name": "Sinuglaw",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "siomai",
+      "name": "Siomai",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pinakbet",
+      "name": "Pinakbet",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bolinhos-de-bacalhau",
+      "name": "Bolinhos de bacalhau",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mandioca-frita",
+      "name": "Mandioca frita",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "frango-a-passarinho",
+      "name": "Frango a passarinho",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "camarao-alho-oleo",
+      "name": "Camarão ao alho e óleo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "momo",
+      "name": "Momo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "jhol-momo",
+      "name": "Jhol momo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "nepali-chowmein",
+      "name": "Chowmein",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "sekuwa",
+      "name": "Sekuwa",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "choila",
+      "name": "Choila",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "jhaneko-dal",
+      "name": "Jhaneko dal",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lahori-karahi",
+      "name": "Lahori karahi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "chapli-kebab",
+      "name": "Chapli kebab",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "saag-paneer",
+      "name": "Saag paneer",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "pakistani-mix-grill",
+      "name": "Mix grill",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "koobideh",
+      "name": "Koobideh",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "zereshk-polo",
+      "name": "Zereshk polo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kashke-bademjan",
+      "name": "Kashke bademjan",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mirza-ghasemi",
+      "name": "Mirza ghasemi",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "joojeh",
+      "name": "Joojeh",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "baghali-polo",
+      "name": "Baghali polo",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "uzbek-plov",
+      "name": "Usbekisk plov",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "lagman",
+      "name": "Lagman",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "qazon-kebab",
+      "name": "Qazon kebab",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "manty",
+      "name": "Manty",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "uzbek-samosa",
+      "name": "Samosa",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kotlet-schabowy",
+      "name": "Kotlet schabowy",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "nalesniki",
+      "name": "Naleśniki",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "kielbasa",
+      "name": "Kiełbasa",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-hoi-thit-nuong",
+      "name": "Bánh hỏi thịt nướng",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-hoi-thit-nuong",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e8c3ef5fe65cac8382f5cba1b5c365ac683dbbcb10050ea2a01be1010c50d39b",
+        "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mi-quang",
+      "name": "Mì Quảng",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "mi-quang",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 77d4ca8ac4a9b1ef9b5ce15aa8abec4df877fc15ae41eb71f4259b6d6bc9a65e",
+        "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-khot",
+      "name": "Bánh khọt",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-khot",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 5d7e69e564926f6d53adb61cab2cd7234497bafe52ec858018de7a6602bb2085",
+        "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "causa",
+      "name": "Causa",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "causa",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e32cf09d768a680fbc13cd71a03405f435697c0ef9369ce03830c284bc7d42a6",
+        "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "papa-a-la-huancaina",
+      "name": "Papa a la huancaína",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "papa-a-la-huancaina",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ed51f54d1aa1b310d3ffc4d6fe0488d8bb74756605d52f4b61518052e14c8618",
+        "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "canh-chua-ca",
+      "name": "Canh chua cá",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "canh-chua-ca",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 df4a0f5ead7a0fedaf403b50c96bdcbb23407a98be6487ab5649ad6b55960cf5",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "xoi-ga",
+      "name": "Xôi gà",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "xoi-ga",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 6220cb46e105f8624ebb0fb6dbe1ce6884d6296a2ebf087dcceb72bb2876ef0c",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "nem-nuong",
+      "name": "Nem nướng",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "nem-nuong",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9bb8ee48bffdadc45e2c84ec8d529261196502ccde784cad44b1b1e8d8cf9864",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "che-bap",
+      "name": "Chè bắp",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "che-bap",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 efa324fccb068fa32a9133c4f1c491d50da229bd769e07ea0e572dd0ae9af36a",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "che-chuoi",
+      "name": "Chè chuối",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "che-chuoi",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 0ec8da5948673db87195fbba537fe1aab246a954c05f60306ffbbf2d270b93c6",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-beo",
+      "name": "Bánh bèo",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-beo",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9eecf673bbb12e1536e7f5924b5cff2832a04ed8a13e7965efadea3930860e50",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-da-lon",
+      "name": "Bánh da lợn",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-da-lon",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 3c9e8e0250bb3979976b2cfdbf5e19c92931a08693004692b358f046b1a0a295",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bo-luc-lac",
+      "name": "Bò lúc lắc",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bo-luc-lac",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 0181cb5b09b198bf477b3076bcdb98d13e4b0dd0d04e7dd51dd4595f8f1f3755",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "ca-kho-to",
+      "name": "Cá kho tộ",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "ca-kho-to",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 468f5e9e469483916a3aa8ed6df76b1dfc2e2a4f0268e0bd1feece8f6cd96fe3",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "che-dau-do",
+      "name": "Chè đậu đỏ",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "che-dau-do",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 a2f4b2fa86fd263a2133137730c321359565db1bda9d81ba0aa3d38cf59b1d6e",
+        "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-bao",
+      "name": "Bánh bao",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-bao",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 c882df0523c377b0a63bfabb0ec6ea093a1dad021fac5dcba4f309dec9e78f26",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-mam",
+      "name": "Bún mắm",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-mam",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e9058127350274bde27ccb4e1382585287aefe20f272373b94e43702fd8f371d",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-thang",
+      "name": "Bún thang",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-thang",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 22eb7b8c23b7eb4fdbec48e4015da50ad0a48644828d2e34803f851a020c5c1c",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-gio",
+      "name": "Bánh giò",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-gio",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 c3dfd5d6257d038fdfb70e0601c771f7d02d21c4e69916a75047fd02394e7c48",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-pia",
+      "name": "Bánh pía",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-pia",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 6e33fea2c3f31545929597085bd6f4e79c5fef31a69afd0f0059e04653da178f",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-tieu",
+      "name": "Bánh tiêu",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-tieu",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 3e715fc2ca74c044395702b28d56c065fa1f9efa20aff90450cb59525dce1888",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bot-chien",
+      "name": "Bột chiên",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bot-chien",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ec315aabf02fcd12119ee5ad9156337c64cd75c79a39c1d470ecbce06aeb8a68",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-flan",
+      "name": "Bánh flan",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-flan",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f514c832078a0f0b5c79bec7a3b7d5e265bafff493551bdf03fcaa1d5464905b",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-duc",
+      "name": "Bánh đúc nóng",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-duc",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 170066886d246e57266df4cee6c7dc3275ca0d99628f42dadad658ff01141450",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-oc",
+      "name": "Bún ốc",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-oc",
+        "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 01fed77801364b12258fdb2d9e0a845d70dd9d20347b5eac7030e74de1d6fe3d",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-canh-cua",
+      "name": "Bánh canh cua",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-canh-cua",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 a3eda3c03af531a85ea1bfabd0998950bc6b402608b349f3f28876ee1fc41759",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-com",
+      "name": "Bánh cốm",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-com",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 c3dac19a288bd672c6633e4d6d4b96756594d621f757aba9506b4e3e2d51d755",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "xoi-xeo",
+      "name": "Xôi xéo",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "xoi-xeo",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 fcbc5268e36b2dc3ef8edaf9443b1ea29b84c3f75766135ead82bc7e6d09cb6c",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-it",
+      "name": "Bánh ít",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-it",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 4308528135f9d5176366434f6b59e3b48a0ef18f43530b098d96687999d28d46",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-moc",
+      "name": "Bún mọc",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-moc",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 b23805acd84ca6ae7bfbbbdb742d256eb99ba631d60143b6199d21c151d69a61",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-chay",
+      "name": "Bún chay",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-chay",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 51322b8ccebdcdd692549c752205a715d0f06b3de16264819c205de32a375f29",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "che-suong-sao",
+      "name": "Chè sương sáo",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "che-suong-sao",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 053567db61dca27b046cb6db3e7ee4dd772da4c621e91614479be4942ae4da92",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-pate-so",
+      "name": "Bánh patê sô",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-pate-so",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 75533df5df55b90e9f48a39527c7c3e7dfb5dabdaac5302474917a4f18c8b221",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "bun-bung",
+      "name": "Bún bung",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "bun-bung",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 7b0322d1e1ef3b373f1a2febd3a7e343cc601d7a4e099895616990b68ed7ea9b",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "banh-da-cua",
+      "name": "Bánh đa cua",
+      "status": "missing",
+      "imageId": null,
+      "action": "recover",
+      "candidateHold": {
+        "id": "banh-da-cua",
+        "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 7f94f47c474aff16368e7290151248e7259a423abffde5c8ee0d8f9beb227d8b",
+        "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+      },
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "key-wat",
+      "name": "Key wat",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "awaze-tibs",
+      "name": "Awaze tibs",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "gored-gored",
+      "name": "Gored gored",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "firfir",
+      "name": "Firfir",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    },
+    {
+      "project": "fysen",
+      "id": "mesir-wat",
+      "name": "Mesir wat",
+      "status": "missing",
+      "imageId": null,
+      "action": "review-new",
+      "candidateHold": null,
+      "externalHold": false
+    }
+  ],
+  "existing": [
+    {
+      "project": "fysen",
+      "id": "ramen"
+    },
+    {
+      "project": "fysen",
+      "id": "sushi"
+    },
+    {
+      "project": "fysen",
+      "id": "gyoza"
+    },
+    {
+      "project": "fysen",
+      "id": "katsu"
+    },
+    {
+      "project": "fysen",
+      "id": "bao"
+    },
+    {
+      "project": "fysen",
+      "id": "mapo-tofu"
+    },
+    {
+      "project": "fysen",
+      "id": "pad-thai"
+    },
+    {
+      "project": "fysen",
+      "id": "tom-yum"
+    },
+    {
+      "project": "fysen",
+      "id": "pho"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-mi"
+    },
+    {
+      "project": "fysen",
+      "id": "butter-chicken"
+    },
+    {
+      "project": "fysen",
+      "id": "tandoori"
+    },
+    {
+      "project": "fysen",
+      "id": "chana-masala"
+    },
+    {
+      "project": "fysen",
+      "id": "dal-makhani"
+    },
+    {
+      "project": "fysen",
+      "id": "dosa"
+    },
+    {
+      "project": "fysen",
+      "id": "biryani"
+    },
+    {
+      "project": "fysen",
+      "id": "carbonara"
+    },
+    {
+      "project": "fysen",
+      "id": "cacio-e-pepe"
+    },
+    {
+      "project": "fysen",
+      "id": "pizza-margherita"
+    },
+    {
+      "project": "fysen",
+      "id": "arancini"
+    },
+    {
+      "project": "fysen",
+      "id": "pasta-alla-norma"
+    },
+    {
+      "project": "fysen",
+      "id": "falafel"
+    },
+    {
+      "project": "fysen",
+      "id": "hummus"
+    },
+    {
+      "project": "fysen",
+      "id": "shawarma"
+    },
+    {
+      "project": "fysen",
+      "id": "manakish"
+    },
+    {
+      "project": "fysen",
+      "id": "koshari"
+    },
+    {
+      "project": "fysen",
+      "id": "pide"
+    },
+    {
+      "project": "fysen",
+      "id": "tacos-al-pastor"
+    },
+    {
+      "project": "fysen",
+      "id": "birria"
+    },
+    {
+      "project": "fysen",
+      "id": "cochinita-pibil"
+    },
+    {
+      "project": "fysen",
+      "id": "pozole"
+    },
+    {
+      "project": "fysen",
+      "id": "fish-taco"
+    },
+    {
+      "project": "fysen",
+      "id": "smashburger"
+    },
+    {
+      "project": "fysen",
+      "id": "sambar"
+    },
+    {
+      "project": "fysen",
+      "id": "idli"
+    },
+    {
+      "project": "fysen",
+      "id": "vada"
+    },
+    {
+      "project": "fysen",
+      "id": "naan"
+    },
+    {
+      "project": "fysen",
+      "id": "yakitori"
+    },
+    {
+      "project": "fysen",
+      "id": "green-curry"
+    },
+    {
+      "project": "fysen",
+      "id": "udon"
+    },
+    {
+      "project": "fysen",
+      "id": "dumplings"
+    },
+    {
+      "project": "fysen",
+      "id": "pad-kra-pao"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-cha"
+    },
+    {
+      "project": "fysen",
+      "id": "vietnamese-spring-rolls"
+    },
+    {
+      "project": "fysen",
+      "id": "pizza-marinara"
+    },
+    {
+      "project": "fysen",
+      "id": "peking-duck"
+    },
+    {
+      "project": "fysen",
+      "id": "dan-dan-noodles"
+    },
+    {
+      "project": "fysen",
+      "id": "amatriciana"
+    },
+    {
+      "project": "fysen",
+      "id": "saltimbocca"
+    },
+    {
+      "project": "fysen",
+      "id": "cannoli"
+    },
+    {
+      "project": "fysen",
+      "id": "quesadilla"
+    },
+    {
+      "project": "fysen",
+      "id": "bibimbap"
+    },
+    {
+      "project": "fysen",
+      "id": "bulgogi"
+    },
+    {
+      "project": "fysen",
+      "id": "japchae"
+    },
+    {
+      "project": "fysen",
+      "id": "kimchi-jjigae"
+    },
+    {
+      "project": "fysen",
+      "id": "tteokbokki"
+    },
+    {
+      "project": "fysen",
+      "id": "samgyeopsal"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-xeo"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-bo-hue"
+    },
+    {
+      "project": "fysen",
+      "id": "cao-lau"
+    },
+    {
+      "project": "fysen",
+      "id": "com-tam"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-rieu"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-cuon"
+    },
+    {
+      "project": "fysen",
+      "id": "tiramisu"
+    },
+    {
+      "project": "fysen",
+      "id": "ceviche"
+    },
+    {
+      "project": "fysen",
+      "id": "lomo-saltado"
+    },
+    {
+      "project": "fysen",
+      "id": "aji-de-gallina"
+    },
+    {
+      "project": "fysen",
+      "id": "cheeseburger"
+    },
+    {
+      "project": "fysen",
+      "id": "pozole-rojo"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-hoi-thit-nuong"
+    },
+    {
+      "project": "fysen",
+      "id": "mi-quang"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-khot"
+    },
+    {
+      "project": "fysen",
+      "id": "causa"
+    },
+    {
+      "project": "fysen",
+      "id": "papa-a-la-huancaina"
+    },
+    {
+      "project": "fysen",
+      "id": "canh-chua-ca"
+    },
+    {
+      "project": "fysen",
+      "id": "xoi-ga"
+    },
+    {
+      "project": "fysen",
+      "id": "nem-nuong"
+    },
+    {
+      "project": "fysen",
+      "id": "che-bap"
+    },
+    {
+      "project": "fysen",
+      "id": "che-chuoi"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-beo"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-da-lon"
+    },
+    {
+      "project": "fysen",
+      "id": "bo-luc-lac"
+    },
+    {
+      "project": "fysen",
+      "id": "ca-kho-to"
+    },
+    {
+      "project": "fysen",
+      "id": "che-dau-do"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-bao"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-mam"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-thang"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-gio"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-pia"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-tieu"
+    },
+    {
+      "project": "fysen",
+      "id": "bot-chien"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-flan"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-duc"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-oc"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-canh-cua"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-com"
+    },
+    {
+      "project": "fysen",
+      "id": "xoi-xeo"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-it"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-moc"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-chay"
+    },
+    {
+      "project": "fysen",
+      "id": "che-suong-sao"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-pate-so"
+    },
+    {
+      "project": "fysen",
+      "id": "bun-bung"
+    },
+    {
+      "project": "fysen",
+      "id": "banh-da-cua"
+    }
+  ],
+  "reviewQueue": [
+    {
+      "project": "fysen",
+      "id": "massaman-curry",
+      "name": "Massaman curry"
+    },
+    {
+      "project": "fysen",
+      "id": "panang-curry",
+      "name": "Panang curry"
+    },
+    {
+      "project": "fysen",
+      "id": "som-tam",
+      "name": "Som tam"
+    },
+    {
+      "project": "fysen",
+      "id": "tom-kha-gai",
+      "name": "Tom kha gai"
+    },
+    {
+      "project": "fysen",
+      "id": "pad-see-ew",
+      "name": "Pad see ew"
+    },
+    {
+      "project": "fysen",
+      "id": "khao-pad",
+      "name": "Khao pad"
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-tikka-masala-pakistan",
+      "name": "Kylling tikka masala"
+    },
+    {
+      "project": "fysen",
+      "id": "palak-paneer",
+      "name": "Palak paneer"
+    },
+    {
+      "project": "fysen",
+      "id": "rogan-josh",
+      "name": "Rogan josh"
+    },
+    {
+      "project": "fysen",
+      "id": "vindaloo",
+      "name": "Vindaloo"
+    },
+    {
+      "project": "fysen",
+      "id": "malai-kofta",
+      "name": "Malai kofta"
+    },
+    {
+      "project": "fysen",
+      "id": "aloo-gobi",
+      "name": "Aloo gobi"
+    },
+    {
+      "project": "fysen",
+      "id": "lasagne-alla-bolognese",
+      "name": "Lasagne alla bolognese"
+    },
+    {
+      "project": "fysen",
+      "id": "risotto-alla-milanese",
+      "name": "Risotto alla milanese"
+    },
+    {
+      "project": "fysen",
+      "id": "ossobuco",
+      "name": "Ossobuco"
+    },
+    {
+      "project": "fysen",
+      "id": "gnocchi-al-pesto",
+      "name": "Gnocchi al pesto"
+    },
+    {
+      "project": "fysen",
+      "id": "focaccia",
+      "name": "Focaccia"
+    },
+    {
+      "project": "fysen",
+      "id": "tempura",
+      "name": "Tempura"
+    },
+    {
+      "project": "fysen",
+      "id": "okonomiyaki",
+      "name": "Okonomiyaki"
+    },
+    {
+      "project": "fysen",
+      "id": "takoyaki",
+      "name": "Takoyaki"
+    },
+    {
+      "project": "fysen",
+      "id": "sukiyaki",
+      "name": "Sukiyaki"
+    },
+    {
+      "project": "fysen",
+      "id": "shabu-shabu",
+      "name": "Shabu-shabu"
+    },
+    {
+      "project": "fysen",
+      "id": "katsudon",
+      "name": "Katsudon"
+    },
+    {
+      "project": "fysen",
+      "id": "kung-pao-chicken",
+      "name": "Kung pao chicken"
+    },
+    {
+      "project": "fysen",
+      "id": "xiaolongbao",
+      "name": "Xiaolongbao"
+    },
+    {
+      "project": "fysen",
+      "id": "char-siu",
+      "name": "Char siu"
+    },
+    {
+      "project": "fysen",
+      "id": "chow-mein",
+      "name": "Chow mein"
+    },
+    {
+      "project": "fysen",
+      "id": "wonton-soup",
+      "name": "Wontonsuppe"
+    },
+    {
+      "project": "fysen",
+      "id": "sweet-and-sour-pork",
+      "name": "Sursøtt svinekjøtt"
+    },
+    {
+      "project": "fysen",
+      "id": "enchiladas",
+      "name": "Enchiladas"
+    },
+    {
+      "project": "fysen",
+      "id": "burrito",
+      "name": "Burrito"
+    },
+    {
+      "project": "fysen",
+      "id": "tamales",
+      "name": "Tamales"
+    },
+    {
+      "project": "fysen",
+      "id": "chilaquiles",
+      "name": "Chilaquiles"
+    },
+    {
+      "project": "fysen",
+      "id": "mole-poblano",
+      "name": "Mole poblano"
+    },
+    {
+      "project": "fysen",
+      "id": "lahmacun",
+      "name": "Lahmacun"
+    },
+    {
+      "project": "fysen",
+      "id": "manti",
+      "name": "Mantı"
+    },
+    {
+      "project": "fysen",
+      "id": "doner",
+      "name": "Döner"
+    },
+    {
+      "project": "fysen",
+      "id": "kofte",
+      "name": "Köfte"
+    },
+    {
+      "project": "fysen",
+      "id": "baba-ganoush",
+      "name": "Baba ganoush"
+    },
+    {
+      "project": "fysen",
+      "id": "tabbouleh",
+      "name": "Tabbouleh"
+    },
+    {
+      "project": "fysen",
+      "id": "farikal",
+      "name": "Fårikål"
+    },
+    {
+      "project": "fysen",
+      "id": "kjottkaker",
+      "name": "Kjøttkaker"
+    },
+    {
+      "project": "fysen",
+      "id": "kottbullar",
+      "name": "Svenske kjøttboller"
+    },
+    {
+      "project": "fysen",
+      "id": "smorrebrod",
+      "name": "Dansk smørrebrød"
+    },
+    {
+      "project": "fysen",
+      "id": "lohikeitto",
+      "name": "Lohikeitto"
+    },
+    {
+      "project": "fysen",
+      "id": "plokkfiskur",
+      "name": "Plokkfiskur"
+    },
+    {
+      "project": "fysen",
+      "id": "boeuf-bourguignon",
+      "name": "Bœuf bourguignon"
+    },
+    {
+      "project": "fysen",
+      "id": "coq-au-vin",
+      "name": "Coq au vin"
+    },
+    {
+      "project": "fysen",
+      "id": "ratatouille",
+      "name": "Ratatouille"
+    },
+    {
+      "project": "fysen",
+      "id": "bouillabaisse",
+      "name": "Bouillabaisse"
+    },
+    {
+      "project": "fysen",
+      "id": "quiche-lorraine",
+      "name": "Quiche lorraine"
+    },
+    {
+      "project": "fysen",
+      "id": "croque-monsieur",
+      "name": "Croque monsieur"
+    },
+    {
+      "project": "fysen",
+      "id": "paella-valenciana",
+      "name": "Paella valenciana"
+    },
+    {
+      "project": "fysen",
+      "id": "patatas-bravas",
+      "name": "Patatas bravas"
+    },
+    {
+      "project": "fysen",
+      "id": "tortilla-espanola",
+      "name": "Tortilla española"
+    },
+    {
+      "project": "fysen",
+      "id": "gazpacho",
+      "name": "Gazpacho"
+    },
+    {
+      "project": "fysen",
+      "id": "gambas-al-ajillo",
+      "name": "Gambas al ajillo"
+    },
+    {
+      "project": "fysen",
+      "id": "croquetas",
+      "name": "Croquetas"
+    },
+    {
+      "project": "fysen",
+      "id": "moussaka",
+      "name": "Moussaka"
+    },
+    {
+      "project": "fysen",
+      "id": "souvlaki",
+      "name": "Souvlaki"
+    },
+    {
+      "project": "fysen",
+      "id": "gyros",
+      "name": "Gyros"
+    },
+    {
+      "project": "fysen",
+      "id": "spanakopita",
+      "name": "Spanakopita"
+    },
+    {
+      "project": "fysen",
+      "id": "tzatziki",
+      "name": "Tzatziki"
+    },
+    {
+      "project": "fysen",
+      "id": "pastitsio",
+      "name": "Pastitsio"
+    },
+    {
+      "project": "fysen",
+      "id": "nasi-goreng",
+      "name": "Nasi goreng"
+    },
+    {
+      "project": "fysen",
+      "id": "mie-goreng",
+      "name": "Mie goreng"
+    },
+    {
+      "project": "fysen",
+      "id": "rendang",
+      "name": "Rendang"
+    },
+    {
+      "project": "fysen",
+      "id": "satay",
+      "name": "Satay"
+    },
+    {
+      "project": "fysen",
+      "id": "nasi-lemak",
+      "name": "Nasi lemak"
+    },
+    {
+      "project": "fysen",
+      "id": "laksa",
+      "name": "Laksa"
+    },
+    {
+      "project": "fysen",
+      "id": "pork-adobo",
+      "name": "Pork adobo"
+    },
+    {
+      "project": "fysen",
+      "id": "sinigang",
+      "name": "Sinigang"
+    },
+    {
+      "project": "fysen",
+      "id": "sisig",
+      "name": "Sisig"
+    },
+    {
+      "project": "fysen",
+      "id": "lechon",
+      "name": "Lechon"
+    },
+    {
+      "project": "fysen",
+      "id": "pancit",
+      "name": "Pancit"
+    },
+    {
+      "project": "fysen",
+      "id": "kare-kare",
+      "name": "Kare-kare"
+    },
+    {
+      "project": "fysen",
+      "id": "injera",
+      "name": "Injera"
+    },
+    {
+      "project": "fysen",
+      "id": "doro-wat",
+      "name": "Doro wat"
+    },
+    {
+      "project": "fysen",
+      "id": "shiro",
+      "name": "Shiro"
+    },
+    {
+      "project": "fysen",
+      "id": "tibs",
+      "name": "Tibs"
+    },
+    {
+      "project": "fysen",
+      "id": "kitfo",
+      "name": "Kitfo"
+    },
+    {
+      "project": "fysen",
+      "id": "zigni",
+      "name": "Zigni"
+    },
+    {
+      "project": "fysen",
+      "id": "tajine",
+      "name": "Tajine"
+    },
+    {
+      "project": "fysen",
+      "id": "couscous",
+      "name": "Couscous"
+    },
+    {
+      "project": "fysen",
+      "id": "harira",
+      "name": "Harira"
+    },
+    {
+      "project": "fysen",
+      "id": "pastilla",
+      "name": "Pastilla"
+    },
+    {
+      "project": "fysen",
+      "id": "shakshuka",
+      "name": "Shakshuka"
+    },
+    {
+      "project": "fysen",
+      "id": "merguez",
+      "name": "Merguez"
+    },
+    {
+      "project": "fysen",
+      "id": "feijoada",
+      "name": "Feijoada"
+    },
+    {
+      "project": "fysen",
+      "id": "moqueca",
+      "name": "Moqueca"
+    },
+    {
+      "project": "fysen",
+      "id": "coxinha",
+      "name": "Coxinha"
+    },
+    {
+      "project": "fysen",
+      "id": "pao-de-queijo",
+      "name": "Pão de queijo"
+    },
+    {
+      "project": "fysen",
+      "id": "acaraje",
+      "name": "Acarajé"
+    },
+    {
+      "project": "fysen",
+      "id": "brigadeiro",
+      "name": "Brigadeiro"
+    },
+    {
+      "project": "fysen",
+      "id": "bacalhau-a-bras",
+      "name": "Bacalhau à Brás"
+    },
+    {
+      "project": "fysen",
+      "id": "francesinha",
+      "name": "Francesinha"
+    },
+    {
+      "project": "fysen",
+      "id": "caldo-verde",
+      "name": "Caldo verde"
+    },
+    {
+      "project": "fysen",
+      "id": "arroz-de-marisco",
+      "name": "Arroz de marisco"
+    },
+    {
+      "project": "fysen",
+      "id": "bifana",
+      "name": "Bifana"
+    },
+    {
+      "project": "fysen",
+      "id": "pastel-de-nata",
+      "name": "Pastel de nata"
+    },
+    {
+      "project": "fysen",
+      "id": "pierogi",
+      "name": "Pierogi"
+    },
+    {
+      "project": "fysen",
+      "id": "bigos",
+      "name": "Bigos"
+    },
+    {
+      "project": "fysen",
+      "id": "zurek",
+      "name": "Żur"
+    },
+    {
+      "project": "fysen",
+      "id": "golabki",
+      "name": "Gołąbki"
+    },
+    {
+      "project": "fysen",
+      "id": "borsjtsj",
+      "name": "Borsjtsj"
+    },
+    {
+      "project": "fysen",
+      "id": "varenyky",
+      "name": "Varenyky"
+    },
+    {
+      "project": "fysen",
+      "id": "khachapuri",
+      "name": "Khachapuri"
+    },
+    {
+      "project": "fysen",
+      "id": "khinkali",
+      "name": "Khinkali"
+    },
+    {
+      "project": "fysen",
+      "id": "lobio",
+      "name": "Lobio"
+    },
+    {
+      "project": "fysen",
+      "id": "chakhokhbili",
+      "name": "Chakhokhbili"
+    },
+    {
+      "project": "fysen",
+      "id": "khorovats",
+      "name": "Khorovats"
+    },
+    {
+      "project": "fysen",
+      "id": "dolma",
+      "name": "Dolma"
+    },
+    {
+      "project": "fysen",
+      "id": "ghormeh-sabzi",
+      "name": "Ghormeh sabzi"
+    },
+    {
+      "project": "fysen",
+      "id": "fesenjan",
+      "name": "Fesenjan"
+    },
+    {
+      "project": "fysen",
+      "id": "chelo-kebab",
+      "name": "Chelo kebab"
+    },
+    {
+      "project": "fysen",
+      "id": "kabuli-palaw",
+      "name": "Kabuli palaw"
+    },
+    {
+      "project": "fysen",
+      "id": "ashak",
+      "name": "Ashak"
+    },
+    {
+      "project": "fysen",
+      "id": "bolani",
+      "name": "Bolani"
+    },
+    {
+      "project": "fysen",
+      "id": "mac-and-cheese",
+      "name": "Mac and cheese"
+    },
+    {
+      "project": "fysen",
+      "id": "buffalo-wings",
+      "name": "Buffalo wings"
+    },
+    {
+      "project": "fysen",
+      "id": "pulled-pork",
+      "name": "Pulled pork"
+    },
+    {
+      "project": "fysen",
+      "id": "jambalaya",
+      "name": "Jambalaya"
+    },
+    {
+      "project": "fysen",
+      "id": "gumbo",
+      "name": "Gumbo"
+    },
+    {
+      "project": "fysen",
+      "id": "philly-cheesesteak",
+      "name": "Philly cheesesteak"
+    },
+    {
+      "project": "fysen",
+      "id": "anticuchos",
+      "name": "Anticuchos"
+    },
+    {
+      "project": "fysen",
+      "id": "empanadas",
+      "name": "Empanadas"
+    },
+    {
+      "project": "fysen",
+      "id": "asado",
+      "name": "Asado"
+    },
+    {
+      "project": "fysen",
+      "id": "pastel-de-choclo",
+      "name": "Pastel de choclo"
+    },
+    {
+      "project": "fysen",
+      "id": "kibbeh",
+      "name": "Kibbeh"
+    },
+    {
+      "project": "fysen",
+      "id": "fattoush",
+      "name": "Fattoush"
+    },
+    {
+      "project": "fysen",
+      "id": "masgouf",
+      "name": "Masgouf"
+    },
+    {
+      "project": "fysen",
+      "id": "kabsa",
+      "name": "Kabsa"
+    },
+    {
+      "project": "fysen",
+      "id": "mandi",
+      "name": "Mandi"
+    },
+    {
+      "project": "fysen",
+      "id": "haleem",
+      "name": "Haleem"
+    },
+    {
+      "project": "fysen",
+      "id": "kebab-india",
+      "name": "Kebab"
+    },
+    {
+      "project": "fysen",
+      "id": "mirchi-ka-salan",
+      "name": "Mirchi ka salan"
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-burger",
+      "name": "Kyllingburger"
+    },
+    {
+      "project": "fysen",
+      "id": "veggie-burger",
+      "name": "Vegetarburger"
+    },
+    {
+      "project": "fysen",
+      "id": "fried-chicken",
+      "name": "Fried chicken"
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-wings",
+      "name": "Chicken wings"
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-tenders",
+      "name": "Chicken tenders"
+    },
+    {
+      "project": "fysen",
+      "id": "hot-chicken",
+      "name": "Hot chicken"
+    },
+    {
+      "project": "fysen",
+      "id": "hot-dog",
+      "name": "Hot dog"
+    },
+    {
+      "project": "fysen",
+      "id": "chili-dog",
+      "name": "Chili dog"
+    },
+    {
+      "project": "fysen",
+      "id": "corn-dog",
+      "name": "Corn dog"
+    },
+    {
+      "project": "fysen",
+      "id": "frittatina",
+      "name": "Frittatina"
+    },
+    {
+      "project": "fysen",
+      "id": "sfogliatella",
+      "name": "Sfogliatella"
+    },
+    {
+      "project": "fysen",
+      "id": "caponata",
+      "name": "Caponata"
+    },
+    {
+      "project": "fysen",
+      "id": "taameya",
+      "name": "Ta'ameya"
+    },
+    {
+      "project": "fysen",
+      "id": "ful-medames",
+      "name": "Ful medames"
+    },
+    {
+      "project": "fysen",
+      "id": "fattah",
+      "name": "Fattah"
+    },
+    {
+      "project": "fysen",
+      "id": "tlacoyo",
+      "name": "Tlacoyo"
+    },
+    {
+      "project": "fysen",
+      "id": "torta-ahogada",
+      "name": "Torta ahogada"
+    },
+    {
+      "project": "fysen",
+      "id": "carne-en-su-jugo",
+      "name": "Carne en su jugo"
+    },
+    {
+      "project": "fysen",
+      "id": "sopa-de-lima",
+      "name": "Sopa de lima"
+    },
+    {
+      "project": "fysen",
+      "id": "panuchos",
+      "name": "Panuchos"
+    },
+    {
+      "project": "fysen",
+      "id": "papadzules",
+      "name": "Papadzules"
+    },
+    {
+      "project": "fysen",
+      "id": "shrimp-taco",
+      "name": "Shrimp taco"
+    },
+    {
+      "project": "fysen",
+      "id": "tostada",
+      "name": "Tostada"
+    },
+    {
+      "project": "fysen",
+      "id": "mandu",
+      "name": "Mandu"
+    },
+    {
+      "project": "fysen",
+      "id": "chicken-inasal",
+      "name": "Chicken inasal"
+    },
+    {
+      "project": "fysen",
+      "id": "sinuglaw",
+      "name": "Sinuglaw"
+    },
+    {
+      "project": "fysen",
+      "id": "siomai",
+      "name": "Siomai"
+    },
+    {
+      "project": "fysen",
+      "id": "pinakbet",
+      "name": "Pinakbet"
+    },
+    {
+      "project": "fysen",
+      "id": "bolinhos-de-bacalhau",
+      "name": "Bolinhos de bacalhau"
+    },
+    {
+      "project": "fysen",
+      "id": "mandioca-frita",
+      "name": "Mandioca frita"
+    },
+    {
+      "project": "fysen",
+      "id": "frango-a-passarinho",
+      "name": "Frango a passarinho"
+    },
+    {
+      "project": "fysen",
+      "id": "camarao-alho-oleo",
+      "name": "Camarão ao alho e óleo"
+    },
+    {
+      "project": "fysen",
+      "id": "momo",
+      "name": "Momo"
+    },
+    {
+      "project": "fysen",
+      "id": "jhol-momo",
+      "name": "Jhol momo"
+    },
+    {
+      "project": "fysen",
+      "id": "nepali-chowmein",
+      "name": "Chowmein"
+    },
+    {
+      "project": "fysen",
+      "id": "sekuwa",
+      "name": "Sekuwa"
+    },
+    {
+      "project": "fysen",
+      "id": "choila",
+      "name": "Choila"
+    },
+    {
+      "project": "fysen",
+      "id": "jhaneko-dal",
+      "name": "Jhaneko dal"
+    },
+    {
+      "project": "fysen",
+      "id": "lahori-karahi",
+      "name": "Lahori karahi"
+    },
+    {
+      "project": "fysen",
+      "id": "chapli-kebab",
+      "name": "Chapli kebab"
+    },
+    {
+      "project": "fysen",
+      "id": "saag-paneer",
+      "name": "Saag paneer"
+    },
+    {
+      "project": "fysen",
+      "id": "pakistani-mix-grill",
+      "name": "Mix grill"
+    },
+    {
+      "project": "fysen",
+      "id": "koobideh",
+      "name": "Koobideh"
+    },
+    {
+      "project": "fysen",
+      "id": "zereshk-polo",
+      "name": "Zereshk polo"
+    },
+    {
+      "project": "fysen",
+      "id": "kashke-bademjan",
+      "name": "Kashke bademjan"
+    },
+    {
+      "project": "fysen",
+      "id": "mirza-ghasemi",
+      "name": "Mirza ghasemi"
+    },
+    {
+      "project": "fysen",
+      "id": "joojeh",
+      "name": "Joojeh"
+    },
+    {
+      "project": "fysen",
+      "id": "baghali-polo",
+      "name": "Baghali polo"
+    },
+    {
+      "project": "fysen",
+      "id": "uzbek-plov",
+      "name": "Usbekisk plov"
+    },
+    {
+      "project": "fysen",
+      "id": "lagman",
+      "name": "Lagman"
+    },
+    {
+      "project": "fysen",
+      "id": "qazon-kebab",
+      "name": "Qazon kebab"
+    },
+    {
+      "project": "fysen",
+      "id": "manty",
+      "name": "Manty"
+    },
+    {
+      "project": "fysen",
+      "id": "uzbek-samosa",
+      "name": "Samosa"
+    },
+    {
+      "project": "fysen",
+      "id": "kotlet-schabowy",
+      "name": "Kotlet schabowy"
+    },
+    {
+      "project": "fysen",
+      "id": "nalesniki",
+      "name": "Naleśniki"
+    },
+    {
+      "project": "fysen",
+      "id": "kielbasa",
+      "name": "Kiełbasa"
+    },
+    {
+      "project": "fysen",
+      "id": "key-wat",
+      "name": "Key wat"
+    },
+    {
+      "project": "fysen",
+      "id": "awaze-tibs",
+      "name": "Awaze tibs"
+    },
+    {
+      "project": "fysen",
+      "id": "gored-gored",
+      "name": "Gored gored"
+    },
+    {
+      "project": "fysen",
+      "id": "firfir",
+      "name": "Firfir"
+    },
+    {
+      "project": "fysen",
+      "id": "mesir-wat",
+      "name": "Mesir wat"
+    }
+  ],
+  "candidates": [],
+  "productionEnabled": false,
+  "minimumMasterPixels": 1600
+}

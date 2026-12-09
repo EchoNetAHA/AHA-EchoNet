@@ -16,6 +16,16 @@ test('Bildefabrikken: actual private server controls, reconnect and stop',async(
   await page.goto(url);
   const panel=page.locator('#bf-sim-panel');
   await expect(panel).toBeVisible();
+  await expect(page.locator('#bf-review')).toHaveText('197');
+  await expect(page.locator('#bf-held')).toHaveText('104');
+  await expect(page.locator('#bf-package')).toHaveText('100');
+  await page.locator('#bf-count').fill('10');
+  await expect(page.locator('#bf-package')).toHaveText('10');
+  await page.locator('#bf-project').selectOption('historygo');
+  await expect(page.locator('#bf-import-status')).toContainText('ikke tilgjengelig');
+  await expect(page.locator('#bf-review')).toHaveText('—');
+  await page.locator('#bf-project').selectOption('fysen');
+  await expect(page.locator('#bf-review')).toHaveText('197');
   await expect(page.getByRole('button',{name:'Start produksjon',exact:true})).toBeDisabled();
   await expect(page.locator('#bf-sim-start')).toBeDisabled();
   async function connect(){
