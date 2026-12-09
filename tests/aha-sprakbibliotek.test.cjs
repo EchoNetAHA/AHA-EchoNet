@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1069);
+assert.equal(api.stats(entries).checked,1073);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,626);
+assert.equal(api.stats(entries).etymologies,628);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1069);
+assert.equal(api.stats(entries).checked,1073);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1382,3 +1382,10 @@ assert.equal(byWord("hans varemerke").status,"kildekontrollert");assert.equal(by
 assert.equal(byWord("går på klosettet").status,"kildekontrollert");assert.equal(byWord("går på klosettet").sources[0].url,"https://naob.no/ordbok/klosett");
 assert.equal(byWord("vi må løfte i flokk").status,"kildekontrollert");assert.equal(byWord("vi må løfte i flokk").sources[0].url,"https://nasjonalforeningen.no/om-oss/nasjonalforeningen-for-folkehelsens-historie/");
 assert.ok(byWord("lød").sources.length>=3);
+
+// V57 – historiske former og direkte bruksbelegg
+assert.equal(byWord("kopparret").status,"kildekontrollert");assert.equal(byWord("kopparret").sources[0].url,"https://ordbokene.no/nob/bm/100539");
+assert.equal(byWord("brokadevest").status,"kildekontrollert");assert.equal(byWord("brokadevest").sources[0].url,"https://ordbokene.no/nob/nn/121310");
+assert.equal(byWord("utrere").status,"kildekontrollert");assert.equal(byWord("utrere").sources[0].url,"https://naob.no/ordbok/outrere");
+assert.equal(byWord("hogg innpå").status,"kildekontrollert");assert.equal(byWord("hogg innpå").sources[0].url,"https://matogreiser.no/?p=7114");
+assert.ok(byWord("utrere").sources.length>=2);

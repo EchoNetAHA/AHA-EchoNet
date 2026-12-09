@@ -4001,21 +4001,45 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Vest sydd av brokade, et rikt mønstret vevd stoff, historisk ofte med gull- eller sølvtråd. Sammensetningen er oppslagsord i Nynorskordboka.",
+      "sources": [
+        {
+          "title": "Nynorskordboka",
+          "url": "https://ordbokene.no/nob/nn/121310",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/brocade",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "kunst_og_musikk",
           "klaer"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Førsteleddet brokade går tilbake til italiensk broccato, av broccare, ifølge NAOB. Dette er førsteleddets ordhistorie, ikke en datering av sammensetningen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/brocade",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -15980,16 +16004,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig oppfordring om å begynne å spise eller forsyne seg godt. Den nøyaktige formen er dokumentert i serveringsinstruksjonen i en matoppskrift; betydningen er redaksjonelt tolket fra denne konteksten. Ikke dokumentert som eget ordbokuttrykk.",
+      "sources": [
+        {
+          "title": "Mat og reiser – Spicy blåskjell med lime og kokosmelk",
+          "url": "https://matogreiser.no/?p=7114",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "mat",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -21053,16 +21090,36 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som har arr etter sykdommen kopper. Både kopparret og kopparrete er normerte adjektivformer. Ordet viser til sykdommen, ikke metallet kopper.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/100539",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Språkrådet",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/koppeepidemi-ikke-kopperepidemi/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "medisin",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -42798,22 +42855,45 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Overdrive eller fremheve enkelte trekk for sterkt, særlig i en skildring. Norsk oppslagsform er outrere; utrere er dokumentert som historisk dansk skrivemåte i Ordbog over det danske Sprog. Det er uavklart om originalnotatet gjengir dansk form eller norsk uttale.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/outrere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Ordbog over det danske Sprog",
+          "url": "https://ordnet.dk/ods/ordbog/outrere",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "handling_og_oppførsel"
+          "språk_og_litteratur"
         ],
         "word_classes": [
           "verb"
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Via fransk outrer fra middelalderlatin ultrare, ifølge NAOBs artikkel om outrere.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/outrere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
