@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1028);
+assert.equal(api.stats(entries).checked,1036);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,612);
+assert.equal(api.stats(entries).etymologies,614);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -39,8 +39,8 @@ assert.ok(api.search(entries,{batch:"notat_5"}).some(e=>e.headword==="mesanin"))
 assert.ok(api.search(entries,{query:"kromoforbi"})[0].review_flags.includes("uavklart_form"));
 assert.ok(data.collections.items.every(c=>entries.some(e=>api.inCollection(e,c))));
 
-assert.equal(data.meaning_groups.length,213);
-assert.equal(data.meaning_groups.flatMap(g=>g.members).length,985);
+assert.equal(data.meaning_groups.length,214);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).length,988);
 const byWord=w=>entries.find(e=>e.headword===w);
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].id,"bedrag");
 assert.equal(api.meaningGroups(data,byWord("fusentast").id)[0].members.find(m=>m.entry_id===byWord("fusentast").id).relation_to_anchor,"kontrast");
@@ -62,7 +62,7 @@ assert.equal(api.meaningGroups(data,byWord("mistrøstig").id)[0].id,"tristhet");
 assert.equal(api.meaningGroups(data,byWord("indignert").id)[0].id,"sinne");
 assert.equal(api.meaningGroups(data,byWord("selsom").id)[0].id,"merkelighet");
 assert.equal(api.meaningGroups(data,byWord("efemer").id)[0].id,"varighet");
-assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,965);
+assert.equal(data.meaning_groups.flatMap(g=>g.members).filter(m=>m.example_basis==="redaksjonelt_eksempel").length,968);
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example="")));
 assert.throws(()=>api.validate(broken(g=>g.find(x=>x.id==="tristhet").members[0].example_basis="sitat")));
 assert.ok(data.meaning_groups.every(g=>g.members.every(m=>entries.find(e=>e.id===m.entry_id).status==="kildekontrollert")));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1028);
+assert.equal(api.stats(entries).checked,1036);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1323,3 +1323,13 @@ assert.equal(byWord("vill i nikkersen").status,"kildekontrollert");assert.equal(
 assert.equal(byWord("med vondt skal vondt fordrives").status,"kildekontrollert");assert.equal(byWord("med vondt skal vondt fordrives").sources[0].url,"https://naob.no/ordbok/ond");
 assert.equal(byWord("ta ondet med rota").status,"kildekontrollert");assert.equal(byWord("ta ondet med rota").sources[0].url,"https://naob.no/ordbok/rot_2");
 assert.equal(byWord("sette en kile inn i").status,"kildekontrollert");assert.equal(byWord("sette en kile inn i").sources[0].url,"https://naob.no/ordbok/kile_1");
+
+// V49 – litterære uttrykk, ordtak og bibelord
+assert.equal(byWord("befippelsen").status,"kildekontrollert");assert.equal(byWord("befippelsen").sources[0].url,"https://naob.no/ordbok/befippelse");
+assert.equal(byWord("spilt møye").status,"kildekontrollert");assert.equal(byWord("spilt møye").sources[0].url,"https://naob.no/ordbok/spille_2");
+assert.equal(byWord("snart fått er snart gått").status,"kildekontrollert");assert.equal(byWord("snart fått er snart gått").sources[0].url,"https://naob.no/ordbok/fikk");
+assert.equal(byWord("stille i relieff").status,"kildekontrollert");assert.equal(byWord("stille i relieff").sources[0].url,"https://naob.no/ordbok/relieff");
+assert.equal(byWord("gikk en kule varmt").status,"kildekontrollert");assert.equal(byWord("gikk en kule varmt").sources[0].url,"https://ordbokene.no/bm/32610");
+assert.equal(byWord("det er ikke fullt før det renner over").status,"kildekontrollert");assert.equal(byWord("det er ikke fullt før det renner over").sources[0].url,"https://naob.no/ordbok/renne_4");
+assert.equal(byWord("notere seg bak øret").status,"kildekontrollert");assert.equal(byWord("notere seg bak øret").sources[0].url,"https://ordbokene.no/nob/bm/129323");
+assert.equal(byWord("den som er tro i smått, er også tro i stort").status,"kildekontrollert");assert.equal(byWord("den som er tro i smått, er også tro i stort").sources[0].url,"https://bibel.no/nettbibelen/les/nb-2011?book=LUK&chapter=16");
