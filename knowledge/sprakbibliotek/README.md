@@ -181,3 +181,6 @@ Sju kandidater med tilgjengelige NAOB-artikler kontrollert 2026-12-09: trøskne 
 
 ## V47 – 1019 registrerte kildekontrollerte oppføringer
 Sju eksisterende kandidater dokumentert 2026-12-09 med NAOB og Bokmålsordboka. Skiller direkte belegg, utdrag av faste uttrykk og nær/negert form i betydningsfeltet. Ingen ny etymologi eller betydningsgruppe; 611 etymologiske opplysninger, 211 grupper, 960 eksempler. Tidligere kildestatus ikke individuelt reverifisert. Alle tidligere data, ID-er, originalformer, klisjekoblinger og grupper bevart. Full CI gjenstår.
+
+## V48 – 1028 registrerte kildekontrollerte oppføringer
+Ni eksisterende kandidater kontrollert 2026-12-09 mot NAOB og Bokmålsordboka: seks direkte uttrykk og tre nærvarianter (med vondt skal vondt fordrives; ta ondet med rota; sette en kile inn i) med kildeform forklart i betydningsfeltet. 1028/1170, 612 etymologiske opplysninger, 213 grupper, 985 medlemskap, 965 redaksjonelle eksempler. Ingen sikker opprinnelse påstått for uttrykk som bare har bruksbelegg. Alle tidligere kontrollerte oppføringer, originalformer, ID-er, klisjekoblinger og grupper bevart. Tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
