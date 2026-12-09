@@ -187,6 +187,23 @@ assert.match(blockedView.buildClaimEvidenceMarkup({
   analysisQuality:{claims:assertArticleEvidence}
 }), /«Et bearbeidet kildepunkt»/);
 
+const originalSource = host.dataset.sourceText;
+host.dataset.sourceText = "Målingen omfatter tre skoler. Utvalget var ikke tilfeldig.";
+const exactParts = {runId:"run_current", canonicalAnalysis:{
+  analysisEvidenceStatus:"extractive_only", sourceResearchBrief:{
+    status:"source_bound_review", verifiedInterpretation:false,
+    observation:{quote:"Målingen omfatter tre skoler."},
+    limitation:{quote:"Utvalget var ikke tilfeldig."}
+  }
+}};
+blockedView.renderAutoOutputPayload(exactParts);
+assert.match(host.innerHTML,/«Målingen omfatter tre skoler\.»/);
+blockedView.renderAutoOutputPayload({...exactParts,articleEvidenceDerived:true});
+assert.match(host.innerHTML,/Bearbeidet kildegrunnlag \(ikke ordrette sitater\)/);
+assert.match(host.innerHTML,/Målingen omfatter tre skoler/);
+assert.doesNotMatch(host.innerHTML,/«Målingen omfatter tre skoler|hentet ordrett fra den aktive teksten/);
+host.dataset.sourceText = originalSource;
+
 (async()=>{
   const run = {runId:"probe_article"};
   let bundleOptions, renderCalls = 0, generated=0;

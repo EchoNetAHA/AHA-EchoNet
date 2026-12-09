@@ -104,3 +104,80 @@ test("uncertainty about two opening possibilities is not resolved into a claim",
   const result = await replay("uncertainty", text, earlier);
   assert.equal(result.synthesis.candidates.length,1,JSON.stringify(result.validation_errors));
 });
+
+const onlyDate = "Leveringen kommer en halvtime før porten åpner den 2028-05-10.";
+const onlyPlace = "Leveringen til Lund senter kommer en halvtime før porten åpner.";
+const neither = "Leveringen kommer en halvtime før porten åpner.";
+for (const [label,claim] of [["only date",onlyDate],["only place",onlyPlace],["neither",neither]]) {
+  test(`secondary timing with ${label} uses the uniquely stated scope and checks the clocks`, async () => {
+    const right = await replay("why_it_matters",claim,later);
+    assert.equal(right.synthesis.candidates.length,1,JSON.stringify(right.validation_errors));
+    const stale = await replay("why_it_matters",claim,earlier);
+    assert.equal(stale.synthesis.candidates.length,0,JSON.stringify(stale.validation_errors));
+    assert.ok(stale.validation_errors.includes("candidate:0:paired_timing_difference_incorrect"));
+  });
+}
+
+test("missing scope must not be borrowed from a source if the main answer lists two dates", async () => {
+  const multi = {note:note+" Leveringen til Lund senter kommer klokken 10:15 den 2028-05-11.",
+    insight:"For Lund senter må planen for levering via porten samkjøres den 2028-05-10 og den 2028-05-11. Avklar mottak."};
+  const result = await replay("abstraction",onlyPlace,later+" Porten til Lund senter åpner klokken 10:45 den 2028-05-11.",multi);
+  assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
+  assert.ok(result.validation_errors.includes("candidate:0:paired_timing_premises_not_cited"));
+});
+
+test("an unspecific question and an unrelated timing plan are not blocked", async () => {
+  const open = await replay("uncertainty","Avklar om leveringen kommer en halvtime før porten åpner.",earlier);
+  const separate = await replay("why_it_matters","Pauserommet bør ryddes en halvtime før serveringen.",earlier);
+  for (const r of [open,separate]) assert.equal(r.synthesis.candidates.length,1,JSON.stringify(r.validation_errors));
+});
+
+test("held-out wording: explicit place with a Norwegian date in the headline and reverse role", async () => {
+  const shortened = "Porten til Bøk lager åpner et kvarter før leveringen.";
+  const first = await replay("abstraction",shortened,dockOpensEarlier,dock);
+  const changed = await replay("abstraction",shortened,dockOpensLater,dock);
+  assert.equal(first.synthesis.candidates.length,1,JSON.stringify(first.validation_errors));
+  assert.equal(changed.synthesis.candidates.length,0,JSON.stringify(changed.validation_errors));
+});
+
+test("held-out scope shift: a date in a different headline sentence does not fill in the timing scope", async () => {
+  const split = {...dock,insight:"Bøk lager må samkjøre planene for porten og levering. Kjøkkenet har lageropptelling den 19. mars 2029."};
+  const result = await replay("uncertainty","Porten til Bøk lager åpner et kvarter før leveringen.",dockOpensEarlier,split);
+  assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
+});
+
+test("held-out scope shift: a second venue makes an unqualified delivery ambiguous", async () => {
+  const other = " Leveringen til Gran lager kommer klokken 16:10 den 2029-03-19.";
+  const added = {...dock,note:dock.note+other,insight:"Bøk lager og Gran lager må samkjøre planene for porten og levering den 19. mars 2029."};
+  const result = await replay("why_it_matters","Leveringen kommer et kvarter etter at porten åpner.",dockOpensEarlier+" Porten til Gran lager åpner klokken 16:25 den 2029-03-19.",added);
+  assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
+});
+
+test("a direction-only conclusion uses the measured order without inventing a duration", async () => {
+  const dateOnly = "Leveringen kommer før porten åpner den 2028-05-10.";
+  const fullyScoped = "Leveringen til Lund senter kommer før porten åpner den 2028-05-10.";
+  for (const [field,claim] of [["insight",fullyScoped],["abstraction",dateOnly]]) {
+    const positive = await replay(field,claim,later);
+    assert.equal(positive.synthesis.candidates.length,1,JSON.stringify(positive.validation_errors));
+    assert.equal(positive.synthesis.candidates[0][field],claim);
+    const stale = await replay(field,claim,earlier);
+    assert.equal(stale.synthesis.candidates.length,0,JSON.stringify(stale.validation_errors));
+  }
+});
+
+test("reverse order with no minute count still rejects simultaneity and a swapped source", async () => {
+  const claim = "Porten til Bøk lager åpner før leveringen.";
+  for (const [source,want] of [
+    [dockOpensEarlier,1],[dockOpensLater,0],[dockOpensLater.replace("15:25","15:10"),0]
+  ]) {
+    const actual = await replay("abstraction",claim,source,dock);
+    assert.equal(actual.synthesis.candidates.length,want,JSON.stringify(actual.validation_errors));
+  }
+});
+
+test("a separate timing qualifier may not be silently reduced to order", async () => {
+  const vague = "Leveringen til Lund senter kommer rett før porten åpner den 2028-05-10.";
+  const result = await replay("why_it_matters",vague,later);
+  assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
+  assert.ok(result.validation_errors.includes("candidate:0:paired_timing_premises_not_cited"));
+});

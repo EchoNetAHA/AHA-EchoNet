@@ -378,15 +378,17 @@
           && typeof step.question === "string"
           && typeof step.sourceQuote === "string"
           && source.includes(step.sourceQuote));
+      const derived = payload?.articleEvidenceDerived === true;
+      const exhibit = value => derived ? safeMarkupText(value) : `«${safeMarkupText(value)}»`;
       return `<section class="auto-output-group" data-group="source-research-brief">
         <h3>Kildebasert forskningsutdrag</h3>
         <article class="auto-card" data-auto-card="source-research-brief">
-          <p><strong>Arbeidsutdrag – ikke godkjent faglig innsikt.</strong> Utdragene under er hentet ordrett fra den aktive teksten.</p>
-          <p><strong>Rapportert observasjon:</strong> «${safeMarkupText(observation)}»</p>
-          <p><strong>Metode eller begrensning:</strong> «${safeMarkupText(limitation)}»</p>
-          ${otherSource ? `<p><strong>Et annet spor i materialet:</strong> «${safeMarkupText(otherSource)}»</p>` : ""}
+          <p><strong>Arbeidsutdrag – ikke godkjent faglig innsikt.</strong> ${derived ? "Bearbeidet kildegrunnlag (ikke ordrette sitater)." : "Utdragene under er hentet ordrett fra den aktive teksten."}</p>
+          <p><strong>Rapportert observasjon:</strong> ${exhibit(observation)}</p>
+          <p><strong>Metode eller begrensning:</strong> ${exhibit(limitation)}</p>
+          ${otherSource ? `<p><strong>Et annet spor i materialet:</strong> ${exhibit(otherSource)}</p>` : ""}
           ${researchPath.length === 3 ? `<h4>Foreslått undersøkelsessti</h4><ol>${researchPath.map((step) => `<li><strong>${safeMarkupText(step.label)}:</strong> ${safeMarkupText(step.question)}</li>`).join("")}</ol>` : steps.length ? `<h4>Kontroller videre</h4><ol>${steps.map((step) => `<li>${safeMarkupText(step)}</li>`).join("")}</ol>` : ""}
-          <p><strong>Usikkerhet:</strong> Dette er kildeutdrag og kontrollspørsmål, ikke en selvstendig eller verifisert tolkning.</p>
+          <p><strong>Usikkerhet:</strong> Dette er ${derived ? "bearbeidede kildepunkter" : "kildeutdrag"} og kontrollspørsmål, ikke en selvstendig eller verifisert tolkning.</p>
         </article>
       </section>`;
     }

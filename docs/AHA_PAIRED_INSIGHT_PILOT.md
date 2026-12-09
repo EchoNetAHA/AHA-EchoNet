@@ -234,3 +234,19 @@ verbatim year-and-place rows before they can support a gap, even if the gap
 happens to be correct. Open uncertainty is retained; a separate numeric
 assertion after a contrast is checked. No new table selection or general
 statistical language parsing is implied.
+
+A short timing comparison in a secondary field may omit the venue or date
+only when the same explicit venue and day are stated together in the main
+answer. The calculation still requires independent exact cited role/clock
+premises. An omitted venue is not inferred when the two texts support
+multiple venues; an omitted date is not inferred from multiple dates or
+from a date mentioned for another matter in a different sentence.
+
+A bare before/after assertion only checks order; it does not assert a
+minute count. Coincident times do not satisfy it, and a modifier such as
+“rett før” does not automatically reduce to the bare comparison.
+
+In Chat, the active knowledge view and research brief read the same article-derived
+evidence flag as the interpretation output does. Neither displays
+processed article evidence as a direct quotation when the user switches
+views; exact excerpts from pasted text retain quotation marks.

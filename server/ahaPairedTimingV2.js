@@ -1,7 +1,8 @@
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 
 // Compare two dated local times, with one cited premise per source.
-// This does not infer a date, time zone, opening interval or availability.
+// An omitted scope in a secondary statement may be resolved only from
+// the exact, unique scope explicitly stated in its main statement.
 const venue = String.raw`(?<venue>[\p{L}][\p{L} -]{2,79}?)`;
 const monthNames = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
 const month = monthNames.join("|");
@@ -15,8 +16,16 @@ const order = String.raw`(?<direction>før|etter(?:\s+at)?)`;
 const prefix = String.raw`(?:(?:rettelse|oppdatert|korrigering):\s*)?`;
 const arrival = new RegExp(String.raw`^${prefix}leveringen\s+til\s+${venue}\s+(?:er\s+planlagt|er\s+satt\s+til|kommer)\s+(?:klokken|kl\.?)\s+${clock}\s+${dayMarker}$`,"iu");
 const opening = new RegExp(String.raw`^${prefix}porten\s+til\s+${venue}\s+åpner\s+(?:klokken|kl\.?)\s+${clock}\s+${dayMarker}$`,"iu");
-const relation = new RegExp(String.raw`^leveringen\s+til\s+${venue}\s+(?:er|kommer)\s+(?:${duration}\s+${order}|samtidig\s+som)\s+porten\s+åpner\s+${dayMarker}$`,"iu");
-const reverseRelation = new RegExp(String.raw`^porten\s+til\s+${venue}\s+åpner\s+(?:${duration}\s+${order}\s+leveringen|samtidig\s+som\s+leveringen)\s+${dayMarker}$`,"iu");
+function relationPatterns(place, day) {
+  return [
+    new RegExp(String.raw`^leveringen${place}\s+(?:er|kommer)\s+(?:(?:${duration}\s+)?${order}|samtidig\s+som)\s+porten\s+åpner${day}$`,"iu"),
+    new RegExp(String.raw`^porten${place}\s+åpner\s+(?:(?:${duration}\s+)?${order}\s+leveringen|samtidig\s+som\s+leveringen)${day}$`,"iu"),
+  ];
+}
+const placeSuffix = String.raw`\s+til\s+${venue}`;
+const daySuffix = String.raw`\s+${dayMarker}`;
+const primaryRelations = relationPatterns(placeSuffix, daySuffix);
+const secondaryRelations = relationPatterns(`(?:${placeSuffix})?`, `(?:${daySuffix})?`);
 // Preserve a day ordinal (e.g., “15. desember 2026”) when finding sentence
 // boundaries; still split a sentence ending in that year.
 const sentenceBoundary = new RegExp(String.raw`(?<=[.!?])\s+(?!(?:${month})\s+20\d{2}\b)(?=\p{L})|[\r\n]+`,"iu");
@@ -101,6 +110,23 @@ function comparableTimingPlaces(facts) {
   return places;
 }
 
+const phrase = v => " "+normalizeVenue(v).replace(/[^\p{L}\p{N} -]/gu," ")+" ";
+const mentionsVenue = (text, place) => phrase(text).includes(" "+place+" ");
+const daysIn = text => new Set([...text.matchAll(datesInText)].map(match=>canonicalDay(match[0])).filter(Boolean));
+
+function scopedSecondaryTiming(stated, mainInsight, full) {
+  const places = comparableTimingPlaces(full);
+  const related = [...places].filter(place => mentionsVenue(mainInsight,place));
+  // Do not infer an unnamed venue from a pair with multiple plans; don't
+  // combine the venue of one sentence with a date from another topic.
+  const place = stated.venue ? normalizeVenue(stated.venue) : places.size===1 && related.length===1 ? related[0] : null;
+  if (!place || !places.has(place)) return null;
+  const mainDays=daysIn(mainInsight);
+  const day = stated.date ? canonicalDay(stated.date) : mainDays.size===1 ? [...mainDays][0] : null;
+  if (!day || !lines(mainInsight).some(line=>mentionsVenue(line,place) && daysIn(line).has(day))) return null;
+  return {place,day};
+}
+
 function uncheckedTimingComparison(line, places, previous) {
   if (!places.size || !line) return false;
   const arrives = /(?<!\p{L})(?:levering(?:en)?|varebil(?:en)?|sjåfør(?:en)?)(?!\p{L})/iu.test(line);
@@ -108,15 +134,14 @@ function uncheckedTimingComparison(line, places, previous) {
   const relative = /(?<!\p{L})(?:før|etter|samtidig|i forveien|i forkant av)(?!\p{L})/iu.test(line)
     || /\b(?:ventet|måtte vente)\b/iu.test(line);
   if (!arrives || !gate || !relative || ![...line.matchAll(datesInText)].length) return false;
-  const phrase = v => " "+normalizeVenue(v).replace(/[^\p{L}\p{N} -]/gu," ")+" ";
-  const present = [...places].filter(place=>phrase(line).includes(" "+place+" "));
+  const present = [...places].filter(place=>mentionsVenue(line,place));
   if (present.length) return true;
   // A single local place referenced in the immediately preceding sentence
   // may be the topic; it is not enough to approve any precise arithmetic.
-  return [...places].filter(place=>phrase(previous).includes(" "+place+" ")).length === 1;
+  return [...places].filter(place=>mentionsVenue(previous,place)).length === 1;
 }
 
-export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
+export function pairedTimingErrors(insight, quotesBySource, sourcePair, mainInsight = null) {
   const full = Object.fromEntries(sources.map(side=>[side,timingFacts(sourcePair[side])]));
   const cited = Object.fromEntries(sources.map(side=>[side,(quotesBySource[side]??[]).flatMap(timingFacts)]));
   const places = comparableTimingPlaces(full);
@@ -124,6 +149,7 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
   let previous="";
   for (const line of lines(insight).flatMap(splitPairedContrasts)) {
     const clause=reviewablePairedClause(line);
+    const [relation,reverseRelation] = mainInsight===null ? primaryRelations : secondaryRelations;
     const forward=clause ? relation.exec(clause)?.groups : null;
     const stated=forward ?? (clause ? reverseRelation.exec(clause)?.groups : null);
     if (!stated) {
@@ -133,9 +159,12 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
       continue;
     }
     previous=line;
-    const place = normalizeVenue(stated.venue), day=canonicalDay(stated.date);
+    const scope = stated.venue && stated.date
+      ? {place:normalizeVenue(stated.venue),day:canonicalDay(stated.date)}
+      : scopedSecondaryTiming(stated, mainInsight ?? "", full);
     const gap=gapMinutes(stated.gap);
-    if (!day || gap === null) { errors.add("paired_timing_premises_not_cited"); continue; }
+    if (!scope?.day || gap === null) { errors.add("paired_timing_premises_not_cited"); continue; }
+    const {place,day}=scope;
     const supported=[];
     for (const pair of roleOrders) {
       const readings=pair.map((side,i)=>sourceReadings(cited[side],timingRoles[i],place,day));
@@ -149,8 +178,14 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair) {
       supported.push(times);
     }
     if (!supported.length) { errors.add("paired_timing_premises_not_cited"); continue; }
-    const signed=gap*(stated.direction?.toLowerCase()==="før"?-1:1)*(forward?1:-1);
-    if ((stated.gap!==undefined && gap===0) || !supported.every(([arrives,opens])=>arrives-opens===signed)) errors.add("paired_timing_difference_incorrect");
+    const direction = (stated.direction?.toLowerCase()==="før" ? -1 : 1) * (forward ? 1 : -1);
+    const supportedRelation = ([arrives,opens]) => {
+      const actual = arrives-opens;
+      // A bare "before/after" says nothing about the size of the gap.
+      if (stated.direction && stated.gap===undefined) return Math.sign(actual)===direction;
+      return (stated.gap===undefined || gap!==0) && actual===gap*direction;
+    };
+    if (!supported.every(supportedRelation)) errors.add("paired_timing_difference_incorrect");
   }
   return [...errors];
 }

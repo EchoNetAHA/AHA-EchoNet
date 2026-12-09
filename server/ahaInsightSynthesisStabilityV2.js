@@ -567,7 +567,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     // headline cannot make a conflicting secondary assertion safe to show.
     const composedErrors = new Set();
     for (const field of ["insight", "abstraction", "why_it_matters", "uncertainty"]) {
-      for (const code of pairedTimingErrors(candidate[field], quotesBySource, sourcePair)) composedErrors.add(code);
+      for (const code of pairedTimingErrors(candidate[field], quotesBySource, sourcePair, field==="insight" ? null : candidate.insight)) composedErrors.add(code);
       for (const code of pairedTypedAnnualErrors(candidate[field], supportQuotes, sourcePair, {secondary:field!=="insight"})) composedErrors.add(code);
       if (field !== "insight") {
         const assertions = String(candidate[field] ?? "").split(/(?<=[.!?])\s+|[\r\n]+/u)

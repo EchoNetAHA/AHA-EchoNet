@@ -68,6 +68,7 @@ view.showKnowledgeMap();
 assert.ok(rendered.some(([target, html]) => target === 'panel' && html.includes('ikke nok innsikter')));
 
 const activeRendered = [];
+let articleDerived = false;
 const activeView = context.AHAChatKnowledgeView.create({
   subjectId: 'sub_test',
   loadChamberFromStorage: () => ({ insights: [] }),
@@ -93,6 +94,7 @@ const activeView = context.AHAChatKnowledgeView.create({
   readLatestAcademicContext: () => ({
     sourceText: 'AI i læring',
     payload: {
+      articleEvidenceDerived: articleDerived,
       canonicalAnalysis: {
         theme: 'AI og læring',
         mainTension: 'automatisering kontra egen vurdering',
@@ -133,6 +135,15 @@ assert.match(activeRendered.at(-1), /data-analysis-quality="too_generic"/);
 assert.match(activeRendered.at(-1), /data-analysis-quality="misinterpreted"/);
 assert.match(activeRendered.at(-1), /data-analysis-quality="missing_evidence"/);
 assert.doesNotMatch(activeRendered.at(-1), /ikke nok innsikter/);
+
+assert.match(activeRendered.at(-1), /Belegg:<\/strong> «AI i læring»/);
+articleDerived = true;
+activeView.showKnowledgeMap();
+assert.match(activeRendered.at(-1), /Bearbeidet kildegrunnlag \(ikke ordrett sitat\):<\/strong> AI i læring/);
+assert.doesNotMatch(activeRendered.at(-1), /«AI i læring»/);
+articleDerived = false;
+activeView.showKnowledgeMap();
+assert.match(activeRendered.at(-1), /Belegg:<\/strong> «AI i læring»/);
 
 const html = fs.readFileSync('chat.html', 'utf8');
 assert.ok(html.indexOf('js/ahaChatKnowledgeView.js') < html.indexOf('js/ahaChat.js'));
