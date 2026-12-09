@@ -181,3 +181,12 @@ Sju kandidater med tilgjengelige NAOB-artikler kontrollert 2026-12-09: trøskne 
 
 ## V47 – 1019 registrerte kildekontrollerte oppføringer
 Sju eksisterende kandidater dokumentert 2026-12-09 med NAOB og Bokmålsordboka. Skiller direkte belegg, utdrag av faste uttrykk og nær/negert form i betydningsfeltet. Ingen ny etymologi eller betydningsgruppe; 611 etymologiske opplysninger, 211 grupper, 960 eksempler. Tidligere kildestatus ikke individuelt reverifisert. Alle tidligere data, ID-er, originalformer, klisjekoblinger og grupper bevart. Full CI gjenstår.
+
+## V48 – 1028 registrerte kildekontrollerte oppføringer
+Ni eksisterende kandidater kontrollert 2026-12-09 mot NAOB og Bokmålsordboka: seks direkte uttrykk og tre nærvarianter (med vondt skal vondt fordrives; ta ondet med rota; sette en kile inn i) med kildeform forklart i betydningsfeltet. 1028/1170, 612 etymologiske opplysninger, 213 grupper, 985 medlemskap, 965 redaksjonelle eksempler. Ingen sikker opprinnelse påstått for uttrykk som bare har bruksbelegg. Alle tidligere kontrollerte oppføringer, originalformer, ID-er, klisjekoblinger og grupper bevart. Tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
+
+## V49 – 1036 registrerte kildekontrollerte oppføringer
+Åtte eksisterende kandidater kontrollert 2026-12-09 mot NAOB, Bokmålsordboka og Bibelselskapets Nettbibel (Luk 16,10 i 1978 og 2011). Befippelsen og gikk en kule varmt er bøyde former. Ordtaket det er ikke fullt før det renner over er attestert, men NAOB gir ikke egen overført definisjon. Ingen sikker etymologi utledet fra grunnord alene. 1036/1170, 614 etymologiske opplysninger, 214 grupper, 988 medlemskap, 968 redaksjonelle eksempler. Uavklarte eller utilgjengelige oppslag utsatt. Tidligere kildestatus videreført uten individuell ny kontroll. Alle tidligere oppføringer, ID-er, originalformer, grupper og klisjekoblinger bevart. Full CI gjenstår.
+
+## V50 – 1042 registrerte kildekontrollerte oppføringer
+Seks eksisterende kandidater kontrollert 2026-12-09 mot tilgjengelige ordbokutdrag (NAOB og Collins), Riksmålsforbundet, Klisjeer og redaksjonelle bruksbelegg i Agenda Magasin, Psykologtidsskriftet og Stavanger Aftenblad. Skiller ordbokform og nærvariant fra registerets originalform. Ingen ny sikker etymologi påstått. 1042/1170, 614 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere kildestatus ikke individuelt reverifisert; uoppnåelige oppslag utsatt. Alle tidligere data, ord-ID-er, originalformer, grupper og klisjekoblinger bevart. Full CI gjenstår.
