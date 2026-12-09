@@ -9,10 +9,10 @@ export function validateSimulationJob(job){
  throw Error('Ugyldig svar fra prøveserveren.');
  return job;
 }
-export function createSimulationClient({token,fetchImpl=globalThis.fetch}={}){
- if(typeof token!=='string'||token.length<32||token.length>512||/\s/.test(token)||typeof fetchImpl!=='function')throw Error('Ugyldig operatørtilgang.');
+function simulationTransport({getToken,origin='',fetchImpl}){
  async function request(path,method='GET',body){
-  const res=await fetchImpl(path,{method,redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const token=await getToken();
+  const res=await fetchImpl(origin+path,{method,redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
   if(!res.ok)throw Error(res.status===401?'Tilgang avvist.':res.status===409?'En prøveøkt er aktiv eller krever avstemming.':'Prøveserveren svarte med feil '+res.status+'.');
   return res.json();
  }
@@ -21,6 +21,22 @@ export function createSimulationClient({token,fetchImpl=globalThis.fetch}={}){
   async start(count,durationMinutes){if(!Number.isSafeInteger(count)||count<1||count>20||!Number.isSafeInteger(durationMinutes)||durationMinutes<1||durationMinutes>120)throw Error('Velg 1–20 oppgaver og 1–120 minutter.');return validateSimulationJob(await request(ROUTE,'POST',{count,durationMinutes}));},
   async stop(id){if(!UUID.test(id))throw Error('Ugyldig økt.');return validateSimulationJob(await request(ROUTE+'/'+id+'/stop','POST'));}
  };
+}
+export function createSimulationClient({token,fetchImpl=globalThis.fetch}={}){
+ if(typeof token!=='string'||token.length<32||token.length>512||/\s/.test(token)||typeof fetchImpl!=='function')throw Error('Ugyldig operatørtilgang.');
+ return simulationTransport({getToken:async()=>token,fetchImpl});
+}
+// Deployment-owned HTTPS origin only. Never use a URL entered by the operator,
+// query-string, localStorage, imported inventory, or a redirect as token target.
+export function createAhaRemoteSimulationClient({deploymentOrigin,sessionProvider,fetchImpl=globalThis.fetch}={}){
+ let url;
+ try{url=new URL(deploymentOrigin);}catch{throw Error('Prøveserver ikke konfigurert.');}
+ if(url.protocol!=='https:'||url.origin!==deploymentOrigin||url.username||url.password||typeof sessionProvider!=='function'||typeof fetchImpl!=='function')throw Error('Ugyldig prøveserver.');
+ return simulationTransport({origin:url.origin,fetchImpl,getToken:async()=>{
+  const session=await sessionProvider(),token=session?.access_token;
+  if(typeof token!=='string'||token.length<20||token.length>8192||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('Logg inn i AHA først.');
+  return token;
+ }});
 }
 export function mountSimulationPanel(doc){
  // Marker inserted only by the explicitly started private staging service.
