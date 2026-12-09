@@ -81,23 +81,33 @@ test("existing retry can recover with an evidenced year", async () => {
   assert.equal(response.synthesis.candidates[0].insight, valid);
 });
 
-test("existing SSB comparison recovers once the article quote includes both calendar years and values", async () => {
+test("existing SSB comparison recovers the source paragraph without a second model call", async () => {
   const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
   const [, , [noteText, articleText], insight, original] = longSourceScopeCases
     .find(([id]) => id === "strøm: samme serie gir nedgang");
-  const bad = await simulate(articleText, insight, original.evidence, null, noteText);
-  assert.deepEqual(bad.response.synthesis.candidates, []);
-  assert.ok(bad.response.validation_errors.includes("candidate:0:paired_year_not_cited:2025"));
-
-  const evidence = [
-    original.evidence[0],
-    { quote: articleText.split("\n\n")[1], role: "supports" }
-  ];
-  const { response, calls } = await simulate(articleText, insight, original.evidence,
-    { ...candidate, insight, evidence }, noteText);
-  assert.equal(calls.length, 2);
+  const { response, calls } = await simulate(articleText, insight, original.evidence, null, noteText);
+  assert.equal(calls.length, 1);
   assert.deepEqual(response.evidence_sources, [["note", "article"]]);
   assert.equal(response.synthesis.candidates[0].insight, insight);
+  assert.equal(response.synthesis.candidates[0].evidence[1].quote, articleText.split("\n\n")[1]);
+  assert.deepEqual(response.synthesis.candidates[0].evidence[0], original.evidence[0]);
+});
+
+test("recovery cannot supply numbers from another paragraph", async () => {
+  const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+  const [, , [noteText, articleText], insight, original] = longSourceScopeCases
+    .find(([id]) => id === "strøm: samme serie gir nedgang");
+  const separated = articleText.replace("». Tabellen viser", "».\n\nTabellen viser");
+  const { response } = await simulate(separated, insight, original.evidence, null, noteText);
+  assert.deepEqual(response.synthesis.candidates, []);
+});
+
+test("recovery rejects a false difference even with the right quoted years", async () => {
+  const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+  const [, , [noteText, articleText], insight, original] = longSourceScopeCases
+    .find(([id]) => id === "strøm: samme serie gir nedgang");
+  const { response } = await simulate(articleText, insight.replace("383","38,3"), original.evidence, null, noteText);
+  assert.deepEqual(response.synthesis.candidates, []);
 });
 
 const consumption = "Sammenlign strøm i boliger og fritidsboliger per husholdning: fra 15 660 kWh i 2024 til 15 277 kWh i 2025, et fall på 383 kWh.";
@@ -230,3 +240,17 @@ for (const [label, claim, alternative, show] of denominatorCases) {
     if (!show) assert.ok(response.validation_errors.some(code => /paired_annual_(?:denominator|values)/u.test(code)));
   });
 }
+
+test("recovery leaves an ambiguous or oversized source paragraph blocked", async () => {
+  const { longSourceScopeCases } = await import("../scripts/aha-long-source-scope-fixtures.mjs");
+  const [, , [noteText, articleText], insight, original] = longSourceScopeCases
+    .find(([id]) => id === "strøm: samme serie gir nedgang");
+  const row = articleText.split("\n\n")[1];
+  for (const source of [
+    articleText+"\n\n"+original.evidence[1].quote,
+    articleText.replace(row, row+" "+("Flere opplysninger i samme avsnitt. ".repeat(8)))
+  ]) {
+    const { response } = await simulate(source, insight, original.evidence, null, noteText);
+    assert.deepEqual(response.synthesis.candidates, []);
+  }
+});

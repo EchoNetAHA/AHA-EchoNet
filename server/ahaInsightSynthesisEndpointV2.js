@@ -55,6 +55,40 @@ function synthesisErrorBody(error, extra = {}) {
   }, extra);
 }
 
+// This is narrower than a model retry: only a quote may change, and only
+// within its original paragraph. Every validator still sees the new result.
+function repairPairedAnnualQuote(synthesis, sourcePair, sourceText, requirements, errors) {
+  if (synthesis.candidates.length !== 1 ||
+      !errors.includes("candidate:0:paired_annual_values_not_supported") ||
+      errors.some(code => code !== "candidate:0:paired_annual_values_not_supported" &&
+        !/^candidate:0:paired_year_not_cited:\d{4}$/u.test(code))) return null;
+
+  const [candidate] = synthesis.candidates;
+  const repairs = [];
+  for (const [index, evidence] of candidate.evidence.entries()) {
+    if (evidence.role !== "supports") continue;
+    const originals = [sourcePair.note, sourcePair.article].filter(text => text.includes(evidence.quote));
+    if (originals.length !== 1 || originals[0].indexOf(evidence.quote) !== originals[0].lastIndexOf(evidence.quote)) continue;
+    const [source] = originals;
+    const matches = source.split(/\r?\n[ \t]*\r?\n/u).map(paragraph => paragraph.trim())
+      .filter(paragraph => paragraph.includes(evidence.quote));
+    if (matches.length !== 1 || matches[0].length > 420 || matches[0] === evidence.quote) continue;
+
+    const expanded = {...synthesis,candidates:[{...candidate,evidence: candidate.evidence.map((entry,j) =>
+      j === index ? {...entry,quote:matches[0]} : entry)}]};
+    let validated;
+    try {
+      validated = requireValidSynthesisPayload(expanded, sourceText, requirements);
+    } catch {
+      continue;
+    }
+    const provenance = resolvePairedEvidence(validated, sourcePair);
+    if (provenance.errors.length || !validateStabilitySynthesis(validated, sourceText).ok) continue;
+    repairs.push({synthesis: validated, evidenceSources: provenance.evidenceSources});
+  }
+  return repairs.length === 1 ? repairs[0] : null;
+}
+
 function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
   return async function insightSynthesisHandlerV2(req, res) {
     if (!hasOpenAIKey || !openai) {
@@ -165,6 +199,15 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
         const provenance = paired ? resolvePairedEvidence(synthesis, sourcePair) : null;
         if (stability.ok && !provenance?.errors.length) {
           evidenceSources = provenance?.evidenceSources;
+          successfulAttempt = attempt;
+          break;
+        }
+        const repair = paired && stability.ok
+          ? repairPairedAnnualQuote(synthesis, sourcePair, sourceText, responseRequirements, provenance.errors)
+          : null;
+        if (repair) {
+          synthesis = repair.synthesis;
+          evidenceSources = repair.evidenceSources;
           successfulAttempt = attempt;
           break;
         }
