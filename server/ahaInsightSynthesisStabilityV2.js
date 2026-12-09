@@ -493,9 +493,9 @@ function explicitScheduleOverlapUncited(candidate, quotesBySource) {
 
 // A rate from an expressly restricted respondent group is not an
 // estimate for a known larger population without independent support.
-const restrictedSample = /\b(?:alle som svarte (?:var med|deltok)|(?:alle )?respondentene var (?:medlemmer|med))\s+i\s+([\p{L} -]{3,78})(?=[.!?]|$)/iu;
-const sampleRatio = /(?:^|[^\p{L}])(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+av\s+(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+(?:svarte|oppga)\b|\b\d{1,3}\s*(?:prosent|%)\s+(?:svarte|oppga)\b/iu;
-const sampleCount = /(?<group>[\p{L} -]{3,78})\s+(?:har|hadde|teller)\s+(?<size>\d[\d ]{0,11})\s+medlemmer\b/iu;
+const restrictedSample = /\b(?:(?:(?:alle|de) som svarte) (?:var med|deltok)|(?:alle )?respondentene var (?:medlemmer|med))\s+i\s+([\p{L} -]{3,78})(?=[.!?]|$)/iu;
+const sampleRatio = /(?:^|[^\p{L}])(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+av\s+(?:\d+|en|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+(?:svarte|oppga|spurte|respondenter)\b|\b\d{1,3}\s*(?:prosent|%)\s+(?:svarte|oppga)\b/iu;
+const sampleCount = /(?:^|[,;]\s*(?:og\s+)?)(?<group>[\p{L} -]{3,78})\s+(?:har|hadde|teller)\s+(?<size>\d[\d ]{0,11})\s+medlemmer\b/iu;
 const populationExtrapolation = /^(?:omtrent\s+|rundt\s+|anslagsvis\s+)?(?<count>\d[\d ]{0,11})\s+av\s+(?:[\p{L}-]+s\s+)?(?<headcount>\d[\d ]{0,11})\s+(?<people>[\p{L}-]{4,40})\s+(?<behavior>[^.!?]{4,150})/iu;
 function sampleExtrapolationUncited(candidate, quotesBySource) {
   return scopedSentences(candidate.insight).some(sentence=>{
@@ -705,6 +705,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_typed_annual_sources_not_independent")) {
     instructions.push("INDEPENDENT PREMISES: For this paired comparison, align the two measurements to verbatim support from distinct source texts. A second quote that supplies neither measurement does not suffice.");
+  }
+  if (hasValidationCode(errors, "paired_typed_annual_visible_qualification")) {
+    instructions.push("SCOPE CHECK: The sentence immediately after the cited figure limits the measured group. Do not compare it with an unqualified figure or apply it to a broader group.");
   }
   if (hasValidationCode(errors, "paired_typed_annual_visible_correction")) {
     instructions.push("CORRECTED SOURCE VALUE: Read the next sentence after the cited measurement. Do not compare the old or out-of-scope value. Cite the correction; omit the comparison if either value is no longer established.");

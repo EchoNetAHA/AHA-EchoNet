@@ -23,6 +23,7 @@ const secondReading = new RegExp(String.raw`^[Vv]ed\s+(?<place>\p{Lu}[\p{L} -]{1
 const trailingPlace = /^(?<topic>[\p{L}][\p{L} -]+?)\s+(?:ved|på|i)\s+(?<place>\p{Lu}[\p{L} -]{1,70})$/u;
 const deltaPattern = new RegExp(String.raw`\b(?:(?<kind>fall|nedgang|økning|oppgang|endring)\s+på\s+(?<value>${amount})\s+(?<unit>${unit})|(?<value2>${amount})\s+(?<unit2>${unit})\s+(?<kind2>mindre|mer|lavere|høyere))(?:\s+per\s+(?<deltaGroup>[\p{L}]+))?(?=\s|$)`,"giu");
 const revisedScopedValue = new RegExp(String.raw`^[Rr]iktig\s+tall\s+for\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+i\s+(?<year>${year})\s+er\s+${observation}$`,"u");
+const measurementQualification = /^(?:(?:men|og)\s+)?(?:tallet|verdien|målingen|estimatet|dette tallet)\s+(?:gjelder|dekker|omfatter|inkluderer|er målt for)\s+(?:bare|kun|utelukkende)\s+(?!ikke\b)\p{L}/iu;
 const lateQualification = /\b(?:rettelse|korrigering|korrigert|revidert|gjelder bare|omfatter bare|kun for|oppdatert tall)\b/iu;
 
 const sentences = text => text.split(/(?<=[.!?])\s+|[\r\n]+/u).map(line=>line.trim().replace(/\.$/u,""));
@@ -33,11 +34,11 @@ function thousandths(text) {
   return Number.isSafeInteger(result) ? result : NaN;
 }
 const placeKey = text => (text ?? "").toLowerCase().trim().replace(/\s+/gu," ");
-const metricAliases = new Map([["matavfall","matavfallet"],["utslippsmengde","utslippet"],["sykkeltid","sykkeltiden"],["reisetid","reisetiden"]]);
+const metricAliases = new Map([["matavfall","matavfallet"],["utslippsmengde","utslippet"]]);
 const canonicalMetric = text => {
   const label = metricKey(text);
   const key = label.replace(/^gjennomsnittlig /u,"");
-  return metricAliases.get(key) ?? key;
+  return metricAliases.get(key) ?? key.replace(/tid(?:en|a)$/u,"tid");
 };
 function splitScope(subject) {
   const trailing = trailingPlace.exec(subject)?.groups;
@@ -46,13 +47,26 @@ function splitScope(subject) {
 }
 function getRows(supportQuotes, sourcePair) {
   const results = [], scopedReadings = [];
-  const append = (fields, quote) => {
+  const append = (fields, quote, line) => {
     const {metric,year,value,unit,group,place} = fields;
     const {topic,place:metricPlace} = splitScope(metric);
     if (place && metricPlace && placeKey(place)!==placeKey(metricPlace)) return;
     const scope = placeKey(place || metricPlace), measurement = unit.toLowerCase();
     const sources = Object.entries(sourcePair??{}).filter(([,source])=>typeof source==="string"&&source.includes(quote));
     const sourceKey = sources.length===1 ? sources[0][0] : null;
+    const qualified = sources.some(([,source])=>{
+      // Bind a qualifier to the actual measurement row, not the end of
+      // a long citation. A paragraph break does not bind anaphora.
+      const rowOffset = quote.indexOf(line);
+      if (!line || rowOffset<0) return false;
+      for (let at=source.indexOf(quote); at>=0; at=source.indexOf(quote,at+1)) {
+        const after = source.slice(at+rowOffset+line.length);
+        const boundary = /^[.!?][ \t]*(?:\r?\n[ \t]*)?/u.exec(after)?.[0];
+        if (!boundary || /^[.!?][ \t]*\r?\n[ \t]*\r?\n/u.test(after)) continue;
+        if (measurementQualification.test(sentences(after.slice(boundary.length))[0] ?? "")) return true;
+      }
+      return false;
+    });
     const corrected = sources.some(([,source]) => {
       const at = source.indexOf(quote);
       const after = source.slice(at+quote.length).replace(/^\s*\.\s*/u,"");
@@ -71,24 +85,24 @@ function getRows(supportQuotes, sourcePair) {
       }
       return repeated.test(next);
     });
-    results.push({metric:canonicalMetric(topic),year,value:thousandths(value),unit:measurement,group:group.toLowerCase(),place:scope,sourceKey,corrected,average:/^gjennomsnittlig /iu.test(topic)});
+    results.push({metric:canonicalMetric(topic),year,value:thousandths(value),unit:measurement,group:group.toLowerCase(),place:scope,sourceKey,corrected,qualified,average:/^gjennomsnittlig /iu.test(topic)});
   };
   for (const quote of supportQuotes) {
-    if (lateQualification.test(quote)) continue;
     const lines = sentences(quote);
+    if (lines.some(line=>lateQualification.test(line) && !measurementQualification.test(line))) continue;
     for (const line of lines) {
       const m = rowEndYear.exec(line) ?? rowStartYear.exec(line) ?? recordedAt.exec(line);
-      if (m) append(m.groups,quote);
+      if (m) append(m.groups,quote,line);
       const water = usedWater.exec(line)?.groups;
-      if (water) append({...water,metric:"vannforbruket"},quote);
+      if (water) append({...water,metric:"vannforbruket"},quote,line);
       const second = secondReading.exec(line)?.groups;
-      if (second) scopedReadings.push({second,quote});
+      if (second) scopedReadings.push({second,quote,line});
     }
     for (let i=0; i<lines.length-1; i++) {
       const header = comparisonHeader.exec(lines[i])?.groups;
       const first = firstReading.exec(lines[i+1])?.groups;
       if (header && first && first.unit===header.unit && first.group===header.group) {
-        scopedReadings.push({header,first,quote});
+        scopedReadings.push({header,first,quote,line:lines[i+1]});
       }
     }
   }
@@ -96,11 +110,11 @@ function getRows(supportQuotes, sourcePair) {
   // construction, across uniquely anchored quotes at the same site.
   const starts = scopedReadings.filter(r=>r.first), ends = scopedReadings.filter(r=>r.second);
   if (starts.length===1 && ends.length===1) {
-    const [{first,header,quote:firstQuote}] = starts, [{second,quote:secondQuote}] = ends;
+    const [{first,header,quote:firstQuote,line:firstLine}] = starts, [{second,quote:secondQuote,line:secondLine}] = ends;
     if (firstQuote!==secondQuote && placeKey(header.place)===placeKey(second.place) &&
         first.group===second.group && first.unit===second.unit && first.year<second.year) {
-      append({...first,metric:header.metric,place:header.place},firstQuote);
-      append({...second,metric:header.metric},secondQuote);
+      append({...first,metric:header.metric,place:header.place},firstQuote,firstLine);
+      append({...second,metric:header.metric},secondQuote,secondLine);
     }
   }
   return results;
@@ -126,6 +140,10 @@ export function pairedTypedAnnualErrors(insight, supportQuotes, sourcePair) {
         row.unit===relative.unit.toLowerCase() && row.group===relative.group.toLowerCase() &&
         row.average===Boolean(relative.average || /^gjennomsnittlig /iu.test(scope.topic)) &&
         [relative.yearA,relative.yearB].includes(row.year));
+      if (matching.some(row=>row.qualified)) {
+        errors.add("paired_typed_annual_visible_qualification");
+        continue;
+      }
       if (matching.some(row=>row.corrected)) {
         errors.add("paired_typed_annual_visible_correction");
         continue;
@@ -168,6 +186,10 @@ export function pairedTypedAnnualErrors(insight, supportQuotes, sourcePair) {
     const first = thousandths(claim.start), second = thousandths(claim.end);
     rows ??= getRows(supportQuotes, sourcePair);
     const appropriate = rows.filter(row=>row.metric===topic && row.unit===measurement && row.group===population && row.place===place && row.average===/^gjennomsnittlig /iu.test(scope.topic));
+    if (appropriate.some(row=>row.qualified && (row.year===claim.yearA || row.year===claim.yearB))) {
+      errors.add("paired_typed_annual_visible_qualification");
+      continue;
+    }
     if (appropriate.some(row=>row.corrected && (row.year===claim.yearA || row.year===claim.yearB))) {
       errors.add("paired_typed_annual_visible_correction");
       continue;

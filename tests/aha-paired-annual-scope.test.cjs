@@ -104,3 +104,30 @@ test("ordinary Norwegian for travel time, yearly frequency and revised amounts",
   assert.ok(corrected.errors.includes("candidate:0:paired_typed_annual_visible_correction"));
   assert.equal(rows.find(r=>r.id==="vann: annen rettelse endrer ikke mengden").observed,"show");
 });
+
+test("sluttprøven: avgrensning ved sitatet og representativitet, men riktig ventetid beholdes",()=>{
+  const rows=JSON.parse(execFileSync(process.execPath,[script,"--unseen-source-swaps"],{encoding:"utf8",timeout:15000})).results;
+  for (const [id,want,code] of [
+    ["restavfall: omfanget snevres inn uten rettelsesord","withhold","paired_typed_annual_visible_qualification"],
+    ["badested: utvalg blir til kommuneanslag","withhold","paired_sample_ratio_cannot_scale_population"],
+    ["klinikk: korrekt motsatt fortegn","show"],
+    ["badested: avgrenset svar","show"],
+  ]) {
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.observed,want,id);
+    if (code) assert.ok(row.errors.includes("candidate:0:"+code),id);
+  }
+});
+
+test("only a deictic qualification in the same paragraph is tied to the measurement",async()=>{
+  const {pairedTypedAnnualErrors}=await import("../server/ahaPairedAnnualFactsV2.js");
+  const a="Papirforbruket ved Gran skole var 16 kg per elev i 2024.";
+  const b="Papirforbruket ved Gran skole var 12 kg per elev i 2025.";
+  const claim="Papirforbruket ved Gran skole falt fra 16 kg per elev i 2024 til 12 kg per elev i 2025.";
+  const check=(next,quote=b)=>pairedTypedAnnualErrors(claim,[a,quote],{note:a,article:b+next});
+  assert.deepEqual(check(" Verdien dekker bare enkelte klasser."),["paired_typed_annual_visible_qualification"]);
+  assert.deepEqual(check(" Tallet omfatter kun elever i sjetteklasse.",b+" Tallet omfatter kun elever i sjetteklasse."),["paired_typed_annual_visible_qualification"]);
+  assert.deepEqual(check(" Skolebussen gjelder bare enkelte klasser."),[]);
+  assert.deepEqual(check(" Tallet gjelder ikke bare ungdomstrinnet."),[]);
+  assert.deepEqual(check("\n\nTallet gjelder bare enkelte klasser."),[]);
+});

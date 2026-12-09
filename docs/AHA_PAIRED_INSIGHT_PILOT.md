@@ -81,3 +81,28 @@ en utvalgsavgrensning uten eksplisitt rettelsesord og et befolkningsanslag
 fra en smal spørregruppe med annen ordlyd. Det avviste også en riktig
 ventetidssammenligning. Første datasett har fortsatt én avvist
 sammenstilling om leveranser ved en stengt skoleport.
+
+### Oppfølging: forbehold ved selve målingen
+
+Kontrollen knytter et uttrykk som «verdien omfatter kun …» i påfølgende
+setning til den siterte målingen så lenge begge er i samme avsnitt. Den
+viser ikke en ubetinget sammenligning i slike tilfeller. Dette gjelder
+ikke et forbehold om et annet tiltak. Både «ventetid» og «ventetiden»
+tolkes som samme tidsmål; sted, gruppe, år og retning må fortsatt matche.
+Anslag fra en uttrykkelig liten respondentgruppe prøves også når gruppens
+størrelse står i en sideordnet setning.
+
+- `--unseen-source-swaps`: tidligere 5/6 gode og 4/6 svake stoppet;
+  etter retting av de målte feilene 6/6 på begge.
+- `--scope-context-probe`: ny, uendret prøve mot `d7b4b7d`;
+  gode svar 4/5 → 5/5, svake stoppet 4/7 → 5/7.
+  Begrensning etter en mellomsetning og utelatelse av fritidsboliger
+  uten «gjelder bare» blir fortsatt ikke fanget. Ingen modellsvar målt.
+
+Neste arbeid: knytt forbehold til målingen ut fra kilde, avsnitt,
+år/gruppe og henvisning i stedet for å telle avstand i setninger alene.
+Legg inn kontrast der samme avsnitt omtaler to forskjellige målinger;
+det riktige svaret må ikke stoppes på grunn av den andre målingens
+forbehold. Frys et nytt sett før rutegodkjenning. For AHA Chat må en egen
+lokal kontroll vise både hvorfor et svar holdes tilbake og hva brukeren
+kan undersøke videre, uten å publisere et svakt svar eller lagre kildene.
