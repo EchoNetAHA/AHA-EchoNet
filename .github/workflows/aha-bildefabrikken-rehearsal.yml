@@ -6,6 +6,7 @@ on:
       - 'server/ahaBildefabrikken*.mjs'
       - 'js/ahaBildefabrikken*.mjs'
       - 'bildefabrikken.html'
+      - 'data/bildefabrikken/fysen.json'
       - 'tests/browser/aha-bildefabrikken.spec.cjs'
       - '.github/workflows/aha-bildefabrikken-rehearsal.yml'
   workflow_dispatch:
@@ -31,3 +32,36 @@ jobs:
           path: ${{ runner.temp }}/bildefabrikken-evidence/bildefabrikken-rehearsal.json
           if-no-files-found: error
           retention-days: 7
+  fysen-snapshot:
+    name: Verify pinned Fysen inventory (read only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v6
+        with:
+          repository: Paradispartiet/fysen
+          ref: ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb
+          path: .bf-fysen-verify
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /apps/web/content/food-knowledge/catalog.ts
+            /apps/web/content/food-knowledge/discovery-catalog.ts
+            /apps/web/content/food-knowledge/matlyst-discovery-catalog.ts
+            /apps/web/content/food-knowledge/manifest.ts
+            /apps/web/components/dish-editorial-image.tsx
+            /apps/web/scripts/dish-image-queue.mjs
+            /apps/web/scripts/dish-image-candidate-holds.json
+            /apps/web/public/dish-images/
+      - name: Native scanner dependency (no install scripts)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bf-fysen-deps" --ignore-scripts --no-audit --no-fund --save-exact typescript@5.9.2
+          ln -s "$RUNNER_TEMP/bf-fysen-deps/node_modules" .bf-fysen-verify/apps/web/node_modules
+      - run: node scripts/bildefabrikken-verify-fysen-snapshot.mjs .bf-fysen-verify
