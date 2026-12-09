@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1036);
+assert.equal(api.stats(entries).checked,1042);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,614);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1036);
+assert.equal(api.stats(entries).checked,1042);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1333,3 +1333,11 @@ assert.equal(byWord("gikk en kule varmt").status,"kildekontrollert");assert.equa
 assert.equal(byWord("det er ikke fullt før det renner over").status,"kildekontrollert");assert.equal(byWord("det er ikke fullt før det renner over").sources[0].url,"https://naob.no/ordbok/renne_4");
 assert.equal(byWord("notere seg bak øret").status,"kildekontrollert");assert.equal(byWord("notere seg bak øret").sources[0].url,"https://ordbokene.no/nob/bm/129323");
 assert.equal(byWord("den som er tro i smått, er også tro i stort").status,"kildekontrollert");assert.equal(byWord("den som er tro i smått, er også tro i stort").sources[0].url,"https://bibel.no/nettbibelen/les/nb-2011?book=LUK&chapter=16");
+
+// V50 – norske og engelske vendinger
+assert.equal(byWord("å ikke se ut i måneskinn").status,"kildekontrollert");assert.equal(byWord("å ikke se ut i måneskinn").sources[0].url,"https://naob.no/ordbok/m%C3%A5neskinn");
+assert.equal(byWord("nesten skyter ingen mann av hesten").status,"kildekontrollert");assert.equal(byWord("nesten skyter ingen mann av hesten").sources[0].url,"https://naob.no/ordbok/nesten");
+assert.equal(byWord("forgifte brønnen").status,"kildekontrollert");assert.equal(byWord("forgifte brønnen").sources[0].url,"https://agendamagasin.no/debatt/clemets-kamp/");
+assert.equal(byWord("herre i eget hus").status,"kildekontrollert");assert.equal(byWord("herre i eget hus").sources[0].url,"https://www.psykologtidsskriftet.no/artikkel/2008as02ae-Herre-i-eget-hus");
+assert.equal(byWord("a pie in the sky").status,"kildekontrollert");assert.equal(byWord("a pie in the sky").sources[0].url,"https://www.collinsdictionary.com/dictionary/english/pie-in-the-sky");
+assert.equal(byWord("only a whisker away").status,"kildekontrollert");assert.equal(byWord("only a whisker away").sources[0].url,"https://www.collinsdictionary.com/dictionary/english/whisker");

@@ -58,10 +58,18 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Engelsk uttrykk for et lovende, men urealistisk fremtidshåp eller løfte. Ordboka fører formen pie in the sky uten innledende artikkel; registerets originalform er bevart.",
+      "sources": [
+        {
+          "title": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/dictionary/english/pie-in-the-sky",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -9611,16 +9619,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I argumentasjon: svekke tilliten til en person eller kilde slik at mottakeren blir negativt innstilt til det vedkommende sier, i stedet for å vurdere argumentene. Dokumentert i en debattartikkel; belegget innebærer ikke tilslutning til artikkelens politiske vurderinger.",
+      "sources": [
+        {
+          "title": "Agenda Magasin – Clemets kamp",
+          "url": "https://agendamagasin.no/debatt/clemets-kamp/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -15271,16 +15291,35 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bestemme over eget hjem eller, billedlig, ha råderett over egne forhold. Betydningen er redaksjonelt formulert ut fra dokumentert bruk.",
+      "sources": [
+        {
+          "title": "Tidsskrift for Norsk psykologforening – Herre i eget hus",
+          "url": "https://www.psykologtidsskriftet.no/artikkel/2008as02ae-Herre-i-eget-hus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Stavanger Aftenblad – Herre i eget hus",
+          "url": "https://www.aftenbladet.no/sport/i/rAp8pm/herre-i-eget-hus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -26688,16 +26727,42 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ordtak om at et resultat som bare nesten blir oppnådd, ikke er det samme som å lykkes. NAOB fører varianten med slår; Riksmålsforbundet nevner både slår og skyter, og Klisjeer dokumenterer flere verbvarianter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/nesten",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Riksmålsforbundet",
+          "url": "https://www.riksmalsforbundet.no/category/uncategorized/page/5/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Klisjeer – Nesten river ingen mann av hesten",
+          "url": "https://klisjeer.no/2017/11/21/nesten-river-ingen-mann-av-hesten/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27746,10 +27811,18 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Engelsk uttrykk for å være svært nær et mål, en hendelse eller en grense; bare en minimal avstand gjenstår. Collins dokumenterer grunnkonstruksjonen a whisker away og tilsvarende vendinger.",
+      "sources": [
+        {
+          "title": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/dictionary/english/whisker",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -44706,16 +44779,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig uttrykk om å se svært stygg, ustelt eller mislykket ut, selv i dempet lys.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/m%C3%A5neskinn",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
