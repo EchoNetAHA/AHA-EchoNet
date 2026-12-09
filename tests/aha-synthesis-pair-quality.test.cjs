@@ -214,3 +214,48 @@ test("allowing an imperative does not replace the two relevant source quotes",as
  assert.deepEqual(response.synthesis.candidates,[]);
  assert.ok(response.validation_errors.includes("candidate:0:paired_support_missing:article"));
 });
+
+for (const [text,show] of [
+ ["Temperaturmålingen viser at de ansatte som opplevde lageret som kaldt, tok feil.",false],
+ ["Temperaturmålingen viser ikke at de ansatte som opplevde lageret som kaldt, tok feil.",true]
+]) {
+ test("measurement wording: "+text,async()=>{
+  const {response}=await run([[observationCandidate(observation,text)]],undefined,observation);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_measurement_cannot_refute_experience"));
+ });
+}
+for (const [other,show] of [
+ [helpdesk.note,false],
+ [helpdesk.note+" Undersøkelsen viste at henvendelser om passord krevde færre ekstra steg.",true]
+]) {
+ test("explicit fordi in a hypothesis requires its own premise: "+show,async()=>{
+  const pair={...helpdesk,note:other};
+  const text="Det kan tenkes at svartiden var lav fordi henvendelser om passord krevde færre ekstra steg.";
+  const candidate={...observationCandidate(pair,text),causal_status:"interpretive",uncertainty:"Ingen årsakseffekt er dokumentert."};
+  const {response}=await run([[candidate]],undefined,pair);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_causal_premise_not_cited"));
+ });
+}
+for (const [tail,show] of [
+ ["Det er nyttig å kjenne til situasjonen.",false],
+ ["Skill mellom henvendelser om passord og andre saker når svartid sammenlignes.",true]
+]) {
+ test("two-sentence morphology-aware recap: "+show,async()=>{
+  const candidate={...recap,
+   insight:"De fleste henvendelsene gjaldt passord. Svartid var lavest før klokken åtte.",
+   why_it_matters:tail};
+  const {response}=await run([[candidate]],undefined,example);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_summary_only"));
+ });
+}
+for (const [month,show] of [["oktober",false],["september",true]]) {
+ test("shared month formulation: "+month,async()=>{
+  const pair={note:"Plantebyttet arrangeres i september hvert år.",article:`Byttedagen holdes i ${month} hvert år.`};
+  const {response}=await run([[observationCandidate(pair,"September er en fast fellesmåned for plantebyttet og byttedagen. Begge arrangementene kan settes i samme månedskalender.")]],undefined,pair);
+  assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+  if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_seasonal_scope_not_cited"));
+ });
+}

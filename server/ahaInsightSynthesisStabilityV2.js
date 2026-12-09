@@ -303,12 +303,24 @@ function pairedBusAnnualErrors(insight, supportQuotes) {
 }
 
 // High-precision tally for two simple declarative clauses. It does not
-// decide whether a new connection is true; the other evidence gates do.
+// decide whether a new connection is true; existing evidence checks still run.
 const recapFiller = new Set(["seg", "inn", "der", "her", "da", "sier", "meldte", "forteller"]);
 const recapWords = text => [...new Set(semanticContentTokens(
   text.replace(/\b(?:var|ble)\s+høyere\b/giu,"økte")
       .replace(/\b(?:var|ble)\s+lavere\b/giu,"falt")
 ).filter(token => !recapFiller.has(token)))];
+// Only plural forms of -else nouns are equated. Do not stem arbitrary
+// content words (or change count, negation or scope markers).
+const recapNoun = word => word.endsWith("elsene") ? word.slice(0,-2)+"r" : word;
+const numberWords = new Map(["null","en","to","tre","fire","fem","seks","sju","åtte","ni","ti","elleve","tolv"].map((word,i)=>[word,i]));
+function affirmsMajority(line) {
+  if (/\b(?:ikke|ingen|under halvparten)\b/iu.test(line)) return false;
+  const count = line.toLowerCase().match(/^\s*(\d{1,4}|[\p{L}]+)\s+av\s+(\d{1,4}|[\p{L}]+)(?=\s)/u);
+  if (!count) return false;
+  const read = word => /^\d+$/u.test(word) ? Number(word) : numberWords.get(word);
+  const part = read(count[1]), whole = read(count[2]);
+  return part > whole/2 && part <= whole;
+}
 const relationCue = /\b(?:avklarer|avkrefter|gjelder bare|skiller|skjuler|utelukker|dermed|derfor|betyr at|kan ikke|er ikke|sier lite om|må vurderes|ulike mål|ikke det samme|til forskjell fra|bør)\b/iu;
 const genericRationale = /^(?:det|dette)\s+(?:(?:er|blir)\s+(?:nyttig|viktig)\s+å\s+(?:vite|kjenne\s+til)(?:\s+(?:dette|situasjonen|saken|konteksten))?|gir\s+(?:et\s+)?(?:nyttig|viktig|bedre)\s+(?:bakgrunn|kontekst|oversikt|grunnlag))\.?$|^[\p{L}-]{3,35}\s+er\s+(?:relevant|viktig|nyttig)\.?$/iu;
 
@@ -317,14 +329,19 @@ function isPairedSummaryOnly(candidate, quotesBySource) {
       !genericRationale.test(candidate.why_it_matters) ||
       relationCue.test(candidate.insight) || relationCue.test(candidate.abstraction)) return false;
   const insight = candidate.insight.replace(/^(?:[\p{L}]+\s+){0,3}[\p{L}]+:\s*/u,"").replace(/\.$/u,"");
-  const clauses = insight.split(/\s*,\s*(?:og\s+|samtidig som\s+)|;\s*/iu);
+  const clauses = insight.split(/\s*,\s*(?:og\s+|samtidig som\s+)|;\s*|(?<=\p{L})\.\s+(?=\p{Lu})/iu);
   if (clauses.length !== 2 || clauses.some(clause => /[.!?;:]/u.test(clause))) return false;
   const owner = clauses.map(clause => {
-    const words = recapWords(clause);
+    const majority = /^de fleste\s+/iu.test(clause);
+    const words = recapWords(clause.replace(/^de fleste\s+/iu,"")).map(recapNoun);
     if (words.length < 2) return null;
     const matched = ["note","article"].filter(key => quotesBySource[key].some(quote => {
-      const sourceWords = new Set(recapWords(quote));
-      return words.every(word => sourceWords.has(word));
+      const passages = majority ? quote.split(/(?<=[.!?])\s+|[;\n]/u) : [quote];
+      return passages.some(line=>{
+        if (majority && !affirmsMajority(line) && !/^de fleste\s+/iu.test(line.trim())) return false;
+        const sourceWords = new Set(recapWords(line).map(recapNoun));
+        return words.every(word => sourceWords.has(word));
+      });
     }));
     return matched.length === 1 ? matched[0] : null;
   });
@@ -338,11 +355,12 @@ const physicalInstrument = /(?<!\p{L})(?:(?:lys|lyd|støy|temperatur|fukt|fuktig
 const physicalReading = /\b(?:målt til|målte|holdt|oppfylte|oppfyller|overholdt|under grenseverdien|over grenseverdien)\b|\d\s*(?:lux|dB|desibel|grader|°\s*C)\b/iu;
 const objectiveTarget = /\b(?:grenseverdien|kravene|terskelen|standardkravet|lå over|lå under|målt til)\b|\d\s*(?:lux|dB|desibel|grader|°\s*C)\b/iu;
 const directRefutation = /^(?<subject>[^.!?;:]{1,110}?)\s+(?:avkrefter|avkreftet|motbeviser|motbeviste|utelukker|utelukket)\s+at\s+(?<target>[^.!?;:]{1,340})/iu;
+const reportedExperienceWrong = /^(?<subject>[^.!?;:]{1,110}?)\s+(?:viser|beviser|fastslår|slår fast)\s+at\s+(?<target>[^.!?;:]{1,300}?)\s*,?\s+(?:tok feil|har tatt feil)(?=[.!?]|$)/iu;
 const instruments = text => Array.from(text.matchAll(physicalInstrument), ([word]) => word.toLowerCase().replace(/(?:en|ene|er)$/u,""));
 
 function measurementOverrulesExperience(candidate, quotesBySource) {
   return scopedSentences(candidate.insight).some(sentence => {
-    const refutation = directRefutation.exec(sentence);
+    const refutation = directRefutation.exec(sentence) ?? reportedExperienceWrong.exec(sentence);
     if (!refutation) return false;
     const {subject,target} = refutation.groups;
     if (/\b(?:ikke|ingen)\b/iu.test(subject) || (!perceptionReport.test(target) && objectiveTarget.test(target))) return false;
@@ -375,7 +393,8 @@ const qualification = /\b(?:ikke|ingen|aldri|ukjent|usikker(?:t)?|uavklart|hypot
 function explicitCausalPremiseUncited(candidate, supportQuotes) {
   if (candidate.causal_status !== "interpretive") return false;
   return scopedSentences(candidate.insight).some(sentence => {
-    const premise = explanationPremise.exec(sentence)?.[1];
+    const premise = explanationPremise.exec(sentence)?.[1] ??
+      /\bfordi\s+([^.!?;:]{5,225})/iu.exec(sentence)?.[1];
     if (!premise) return false;
     const split = premisePredicator.exec(premise);
     if (!split) return false;
@@ -399,14 +418,17 @@ const commonSeasonalClaim = /\b(?:viser|deler|har|utgjør|danner)\s+(?:et\s+)?(?
 const recurringYear = /\b(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar\s+seg\s+hvert\s+år)\b/iu;
 const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember|våren|sommeren|høsten|vinteren)\b/giu;
 const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
+const namedSharedMonth = /^(?<month>[\p{L}]+)\s+er\s+(?:en\s+)?(?:fast\s+)?fellesmåned\s+for\s+(?<subjects>[^.!?;:]{3,160})/iu;
 function sharedSeasonUncited(candidate, quotesBySource) {
   return scopedSentences(candidate.insight).some(sentence => {
-    if (!commonSeasonalClaim.test(sentence) ||
-        /\b(?:undersøk om|sjekk om|vet ikke om|usikkert om)\b/iu.test(sentence) ||
+    if (/\b(?:undersøk om|sjekk om|vet ikke om|usikkert om)\b/iu.test(sentence) ||
         sentence.trimEnd().endsWith("?")) return false;
-    const claimed = seasonsIn(sentence);
-    const assertion = commonSeasonalClaim.exec(sentence);
-    const subjectTerms = new Set(evidenceAnchorTokens(sentence.slice(0,assertion.index)));
+    const direct = commonSeasonalClaim.exec(sentence);
+    const paraphrase = namedSharedMonth.exec(sentence)?.groups;
+    const claimed = seasonsIn(paraphrase?.month ?? sentence);
+    if (!direct && (!paraphrase || !claimed.size)) return false;
+    const subject = paraphrase?.subjects ?? sentence.slice(0,direct?.index);
+    const subjectTerms = new Set(evidenceAnchorTokens(subject));
     const periods = ["note","article"].map(source => new Set(quotesBySource[source].flatMap(quote =>
       scopedSentences(quote).filter(line=>recurringYear.test(line) && !qualification.test(line)
         && !line.trimEnd().endsWith("?") && evidenceAnchorTokens(line).some(word=>subjectTerms.has(word)))
