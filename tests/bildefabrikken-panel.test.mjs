@@ -39,3 +39,11 @@ test('Kunstrommet links to isolated panel and live controls remain disabled',asy
  assert.match(page,/<button type="button" disabled[^>]*>Stopp<\/button>/);
  assert.match(page,/Ingen bilder bestilles/);
 });
+
+test('hosted rehearsal entry uses fixed GitHub workflow and clearly describes simulation',async()=>{
+ const page=await readFile(new URL('../bildefabrikken.html',import.meta.url),'utf8');
+ assert.match(page,/id="bf-hosted-open" href="https:\/\/github\.com\/EchoNetAHA\/AHA-EchoNet\/actions\/workflows\/aha-bildefabrikken-rehearsal\.yml" target="_blank" rel="noopener noreferrer"/);
+ assert.match(page,/starter ikke en jobb automatisk/);
+ assert.match(page,/Ordinære Actions-minutter kan påløpe/);
+ assert.match(page,/grenen main/);
+});
