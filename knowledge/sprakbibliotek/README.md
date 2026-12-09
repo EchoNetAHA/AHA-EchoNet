@@ -208,3 +208,6 @@ Fire kandidater dokumentert 2026-12-09 mot NAOB, Bokmålsordboka og redaksjonelt
 
 ## V56 – 1069 registrerte kildekontrollerte oppføringer
 Fem kandidater dokumentert 2026-12-09: pling i bollen, lød (substantiv og to verbformer), hans varemerke, går på klosettet, vi må løfte i flokk. NAOB og direkte bruksbelegg fra Nasjonalforeningen for folkehelsen og Frisørfaget. Skiller bøyd form, flertydighet og redaksjonell konteksttolkning. Klondrian og ilddrake fortsatt kandidater fordi de åpnete NAOB-artiklene dokumenterer andre stavemåter. 1069/1170, 626 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og originalformer bevart; tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
+
+## V57 – 1073 registrerte kildekontrollerte oppføringer
+Fire eksisterende kandidater kontrollert 2026-12-09: kopparret, brokadevest, utrere, hogg innpå. Bokmålsordboka, Nynorskordboka, Språkrådet, NAOB, Ordbog over det danske Sprog og direkte bruksbelegg i Mat og reiser. Utrere dokumentert som historisk dansk variant, norsk outrere; hogg innpå er redaksjonell konteksttolkning, ikke ordbokdefinisjon. Efemerer og omforlades utsatt for sikrere belegg. 1073/1170, 628 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, originalformer og ID-er bevart. Tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.
