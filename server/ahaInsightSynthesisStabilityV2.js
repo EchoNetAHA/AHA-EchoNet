@@ -301,6 +301,35 @@ function pairedBusAnnualErrors(insight, supportQuotes) {
     ? ["paired_bus_annual_values_not_supported"] : [];
 }
 
+// High-precision tally for two simple declarative clauses. It does not
+// decide whether a new connection is true; the other evidence gates do.
+const recapFiller = new Set(["seg", "inn", "der", "her", "da", "sier", "meldte", "forteller"]);
+const recapWords = text => [...new Set(semanticContentTokens(
+  text.replace(/\b(?:var|ble)\s+høyere\b/giu,"økte")
+      .replace(/\b(?:var|ble)\s+lavere\b/giu,"falt")
+).filter(token => !recapFiller.has(token)))];
+const relationCue = /\b(?:avklarer|avkrefter|gjelder bare|skiller|skjuler|utelukker|dermed|derfor|betyr at|kan ikke|er ikke|sier lite om|må vurderes|ulike mål|ikke det samme|til forskjell fra|bør)\b/iu;
+const genericRationale = /^(?:det|dette)\s+(?:(?:er|blir)\s+(?:nyttig|viktig)\s+å\s+(?:vite|kjenne\s+til)(?:\s+(?:dette|situasjonen|saken|konteksten))?|gir\s+(?:et\s+)?(?:nyttig|viktig|bedre)\s+(?:bakgrunn|kontekst|oversikt|grunnlag))\.?$|^[\p{L}-]{3,35}\s+er\s+(?:relevant|viktig|nyttig)\.?$/iu;
+
+function isPairedSummaryOnly(candidate, quotesBySource) {
+  if (candidate.causal_status !== "not_causal" ||
+      !genericRationale.test(candidate.why_it_matters) ||
+      relationCue.test(candidate.insight) || relationCue.test(candidate.abstraction)) return false;
+  const insight = candidate.insight.replace(/^(?:[\p{L}]+\s+){0,3}[\p{L}]+:\s*/u,"").replace(/\.$/u,"");
+  const clauses = insight.split(/\s*,\s*(?:og\s+|samtidig som\s+)|;\s*/iu);
+  if (clauses.length !== 2 || clauses.some(clause => /[.!?;:]/u.test(clause))) return false;
+  const owner = clauses.map(clause => {
+    const words = recapWords(clause);
+    if (words.length < 2) return null;
+    const matched = ["note","article"].filter(key => quotesBySource[key].some(quote => {
+      const sourceWords = new Set(recapWords(quote));
+      return words.every(word => sourceWords.has(word));
+    }));
+    return matched.length === 1 ? matched[0] : null;
+  });
+  return owner.every(Boolean) && owner[0] !== owner[1];
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -308,6 +337,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const sourcesWithSupport = new Set();
     const citedYears = new Set();
     const supportQuotes = [];
+    const quotesBySource = {note:[],article:[]};
     const claim = new Set(evidenceAnchorTokens(candidate.insight));
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
@@ -320,6 +350,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       if (item.role === "supports" && evidenceAnchorTokens(item.quote).some(word => claim.has(word))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
+        quotesBySource[source].push(item.quote);
         for (const year of explicitCalendarYears(item.quote)) citedYears.add(year);
       }
       return source;
@@ -332,6 +363,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
+    }
+    if (isPairedSummaryOnly(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_summary_only`);
     }
     if (!checkDescriptiveBusGap(candidate.insight, sourcePair, supportQuotes)) {
       errors.push(`candidate:${index}:paired_bus_gap_not_supported`);
@@ -428,6 +462,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (errors.some(value => value.includes(":paired_annual_"))) {
     instructions.push("Keep each kWh figure attached to its own year. Cite both annual values from the same series with the same denominator, and calculate direction and size from those values. If you cannot find comparable figures, return no candidate.");
+  }
+  if (hasValidationCode(errors, "paired_summary_only")) {
+    instructions.push("To separate gjenfortellinger er ikke en innsikt. Beskriv en konkret forskjell, grense eller praktisk konsekvens som krever begge kildene. Hvis den ene kilden kan fjernes uten at konklusjonen endres, eller du ikke finner en slik sammenheng, returner ingen kandidat.");
   }
   if (errors.some(value => value.includes(":paired_energy_"))) {
     instructions.push("Cite the figures together with the exact measure and housing population. Electricity is not total energy; a national household series does not establish the value for a specific housing type.");

@@ -23,3 +23,11 @@ const corrected = baseline.results.find(row => row.gapRepaired);
 assert.equal(corrected.id, "buss: sammenlignbar regional differanse");
 assert.equal(corrected.retries, 0);
 console.log("AHA paired source recovery: 4/4 correct; all 12 incorrect claims rejected.");
+
+const broaderSourcePairs = JSON.parse(execFileSync(process.execPath, [script], {encoding:"utf8", timeout:15000}));
+assert.deepEqual(counts(broaderSourcePairs), ["3/3","5/8"]);
+for (const id of ["S1", "S2"]) {
+  const row = broaderSourcePairs.results.find(result => result.id === id);
+  assert.equal(row.observed, "withhold");
+  assert.ok(row.errors.includes("candidate:0:paired_summary_only"));
+}
