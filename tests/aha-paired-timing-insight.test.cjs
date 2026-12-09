@@ -68,3 +68,28 @@ test("norske datoer og språklig snudd rekkefølge sjekkes mot samme to klokkesl
   assert.equal(invalid.shown,false);
   assert.ok(invalid.codes.includes("candidate:0:paired_timing_premises_not_cited"));
 });
+
+test("varighet tolkes uavhengig av rekkefølgen, og ukjent varighet går ikke utenom kontrollen",async()=>{
+  const short=early.replace("30 minutter","et kvarter");
+  const earlier=gate.replace("08:00","07:45");
+  assert.equal((await evaluate(delivery,earlier,short)).shown,true);
+  const wrong=await evaluate(delivery,gate,short);
+  assert.equal(wrong.shown,false);
+  assert.ok(wrong.codes.includes("candidate:0:paired_timing_difference_incorrect"));
+  const reverse="Porten til Elv skole åpner ett kvarter før leveringen den 2026-12-15. Avklar mottak.";
+  assert.equal((await evaluate(delivery,gate.replace("08:00","07:15"),reverse)).shown,true);
+  assert.equal((await evaluate(delivery,earlier,reverse)).shown,false);
+  const compound=early.replace("30 minutter","én time og 15 minutter");
+  assert.equal((await evaluate(delivery,gate.replace("08:00","08:45"),compound)).shown,true);
+  assert.equal((await evaluate(delivery,gate,compound)).shown,false);
+  for (const vague of ["litt", "omtrent en halvtime", "ikke en halvtime"]) {
+    const result=await evaluate(delivery,gate,early.replace("30 minutter",vague));
+    assert.equal(result.shown,false,vague);
+    assert.ok(result.codes.includes("candidate:0:paired_timing_premises_not_cited"));
+  }
+});
+
+test("eksakt norsk dato kan være kildebelagt av uendrede ISO-datoer",async()=>{
+  const result=await evaluate(delivery,gate,early.replace("den 2026-12-15","15. desember 2026"));
+  assert.equal(result.shown,true,JSON.stringify(result));
+});

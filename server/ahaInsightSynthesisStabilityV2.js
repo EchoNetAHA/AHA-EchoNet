@@ -2,7 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
-import { pairedTimingErrors } from "./ahaPairedTimingV2.js";
+import { explicitIsoCalendarYears, pairedTimingErrors } from "./ahaPairedTimingV2.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap } from "./ahaPairedBusGapV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
@@ -137,7 +137,10 @@ function hasCitedSupportAnchor(candidate) {
 // value. This checks citation coverage only, not which event the year belongs to.
 function explicitCalendarYears(text) {
   const calendarPhrase = /(?:\b(?:i(?:\s+året)?|for|(?:kalender)?året|år)\s+|\b[0-3]?\d\.\s+(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s+)((?:19|20)\d{2})\b(?![.,]\d|\s+(?:kr(?:oner)?|nok|prosent|kwh|mwh|kg|personer|innbyggere)\b|\s*%)/giu;
-  return new Set(Array.from(String(text || "").matchAll(calendarPhrase), match => match[1]));
+  return new Set([
+    ...Array.from(String(text || "").matchAll(calendarPhrase), match => match[1]),
+    ...explicitIsoCalendarYears(text),
+  ]);
 }
 
 // Bounded Norwegian prose check, not a general table parser. This does

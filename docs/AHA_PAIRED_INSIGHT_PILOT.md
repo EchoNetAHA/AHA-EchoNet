@@ -155,3 +155,16 @@ Ny, urørt `--local-day-probe`: 4/4 gode bevart, svake stoppet 0/5 → 4/5.
 «Et kvarter» var fortsatt utenfor kontrollen. Alle vurderinger brukte
 simulerte kandidater. Før bredere bruk bør tid og varighet normaliseres
 som egne, siterte premisser, uavhengig av formuleringen i svaret.
+
+Tidskontrollen skiller nå en gjenkjent sammenligning fra tolkningen av
+varighet. «Et kvarter» og «én time og 15 minutter» behandles som
+henholdsvis 15 og 75 minutter. Ukjent, omtrentlig eller negert varighet
+i den avgrensede sammenligningen gir ingen bekreftet konklusjon.
+Gyldige ISO-datoer kan belegge år skrevet med norsk datoform; den
+spesifikke tidskontrollen krever fortsatt samme dag og sted.
+
+Fast `--duration-probe`, samme tilfeller før og etter: gode 0/4 → 4/4,
+svake stoppet 4/7 → 6/7. Forrige prøve `--local-day-probe` beholder 4/4
+gode og stopper 5/5 svake. Nytt eksempel med leddsetningen først slapp
+fortsatt gjennom. Dette er simulerte modellkandidater gjennom serverruten,
+ikke et mål på modellens egen kvalitet eller generell språkforståelse.
