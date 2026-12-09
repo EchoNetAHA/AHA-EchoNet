@@ -8,12 +8,12 @@ import {prepareRunwayRequest} from '../scripts/bildefabrikken-runway.mjs';
 import {estimateRunwayBaseMicros,prepareRunwayQuote,openCostLedger} from '../scripts/bildefabrikken-cost-ledger.mjs';
 const model='gpt_image_2_6_flare';
 const manifest=(ids=['a','b'])=>({model:'gpt-image-2.5-flare',formatProvider:'runway',quality:'medium',existing:[],maxImages:ids.length,candidates:ids.map(id=>({project:'fysen',id,prompt:'Reviewed dish'}))});
-const options=(extra={})=>({model,limitMicros:300000,expiresAt:Date.now()+60000,approvedBy:'fixture-operator',priceVerifiedAt:Date.now(),extraMicrosPerImage:20000,...extra});
+const options=(extra={})=>({model,limitMicros:300000,expiresAt:Date.now()+60000,approvedBy:'fixture-operator',priceVerifiedAt:Date.now(),extraMicrosPerImage:110000,...extra});
 function payload(m,i=0,taskId='task-'+i){const r=buildBatchPlan(m).requests[i];return {provider:'runway',taskId,assetId:r.custom_id,body:prepareRunwayRequest(r,model)};}
 async function fixture(fn){const d=await mkdtemp(join(tmpdir(),'aha-cost-'));let l;try{l=await openCostLedger(d,{accountLimitMicros:300000});await fn(l,d);}finally{await l?.close();await rm(d,{recursive:true,force:true});}}
 test('documented Runway base rates for approved project sizes',()=>{
- const p=payload(manifest()).body;assert.equal(estimateRunwayBaseMicros(p),130000);
- assert.equal(estimateRunwayBaseMicros({...p,ratio:'1920:1280',quality:'low'}),30000);
+ const p=payload(manifest()).body;assert.equal(estimateRunwayBaseMicros(p),40000);
+ assert.equal(estimateRunwayBaseMicros({...p,ratio:'1920:1280',quality:'low'}),10000);
  assert.equal(estimateRunwayBaseMicros({...p,ratio:'2560:1440',quality:'high'}),60000);
  assert.throws(()=>estimateRunwayBaseMicros({...p,outputCount:2}));assert.throws(()=>estimateRunwayBaseMicros({...p,referenceImages:[]}));
 });
