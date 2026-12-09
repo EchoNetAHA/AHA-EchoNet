@@ -5641,16 +5641,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøke på andres bekostning eller gjøre noen til gjenstand for latter.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/gj%C3%B8n",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -11986,20 +11998,38 @@
       "batches": [
         "notat_5"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Behandling av dyrehud med blant annet garvestoffer, slik at den blir bestandig og kan brukes til lær eller skinnvarer.",
+      "sources": [
+        {
+          "title": "Store norske leksikon",
+          "url": "https://snl.no/garving",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Store norske leksikon oppgir middelnedertysk opphav.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon",
+            "url": "https://snl.no/garving",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -16709,18 +16739,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uten at det finnes noen nødvendig eller presserende grunn.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/utrengsm%C3%A5l",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Lånt fra svensk (ut) i oträngt mål, om noe som skjer uten tvingende grunn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/utrengsm%C3%A5l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -21908,18 +21958,40 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "La utviklingen gå av seg selv og legge plikter og bekymringer til side.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/humle_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB oppgir at uttrykkets opprinnelse er ukjent.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/humle_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -24185,10 +24257,18 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mat man setter særlig pris på, eller noe som passer ens interesser svært godt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/mons_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -24199,8 +24279,16 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Uttrykkets grunnbilde er mat som faller i smak hos katten; Mons er et tradisjonelt kattenavn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/mons_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
@@ -33817,16 +33905,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gir inntrykk av god kvalitet eller et lovende resultat. Kildens infinitivsform er smake av fugl.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fugl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -43321,16 +43421,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Falle brått og ukontrollert. I uttrykket falle pladask for noen betyr det å bli umiddelbart og sterkt betatt.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pladask",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -43743,16 +43855,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Gripe inn i en situasjon og gjøre noe med den.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/aff%C3%A6re",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -52262,6 +52386,96 @@
           "relation_to_anchor": "beslektet",
           "nuance": "Modenhet.",
           "example": "Han var knapt tørr bak ørene da han tok på seg ansvaret.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "handling_og_tilbakeholdenhet_v43",
+      "title": "Handling og tilbakeholdenhet",
+      "summary": "Vendinger om å gripe inn, avstå eller spøke.",
+      "anchor_id": "sp-00144",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00144",
+          "relation_to_anchor": "anker",
+          "nuance": "Erting eller latterliggjøring.",
+          "example": "De drev gjøn med den høytidelige talen.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00430",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Unødvendig handling.",
+          "example": "Hun ville ikke forstyrre naboene i utrengsmål.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01118",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Aktivt inngrep.",
+          "example": "Da lekkasjen ble oppdaget, måtte styret ta affære.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00560",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Avslappet passivitet.",
+          "example": "I ferien ville de bare la humla suse.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "interesse_og_reaksjon_v43",
+      "title": "Interesse, kvalitet og reaksjon",
+      "summary": "Vendinger med ulike konkrete og overførte betydninger.",
+      "anchor_id": "sp-00613",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-00613",
+          "relation_to_anchor": "anker",
+          "nuance": "Noe som treffer ens interesser.",
+          "example": "En gammel kartbok er mat for mons for en lokalhistoriker.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-00863",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Lovende kvalitet.",
+          "example": "Den første prøven smaker av fugl.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01106",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Brått fall; også overført om forelskelse.",
+          "example": "Hun falt pladask på det glatte gulvet.",
+          "example_basis": "redaksjonelt_eksempel"
+        }
+      ]
+    },
+    {
+      "id": "laerbearbeiding_v43",
+      "title": "Lær og hudbearbeiding",
+      "summary": "Begreper knyttet til hud og lær.",
+      "anchor_id": "sp-01144",
+      "classification_status": "redaksjonell_sammenligning",
+      "members": [
+        {
+          "entry_id": "sp-01144",
+          "relation_to_anchor": "anker",
+          "nuance": "Bearbeiding av hud til lær.",
+          "example": "Museet viste hvordan garving gjorde rå hud til lær.",
+          "example_basis": "redaksjonelt_eksempel"
+        },
+        {
+          "entry_id": "sp-01143",
+          "relation_to_anchor": "beslektet",
+          "nuance": "Garving eller virksomhet og lokaler for behandling av huder til lær.",
+          "example": "I utstillingen ble garveri omtalt i forbindelse med eldre håndverk.",
           "example_basis": "redaksjonelt_eksempel"
         }
       ]
