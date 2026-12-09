@@ -22,16 +22,18 @@
 <form id="bf-form">
 <div class="bf-fields">
 <label>Prosjekt<select id="bf-project"><option value="fysen">Fysen</option><option value="historygo">History Go</option><option value="paradisavisa">Paradisavisa</option><option value="paradispartiet">Paradispartiet</option><option value="aha">AHA</option></select></label>
-<label>Leverandør<select id="bf-provider"><option value="openai">OpenAI</option><option value="runway">Runway</option></select></label>
+<label>Leverandør<select id="bf-provider"><option value="runway">Runway</option><option value="openai">OpenAI (pris ikke verifisert)</option></select></label>
 <label>Maks. bilder<input id="bf-count" type="number" min="0" max="1000" step="1" value="100" required></label>
 <label>Arbeidsvindu (minutter)<input id="bf-duration" type="number" min="1" max="1440" step="1" value="120" required></label>
 <label>Ønsket ramme (USD)<input id="bf-budget" type="number" min="0" max="100000" step="0.01" value="0" required></label>
-<label>Antatt øvre pris per bilde (USD)<input id="bf-price" type="number" min="0" max="100000" step="0.01" value="0" required></label>
+<label>Kvalitet<select id="bf-quality"><option value="low">Lav</option><option value="medium">Middels</option><option value="high" selected>Høy</option></select></label>
+<label>Grunnpris per bilde (USD)<input id="bf-price" type="number" value="0" readonly aria-describedby="bf-pricing-note"></label>
 </div>
 <label class="bf-package-label">Produksjonspakke<select id="bf-package-select" disabled><option value="1">Henter register …</option></select></label>
 <p id="bf-package-status" class="bf-muted" role="status" aria-live="polite">Ingen pakke valgt.</p>
 <p class="bf-format" id="bf-format"></p>
-<p class="bf-muted">Prisene er egne plananslag, ikke leverandørtilbud eller betalingsgodkjenning.</p>
+<p class="bf-muted" id="bf-pricing-note">Runway GPT Image 2.6 · <a href="https://docs.dev.runwayml.com/guides/pricing/" target="_blank" rel="noopener noreferrer">Prisliste kontrollert 9. desember 2026</a>. Grunnpris uten avgifter, tillegg eller referansebilder. Ingen betalingsgodkjenning.</p>
+<p id="bf-price-total" class="bf-format" role="status" aria-live="polite"></p>
 <div class="bf-actions"><button type="button" id="bf-load">Hent prosjektregister</button></div>
 <p class="bf-muted">Fysen lastes automatisk fra et publisert, datert register. Manuell import er bare et alternativ. Registeret er ikke en sanntidskontroll av åpne bestillinger.</p>
 <label class="bf-file">Importer alternativt prosjektregister (JSON)<input id="bf-import" type="file" accept=".json,application/json"></label>
@@ -45,7 +47,7 @@
 <div class="bf-metrics">
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
-<div><span>Økonomisk bildegrense</span><strong id="bf-limit">0</strong></div>
+<div><span>Antall innen grunnprisbudsjett</span><strong id="bf-limit">0</strong></div>
 <div><span>Valgte motiver</span><strong id="bf-package">—</strong></div>
 <div><span>Bestillinger sendt</span><strong>0</strong></div>
 </div>
@@ -58,6 +60,8 @@
 <div class="bf-actions"><a class="bf-back" id="bf-hosted-open" href="https://github.com/EchoNetAHA/AHA-EchoNet/actions/workflows/aha-bildefabrikken-rehearsal.yml" target="_blank" rel="noopener noreferrer">Åpne prøvejobben på GitHub</a></div>
 <p class="bf-muted">På GitHub: velg Run workflow, grenen main og deretter Run workflow. Du må være innlogget med nødvendig tilgang. Samme side viser køstatus, logger, avbrudd og ferdig kontrollrapport under Artifacts.</p>
 <p class="bf-muted">Dette er en simulering med 20 oppgaver og en separat stopptest, ikke den lokale bildeplanen ovenfor. Den åpner GitHub, men starter ikke en jobb automatisk.</p>
+<div class="bf-actions"><a class="bf-back" href="https://github.com/EchoNetAHA/AHA-EchoNet/actions/workflows/aha-bildefabrikken-selected-package.yml" target="_blank" rel="noopener noreferrer">Prøvekjør valgt Fysen-pakke på GitHub</a></div>
+<p class="bf-muted" id="bf-selected-instructions">Velg Fysen og en pakke først. Skriv deretter pakkeverdiene inn under Run workflow. Ingen bildebestillinger.</p>
 </section>
 <section class="aha-panel bf-panel bf-archive" id="bf-sim-panel" hidden aria-labelledby="bf-sim-title">
 <h2 id="bf-sim-title">Kostnadsfri serverprøve</h2>
