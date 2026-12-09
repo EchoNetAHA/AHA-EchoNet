@@ -202,3 +202,6 @@ Fem eksisterende kandidater kontrollert 2026-12-09 mot NAOB, Nynorskordboka og m
 
 ## V54 – 1060 registrerte kildekontrollerte oppføringer
 Fem kandidater kontrollert 2026-12-09: jeg skal vise deg hvor David kjøpte ølet!, løpe fra ansvaret, holde deg på den smale sti, min gode mann, hæla i taket og tenna i tapeten. NAOB, Bokmålsordboka, indeksert Dagbladet-utdrag og Norsk Tipping. Skiller ordbokform og bruksbelegg fra redaksjonell forklaring. Ingen ny sikker etymologi påstått. 1060/1170, 623 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data, ID-er, originalformer og grupper bevart. Tidligere kildestatus ikke individuelt reverifisert. Full CI gjenstår.
+
+## V55 – 1064 registrerte kildekontrollerte oppføringer
+Fire kandidater dokumentert 2026-12-09 mot NAOB, Bokmålsordboka og redaksjonelt bruksbelegg i Gamereactor: olja lyn, hold snavla, hold tåta (én oppføring), rose deg i høye ordelag, skøyer(streker). Originalformer bevart; utdrag, kombinerte former og nærvarianter forklart. 1064/1170, 624 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data bevart; tidligere kildebelegg ikke individuelt reverifisert. Full CI gjenstår.

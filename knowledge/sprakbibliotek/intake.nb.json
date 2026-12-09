@@ -15970,16 +15970,36 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bryske oppfordringer om å tie stille. NAOB dokumenterer hold snavla, og Bokmålsordboka dokumenterer hold tåta på deg. Kildene dokumenterer vendingene hver for seg.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/snavl",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/eng/bm/63564",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "utrop"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27744,16 +27764,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Med svært høy fart. Originalformen er et utdrag av sammenligningen som et olja lyn; NAOB dokumenterer også som olja lyn i Tidens Tegn i 1928.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/lynet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31989,16 +32021,35 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uttrykke stor begeistring eller anerkjennelse av noen. NAOB dokumenterer nærvarianten rose i høye toner; Gamereactor bruker rose i høye ordelag i omtale av en fotballspiller.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/tone_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Gamereactor – Toni Kroos om Barcelona",
+          "url": "https://www.gamereactor.no/toni-kroos-hansi-flick-har-forvandlet-barcelona-1769933/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34541,18 +34592,46 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Registerformen omfatter skøyer, en person som gjerne spøker, og skøyerstreker, humoristiske påfunn som kan narre eller overraske andre. Begge grunnordene er dokumentert i Bokmålsordboka.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/bm/sk%C3%B8yer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Bokmålsordboka",
+          "url": "https://ordbokene.no/nob/bm/54088",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-09"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Bokmålsordboka fører skøyer tilbake til et nederlandsk ord med betydningen omstreifer.",
+        "etymology_sources": [
+          {
+            "title": "Bokmålsordboka",
+            "url": "https://ordbokene.no/bm/sk%C3%B8yer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-09"
+          }
+        ]
       }
     },
     {
