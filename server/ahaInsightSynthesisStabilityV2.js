@@ -2,6 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
+import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap } from "./ahaPairedBusGapV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
@@ -446,7 +447,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const year of explicitCalendarYears(candidate.insight)) {
       if (!citedYears.has(year)) errors.push(`candidate:${index}:paired_year_not_cited:${year}`);
     }
-    for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors]) {
+    for (const check of [pairedAnnualErrors, pairedEnergyScopeErrors, pairedBusAnnualErrors, pairedTypedAnnualErrors]) {
       for (const code of check(candidate.insight, supportQuotes)) errors.push(`candidate:${index}:${code}`);
     }
     if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
@@ -568,6 +569,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_summary_only")) {
     instructions.push("To separate gjenfortellinger er ikke en innsikt. Beskriv en konkret forskjell, grense eller praktisk konsekvens som krever begge kildene. Hvis den ene kilden kan fjernes uten at konklusjonen endres, eller du ikke finner en slik sammenheng, returner ingen kandidat.");
+  }
+  if (errors.some(value => value.includes(":paired_typed_annual_"))) {
+    instructions.push("Sammenlign bare samme mål, måleenhet og gruppe. Begrunn hvert års tall i det samme sitatet som dokumenterer målet, enheten og gruppen. Regn ut endringen på nytt, eller la være å svare når sammenligningsgrunnlaget mangler.");
   }
   if (errors.some(value => value.includes(":paired_energy_"))) {
     instructions.push("Cite the figures together with the exact measure and housing population. Electricity is not total energy; a national household series does not establish the value for a specific housing type.");

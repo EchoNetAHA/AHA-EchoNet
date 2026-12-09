@@ -337,3 +337,37 @@ for (const [label, first, second, claimFirst, claimSecond, show, variation] of [
     if(show) assert.equal(calls.length,1);
   });
 }
+
+const waterClaim = "Vannforbruket per innbygger falt fra 100 liter i 2024 til 90 liter i 2025, en nedgang på 10 liter.";
+const water2024 = "Det målte vannforbruket var 100 liter per innbygger i 2024.";
+const water2025 = "Det målte vannforbruket var 90 liter per innbygger i 2025.";
+for (const [label, first, last, claim, show] of [
+  ["correct values and scope", water2024, water2025, waterClaim, true],
+  ["matching figures from the wrong years", water2024.replace("100","90"), water2025.replace("90","100"), waterClaim, false],
+  ["one denominator changed", water2024, water2025.replace("innbygger","husholdning"), waterClaim, false],
+  ["one physical unit changed", water2024, water2025.replace("liter","m³"), waterClaim, false],
+  ["wrong metric with matching scope", water2024, water2025.replace("vannforbruket","vannuttaket"), waterClaim, false],
+  ["no borrowing from a narrower location", water2024, water2025.replace("vannforbruket","vannforbruket på skolen"), waterClaim, false],
+  ["unexpected corrective qualifier in the quoted passage", water2024, water2025 + " Dette gjelder bare de ansatte.", waterClaim, false],
+  ["right numbers with wrong delta", water2024, water2025, waterClaim.replace("10 liter","1 liter"), false],
+  ["right numbers with wrong delta direction", water2024, water2025, waterClaim.replace("nedgang","oppgang"), false],
+  ["reversed source order and explicit opening year", "I 2025 var vannforbruket 90 liter per innbygger.", water2024, waterClaim, true],
+  ["two different numbers for the same tuple", water2024, water2025+" "+water2025.replace("90","91"), waterClaim, false],
+  ["a negated amount cannot substantiate the claim", water2024, water2025.replace("var 90","var ikke 90"), waterClaim, false],
+  ["unit declared twice must not silently change", water2024, water2025, waterClaim.replace("90 liter","90 m³"), false]
+]) {
+  test("paired explicit annual tuples: "+label, async () => {
+    const evidence = [first,last].map(quote=>({quote,role:"supports"}));
+    const {response,calls} = await simulate(last,claim,evidence,null,first);
+    assert.equal(Boolean(response.synthesis.candidates.length),show,JSON.stringify(response.validation_errors));
+    if (show) assert.equal(calls.length,1);
+    else assert.ok(response.validation_errors.some(code=>code.includes("paired_typed_annual_")));
+  });
+}
+test("the same tuple check also works for kilograms and a per-student population", async () => {
+  const first="Matavfallet var 10,5 kg per elev i 2021.", last="Matavfallet ble målt til 9 kg per elev i 2022.";
+  const claim="Matavfallet falt fra 10,5 kg i 2021 til 9 kg i 2022 per elev, en nedgang på 1,5 kg.";
+  const {response,calls}=await simulate(last,claim,[first,last].map(quote=>({quote,role:"supports"})),null,first);
+  assert.equal(calls.length,1);
+  assert.equal(response.synthesis.candidates[0].insight,claim);
+});

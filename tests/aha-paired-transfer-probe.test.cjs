@@ -27,6 +27,14 @@ test("probe reuses the paired endpoint and reports all fixed gold labels",async(
     const group=output.results.filter(row=>row.want===expected);
     assert.equal(output[key],`${group.filter(row=>row.observed===expected).length}/${group.length}`);
   }
+  for (const id of ["vann: bytte om årsverdier","vann: samme svar, men endret nevner i én kilde","sol: ombyttede årsverdier uten husholdningsord"]) {
+    const row = output.results.find(result=>result.id===id);
+    assert.equal(row.observed,"withhold",id);
+    assert.ok(row.errors.includes("candidate:0:paired_typed_annual_values_not_cited"),id);
+  }
+  for (const id of ["vann: samme nevner og riktige verdier","sol: samme anleggsmål med riktig differanse"]) {
+    assert.equal(output.results.find(result=>result.id===id).observed,"show",id);
+  }
   const strict = spawnSync(process.execPath,[script,flag,"--strict"],opts);
   assert.ifError(strict.error);
   assert.equal(strict.status,Number(output.results.some(({want,observed})=>want!==observed)));
