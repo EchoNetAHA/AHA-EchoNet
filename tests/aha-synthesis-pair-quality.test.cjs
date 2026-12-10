@@ -532,3 +532,30 @@ test("a verified exact width comparison does not depend on matching the doorway'
   if(wanted) assert.deepEqual(response.evidence_sources,[["note","article"]]);
  }
 });
+
+test("room advice uses current signup and room-limit roles, not a previous comparison",async()=>{
+ const note="På søndagskurset har 16 deltakere meldt seg på.";
+ const article="For søndagskurset har det lille rommet plass til 21 deltakere. Ved flere brukes sal C.";
+ const fit="Behold det lille rommet til søndagskurset. De 16 deltakerne er innenfor kapasiteten på 21.";
+ const over="Bruk sal C til søndagskurset. De 23 deltakerne får ikke plass når det lille rommet tar 21.";
+ const more=note.replace("16","23"), less=article.replace("21","14");
+ const cases=[
+  [note,article,fit,1], [more,article,fit,0], [note,less,fit,0],
+  [more,article,over,1], [note,less,over.replace("23","16").replace("21","14"),1],
+  [note.replace("16","17"),article,fit,0],
+  [note,article,fit.replace("16","21").replace("på 21.","på 16."),0],
+  [note,article,fit.replace("søndagskurset","mandagskurset"),0],
+  [note,article.replace("søndagskurset","mandagskurset"),fit,0],
+  [more,article,over.replace("sal C","sal D"),0],
+  [more,article.replace(" Ved flere brukes sal C.",""),over,0],
+  [note,article+" Fire plasser er reservert.",fit,0],
+  [article,more,over,1],
+ ];
+ for(const [note,article,insight,wanted] of cases){
+  const pair={note,article};
+  const c={...observationCandidate(pair,insight),why_it_matters:"Velg rom før kursprogrammet deles."};
+  const {response}=await run([[c]],undefined,pair);
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({note,article,insight,errors:response.validation_errors}));
+  if(!wanted) assert.ok(response.validation_errors.some(code=>code.includes("paired_signup_room_")));
+ }
+});

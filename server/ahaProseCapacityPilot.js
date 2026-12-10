@@ -1,7 +1,7 @@
 // Offline pilot for explicit room/seat comparisons, not a general interpreter.
 // Only complete supported sentences participate. Unparsed surrounding text
 // can contain a qualifier or correction and therefore sends the pair to review.
-import { deriveReviewedThresholdDecision } from "./ahaReviewedThresholdDecision.js";
+import { deriveReviewedThresholdDecision, validateReviewedThresholdClaim } from "./ahaReviewedThresholdDecision.js";
 import {sourceSnapshotDigest} from "./ahaReviewedAnnualComparison.js";
 
 const slot = String.raw`([\p{L}\p{N}][\p{L}\p{N} .-]{0,64})`;
@@ -115,14 +115,86 @@ export function evaluateProseCapacityPair({note,article} = {}) {
 // the separate capacity endpoint or authorize human review of longer inputs.
 const seatTotals = rx(`^(.{1,25}) trenger ${seats} ${seatNoun} og har ${seats} ${seatNoun}\\.?$`);
 
+// An event-specific signup limit is not a measurement of chairs or a
+// confirmed booking. Compare the two quoted counts and follow only a
+// fallback explicitly stated by the organizer.
+const signupEvent = String.raw`[\p{L}\p{N}][\p{L}\p{N}-]{1,45}`;
+const signupRoom = String.raw`(?:det (?:lille|store) rommet|(?:sal|rom|møterom|auditorium) [\p{L}\p{N}][\p{L}\p{N}-]{0,7})`;
+const signupCount = String.raw`(?:0|[1-9]\d{0,4})`;
+const signupRx = body => new RegExp(body,"iu");
+const signupSource = signupRx(`^På (?<event>${signupEvent}) har (?<actual>${signupCount}) deltakere meldt seg på\\.`);
+const roomSource = signupRx(`^For (?<event>${signupEvent}) har (?<room>${signupRoom}) plass til (?<limit>${signupCount}) deltakere\\.(?: Ved flere brukes (?<fallback>${signupRoom})\\.)?`);
+const within = signupRx(`^De (?<actual>${signupCount}) deltakerne er innenfor kapasiteten på (?<limit>${signupCount})\\.?$`);
+const above = signupRx(`^De (?<actual>${signupCount}) deltakerne får ikke plass når (?<room>${signupRoom}) tar (?<limit>${signupCount})\\.?$`);
+const roomAction = signupRx(`^(?:Behold|Bruk) (?<room>${signupRoom}) til (?<event>${signupEvent})\\.?$`);
+function signupRoomErrors(statementsByField, sources, support) {
+  const errors = new Set();
+  const roles = [["note","article"],["article","note"]].flatMap(([a,b])=>{
+    const actual=sources[a]?.trim(), rule=sources[b]?.trim();
+    const demand=signupSource.exec(actual?.normalize("NFC") ?? "");
+    const capacity=roomSource.exec(rule?.normalize("NFC") ?? "");
+    return demand && capacity ? [{actual,rule,demand,capacity,a,b}] : [];
+  });
+  if (roles.length !== 1) return errors;
+  const claims=[], actions=[];
+  for (const lines of statementsByField) {
+    lines.forEach((line,i)=>{
+      const fits=within.exec(line)?.groups, over=above.exec(line)?.groups;
+      if (!fits && !over) return;
+      claims.push({... (fits ?? over),met:Boolean(fits)});
+      const action=roomAction.exec(lines[i-1]??"")?.groups;
+      if (action) actions.push(action);
+    });
+  }
+  if (!claims.length) return errors;
+  const {actual,rule,demand,capacity,a,b}=roles[0];
+  const proof=demand.groups, limit=capacity.groups;
+  const same=(x,y)=>comparable(x)===comparable(y);
+  const cited=(key,text)=>support[key]?.some(quote=>quote.trim()===text);
+  if (demand[0] !== actual.normalize("NFC") || capacity[0] !== rule.normalize("NFC") ||
+      !same(proof.event,limit.event) || !cited(a,actual) || !cited(b,rule)) {
+    errors.add("paired_signup_room_needs_review");
+    return errors;
+  }
+  const header=`Omfang: ${proof.event} i ${limit.room}\nStørrelse: Påmeldte deltakere`;
+  const pair=(value,max)=>({
+    note:`${header}\nMålt: ${value} personer`,
+    article:`${header}\nGrense: <= ${max} personer`,
+  });
+  const current=pair(proof.actual,limit.limit);
+  const decision=deriveReviewedThresholdDecision(current);
+  if (decision.status!=="derived") {
+    errors.add("paired_signup_room_needs_review");
+    return errors;
+  }
+  for (const claim of claims) {
+    if (claim.room && !same(claim.room,limit.room)) {
+      errors.add("paired_signup_room_needs_review");
+      continue;
+    }
+    const proposed=deriveReviewedThresholdDecision(pair(claim.actual,claim.limit));
+    if (proposed.status!=="derived" ||
+        validateReviewedThresholdClaim(current,{...proposed.claim,met:claim.met}).status!=="derived") {
+      errors.add("paired_signup_room_counts");
+    }
+  }
+  for (const action of actions) {
+    const expected=decision.claim.met ? limit.room : limit.fallback;
+    if (!expected || !same(action.event,proof.event)) errors.add("paired_signup_room_needs_review");
+    else if (!same(action.room,expected)) errors.add("paired_signup_room_wrong");
+  }
+  return errors;
+}
+
 export function validatePairedSeatAssertions(candidate, sources, support) {
   let decision;
   let hasScopedEvidence = false;
-  const errors = new Set();
-  const statements = ["insight","abstraction","why_it_matters","uncertainty"].flatMap(field =>
+  const statementsByField = ["insight","abstraction","why_it_matters","uncertainty"].map(field =>
     // Don't split "14. mars" into two sentences.
     String(candidate[field] ?? "").split(/(?<=[!?])\s+|(?<!\d\.)(?<=\.)\s+|[\r\n]+/u).map(line=>line.trim())
   );
+  const errors = signupRoomErrors(statementsByField,sources,support);
+  const statements = statementsByField.flat();
   for (const sentence of statements) {
     const match = /^(.{1,25}) har (ikke )?nok sitteplasser til (.{1,100}?)\.?$/iu.exec(sentence);
     if (!match || !roomLabel.test(match[1])) continue;

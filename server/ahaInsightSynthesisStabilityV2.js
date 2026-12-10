@@ -780,6 +780,9 @@ function retryInstruction(validationErrors = []) {
   if (hasValidationCode(errors, "paired_width_decision_needs_review")) {
     instructions.push("Ikke anbefal en inngang uten at begge kildene viser samme gjenstand, arrangement, inngangsvilkår og måleenhet. Si hva som må avklares.");
   }
+  if (["paired_signup_room_counts","paired_signup_room_needs_review","paired_signup_room_wrong"].some(code=>hasValidationCode(errors,code))) {
+    instructions.push("Sjekk at påmeldingen og kapasiteten gjelder samme arrangement. Sammenlign oppdaterte tall, og bruk bare et alternativ kilden faktisk angir. Ta forbehold hvis kapasiteten eller romregelen er uklar.");
+  }
   if (hasValidationCode(errors, "paired_seat_decision_wrong")) {
     instructions.push("Sitteplassbehovet og den oppgitte kapasiteten gir motsatt resultat. Kontroller begge sitatene og regn ut på nytt; like mange plasser som deltakere er nok.");
   }
