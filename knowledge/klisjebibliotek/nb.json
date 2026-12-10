@@ -26690,6 +26690,918 @@
         }
       ],
       "status": "utkast"
+    },
+    {
+      "id": "kl-01045",
+      "expression": "Legge hodet på blokken",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Garantere for noe eller utsette seg for betydelig personlig risiko.",
+      "critical_analysis": "Skill en sterk forsikring fra en faktisk garanti; den som tar risiko, har ikke nødvendigvis rett.",
+      "cultural_hypothesis": "Ansvar og personlig risiko kan uttrykkes gjennom dramatiske bilder.",
+      "alternative": "Oppgi hva du innestår for og hvilke konsekvenser du kan ta.",
+      "variants": [
+        "legge hodet på blokka"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – blokk",
+          "url": "https://naob.no/ordbok/blokka",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med to betydninger, attestasjoner hos Garborg (1888) og Borch (2009)."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01046",
+      "expression": "Gå på kompromiss",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gi avkall på deler av sitt standpunkt for å oppnå enighet.",
+      "critical_analysis": "Et kompromiss er ikke automatisk verken svakhet eller kvalitet. Skill forhandlingsgevinst fra ufravikelige hensyn.",
+      "cultural_hypothesis": "Enighet kan verdsettes, men også settes opp mot prinsippfasthet.",
+      "alternative": "Beskriv hva partene gir avkall på og hva de oppnår.",
+      "variants": [
+        "går på kompromiss"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – kompromiss",
+          "url": "https://naob.no/ordbok/kompromiss",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Oppføringen har fast uttrykk og eksempler på kompromiss med holdninger."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01047",
+      "expression": "Holde fanen høyt",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Forsvare eller opprettholde et ideal eller en tradisjon.",
+      "critical_analysis": "Lojalitet til et ideal kan være legitim, men det må undersøkes om handlingene faktisk samsvarer med det.",
+      "cultural_hypothesis": "Symboler kan uttrykke gruppetilhørighet og prinsippfasthet.",
+      "alternative": "Angi hvilket ideal som forsvares, og hvordan det følges opp.",
+      "variants": [
+        "holder fanen høyt"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – holde",
+          "url": "https://naob.no/ordbok/holde",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykksfortegnelsen registrerer holde fanen høyt."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01048",
+      "expression": "Bak kulissene",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Utenfor offentlighetens innsyn eller i en tilbaketrukket posisjon.",
+      "critical_analysis": "Ikke all skjult prosess er illegitim. Vurder innsynskrav og forskjellen mellom uformelle samtaler og beslutninger.",
+      "cultural_hypothesis": "Scenebilder kan skille offentlig opptreden fra intern påvirkning.",
+      "alternative": "Beskriv hvem som deltok i prosessen og hva som ikke er offentlig.",
+      "variants": [
+        "i kulissene",
+        "fra kulissene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – kulisse",
+          "url": "https://naob.no/ordbok/kulissen",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført eksempel hos Nini Roll Anker (1923) og eksempler på arbeid og maktkamp i kulissene."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01049",
+      "expression": "Sette hardt mot hardt",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Svare på motstand med sterke mottiltak.",
+      "critical_analysis": "Gjensidig eskalering kan både gi forhandlingskraft og redusere muligheten for løsning. Vurder forholdsmessighet og alternativer.",
+      "cultural_hypothesis": "Kampbilder kan legitimere fasthet.",
+      "alternative": "Angi hvilke mottiltak som vurderes og hvorfor.",
+      "variants": [
+        "setter hardt mot hardt"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – hard",
+          "url": "https://naob.no/ordbok/hard",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med eldre form hos Rudolf Muus (1899) og nyere eksempel hos Fredrik Skagen (2004)."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01050",
+      "expression": "Slå en strek over",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Anse noe som avsluttet eller legge det bak seg.",
+      "critical_analysis": "Å avslutte en konflikt er ikke det samme som å avklare ansvar eller reparere skade. Avklar hva avslutningen innebærer.",
+      "cultural_hypothesis": "Skriftlige bilder kan uttrykke ønsket om å nullstille en konflikt.",
+      "alternative": "Angi hvilke spørsmål som avsluttes og hvilke forpliktelser som står igjen.",
+      "variants": [
+        "sette en strek over",
+        "slår en strek over"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – strek",
+          "url": "https://naob.no/ordbok/streker",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Begge verbformer er registrert; eldre skrivemåte hos Ibsen (1874) og moderne form hos Liv Køltzow (1997)."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01051",
+      "expression": "Stå på sitt",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "Holde fast ved sin oppfatning eller sitt krav.",
+      "critical_analysis": "Fasthet kan beskytte legitime interesser, men kan også bli ufølsom for nye belegg. Vurder standpunktets begrunnelse.",
+      "cultural_hypothesis": "Prinsippfasthet kan oppfattes som en dyd uavhengig av sak.",
+      "alternative": "Forklar hvorfor standpunktet opprettholdes og hva som kunne endre det.",
+      "variants": [
+        "står på sitt"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – stå",
+          "url": "https://naob.no/ordbok/st%C3%A5_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert i ordartikkelen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01052",
+      "expression": "Ta bladet fra munnen",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Si åpent det man tidligere har holdt tilbake.",
+      "critical_analysis": "Åpen tale er ikke nødvendigvis mer sannferdig enn tilbakeholden tale. Vurder utsagnets dokumentasjon.",
+      "cultural_hypothesis": "Åpenhet kan knyttes til mot og autentisitet.",
+      "alternative": "Si hva som tidligere var usagt, og underbygg påstandene.",
+      "variants": [
+        "tar bladet fra munnen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – blad",
+          "url": "https://naob.no/ordbok/blad",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med litterært belegg om å ytre seg åpent etter tilbakeholdenhet."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01053",
+      "expression": "Skudd for baugen",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En advarsel eller et tilbakeslag som hemmer en plan.",
+      "critical_analysis": "En advarsel og et reelt tilbakeslag er ulike forhold. Konkretiser om hendelsen faktisk endrer handlingsmulighetene.",
+      "cultural_hypothesis": "Sjøfartsbilder kan gi motgang et dramatisk preg.",
+      "alternative": "Beskriv hva hendelsen varsler eller hvilken fremdrift den hindrer.",
+      "variants": [
+        "et skudd for baugen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – skudd",
+          "url": "https://naob.no/ordbok/skudd",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført bruk om politisk strid i John Lyngs Vaktskifte (1973); også betydningen tilbakeslag."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01054",
+      "expression": "Kaste kortene",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Gi opp en innsats eller trekke seg fra en konkurranse eller forhandling.",
+      "critical_analysis": "Å trekke seg kan være et rasjonelt valg. Undersøk hva som gjør videre innsats lite hensiktsmessig.",
+      "cultural_hypothesis": "Spillbilder framstiller deltakelse som strategisk konkurranse.",
+      "alternative": "Forklar hva aktøren avslutter og hvorfor.",
+      "variants": [
+        "kaster kortene",
+        "kastet kortene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – kaste",
+          "url": "https://naob.no/ordbok/spills",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordbokens brukseksempler om EFTA og amerikansk presidentkamp viser politisk bruk."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01055",
+      "expression": "Politisk hengemyr",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En politisk prosess som har stagnert i vanskelige eller uløste konflikter.",
+      "critical_analysis": "Langvarig behandling kan ha legitime årsaker. Dokumenter hva som stopper fremdriften og hvilke avklaringer som mangler.",
+      "cultural_hypothesis": "Landskapsbilder framstiller politisk stagnasjon som fastlåst bevegelse.",
+      "alternative": "Angi hvilke beslutninger som er forsinket og hva som hindrer dem.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Aftenposten – Vern av myr synker ned i politisk hengemyr",
+          "url": "https://www.aftenposten.no/meninger/leder/i/o3zvPm/myr-er-viktig-for-naturen-og-maa-reddes-men-regjeringen-somler",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i overskrift om politisk behandling av myrvern."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01056",
+      "expression": "Salderingspost",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "En budsjettpost eller interesse som justeres for å få helheten til å gå opp.",
+      "critical_analysis": "Budsjettilpasning kan være nødvendig; kritikken krever belegg for systematisk nedprioritering eller skjev fordeling.",
+      "cultural_hypothesis": "Økonomiske bilder kan uttrykke at enkelte hensyn behandles som mindre viktige.",
+      "alternative": "Vis hvilke budsjetter eller interesser som nedprioriteres og hvilke alternativer som finnes.",
+      "variants": [
+        "salderingsposter"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Norges Astma- og Allergiforbund – Forebygging er et folkekrav, ikke en salderingspost",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18610372/forebygging-er-et-folkekrav-ikke-en-salderingspost?lang=no&publisherId=17849223",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett bruk i overskrift og uttalelse om prioritering av forebygging."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01057",
+      "expression": "Stå ved et veiskille",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Befinne seg foran et viktig valg som kan endre utviklingsretningen.",
+      "critical_analysis": "Valg fremstilles noen ganger som endelige eller binære selv når flere løsninger er mulige. Kartlegg alternativer og reverserbarhet.",
+      "cultural_hypothesis": "Retningsbilder kan gi beslutninger historisk betydning.",
+      "alternative": "Angi hvilke valg som foreligger, og hva hvert av dem kan føre til.",
+      "variants": [
+        "står ved et veiskille"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – veiskille",
+          "url": "https://naob.no/ordbok/veiskille",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer overført betydning og den faste formuleringen stå ved et veiskille."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01058",
+      "expression": "Henge i en tynn tråd",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Være i en svært usikker eller utsatt situasjon.",
+      "critical_analysis": "Uttrykket varsler risiko, men angir ikke sannsynlighet eller hvilke forhold som avgjør utfallet.",
+      "cultural_hypothesis": "Skjørhetsbilder kan gjøre politisk usikkerhet synlig.",
+      "alternative": "Angi hvilke betingelser som avgjør om situasjonen består.",
+      "variants": [
+        "henge i en tråd",
+        "henger i en tynn tråd"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – tråd",
+          "url": "https://naob.no/ordbok/tr%C3%A5d",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert med tynn som valgfritt ledd."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01059",
+      "expression": "Feie under teppet",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Skjule eller unnlate å ta opp et ubehagelig problem.",
+      "critical_analysis": "Utelatt omtale kan ha flere forklaringer. Dokumenter hva som er skjult eller ikke fulgt opp før motiv tilskrives.",
+      "cultural_hypothesis": "Renholdsmetaforer kan uttrykke forventning om åpenhet.",
+      "alternative": "Angi hvilket problem som ikke er behandlet eller offentliggjort.",
+      "variants": [
+        "skyve under teppet",
+        "feier under teppet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – feie",
+          "url": "https://naob.no/ordbok/feie",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert; ordartikkelen inneholder et eksempel om forhold som ikke kan feies under teppet."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01060",
+      "expression": "Stå i stormen",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Holde ut under kritikk, konflikt eller sterk påkjenning.",
+      "critical_analysis": "Utholdenhet kan være verdifull, men vedvarende kritikk kan også gjøre det nødvendig å endre kurs. Vurder kritikkens innhold.",
+      "cultural_hypothesis": "Værbilder kan framheve motstandskraft i offentlige roller.",
+      "alternative": "Beskriv påkjenningen og hvordan den bør håndteres.",
+      "variants": [
+        "står i stormen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – storm",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykksfortegnelsen registrerer stå i stormen og henviser til stå."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01061",
+      "expression": "Gå i seg selv",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "Undersøke egne holdninger, handlinger og feil kritisk.",
+      "critical_analysis": "Selvrefleksjon kan være nyttig, men må ikke erstatte konkrete tiltak eller uavhengig kontroll.",
+      "cultural_hypothesis": "Individuelt ansvar kan framheves som utgangspunkt for endring.",
+      "alternative": "Identifiser egne handlinger og hva som bør endres.",
+      "variants": [
+        "går i seg selv"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – selv",
+          "url": "https://naob.no/ordbok/selv_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med litterært bruksbelegg."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01062",
+      "expression": "Legge inn årene",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Avslutte en virksomhet eller fratre en rolle.",
+      "critical_analysis": "Å avslutte en rolle kan skyldes mange forhold; uttrykket gir ingen forklaring på beslutningen.",
+      "cultural_hypothesis": "Roemetaforer kan framstille arbeid som vedvarende fremdrift.",
+      "alternative": "Oppgi hvilken rolle eller aktivitet som avsluttes og hvorfor.",
+      "variants": [
+        "legge opp årene",
+        "legge årene inn",
+        "legge årene opp"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – åre",
+          "url": "https://naob.no/ordbok/%C3%A5re_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med begge verbpartikler, blant annet overført betydning om å fratre en stilling eller et verv."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01063",
+      "expression": "Holde noen på pinebenken",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "La noen vente i ubehagelig usikkerhet om et utfall.",
+      "critical_analysis": "Ventetid kan være nødvendig, selv om den oppleves belastende. Undersøk om avklaringen kunne kommet tidligere.",
+      "cultural_hypothesis": "Ventetid kan framstilles som en maktrelasjon.",
+      "alternative": "Forklar hva som forsinker avklaringen og når den kan ventes.",
+      "variants": [
+        "holder noen på pinebenken"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – strekkbenk",
+          "url": "https://naob.no/ordbok/put-on",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken henviser fra holde noen på strekkbenken i overført betydning til hovedformen holde noen på pinebenken."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01064",
+      "expression": "Skjære gjennom",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Avgjøre en sak til tross for uenighet eller omstendelig behandling.",
+      "critical_analysis": "En rask avgjørelse kan være nødvendig, men kan også fortrenge relevante hensyn. Undersøk beslutningsmyndighet og prosess.",
+      "cultural_hypothesis": "Beslutningskraft kan idealiseres gjennom handlingsbilder.",
+      "alternative": "Forklar hvem som kan avgjøre saken og hvilke hensyn som er vurdert.",
+      "variants": [
+        "skjære igjennom",
+        "skjærer gjennom"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – skjære",
+          "url": "https://naob.no/ordbok/skj%C3%A6re_1",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk skjære igjennom med eksempel om å avgjøre når andre er uenige."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01065",
+      "expression": "Spille på følelser",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke emosjoner som en del av kommunikasjon eller argumentasjon.",
+      "critical_analysis": "Følelser kan være relevante for politiske verdier og erfaringer. Problemet oppstår når de erstatter nødvendig belegg eller fordreier fakta.",
+      "cultural_hypothesis": "Retorikk kan kombinere følelsesmessig appell og saklig begrunnelse.",
+      "alternative": "Skill den emosjonelle appellen fra de faktiske påstandene.",
+      "variants": [
+        "spiller på følelser"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Dagbladet – Kjøp vår politikk, takk",
+          "url": "https://www.dagbladet.no/magasinet/kjop-var-politikk-takk/65905313",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i diskusjon om politisk TV-reklame og overforenkling."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01066",
+      "expression": "Demokratisk underskudd",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "En mangel på demokratisk deltakelse, kontroll, representasjon eller innflytelse.",
+      "critical_analysis": "Uttrykket kan være et analytisk begrep, ikke bare en klisjé. Angi kriteriet og dokumenter den påståtte mangelen.",
+      "cultural_hypothesis": "Demokratiske idealer kan brukes til å vurdere institusjonell legitimitet.",
+      "alternative": "Definer hvilken demokratisk dimensjon som mangler, sammenlignet med hvilket kriterium.",
+      "variants": [
+        "demokratiske underskudd"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – Innst. S. om medlemskap i EU (1993–1994)",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/1993-1994/inns-199394-209/?lvl=0",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Innstillingen bruker bøyd form om folkevalgt forankring, innsyn og påvirkningsmuligheter. Kilden dokumenterer begrepsbruk, ikke en universell vurdering."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01067",
+      "expression": "Politisk bombe",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En overraskende offentlig hendelse eller uttalelse som kan få store politiske følger.",
+      "critical_analysis": "Overraskelse er ikke i seg selv bevis på varig betydning. Undersøk hvilke beslutninger eller maktforhold som faktisk endres.",
+      "cultural_hypothesis": "Eksplosjonsbilder kan forsterke nyhetsverdi og dramatikk.",
+      "alternative": "Beskriv hva som er nytt, hvem som påvirkes og hvilke konsekvenser som er dokumentert.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Aftenposten – Eva Joly + Daniel Cohn-Bendit = EU",
+          "url": "https://www.aftenposten.no/verden/i/9ORGq/eva-joly-daniel-cohn-bendit-eu",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk som mellomtittel og i omtale av et politisk samarbeid."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01068",
+      "expression": "Gå i strupen på",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Angripe en motstander hardt i en debatt eller konflikt.",
+      "critical_analysis": "Kritikk framstilles som fysisk kamp, noe som kan tilsløre argumentenes innhold. Skill kraftig sakskritikk fra personangrep.",
+      "cultural_hypothesis": "Kampbilder kan dramatisere offentlig uenighet.",
+      "alternative": "Beskriv hvilke argumenter eller handlinger som kritiseres.",
+      "variants": [
+        "går i strupen på",
+        "gå rett i strupen på"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Aftenposten – Jeg går i strupen på TV 2",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/28v4Oy/jeg-gaar-i-strupen-paa-tv-2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Debattinnlegget undersøker eksplisitt uttrykkets bruk i norsk politisk journalistikk."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01069",
+      "expression": "Ta grep",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Ta kontroll eller iverksette tiltak i en situasjon.",
+      "critical_analysis": "Formuleringen kan være for vag til å kunne etterprøves. Skill intensjon om handling fra konkret gjennomføring.",
+      "cultural_hypothesis": "Handlekraft kan fungere som et ideal i ledelseskommunikasjon.",
+      "alternative": "Oppgi tiltak, ansvar, tidspunkt og forventet effekt.",
+      "variants": [
+        "tar grep"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – grep",
+          "url": "https://naob.no/ordbok/grep",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med betydning om å ta kontroll og eksempel hos Chris Tvedt (2010)."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01070",
+      "expression": "Få hjulene til å gå rundt",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Holde en aktivitet, organisasjon eller økonomi i gang.",
+      "critical_analysis": "Metaforen sier lite om hvilke ressurser som er nødvendige eller hvem som bærer belastningen. Konkretiser driften.",
+      "cultural_hypothesis": "Maskinbilder kan framheve kontinuitet og gjensidig avhengighet.",
+      "alternative": "Beskriv hvilke oppgaver og ressurser som trengs for å opprettholde driften.",
+      "variants": [
+        "får hjulene til å gå rundt"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – hjul",
+          "url": "https://naob.no/ordbok/hjul",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Bruksbelegg om en arrangementsorganisasjons avhengighet av frivillig innsats."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01071",
+      "expression": "Gå foran med et godt eksempel",
+      "category": "arbeidsliv",
+      "assessment": "holdbart",
+      "meaning": "Vise gjennom egen handling hvilken atferd andre oppfordres til.",
+      "critical_analysis": "Lederens eksempel kan være nyttig, men er ikke tilstrekkelig uten gode rammer, ressurser og konsekvent praksis.",
+      "cultural_hypothesis": "Forbilder kan tillegges stor betydning i organisasjoner.",
+      "alternative": "Vis hvilken praksis lederen følger, og hvordan den støttes organisatorisk.",
+      "variants": [
+        "foregå med et godt eksempel",
+        "går foran med et godt eksempel"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – eksempel",
+          "url": "https://naob.no/ordbok/eksempel",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer både foregå og gå foran med et godt eksempel."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01072",
+      "expression": "Finne tonen",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Etablere en god kontakt eller et fungerende samspill.",
+      "critical_analysis": "God personlig kontakt er ikke nødvendigvis det samme som effektivt samarbeid eller saklig enighet.",
+      "cultural_hypothesis": "Musikalske bilder kan framheve harmoni og koordinering.",
+      "alternative": "Beskriv hva som fungerer i samarbeidet, og hvilke uenigheter som gjenstår.",
+      "variants": [
+        "finner tonen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – tone",
+          "url": "https://naob.no/ordbok/tone_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med eksempel på å være i ferd med å finne tonen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01073",
+      "expression": "Ta i et tak",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gjøre en konkret arbeidsinnsats når det trengs.",
+      "critical_analysis": "Appellen kan være rimelig, men kan også skjule mangelfull bemanning eller urettferdig fordeling av oppgaver.",
+      "cultural_hypothesis": "Arbeidsvilje kan framstilles som en kollektiv moralsk norm.",
+      "alternative": "Angi oppgaven, nødvendig innsats og hvordan den fordeles.",
+      "variants": [
+        "ta et tak",
+        "tar i et tak"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – vilje",
+          "url": "https://naob.no/ordbok/vilje",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett bruksbelegg i formulering om vilje til å ta i et tak."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01074",
+      "expression": "Brette opp ermene",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Gjøre seg klar til å ta fatt på en krevende oppgave.",
+      "critical_analysis": "Oppfordringen kan mobilisere innsats, men kan ikke erstatte realistiske tidsfrister og ressurser.",
+      "cultural_hypothesis": "Kroppslige arbeidsbilder kan symbolisere handlingsvilje.",
+      "alternative": "Angi hvilke oppgaver som må utføres og hvilke ressurser som trengs.",
+      "variants": [
+        "rulle opp ermene",
+        "bretter opp ermene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – erme",
+          "url": "https://naob.no/ordbok/ermer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer brette/rulle opp ermene."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01075",
+      "expression": "Være på hugget",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Være skjerpet og klar til å gripe muligheter eller reagere.",
+      "critical_analysis": "Vedvarende beredskap kan ha kostnader, og hurtig handling er ikke alltid bedre enn grundighet.",
+      "cultural_hypothesis": "Konkurransebilder kan idealisere høy beredskap.",
+      "alternative": "Beskriv hvilke situasjoner som krever rask reaksjon.",
+      "variants": [
+        "er på hugget"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – hugg",
+          "url": "https://naob.no/ordbok/hugg",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført bruksbelegg om programvareprodusenter og en persons væremåte."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01076",
+      "expression": "Bli varm i trøya",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Bli trygg og fortrolig med en ny rolle eller oppgave.",
+      "critical_analysis": "Trygghet kommer ikke nødvendigvis automatisk med tid; opplæring, støtte og tilbakemelding påvirker utviklingen.",
+      "cultural_hypothesis": "Kroppslige bilder kan framheve gradvis mestring.",
+      "alternative": "Angi hvilken erfaring eller opplæring som trengs for å mestre rollen.",
+      "variants": [
+        "varm i trøya",
+        "bli varm i trøyen",
+        "varm i trøyen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – trøye",
+          "url": "https://naob.no/ordbok/tr%C3%B8yer",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Eksempler om fagsjefer og Obstfelder på arbeidsplass i USA, med begge skrivemåter."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01077",
+      "expression": "Stå i stampe",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Mangle framgang til tross for innsats eller pågående aktivitet.",
+      "critical_analysis": "Manglende synlig fremdrift kan skyldes nødvendig undersøkelse eller urealistiske mål. Avklar flaskehalsen.",
+      "cultural_hypothesis": "Bevegelsesbilder kan framheve effektivitet og framdrift.",
+      "alternative": "Angi hva som ikke har kommet videre, og hva som hindrer det.",
+      "variants": [
+        "står i stampe"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – stå",
+          "url": "https://naob.no/ordbok/st%C3%A5_3",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert i ordartikkelen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01078",
+      "expression": "Gå på skinner",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Utvikle seg jevnt og uten store hindringer.",
+      "critical_analysis": "Fravær av synlige problemer er ikke nødvendigvis bevis på god kvalitet. Undersøk mål, avvik og arbeidsbelastning.",
+      "cultural_hypothesis": "Transportbilder kan symbolisere forutsigbar drift.",
+      "alternative": "Beskriv hvilke mål som nås, og hvilke avvik som er registrert.",
+      "variants": [
+        "går på skinner"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – skinne",
+          "url": "https://naob.no/ordbok/skinne_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert i ordartikkelen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01079",
+      "expression": "Få en fot innenfor",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Få første tilgang til et miljø, en bransje eller en organisasjon.",
+      "critical_analysis": "Tilgang kan være verdifull, men gir ingen garanti for videre arbeid eller lik behandling. Avklar hvilke muligheter som faktisk åpnes.",
+      "cultural_hypothesis": "Adgangsbilder kan framstille karriere som å passere en terskel.",
+      "alternative": "Beskriv hvilken mulighet som har åpnet seg og hvilke betingelser som gjelder.",
+      "variants": [
+        "ha en fot innenfor",
+        "få foten innenfor",
+        "fått en fot innenfor"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – fot",
+          "url": "https://naob.no/ordbok/fot",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket registreres med eksempel om en filmskribents tilgang til en filmfestival."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01080",
+      "expression": "Gå på tomgang",
+      "category": "arbeidsliv",
+      "assessment": "metaforisk",
+      "meaning": "Fortsette en aktivitet uten å oppnå tilsvarende nyttig resultat.",
+      "critical_analysis": "Lav synlig produksjon kan være nødvendig beredskap, læring eller hvile. Vurder faktisk formål og ressursbruk.",
+      "cultural_hypothesis": "Maskinbilder kan framstille all aktivitet som produksjon.",
+      "alternative": "Beskriv hvilken aktivitet som ikke gir ønsket resultat, og hvorfor.",
+      "variants": [
+        "går på tomgang"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – tomgang",
+          "url": "https://naob.no/ordbok/tomgang",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Registrert uttrykk med overført eksempel om tale på tomgang."
+        }
+      ],
+      "status": "utkast"
     }
   ]
 }
