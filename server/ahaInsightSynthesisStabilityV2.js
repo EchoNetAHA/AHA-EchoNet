@@ -534,8 +534,11 @@ const recurringYear = /(?<!\p{L})(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar
 const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember|våren|sommeren|høsten|vinteren)\b/giu;
 const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
 const namedSharedMonth = /^(?<month>[\p{L}]+)\s+er\s+(?:en\s+)?(?:fast\s+)?fellesmåned\s+for\s+(?<subjects>[^.!?;:]{3,160})/iu;
-function sharedSeasonUncited(candidate, quotesBySource) {
-  return scopedSentences(candidate.insight).some(sentence => {
+const scheduleFields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
+const scheduleClauses = candidate => scheduleFields.flatMap(field=>scopedSentences(String(candidate[field]??""))
+  .flatMap(splitPairedContrasts).map(reviewablePairedClause).filter(Boolean));
+function sharedSeasonUncited(candidate, quotesBySource, sourcePair) {
+  return scheduleClauses(candidate).some(sentence => {
     if (/\b(?:undersøk om|sjekk om|vet ikke om|usikkert om)\b/iu.test(sentence) ||
         sentence.trimEnd().endsWith("?")) return false;
     const direct = commonSeasonalClaim.exec(sentence);
@@ -546,7 +549,8 @@ function sharedSeasonUncited(candidate, quotesBySource) {
     const subjectTerms = new Set(evidenceAnchorTokens(subject));
     const periods = ["note","article"].map(source => new Set(quotesBySource[source].flatMap(quote =>
       scopedSentences(quote).filter(line=>recurringYear.test(line) && !qualification.test(line)
-        && !line.trimEnd().endsWith("?") && evidenceAnchorTokens(line).some(word=>subjectTerms.has(word)))
+        && !line.trimEnd().endsWith("?") && evidenceAnchorTokens(line).some(word=>subjectTerms.has(word))
+        && currentAnnualSchedule(line,quote,sourcePair[source],seasonsIn))
         .flatMap(line=>[...seasonsIn(line)]))));
     if (!claimed.size) return ![...periods[0]].some(period=>periods[1].has(period));
     return [...claimed].some(period=>!periods.every(set=>set.has(period)));
@@ -561,8 +565,33 @@ function ordinalWeekendKeys(text) {
   return [...new Set([...text.matchAll(ordinalWeekend)].map(([,ordinal,month])=>
     ordinal.toLowerCase()+":"+month.toLowerCase()))];
 }
-function explicitScheduleOverlapUncited(candidate, quotesBySource) {
-  return scopedSentences(candidate.insight).some(sentence=>{
+const scheduleCorrection = /^\s*(?:rettelse|korrigering|oppdatert)\s*:\s*/iu;
+function scheduleEventName(line) {
+  const name=line.replace(scheduleCorrection,"").split(eventSchedule)[0].trim();
+  return /^[\p{L}\p{N}][\p{L}\p{N} .’-]{0,89}$/u.test(name)
+    ? name.normalize("NFC").replace(/\s+/gu," ").toLocaleLowerCase("nb-NO") : "";
+}
+
+// A quotation can be exact but outdated. Inspect its own source for a
+// later explicit correction to the same named event at the claimed detail.
+function currentAnnualSchedule(line,quote,source,keys) {
+  if (!eventSchedule.test(line)) return true;
+  const name=scheduleEventName(line);
+  if (!name) return true;
+  const start=source.indexOf(quote), offset=quote.indexOf(line);
+  if (start<0 || offset<0) return false;
+  const original=new Set(keys(line));
+  return !scopedSentences(source.slice(start+offset+line.length)).some(raw=>{
+    const correction=raw.trim();
+    if (!scheduleCorrection.test(correction) || !eventSchedule.test(correction) ||
+        scheduleEventName(correction)!==name) return false;
+    const revised=new Set(keys(correction));
+    return !recurringYear.test(correction) || qualification.test(correction) ||
+      revised.size!==original.size || [...original].some(key=>!revised.has(key));
+  });
+}
+function explicitScheduleOverlapUncited(candidate, quotesBySource, sourcePair) {
+  return scheduleClauses(candidate).some(sentence=>{
     if (sentence.endsWith("?") || qualification.test(sentence) || /\b(?:undersøk om|sjekk om)\b/iu.test(sentence)) return false;
     const claim = /^(?<subjects>[\p{L} -]{3,150}?)\s+(?:faller sammen|finner sted samtidig|overlapper)\s+(?<period>.+)$/iu.exec(sentence)?.groups;
     if (!claim) return false;
@@ -574,7 +603,8 @@ function explicitScheduleOverlapUncited(candidate, quotesBySource) {
       const supported = ordinalWeekendKeys(line);
       return eventSchedule.test(line) && recurringYear.test(line) && !qualification.test(line) &&
         (genericPair || evidenceAnchorTokens(line).some(term=>subjectTerms.has(term))) &&
-        supported.length===1 && supported[0]===slots[0];
+        supported.length===1 && supported[0]===slots[0] &&
+        currentAnnualSchedule(line,quote,sourcePair[source],ordinalWeekendKeys);
     })));
   });
 }
@@ -691,10 +721,10 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     if (sampleExtrapolationUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
     }
-    if (explicitScheduleOverlapUncited(candidate, quotesBySource)) {
+    if (explicitScheduleOverlapUncited(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:paired_schedule_overlap_not_cited`);
     }
-    if (sharedSeasonUncited(candidate, quotesBySource)) {
+    if (sharedSeasonUncited(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:paired_seasonal_scope_not_cited`);
     }
     if (measurementOverrulesExperience(candidate, quotesBySource)) {

@@ -252,3 +252,58 @@ test("transport pilot follows a changed doorway rule without borrowing another e
   await expect(card).not.toContainText(/lasteslusa|80 cm/u);
   expect(requests).toEqual([80,74,74].map(n=>({note,article:unrelated+"\n\n"+rule(n)})));
 });
+
+test("a later correction withdraws an outdated common weekend in the pilot", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Hagefesten arrangeres første helgen i juni hvert år.";
+  const original="Matmarkedet arrangeres første helgen i juni hvert år.";
+  const correction="Matmarkedet arrangeres andre helgen i juni hvert år.";
+  const jointWeek="Hagefesten og matmarkedet finner sted samtidig første helgen i juni.";
+  const jointMonth="Hagefesten og matmarkedet har et felles sesongmønster i juni.";
+  const why="Kontroller helgene før programmet deles.";
+  let quote=original, insight=jointWeek, whyText=why;
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Sammenlign de faste datoene.",why_it_matters:whyText,
+      uncertainty:"",evidence:[note,quote].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  const posted=[];
+  await page.route(provider,async route=>{
+    let status=200;
+    const body=route.request().postDataJSON();
+    posted.push(body.source_pair.article);
+    await handler({body},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const submit=async article=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((field,value)=>{field.value=value;field.dispatchEvent(new Event("input",{bubbles:true}));},article);
+    await expect(box).toHaveValue(article);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  await submit(original);
+  await expect(card).toContainText(jointWeek);
+
+  const both=original+" Rettelse: "+correction;
+  await submit(both);
+  await expect(page.getByRole("status")).toContainText("Ingen innsikt vises");
+  await expect(card).toBeHidden();
+
+  quote=correction;
+  insight=jointMonth;
+  whyText=jointWeek;
+  await submit(both);
+  await expect(page.getByRole("status")).toContainText("Ingen innsikt vises");
+  await expect(card).toBeHidden();
+
+  whyText=why;
+  await submit(both);
+  await expect(card).toContainText(jointMonth);
+  await expect(card).toContainText(correction);
+  await expect(card).not.toContainText(jointWeek);
+  expect(posted).toEqual([original,both,both,both]);
+});
