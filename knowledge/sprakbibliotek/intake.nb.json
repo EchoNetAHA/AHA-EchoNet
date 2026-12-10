@@ -3395,16 +3395,35 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I journalistisk bruk en tilstand der intens kollektiv mediedekning kan svekke kritisk distanse og vurderingsevne. Direkte belegg hos Journalisten og Medier24; ikke påstand om at dette er ordets eneste betydning.",
+      "sources": [
+        {
+          "title": "Journalisten – TV 2 Sport-avsløring fra 2019 får konsekvenser",
+          "url": "https://www.journalisten.no/tv-2-sport-avsloring-fra-2019-far-konsekvenser-selskap-etterforskes-for-svindel/620224",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Medier24 – tips for å unngå blodtåka",
+          "url": "https://www.m24.no/breaking-nina-merete-eldor-presseetikk/dette-er-tv-2s-nye-breakingsjef-sitt-beste-tips-for-a-ikke-havne-i-blodtaka/502286",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -3995,18 +4014,45 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Utmerket, svært fin eller usedvanlig god. Brukes også adverbielt. Språkrådet oppgir slangbakgrunn og et dokumentert eksempel fra 1926, men understreker at opphavet er usikkert.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – brillefin",
+          "url": "https://ordbokene.no/nob/bm/7532",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Språkrådet – Brillefin",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/brillefin/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Språkrådet anser slang som sannsynlig bakgrunn, men finner ingen sikker forklaring på forleddet. Eldste eksempel funnet av Språkrådet er fra 1926.",
+        "etymology_sources": [
+          {
+            "title": "Språkrådet – Brillefin",
+            "url": "https://sprakradet.no/spraksporsmal-og-svar/brillefin/",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -4460,16 +4506,28 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig, ofte ertende eller nedsettende betegnelse på en liten person. NAOB dokumenterer ordet med et litterært eksempel fra Halvbroren (2001).",
+      "sources": [
+        {
+          "title": "NAOB – bøtteknott",
+          "url": "https://naob.no/ordbok/b%C3%B8tteknott",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6377,16 +6435,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I dokumentert bruk en humoristisk, overdrevet karakteristikk av en svært vond lukt. Lokalhistoriewiki gjengir uttrykket i en erindring om matlukt i en oppgang. Forklaringen gjelder denne konteksten; uttrykkets opphav og øvrige bruk er ikke avklart.",
+      "sources": [
+        {
+          "title": "Lokalhistoriewiki – Oppvekst på Sinsen: Familien, voksne og voksenliv",
+          "url": "https://lokalhistoriewiki.no/wiki/Kjeldearkiv%3AOppvekst_p%C3%A5_Sinsen_-_Familien%2C_voksne_og_voksenliv_%28Erik_Skaudal%29",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -8130,10 +8201,25 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig kraftuttrykk som kan markere irritasjon, overraskelse eller ettertrykk. Dagsavisen omtaler uttrykket direkte som kraftuttrykk; også dokumentert i en bloggtekst.",
+      "sources": [
+        {
+          "title": "Dagsavisen – Om forlatelse",
+          "url": "https://www.dagsavisen.no/nyheter/om-forlatelse/7936764",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Anniken Jørgensen – Hvorfor får du ingenting til?",
+          "url": "https://annijor.no/hvorfor-far-du-ingenting-til/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -27572,20 +27658,39 @@
         "ordliste_2",
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sjelden muntlig omskrivning for noe man helst ikke vil nevne; også spøkefullt eller nedsettende om en dum eller tåpelig person.",
+      "sources": [
+        {
+          "title": "NAOB – noksagt",
+          "url": "https://naob.no/ordbok/noksagt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "personkarakteristikk"
+          "personkarakteristikk",
+          "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
+        "etymology": "Av ordene nok sagt, opprinnelig en antydning om at resten er underforstått.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – noksagt",
+            "url": "https://naob.no/ordbok/noksagt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -34520,13 +34625,24 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Romantisk på en rufsete, upolert eller mindre idealisert måte. Forfatter Kathinka Steenstrup bruker ordet om sin roman i Leffes Lab; betydningen er en redaksjonell tolkning av dette bruksbelegget, ikke en ordbokdefinisjon.",
+      "sources": [
+        {
+          "title": "Leffes Lab – Bokdebutant: Kathinka Steenstrup",
+          "url": "https://leffeslab.com/bokdebutant-kathinka-steenstrup/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "språk_og_litteratur",
+          "følelser_og_stemning"
+        ],
         "word_classes": [
           "adjektiv"
         ],
@@ -34669,16 +34785,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig, nå sjeldent gratulasjonsutrop når noen har fått nytt tøy. NAOB oppgir ukjent opphav.",
+      "sources": [
+        {
+          "title": "NAOB – skrabbelars",
+          "url": "https://naob.no/ordbok/skrabbelars",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "utrop",
+          "klaer"
+        ],
+        "word_classes": [
+          "interjeksjon"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34692,18 +34821,38 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig gratulasjonsutrop; kan brukes om nytt tøy som skrabbelars, eller mer allment som grattis.",
+      "sources": [
+        {
+          "title": "NAOB – skrabbis",
+          "url": "https://naob.no/ordbok/skrabbis",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "utrop"
+        ],
+        "word_classes": [
+          "interjeksjon"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Kortform av skrabbelars, dannet etter mønster av ord på -is.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skrabbis",
+            "url": "https://naob.no/ordbok/skrabbis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {

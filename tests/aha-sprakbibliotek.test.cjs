@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1091);
+assert.equal(api.stats(entries).checked,1100);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,639);
+assert.equal(api.stats(entries).etymologies,642);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1091);
+assert.equal(api.stats(entries).checked,1100);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1417,3 +1417,14 @@ assert.equal(byWord("peppersmø").status,"kildekontrollert");assert.equal(byWord
 assert.equal(byWord("komme bums på meg").status,"kildekontrollert");assert.equal(byWord("komme bums på meg").sources[0].url,"https://naob.no/ordbok/bums_2");
 assert.equal(byWord("edle herre").status,"kildekontrollert");assert.equal(byWord("edle herre").sources[0].url,"https://speiding.no/speiderprogram/speiderbasen/aktiviteter/den-hvite-ridderen");
 assert.equal(byWord("utilhyllet beundrer").status,"kildekontrollert");assert.equal(byWord("utilhyllet beundrer").sources[0].url,"https://ordbokene.no/nno/bm/65404");
+
+// V63 – ni dokumenterte oppføringer
+assert.equal(byWord("bøtteknott").status,"kildekontrollert");assert.equal(byWord("bøtteknott").sources[0].url,"https://naob.no/ordbok/b%C3%B8tteknott");
+assert.equal(byWord("noksagt").status,"kildekontrollert");assert.equal(byWord("noksagt").sources[0].url,"https://naob.no/ordbok/noksagt");
+assert.equal(byWord("brillefin").status,"kildekontrollert");assert.equal(byWord("brillefin").sources[0].url,"https://ordbokene.no/nob/bm/7532");
+assert.equal(byWord("skrabbelars").status,"kildekontrollert");assert.equal(byWord("skrabbelars").sources[0].url,"https://naob.no/ordbok/skrabbelars");
+assert.equal(byWord("skrabbis").status,"kildekontrollert");assert.equal(byWord("skrabbis").sources[0].url,"https://naob.no/ordbok/skrabbis");
+assert.equal(byWord("blodtåka").status,"kildekontrollert");assert.equal(byWord("blodtåka").sources[0].url,"https://www.journalisten.no/tv-2-sport-avsloring-fra-2019-far-konsekvenser-selskap-etterforskes-for-svindel/620224");
+assert.equal(byWord("fader rullan").status,"kildekontrollert");assert.equal(byWord("fader rullan").sources[0].url,"https://www.dagsavisen.no/nyheter/om-forlatelse/7936764");
+assert.equal(byWord("skittenromantisk").status,"kildekontrollert");assert.equal(byWord("skittenromantisk").sources[0].url,"https://leffeslab.com/bokdebutant-kathinka-steenstrup/");
+assert.equal(byWord("død og grønne erter").status,"kildekontrollert");assert.equal(byWord("død og grønne erter").sources[0].url,"https://lokalhistoriewiki.no/wiki/Kjeldearkiv%3AOppvekst_p%C3%A5_Sinsen_-_Familien%2C_voksne_og_voksenliv_%28Erik_Skaudal%29");
