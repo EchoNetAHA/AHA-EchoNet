@@ -39,7 +39,7 @@
              c.local_only!==true||c.consent?.useForKnowledge!==true||!validId(c.sourceId)||
              c.id===incoming.corpus_id||c.sourceId===incoming.source_event_id||!text(c.text))continue;
           options.push({kind:"approved_insight",record_id:c.id,origin_id:c.sourceId,claim:c.text,
-            source:"training_corpus",sourceType:"corpus_item",created_at:c.updatedAt||c.createdAt||null});
+            source:"training_corpus",sourceType:"corpus_item"});
         }
       }
       if(selected.claim_ids.length){
@@ -53,7 +53,7 @@
           if(!latest||latest.response!=="stemmer"||latest.claimId!==id||latest.claimText!==c.claimText||
              latest.createdAt!==c.createdAt)continue;
           options.push({kind:"confirmed_self_insight",record_id:id,origin_id:id,claim:c.claimText,
-            source:"meta_insights_memory",sourceType:"confirmed_claim",created_at:c.createdAt||null});
+            source:"meta_insights_memory",sourceType:"confirmed_claim"});
         }
       }
       const ranked=[];
@@ -63,7 +63,7 @@
           title:item.claim,text:item.claim,excerpt:item.claim,weight:1},incoming.source_text,{ignoreSourceWeight:true});
         if(!Number.isFinite(score?.score)||score.score<=0)continue;
         ranked.push({prior:{kind:item.kind,record_id:item.record_id,origin_id:item.origin_id,
-          claim:item.claim,created_at:item.created_at,source_truth_verified:false},
+          claim:item.claim,source_truth_verified:false},
           retrieval_score:score.score,retrieval_method:"existing_personal_lexical_scorer",
           review_required:true,evidence_relation_verified:false});
       }

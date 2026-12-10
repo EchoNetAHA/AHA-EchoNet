@@ -64,7 +64,7 @@
       for(const [key,input] of Object.entries(fields))decision[key]=input.value;
       try{const d=pilot.submit(packet,decision);showDraft(card,d);$("pilot-status").textContent="Utkast kontrollert mot gjeldende kilder.";}
       catch{
-        if(pilot.current().status!=="awaiting_explicit_review"){stop();$("pilot-status").textContent="Kildegrunnlaget er endret eller godkjenningen er trukket tilbake.";return;}
+        if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret eller godkjenningen er trukket tilbake.";return;}
         feedback.textContent="Utkastet kunne ikke valideres. Kontroller at sitatet finnes ordrett og entydig, og skill mellom bevart innsikt, endring og alternativ forklaring.";
       }
     });
@@ -75,7 +75,7 @@
     card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
     const actions=el("div");actions.className="pilot-actions";
     const discuss=button("Tenk videre","pilot-discuss"),dismiss=button("Avvis","pilot-dismiss");
-    discuss.addEventListener("click",()=>{const report=pilot.current();if(!report.packets.some(p=>JSON.stringify(p)===JSON.stringify(packet))){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}openEditor(card,packet,actions);});
+    discuss.addEventListener("click",()=>{if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}openEditor(card,packet,actions);});
     dismiss.addEventListener("click",()=>{if(watching){finishCurrent();return;}clearResult();$("pilot-status").textContent="Forbindelsen er avvist i denne økten. Ingen innsikt ble opprettet.";});
     actions.append(discuss,dismiss);card.append(actions);$("pilot-result").append(card);
   }
@@ -116,6 +116,7 @@
     try{
       const report=await watch.scan();
       if(!watching||captured!==epoch)return;
+      if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();return;}
       if(!report.enabled){stop();$("pilot-status").textContent="Oppfølgingen er avsluttet. Kildegrunnlaget er ikke lenger tilgjengelig.";return;}
       const key=report.active?JSON.stringify(report.active):null;
       if(key!==rendered){
@@ -149,5 +150,5 @@
   $("pilot-stop").addEventListener("click",stop);
   global.addEventListener("storage",event=>{if(watching){if(event.key===null||relevantStorage.has(event.key))runWatchScan();}else stop();});
   global.addEventListener("pagehide",stop);
-  doc.addEventListener("visibilitychange",()=>{if(watching){if(!doc.hidden)runWatchScan();}else if(doc.hidden)stop();});
+  doc.addEventListener("visibilitychange",()=>{if(watching){if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();}else runWatchScan();}else if(doc.hidden)stop();});
 })(window);

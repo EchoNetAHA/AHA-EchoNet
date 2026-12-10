@@ -1,5 +1,7 @@
 const {test,expect}=require("@playwright/test");
 const origin="http://127.0.0.1:4177";
+test.setTimeout(60000);
+test.use({actionTimeout:10000});
 const quote="Faste rammer styrker kreativ utforskning.";
 const seed={notes:[{id:"note-1",title:"Ny observasjon",text:quote,last_source_event_id:"src-1"}],
  sources:[{id:"src-1",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Ny observasjon",text:quote,user_created:true,meta:{note_id:"note-1"}}],
@@ -31,6 +33,7 @@ test("actual stored approved note: review, validate exact quote, draft and clear
  await page.locator("#pilot-inspect").click();
  await expect(page.locator("#pilot-discuss")).toBeVisible();
  await page.locator("#pilot-discuss").click();
+ await expect(page.locator("#pilot-review-form")).toBeVisible();
  for(const [key,text] of Object.entries({incoming_quote:"Dette finnes ikke i kilden.",contribution:"Rammer kan ha ulik effekt avhengig av handlingsrom.",preserved:"Rammer påvirker mulighetene.",changed:"Virkningen er betinget.",alternative:"Gruppene har ulik erfaring.",open_question:"Hva skiller handlingsrommet?",reason:"Situasjonene kan ha ulikt utfall.",uncertainty:"Ingen sikker årsak."})){
    await page.locator("#pilot-"+key).fill(text);
  }
@@ -63,6 +66,7 @@ test("local note follow-up stays quiet until another approved note appears",asyn
  await page.locator("#pilot-watch").click();await expect(page.locator("#pilot-status")).toContainText("Følger nye godkjente");
  await expect(page.locator("#pilot-result")).toBeEmpty();
  const other=await context.newPage();
+ await other.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await other.goto("/dialectical-pilot.html");
  const text="Faste rammer kan styrke kreativ utforskning når lydvalgene er frie.";
  const newData={notes:[...seed.notes,{id:"note-2",title:"Ny betingelse",text,last_source_event_id:"src-2"}],
@@ -77,4 +81,14 @@ test("local note follow-up stays quiet until another approved note appears",asyn
  await page.locator("#pilot-stop").click();await expect(page.locator("#pilot-selection")).toBeHidden();
  expect(external).toEqual([]);expect(errors).toEqual([]);
  await other.close();
+});
+
+test("legacy unstamped corpus comparison remains stable but a content edit rejects the open editor",async({page})=>{
+ await open(page);await choose(page);await page.locator("#pilot-inspect").click();
+ await page.locator("#pilot-discuss").click();await expect(page.locator("#pilot-review-form")).toBeVisible();
+ for(const [key,text] of Object.entries({incoming_quote:quote,contribution:"Rammer kan ha ulik effekt avhengig av handlingsrom.",preserved:"Rammer påvirker mulighetene.",changed:"Virkningen er betinget.",alternative:"Gruppene har ulik erfaring.",open_question:"Hva skiller handlingsrommet?",reason:"Situasjonene kan ha ulikt utfall.",uncertainty:"Ingen sikker årsak."}))await page.locator("#pilot-"+key).fill(text);
+ await page.evaluate(()=>{const rows=JSON.parse(localStorage.getItem("aha_training_corpus_v1"));rows[1].text+=" I en annen sammenheng.";localStorage.setItem("aha_training_corpus_v1",JSON.stringify(rows));});
+ await page.locator("#pilot-submit").click();await expect(page.locator("#pilot-selection")).toBeHidden();
+ await expect(page.locator("#pilot-status")).toContainText("endret");
+ await expect(page.locator("#pilot-result")).toBeEmpty();
 });

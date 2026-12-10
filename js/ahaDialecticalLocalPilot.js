@@ -43,12 +43,16 @@
       if(report.status!=="awaiting_explicit_review")stop();
       return report;
     }
+    function isCurrent(packet){
+      const report=current();
+      return report.packets?.some(p=>JSON.stringify(p)===JSON.stringify(packet))===true;
+    }
     function submit(packet,decision){
       if(!active)throw new Error("No active comparison");
       try{return review.review(active.sourceId,active.selection,packet,decision);}
-      catch(error){if(current().status!=="awaiting_explicit_review")stop();throw error;}
+      catch(error){if(!isCurrent(packet))stop();throw error;}
     }
-    return Object.freeze({list,inspect,current,submit,stop});
+    return Object.freeze({list,inspect,current,isCurrent,submit,stop});
   }
   global.AHADialecticalLocalPilot=Object.freeze({create});
 })(window);

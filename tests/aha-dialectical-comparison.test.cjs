@@ -59,3 +59,16 @@ test("selection validation occurs before consuming event",()=>{
   assert.equal(h.sourceBridge.status().pending_count,1);
   h.sourceBridge.stop();assert.equal(h.comparison.prepareCurrent("incoming",selected).status,"no_eligible_source");
 });
+
+test("legacy corpus records with unstable synthesized dates preserve packet identity without writing",()=>{
+  const h=harness(),original=h.comparison.prepareNext(selected);
+  const first=original.comparisons.find(c=>c.prior.record_id==="prior");
+  h.corpus[1].createdAt="2026-01-01T00:00:00Z";
+  h.corpus[1].updatedAt="2026-01-01T00:01:00Z";
+  const later=h.comparison.prepareCurrent("incoming",selected).comparisons.find(c=>c.prior.record_id==="prior");
+  assert.deepEqual(json(first),json(later));
+  h.corpus[1].text+=" Ny betingelse.";
+  const edited=h.comparison.prepareCurrent("incoming",selected).comparisons.find(c=>c.prior.record_id==="prior");
+  assert.notEqual(edited.prior.claim,first.prior.claim);
+  assert.deepEqual(h.writes,[]);
+});
