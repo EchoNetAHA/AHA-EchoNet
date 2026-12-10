@@ -189,6 +189,23 @@ function uncheckedTimingComparison(line, places, previous) {
   return [...places].filter(place=>mentionsVenue(previous,place)).length === 1;
 }
 
+// A check of the receiving plan is not an assertion that delivery has an
+// effect. Separate this specific imperative from its complete timing premise,
+// retaining both. The endpoint still checks the new wording, both exact
+// cited times, and contradictions in the complete sources before showing it.
+export function separateReceivingAdvice(synthesis) {
+  if (synthesis?.candidates?.length !== 1) return null;
+  const [candidate] = synthesis.candidates;
+  if (candidate.causal_status !== "not_causal") return null;
+  const proposed = lines(candidate.insight).filter(Boolean);
+  if (proposed.length !== 1) return null;
+  const match = /^(?<advice>(?:sjekk|avklar) mottak(?:et)?) fordi (?<premise>.+)$/iu.exec(proposed[0]);
+  const parts = match?.groups;
+  if (!parts || !primaryRelations.some(pattern=>pattern.test(parts.premise))) return null;
+  const premise = parts.premise.charAt(0).toLocaleUpperCase("nb-NO")+parts.premise.slice(1);
+  return {...synthesis,candidates:[{...candidate,insight:`${parts.advice}. ${premise}.`}]};
+}
+
 export function pairedTimingErrors(insight, quotesBySource, sourcePair, mainInsight = null) {
   const full = Object.fromEntries(sources.map(side=>[side,timingFacts(sourcePair[side])]));
   const cited = Object.fromEntries(sources.map(side=>[side,(quotesBySource[side]??[]).flatMap(timingFacts)]));

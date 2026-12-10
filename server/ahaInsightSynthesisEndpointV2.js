@@ -17,6 +17,7 @@ import {
   resolvePairedEvidence,
   addRetryInstruction
 } from "./ahaInsightSynthesisStabilityV2.js";
+import { separateReceivingAdvice } from "./ahaPairedTimingV2.js";
 import { repairDirectionalBusGap } from "./ahaPairedBusGapV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
 import { classifyOpenAIError } from "./ahaOpenAIError.js";
@@ -194,11 +195,12 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       } catch (error) {
         synthesis = null;
         lastValidationErrors = safeValidationErrors(error);
-        // Only repair descriptive growth mistaken for causality, never a
-        // candidate with any other existing contract error.
+        // Two bounded wording repairs, neither waives source validation.
+        // Never repair a candidate bearing another contract error.
         if (paired && lastValidationErrors.length === 1 &&
             lastValidationErrors[0] === "candidate:0:not_causal_contains_causal_language") {
-          const corrected = repairDirectionalBusGap(parseSynthesisPayload(rawPayload), sourcePair);
+          const parsed = parseSynthesisPayload(rawPayload);
+          const corrected = repairDirectionalBusGap(parsed, sourcePair) ?? separateReceivingAdvice(parsed);
           if (corrected) {
             try {
               synthesis = requireValidSynthesisPayload(corrected, sourceText, responseRequirements);

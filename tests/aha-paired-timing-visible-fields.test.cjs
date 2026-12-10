@@ -181,3 +181,32 @@ test("a separate timing qualifier may not be silently reduced to order", async (
   assert.equal(result.synthesis.candidates.length,0,JSON.stringify(result.validation_errors));
   assert.ok(result.validation_errors.includes("candidate:0:paired_timing_premises_not_cited"));
 });
+
+test("a delivery instruction followed by a valid reason keeps the action and the two-source timing", async () => {
+  const proposed = "Sjekk mottaket fordi " + expectedBefore.replace(/^L/u,"l");
+  const good = await replay("insight",proposed,later);
+  assert.equal(good.synthesis.candidates.length,1,JSON.stringify(good.validation_errors));
+  assert.equal(good.synthesis.candidates[0].insight,"Sjekk mottaket. "+expectedBefore);
+  assert.deepEqual(good.evidence_sources,[["note","article"]]);
+  assert.equal(good.synthesis_attempts,1);
+  assert.equal(good.policy.persistent_write,false);
+  for (const article of [earlier, later+" Den dagen blir det likevel ikke åpnet før 12:15."]) {
+    const wrong = await replay("insight",proposed,article);
+    assert.equal(wrong.synthesis.candidates.length,0,JSON.stringify(wrong.validation_errors));
+    assert.ok(wrong.validation_errors.some(code=>/paired_timing_(difference_incorrect|premises_not_cited)/u.test(code)));
+  }
+});
+
+test("causal recovery does not strip another assertion or guess an unscoped premise", async () => {
+  const variants = [
+    "Sjekk mottaket fordi arrangøren stengte porten.",
+    "Sjekk mottaket fordi "+expectedBefore.replace(/^L/u,"l")+" Det førte til kø.",
+    "Sjekk mottaket fordi leveringen kommer en halvtime før porten åpner.",
+    "Sjekk mottaket fordi "+expectedBefore.replace(/^L/u,"l").replace(/\.$/u,"?"),
+    "Sjekk mottaket fordi "+expectedBefore.replace(/^L/u,"l").replace("Lund senter","Sol senter")
+  ];
+  for (const proposed of variants) {
+    const result = await replay("insight",proposed,later);
+    assert.equal(result.synthesis.candidates.length,0,proposed);
+  }
+});
