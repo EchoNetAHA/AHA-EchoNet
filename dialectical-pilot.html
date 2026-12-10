@@ -20,7 +20,8 @@
 <select id="pilot-incoming"></select>
 <label for="pilot-prior">Tidligere innsikt</label>
 <select id="pilot-prior"></select>
-<div class="pilot-actions"><button type="button" id="pilot-inspect">Undersøk forbindelsen</button><button type="button" id="pilot-stop">Avslutt og tøm</button></div>
+<div class="pilot-actions"><button type="button" id="pilot-inspect">Undersøk forbindelsen</button><button type="button" id="pilot-watch" disabled>Følg nye godkjente notater</button><button type="button" id="pilot-stop">Avslutt og tøm</button></div>
+<p class="pilot-note">Velg én tidligere innsikt for lokal oppfølging av nye godkjente notater. Denne fanen må være åpen. Ingen automatisk modellgenerering.</p>
 </section>
 <p id="pilot-status" role="status" aria-live="polite"></p>
 <section id="pilot-result" aria-live="polite"></section>
@@ -35,6 +36,7 @@
 <script src="js/ahaDialecticalComparison.js"></script>
 <script src="js/ahaDialecticalReview.js"></script>
 <script src="js/ahaDialecticalLocalPilot.js"></script>
+<script src="js/ahaDialecticalWatch.js"></script>
 <script src="js/ahaDialecticalLocalPilotUi.js"></script>
 </body>
 </html>

@@ -1,0 +1,53 @@
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const {webcrypto}=require("node:crypto");
+function fixture(){
+ const context={console,crypto:webcrypto,TextEncoder,Uint8Array};context.window=context;vm.createContext(context);
+ for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalWatch"])
+  vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
+ const rows=[{id:"old",sourceId:"old-insight",sourceType:"insight",title:"Tidligere",text:"Faste rammer svekker kreativ utforskning.",status:"approved",local_only:true,consent:{useForKnowledge:true}}],sources=[],notes=[];
+ const handlers=new Map(),target={addEventListener(n,f){handlers.set(n,f)},removeEventListener(n){handlers.delete(n)}};
+ const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims:[]})}),getSources:()=>({loadSourceEvents:()=>sources}),getNotes:()=>({load:()=>notes}),target});
+ function add(id,text="Faste rammer styrker kreativ utforskning.",status="approved"){
+   sources.push({id:"src-"+id,source_app:"aha_notes",source_type:"note",content_type:"text",title:id,text,user_created:true,meta:{note_id:"note-"+id}});
+   notes.push({id:"note-"+id,last_source_event_id:"src-"+id,text});
+   const row={id:"corpus-"+id,source:"aha_notes",sourceType:"note",sourceId:"note-"+id,text,status,local_only:true,consent:{useForKnowledge:true}};
+   rows.push(row);return row;
+ }
+ return {pilot,rows,sources,notes,add,handlers,create:opts=>context.AHADialecticalWatch.create({pilot,...opts})};
+}
+const selection={claim_ids:[],corpus_ids:["old"]};
+test("disabled by default and baseline is silent; new approved notes create one local review card",async()=>{
+ const h=fixture(),w=h.create();h.add("baseline");
+ assert.equal((await w.scan()).outcome,"disabled");w.start(selection);
+ assert.equal((await w.scan()).active,null);
+ const row=h.add("new",undefined,"raw");assert.equal((await w.scan()).active,null);
+ row.status="approved";const r=await w.scan();assert.equal(r.active.incoming.source_event_id,"src-new");
+ assert.equal(r.model_called,false);assert.equal(r.canonical_write,false);assert.equal(r.persistent_write,false);
+ assert.equal((await w.scan()).active.incoming.source_event_id,"src-new");
+ w.stop();assert.equal(h.handlers.size,0);assert.equal(w.status().active,null);
+});
+test("duplicate text, irrelevant text and unapproved sources remain quiet",async()=>{
+ const h=fixture(),w=h.create();w.start(selection);
+ h.add("one");assert.ok((await w.scan()).active);w.dismiss();
+ h.add("repeat");h.add("unrelated","Vinterjakken hang i skapet.");h.add("unapproved",undefined,"raw");
+ const r=await w.scan();assert.equal(r.active,null);assert.equal(r.processed_count,3);
+});
+test("revocation removes the displayed card and prior revocation stops the watcher",async()=>{
+ const h=fixture(),w=h.create();w.start(selection);
+ const row=h.add("one");assert.ok((await w.scan()).active);
+ row.consent.useForKnowledge=false;assert.equal((await w.scan()).active,null);
+ h.rows[0].status="raw";const r=await w.scan();assert.equal(r.enabled,false);assert.equal(r.outcome,"prior_unavailable");
+});
+test("stop during async fingerprint discards stale completion",async()=>{
+ const h=fixture();let release;
+ const w=h.create({hashText:()=>new Promise(resolve=>{release=resolve;})});
+ w.start(selection);h.add("one");const pending=w.scan();assert.equal(w.status().busy,true);
+ w.stop();release("digest");const r=await pending;
+ assert.equal(r.outcome,"stale_discarded");assert.equal(r.enabled,false);assert.equal(r.active,null);
+});
+test("source edit during digest cannot create a review card",async()=>{
+ const h=fixture();let release;
+ const w=h.create({hashText:()=>new Promise(resolve=>{release=resolve;})});
+ w.start(selection);const row=h.add("one");const pending=w.scan();row.status="raw";release("digest");
+ const r=await pending;assert.equal(r.active,null);
+});

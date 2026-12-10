@@ -1,0 +1,80 @@
+const {test,expect}=require("@playwright/test");
+const origin="http://127.0.0.1:4177";
+const quote="Faste rammer styrker kreativ utforskning.";
+const seed={notes:[{id:"note-1",title:"Ny observasjon",text:quote,last_source_event_id:"src-1"}],
+ sources:[{id:"src-1",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Ny observasjon",text:quote,user_created:true,meta:{note_id:"note-1"}}],
+ corpus:[{id:"new",source:"aha_notes",sourceType:"note",sourceId:"note-1",title:"Ny observasjon",text:quote,status:"approved",consent:{useForKnowledge:true}},
+ {id:"old",source:"aha_insights",sourceType:"insight",sourceId:"insight-1",title:"Tidligere innsikt",text:"Faste rammer svekker kreativ utforskning.",status:"approved",consent:{useForKnowledge:true}}]};
+async function put(page,value){
+ await page.evaluate(data=>{
+   for(const [key,rows] of [["aha_notes_v1",data.notes],["aha_source_events_v1",data.sources],["aha_training_corpus_v1",data.corpus]])
+    localStorage.setItem(key,JSON.stringify(rows));
+ },value);
+}
+async function open(page){
+ const external=[],errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.route("**/*",r=>{if(new URL(r.request().url()).origin!==origin){external.push(r.request().url());return r.abort();}return r.continue();});
+ await page.goto("/dialectical-pilot.html");
+ await put(page,seed);
+ return {external,errors};
+}
+async function choose(page,manual=true){
+ await page.locator("#pilot-start").click();
+ await page.locator("#pilot-prior").selectOption({label:"Tidligere innsikt"});
+ if(manual)await page.locator("#pilot-incoming").selectOption({label:"Ny observasjon"});
+}
+test("actual stored approved note: review, validate exact quote, draft and clear without domain writes",async({page})=>{
+ const {external,errors}=await open(page);
+ const before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ await choose(page);
+ await page.locator("#pilot-inspect").click();
+ await expect(page.locator("#pilot-discuss")).toBeVisible();
+ await page.locator("#pilot-discuss").click();
+ for(const [key,text] of Object.entries({incoming_quote:"Dette finnes ikke i kilden.",contribution:"Rammer kan ha ulik effekt avhengig av handlingsrom.",preserved:"Rammer påvirker mulighetene.",changed:"Virkningen er betinget.",alternative:"Gruppene har ulik erfaring.",open_question:"Hva skiller handlingsrommet?",reason:"Situasjonene kan ha ulikt utfall.",uncertainty:"Ingen sikker årsak."})){
+   await page.locator("#pilot-"+key).fill(text);
+ }
+ await page.locator("#pilot-submit").click();
+ await expect(page.locator("#pilot-review-status")).toContainText("kunne ikke valideres");
+ await page.locator("#pilot-incoming_quote").fill(quote);
+ await page.locator("#pilot-submit").click();
+ await expect(page.locator("#pilot-result")).toContainText("Ditt lokale refleksjonsutkast");
+ await expect(page.locator("#pilot-result h2")).toContainText("Rammer kan ha ulik effekt");
+ await page.locator("#pilot-finish").click();
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ await expect(page.locator("#pilot-selection")).toBeHidden();
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
+ expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2)).toBeTruthy();
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});
+test("edited or revoked source cannot produce a draft; dismissal creates nothing",async({page})=>{
+ await open(page);await choose(page);await page.locator("#pilot-inspect").click();
+ await page.locator("#pilot-dismiss").click();
+ await expect(page.locator("#pilot-status")).toContainText("avvist");
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ await page.locator("#pilot-inspect").click();await expect(page.locator("#pilot-discuss")).toBeVisible();
+ await page.evaluate(()=>{const notes=JSON.parse(localStorage.getItem("aha_notes_v1"));notes[0].deleted_at="today";localStorage.setItem("aha_notes_v1",JSON.stringify(notes));});
+ await page.locator("#pilot-discuss").click();await expect(page.locator("#pilot-selection")).toBeHidden();
+ await expect(page.locator("#pilot-status")).toContainText("endret");
+});
+test("local note follow-up stays quiet until another approved note appears",async({page,context})=>{
+ const {external,errors}=await open(page);await choose(page,false);
+ await page.locator("#pilot-watch").click();await expect(page.locator("#pilot-status")).toContainText("Følger nye godkjente");
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ const other=await context.newPage();
+ await other.goto("/dialectical-pilot.html");
+ const text="Faste rammer kan styrke kreativ utforskning når lydvalgene er frie.";
+ const newData={notes:[...seed.notes,{id:"note-2",title:"Ny betingelse",text,last_source_event_id:"src-2"}],
+ sources:[...seed.sources,{id:"src-2",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Ny betingelse",text,user_created:true,meta:{note_id:"note-2"}}],
+ corpus:[...seed.corpus,{id:"new-2",source:"aha_notes",sourceType:"note",sourceId:"note-2",text,status:"approved",consent:{useForKnowledge:true}}]};
+ await put(other,newData);await page.bringToFront();
+ await expect(page.locator("#pilot-discuss")).toBeVisible();
+ await expect(page.locator("#pilot-status")).toContainText("Ny mulig forbindelse");
+ await page.locator("#pilot-dismiss").click();
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ await expect(page.locator("#pilot-status")).toContainText("Følger nye godkjente");
+ await page.locator("#pilot-stop").click();await expect(page.locator("#pilot-selection")).toBeHidden();
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+ await other.close();
+});

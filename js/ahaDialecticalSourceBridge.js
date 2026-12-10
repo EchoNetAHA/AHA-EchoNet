@@ -80,7 +80,7 @@
         for(const src of data.sourceRows){
           if(!validId(src?.id))continue;
           const record=resolveSnapshot(src.id,data,true);
-          if(record)out.push({id:src.id,title:String(src.title||"Godkjent kilde").slice(0,120)});
+          if(record)out.push({id:src.id,title:String(src.title||"Godkjent kilde").slice(0,120),source_app:record.source_app,source_type:record.source_type});
         }
         return out;
       }catch{return [];}
