@@ -4,6 +4,9 @@ on:
     paths:
       - 'js/ahaPsykoInsightDiscovery.js'
       - 'js/ahaPsykoInsightHistory.js'
+      - 'js/ahaPsykoChatDraft.js'
+      - 'chat.html'
+      - 'tests/aha-psyko-chat-draft.test.cjs'
       - 'js/ahaInsights.js'
       - 'psykologi.html'
       - 'tests/aha-psyko-insight-history.test.cjs'
@@ -28,6 +31,7 @@ jobs:
       - run: node tests/aha-insight-relation-classifier-v2.test.cjs
       - run: node tests/aha-psyko-insight-discovery.test.cjs
       - run: node tests/aha-psyko-insight-history.test.cjs
+      - run: node tests/aha-psyko-chat-draft.test.cjs
       - run: node tests/aha-psychology-private-bridge.test.cjs
       - run: node tests/aha-psychology-insight-products.test.cjs
 

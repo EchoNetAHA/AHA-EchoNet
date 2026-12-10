@@ -51,3 +51,45 @@ test("Psyko lineage follows real insight links, hides withdrawn records and neve
   expect(await page.evaluate(k=>localStorage.getItem(k),keys[1])).toEqual(snapshot[1]);
   expect(outside.filter(x=>x.startsWith("POST "))).toEqual([]);
 });
+
+
+test("Psyko dialogue handoff previews explicit selection without sending",async({page})=>{
+  const posts=[];
+  await page.route("**/*",route=>{
+    const req=route.request(),url=new URL(req.url());
+    if(req.method()==="POST"){posts.push(url.pathname);return route.abort();}
+    return url.origin==="http://127.0.0.1:4177"?route.continue():route.abort();
+  });
+  await page.addInitScript(()=>{
+    if(sessionStorage.getItem("psyko-dialogue-fixture"))return;
+    sessionStorage.setItem("psyko-dialogue-fixture","1");
+    const node=(id,summary,parents)=>({id,title:summary,summary,status:"draft",claim_kind:"personal_reflection",source_app:"aha_psychology_room",local_only:true,created_at:"2026-12-01T00:00:00Z",meta:{manual_promotion:true,...(parents?{user_dialectic:{schema:"psyko_user_dialectic_v1",relation:"qualifies",parent_ids:parents}}:{})}});
+    localStorage.setItem("aha_insight_chamber_v1",JSON.stringify({insights:[node("a","Fiktiv tidligere forståelse"),node("b","Fiktivt annet perspektiv"),node("c","Fiktiv ny syntese",["a","b"])]}));
+    localStorage.setItem("aha_psychology_private_reflections_v1",JSON.stringify([{id:"private",text:"HELT PRIVAT TESTTEKST",created_at:"2026-12-01T00:00:00Z"}]));
+  });
+  await page.goto("/psykologi.html#insight-history=c");
+  const selection=page.locator("#aha-psych-history-results");
+  await selection.locator('input[value="a"]').check();
+  await selection.locator('input[value="c"]').check();
+  await expect(page.locator("#aha-psych-history-chat-count")).toHaveText("2 av 3 innsikter valgt");
+  await page.locator("#aha-psych-history-chat").click();
+  await expect(page.locator("#psyko-chat-draft")).toBeVisible();
+  await expect(page).toHaveURL(/chat\.html$/);
+  await expect(page.locator("#psyko-chat-preview-text")).toBeHidden();
+  await expect(page.locator("#msg")).toHaveValue("");
+  await page.locator("#psyko-chat-preview").click();
+  const preview=page.locator("#psyko-chat-preview-message");
+  await expect(preview).toHaveValue(/Fiktiv tidligere forståelse/);
+  await expect(preview).toHaveValue(/Fiktiv ny syntese/);
+  expect(await preview.inputValue()).not.toContain("Fiktivt annet perspektiv");
+  expect(await preview.inputValue()).not.toContain("HELT PRIVAT TESTTEKST");
+  await expect(page.locator("#psyko-chat-insert")).toBeDisabled();
+  await page.locator("#psyko-chat-purpose").selectOption("evidence");
+  await expect(preview).toHaveValue(/Hvilke opplysninger mangler/);
+  await page.locator("#psyko-chat-consent").check();
+  const expected=await preview.inputValue();
+  await page.locator("#psyko-chat-insert").click();
+  await expect(page.locator("#msg")).toHaveValue(expected);
+  await expect(page.locator("#psyko-chat-preview-text")).toBeHidden();
+  expect(posts).toEqual([]);
+});
