@@ -224,6 +224,7 @@
         buildLearningContractReply: b.buildAhaLearningContractReply,
         updateMemoryStatus: b.updateAhaMemoryStatus,
         isMemoryUseEnabled: b.isAhaMemoryUseEnabled,
+        createMemoryUseGuard: b.createAhaMemoryUseGuard,
         buildMemoryContext: b.buildAhaMemoryContext,
         buildMemoryOffContext: b.buildAhaMemoryOffContext,
         filterMemoryContextForActiveSource: b.filterMemoryContextForActiveSource,

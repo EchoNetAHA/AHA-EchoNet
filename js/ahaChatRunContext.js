@@ -239,6 +239,14 @@
         savingAllowed = savingAllowed && input.isAhaSavingEnabled() === true && (!savingGuard || savingGuard() === true);
         return savingAllowed;
       };
+      // Authorization is latched for this submission, not re-granted while
+      // a linked source or retrieval step is still loading.
+      const memoryGuard = memory.createMemoryUseGuard?.();
+      let memoryUseAllowed = memory.isMemoryUseEnabled?.() === true;
+      const mayUseMemory = () => {
+        memoryUseAllowed = memoryUseAllowed && memory.isMemoryUseEnabled?.() === true && (!memoryGuard || memoryGuard() === true);
+        return memoryUseAllowed;
+      };
       const persistedUserMessage = mayPersist()
         ? global.AHAChatPersistence?.appendUserMessage?.(cleanText, {
           source: "aha_chat",
@@ -284,7 +292,7 @@
           meta: { skip_insight: true, url_only: urlInfo.urlOnly, url_dominated: urlInfo.urlDominated }
         });
       }
-      return { cleanText, urlInfo, transientAnalysisDocument, savingEnabled: savingAllowed, mayPersist, persistedUserMessage, linkReadPromise };
+      return { cleanText, urlInfo, transientAnalysisDocument, savingEnabled: savingAllowed, mayPersist, mayUseMemory, persistedUserMessage, linkReadPromise };
     }
 
     async function handleMemoryQuestion(submission, textarea) {
@@ -329,7 +337,7 @@
     }
 
     async function prepareRetrieval(submission, textarea) {
-      const { cleanText, urlInfo, transientAnalysisDocument, mayPersist, persistedUserMessage, linkReadPromise } = submission;
+      const { cleanText, urlInfo, transientAnalysisDocument, mayPersist, mayUseMemory, persistedUserMessage, linkReadPromise } = submission;
       const sourceKind = urlInfo.isSourceAction ? "url" : "pasted_text";
       const analysisRun = analysis.createAnalysisRun(cleanText, {
         sourceId: persistedUserMessage?.id ? `chat_message_${persistedUserMessage.id}` : undefined,
@@ -337,7 +345,7 @@
       });
       analysis.setActiveAnalysisRun(analysisRun);
       analysis.clearActiveAnalysisState(analysisRun);
-      const memoryUseEnabled = memory.isMemoryUseEnabled();
+      const memoryUseEnabled = mayUseMemory();
       analysis.updateAnalysisRun?.({
         sourceText: cleanText,
         sourceType: sourceKind,
@@ -375,13 +383,19 @@
         articleAnalysis = article;
         analysisInputText = analysis.buildArticleSourceTextFromAnalysis(article);
       }
-      const rawMemoryContext = memoryUseEnabled
+      const rawMemoryContext = mayUseMemory()
         ? await memory.buildMemoryContext(analysisInputText)
         : memory.buildMemoryOffContext();
       if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
-      const memoryContext = memory.filterMemoryContextForActiveSource(rawMemoryContext, analysisInputText, analysisRun);
-      const personalContext = retrieval.filterForActiveSource(retrieval.buildPersonalMessageContext(analysisInputText), analysisInputText, analysisRun);
-      const answerPackage = retrieval.filterForActiveSource(retrieval.buildAnswerPackage(analysisInputText), analysisInputText, analysisRun);
+      const memoryContext = mayUseMemory()
+        ? memory.filterMemoryContextForActiveSource(rawMemoryContext, analysisInputText, analysisRun)
+        : memory.buildMemoryOffContext();
+      const personalContext = mayUseMemory()
+        ? retrieval.filterForActiveSource(retrieval.buildPersonalMessageContext(analysisInputText), analysisInputText, analysisRun)
+        : null;
+      const answerPackage = mayUseMemory()
+        ? retrieval.filterForActiveSource(retrieval.buildAnswerPackage(analysisInputText), analysisInputText, analysisRun)
+        : null;
       if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
       if (personalContext && answerPackage) personalContext.answerPackage = answerPackage;
       retrieval.renderPersonalRetrieval(personalContext?.retrieval);
@@ -427,10 +441,14 @@
     }
 
     async function executeAnalysis(context) {
-      const { cleanText, urlInfo, mayPersist, analysisRun, analysisInputText, articleAnalysis, memoryContext, personalContext, answerPackage, memoryUseEnabled, analysisInsightCandidatesPromise } = context;
+      const { cleanText, urlInfo, mayPersist, mayUseMemory, analysisRun, analysisInputText, articleAnalysis, analysisInsightCandidatesPromise } = context;
+      const memoryUseEnabled = mayUseMemory?.() === true;
+      const memoryContext = memoryUseEnabled ? context.memoryContext : (memory.buildMemoryOffContext?.() || {used:false});
+      const personalContext = memoryUseEnabled ? context.personalContext : null;
+      const answerPackage = memoryUseEnabled ? context.answerPackage : null;
       try {
         ui.setProcessing(true, mayPersist() ? "AHA lager svar og etterarbeid …" : "AHA lager svar uten å lagre nye innsikter …");
-        const agent = await analysis.askAgent(analysisInputText, { memoryContext, personalContext });
+        const agent = await analysis.askAgent(analysisInputText, { memoryContext, personalContext, mayUseMemory });
         if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
         const reply = String(agent?.reply || "").trim() || "AHA-agenten returnerte tomt svar.";
         const analysisText = analysis.cleanArticleText(analysisInputText);

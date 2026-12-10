@@ -20,6 +20,7 @@
       .trim();
     const loadChamber = dependencies.loadChamber;
     let savingRevocation = 0;
+    let memoryUseRevocation = 0;
     let viewBindings = Object.freeze({ renderControls: null, updateStatus: null });
 
     function bindView(bindings = {}) {
@@ -256,6 +257,7 @@
       // Revocation affects this tab's pending work immediately, even if the
       // setting is turned back on before an asynchronous response returns.
       if (next.saveNewInsights === false) savingRevocation++;
+      if (next.useExistingMemory === false) memoryUseRevocation++;
       next.lastUpdated = new Date().toISOString();
       try { global.localStorage?.setItem(controlsKey, JSON.stringify(next)); } catch {}
       notifyUi(next);
@@ -289,6 +291,15 @@
 
     function isAhaMemoryUseEnabled() {
       return loadAhaMemoryControls().useExistingMemory !== false;
+    }
+
+    function createAhaMemoryUseGuard() {
+      const revision = memoryUseRevocation;
+      let allowed = isAhaMemoryUseEnabled();
+      return () => {
+        allowed = allowed && revision === memoryUseRevocation && isAhaMemoryUseEnabled();
+        return allowed;
+      };
     }
 
     function buildAhaMemoryOffContext(reason = "Bruk av eksisterende minne er slått av av brukeren.") {
@@ -325,6 +336,7 @@
       resetAhaMemoryControls,
       isAhaSavingEnabled,
       createAhaSavingGuard,
+      createAhaMemoryUseGuard,
       isAhaMemoryUseEnabled,
       buildAhaMemoryOffContext,
       bindView
