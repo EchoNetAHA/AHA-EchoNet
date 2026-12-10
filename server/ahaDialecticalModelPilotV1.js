@@ -108,3 +108,27 @@ export async function runSyntheticDialecticalBenchmark(options={}){
       false_negative:count("contribution","suppress"),true_negative:count("suppress","suppress")},
     independent_quality_verified:false,semantic_value_verified:false,canonical_write:false,persistent_write:false,rows};
 }
+
+export function validateAuthoredDialecticalReference(){
+  const reference=JSON.parse(readFileSync(new URL("./fixtures/aha-dialectical-authored-reference-v1.json",import.meta.url),"utf8"));
+  if(reference.format!=="aha-dialectical-authored-reference-v1"||reference.mode!=="synthetic"||
+     reference.rows.length!==qualityCorpus.cases.length||new Set(reference.rows.map(r=>r.id)).size!==qualityCorpus.cases.length)
+    throw Error("Invalid authored reference");
+  const rows=qualityCorpus.cases.map(example=>{
+    const r=reference.rows.find(r=>r.id===example.id);
+    if(!r)throw Error("Missing reference decision");
+    const material=fixture(example);
+    if(!material)return {id:example.id,status:"not_retrieved"};
+    const {review,sourceId,selection,packet}=material;
+    try{
+      const validated=review.review(sourceId,selection,packet,r.decision);
+      return {id:example.id,status:"structurally_validated",draft:{...validated,author:reference.author}};
+    }catch{return {id:example.id,status:"rejected_reference"};}
+  });
+  return {format:"aha-dialectical-authored-reference-report-v1",mode:"synthetic",author:reference.author,
+    expected_labels_visible:true,independent_quality_verified:false,semantic_value_verified:false,
+    external_model_calls:0,canonical_write:false,persistent_write:false,rows,
+    structurally_valid:rows.filter(r=>r.status==="structurally_validated").length,
+    contributions:rows.filter(r=>r.draft?.status==="draft_for_human_review").length,
+    suppressed:rows.filter(r=>r.draft?.status==="suppressed_by_reviewer").length};
+}
