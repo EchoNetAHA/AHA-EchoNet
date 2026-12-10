@@ -15,7 +15,7 @@ concurrency:
 jobs:
   experiment:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
@@ -36,6 +36,10 @@ jobs:
         run: python experiments/dialectical-local-model/download.py "$RUNNER_TEMP/qwen-dialectical"
       - name: Run four synthetic examples on CPU (no model API)
         run: node scripts/run-dialectical-local-model.mjs "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results" --allow-local-synthetic
+      - name: Test probe accounting
+        run: python -m unittest discover -s experiments/dialectical-local-model -p 'test_discrimination.py'
+      - name: Counterbalanced 12-case local discrimination probe
+        run: python experiments/dialectical-local-model/discrimination.py "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results/discrimination.json"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
