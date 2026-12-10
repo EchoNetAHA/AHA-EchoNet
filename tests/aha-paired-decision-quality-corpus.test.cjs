@@ -296,6 +296,36 @@ row("ikke samme dato",meet,policy+" "+meet.replace("2032-03-05","2032-03-06").re
 row("ingen motstrid uten oppgitte verdier",meet,policy+" Oppmøtet kan bli flyttet.",room,0,{articleQuote:policy,noReason:timingConflict});
 }
 
+{
+ const d="bredde med to transportoppdrag";
+ const n="Vitrinen til Vinterutstillingen er 87,5 cm bred.";
+ const a="Hoveddøra til Vinterutstillingen tar gjenstander opptil 88 cm brede. Brede gjenstander skal via vareinngangen.";
+ const otherN="Pallen til Bokmessen er 110 cm bred.";
+ const otherA="Hoveddøra til Bokmessen tar gjenstander opptil 80 cm brede. Brede gjenstander skal via lasteslusa.";
+ const newN=n.replace("87,5","89");
+ const newA=a.replace("88","86");
+ const fit="Bruk hoveddøra til vitrinen på Vinterutstillingen.";
+ const detour=fit.replace("hoveddøra","vareinngangen");
+ const irrelevant=fit.replace("hoveddøra","lasteslusa");
+ const row=(id,note,article,insight,expected,noteQuote=note,articleQuote=article,options={})=>
+   add(d,id,{note,article},insight,expected,{noteQuote,articleQuote,why:"Sjekk transportveien før den avtales.",...options});
+ row("baseline",n,a,fit,1);
+ row("en annen messe i notatet",n+" "+otherN,a,fit,1,n,a);
+ row("en annen messe i artikkelen",n,a+" "+otherA,fit,1,n,a);
+ row("egen messe sist i artikkelen",n,otherA+"\n\n"+a,fit,1,n,a);
+ row("to lange kilder i omvendt rekkefølge",otherA+" "+a,otherN+" "+n,fit,1,a,n);
+ row("én endret kilde gjør vitrinen for bred",newN,a+" "+otherA,detour,1,newN,a);
+ row("én endret kilde gjør dørgrensen for smal",n,newA+" "+otherA,detour,1,n,newA);
+ row("gammelt råd etter ny bredde",newN,a+" "+otherA,fit,0,newN,a);
+ row("gammelt råd etter ny grense",n,newA+" "+otherA,fit,0,n,newA);
+ row("to mål som spriker for samme vitrine",n+" "+newN,a,fit,0,n,a);
+ row("to grenser for samme dør",n,a+" "+newA,fit,0,n,a);
+ row("en annen messe kan ikke låne bort sin reservevei",newN,a+" "+otherA,irrelevant,0,newN,a);
+ row("ukjent forbehold i notatet",n+" Bredden er målt uten emballasje.",a,fit,0,n,a);
+ row("ukjent forbehold i artikkelen",n,a+" Døra er midlertidig smalere.",fit,0,n,a);
+ row("bare grensen er sitert",n,a+" "+otherA,fit,0,n,a,{markLimit:0});
+ row("bare gjenstanden er sitert",n,a+" "+otherA,fit,0,n,a,{markLimit:1});
+}
 for (const domain of new Set(corpus.map(row=>row.d))) {
  test(`full paired endpoint: ${domain} respects the decision and both citations`,async()=>{
   const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");

@@ -19,21 +19,43 @@ const fullMatch = (re,text) => {
   const match=re.exec(text);
   return match?.[0] === text ? match.groups : null;
 };
-const matchQuote = (quotes, text) => quotes?.find(quote=>quote.trim()===text);
+const tidy = text => text.trim().normalize("NFC").replace(/\s+/gu," ");
+const sentenceStarts = (source,re) => tidy(source).split(/(?<=\.)\s+/u)
+  .some(sentence=>re.test(sentence));
+
+// Keep one verbatim fact per source, not a reconstructed quote or a substring
+// inside a sentence. The rest of each source must consist of complete facts
+// of the same kind from another explicitly named event; unknown qualifiers
+// and additional facts for this event still require a review.
+function citeIsolatedWidthFact(raw,quotes,re) {
+  const source=tidy(raw);
+  const candidates=[...new Set(quotes??[])].flatMap(quote=>{
+    const text=tidy(quote), fact=fullMatch(re,text);
+    if (!fact) return [];
+    const at=source.indexOf(text), end=at+text.length;
+    if (at<0 || source.indexOf(text,at+1)!==-1 ||
+        (at>0 && !source.slice(0,at).endsWith(". ")) ||
+        (end<source.length && source[end]!==" ")) return [];
+    for (const outside of [source.slice(0,at),source.slice(end)]) {
+      let rest=outside.trim();
+      while (rest) {
+        const other=re.exec(rest);
+        if (!other || same(other.groups.event,fact.event) ||
+            (other[0].length<rest.length && rest[other[0].length]!==" ")) return [];
+        rest=rest.slice(other[0].length).trimStart();
+      }
+    }
+    return [{fact,quote}];
+  });
+  return candidates.length===1 ? candidates[0] : null;
+}
 
 export function pairedWidthReview(candidate,sources,support) {
   const errors = new Set(), anchors = new Set();
   const review = {errors,anchors};
   const roles = [["note","article"],["article","note"]].filter(([actual,limit])=>
-    widthDemand.test(sources[actual].trim().normalize("NFC")) &&
-    widthRule.test(sources[limit].trim().normalize("NFC")));
-  // Trigger only on this recognized two-source measurement/rule shape.
-  if (roles.length !== 1) return review;
-  const [actualSource, limitSource] = roles[0];
-  const actualText = sources[actualSource].trim();
-  const limitText = sources[limitSource].trim();
-  const demand = fullMatch(widthDemand,actualText.normalize("NFC"));
-  const rule = fullMatch(widthRule,limitText.normalize("NFC"));
+    sentenceStarts(sources[actual],widthDemand) && sentenceStarts(sources[limit],widthRule));
+  if (!roles.length) return review;
   const routes = [], premises = [];
   for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
     const lines = String(candidate[field]??"").split(/(?<=[.!?])\s+|[\r\n]+/u).map(line=>line.trim());
@@ -51,9 +73,15 @@ export function pairedWidthReview(candidate,sources,support) {
     });
   }
   if (!routes.length && !premises.length) return review;
-  const actualQuote = matchQuote(support[actualSource],actualText);
-  const limitQuote = matchQuote(support[limitSource],limitText);
-  const cited = demand && rule && same(demand.event,rule.event) && actualQuote && limitQuote;
+  if (roles.length !== 1) {
+    errors.add("paired_width_decision_needs_review");
+    return review;
+  }
+  const [actualSource,limitSource] = roles[0];
+  const actual = citeIsolatedWidthFact(sources[actualSource],support[actualSource],widthDemand);
+  const limit = citeIsolatedWidthFact(sources[limitSource],support[limitSource],widthRule);
+  const demand=actual?.fact, rule=limit?.fact;
+  const cited=demand && rule && same(demand.event,rule.event);
   const scope = cited ? `Rute for ${demand.item} til ${demand.event} ved ${rule.door}` : "";
   const header = `Omfang: ${scope}\nStørrelse: Bredde`;
   const pair = cited ? {
@@ -97,8 +125,8 @@ export function pairedWidthReview(candidate,sources,support) {
   // Admit only the two exact validated quotes, not other source fragments.
   const headline = String(candidate.insight??"").trim();
   if (!errors.size && (fullMatch(widthFitClaim,headline) || fullMatch(widthOverClaim,headline))) {
-    anchors.add(actualQuote);
-    anchors.add(limitQuote);
+    anchors.add(actual.quote);
+    anchors.add(limit.quote);
   }
   return review;
 }

@@ -195,3 +195,60 @@ for (const [label,note,article,quote,insight,message] of checks) {
     await expect(page.getByRole("region",{name:"Én mulig innsikt"})).toBeHidden();
   });
 }
+
+test("transport pilot follows a changed doorway rule without borrowing another event's route", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Talerstolen til Vårkonserten er 76 cm bred.";
+  const rule=limit=>`Glassdøra til Vårkonserten tar gjenstander opptil ${limit} cm brede. Brede gjenstander skal via bakinngangen.`;
+  const unrelated="Glassdøra til Høstmessen tar gjenstander opptil 61 cm brede. Brede gjenstander skal via lasteslusa.";
+  let limit=80, entrance="glassdøra";
+  const article=()=>unrelated+"\n\n"+rule(limit);
+  const proposed=()=>`Bruk ${entrance} til talerstolen på Vårkonserten.`;
+  const requests=[];
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const item={...result,insight:proposed(),abstraction:"Sammenlign målet med grensen.",
+      why_it_matters:"Sjekk transportveien før den avtales.",uncertainty:"",
+      evidence:[note,rule(limit)].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[item]}};
+  }}}});
+  await page.route(provider,async route=>{
+    const body=route.request().postDataJSON();
+    requests.push(body.source_pair);
+    let status=200;
+    await handler({body},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  await page.goto(path+"?modell=1");
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const check=page.getByRole("button",{name:"Send begge og finn innsikt"});
+  const articleInput=page.getByLabel("Artikkel",{exact:true});
+  const replaceArticle=async()=>{
+    await articleInput.evaluate((field,value)=>{
+      field.value=value;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    },article());
+    await expect(articleInput).toHaveValue(article());
+  };
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await replaceArticle();
+  await check.click();
+  await expect(card).toContainText(proposed());
+  await expect(card).toContainText(note);
+  await expect(card).toContainText(rule(80));
+  await expect(card).not.toContainText("Høstmessen");
+
+  limit=74;
+  await replaceArticle();
+  await check.click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Sammenlign gjenstandens bredde");
+  await expect(page.getByRole("status")).not.toContainText(/candidate:|paired_/u);
+
+  entrance="bakinngangen";
+  await check.click();
+  await expect(card).toContainText(proposed());
+  await expect(card).toContainText(rule(74));
+  await expect(card).not.toContainText(/lasteslusa|80 cm/u);
+  expect(requests).toEqual([80,74,74].map(n=>({note,article:unrelated+"\n\n"+rule(n)})));
+});
