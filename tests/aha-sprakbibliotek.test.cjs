@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1088);
+assert.equal(api.stats(entries).checked,1091);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,638);
+assert.equal(api.stats(entries).etymologies,639);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1088);
+assert.equal(api.stats(entries).checked,1091);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1412,3 +1412,8 @@ assert.equal(byWord("efemerer").status,"kildekontrollert");assert.equal(byWord("
 assert.equal(byWord("fjomp(enisse)").status,"kildekontrollert");assert.equal(byWord("fjomp(enisse)").sources[0].url,"https://naob.no/ordbok/fjomp");
 assert.equal(byWord("omforlades").status,"kildekontrollert");assert.equal(byWord("omforlades").sources[0].url,"https://naob.no/ordbok/forlatelse");
 assert.equal(byWord("peppersmø").status,"kildekontrollert");assert.equal(byWord("peppersmø").sources[0].url,"https://ordbokene.no/bm/pepperm%C3%B8");
+
+// V62 – dokumentert konstruksjon, historisk tiltale og fri ordkombinasjon
+assert.equal(byWord("komme bums på meg").status,"kildekontrollert");assert.equal(byWord("komme bums på meg").sources[0].url,"https://naob.no/ordbok/bums_2");
+assert.equal(byWord("edle herre").status,"kildekontrollert");assert.equal(byWord("edle herre").sources[0].url,"https://speiding.no/speiderprogram/speiderbasen/aktiviteter/den-hvite-ridderen");
+assert.equal(byWord("utilhyllet beundrer").status,"kildekontrollert");assert.equal(byWord("utilhyllet beundrer").sources[0].url,"https://ordbokene.no/nno/bm/65404");
