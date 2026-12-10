@@ -59,5 +59,29 @@ class StagedReviewTests(unittest.TestCase):
             decision_messages({**DATA,"expected":"contribution"})
         with self.assertRaises(ValueError):
             parse_lines(DECISION.replace("reason:","uncertainty:"),DECISION_KEYS)
+    def test_rejects_fabricated_or_ambiguous_anchor(self):
+        for data, draft in [
+            (DATA, DRAFT.replace(DATA["new_source"], "Et oppdiktet sitat.")),
+            ({**DATA, "new_source": DATA["new_source"] * 2}, DRAFT),
+        ]:
+            calls, generate = fake(DECISION, draft)
+            result = staged(data, generate)
+            self.assertEqual(result["protocol_status"], "draft_rejected")
+            self.assertEqual(result["output_text"], "")
+            self.assertEqual(len(calls), 2)
+
+    def test_rejects_exact_copy_and_duplicate_fields(self):
+        for draft in [
+            DRAFT.replace("Virkningen kan variere.", DATA["previous_statement"]),
+            DRAFT.replace("Virkningen kan variere.", DATA["new_source"]),
+            DRAFT.replace("X kan være relevant.", "VIRKNINGEN KAN VARIERE!"),
+            DRAFT.replace("Hva skiller gruppene?", "Gruppene er ulike."),
+        ]:
+            calls, generate = fake(DECISION, draft)
+            result = staged(DATA, generate)
+            self.assertEqual(result["protocol_status"], "draft_rejected")
+            self.assertEqual(result["output_text"], "")
+            self.assertEqual(len(calls), 2)
+
 if __name__=="__main__":
     unittest.main()
