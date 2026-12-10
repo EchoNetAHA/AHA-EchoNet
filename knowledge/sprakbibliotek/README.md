@@ -263,3 +263,36 @@ Seks kandidater gjennomgått 2026-12-10: gamle bardun, i all verdens land og rik
 - ruse sine krigsmaskiner: ingen presis kilde.
 - et perlekjede av latter: ingen presis kilde.
 - ha et geip rund kjeften: ordboka dokumenterer geip, men ikke den fulle notatformen.
+
+## V65 – 1113 registrerte kildekontrollerte oppføringer
+Sju kandidater dokumentert 2026-12-10: apeloff, brillejesus, bøtteballetten, gutten i røyken, dreden, samarie, valutaslanger, kinnhester og knehøner. NAOB, Bokmålsordboka, Venneslamålets ordliste (side 107, kontrollert sidebilde), Store norske leksikon og 730.no (sekundært formbelegg for ordlek). Tre etymologiske opplysninger, med usikkerhetsforbehold for brillejesus. Originalformflagget fjernet fra dreden, samarie og den dokumenterte ordrekken; sensitiv markering beholdt for brillejesus. 1113/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Full CI gjenstår.
+
+### V65 – 28 undersøkte, fortsatt uavklarte kandidater
+- hedensk lykke: Ingen entydig kontekst funnet.
+- tanngard av perlemor: Treff med begge enkeltord, men ikke hele vendingen.
+- kladdkokt ris: Ingen presis kilde i søk på full form eller kladdkokt.
+- kaldvølne: Ingen entydig kilde på originalform eller kaldvølen.
+- emigrantus emeritus: Ingen sikker kilde på hele uttrykket.
+- blå som lapis: Ingen presis treffkontekst for sammenligningen.
+- flettstaur: Ingen sikker ordbokartikkel.
+- giacometti-tynn: Ingen direkte formbelegg.
+- tautonisk: Forumtreff, ikke nok til å fastslå betydning eller normalform.
+- egge seg ut: Forumdiskusjon nevner formen, men mangler forklaring.
+- jerry: Navnebelegg og engelsk slanggrunnlag i jerrykanne; notatbetydningen er flertydig.
+- lassiss: Ingen presis norsk kilde.
+- malisè: NAOB dokumenterer malise, men originalens aksentform og tilsiktet betydning må avklares.
+- pistus: Ingen sikker norsk betydning.
+- rommelsk strategi: Ingen presis kilde på norsk ordkombinasjon.
+- knott i ost: Flere forumtreff, omdiskutert betydning; ingen sikker ordbokforklaring.
+- sitter som skudd i ost: Ingen direkte treff for hele originalformen.
+- profan auraopplevelse: Ingen presis kilde.
+- overdimensjonale samtaler: Ingen presis kilde.
+- prenosjonelle: Ingen presis kilde.
+- stivsinnet blindhet: Sitater på sekundære sitatsider, original tale ikke kontrollert.
+- rote i spinatsuppen: Ingen presis kilde.
+- der ligger huneren begravet: Ingen sikker treff på originalformen.
+- jævla god seksti: Ingen relevant treff på hele formen.
+- holdt non: Ingen entydig form eller betydning.
+- dtille spørsmål rett på klingen: Ingen presis treff på originalform.
+- taterbytte: Ingen sikker kilde; sensitiv markering beholdt.
+- mæland: Treff for steds- og slektsnavn, ikke sikker notatbetydning.
