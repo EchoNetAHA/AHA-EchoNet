@@ -23,6 +23,12 @@
     .aha-psych-entry small { display: block; margin-bottom: .4rem; opacity: .8; }
     .aha-psych-status { min-height: 1.6rem; }
     .aha-psych-page button { cursor: pointer; }
+    .aha-psych-dialectic-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+    .aha-psych-dialectic-grid > div {min-width:0;}
+    .aha-psych-dialectic-grid select,#aha-psych-relation {width:100%;min-height:44px;box-sizing:border-box;font:inherit;}
+    .aha-psych-dialectic-grid p {white-space:pre-wrap;overflow-wrap:anywhere;}
+    #aha-psych-prepare:disabled {opacity:.55;cursor:default;}
+    @media(max-width:600px){.aha-psych-dialectic-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
 </head>
 <body>
@@ -53,6 +59,24 @@
       </div>
       <div id="aha-psych-vault-entry" class="aha-module-actions" hidden>
         <a class="aha-tile-btn aha-tile-btn-secondary" href="psykologi-vault.html">Kryptert kontohvelv (frivillig)</a>
+      </div>
+    </section>
+
+    <section class="aha-panel" id="aha-psych-dialectic" aria-labelledby="aha-psych-dialectic-heading">
+      <h2 id="aha-psych-dialectic-heading">Utvikle en tidligere innsikt</h2>
+      <p>Velg to innsikter du allerede har delt med AHAs ordinære arkiv. Undersøk hva som har endret seg, hva som motsier den første forståelsen, og hva som fortsatt er uavklart. Det er du som formulerer syntesen.</p>
+      <div class="aha-psych-form">
+        <div class="aha-psych-dialectic-grid">
+          <div><label for="aha-psych-first">Tidligere innsikt</label><select id="aha-psych-first"></select><p id="aha-psych-previous"></p></div>
+          <div><label for="aha-psych-second">Nyere eller annet perspektiv</label><select id="aha-psych-second"></select><p id="aha-psych-next"></p></div>
+        </div>
+        <label for="aha-psych-relation">Hvordan forholder de seg til hverandre? (ditt valg)</label>
+        <select id="aha-psych-relation"><option value="">Velg sammenheng</option><option value="extends">Videreutvikler</option><option value="challenges">Utfordrer</option><option value="qualifies">Avgrenser</option><option value="complements">Utfyller</option><option value="unresolved">Uavklart motsetning</option></select>
+        <label for="aha-psych-synthesis">Hva forstår du annerledes nå, og hva mangler du fortsatt belegg for?</label>
+        <textarea id="aha-psych-synthesis" maxlength="1500" placeholder="Skriv din egen syntese, ikke en diagnose eller vurdering av andre …"></textarea>
+        <p class="aha-muted">Ingen AI-analyse eller automatisk deling. Ikke-delte refleksjoner er ikke valgbare her. Først når du lagrer og deretter bekrefter deling, kan den nye teksten og de to referansene inngå i ordinære Innsikter.</p>
+        <button type="button" id="aha-psych-prepare" class="aha-tile-btn aha-tile-btn-primary" disabled>Gjør klar min syntese</button>
+        <p id="aha-psych-dialectic-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 

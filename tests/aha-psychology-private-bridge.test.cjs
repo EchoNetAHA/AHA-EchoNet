@@ -15,15 +15,17 @@ function node() {
 const ids = [
   "aha-psych-import-form", "aha-psych-selected-text",
   "aha-psych-import-consent", "aha-psych-import-status",
-  "aha-psych-saved-list", "aha-psych-delete-all", "aha-psych-clear-preview"
+  "aha-psych-saved-list", "aha-psych-delete-all", "aha-psych-clear-preview",
+  "aha-psych-dialectic","aha-psych-first","aha-psych-second","aha-psych-relation","aha-psych-synthesis","aha-psych-previous","aha-psych-next","aha-psych-prepare","aha-psych-dialectic-status"
 ];
 const nodes = Object.fromEntries(ids.map((id) => [id, node()]));
 const contents = new Map();
 const accesses = [];
 const messages = {};
 const opener = { postMessage() {} };
+let unique=0;
 const win = {
-  opener, crypto: { randomUUID: () => "selected-1" },
+  opener, crypto: { randomUUID: () => "selected-"+(++unique) },
   localStorage: {
     getItem(key) { accesses.push("read:" + key); return contents.get(key) ?? null; },
     setItem(key, value) { accesses.push("write:" + key); contents.set(key, value); }
@@ -141,3 +143,41 @@ submit({ preventDefault() {} });
 assert.equal(JSON.parse(contents.get(key)).length, 30, "overfull archive cannot silently discard the oldest note");
 assert.match(nodes["aha-psych-import-status"].textContent, /30 refleksjoner/);
 console.log("aha-psychology-private-bridge.test.cjs passed");
+
+// Dialectical pilot: only already promoted active local insights are candidates.
+const parent=(id,summary,status="draft")=>({id,title:summary,summary,status,claim_kind:"personal_reflection",source_app:"aha_psychology_room",local_only:true,meta:{manual_promotion:true}});
+const a=parent("parent-a","Fiktiv tidligere forståelse"),b=parent("parent-b","Fiktiv annen forståelse");
+contents.set(key,JSON.stringify([{id:"private-secret",text:"IKKE DELT",created_at:"2026-12-10"}]));
+contents.set(chamberKey,JSON.stringify({insights:[a,b,parent("gone","Arkivert","archived"),{id:"not-promoted",summary:"Ikke delt"}]}));
+selected.value="Nytt lokalt notat";selected.handlers.input();consent.checked=true;submit({preventDefault(){}});
+const first=nodes["aha-psych-first"],second=nodes["aha-psych-second"],rel=nodes["aha-psych-relation"],syn=nodes["aha-psych-synthesis"],prepare=nodes["aha-psych-prepare"];
+assert.deepEqual(first.children.map(x=>x.value),["","parent-a","parent-b"]);
+assert.ok(!JSON.stringify(first.children).includes("IKKE DELT"));
+const before=JSON.stringify([...contents]);
+first.value="parent-a";second.value="parent-a";rel.value="challenges";syn.value="Min nye forståelse";syn.handlers.input();
+assert.equal(prepare.disabled,true);
+second.value="parent-b";second.handlers.change();assert.equal(prepare.disabled,false);
+prepare.handlers.click();
+assert.equal(selected.value,syn.value);assert.equal(consent.checked,false);
+assert.equal(JSON.stringify([...contents]),before,"preview must not write");
+submit({preventDefault(){}});assert.equal(JSON.stringify([...contents]),before);
+consent.checked=true;submit({preventDefault(){}});
+let saved=JSON.parse(contents.get(key));const draft=saved.find(x=>x.text===syn.value);
+assert.deepEqual(draft.dialectic,{schema:"psyko_user_dialectic_v1",relation:"challenges",parent_ids:["parent-a","parent-b"]});
+assert.equal(JSON.parse(contents.get(chamberKey)).insights.length,4);
+let card=nodes["aha-psych-saved-list"].children[0];let action=card.children.find(x=>x.className==="aha-psych-actions").children.find(x=>x.textContent==="Bruk som AHA-innsikt");
+win.confirm=()=>false;action.handlers.click();assert.equal(JSON.parse(contents.get(chamberKey)).insights.length,4);
+win.confirm=()=>true;action.handlers.click();
+let promoted=JSON.parse(contents.get(chamberKey)).insights.at(-1);
+assert.deepEqual(promoted.meta.user_dialectic,draft.dialectic);assert.equal(promoted.summary,syn.value);assert.equal(promoted.status,"draft");
+assert.equal(promoted.local_only,true);assert.equal(promoted.sync_enabled,false);
+assert.ok(!JSON.stringify(promoted).includes("IKKE DELT"));assert.ok(!JSON.stringify(promoted).includes(a.summary));
+assert.equal(JSON.parse(contents.get(key)).length,saved.length);
+first.value="parent-a";second.value="parent-b";rel.value="extends";syn.value="Ny prøve";
+prepare.handlers.click();selected.value="Endret tekst";selected.handlers.input();assert.equal(consent.checked,false);
+consent.checked=true;submit({preventDefault(){}});assert.equal(JSON.parse(contents.get(key)).find(x=>x.text==="Endret tekst").dialectic,undefined);
+first.value="parent-a";second.value="parent-b";rel.value="qualifies";syn.value="En foreldet kobling";prepare.handlers.click();
+contents.set(chamberKey,JSON.stringify({insights:[a,{...b,status:"archived"}]}));
+consent.checked=true;submit({preventDefault(){}});assert.ok(!JSON.parse(contents.get(key)).some(x=>x.text==="En foreldet kobling"));
+assert.match(nodes["aha-psych-import-status"].textContent,/ikke lenger tilgjengelig/);
+console.log("Explicit dialectical synthesis pilot passed");

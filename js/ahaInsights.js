@@ -501,6 +501,22 @@
     </details>`;
   }
 
+  function renderUserDialectic(insight){
+    const link=insight?.meta?.user_dialectic;
+    const labels={extends:"Videreutvikler",challenges:"Utfordrer",qualifies:"Avgrenser",complements:"Utfyller",unresolved:"Uavklart motsetning"};
+    if(insight?.source_app!=="aha_psychology_room"||insight?.meta?.manual_promotion!==true||link?.schema!=="psyko_user_dialectic_v1"||
+      !Object.prototype.hasOwnProperty.call(labels,link.relation)||!Array.isArray(link.parent_ids)||link.parent_ids.length!==2||
+      new Set(link.parent_ids).size!==2||!link.parent_ids.every(id=>typeof id==="string"&&id.length>0&&id.length<=200))return "";
+    const all=getInsights();
+    const refs=link.parent_ids.map(id=>{
+      const matches=all.filter(p=>p.id===id);
+      const p=matches.length===1?matches[0]:null;
+      if(!p||p.source_app!=="aha_psychology_room"||p.claim_kind!=="personal_reflection"||p.meta?.manual_promotion!==true||p.local_only!==true||p.merged_into||!["draft","suggested","accepted","edited"].includes(p.status))return "<li>Tidligere innsikt er ikke lenger tilgjengelig.</li>";
+      return `<li><a href="#insight-${escapeHtml(encodeURIComponent(id))}">${escapeHtml(sanitizeInsightText(getInsightTitle(p)))} →</a></li>`;
+    }).join("");
+    return `<section class="insight-source-block" data-user-dialectic><h4>Selvvalgt videreføring · ${labels[link.relation]}</h4><p>Brukerens egen sammenheng, ikke en verifisert faglig eller kausal relasjon.</p><ul>${refs}</ul></section>`;
+  }
+
   function createInsightCard(view, sourceEvent, insight, index) {
     if (!view?.title && !view?.summary) return null;
     if (isMostlyNoise(`${view.title} ${view.summary}`)) return null;
@@ -570,6 +586,7 @@
       </div>
       ${terms ? `<div class="insight-layer-chips">${terms}</div>` : ""}
       ${theorySection}
+      ${renderUserDialectic(insight)}
       <div class="insight-subject-links-host"></div>
       <section class="insight-source-block">${sourceHtml}</section>
       ${insightEvidenceMarkup(view, sourceEvent)}

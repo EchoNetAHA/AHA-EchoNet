@@ -69,6 +69,25 @@
     catch { return null; }
   }
 
+  const RELATIONS = Object.freeze({
+    extends:"Videreutvikler",challenges:"Utfordrer",qualifies:"Avgrenser",
+    complements:"Utfyller",unresolved:"Uavklart motsetning"
+  });
+  function eligibleParents(insights){
+    const counts=new Map();
+    for(const item of insights){if(typeof item?.id==="string")counts.set(item.id,(counts.get(item.id)||0)+1);}
+    return insights.filter(item=>item&&typeof item.id==="string"&&item.id.length>0&&item.id.length<=200&&counts.get(item.id)===1&&
+      item.source_app==="aha_psychology_room"&&item.claim_kind==="personal_reflection"&&item.meta?.manual_promotion===true&&
+      item.local_only===true&&!item.merged_into&&["draft","suggested","accepted","edited"].includes(item.status)&&validText(item.summary));
+  }
+  function validateDialectic(value,insights){
+    if(!value||value.schema!=="psyko_user_dialectic_v1"||!Object.prototype.hasOwnProperty.call(RELATIONS,value.relation)||
+      !Array.isArray(value.parent_ids)||value.parent_ids.length!==2||new Set(value.parent_ids).size!==2)return null;
+    const parents=eligibleParents(insights);
+    if(!value.parent_ids.every(id=>parents.some(p=>p.id===id)))return null;
+    return {schema:"psyko_user_dialectic_v1",relation:value.relation,parent_ids:value.parent_ids.slice()};
+  }
+
   function promoteToInsights(entry) {
     const current = readSaved().find((item) => item.id === entry.id && item.text === entry.text);
     if (!current) return { ok: false, message: "Refleksjonen finnes ikke lenger i det private arkivet." };
@@ -81,6 +100,8 @@
       const chamber = readChamber();
       const existing = promotedFromEntry(chamber.insights, current);
       if (existing) return { ok: true, id: existing.id, reused: true };
+      const dialectic=current.dialectic===undefined?null:validateDialectic(current.dialectic,chamber.insights);
+      if(current.dialectic!==undefined&&!dialectic)return {ok:false,message:"En tidligere innsikt er ikke lenger tilgjengelig. Lag en ny sammenligning før du deler syntesen."};
       const now = new Date().toISOString();
       const insight = {
         id: "aha_psych_insight_" + createId(),
@@ -100,6 +121,7 @@
         meta: {
           manual_promotion: true,
           psychology_reflection_id: current.id,
+          ...(dialectic?{user_dialectic:dialectic}:{}),
           local_only: true,
           published_external: false,
           echonet_shared: false,
@@ -155,6 +177,7 @@
     // Refuse sensitive private storage on that shared origin.
     if (global.location?.hostname === "paradispartiet.github.io") {
       textarea.disabled = true;
+      const pilot=document.getElementById("aha-psych-dialectic");if(pilot)pilot.hidden=true;
       consent.disabled = true;
       deleteAll.disabled = true;
       const submit = form.querySelector?.('button[type="submit"]');
@@ -169,12 +192,55 @@
       status.textContent = "Separat AHA-adresse er ikke bekreftet. Bruk Psykologirommets manuelle krypterte filbackup; ikke lagre private AHA-notater på det delte domenet.";
       return;
     }
-    let previewSource = "aha";
-    textarea.addEventListener("input", () => { previewSource = "aha"; });
+    let previewSource = "aha",pendingDialectic=null;
+    textarea.addEventListener("input", () => {
+      previewSource = "aha";consent.checked=false;
+      if(pendingDialectic){pendingDialectic=null;message("Teksten er endret. Fagkoblingen er fjernet fra forhåndsvisningen. Velg sammenligningen på nytt hvis du vil beholde den.");}
+    });
 
     function message(value) { status.textContent = value; }
 
+    const dialecticPanel=document.getElementById("aha-psych-dialectic");
+    const first=document.getElementById("aha-psych-first"),second=document.getElementById("aha-psych-second"),
+      relation=document.getElementById("aha-psych-relation"),synthesis=document.getElementById("aha-psych-synthesis"),
+      previous=document.getElementById("aha-psych-previous"),next=document.getElementById("aha-psych-next"),
+      prepare=document.getElementById("aha-psych-prepare"),dialecticStatus=document.getElementById("aha-psych-dialectic-status");
+    const pilot=Boolean(dialecticPanel&&first&&second&&relation&&synthesis&&previous&&next&&prepare&&dialecticStatus);
+    let parents=[];
+    function refreshDialectic(){
+      if(!pilot)return;
+      try{parents=eligibleParents(readChamber().insights);}catch{parents=[];}
+      for(const select of [first,second]){
+        const selected=select.value;
+        const empty=document.createElement("option");empty.value="";empty.textContent="Velg en tidligere delt innsikt";
+        select.replaceChildren(empty);
+        for(const item of parents){const option=document.createElement("option");option.value=item.id;option.textContent=String(item.title||item.summary).slice(0,120);select.append(option);}
+        select.value=parents.some(p=>p.id===selected)?selected:"";
+      }
+      drawDialectic();
+    }
+    function drawDialectic(){
+      if(!pilot)return;
+      const a=parents.find(p=>p.id===first.value),b=parents.find(p=>p.id===second.value);
+      previous.textContent=a?.summary||"Velg første innsikt.";
+      next.textContent=b?.summary||"Velg andre innsikt.";
+      prepare.disabled=!(a&&b&&a.id!==b.id&&Object.prototype.hasOwnProperty.call(RELATIONS,relation.value)&&validText(synthesis.value));
+      dialecticStatus.textContent=parents.length<2?"Du trenger to tidligere, aktivt delte Psyko-innsikter. Ingen private, ikke-delte notater hentes.":"Velg to forskjellige innsikter og formuler din egen forståelse. Ingen automatisk analyse.";
+    }
+    if(pilot){
+      for(const el of [first,second,relation])el.addEventListener("change",drawDialectic);
+      synthesis.addEventListener("input",drawDialectic);
+      prepare.addEventListener("click",()=>{
+        let pair;
+        try{pair=validateDialectic({schema:"psyko_user_dialectic_v1",relation:relation.value,parent_ids:[first.value,second.value]},readChamber().insights);}catch{}
+        const value=validText(synthesis.value);
+        if(!pair||!value){refreshDialectic();dialecticStatus.textContent="Sammenligningen er ikke gyldig lenger. Kontroller valgene.";return;}
+        textarea.value=value;pendingDialectic=pair;previewSource="aha";consent.checked=false;
+        message("Din syntese er klar til gjennomlesing. Bekreft separat før du lagrer. Koblingene er dine egne, ikke en faglig konklusjon.");textarea.focus();
+      });
+    }
     function render() {
+      refreshDialectic();
       const entries = readSaved();
       list.replaceChildren();
       if (!entries.length) {
@@ -242,7 +308,12 @@
           });
           actions.append(retract);
         }
-        article.append(date, text, actions);
+        article.append(date,text);
+        if(entry.dialectic){
+          const label=document.createElement("p");label.textContent="Selvvalgt sammenheng: "+(Object.prototype.hasOwnProperty.call(RELATIONS,entry.dialectic.relation)?RELATIONS[entry.dialectic.relation]:"Ukjent");
+          article.append(label);
+        }
+        article.append(actions);
         list.append(article);
       }
       deleteAll.disabled = entries.length === 0;
@@ -262,6 +333,7 @@
         return;
       }
       textarea.value = text;
+      pendingDialectic=null;
       previewSource = "historygo";
       consent.checked = false;
       message("Valgt tekst er mottatt fra Psykologirommet. Les og bekreft før du lagrer.");
@@ -289,7 +361,10 @@
         message("Arkivet har 30 refleksjoner. Slett en eldre refleksjon før du lagrer flere.");
         return;
       }
+      let dialectic=null;
+      if(pendingDialectic){try{dialectic=validateDialectic(pendingDialectic,readChamber().insights);}catch{}if(!dialectic){message("En av de tidligere innsiktene er ikke lenger tilgjengelig. Velg sammenligningen på nytt.");consent.checked=false;return;}}
       entries.push({ id: createId(), text, created_at: new Date().toISOString(),
+        ...(dialectic?{dialectic}:{}),
         source_app: previewSource, source_type: "psychology_user_selected_text",
         visibility: "local_private" });
       if (!save(entries)) {
@@ -297,6 +372,7 @@
         return;
       }
       textarea.value = "";
+      pendingDialectic=null;
       previewSource = "aha";
       consent.checked = false;
       message("Valgt tekst er lagret privat i AHA på denne enheten.");
@@ -305,6 +381,7 @@
 
     document.getElementById("aha-psych-clear-preview")?.addEventListener("click", () => {
       textarea.value = "";
+      pendingDialectic=null;
       previewSource = "aha";
       consent.checked = false;
       message("Tekstfeltet er tømt.");
