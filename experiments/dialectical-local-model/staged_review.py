@@ -6,6 +6,7 @@ translates a strict line protocol to the existing canonical decision schema.
 It never chooses a relation, supplies evidence, or completes missing prose.
 """
 import json
+import unicodedata
 
 CONTRIBUTIONS = ("new_condition", "counterexample", "scope_extension",
                  "hidden_assumption", "new_mechanism", "unresolved_tension")
@@ -76,6 +77,27 @@ def parse_lines(raw, keys):
         out[key]=value
     return out
 
+def normalized(value):
+    return " ".join(unicodedata.normalize("NFC", value).casefold().split()).rstrip(".!?")
+
+def validate_draft(data, draft):
+    # Mechanical rejection only; the canonical validator and independent
+    # semantic review remain mandatory. Never fabricate missing content.
+    quote = draft["incoming_quote"]
+    source = data["new_source"]
+    offset = source.find(quote)
+    if offset < 0 or source.find(quote, offset + 1) >= 0:
+        raise ValueError("Missing or ambiguous verbatim source anchor")
+    prose = [normalized(draft[key]) for key in DRAFT_KEYS if key != "incoming_quote"]
+    if len(set(prose)) != len(prose):
+        raise ValueError("Repeated substantive fields")
+    if normalized(draft["contribution"]) in {
+        normalized(data["previous_statement"]), normalized(source), normalized(quote)
+    }:
+        raise ValueError("Contribution repeats source or prior")
+    if not draft["open_question"].endswith("?"):
+        raise ValueError("Explicit open question required")
+
 def staged(data, generate):
     traces=[]
     def step(name, messages, limit):
@@ -103,6 +125,7 @@ def staged(data, generate):
         return {"status":"incomplete","output_text":"","stages":traces,"protocol_status":"draft_incomplete"}
     try:
         draft=parse_lines(second["output_text"],DRAFT_KEYS)
+        validate_draft(data,draft)
     except ValueError:
         return {"status":"completed","output_text":"","stages":traces,"protocol_status":"draft_rejected"}
     return {"status":"completed","output_text":json.dumps({**decision,**draft},ensure_ascii=False),
