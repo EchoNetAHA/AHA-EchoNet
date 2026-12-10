@@ -218,6 +218,22 @@ function isolatedSeatPremise(raw,quotes,patterns) {
   return unique.length===1 ? unique[0] : source;
 }
 
+function hasSeatValueConflict(sources,support,event,room) {
+  const scoped=f=>f && f.event.date===event.date && comparable(f.event.name)===comparable(event.name) &&
+    comparable(f.room)===comparable(room);
+  // Compare numbers only inside the same role. A need of 26 and a
+  // capacity of 28 are two compatible facts, not a contradiction.
+  const paragraphs=Object.values(sources).flatMap(source=>source.trim()
+    .split(/(?<!\d\.)(?<=\.)\s+|[\r\n]+/u)
+    .map(line=>line.trim().replace(/^(?:rettelse|oppdatert|korrigering):\s*/iu,"")));
+  return [demandPatterns,capacityPatterns].some(patterns=>{
+    const cited=Object.values(support).flat().map(quote=>readPremise(quote,patterns)).filter(scoped);
+    if (!cited.length) return false;
+    return paragraphs.map(line=>readPremise(line,patterns)).filter(scoped)
+      .some(f=>cited.some(p=>p.n!==f.n));
+  });
+}
+
 export function validatePairedSeatAssertions(candidate, sources, support) {
   let decision;
   let hasScopedEvidence = false;
@@ -241,7 +257,8 @@ export function validatePairedSeatAssertions(candidate, sources, support) {
         comparable(decision.event.name) !== comparable(event.name) ||
         comparable(decision.room) !== comparable(room) ||
         !decision.evidence.every(({source,quote}) => support[source]?.some(cited => cited.trim() === quote))) {
-      errors.add("paired_seat_decision_needs_review");
+      errors.add(hasSeatValueConflict(sources,support,event,room)
+        ? "paired_seat_values_conflict" : "paired_seat_decision_needs_review");
     } else {
       hasScopedEvidence = true;
       if (decision.fits !== !negative) errors.add("paired_seat_decision_wrong");

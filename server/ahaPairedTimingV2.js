@@ -140,6 +140,37 @@ function isolateDeadlinePremise(source,support,pattern) {
   return {text:source,match:full};
 }
 
+// Explain a conflict only from complete, positively stated typed facts
+// at the same dated scope. This does not change the acceptance decision.
+function hasDeadlineValueConflict(sources,support,claim) {
+  const day=claim.date&&canonicalDay(claim.date);
+  if (!day) return false;
+  const read=(statement,pattern)=>{
+    const parsed=pattern.exec(statement);
+    return parsed?.[0]===statement ? parsed.groups : null;
+  };
+  const applies=f=>f?.date && canonicalDay(f.date)===day && normalizeVenue(f.event)===normalizeVenue(claim.event);
+  const proofs=Object.values(support).flat();
+  const rules=proofs.map(q=>read(q.trim(),deadlineRule)).filter(f=>applies(f) &&
+    [f.room,f.fallback].some(r=>normalizeVenue(r)===normalizeVenue(claim.room)));
+  const roleMatches=(a,b)=>sameDeadlineRole(a,b)||sameDeadlineRole(b,a);
+  const appointments=proofs.map(q=>read(q.trim(),appointmentAt)).filter(f=>applies(f) &&
+    rules.some(rule=>roleMatches(f.person,rule.person)) && normalizeVenue(f.mode)==="har bekreftet oppmøte");
+  if (!rules.length || !appointments.length) return false;
+  return Object.values(sources).some(source=>{
+    const clauses=deadlineContextStatements(source);
+    return clauses.some((clause,i)=>{
+      const line=clause.replace(/^(?:rettelse|oppdatert|korrigering):\s*/iu,"");
+      const meet=read(line,appointmentAt);
+      if (applies(meet) && normalizeVenue(meet.mode)==="har bekreftet oppmøte" &&
+          appointments.some(p=>roleMatches(p.person,meet.person)&&p.clock!==meet.clock)) return true;
+      const rule=read(line+" "+(clauses[i+1]??""),deadlineRule);
+      return applies(rule)&&rules.some(p=>roleMatches(p.person,rule.person) &&
+        (p.clock!==rule.clock || normalizeVenue(p.operator)!==normalizeVenue(rule.operator)));
+    });
+  });
+}
+
 export function pairedDeadlineReview(candidate,sources,support) {
   const errors = new Set(), anchors = new Set();
   const review = {errors,anchors};
@@ -150,6 +181,11 @@ export function pairedDeadlineReview(candidate,sources,support) {
   const claims=statements.map(line=>roomRecommendation.exec(normalizePairedDirective(line))?.groups).filter(Boolean);
   const questions=read(arrivalQuestion);
   if (!claims.length && !questions.length) return review;
+  const finish=()=>{
+    if (errors.has("paired_deadline_decision_needs_review") &&
+        claims.some(claim=>hasDeadlineValueConflict(sources,support,claim))) errors.add("paired_deadline_values_conflict");
+    return review;
+  };
   if (!appointment || !policy) {
     // A matching dated policy/appointment identifies a decision that
     // still needs both sides. A missing or negated commitment is not
@@ -159,7 +195,7 @@ export function pairedDeadlineReview(candidate,sources,support) {
         (claims.length && undatedEarliest.test(note) && undatedDeadline.test(article))) {
       errors.add("paired_deadline_decision_needs_review");
     }
-    return review;
+    return finish();
   }
   const meet=appointment.groups, rule=policy.groups;
   const norm=normalizeVenue;
@@ -224,7 +260,7 @@ export function pairedDeadlineReview(candidate,sources,support) {
     anchors.add(noteQuote);
     anchors.add(policyQuote);
   }
-  return review;
+  return finish();
 }
 
 function timingFacts(text) {

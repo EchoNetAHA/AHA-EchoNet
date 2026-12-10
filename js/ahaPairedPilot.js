@@ -54,6 +54,15 @@
          "paired_sample_ratio_cannot_scale_population"].some(code => codes.has(code))) {
       return "Kildene gir ikke grunnlag for sammenligningen. Sjekk om tallene gjelder samme gruppe og tidsrom.";
     }
+    if (codes.has("paired_seat_values_conflict")) {
+      return "Det er oppgitt ulike sitteplasstall for samme sal og dato. Bekreft hvilket tall som gjelder før du velger rom.";
+    }
+    if (codes.has("paired_deadline_values_conflict")) {
+      return "Det er oppgitt ulike oppmøtetider eller frister for samme person eller rolle. Bekreft gjeldende tidspunkt før du velger rom.";
+    }
+    if (codes.has("paired_delivery_gate_observation_not_supported")) {
+      return "Sjekk om porten faktisk var åpen eller stengt i samme uke og før samme klokkeslett som leveransene. Finn ett relevant utdrag fra hver kilde.";
+    }
     if (["paired_support_missing:note", "paired_support_missing:article"].some(code => codes.has(code))) {
       return "Påstanden mangler støtte fra begge kildene. Finn ett relevant utdrag fra hver kilde.";
     }

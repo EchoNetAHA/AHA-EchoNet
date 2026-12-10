@@ -270,6 +270,32 @@ row("samme dato og rolle men en ny sal",t,rule+" "+rule.replace("sal K","sal L")
 row("sitat utelater bekreftelse",tOther+" "+t,rule,g,0,{noteQuote:tOther});
 }
 
+
+{
+const d="presis konfliktdiagnose";
+const row=(id,n,a,h,expected,o={})=>add(d,id,{note:n,article:a},h,expected,{why:"Avklar grunnlaget før endelig valg.",...o});
+const seat="Til Lesekvelden 5. mars 2032 trengs 26 sitteplasser i sal A.";
+const capacity="Til Lesekvelden 5. mars 2032 har sal A 28 sitteplasser.";
+const fit="Sal A har nok sitteplasser til Lesekvelden 5. mars 2032.";
+const seatConflict="paired_seat_values_conflict";
+const meet="Fagleder til Formiddagsøkten 2032-03-05 har bekreftet oppmøte klokken 10:10.";
+const policy="Formiddagsøkten 5. mars 2032 får sal A hvis fagleder møter innen klokken 10:20. Ellers brukes møterom B.";
+const room="Bruk sal A til Formiddagsøkten 5. mars 2032.";
+const timingConflict="paired_deadline_values_conflict";
+row("ulik kapasitet",seat,capacity+" "+capacity.replace("28","23"),fit,0,{articleQuote:capacity,reason:seatConflict});
+row("ulikt behov i andre kilde",seat,capacity+" "+seat.replace("26","30"),fit,0,{articleQuote:capacity,reason:seatConflict});
+row("rettelse om kapasitet",seat+" Rettelse: "+capacity.replace("28","22"),capacity,fit,0,{noteQuote:seat,reason:seatConflict});
+row("identisk kapasitet er ikke motstrid",seat,capacity+" "+capacity,fit,0,{articleQuote:capacity,noReason:seatConflict});
+row("reservert er forbehold",seat,capacity+" Fire plasser er reservert.",fit,0,{articleQuote:capacity,noReason:seatConflict});
+row("annen dato er uavhengig",seat,capacity+" "+capacity.replace("5.","6.").replace("28","22"),fit,1,{articleQuote:capacity,noReason:seatConflict});
+row("to bekreftede klokkeslett",meet,policy+" "+meet.replace("10:10","10:30"),room,0,{articleQuote:policy,reason:timingConflict});
+row("to frister",meet+" "+policy.replace("10:20","10:05"),policy,room,0,{noteQuote:meet,reason:timingConflict});
+row("bekreftet og tidligst er ulike typer",meet,policy+" Rettelse: "+meet.replace("har bekreftet oppmøte","kan møte tidligst"),room,0,{articleQuote:policy,noReason:timingConflict});
+row("fristen angår en annen rolle",meet,policy+" "+meet.replace("Fagleder","Tekniker").replace("10:10","10:30"),room,1,{articleQuote:policy,noReason:timingConflict});
+row("ikke samme dato",meet,policy+" "+meet.replace("2032-03-05","2032-03-06").replace("10:10","10:30"),room,1,{articleQuote:policy,noReason:timingConflict});
+row("ingen motstrid uten oppgitte verdier",meet,policy+" Oppmøtet kan bli flyttet.",room,0,{articleQuote:policy,noReason:timingConflict});
+}
+
 for (const domain of new Set(corpus.map(row=>row.d))) {
  test(`full paired endpoint: ${domain} respects the decision and both citations`,async()=>{
   const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");
@@ -281,7 +307,9 @@ for (const domain of new Set(corpus.map(row=>row.d))) {
    let result;
    await handler({body:{format:"aha_insight_synthesis_output_v2",source_pair:pair,semantic_context:{entities:[],concepts:[],source_claims:[pair.note,pair.article].map(text=>({text})),relations:[]}}},{status(){},json(x){result=x;}});
    const got=result?.synthesis?.candidates?.length;
-   if(got!==expected) failures.push({id,expected,got,errors:result?.validation_errors});
+   const errors=result?.validation_errors??[];
+   if(got!==expected || (row.reason&&!errors.some(code=>code.endsWith(":"+row.reason))) ||
+      (row.noReason&&errors.some(code=>code.endsWith(":"+row.noReason)))) failures.push({id,expected,got,errors});
    if(expected && got===expected) assert.deepEqual([...result.evidence_sources[0]].sort(),["article","note"],id);
   }
   assert.deepEqual(failures,[]);

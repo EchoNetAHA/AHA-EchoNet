@@ -102,3 +102,14 @@ test("blocked decision answers tell the reader what to verify, not just that the
    assert.doesNotMatch(msg,/paired_|private-model-detail/);
  }
 });
+
+test("withheld gate advice says what to compare",async()=>{
+  const msg=await evaluate("blocked",["candidate:0:paired_delivery_gate_observation_not_supported","private-provider-detail"]);
+  assert.match(msg,/porten.*åpen.*stengt.*samme uke/iu);
+  assert.doesNotMatch(msg,/paired_|private-provider-detail/);
+});
+test("port guidance remains specific with incomplete citations",async()=>{
+  const msg=await evaluate("blocked",["candidate:0:paired_support_missing:article","candidate:0:paired_delivery_gate_observation_not_supported"]);
+  assert.match(msg,/samme uke.*klokkeslett.*utdrag fra hver kilde/iu);
+  assert.doesNotMatch(msg,/porten var (åpen|stengt)\./iu);
+});

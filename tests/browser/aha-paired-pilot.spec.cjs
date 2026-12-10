@@ -159,3 +159,39 @@ test("the pilot explains a reversed wait-time direction without exposing diagnos
   await expect(page.getByRole("status")).not.toContainText("paired_wait_direction_conflicts");
   await expect(page.getByRole("region",{name:"Én mulig innsikt"})).toBeHidden();
 });
+
+const gateNote="Tre av fire leveranser til skolen kom før klokken åtte den første uken.";
+const gateArticle="I den samme uken var skoleporten åpen før klokken åtte.";
+const seatNote="Til Lesekvelden 5. mars 2032 trengs 26 sitteplasser i sal A.";
+const seatArticle="Til Lesekvelden 5. mars 2032 har sal A 28 sitteplasser.";
+const meetNote="Fagleder til Formiddagsøkten 2032-03-05 har bekreftet oppmøte klokken 10:10.";
+const meetArticle="Formiddagsøkten 5. mars 2032 får sal A hvis fagleder møter innen klokken 10:20. Ellers brukes møterom B.";
+const checks=[
+  ["portstatus",gateNote,gateArticle,gateArticle,"Tre av fire leveranser kom før åtte, da skoleporten var stengt.","Sjekk om porten faktisk var åpen eller stengt"],
+  ["sitteplasser",seatNote,seatArticle+" "+seatArticle.replace("28","23"),seatArticle,"Sal A har nok sitteplasser til Lesekvelden 5. mars 2032.","ulike sitteplasstall for samme sal og dato"],
+  ["oppmøtetid",meetNote,meetArticle+" "+meetNote.replace("10:10","10:30"),meetArticle,"Bruk sal A til Formiddagsøkten 5. mars 2032.","ulike oppmøtetider eller frister"]
+];
+for (const [label,note,article,quote,insight,message] of checks) {
+  test("the pilot explains blocked advice: "+label,async({page})=>{
+    const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+    const wrong={...result,insight,abstraction:"Et grunnlag for et praktisk råd.",
+      why_it_matters:"Avklar hva som faktisk gjelder.",uncertainty:"",
+      evidence:[note,quote].map(quote=>({quote,role:"supports"}))};
+    const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+      return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[wrong]}};
+    }}}});
+    await page.route(provider,async route=>{
+      let status=200;
+      await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},async json(json){
+        await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+      }});
+    });
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    await page.getByLabel("Artikkel",{exact:true}).fill(article);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+    await expect(page.getByRole("status")).toContainText(message);
+    await expect(page.getByRole("status")).not.toContainText(/candidate:|paired_/u);
+    await expect(page.getByRole("region",{name:"Én mulig innsikt"})).toBeHidden();
+  });
+}
