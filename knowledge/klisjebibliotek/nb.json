@@ -25696,6 +25696,327 @@
         }
       ],
       "status": "utkast"
+    },
+    {
+      "id": "kl-01009",
+      "expression": "Politisk håndverk",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Evne til å forhandle, forankre og få gjennomført politiske beslutninger.",
+      "critical_analysis": "Håndverksmetaforen kan være presis ros av prosessen, men sier ikke i seg selv noe om kvaliteten på resultatet. Skill fremgangsmåte, mål og virkninger.",
+      "cultural_hypothesis": "Politisk dyktighet kan bli forstått som et praktisk fag.",
+      "alternative": "Beskriv hvordan forslaget ble forankret og hvilke resultater det gir.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – debatt 3. juni 2026",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2025-2026/refs-202526-06-03/?m=9&t-id=122707-FINKRO",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket står i en representants vurdering av arbeidet med generell bevæpning av politiet. Belegger bruk, ikke kvaliteten på prosessen."
+        },
+        {
+          "title": "Stortinget – debatt 12. april 2016",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2015-2016/160412/4",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Referatet inneholder formuleringen dårlig politisk håndverk om gjennomføring og justering av kompetansekrav."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01010",
+      "expression": "Politisk selvmord",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En handling som antas å ødelegge ens politiske framtidsutsikter.",
+      "critical_analysis": "Formuleringen gjør en forventet politisk kostnad til et tilsynelatende endelig utfall. En beslutning kan være upopulær uten å avslutte en karriere; skill valgprognose fra sakens innhold.",
+      "cultural_hypothesis": "Overlevelsesmetaforer kan dominere vurderinger av politiske valg.",
+      "alternative": "Forklar hvilken politisk støtte som kan gå tapt, og hvorfor.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – selvmord",
+          "url": "https://naob.no/ordbok/selvmord",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken oppgir overført betydning og bruker politisk selvmord som eksempel. Ikke opphavsbelegg."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01011",
+      "expression": "Gå i skyttergravene",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Innta fastlåste motstående posisjoner i en konflikt.",
+      "critical_analysis": "Metaforen kan beskrive manglende vilje til å lytte, men tydelig uenighet kan også være nødvendig. Undersøk om partene faktisk avviser argumenter.",
+      "cultural_hypothesis": "Debatt kan fortolkes som kamp heller enn felles undersøkelse.",
+      "alternative": "Beskriv hvilke standpunkter som er låst, og hvor dialogen stopper.",
+      "variants": [
+        "går i skyttergravene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – debatt 19. november 2026",
+          "url": "https://stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2026-2027/refs-202627-11-19/?c=False&m=9",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket brukes i negert form i statsrådens svar om debatt rundt KI-merking. Belegger overført bruk."
+        },
+        {
+          "title": "Universitetet i Oslo – Vi stuper i skyttergravene og hemmer dermed demokratiet",
+          "url": "https://www.uio.no/forskning/forskningsnytt/apollon/artikler/2021/2_demokrati_medier.html",
+          "supports": "historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Beslektet skyttergravsmetafor i omtale av politisk debatt. Ikke ordrett belegg for hovedformen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01012",
+      "expression": "Ta ballen, ikke mannen",
+      "category": "politikk",
+      "assessment": "holdbart",
+      "meaning": "Rett kritikken mot saken eller argumentet, ikke personen.",
+      "critical_analysis": "Et nyttig debattideal, men relevante habilitetsforhold og dokumenterte handlinger kan ha betydning. Skill personangrep fra saklig ansvarliggjøring.",
+      "cultural_hypothesis": "Idrettens regelideal brukes som norm for offentlig debatt.",
+      "alternative": "Vurder argumentet, og ta bare opp personforhold som er relevante for saken.",
+      "variants": [
+        "ta ballen og ikke mannen",
+        "tar ballen og ikke mannen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Den norske tannlegeforenings Tidende – Ta ballen, ikke mannen!",
+          "url": "https://www.tannlegetidende.no/article/2017/01/Ta-ballen-ikke-mannen-/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett overskrift i fagdebatt fra 2017."
+        },
+        {
+          "title": "Kunstavisen – Ta ballen, ikke mannen",
+          "url": "https://kunstavisen.no/meninger/av-mona-gjessing",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Artikkelen forklarer uttrykket som å diskutere sak fremfor person og bruker en bøyd variant."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01013",
+      "expression": "Sitte med hendene i fanget",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Forholde seg passiv når handling kan forventes.",
+      "critical_analysis": "Uttrykket antyder klanderverdig passivitet, men å avvente kan være forsvarlig hvis kunnskapen er utilstrekkelig. Etterspør handlingsalternativ og konsekvenser.",
+      "cultural_hypothesis": "Handlekraft kan fungere som et ideal uavhengig av resultat.",
+      "alternative": "Beskriv hva aktøren kunne ha gjort, og hvorfor det haster.",
+      "variants": [
+        "sitter med hendene i fanget"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – faste uttrykk",
+          "url": "https://ordbokene.no/nob/search?dict=bm&page=15&q=sidde%7Cside&scope=eif",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboktreffet oppgir fast uttrykk med betydningen passivitet og manglende inngrep."
+        },
+        {
+          "title": "Dagsavisen – Skolebyråden i Oslo",
+          "url": "https://www.dagsavisen.no/nyheter/skolebyraden-i-oslo-vi-kan-ikke-sitte-med-hendene-i-fanget-na/7808314",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overskriften bruker uttrykket i negert form om beredskapsplanlegging før skolestart."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01014",
+      "expression": "Politisk jordskjelv",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En hendelse med omfattende politiske konsekvenser.",
+      "critical_analysis": "Metaforen fremhever omveltning, men omfanget må underbygges med konkrete institusjonelle eller velgermessige endringer. En dramatisk overskrift er ikke dokumentasjon.",
+      "cultural_hypothesis": "Naturkatastrofemetaforer kan framheve plutselig forandring.",
+      "alternative": "Angi hvilke maktforhold eller politiske ordninger som faktisk endres.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – Kings Bay-saken",
+          "url": "https://stortinget.no/no/Stortinget-og-demokratiet/Historikk/Historisk-dokumentasjon/Kings-Bay-saken/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Stortingets historiske omtale bruker uttrykket om de politiske konsekvensene av Kings Bay-saken. Nettsidens ordbruk er ikke en attestasjon fra 1962."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01015",
+      "expression": "Politisk mageplask",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En handling eller et utspill som oppfattes som en tydelig politisk fiasko.",
+      "critical_analysis": "Metaforen uttrykker en negativ vurdering, men skiller ikke mellom dårlig strategi, upopulær politikk og faktiske skadevirkninger.",
+      "cultural_hypothesis": "En dramatisk fiaskometafor kan gjøre en vurdering lett å huske.",
+      "alternative": "Angi hva som mislyktes og hvilken målestokk som brukes.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "VG – Sovjet-staten Norge, 25. februar 2003",
+          "url": "https://www.vg.no/nyheter/i/gPWk8k/sovjet-staten-norge",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Kommentaren bruker uttrykket om en svensk ministers uttalelse om Norge. Belegger kommentatorens språkbruk, ikke en objektiv fiaskodom."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01016",
+      "expression": "Politisk kinderegg",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Et politisk tiltak som hevdes å løse flere problemer samtidig.",
+      "critical_analysis": "Flere ønskede virkninger kan være mulige, men de må vurderes separat. Tiltaket kan ha målkonflikter og uønskede konsekvenser.",
+      "cultural_hypothesis": "En lett gjenkjennelig produktmetafor kan gjøre sammensatte løfter attraktive.",
+      "alternative": "Spesifiser hvert mål, virkningsmekanisme og mulige målkonflikter.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Helga Eggebø – Du kan ende opp med å bo i Norge hele livet - uten rett til å stemme",
+          "url": "https://helgaeggebo.no/du-kan-ende-opp-med-a-bo-i-norge-hele-livet-uten-rett-til-a-stemme/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket står som mellomtittel i en kritisk drøfting av samtidige integrerings- og innvandringspolitiske mål."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01017",
+      "expression": "Gavepakke til opposisjonen",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En hendelse eller feil som gir politiske motstandere en fordel.",
+      "critical_analysis": "Uttrykket retter oppmerksomheten mot strategisk gevinst fremfor sakens substans. En fordel i debatten kan være reell uten at opposisjonens kritikk dermed er berettiget.",
+      "cultural_hypothesis": "Politisk journalistikk kan framstille hendelser som fordeler i en konkurranse.",
+      "alternative": "Beskriv hvilken konkret fordel opposisjonen får, og hva saken gjelder.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Aftenposten – Stanghelle: Maktkamp uten sidestykke",
+          "url": "https://www.aftenposten.no/meninger/i/aW1EE/stanghelle-maktkamp-uten-sidestykke",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Kommentaren bruker uttrykket om en sak som skaper problemer for regjeringen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01018",
+      "expression": "Holde kruttet tørt",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Bevare beredskap og handlingsmuligheter fram til de trengs.",
+      "critical_analysis": "Metaforen kan uttrykke fornuftig beredskap, men kan også gjøre en forhandlingssituasjon til en kampfortelling. Konkretiser hva som skal holdes i reserve.",
+      "cultural_hypothesis": "Kampbilder kan framheve forberedelse og utholdenhet.",
+      "alternative": "Behold de nødvendige ressursene og vurder når de skal brukes.",
+      "variants": [
+        "holder kruttet tørt"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – krutt",
+          "url": "https://naob.no/ordbok/krutt_2",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer uttrykket og overført betydning, med blant annet historisk norsk belegg i eldre rettskrivning fra Morgenbladet 1930. Den engelske bakgrunnen er omtalt, men første norske forekomst er ikke fastslått."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01019",
+      "expression": "Komme til dekket bord",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Få nytte av noe som allerede er tilrettelagt av andre.",
+      "critical_analysis": "Uttrykket kan synliggjøre andres arbeid, men antyder ikke nødvendigvis at mottakeren mangler egen innsats. Undersøk hvem som gjorde hva.",
+      "cultural_hypothesis": "Måltidsmetaforen kan synliggjøre arv av ressurser og tidligere innsats.",
+      "alternative": "Beskriv hva som allerede var gjort da den nye aktøren overtok.",
+      "variants": [
+        "kommer til dekket bord"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – bord",
+          "url": "https://naob.no/ordbok/adlydt",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordbokens faste uttrykk komme til dekket bord har overført betydning om å få forhold tilrettelagt."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01020",
+      "expression": "Bygge luftslott",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Legge planer som framstilles som urealistiske eller ugjennomførbare.",
+      "critical_analysis": "Metaforen kan peke på manglende realisme, men kan også avvise nyskaping uten å undersøke gjennomførbarheten. Be om ressurser, forutsetninger og tidsplan.",
+      "cultural_hypothesis": "Byggemetaforen kan framheve behovet for et solid grunnlag.",
+      "alternative": "Vis hvilke forutsetninger som mangler for at planen kan gjennomføres.",
+      "variants": [
+        "bygger luftslott"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – luftslott",
+          "url": "https://naob.no/ordbok/luftslott",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer bygge luftslott som fast uttrykk og viser til politisk bruk i Stortingsforhandlinger 1996–97/nr. 7/3042. Dette er dokumentert belegg, ikke fastslått første bruk."
+        }
+      ],
+      "status": "utkast"
     }
   ]
 }
