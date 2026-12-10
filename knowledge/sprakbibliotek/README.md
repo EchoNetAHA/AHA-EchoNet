@@ -226,3 +226,6 @@ Fem kandidater gjennomgått 2026-12-10: apoteket, efemerer, fjomp(enisse), omfor
 
 ## V62 – 1091 registrerte kildekontrollerte oppføringer
 Tre kandidater gjennomgått 2026-12-10: komme bums på meg, edle herre og utilhyllet beundrer. NAOB, Bokmålsordboka og direkte bruksbelegg hos Norges speiderforbund. Skiller dokumentert konstruksjon, tiltaleform og redaksjonelt forklart ordkombinasjon. Én ny etymologisk opplysning om grunnord. Autovogn fortsatt kandidat. 1091/1170, 639 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data, originalformer og ID-er bevart. Full CI gjenstår.
+
+## V63 – 1100 registrerte kildekontrollerte oppføringer
+Ni kandidater gjennomgått 2026-12-10: bøtteknott, noksagt, brillefin, skrabbelars, skrabbis, blodtåka, fader rullan, skittenromantisk, død og grønne erter. NAOB, Bokmålsordboka, Språkrådet og direkte bruksbelegg i norske redaksjonelle kilder. Skiller ordbokbetydning fra konteksttolkning. Tre nye etymologiske opplysninger, inkludert eksplisitt usikkerhet om brillefin. 1100/1170, 642 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, originalformer og ID-er bevart. Full CI gjenstår.
