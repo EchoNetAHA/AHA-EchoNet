@@ -224,7 +224,15 @@
         const heading=document.createElement("h3");heading.textContent=idea.kind==="possible_tension"?"Mulig språklig spenning":"Mulig tematisk forbindelse";
         const a=document.createElement("p");a.textContent=pair[0].summary;
         const b=document.createElement("p");b.textContent=pair[1].summary;
-        const explanation=document.createElement("p");explanation.textContent=idea.kind==="possible_tension"?"Tekstene har overlappende ord, men forskjellig negasjon eller retning. Det kan være en motsetning, en nyanse eller bare forskjellig kontekst. Hva er faktisk endret?":"Tekstene har en del felles ord, men ulike formuleringer. Kan de utfylle hverandre, eller gjelder de forskjellige situasjoner?";
+        const explanation=document.createElement("p");
+        const reasons={
+          same_anchor_contrast:"De samme sentrale ordene kommer i samme rekkefølge, men negasjon eller retning er forskjellig. Det er et språklig signal, ikke bevis for motsetning. Hva er faktisk endret?",
+          different_conditions:"Utsagnene deler tema, men vilkårene er forskjellige. Gjelder de samme situasjon, eller kan begge være relevante under ulike betingelser?",
+          two_educational_concepts:"To registrerte fagbegreper har språklige treff i begge utsagn, selv om ordene ellers er ulike. Undersøk om dette er en relevant sammenheng, ikke en bekreftet fortolkning.",
+          contrast_with_other_changes:"Flere deler av formuleringen er endret, ikke bare retningen. Hva kan skyldes forskjellig kontekst?",
+          shared_topic_new_aspect:"Tekstene deler sentrale ord, men beskriver ulike sider. Kan de utfylle hverandre?"
+        };
+        explanation.textContent=reasons[idea.reason]||"Undersøk om dette er en relevant forbindelse.";
         const use=document.createElement("button");use.type="button";use.className="aha-tile-btn aha-tile-btn-primary";use.textContent="Undersøk sammenhengen";
         use.addEventListener("click",()=>{
           let current=[];

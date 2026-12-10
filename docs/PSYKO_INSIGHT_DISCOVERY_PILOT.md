@@ -7,3 +7,7 @@ Tersklene er foreløpige heuristikker. Før utrulling: test norske parafraser, f
 ## Kalibrering
 
 24 syntetiske par i tests/fixtures/psyko-insight-discovery-gold-v1.json: to tydelige språklige spenningssignaler, åtte negative kontroller og fjorten diagnostiske eksempler (kontekst, negasjonsskop, komplementære retninger og parafraser). De to første kategoriene har automatiske forventninger; review-kategorien logges uten å late som faglig fasit. Dette er et redaksjonelt testsett, ikke en uavhengig validering av presisjon. Eksisterende synteser tas med i duplikatkontrollen også utenfor de 30 aktive analysepostene; avviste forslag filtreres før rangering. Tall- og datovariasjoner alene gir ikke forslag.
+
+## 4.0.2 — konservativ kvalitetsport
+
+Unicode-tokenisering for norske retningsord; språklig spenningsforslag krever samme sekvens av minst tre innholdsankre, uten endret betingelse. Ulike betingelser presenteres som et spørsmål om kontekst, ikke konflikt. Fyllord, numeriske endringer og ren gjentakelse gir ikke verdi. En liten, eksplisitt fagordliste kan gi et forslag ved to uavhengige felles fagbegreper, selv når ordlikhet er lav. Dette er ikke en generativ eller klinisk modell, og begrepssignalene kan feile. Begrunnelsen vises sammen med forslaget; ingen data lagres. 36 syntetiske par (19 faste forventninger, 17 diagnostiske). Målrettet Node-workflow kjører på alle PR-baser for relevante filer; testsettet er ikke uavhengig evaluert.

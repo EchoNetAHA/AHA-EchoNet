@@ -166,5 +166,89 @@
     "earlier": "Jeg undersøkte hvordan gjenhenting av fagstoff påvirker prestasjonen.",
     "later": "Jeg undersøkte hvordan gjenhenting av fagstoff påvirker prestasjonen.",
     "reason": "Duplikat."
+  },
+  {
+    "id": "Q01",
+    "expected": "possible_connection",
+    "earlier": "Jeg fant at korte pauser øker konsentrasjonen under lesing av fagtekst.",
+    "later": "Jeg fant at korte pauser reduserer konsentrasjonen under lesing av fagtekst når rommet er urolig.",
+    "reason": "different_conditions"
+  },
+  {
+    "id": "Q02",
+    "expected": "possible_connection",
+    "earlier": "Jeg vil ikke trekke en konklusjon om motiv når informasjonen om situasjonen mangler.",
+    "later": "Jeg vil trekke en konklusjon om motiv når informasjonen om situasjonen er tilstrekkelig.",
+    "reason": "different_conditions"
+  },
+  {
+    "id": "Q03",
+    "expected": "none",
+    "earlier": "Jeg tenkte at det var mulig å undersøke en vanskelig situasjon gjennom å skrive et notat.",
+    "later": "Jeg tenkte videre at det var mulig å undersøke en vanskelig situasjon gjennom å skrive et notat.",
+    "reason": "Fyllord alene."
+  },
+  {
+    "id": "Q04",
+    "expected": "possible_connection",
+    "earlier": "Jeg trodde først at en stabil skåre viste at målingen var gyldig.",
+    "later": "Et måleinstrument kan gi samme resultat gjentatte ganger uten å måle det tilsiktede konstruktet.",
+    "reason": "two_educational_concepts"
+  },
+  {
+    "id": "Q05",
+    "expected": "possible_connection",
+    "earlier": "Jeg så tidlig bedring og trodde at samarbeidet måtte være årsaken.",
+    "later": "For å undersøke mekanismen trengs data om hva som faktisk endret seg først.",
+    "reason": "two_educational_concepts"
+  },
+  {
+    "id": "Q06",
+    "expected": "none",
+    "earlier": "Jeg skrev om reliabilitet i en undersøkelse av hvordan ulike oppgaver påvirker resultatene.",
+    "later": "Stabil måling kan være relevant når en ny studie planlegges med andre deltakere.",
+    "reason": "Ett begrep er ikke nok."
+  },
+  {
+    "id": "Q07",
+    "expected": "possible_tension",
+    "earlier": "Jeg opplever at tydelige rammer styrker samarbeidet i lokale arbeidsgrupper.",
+    "later": "Jeg opplever at tydelige rammer svekker samarbeidet i lokale arbeidsgrupper.",
+    "reason": "same_anchor_contrast"
+  },
+  {
+    "id": "Q08",
+    "expected": "none",
+    "earlier": "Jeg tenkte videre på hvordan en praktisk situasjon kan undersøkes i uke 23.",
+    "later": "Jeg tenkte videre på hvordan en praktisk situasjon kan undersøkes i uke 24.",
+    "reason": "Tall alene."
+  },
+  {
+    "id": "Q09",
+    "expected": "review",
+    "earlier": "Jeg forstod at oppmøte ikke alene viser tilhørighet i et fellesskap.",
+    "later": "Mange kontakter kan eksistere samtidig med opplevd ensomhet.",
+    "reason": "Kontroller fagordbro uten identiske termer."
+  },
+  {
+    "id": "Q10",
+    "expected": "review",
+    "earlier": "Jeg tenkte at støtte øker handlingsmulighetene i en gitt situasjon.",
+    "later": "Jeg tenkte at støtte ikke bare øker handlingsmulighetene, men også gir nye spørsmål.",
+    "reason": "Tilleggsnegasjon."
+  },
+  {
+    "id": "Q11",
+    "expected": "review",
+    "earlier": "Jeg tenkte at faktisk tilgang til støtte påvirker opplevde handlingsmuligheter.",
+    "later": "Opplevd tilgang til støtte og konkrete handlingsmuligheter må undersøkes hver for seg.",
+    "reason": "To ressursperspektiver."
+  },
+  {
+    "id": "Q12",
+    "expected": "none",
+    "earlier": "Jeg observerte et tak med mange ornamenter i en utstilling.",
+    "later": "Jeg observerte et vindu med mange ornamenter i en bygning.",
+    "reason": "Overfladisk ordlikhet, få distinkte ankre."
   }
 ]
