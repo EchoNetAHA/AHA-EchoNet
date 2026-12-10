@@ -106,7 +106,8 @@ for (const [id, module] of snapshotById) {
 const nonReadyById = new Map(snapshot.intentional_non_ready.map((module) => [module.id, module]));
 assert.equal(snapshotById.get('meet')?.release_state, 'ready', 'local Meet journal is now active and ready.');
 assert.equal(nonReadyById.get('sync-hub')?.release_state, 'planned', 'sync-hub must be intentional planned.');
-assert.deepEqual([...nonReadyById.keys()].sort(), ['sync-hub'], 'Only Sync Hub remains intentionally non-ready.');
+assert.equal(nonReadyById.get('skrivekunstakademiet')?.release_state, 'shell', 'Academy remains a preview until review.');
+assert.deepEqual([...nonReadyById.keys()].sort(), ['skrivekunstakademiet', 'sync-hub'], 'Only Academy and Sync Hub remain intentionally non-ready.');
 
 const unsafePatterns = [
   /backend\s+(?:is\s+)?active/i,

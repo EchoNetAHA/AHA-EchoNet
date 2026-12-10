@@ -9,7 +9,10 @@ test("System Status renders local-only release readiness on desktop and iPad", a
   await expect(panel.getByText("Klar lokalt", { exact: true })).toBeVisible();
 
   const nonReady = panel.locator(".aha-release-module-row");
-  await expect(nonReady).toHaveCount(1);
+  await expect(nonReady).toHaveCount(2);
+  const academyRow = nonReady.filter({ hasText: "Skrivekunstakademiet" });
+  await expect(academyRow).toHaveCount(1);
+  await expect(academyRow.locator(".aha-release-state")).toHaveText("Shell");
   const syncHubRow = nonReady.filter({ hasText: "Sync Hub" });
   await expect(syncHubRow).toHaveCount(1);
   await expect(syncHubRow.locator(".aha-release-state")).toHaveText("Planned");

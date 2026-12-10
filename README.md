@@ -19,6 +19,7 @@ AHA Meet now provides a functioning local-only private meeting journal at `meet.
 
 Current intentional non-ready modules:
 
+- `skrivekunstakademiet`: local educational preview (shell)
 - `sync-hub`: planned/no-op
 
 

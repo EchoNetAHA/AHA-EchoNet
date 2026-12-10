@@ -1,0 +1,174 @@
+{
+  "version": "1.2",
+  "type": "akademiets egen pedagogiske taksonomi",
+  "entries": [
+    {
+      "id": "M01",
+      "navn": "Metafor",
+      "funksjon": "En konkret handling låner mening til en abstrakt mekanisme.",
+      "skisseide": "Kraftnettet som et rom med begrenset antall stikkontakter; ulike anlegg trenger plass.",
+      "fallgruve": "Ikke antyd at faktisk tildeling er så enkel."
+    },
+    {
+      "id": "M02",
+      "navn": "Metonymi",
+      "funksjon": "En gjenstand representerer en større institusjon eller praksis.",
+      "skisseide": "En bunke boligprospekter representerer salgsapparatet.",
+      "fallgruve": "Gjenstanden må være gjenkjennelig i sammenhengen."
+    },
+    {
+      "id": "M03",
+      "navn": "Bokstaveliggjøring",
+      "funksjon": "Et språklig uttrykk blir fysisk.",
+      "skisseide": "Et hus stiger opp en trapp av budlapper uten å endre form.",
+      "fallgruve": "Ikke vis oppdiktede priser som statistikk."
+    },
+    {
+      "id": "M04",
+      "navn": "Rollebytte",
+      "funksjon": "Et objekt overtar en annen aktørs funksjon.",
+      "skisseide": "En bolig er skuespiller; prospektet er teaterprogram.",
+      "fallgruve": "Vis hvorfor byttet er meningsbærende."
+    },
+    {
+      "id": "M05",
+      "navn": "Personifikasjon",
+      "funksjon": "Et system får kropp, vilje eller stemme.",
+      "skisseide": "Et nett av ledninger forsøker å få plass til stadig flere kontakter.",
+      "fallgruve": "Ikke gi systemet en vilje som forveksles med dokumentert intensjon."
+    },
+    {
+      "id": "M06",
+      "navn": "Allusjon",
+      "funksjon": "En kjent kulturfortelling gir et ekstra betydningslag.",
+      "skisseide": "En kraftkø organiseres som et venteværelse med nummerlapper.",
+      "fallgruve": "Ikke forutsett at alle kjenner en smal referanse."
+    },
+    {
+      "id": "K01",
+      "navn": "Kontrast",
+      "funksjon": "To hensyn får mening ved å stå sammen.",
+      "skisseide": "En blank boligfasade ved siden av en synlig, fiktiv konstruksjonsfeil.",
+      "fallgruve": "Skill symbolsk scene fra dokumentert hendelse."
+    },
+    {
+      "id": "K02",
+      "navn": "Ironi",
+      "funksjon": "Det erklærte og det observerte står i spenning.",
+      "skisseide": "En rolig visning presenteres på en scene med et stadig raskere sceneskifte.",
+      "fallgruve": "Unngå falske autentiske sitater."
+    },
+    {
+      "id": "K03",
+      "navn": "Paradoks",
+      "funksjon": "En tilsynelatende umulighet avdekker en motsetning.",
+      "skisseide": "Et stadig mer markedsført hjem blir stadig vanskeligere å nå.",
+      "fallgruve": "Ikke gjør metaforen til et absolutt økonomisk utsagn."
+    },
+    {
+      "id": "K04",
+      "navn": "Overdrivelse",
+      "funksjon": "Ett trekk forstørres for å tydeliggjøre en mekanisme.",
+      "skisseide": "En liten søknadsskuff vokser til et helt arkiv av ventende prosjekter.",
+      "fallgruve": "Ikke gjør omfanget til en falsk måling."
+    },
+    {
+      "id": "K05",
+      "navn": "Underdrivelse",
+      "funksjon": "Et alvorlig fenomen møtes av et for lite uttrykk.",
+      "skisseide": "En enslig liten varsellampe ved et stort, symbolsk systemproblem.",
+      "fallgruve": "Unngå å bagatellisere faktisk skade."
+    },
+    {
+      "id": "K06",
+      "navn": "Absurd logikk",
+      "funksjon": "En regel følges så konsekvent at dens begrensning blir synlig.",
+      "skisseide": "En boligbyttemaskin krever at huset fysisk passer gjennom en trang konvolutt.",
+      "fallgruve": "Ikke framstill oppdiktede regler som gjeldende rett."
+    },
+    {
+      "id": "R01",
+      "navn": "Negativt rom",
+      "funksjon": "Fravær er en aktiv del av fortellingen.",
+      "skisseide": "Tomme stoler i et møte om dem som ikke kommer til orde.",
+      "fallgruve": "Fraværet må være en metafor hvis deltakerlisten er ukjent."
+    },
+    {
+      "id": "R02",
+      "navn": "Målestokk",
+      "funksjon": "Størrelsesforhold viser relative roller.",
+      "skisseide": "En liten bolig under en stor markedsføringskulisse.",
+      "fallgruve": "Ikke bruk størrelser som faktiske mengdeforhold."
+    },
+    {
+      "id": "R03",
+      "navn": "Perspektivskifte",
+      "funksjon": "Betrakteren ser saken fra en uventet posisjon.",
+      "skisseide": "En budrunde sett fra husets egen vinduskarm.",
+      "fallgruve": "Perspektivet må tilføre en innsikt, ikke bare et nytt kamera."
+    },
+    {
+      "id": "R04",
+      "navn": "Gjennomskjæring",
+      "funksjon": "Det skjulte laget vises samtidig med det synlige.",
+      "skisseide": "Et prospekt brettes opp som en dukkehusvegg.",
+      "fallgruve": "Ikke antyd konkrete skjulte feil ved en virkelig bolig."
+    },
+    {
+      "id": "R05",
+      "navn": "Gjentakelse",
+      "funksjon": "Mønster og rytme synliggjør standardisering eller press.",
+      "skisseide": "Prospekter i en serie der bare omslaget skifter.",
+      "fallgruve": "Ikke framstill alle aktører som identiske uten grunnlag."
+    },
+    {
+      "id": "R06",
+      "navn": "Isolasjon",
+      "funksjon": "Ett avvik blir synlig i et mønster.",
+      "skisseide": "En tom kontakt i et ellers fullt, symbolsk fordelingsrom.",
+      "fallgruve": "Avviket må ikke forveksles med et faktisk kapasitetsmål."
+    },
+    {
+      "id": "T01",
+      "navn": "Før og etter",
+      "funksjon": "Forandring uttrykkes gjennom samme motiv i to tilstander.",
+      "skisseide": "Samme hus før og etter at en markedsføringskulisse trekkes vekk.",
+      "fallgruve": "Ikke konstruer en faktisk historisk utvikling."
+    },
+    {
+      "id": "T02",
+      "navn": "Sekvens",
+      "funksjon": "Flere trinn viser en mekanisme eller et argument.",
+      "skisseide": "Et blankt ark, en maskinskrevet tekst og et ark med menneskelige bearbeidelser.",
+      "fallgruve": "Ikke antyd dokumenterte kognitive effekter."
+    },
+    {
+      "id": "T03",
+      "navn": "Samtidighet",
+      "funksjon": "Ulike perspektiver finnes i samme billedrom.",
+      "skisseide": "Kinoskjermens biljakt og en stille gate utenfor kinoen.",
+      "fallgruve": "Ikke rekonstruer en bestemt ulykke."
+    },
+    {
+      "id": "T04",
+      "navn": "Vendepunkt",
+      "funksjon": "En detalj omtolker alt som kom før.",
+      "skisseide": "En vakker boligkulisse viser seg å være malt på et tynt sceneteppe.",
+      "fallgruve": "Poenget må kunne oppdages uten fasit."
+    },
+    {
+      "id": "O01",
+      "navn": "Replikk som vending",
+      "funksjon": "En kort ytring endrer forståelsen av situasjonen.",
+      "skisseide": "En fiktiv kjøper spør: «Er det huset eller forestillingen jeg kjøper?»",
+      "fallgruve": "Marker oppdiktet dialog som satire."
+    },
+    {
+      "id": "O02",
+      "navn": "Taushet",
+      "funksjon": "Fravær av ord lar komposisjonen bære poenget.",
+      "skisseide": "Et uendret hus heves av en stadig høyere papirtrapp.",
+      "fallgruve": "Test om motivet er forståelig uten overskrift."
+    }
+  ]
+}

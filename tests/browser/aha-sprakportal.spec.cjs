@@ -1,0 +1,53 @@
+const {test,expect}=require("@playwright/test");
+test("AHA: akademiet, bibliotekene og lokale snarveier",async({page})=>{
+ await page.goto("/search.html");
+ const language=page.getByRole("region",{name:"Språk",exact:true});
+ await expect(language.getByRole("link",{name:"Språkbiblioteket",exact:true})).toHaveAttribute("href","sprakbibliotek.html");
+ await expect(language.getByRole("link",{name:"Klisjébiblioteket",exact:true})).toHaveAttribute("href","klisjebibliotek.html");
+ await expect(language.getByRole("link",{name:"Dikotomiatlaset",exact:true})).toHaveAttribute("href","dikotomiatlas.html");
+ await expect(page.locator("#search-refresh")).toBeVisible();
+ await language.getByRole("link",{name:"Skrivekunstakademiet",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+ const library=page.getByRole("region",{name:"Fagbiblioteker",exact:true});
+ await expect(library.getByRole("link",{name:"Åpne Språkbiblioteket"})).toHaveAttribute("href","sprakbibliotek.html");
+ await expect(library.getByRole("link",{name:"Åpne Klisjébiblioteket"})).toHaveAttribute("href","klisjebibliotek.html");
+ await library.getByRole("link",{name:"Åpne Dikotomiatlaset"}).click();
+ await expect(page.locator("#controls")).toBeVisible();
+ const moduleResponse = await page.request.get("/js/ahaDikotomiatlas.mjs");
+ expect(moduleResponse.headers()["content-type"]).toContain("javascript");
+ await expect(page.locator("#results .entry").first()).toBeVisible();
+ await page.locator("#view").selectOption("candidates");
+ await expect(page.locator("#results .entry").first()).toContainText("Uklassifisert forskningskandidat");
+ await page.locator("#query").fill("zzzz_no_such_pair_zzzz");
+ await expect(page.locator("#results")).toContainText("Ingen treff");
+ await page.locator("#query").fill("");
+ await page.locator("#next").click();
+ await expect(page.locator("#pageLabel")).toHaveText(/^2 av /);
+ await page.getByRole("link",{name:"Tilbake til Skrivekunstakademiet"}).click();
+ await page.getByRole("link",{name:"Åpne undervisningsplattformen"}).click();
+ await expect(page.locator("#app h1")).toHaveText("Skrivekunstakademiet");
+ await page.getByRole("link",{name:"Begynn med skrivekunst"}).click();
+ await expect(page.locator("#draft")).toBeVisible();
+ await page.locator("#draft").fill("Lokal prøve");
+ await page.reload();
+ await expect(page.locator("#draft")).toHaveValue("Lokal prøve");
+ await page.getByRole("link",{name:"AHA · Akademiet"}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+});
+test("Dikotomiatlaset: lesefeil håndteres",async({page})=>{
+ await page.route("**/knowledge/dikotomiatlas/original/data/leksikon/sprak/dikotomiatlas/preview.json",r=>r.abort());
+ await page.goto("/dikotomiatlas.html");
+ await expect(page.locator("#status")).toContainText("kunne ikke lastes");
+ await expect(page.locator("#controls")).toBeHidden();
+});
+
+test("Akademiet: kryssnavigasjon uten å endre språkregistrene",async({page})=>{
+ await page.goto("/sprakbibliotek.html");
+ await page.getByRole("link",{name:"Skrivekunstakademiet",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Åpne Klisjébiblioteket",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Klisjébiblioteket",exact:true})).toBeVisible();
+ await expect(page.getByRole("link",{name:"Dikotomiatlaset",exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Skrivekunstakademiet",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+});
