@@ -20,16 +20,16 @@
   // Curated educational vocabulary, not inferred mental traits or a semantic model.
   // Two independent shared concepts are required when lexical overlap is weak.
   const VOCAB=Object.freeze([
-    ["measurement_stability",/\b(?:reliabilitet|målereliabilitet|stabil skåre|stabile skårer|stabil måling|samme resultat gjentatte ganger|gjentatte målinger|målekonsistens)\b/u],
-    ["measurement_validity",/\b(?:validitet|målevaliditet|gyldig|gyldighet|tilsiktede konstruktet|måler det tilsiktede|måle det tilsiktede|måler det den skal)\b/u],
-    ["learning_retention",/\b(?:retensjon|utsatt gjenhenting|senere gjenkalling|huske fagstoff|varig hukommelse|huske etter en uke|langtidshukommelse)\b/u],
-    ["learning_transfer",/\b(?:overføringsverdi|overføring til nye oppgaver|anvende fagstoff|nye problemer|anvendelse i nye situasjoner|bruk av kunnskap i nye oppgaver)\b/u],
-    ["social_contact",/\b(?:nettverksstørrelse|antall kontakter|sosial kontakt|deltakelsestall|oppmøte|deltakelse i gruppen|mange kontakter)\b/u],
-    ["belonging",/\b(?:tilhørighet|fortrolighet|nære relasjoner|relasjonell nærhet|opplevd ensomhet|følelse av fellesskap)\b/u],
-    ["causal_mechanism",/\b(?:mekanisme|mekanismen|årsaksprosess|årsaken|kausal forklaring|virkningsmekanisme|årsaksforklaring)\b/u],
-    ["temporal_order",/\b(?:tidsrekkefølge|endret seg først|tidlig bedring|først endret|før og etter|måle underveis|rekkefølgen på endringene)\b/u],
-    ["actual_resources",/\b(?:faktiske ressurser|praktisk støtte|faktisk tilgang til støtte|tilgjengelige ressurser|konkrete handlingsmuligheter)\b/u],
-    ["resource_appraisal",/\b(?:opplevde handlingsmuligheter|opplevd tilgang til støtte|vurdering av ressurser|vurderingen av krav|oppfattede ressurser)\b/u]
+    ["measurement_stability",/(?<![\p{L}\p{N}])(?:reliabilitet|målereliabilitet|stabil skåre|stabile skårer|stabil måling|samme resultat gjentatte ganger|gjentatte målinger|målekonsistens)(?![\p{L}\p{N}])/u],
+    ["measurement_validity",/(?<![\p{L}\p{N}])(?:validitet|målevaliditet|gyldig|gyldighet|tilsiktede konstruktet|måler det tilsiktede|måle det tilsiktede|måler det den skal)(?![\p{L}\p{N}])/u],
+    ["learning_retention",/(?<![\p{L}\p{N}])(?:retensjon|utsatt gjenhenting|senere gjenkalling|huske fagstoff|varig hukommelse|huske etter en uke|langtidshukommelse)(?![\p{L}\p{N}])/u],
+    ["learning_transfer",/(?<![\p{L}\p{N}])(?:overføringsverdi|overføring til nye oppgaver|anvende fagstoff|nye problemer|anvendelse i nye situasjoner|bruk av kunnskap i nye oppgaver)(?![\p{L}\p{N}])/u],
+    ["social_contact",/(?<![\p{L}\p{N}])(?:nettverksstørrelse|antall kontakter|sosial kontakt|deltakelsestall|oppmøte|deltakelse i gruppen|mange kontakter)(?![\p{L}\p{N}])/u],
+    ["belonging",/(?<![\p{L}\p{N}])(?:tilhørighet|fortrolighet|nære relasjoner|relasjonell nærhet|opplevd ensomhet|følelse av fellesskap)(?![\p{L}\p{N}])/u],
+    ["causal_mechanism",/(?<![\p{L}\p{N}])(?:mekanisme|mekanismen|årsaksprosess|årsaken|kausal forklaring|virkningsmekanisme|årsaksforklaring)(?![\p{L}\p{N}])/u],
+    ["temporal_order",/(?<![\p{L}\p{N}])(?:tidsrekkefølge|endret seg først|tidlig bedring|først endret|før og etter|måle underveis|rekkefølgen på endringene)(?![\p{L}\p{N}])/u],
+    ["actual_resources",/(?<![\p{L}\p{N}])(?:faktiske ressurser|praktisk støtte|faktisk tilgang til støtte|tilgjengelige ressurser|konkrete handlingsmuligheter)(?![\p{L}\p{N}])/u],
+    ["resource_appraisal",/(?<![\p{L}\p{N}])(?:opplevde handlingsmuligheter|opplevd tilgang til støtte|vurdering av ressurser|vurderingen av krav|oppfattede ressurser)(?![\p{L}\p{N}])/u]
   ]);
   function concepts(text){
     const s=normalize(text);
