@@ -146,7 +146,7 @@
     }catch{stop();$("pilot-status").textContent="Kildene kunne ikke leses lokalt.";}
   });
   $("pilot-inspect").addEventListener("click",()=>{
-    clearResult();
+    clearResult();renderReflections();
     try{
       if($("pilot-incoming").value===""||$("pilot-prior").value==="")return;
       const source=choices?.incoming[Number($("pilot-incoming").value)],prior=choices?.prior[Number($("pilot-prior").value)];
@@ -208,8 +208,7 @@
   $("pilot-stop").addEventListener("click",stop);
   global.addEventListener("storage",event=>{
     if(watching){if(event.key===null||relevantStorage.has(event.key)){
-      clearReflections();
-      for(const n of doc.querySelectorAll(".pilot-follow-context"))n.remove();
+      clearReflections();rendered=null;$("pilot-result").replaceChildren();
       runWatchScan();
     }}else stop();
   });

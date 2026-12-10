@@ -118,6 +118,7 @@ test("revise, retain, and continue a question with a second approved source with
  await page.locator("#pilot-inspect").click();
  await expect(page.locator(".pilot-follow-context")).toContainText("Hvilke lydvalg er fortsatt åpne?");
  await expect(page.locator(".pilot-follow-context")).toContainText("ikke belegg");
+ await page.locator("#pilot-reflection-list summary").click();
  await page.locator("#pilot-remove-reflection-1").click();
  await expect(page.locator("#pilot-reflections")).toBeHidden();
  await expect(page.locator(".pilot-follow-context")).toHaveCount(0);
