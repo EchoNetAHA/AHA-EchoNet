@@ -3,45 +3,105 @@
   const doc=global.document,$=id=>doc.getElementById(id);
   const pilot=global.AHADialecticalLocalPilot.create();
   let choices=null;
+  const types=[["unresolved_tension","Uløst motsetning"],["new_condition","Ny betingelse"],["counterexample","Moteksempel"],
+    ["scope_extension","Utvidelse"],["hidden_assumption","Skjult antakelse"],["new_mechanism","Ny mekanisme"]];
   function el(tag,text){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
+  function button(text,id){const n=el("button",text);n.type="button";n.id=id;return n;}
   function clearResult(){pilot.stop();$("pilot-result").replaceChildren();}
   function stop(){clearResult();choices=null;$("pilot-incoming").replaceChildren();$("pilot-prior").replaceChildren();$("pilot-selection").hidden=true;$("pilot-status").textContent="";$("pilot-start").hidden=false;}
   function options(select,rows){
     select.replaceChildren();
+    const placeholder=el("option","Velg …");placeholder.value="";placeholder.disabled=true;placeholder.selected=true;select.append(placeholder);
     rows.forEach((row,i)=>{const o=el("option",row.title);o.value=String(i);select.append(o);});
+  }
+  function updateButton(){
+    $("pilot-inspect").disabled=!choices?.incoming.length||!choices?.prior.length||$("pilot-incoming").value===""||$("pilot-prior").value==="";
+  }
+  function addField(form,key,label,initial="",max=1500){
+    const l=el("label",label),t=el("textarea");t.id="pilot-"+key;l.htmlFor=t.id;
+    t.rows=2;t.required=true;t.maxLength=max;t.value=initial;form.append(l,t);return t;
+  }
+  function showDraft(card,draft){
+    card.replaceChildren(el("p","Ditt lokale refleksjonsutkast"),el("h2",draft.contribution));
+    const fields=[["Tidligere innsikt",draft.prior_statement.claim],["Kildebelegg",draft.source_anchor.quote],
+      ["Hva bevares",draft.preserved],["Hva endres",draft.changed],["Alternativ forklaring",draft.alternative],
+      ["Usikkerhet",draft.uncertainty],["Tenk videre",draft.open_question]];
+    for(const [label,value] of fields){const d=el("details");d.append(el("summary",label),el("p",value));card.append(d);}
+    card.append(el("p","Ditt utkast er kildeforankret, men ikke en verifisert faglig konklusjon. Det er ikke lagret."));
+    const end=button("Ferdig – tøm utkast","pilot-finish");end.addEventListener("click",stop);card.append(end);
+  }
+  function openEditor(card,packet,actions){
+    actions.remove();
+    const heading=el("h3","Bearbeid forbindelsen");
+    const form=el("form");form.id="pilot-review-form";
+    const l=el("label","Type faglig bidrag"),relation=el("select");relation.id="pilot-relation";l.htmlFor=relation.id;
+    for(const [value,label] of types){const o=el("option",label);o.value=value;relation.append(o);}
+    form.append(l,relation);
+    const fields={};
+    for(const [key,label,initial,max] of [
+      ["incoming_quote","Ordrett sitat fra den nye kilden","",4000],
+      ["contribution","Ny eller videreutviklet innsikt",""],
+      ["preserved","Hva holder fortsatt?",""],
+      ["changed","Hva endres eller utfordres?",""],
+      ["alternative","Alternativ forklaring",""],
+      ["open_question","Hva bør undersøkes videre?",""],
+      ["reason","Hvorfor er forbindelsen verdt å undersøke?",""],
+      ["uncertainty","Hva er fortsatt usikkert?",""]]){
+      fields[key]=addField(form,key,label,initial,max);
+    }
+    const footer=el("div");footer.className="pilot-actions";
+    const submit=el("button","Vis utkast");submit.type="submit";submit.id="pilot-submit";
+    const cancel=button("Avbryt","pilot-cancel");cancel.addEventListener("click",()=>{heading.remove();form.remove();card.append(actions);});
+    footer.append(submit,cancel);form.append(footer);
+    const feedback=el("p");feedback.id="pilot-review-status";feedback.setAttribute("role","status");form.append(feedback);
+    card.append(heading,form);fields.incoming_quote.focus();
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const decision={relation:relation.value};
+      for(const [key,input] of Object.entries(fields))decision[key]=input.value;
+      try{const d=pilot.submit(packet,decision);showDraft(card,d);$("pilot-status").textContent="Utkast kontrollert mot gjeldende kilder.";}
+      catch{
+        if(pilot.current().status!=="awaiting_explicit_review"){stop();$("pilot-status").textContent="Kildegrunnlaget er endret eller godkjenningen er trukket tilbake.";return;}
+        feedback.textContent="Utkastet kunne ikke valideres. Kontroller at sitatet finnes ordrett og entydig, og skill mellom bevart innsikt, endring og alternativ forklaring.";
+      }
+    });
+  }
+  function showPacket(packet){
+    const card=el("article");card.append(el("h2",packet.question),el("p","Tidligere innsikt: "+packet.prior.claim));
+    const detail=el("details");detail.append(el("summary","Les den nye kilden"),el("p",packet.incoming.text));card.append(detail);
+    card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
+    const actions=el("div");actions.className="pilot-actions";
+    const discuss=button("Tenk videre","pilot-discuss"),dismiss=button("Avvis","pilot-dismiss");
+    discuss.addEventListener("click",()=>{const report=pilot.current();if(!report.packets.some(p=>JSON.stringify(p)===JSON.stringify(packet))){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}openEditor(card,packet,actions);});
+    dismiss.addEventListener("click",()=>{clearResult();$("pilot-status").textContent="Forbindelsen er avvist i denne økten. Ingen innsikt ble opprettet.";});
+    actions.append(discuss,dismiss);card.append(actions);$("pilot-result").append(card);
   }
   $("pilot-start").addEventListener("click",()=>{
     stop();
     try{
       choices=pilot.list();
       options($("pilot-incoming"),choices.incoming);options($("pilot-prior"),choices.prior);
-      $("pilot-selection").hidden=false;$("pilot-start").hidden=true;
-      $("pilot-inspect").disabled=!choices.incoming.length||!choices.prior.length;
-      $("pilot-status").textContent=$("pilot-inspect").disabled?
-        "Ingen egnede kilder eller tidligere innsikter. Kilden må ha eksplisitt registrert innsiktsberettigelse og være godkjent for kunnskap.":
+      $("pilot-selection").hidden=false;$("pilot-start").hidden=true;updateButton();
+      $("pilot-status").textContent=!choices.incoming.length||!choices.prior.length?
+        "Ingen egnede kilder eller tidligere innsikter. Godkjenn et aktuelt notat og en tidligere innsikt i Training Corpus.":
         "Velg én kilde og én tidligere innsikt.";
     }catch{stop();$("pilot-status").textContent="Kildene kunne ikke leses lokalt.";}
   });
   $("pilot-inspect").addEventListener("click",()=>{
     clearResult();
     try{
+      if($("pilot-incoming").value===""||$("pilot-prior").value==="")return;
       const source=choices?.incoming[Number($("pilot-incoming").value)],prior=choices?.prior[Number($("pilot-prior").value)];
       if(!source||!prior)return;
       const report=pilot.inspect(source.id,{claim_ids:prior.kind==="claim"?[prior.id]:[],corpus_ids:prior.kind==="corpus"?[prior.id]:[]});
       if(report.status!=="awaiting_explicit_review"){
-        $("pilot-status").textContent=report.status==="no_relevant_prior"?"Ingen relevant ny forbindelse funnet.":"Kildegrunnlaget er ikke lenger tilgjengelig.";
-        return;
+        $("pilot-status").textContent=report.status==="no_relevant_prior"?"Ingen relevant ny forbindelse funnet.":"Kildegrunnlaget er ikke lenger tilgjengelig.";return;
       }
       $("pilot-status").textContent="Mulig forbindelse. Ikke en ferdig innsikt.";
-      for(const p of report.packets){
-        const card=el("article");card.append(el("h2",p.question),el("p","Tidligere innsikt: "+p.prior.claim));
-        const detail=el("details");detail.append(el("summary","Les den nye kilden"),el("p",p.incoming.text));card.append(detail);
-        card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
-        $("pilot-result").append(card);
-      }
+      for(const p of report.packets)showPacket(p);
     }catch{clearResult();$("pilot-status").textContent="Forbindelsen kunne ikke undersøkes.";}
   });
-  for(const id of ["pilot-incoming","pilot-prior"])$(id).addEventListener("change",()=>{clearResult();$("pilot-status").textContent="Velg Undersøk forbindelsen.";});
+  for(const id of ["pilot-incoming","pilot-prior"])$(id).addEventListener("change",()=>{clearResult();updateButton();$("pilot-status").textContent="Velg Undersøk forbindelsen.";});
   $("pilot-stop").addEventListener("click",stop);
   global.addEventListener("storage",stop);
   global.addEventListener("pagehide",stop);

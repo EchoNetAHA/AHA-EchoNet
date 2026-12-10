@@ -8,3 +8,8 @@
 #pilot-result article{border-top:1px solid currentColor;padding:1rem 0}
 #pilot-result details{margin:.75rem 0}
 #pilot-result summary{cursor:pointer;min-height:44px}
+
+#pilot-review-form textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:64px;padding:.65rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.5rem}
+#pilot-review-form .pilot-actions{margin-top:1.25rem}
+#pilot-review-status{overflow-wrap:anywhere}
+.dialectical-pilot select{color-scheme:light dark}
