@@ -17,3 +17,14 @@ test("Bibliotek: felles språkflate beholder aktive moduler og viser atlasets st
   await language.getByRole("link", { name: "Klisjébiblioteket", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Klisjébiblioteket", exact: true })).toBeVisible();
 });
+
+test("Skrivekunstakademiet: fagbiblioteker og undervisning samlet under AHA", async ({ page }) => {
+  await page.goto("/search.html");
+  await page.getByRole("link", {name:"Skrivekunstakademiet",exact:true}).click();
+  await expect(page.getByRole("heading", {name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+  const library=page.getByRole("region",{name:"Fagbiblioteker",exact:true});
+  await expect(library.getByRole("link",{name:"Åpne Språkbiblioteket"})).toHaveAttribute("href","sprakbibliotek.html");
+  await expect(library.getByRole("link",{name:"Åpne Klisjébiblioteket"})).toHaveAttribute("href","klisjebibliotek.html");
+  await expect(library.getByRole("heading",{name:"Dikotomiatlaset"})).toBeVisible();
+  await expect(page.getByRole("region",{name:"Undervisning og verksteder"})).toContainText("Fagstoff under overføring");
+});
