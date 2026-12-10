@@ -229,3 +229,37 @@ Tre kandidater gjennomgått 2026-12-10: komme bums på meg, edle herre og utilhy
 
 ## V63 – 1100 registrerte kildekontrollerte oppføringer
 Ni kandidater gjennomgått 2026-12-10: bøtteknott, noksagt, brillefin, skrabbelars, skrabbis, blodtåka, fader rullan, skittenromantisk, død og grønne erter. NAOB, Bokmålsordboka, Språkrådet og direkte bruksbelegg i norske redaksjonelle kilder. Skiller ordbokbetydning fra konteksttolkning. Tre nye etymologiske opplysninger, inkludert eksplisitt usikkerhet om brillefin. 1100/1170, 642 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, originalformer og ID-er bevart. Full CI gjenstår.
+
+## V64 – 1106 registrerte kildekontrollerte oppføringer
+Seks kandidater gjennomgått 2026-12-10: gamle bardun, i all verdens land og rike, nå skal de fattige få wienerbrød, nisseluementalitet, sett at vi sier det sånn, før var jeg i tvil, nå er jeg ikke så sikker lenger. 35 kandidater undersøkt med målrettede nettsøk; 29 beholdt som kandidater. NAOB og direkte bruksbelegg; wienerbrød og det humoristiske tvil-uttrykket har nærformbelegg, ikke fullstendig originalform. Ingen ny etymologi påstått. 1106/1170, 642 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og ID-er bevart. Full CI gjenstår.
+
+### V64 – undersøkte, fortsatt uavklarte kandidater
+- dem om det: forum- og brukstreff, trenger sikrere kilde.
+- sprekkåpent: ingen relevant presis kilde funnet.
+- forvisserlig: treff for forvisse, ikke originalformen.
+- sigrumpa: indirekte gjengivelse av NRK-anmeldelse; primærkilde blokkert.
+- ynglingedager: ingen presis kilde.
+- ølgubbe: lokal ordliste har to ulike betydninger, uklar notatkontekst.
+- vedklemme: produktbetegnelse, ikke sikker notatbetydning.
+- linseprins: bruk i NRK-arkiv uten tilstrekkelig betydningskontekst.
+- få på pungen: ordlistetreff uten betydning.
+- være flaskefôr: museumsbelegg for flaskefôr som gjenstand, ikke uttrykket.
+- dølamoral: ingen presis kilde.
+- autovogn: kryssordtreff, ikke tilstrekkelig faglig eller historisk kilde.
+- skal du synde skal det svi: ingen presis kilde.
+- hasidisk mundur: ingen presis kilde.
+- fusalpjakke: ingen presis kilde.
+- gamle kalosj: litterært treff, men uklar betydning og kontekst.
+- stolpetufs: ingen presis kilde.
+- sukkertøybryster: ingen presis kilde.
+- teglsteinspatio: ingen presis kilde.
+- misantropologi: ingen presis kilde.
+- kromoforbi: ingen presis kilde.
+- ilddrake: originalform ikke bekreftet.
+- klondrian: originalform ikke bekreftet.
+- han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er: ingen presis kilde.
+- nei nå gir jeg meg over til kattemusikken: forum dokumenterer formen, betydning ikke tilstrekkelig avklart.
+- din sprett: Nynorskordboka har sprett om en spirrevipp, ikke hele tiltalen.
+- ruse sine krigsmaskiner: ingen presis kilde.
+- et perlekjede av latter: ingen presis kilde.
+- ha et geip rund kjeften: ordboka dokumenterer geip, men ikke den fulle notatformen.
