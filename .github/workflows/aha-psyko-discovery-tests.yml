@@ -1,0 +1,26 @@
+name: Psyko insight discovery tests
+on:
+  pull_request:
+    paths:
+      - 'js/ahaPsykoInsightDiscovery.js'
+      - 'js/ahaInsightRelationClassifierV2.js'
+      - 'js/ahaPsychologyRoomBridge.js'
+      - 'tests/aha-psyko-insight-discovery.test.cjs'
+      - 'tests/aha-psychology-private-bridge.test.cjs'
+      - 'tests/fixtures/psyko-insight-discovery-gold-v1.json'
+      - '.github/workflows/aha-psyko-discovery-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tests/aha-insight-relation-classifier-v2.test.cjs
+      - run: node tests/aha-psyko-insight-discovery.test.cjs
+      - run: node tests/aha-psychology-private-bridge.test.cjs
+      - run: node tests/aha-psychology-insight-products.test.cjs
