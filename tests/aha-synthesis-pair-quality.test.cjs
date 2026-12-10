@@ -486,3 +486,49 @@ test("two independent facts and a generic overview are not a new conclusion",asy
   assert.equal(useful.response.synthesis.candidates.length,1,JSON.stringify(useful.response.validation_errors));
  }
 });
+
+test("a two-sentence route recommendation binds measured width and limit to different fresh sources",async()=>{
+ const note="Utstillingsskapet til Vårmessen er 92 cm bredt.";
+ const quote="Lagerdøra til Vårmessen tar gjenstander opptil 100 cm brede. Større gjenstander skal via port 2.";
+ const base="Bruk lagerdøra til Vårmessen. Utstillingsskapet på 92 cm er innenfor bredden på 100 cm.";
+ const alternate="Bruk port 2 til Vårmessen. Utstillingsskapet på 108 cm er bredere enn lagerdøras 100 cm.";
+ const wider=note.replace("92","108");
+ const narrower=quote.replace("100","90");
+ const cases=[
+  [note,quote,base,1],
+  [wider,quote,base,0],
+  [note,narrower,base,0],
+  [wider,quote,alternate,1],
+  [note,narrower,alternate.replace("108","92").replace("100","90"),1],
+  [note,quote,base.replace("92 cm","100 cm").replace("på 100 cm.","på 92 cm."),0],
+  [wider,quote,alternate.replace("lagerdøras","hoveddøras"),0],
+  [wider,quote.replace(" Større gjenstander skal via port 2.",""),alternate,0],
+  [quote,wider,base,0],
+  [quote,wider,alternate,1]
+ ];
+ for(const [note,article,insight,wanted] of cases) {
+  const pair={note,article};
+  const c={...observationCandidate(pair,insight),why_it_matters:"Velg inngang før utstillingsskapet flyttes."};
+  const {response}=await run([[c]],undefined,pair);
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({note,article,insight,errors:response.validation_errors}));
+  if(!wanted) assert.ok(response.validation_errors.some(code=>code.includes("paired_width_")));
+ }
+});
+
+test("a verified exact width comparison does not depend on matching the doorway's vocabulary",async()=>{
+ const note="Kassen til Høstmarkedet er 74,5 cm bred.";
+ const article="Sidedøra til Høstmarkedet tar gjenstander opptil 75 cm brede.";
+ const pair={note,article};
+ const insight="Kassen på 74,5 cm er innenfor grensen på 75 cm.";
+ for (const [claim,source,wanted] of [
+  [insight,article,1],
+  [insight,article.replace("75","74"),0],
+  [insight+" Legg frem en oversikt over bemanning.",article,0],
+  [insight,article+" Rettelse: grensen er 70 cm.",0],
+ ]) {
+  const c=observationCandidate({note,article:source},claim);
+  const {response}=await run([[c]],undefined,{note,article:source});
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify(response.validation_errors));
+  if(wanted) assert.deepEqual(response.evidence_sources,[["note","article"]]);
+ }
+});

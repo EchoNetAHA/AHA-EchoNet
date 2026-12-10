@@ -4,7 +4,7 @@
 
 import { explicitIsoCalendarYears, pairedTimingErrors, validatePairedDeadlineAssertions } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
-import { validatePairedWidthAssertions } from "./ahaPairedWidthDecisionV2.js";
+import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
 import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
@@ -595,6 +595,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       if (owners.length===1 && item.role==="supports") exactQuotes[owners[0]].push(item.quote);
     }
     const daypart = pairedDaypartReview(candidate,exactQuotes,sourcePair);
+    const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -603,7 +604,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (daypart.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -640,7 +641,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
-    for (const code of validatePairedWidthAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
+    for (const code of width.errors) composedErrors.add(code);
     for (const code of validatePairedDeadlineAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
@@ -769,6 +770,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_deadline_decision_needs_review")) {
     instructions.push("Kontroller samme arrangement, dato og rolle i begge kilder. Hvis tidspunktet eller fristen er uavklart eller rettet, si hva som må sjekkes før du anbefaler rom.");
+  }
+  if (hasValidationCode(errors, "paired_width_premise_incorrect")) {
+    instructions.push("Sjekk målt bredde i kilden om gjenstanden og grensen i kilden om inngangen. Behold tallene i riktig rolle, og regn ut sammenligningen på nytt.");
   }
   if (hasValidationCode(errors, "paired_width_decision_wrong_route")) {
     instructions.push("Regn ut bredden mot dørens grense på nytt. Lik bredde er innenfor den oppgitte grensen. Bruk en alternativ inngang bare når kilden uttrykkelig angir den.");
