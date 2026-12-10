@@ -26017,6 +26017,355 @@
         }
       ],
       "status": "utkast"
+    },
+    {
+      "id": "kl-01021",
+      "expression": "Politisk kasteball",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En person, gruppe eller sak som blir gjenstand for skiftende politiske beslutninger uten tilstrekkelig kontroll eller forutsigbarhet.",
+      "critical_analysis": "Metaforen kan synliggjøre avmakt, men beviser ikke at skiftende beslutninger er vilkårlige. Undersøk hvem som bestemmer og hvilke konsekvenser endringene har.",
+      "cultural_hypothesis": "Debatten kan uttrykke behov for stabilitet og innflytelse.",
+      "alternative": "Beskriv beslutningsendringene, ansvarlige organer og konsekvensene.",
+      "variants": [
+        "politiske kasteballer"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Norges Bondelag – Vi har vært en politisk kasteball",
+          "url": "https://www.bondelaget.no/fylkeslag/innlandet/nyheter/vi-har-vaert-en-politisk-kasteball",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett overskrift og uttalelse om bondens inntekt og matproduksjon; dokumenterer organisasjonens vurdering."
+        },
+        {
+          "title": "NAOB – kasteball",
+          "url": "https://naob.no/ordbok/kasteball",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført betydning, med blant annet Dagbladet 17.09.1913 om Blekinge mellom Danmark og Sverige. Historisk belegg for grunnmetaforen, ikke den nøyaktige hovedformen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01022",
+      "expression": "Politisk verkebyll",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En politisk sak som skaper vedvarende ubehag, konflikt eller problemer.",
+      "critical_analysis": "Sykdomsbildet forsterker alvoret, men sier ikke hva som er galt eller hvem som rammes. Uenighet er ikke nødvendigvis et sykdomstegn.",
+      "cultural_hypothesis": "Kroppslige bilder kan gjøre abstrakt samfunnskonflikt håndgripelig.",
+      "alternative": "Beskriv hvilke uløste konflikter og konsekvenser som vedvarer.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Civita – Bistandsgodteposen",
+          "url": "https://civita.no/okonomi/bistand-og-utvikling/bistandsgodteposen/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i kommentar om bistandens endrede politiske rolle."
+        },
+        {
+          "title": "NAOB – verkebyll",
+          "url": "https://naob.no/ordbok/verkebyll",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført betydning med eksempel om Vietnamkrigen i Dagbladet 1968. Belegg for grunnmetaforen, ikke tidligste forekomst av hovedformen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01023",
+      "expression": "Politisk brekkstang",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Et virkemiddel som brukes for å oppnå en politisk endring eller posisjon.",
+      "critical_analysis": "Uttrykket beskriver strategisk bruk, men kan antyde skjulte motiver uten belegg. Skill dokumenterte handlinger fra antakelser om hensikt.",
+      "cultural_hypothesis": "Makt kan forstås gjennom mekaniske bilder av press og motstand.",
+      "alternative": "Forklar hvordan tiltaket kan påvirke en konkret politisk beslutning.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "IOGT Norge – Fotball-VM handler ikke om norske skjenkeregler",
+          "url": "https://kommunikasjon.ntb.no/pressemelding/18749086/fotball-vm-handler-ikke-om-norske-skjenkeregler?lang=no&publisherId=17849279",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett mellomtittel i organisasjonens pressemelding om alkoholpolitikk."
+        },
+        {
+          "title": "NAOB – brekkstang",
+          "url": "https://naob.no/ordbok/brekkstang",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført betydning som virkemiddel eller pressmiddel; politisk litteratureksempel hos Atle Næss, Østre linje (1994)."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01024",
+      "expression": "Politisk tvangstrøye",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En politisk ordning eller binding som oppfattes som sterkt begrensende.",
+      "critical_analysis": "Metaforen kan belyse reelle begrensninger, men sterke bindinger kan også beskytte rettigheter eller gi forutsigbarhet. Vurder hvilke muligheter som faktisk begrenses.",
+      "cultural_hypothesis": "Frihetskonflikter kan framstilles gjennom kroppslige bilder av tvang.",
+      "alternative": "Angi hvilke regler eller bindinger som begrenser handlingsrommet.",
+      "variants": [
+        "politiske tvangstrøya"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Dagbladet – Politisk tvangstrøye",
+          "url": "https://www.dagbladet.no/kultur/politisk-tvangstroye/66016185",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett overskrift i en tekst om politiske ideologier og frihet."
+        },
+        {
+          "title": "NAOB – tvangstrøye",
+          "url": "https://naob.no/ordbok/tvangstr%C3%B8ye",
+          "supports": "meaning, historical_context",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført betydning om frihetsbegrensende ordninger; eksempel fra Sigurd Hoel 1927 om lover."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01025",
+      "expression": "Politisk alibi",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En ordning eller handling som beskyldes for å gi politisk legitimitet uten reell innflytelse eller virkning.",
+      "critical_analysis": "En slik kritikk krever dokumentasjon av forskjellen mellom formell og faktisk myndighet. Det er ikke tilstrekkelig at en ordning har begrenset virkning.",
+      "cultural_hypothesis": "Rettslige bilder kan gi politisk kritikk et preg av skyld eller ansvar.",
+      "alternative": "Undersøk hvilken myndighet eller innflytelse ordningen faktisk gir.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – skriftlig spørsmål nr. 16269",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=16269",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett formulering i representantens spørsmål om lokal styring og politiets anskaffelser. Dokumenterer kritikkens språk, ikke at kritikken er riktig."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01026",
+      "expression": "Politisk røykteppe",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Kommunikasjon som påstås å skjule eller avlede oppmerksomheten fra en politisk sak.",
+      "critical_analysis": "En annen problemstilling kan være legitim selv om den flytter oppmerksomheten. Påstander om bevisst tilsløring krever selvstendig belegg.",
+      "cultural_hypothesis": "Synlighetsmetaforer kan uttrykke forventninger om åpenhet.",
+      "alternative": "Pek på det konkrete spørsmålet som ikke blir besvart.",
+      "variants": [
+        "politisk røkteppe"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – røykteppe",
+          "url": "https://naob.no/ordbok/R%C3%B8ykteppe",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken gir et eksempel på eldre skrivemåte politisk røkteppe i omtale av regjeringers trontaler."
+        },
+        {
+          "title": "Document – Vi har det tross alt bedre enn i Tsjad",
+          "url": "https://www.document.no/2026/05/15/vi-har-det-tross-alt-bedre-enn-i-tsjad",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i meningsstoff fra 15.05.2026 om økonomisk sammenligning. Kilden brukes kun som språkbelegg."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01027",
+      "expression": "Politisk slagside",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En oppfattet skjevhet til fordel for et politisk syn eller interesse.",
+      "critical_analysis": "Uttrykket kan være en relevant kritikk, men uenighet med et resultat er ikke nok til å påvise systematisk skjevhet. Vurder metode, utvalg og alternative forklaringer.",
+      "cultural_hypothesis": "Forestillinger om balanse kan forme forventninger til institusjoner.",
+      "alternative": "Angi hvilken systematisk skjevhet som hevdes, og hvordan den kan undersøkes.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – skriftlig spørsmål nr. 36670",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=36670",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i svar om allmennkringkasting og bred, balansert dekning."
+        },
+        {
+          "title": "Stortinget – referat 21.05.2024, sak 10",
+          "url": "https://www.stortinget.no/no/saker-og-publikasjoner/publikasjoner/referater/stortinget/2023-2024/refs-202324-05-21/?c=False&m=10",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett formulering i debatt om utnevnelse av høyesterettsdommere. Belegger bruk, ikke at en konkret institusjon er skjev."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01028",
+      "expression": "Politisk snuoperasjon",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "En endring av et tidligere politisk standpunkt eller en politisk kurs.",
+      "critical_analysis": "Uttrykket kan være dekkende dersom kursendringen er reell, men endret politikk kan skyldes ny kunnskap eller kompromiss. Sammenlign tidligere og nye vedtak.",
+      "cultural_hypothesis": "Retningsmetaforer kan gjøre politisk endring til en fortelling om konsistens.",
+      "alternative": "Beskriv den tidligere og den nye posisjonen, samt begrunnelsen.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Politiforum – Politisk snuoperasjon - droppet forbud mot kinesiske droner",
+          "url": "https://www.politiforum.no/politisk-snuoperasjon-droppet-forbud-mot-kinesiske-droner/276421",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett overskrift om politisk behandling av droneanskaffelser."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01029",
+      "expression": "Politisk prestisjeprosjekt",
+      "category": "politikk",
+      "assessment": "kontekstavhengig",
+      "meaning": "Et prosjekt som tillegges særlig politisk betydning eller omdømmeverdi.",
+      "critical_analysis": "Betegnelsen kan vise til legitim prioritering eller antyde at omdømme går foran nytte. Det siste må dokumenteres, ikke sluttes fra ordvalget alene.",
+      "cultural_hypothesis": "Synlige prosjekter kan få symbolverdi i politisk kommunikasjon.",
+      "alternative": "Forklar prosjektets mål, politiske prioritering og forventede virkninger.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "KS – Må bli et prestisjeprosjekt",
+          "url": "https://www.ks.no/kronologisk-arkiv/2019/01/16/ma-bli-et-prestisjeprosjekt/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i omtale av statsråders ønske om å prioritere barnevernet. Eksemplet viser også positiv bruk."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01030",
+      "expression": "Holde kortene tett til brystet",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Unnlate å avsløre egne planer, vurderinger eller forhandlingsposisjoner.",
+      "critical_analysis": "Tilbakeholdenhet kan være legitim i forhandlinger, men kan også svekke innsyn. Vurder tidspunkt, lovkrav og hvilke opplysninger som er relevante.",
+      "cultural_hypothesis": "Kortspillmetaforen kan framheve konkurranse og strategisk informasjon.",
+      "alternative": "Beskriv hvilke opplysninger som ikke offentliggjøres og hvorfor.",
+      "variants": [
+        "holder kortene tett til brystet",
+        "holde kortene tett inntil brystet",
+        "holder kortene tett inntil brystet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – kort",
+          "url": "https://naob.no/ordbok/rasismekort",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med overført betydning; Aftenposten 08.06.1988 om stortingsrepresentanter og flyplasslokalisering. Ordboken gir også varianten med inntil."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01031",
+      "expression": "Skyve problemet foran seg",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Utsette å håndtere et problem slik at det består eller overlates til andre.",
+      "critical_analysis": "Utsettelse kan være forsvarlig når ny informasjon eller ressurser er nødvendige. Undersøk om det finnes en konkret plan og hva ventingen koster.",
+      "cultural_hypothesis": "Handlingsidealer kan gjøre utsettelse til et tegn på manglende ansvar.",
+      "alternative": "Oppgi hvilken beslutning som utsettes, fristen og konsekvensene.",
+      "variants": [
+        "skyve problemene foran seg",
+        "skyver problemet foran seg"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – referat 28.04.2021, sak 2",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2020-2021/refs-202021-04-28?m=2",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett formulering i kritikk av manglende nye klimatiltak."
+        },
+        {
+          "title": "Stortinget – skriftlig spørsmål nr. 115963",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=115963",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i kritikk av håndteringen av flykapasitet i Lofoten."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01032",
+      "expression": "Skyte fra hoften",
+      "category": "politikk",
+      "assessment": "metaforisk",
+      "meaning": "Handle eller uttale seg raskt uten tilstrekkelig overveielse.",
+      "critical_analysis": "Rask respons er ikke nødvendigvis ubegrunnet. Undersøk hvilke opplysninger som var tilgjengelige, og om vurderingen kan etterprøves.",
+      "cultural_hypothesis": "Kampmetaforen kan framstille spontanitet som risikofylt.",
+      "alternative": "Angi hva som ble uttalt eller besluttet uten tilstrekkelig grunnlag.",
+      "variants": [
+        "skyte fra hofta",
+        "skyter fra hoften",
+        "skyter fra hofta"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – hofte",
+          "url": "https://naob.no/ordbok/hoften",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk i overført betydning, med eksempler fra Aftenposten 24.04.1984 og 05.12.1987."
+        }
+      ],
+      "status": "utkast"
     }
   ]
 }
