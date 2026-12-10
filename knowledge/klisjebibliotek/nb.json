@@ -28213,6 +28213,518 @@
         }
       ],
       "status": "utkast"
+    },
+    {
+      "id": "kl-01104",
+      "expression": "Sette alle kluter til",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gjøre en omfattende innsats for å løse en oppgave.",
+      "critical_analysis": "Maksimal innsats kan være nyttig i en avgrenset periode, men må vurderes mot kapasitet og kostnad.",
+      "cultural_hypothesis": "Sjøfartsbilder kan idealisere full innsats.",
+      "alternative": "Angi hvilke ressurser som settes inn og hva de skal oppnå.",
+      "variants": [
+        "setter alle kluter til"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – klut",
+          "url": "https://naob.no/ordbok/kluten",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk forklart med seilmetafor; eksempler hos Sandemose 1950, Pål Gerhard Olsen 1997 og Lars Saabye Christensen 2012."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01105",
+      "expression": "Sette inn støtet",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Konsentrere innsatsen om en avgjørende fase.",
+      "critical_analysis": "En konsentrert innsats bør begrunnes med hva som faktisk kan avgjøres. Intensitet alene sikrer ikke resultat.",
+      "cultural_hypothesis": "Konkurransebilder kan framheve avgjørende øyeblikk.",
+      "alternative": "Beskriv hvilken innsats som prioriteres og hvorfor nå.",
+      "variants": [
+        "setter inn støtet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – støt",
+          "url": "https://naob.no/ordbok/st%C3%B8t",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med forklaring og bruksbelegg om konsentrert innsats i konkurranse."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01106",
+      "expression": "Være i sitt ess",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være særlig opplagt eller fungere godt i en situasjon.",
+      "critical_analysis": "En god prestasjon i én situasjon betyr ikke at personen mestrer alle oppgaver. Vurder konkrete ferdigheter og vilkår.",
+      "cultural_hypothesis": "Arbeidsidealer kan knytte trivsel til mestring.",
+      "alternative": "Beskriv hvilken oppgave personen mestrer og under hvilke forhold.",
+      "variants": [
+        "er i sitt ess",
+        "var i sitt ess"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – søk på ess",
+          "url": "https://ordbokene.no/nno/search?dict=bm%2Cnn&q=esse&scope=eif",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboktreffet gir eksempel om en pianist som var i sitt ess."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01107",
+      "expression": "Stå på pinne for",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være svært tjenestevillig overfor noen, gjerne med preg av underordning.",
+      "critical_analysis": "God service bør ikke likestilles med grenseløs tilgjengelighet. Undersøk rollekrav og handlingsrom.",
+      "cultural_hypothesis": "Tjenesteyting kan tolkes som en hierarkisk relasjon.",
+      "alternative": "Angi hvilke krav om tilgjengelighet eller service som stilles.",
+      "variants": [
+        "står på pinne for"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – pinne",
+          "url": "https://ordbokene.no/nob/bm/44982",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert i ordartikkelen; brukes om å være til disposisjon for noen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01108",
+      "expression": "Ha sitt på det tørre",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være sikret eller kunne stå inne for det man har gjort.",
+      "critical_analysis": "Å være formelt sikret innebærer ikke nødvendigvis at en handling er klok eller etisk forsvarlig. Skill dokumentasjon fra vurdering.",
+      "cultural_hypothesis": "Sikkerhetsbilder kan uttrykke behov for å kunne forsvare egne valg.",
+      "alternative": "Angi hvilke krav, belegg eller forpliktelser som er ivaretatt.",
+      "variants": [
+        "ha sine saker på det tørre",
+        "har sitt på det tørre"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – tørr",
+          "url": "https://naob.no/ordbok/t%C3%B8rr",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken oppgir begge former og forklarer sikring og ansvar; eldre attestasjon hos Ibsen 1874."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01109",
+      "expression": "Holde hodet over vannet",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Klare å fortsette tross press eller begrensede ressurser.",
+      "critical_analysis": "Å overleve på kort sikt er ikke det samme som bærekraftig drift. Konkretiser ressursbehovet.",
+      "cultural_hypothesis": "Svømmebilder kan fremstille drift som overlevelse.",
+      "alternative": "Angi hvor mye kapasitet eller finansiering som kreves for å fortsette.",
+      "variants": [
+        "holder hodet over vannet",
+        "ha hodet over vannet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – ha/holde hodet over vannet",
+          "url": "https://ordbokene.no/bm/102792",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Begge verbformene registrert; ordboksøk viser eksempel om en bedrifts avhengighet av driftstilskudd."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01110",
+      "expression": "Gjøre en god figur",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Opptre på en måte som oppfattes som vellykket.",
+      "critical_analysis": "Inntrykket en opptreden gir er ikke nødvendigvis et mål på oppgavens kvalitet.",
+      "cultural_hypothesis": "Synlig prestasjon kan tillegges omdømmeverdi.",
+      "alternative": "Beskriv hvilken prestasjon som vurderes og etter hvilke kriterier.",
+      "variants": [
+        "gjør en god figur"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – figur",
+          "url": "https://naob.no/ordbok/figur",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket står som eksempel under betydningen som gjelder opptreden."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01111",
+      "expression": "Spille på mange strenger",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bruke flere ferdigheter, ressurser eller virkemidler.",
+      "critical_analysis": "Allsidighet kan være nyttig, men for mange oppgaver kan svekke konsentrasjon og kvalitet.",
+      "cultural_hypothesis": "Musikkbilder kan framheve et bredt handlingsrepertoar.",
+      "alternative": "Angi hvilke ferdigheter eller virkemidler som trengs.",
+      "variants": [
+        "spille på flere strenger",
+        "spiller på mange strenger",
+        "ha flere strenger å spille på",
+        "ha mange strenger å spille på"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – streng",
+          "url": "https://ordbokene.no/nno/bm/57621",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken registrerer uttrykket om å bruke mange ulike virkemidler eller ferdigheter."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01112",
+      "expression": "Sette sitt preg på",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Påvirke utformingen eller utviklingen av noe på en merkbar måte.",
+      "critical_analysis": "Synlig påvirkning sier ikke om resultatet er bedre eller verre. Skille personlig bidrag fra felles innsats.",
+      "cultural_hypothesis": "Arbeidskultur kan verdsette et individuelt avtrykk.",
+      "alternative": "Beskriv hvilke konkrete endringer personen har bidratt til.",
+      "variants": [
+        "setter sitt preg på"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – preg",
+          "url": "https://naob.no/ordbok/preg",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboksartikkelen gir eksempel på å sette sitt preg på noe, blant annet i omtale av sjøfolk i Antwerpen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01113",
+      "expression": "Ta over stafettpinnen",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Overta ansvaret for et arbeid, en rolle eller en pågående oppgave.",
+      "critical_analysis": "En overføring av ansvar krever mer enn en symbolsk overgang. Avklar mandat, kunnskap og ressurser.",
+      "cultural_hypothesis": "Stafettbilder kan framheve kontinuitet mellom ledere.",
+      "alternative": "Angi hvilket ansvar som overføres og hva som skal videreføres.",
+      "variants": [
+        "tar over stafettpinnen",
+        "tok over stafettpinnen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – stafettpinne",
+          "url": "https://naob.no/ordbok/stafettpinne",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Overført betydning registrert; Øyvind Holen 2005 bruker bøyd form om overtakelse av en posisjon."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01114",
+      "expression": "Gå etter i sømmene",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Undersøke eller kontrollere noe nøye.",
+      "critical_analysis": "Grundig kontroll er nyttig, men må ha tydelige kriterier og ikke forveksles med mistanke om feil.",
+      "cultural_hypothesis": "Sømmetaforer kan uttrykke kvalitetskontroll.",
+      "alternative": "Angi hva som kontrolleres, hvordan og etter hvilke kriterier.",
+      "variants": [
+        "gå noe etter i sømmene",
+        "se etter i sømmene"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå etter i sømmene",
+          "url": "https://ordbokene.no/bm/105677",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk registrert som egen artikkelside."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01115",
+      "expression": "Sette tæring etter næring",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Tilpasse utgifter og forbruk til inntekter eller tilgjengelige midler.",
+      "critical_analysis": "Regelen kan være fornuftig for løpende drift, men investeringer, lån og konjunkturer kan gjøre en enkel samtidssammenligning misvisende.",
+      "cultural_hypothesis": "Økonomiske ordtak kan idealisere nøysomhet.",
+      "alternative": "Beskriv inntekter, kostnader, tidshorisont og finansieringsbehov.",
+      "variants": [],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – tæring",
+          "url": "https://naob.no/ordbok/t%C3%A6ring",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboken gir ordrett uttrykk i eksempler om tilpasning av forbruk under økonomiske vanskeligheter."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01116",
+      "expression": "Gå av skaftet",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Miste beherskelsen eller reagere svært sterkt.",
+      "critical_analysis": "En kraftig reaksjon kan være forståelig. Skill følelser fra handlinger og vurder hva som faktisk skjedde.",
+      "cultural_hypothesis": "Kroppslige redskapsbilder kan framheve kontrolltap.",
+      "alternative": "Beskriv reaksjonen og hvilke konsekvenser den fikk.",
+      "variants": [
+        "går av skaftet",
+        "gikk av skaftet"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå av skaftet",
+          "url": "https://ordbokene.no/bm/104942",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk oppført på egen artikkelside."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01117",
+      "expression": "Få øynene opp for",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bli oppmerksom på et forhold eller en mulighet man tidligere overså.",
+      "critical_analysis": "Ny oppmerksomhet gir ikke i seg selv en riktig vurdering. Undersøk hva den nye innsikten bygger på.",
+      "cultural_hypothesis": "Synsmetaforer kan framstille læring som økt synlighet.",
+      "alternative": "Beskriv hva som er blitt kjent, og hvilken dokumentasjon som finnes.",
+      "variants": [
+        "får øynene opp for",
+        "fikk øynene opp for"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – øye",
+          "url": "https://naob.no/ordbok/hobab",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Fast uttrykk med litterært eksempel hos Arild Linneberg 1997 om oppmerksomhet på morsrollen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01118",
+      "expression": "Sette en stopper for",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Hindre eller avslutte en aktivitet eller utvikling.",
+      "critical_analysis": "Et stopp kan være nødvendig, men det bør avklares hvem som har myndighet og hvilke konsekvenser beslutningen får.",
+      "cultural_hypothesis": "Handlingsspråk kan uttrykke tydelig grensesetting.",
+      "alternative": "Angi hvilket tiltak som stopper aktiviteten og hvorfor.",
+      "variants": [
+        "setter en stopper for"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – sette en stopper for",
+          "url": "https://ordbokene.no/bm/sette%20en%20stopper%20for",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Egen uttrykksoppføring med forklaring om å hindre eller stanse."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01119",
+      "expression": "Ha beina på jorda",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Være realistisk og jordnær.",
+      "critical_analysis": "Realisme bør knyttes til etterprøvbare forutsetninger, ikke bare til etablerte forventninger. Nyskaping kan også være realistisk.",
+      "cultural_hypothesis": "Jordmetaforer kan framheve praktisk orientering.",
+      "alternative": "Angi hvilke antakelser som er realistiske og hvorfor.",
+      "variants": [
+        "ha bena på jorda",
+        "har beina på jorda"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka og Nynorskordboka – ha beina på jorda",
+          "url": "https://ordbokene.no/bm,nn/ha%20beina%20p%C3%A5%20jorda",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Begge ordbøker registrerer uttrykket om en realistisk og jordnær innstilling."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01120",
+      "expression": "Gå opp i limingen",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Bryte sammen eller miste sammenheng.",
+      "critical_analysis": "En prosess kan ha avgrensede problemer uten å være i ferd med å bryte helt sammen. Kartlegg hva som faktisk svikter.",
+      "cultural_hypothesis": "Konstruksjonsbilder kan framheve betydningen av sammenheng.",
+      "alternative": "Beskriv hvilke deler av samarbeidet eller driften som svikter.",
+      "variants": [
+        "gå opp i liminga",
+        "går opp i limingen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – gå opp i limingen",
+          "url": "https://ordbokene.no/bm/g%C3%A5%20opp%20i%20limingen%7Cg%C3%A5%20opp%20i%20liminga",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Oppføringen skiller gjennom eksempler møbler som løsner fra et samarbeid som bryter sammen."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01121",
+      "expression": "På høy tid",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Noe bør skje straks eller har vært utsatt for lenge.",
+      "critical_analysis": "En påstand om at en handling haster bør underbygges av frister, risiko eller tidligere forsinkelser.",
+      "cultural_hypothesis": "Tidsuttrykk kan legitimere prioritering og handlekraft.",
+      "alternative": "Oppgi fristen og konsekvensene av ytterligere utsettelse.",
+      "variants": [
+        "på høg tid",
+        "det er på høy tid"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Bokmålsordboka – på høy tid",
+          "url": "https://ordbokene.no/bm/102991",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Uttrykket registreres med eksempler om at det haster å gå hjem eller tenke nytt."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01122",
+      "expression": "Ta en sjau",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Gjøre en krevende, avgrenset arbeidsinnsats.",
+      "critical_analysis": "En ekstra innsats kan løse et problem, men må ikke erstatte varig bemanning eller systematisk vedlikehold.",
+      "cultural_hypothesis": "Praktisk arbeidsinnsats kan framstilles som et fellesskapsideal.",
+      "alternative": "Beskriv arbeidsoppgaven, nødvendig innsats og hvem som skal gjøre den.",
+      "variants": [
+        "tar en sjau"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "NAOB – sjau",
+          "url": "https://naob.no/ordbok/sjau_1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordboksartikkelen gir verbforbindelsen ta en sjau som eksempel."
+        }
+      ],
+      "status": "utkast"
+    },
+    {
+      "id": "kl-01123",
+      "expression": "Ha fingeren på pulsen",
+      "category": "arbeidsliv",
+      "assessment": "kontekstavhengig",
+      "meaning": "Følge utviklingen tett og være oppdatert på hva som skjer.",
+      "critical_analysis": "Å hevde å være oppdatert er ikke det samme som systematisk innhenting av kunnskap. Vurder hvilke grupper og kilder som følges.",
+      "cultural_hypothesis": "Kroppsmetaforer kan framheve nærhet til endringer.",
+      "alternative": "Angi hvilke data, tilbakemeldinger eller miljøer som følges.",
+      "variants": [
+        "har fingeren på pulsen",
+        "med fingeren på pulsen"
+      ],
+      "origin": null,
+      "sources": [
+        {
+          "title": "Stortinget – referat 8. februar 2017, sak 1",
+          "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2016-2017/refs-201617-02-08/?m=1",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett bruk i omtale av fagskolenes kontakt med lokalt arbeidsliv. Belegger bruk, ikke at skolene faktisk lykkes."
+        }
+      ],
+      "status": "utkast"
     }
   ]
 }
