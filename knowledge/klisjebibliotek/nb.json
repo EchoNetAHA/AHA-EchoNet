@@ -4002,7 +4002,16 @@
       "alternative": "Velg selvstendighet eller samarbeid etter behov.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NRK – Grepa jente med VM-tittel (programomtale av dokumentar fra 2005)",
+          "url": "https://arkiv.nrk.no/programoversikt/avansert/indexe200.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk som innledning i en lengre kontrastformulering under mellomtittelen Sterkere sammen. Programomtalen fremhever at fellesskap gir enda større styrke; dokumenterer bruk, ikke at det alltid er best å stå alene. Selve filmen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7114,7 +7123,16 @@
       "alternative": "Beskriv hva som endret utfallet, dersom årsaken er kjent.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – skjebne, betydning 5",
+          "url": "https://ordbokene.no/bm/52959",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett ordbokseksempel under betydningen av skjebnen som en tenkt høyere makt med avgjørende innvirkning på et menneskeliv. Dokumenterer ordlyd og betydning, ikke at en slik makt eksisterer eller uttrykkets historiske opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10352,7 +10370,16 @@
       "alternative": "Beskriv egenskapen, variasjonen og hva forskningen faktisk viser.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Nordahl Grieg – Den menneskelige natur (nettgjengivelse hos Bjornstjerne.no)",
+          "url": "https://bjornstjerne.no/dikt/den-menneskelige-natur/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Nær variant med «den menneskelige natur» i stedet for genitivformen, i første og 41. strofe. Diktet bruker formuleringen om både krig og fred og problematiserer dermed motstridende påstander om menneskets natur. Nettgjengivelse kontrollert; originalutgave og førsteforekomst ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11441,7 +11468,16 @@
       "alternative": "Legg fram positivt grunnlag for påstanden.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Geir Ramnefjell – VG må gå stillere i gangene (Dagbladet, 28.03.2019)",
+          "url": "https://www.dagbladet.no/kultur/vg-ma-ga-stillere-i-gangene/70920776",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett formulering i en utvidet betingelsessetning i kommentaren om VGs journalistiske gjennomgang. Dokumenterer bruk i omtale av en omstridt sak, ikke at påstanden i saken er sann eller at manglende motbevis utgjør bevis."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17336,7 +17372,24 @@
         "gi alle en fair sjanse"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kaffelatter – Gi alle en fair sjanse (13.02.2009)",
+          "url": "https://kaffelatter.blogspot.com/2009/02/gi-alle-en-fair-sjanse.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett imperativvariant i overskrift og utvidede varianter i brødteksten om å unngå fordommer. Personlig blogginnlegg merket Anonym. Dokumenterer bruk, ikke uavhengig bekreftelse av fortellingen."
+        },
+        {
+          "title": "Sophie Elise – bloggarkiv august 2016",
+          "url": "https://sophieelise.blogg.no/2016/08",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett imperativvariant i avslutningen av et innlegg som argumenterer mot kjønnsbaserte generaliseringer. Dokumenterer bruk i personlig blogg, ikke gyldigheten av alle påstandene i innlegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -19122,7 +19175,16 @@
         "sitte på toppen av pyramiden"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Leif Welhaven – Lise Klaveness er «Årets navn»: Motets røst. Pampenes pine. (VG, 22.12.2022)",
+          "url": "https://www.vg.no/sport/i/y6g7OE/lise-klaveness-er-aarets-navn-motets-roest-pampenes-pine",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk i åpent synlig første setning av kommentar om ledelse i norsk fotball. Dokumenterer hierarkisk metaforbruk. Resten av artikkelen krever innlogging og er ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21192,7 +21254,16 @@
         "være grasrotas stemme"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Fellesforbundet avd. 002 Fredrikstad – Vi støtter Jørn Eggum – Fellesforbundets klare stemme (23.01.2025)",
+          "url": "https://fellesforbundetavd2.no/vi-stotter-jorn-eggum-fellesforbundets-klare-stemme/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Nær variant i mellomtittelen Grasrotas stemme i Arbeiderpartiet, i et støtteinnlegg om fagbevegelse og energipolitikk. Dokumenterer representasjonsmetaforen, ikke at politikeren faktisk representerer alle på grasrota eller riktigheten av politiske påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
