@@ -4002,7 +4002,16 @@
       "alternative": "Velg selvstendighet eller samarbeid etter behov.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "NRK – Grepa jente med VM-tittel (programomtale av dokumentar fra 2005)",
+          "url": "https://arkiv.nrk.no/programoversikt/avansert/indexe200.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett uttrykk som innledning i en lengre kontrastformulering under mellomtittelen Sterkere sammen. Programomtalen fremhever at fellesskap gir enda større styrke; dokumenterer bruk, ikke at det alltid er best å stå alene. Selve filmen ikke kontrollert."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -7114,7 +7123,16 @@
       "alternative": "Beskriv hva som endret utfallet, dersom årsaken er kjent.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Bokmålsordboka – skjebne, betydning 5",
+          "url": "https://ordbokene.no/bm/52959",
+          "supports": "meaning, usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett ordbokseksempel under betydningen av skjebnen som en tenkt høyere makt med avgjørende innvirkning på et menneskeliv. Dokumenterer ordlyd og betydning, ikke at en slik makt eksisterer eller uttrykkets historiske opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -17354,7 +17372,24 @@
         "gi alle en fair sjanse"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Kaffelatter – Gi alle en fair sjanse (13.02.2009)",
+          "url": "https://kaffelatter.blogspot.com/2009/02/gi-alle-en-fair-sjanse.html",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett imperativvariant i overskrift og utvidede varianter i brødteksten om å unngå fordommer. Personlig blogginnlegg merket Anonym. Dokumenterer bruk, ikke uavhengig bekreftelse av fortellingen."
+        },
+        {
+          "title": "Sophie Elise – bloggarkiv august 2016",
+          "url": "https://sophieelise.blogg.no/2016/08",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett imperativvariant i avslutningen av et innlegg som argumenterer mot kjønnsbaserte generaliseringer. Dokumenterer bruk i personlig blogg, ikke gyldigheten av alle påstandene i innlegget."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -21219,7 +21254,16 @@
         "være grasrotas stemme"
       ],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Fellesforbundet avd. 002 Fredrikstad – Vi støtter Jørn Eggum – Fellesforbundets klare stemme (23.01.2025)",
+          "url": "https://fellesforbundetavd2.no/vi-stotter-jorn-eggum-fellesforbundets-klare-stemme/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Nær variant i mellomtittelen Grasrotas stemme i Arbeiderpartiet, i et støtteinnlegg om fagbevegelse og energipolitikk. Dokumenterer representasjonsmetaforen, ikke at politikeren faktisk representerer alle på grasrota eller riktigheten av politiske påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
