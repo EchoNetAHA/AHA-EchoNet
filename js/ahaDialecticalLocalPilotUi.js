@@ -5,21 +5,49 @@
   const watch=global.AHADialecticalWatch.create({pilot});
   const reflections=global.AHADialecticalReflectionSession.create({pilot});
   let choices=null,watching=false,rendered=null,scanBusy=false,scanAgain=false,epoch=0;
+  const extras=new Set();
   const relevantStorage=new Set(["aha_notes_v1","aha_source_events_v1","aha_training_corpus_v1","aha_meta_insights_memory_v1"]);
   const types=[["unresolved_tension","Uløst motsetning"],["new_condition","Ny betingelse"],["counterexample","Moteksempel"],
     ["scope_extension","Utvidelse"],["hidden_assumption","Skjult antakelse"],["new_mechanism","Ny mekanisme"]];
   function el(tag,text){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
   function button(text,id){const n=el("button",text);n.type="button";n.id=id;return n;}
   function clearResult(){pilot.stop();$("pilot-result").replaceChildren();}
-  function stop(){reflections.clear();clearReflections();epoch++;watching=false;rendered=null;scanAgain=false;watch.stop();clearResult();choices=null;$("pilot-incoming").replaceChildren();$("pilot-prior").replaceChildren();$("pilot-incoming").disabled=false;$("pilot-prior").disabled=false;$("pilot-inspect").hidden=false;$("pilot-watch").hidden=false;$("pilot-selection").hidden=true;$("pilot-status").textContent="";$("pilot-start").hidden=false;}
+  function stop(){extras.clear();$("pilot-extra-priors").replaceChildren();$("pilot-scope-count").textContent="";$("pilot-watch-scope").hidden=false;$("pilot-watch-scope").open=false;reflections.clear();clearReflections();epoch++;watching=false;rendered=null;scanAgain=false;watch.stop();clearResult();choices=null;$("pilot-incoming").replaceChildren();$("pilot-prior").replaceChildren();$("pilot-incoming").disabled=false;$("pilot-prior").disabled=false;$("pilot-inspect").hidden=false;$("pilot-watch").hidden=false;$("pilot-selection").hidden=true;$("pilot-status").textContent="";$("pilot-start").hidden=false;}
   function options(select,rows){
     select.replaceChildren();
     const placeholder=el("option","Velg …");placeholder.value="";placeholder.disabled=true;placeholder.selected=true;select.append(placeholder);
     rows.forEach((row,i)=>{const o=el("option",row.title);o.value=String(i);select.append(o);});
   }
+  function mainPriorIndex(){
+    const value=$("pilot-prior").value;
+    return value===""?null:Number(value);
+  }
+  function selectedWatchPriors(){
+    const main=mainPriorIndex();
+    if(main===null||!choices?.prior[main])return [];
+    return [main,...Array.from(extras).filter(i=>i!==main)].map(i=>choices.prior[i]).filter(Boolean);
+  }
+  function renderScope(){
+    const main=mainPriorIndex();
+    extras.delete(main);
+    $("pilot-extra-priors").replaceChildren();
+    for(const [i,prior] of (choices?.prior||[]).entries()){
+      if(i===main)continue;
+      const label=el("label");label.className="pilot-extra-prior";
+      const input=el("input");input.type="checkbox";input.checked=extras.has(i);
+      input.disabled=!input.checked&&(main===null||extras.size>=watch.maxPriors-1);
+      input.addEventListener("change",()=>{
+        if(input.checked){if(extras.size<watch.maxPriors-1)extras.add(i);}
+        else extras.delete(i);
+        renderScope();updateButton();
+      });
+      label.append(input,el("span",prior.title));$("pilot-extra-priors").append(label);
+    }
+    $("pilot-scope-count").textContent=selectedWatchPriors().length+" av "+watch.maxPriors+" innsikter valgt.";
+  }
   function updateButton(){
     $("pilot-inspect").disabled=!choices?.incoming.length||!choices?.prior.length||$("pilot-incoming").value===""||$("pilot-prior").value==="";
-    $("pilot-watch").disabled=!choices?.prior.length||$("pilot-prior").value==="";
+    $("pilot-watch").disabled=selectedWatchPriors().length===0;
   }
   function addField(form,key,label,initial="",max=1500){
     const l=el("label",label),t=el("textarea");t.id="pilot-"+key;l.htmlFor=t.id;
@@ -138,7 +166,7 @@
     stop();
     try{
       choices=pilot.list();
-      options($("pilot-incoming"),choices.incoming);options($("pilot-prior"),choices.prior);
+      options($("pilot-incoming"),choices.incoming);options($("pilot-prior"),choices.prior);renderScope();
       $("pilot-selection").hidden=false;$("pilot-start").hidden=true;updateButton();
       $("pilot-status").textContent=!choices.incoming.length||!choices.prior.length?
         "Ingen egnede kilder eller tidligere innsikter. Godkjenn et aktuelt notat og en tidligere innsikt i Training Corpus.":
@@ -193,18 +221,18 @@
   $("pilot-watch").addEventListener("click",()=>{
     try{
       if($("pilot-prior").value==="")return;
-      const prior=choices?.prior[Number($("pilot-prior").value)];
-      if(!prior)return;
+      const priors=selectedWatchPriors();
+      if(!priors.length)return;
       clearResult();
-      watch.start({claim_ids:prior.kind==="claim"?[prior.id]:[],corpus_ids:prior.kind==="corpus"?[prior.id]:[]});
+      watch.start({claim_ids:priors.filter(p=>p.kind==="claim").map(p=>p.id),corpus_ids:priors.filter(p=>p.kind==="corpus").map(p=>p.id)});
       epoch++;watching=true;rendered=null;
       $("pilot-incoming").disabled=true;$("pilot-prior").disabled=true;
-      $("pilot-inspect").hidden=true;$("pilot-watch").hidden=true;
+      $("pilot-inspect").hidden=true;$("pilot-watch").hidden=true;$("pilot-watch-scope").hidden=true;
       $("pilot-status").textContent="Følger nye godkjente notater lokalt. Ingen ny forbindelse nå.";
       runWatchScan();
     }catch{stop();$("pilot-status").textContent="Oppfølgingen kunne ikke startes.";}
   });
-  for(const id of ["pilot-incoming","pilot-prior"])$(id).addEventListener("change",()=>{clearResult();updateButton();$("pilot-status").textContent="Velg Undersøk forbindelsen.";});
+  for(const id of ["pilot-incoming","pilot-prior"])$(id).addEventListener("change",()=>{clearResult();if(id==="pilot-prior")renderScope();updateButton();$("pilot-status").textContent="Velg Undersøk forbindelsen.";});
   $("pilot-stop").addEventListener("click",stop);
   global.addEventListener("storage",event=>{
     if(watching){if(event.key===null||relevantStorage.has(event.key)){

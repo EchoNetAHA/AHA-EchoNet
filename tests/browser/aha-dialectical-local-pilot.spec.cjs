@@ -136,3 +136,30 @@ test("retained question cannot survive an explicit source-only invalidation",asy
  await expect(page.locator("#pilot-result")).toBeEmpty();
  await expect(page.locator("#pilot-selection")).toBeHidden();
 });
+
+test("optional multi-insight scope follows a second approved prior while keeping other insights outside",async({page,context})=>{
+ await open(page);
+ const extra={id:"soil-prior",source:"aha_insights",sourceType:"insight",sourceId:"insight-soil",title:"Vanning og jord",text:"Vanning av planter kan være gunstig i sandjord.",status:"approved",consent:{useForKnowledge:true}};
+ const unused={...extra,id:"unused",sourceId:"insight-unused",title:"Ikke valgt",text:"Vanning av planter i tett leirjord gir skader."};
+ const initial={...seed,corpus:[...seed.corpus,extra,unused]};
+ await put(page,initial);await choose(page,false);
+ await page.locator("#pilot-watch-scope summary").click();
+ await page.getByLabel("Vanning og jord",{exact:true}).check();
+ await expect(page.locator("#pilot-scope-count")).toContainText("2 av 8");
+ await page.locator("#pilot-watch").click();
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ const other=await context.newPage();
+ await other.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ await other.goto("/dialectical-pilot.html");
+ const text="Vanning av planter kan gi skader i tett leirjord.";
+ const next={notes:[...initial.notes,{id:"soil",title:"Jordtype",text,last_source_event_id:"src-soil"}],
+ sources:[...initial.sources,{id:"src-soil",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Jordtype",text,user_created:true,meta:{note_id:"soil"}}],
+ corpus:[...initial.corpus,{id:"soil",source:"aha_notes",sourceType:"note",sourceId:"soil",text,status:"approved",consent:{useForKnowledge:true}}]};
+ await put(other,next);await page.bringToFront();
+ await expect(page.locator("#pilot-discuss")).toBeVisible();
+ await expect(page.locator("#pilot-result")).toContainText(extra.text);
+ await expect(page.locator("#pilot-result")).not.toContainText(unused.text);
+ await page.locator("#pilot-dismiss").click();await expect(page.locator("#pilot-result")).toBeEmpty();
+ await page.locator("#pilot-stop").click();await expect(page.locator("#pilot-selection")).toBeHidden();
+ await other.close();
+});

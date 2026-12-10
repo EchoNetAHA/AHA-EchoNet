@@ -51,3 +51,45 @@ test("source edit during digest cannot create a review card",async()=>{
  w.start(selection);const row=h.add("one");const pending=w.scan();row.status="raw";release("digest");
  const r=await pending;assert.equal(r.active,null);
 });
+
+function addPrior(h,id,text){
+ h.rows.push({id,sourceId:"insight-"+id,sourceType:"insight",title:id,text,status:"approved",local_only:true,consent:{useForKnowledge:true}});
+}
+test("new notes can match an explicitly selected second insight without accessing unselected insights",async()=>{
+ const h=fixture(),w=h.create();
+ addPrior(h,"water","Vanning av planter kan være gunstig i sandjord.");
+ addPrior(h,"unselected","Vanning av planter i tett leirjord gir skader.");
+ const r=w.start({claim_ids:[],corpus_ids:["old","water"]});
+ assert.equal(r.prior_count,2);
+ h.add("soil","Vanning av planter kan gi skader i tett leirjord.");
+ const result=await w.scan();
+ assert.equal(result.active.prior.record_id,"water");
+ assert.equal(result.prior_count,2);assert.equal(result.model_called,false);
+ assert.equal(result.canonical_write,false);
+ w.dismiss();assert.equal((await w.scan()).active,null);
+});
+test("multiple selected matches show one card per new source and stop if any selected prior is revoked",async()=>{
+ const h=fixture(),w=h.create();
+ addPrior(h,"second","Kreativ utforskning kan svekkes av faste rammer.");
+ w.start({claim_ids:[],corpus_ids:["old","second"]});
+ h.add("note");assert.ok((await w.scan()).active);
+ w.dismiss();assert.equal((await w.scan()).active,null);
+ h.rows[1].consent.useForKnowledge=false;
+ const r=await w.scan();assert.equal(r.enabled,false);assert.equal(r.outcome,"prior_unavailable");
+});
+test("invalid multi-prior scopes fail closed before processing",()=>{
+ const h=fixture(),w=h.create();
+ for(const ids of [[],["old","old"],Array.from({length:9},(_,i)=>"p"+i),["old","missing"]]){
+   assert.throws(()=>w.start({claim_ids:[],corpus_ids:ids}));
+   assert.equal(w.status().enabled,false);
+ }
+});
+test("revocation of another selected prior during digest stops the entire session",async()=>{
+ const h=fixture();let release;
+ addPrior(h,"water","Vanning av planter kan være gunstig i sandjord.");
+ const w=h.create({hashText:()=>new Promise(resolve=>{release=resolve;})});
+ w.start({claim_ids:[],corpus_ids:["old","water"]});
+ h.add("one");const pending=w.scan();assert.equal(w.status().busy,true);
+ h.rows[1].status="raw";release("digest");
+ const r=await pending;assert.equal(r.enabled,false);assert.equal(r.outcome,"prior_unavailable");assert.equal(r.active,null);
+});

@@ -20,8 +20,13 @@
 <select id="pilot-incoming"></select>
 <label for="pilot-prior">Tidligere innsikt</label>
 <select id="pilot-prior"></select>
+<details id="pilot-watch-scope"><summary>Følg flere tidligere innsikter (valgfritt)</summary>
+<p class="pilot-note">Velg inntil sju ekstra godkjente innsikter. Disse brukes bare når du starter oppfølging.</p>
+<div id="pilot-extra-priors" role="group" aria-label="Ekstra tidligere innsikter"></div>
+<p id="pilot-scope-count" role="status"></p>
+</details>
 <div class="pilot-actions"><button type="button" id="pilot-inspect">Undersøk forbindelsen</button><button type="button" id="pilot-watch" disabled>Følg nye godkjente notater</button><button type="button" id="pilot-stop">Avslutt og tøm</button></div>
-<p class="pilot-note">Velg én tidligere innsikt for lokal oppfølging av nye godkjente notater. Denne fanen må være åpen. Ingen automatisk modellgenerering.</p>
+<p class="pilot-note">Velg én til åtte tidligere innsikter for lokal oppfølging av nye godkjente notater. Motoren prioriterer én mulig forbindelse per kilde. Denne fanen må være åpen. Ingen automatisk modellgenerering.</p>
 </section>
 <p id="pilot-status" role="status" aria-live="polite"></p>
 <section id="pilot-result" aria-live="polite"></section>
