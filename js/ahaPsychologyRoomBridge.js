@@ -178,6 +178,7 @@
     if (global.location?.hostname === "paradispartiet.github.io") {
       textarea.disabled = true;
       const pilot=document.getElementById("aha-psych-dialectic");if(pilot)pilot.hidden=true;
+      const history=document.getElementById("aha-psych-history");if(history)history.hidden=true;
       consent.disabled = true;
       deleteAll.disabled = true;
       const submit = form.querySelector?.('button[type="submit"]');
@@ -207,6 +208,69 @@
       prepare=document.getElementById("aha-psych-prepare"),dialecticStatus=document.getElementById("aha-psych-dialectic-status");
     const pilot=Boolean(dialecticPanel&&first&&second&&relation&&synthesis&&previous&&next&&prepare&&dialecticStatus);
     let parents=[];
+    const historySelect=document.getElementById("aha-psych-history-root"),historyHost=document.getElementById("aha-psych-history-results"),
+      historyStatus=document.getElementById("aha-psych-history-status");
+    let historyInitialized=false;
+    function historyRequested(){
+      try{const hash=global.location?.hash||"";return hash.startsWith("#insight-history=")?decodeURIComponent(hash.slice(17)):"";}catch{return "";}
+    }
+    function drawHistory(){
+      if(!historySelect||!historyHost||!historyStatus)return;
+      historyHost.replaceChildren();
+      if(!global.AHAPsykoInsightHistory){historyStatus.textContent="Utviklingshistorien er ikke tilgjengelig.";return;}
+      let graph;
+      try{graph=global.AHAPsykoInsightHistory.build(readChamber().insights,historySelect.value);}catch{}
+      if(!graph?.root_id){historyStatus.textContent="Velg en tidligere delt innsikt. Ingen private notater leses her.";return;}
+      const labels=global.AHAPsykoInsightHistory.labels;
+      historyStatus.textContent=graph.nodes.length+" innsikter · "+graph.edges.length+" selvvalgte forbindelser"+
+        (graph.missing_count?" · "+graph.missing_count+" utilgjengelige referanser":"")+
+        (graph.invalid_count?" · "+graph.invalid_count+" ugyldige koblinger":"")+
+        (graph.cycle_count?" · "+graph.cycle_count+" sirkulære forbindelser utelatt":"")+
+        (graph.truncated?" · Avgrenset visning (24 innsikter / 6 ledd)":"");
+      const roles={selected:"Valgt innsikt",earlier:"Tidligere ledd",later:"Videreføring",ambiguous:"Uavklart rekkefølge"};
+      for(const n of graph.nodes){
+        const article=document.createElement("article");article.className="aha-psych-history-node"+(n.id===graph.root_id?" is-selected":"");
+        const role=document.createElement("small");role.textContent=roles[n.role]+" · "+(n.created_at?n.created_at.slice(0,10):"Ukjent dato");
+        const heading=document.createElement("h3");heading.textContent=n.title;
+        const content=document.createElement("p");content.textContent=n.summary;
+        article.append(role,heading,content);
+        const incoming=graph.edges.filter(e=>e.to===n.id),outgoing=graph.edges.filter(e=>e.from===n.id);
+        if(n.relation){
+          const relation=document.createElement("p");relation.textContent="Selvvalgt sammenheng: "+labels[n.relation];article.append(relation);
+        }
+        for(const [links,dir] of [[incoming,"Bygger på"],[outgoing,"Videreført i"]]){
+          if(!links.length)continue;
+          const label=document.createElement("h4");label.textContent=dir;article.append(label);
+          for(const e of links){
+            const id=dir==="Bygger på"?e.from:e.to,node=graph.nodes.find(p=>p.id===id);
+            const button=document.createElement("button");button.type="button";button.className="aha-tile-btn aha-tile-btn-secondary";
+            button.textContent=node.title+" · "+labels[e.relation];
+            button.addEventListener("click",()=>{historySelect.value=id;drawHistory();historySelect.focus();});
+            article.append(button);
+          }
+        }
+        if(n.unavailable_parents||n.omitted_parents||n.invalid_link){
+          const warning=document.createElement("p");warning.textContent=(n.unavailable_parents?n.unavailable_parents+" tidligere referanser er ikke tilgjengelige. ":"")+(n.omitted_parents?n.omitted_parents+" tidligere innsikter ligger utenfor denne forgreningen. ":"")+(n.invalid_link?"En kobling kunne ikke leses.":"");article.append(warning);
+        }
+        const open=document.createElement("a");open.href="insights.html#insight-"+encodeURIComponent(n.id);open.textContent="Åpne i Innsikter";open.className="aha-tile-btn";article.append(open);
+        historyHost.append(article);
+      }
+    }
+    function refreshHistory(){
+      if(!historySelect||!historyHost||!historyStatus)return;
+      let choices=[];
+      try{choices=global.AHAPsykoInsightHistory?.choices(readChamber().insights)||[];}catch{}
+      const requested=historyInitialized?historySelect.value:historyRequested();
+      const initial=!historyInitialized&&!requested?(choices.find(c=>c.synthesis)||choices[0])?.id||"":requested;
+      historyInitialized=true;
+      const empty=document.createElement("option");empty.value="";empty.textContent="Velg en innsikt";
+      historySelect.replaceChildren(empty);
+      for(const c of choices){const option=document.createElement("option");option.value=c.id;option.textContent=c.label;historySelect.append(option);}
+      historySelect.value=choices.some(c=>c.id===initial)?initial:"";
+      drawHistory();
+    }
+    historySelect?.addEventListener("change",drawHistory);
+    document.getElementById("aha-psych-history-refresh")?.addEventListener("click",refreshHistory);
     const discoveryHost=document.getElementById("aha-psych-discovery-results");
     const discoveryStatus=document.getElementById("aha-psych-discovery-status");
     const dismissed=new Set();
@@ -256,7 +320,7 @@
         for(const item of parents){const option=document.createElement("option");option.value=item.id;option.textContent=String(item.title||item.summary).slice(0,120);select.append(option);}
         select.value=parents.some(p=>p.id===selected)?selected:"";
       }
-      drawDialectic();renderDiscovery();
+      drawDialectic();renderDiscovery();refreshHistory();
     }
     function drawDialectic(){
       if(!pilot)return;

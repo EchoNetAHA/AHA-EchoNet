@@ -16,7 +16,7 @@ const ids = [
   "aha-psych-import-form", "aha-psych-selected-text",
   "aha-psych-import-consent", "aha-psych-import-status",
   "aha-psych-saved-list", "aha-psych-delete-all", "aha-psych-clear-preview",
-  "aha-psych-dialectic","aha-psych-first","aha-psych-second","aha-psych-relation","aha-psych-synthesis","aha-psych-previous","aha-psych-next","aha-psych-prepare","aha-psych-dialectic-status","aha-psych-discovery-results","aha-psych-discovery-status","aha-psych-discovery-refresh"
+  "aha-psych-dialectic","aha-psych-first","aha-psych-second","aha-psych-relation","aha-psych-synthesis","aha-psych-previous","aha-psych-next","aha-psych-prepare","aha-psych-dialectic-status","aha-psych-discovery-results","aha-psych-discovery-status","aha-psych-discovery-refresh","aha-psych-history","aha-psych-history-root","aha-psych-history-results","aha-psych-history-status","aha-psych-history-refresh"
 ];
 const nodes = Object.fromEntries(ids.map((id) => [id, node()]));
 const contents = new Map();
@@ -38,7 +38,7 @@ const doc = {
   getElementById(id) { return nodes[id] || null; },
   createElement() { return node(); }
 };
-for(const path of ["js/ahaInsightRelationClassifierV2.js","js/ahaPsykoInsightDiscovery.js"])vm.runInNewContext(fs.readFileSync(path,"utf8"),{window:win,console});
+for(const path of ["js/ahaInsightRelationClassifierV2.js","js/ahaPsykoInsightDiscovery.js","js/ahaPsykoInsightHistory.js"])vm.runInNewContext(fs.readFileSync(path,"utf8"),{window:win,console});
 vm.runInNewContext(source, { window: win, document: doc, Date, Math, JSON }, {
   filename: "ahaPsychologyRoomBridge.js"
 });
@@ -202,3 +202,24 @@ contents.set(chamberKey,JSON.stringify({insights:[older,{...newer,status:"archiv
 messages.storage({key:chamberKey});assert.equal(suggestions.children.length,0);
 assert.ok(!accesses.some(x=>x.includes("hg_psychology_")));
 console.log("Local insight discovery UI passed");
+
+// History follows explicit graph references without modifying notes or chamber.
+const makeNode=(id,summary,parents,created_at)=>({...parent(id,summary),created_at,meta:{manual_promotion:true,...(parents?{user_dialectic:{schema:"psyko_user_dialectic_v1",relation:"extends",parent_ids:parents}}:{})}});
+const h1=makeNode("h1","Fiktiv første innsikt",null,"2026-12-01T00:00:00Z"),h2=makeNode("h2","Fiktiv annen innsikt",null,"2026-12-02T00:00:00Z"),h3=makeNode("h3","Fiktiv syntese",["h1","h2"],"2026-12-03T00:00:00Z"),h4=makeNode("h4","Fiktiv videreføring",["h3","h2"],"2026-12-04T00:00:00Z");
+contents.set(chamberKey,JSON.stringify({insights:[h1,h2,h3,h4]}));
+const historySnapshot=JSON.stringify([...contents]);messages.storage({key:chamberKey});
+const historyRoot=nodes["aha-psych-history-root"],historyResults=nodes["aha-psych-history-results"];
+historyRoot.value="h3";historyRoot.handlers.change();
+assert.equal(historyResults.children.length,4);
+assert.match(nodes["aha-psych-history-status"].textContent,/4 innsikter · 4 selvvalgte forbindelser/);
+const chosenHistory=historyResults.children.find(x=>x.className.includes("is-selected"));
+assert.ok(chosenHistory);assert.ok(chosenHistory.children.some(x=>x.href==="insights.html#insight-h3"));
+const parentButton=chosenHistory.children.find(x=>x.textContent==="Fiktiv første innsikt · Videreutvikler");
+assert.ok(parentButton);parentButton.handlers.click();assert.equal(historyRoot.value,"h1");
+assert.equal(JSON.stringify([...contents]),historySnapshot);
+contents.set(chamberKey,JSON.stringify({insights:[{...h1,status:"archived"},h2,h3,h4]}));messages.storage({key:chamberKey});
+assert.equal(historyRoot.value,"");historyRoot.value="h3";historyRoot.handlers.change();
+assert.match(nodes["aha-psych-history-status"].textContent,/1 utilgjengelige referanser/);
+assert.ok(!JSON.stringify(historyResults.children).includes("Fiktiv første innsikt"));
+assert.ok(!JSON.stringify(historyResults.children).includes("IKKE DELT"));
+console.log("History UI, navigation, withdrawal and no writes passed");

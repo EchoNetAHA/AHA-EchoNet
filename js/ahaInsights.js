@@ -587,6 +587,7 @@
       ${terms ? `<div class="insight-layer-chips">${terms}</div>` : ""}
       ${theorySection}
       ${renderUserDialectic(insight)}
+      ${insight?.source_app==="aha_psychology_room"&&insight?.claim_kind==="personal_reflection"&&insight?.meta?.manual_promotion===true&&insight?.local_only===true&&!insight?.merged_into&&["draft","suggested","accepted","edited"].includes(insight.status)&&typeof insight.id==="string"&&insight.id.length>0&&insight.id.length<=200?`<a class="aha-tile-btn" href="psykologi.html#insight-history=${escapeHtml(encodeURIComponent(insight.id))}">Følg utviklingshistorien →</a>`:""}
       <div class="insight-subject-links-host"></div>
       <section class="insight-source-block">${sourceHtml}</section>
       ${insightEvidenceMarkup(view, sourceEvent)}

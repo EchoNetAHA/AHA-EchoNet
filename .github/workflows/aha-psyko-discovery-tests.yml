@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'js/ahaPsykoInsightDiscovery.js'
+      - 'js/ahaPsykoInsightHistory.js'
+      - 'js/ahaInsights.js'
+      - 'psykologi.html'
+      - 'tests/aha-psyko-insight-history.test.cjs'
       - 'js/ahaInsightRelationClassifierV2.js'
       - 'js/ahaPsychologyRoomBridge.js'
       - 'tests/aha-psyko-insight-discovery.test.cjs'
@@ -22,5 +26,6 @@ jobs:
           node-version: 22
       - run: node tests/aha-insight-relation-classifier-v2.test.cjs
       - run: node tests/aha-psyko-insight-discovery.test.cjs
+      - run: node tests/aha-psyko-insight-history.test.cjs
       - run: node tests/aha-psychology-private-bridge.test.cjs
       - run: node tests/aha-psychology-insight-products.test.cjs

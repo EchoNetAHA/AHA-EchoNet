@@ -28,6 +28,14 @@
     .aha-psych-dialectic-grid select,#aha-psych-relation {width:100%;min-height:44px;box-sizing:border-box;font:inherit;}
     .aha-psych-dialectic-grid p {white-space:pre-wrap;overflow-wrap:anywhere;}
     #aha-psych-prepare:disabled {opacity:.55;cursor:default;}
+    #aha-psych-history-root{width:100%;min-height:44px;box-sizing:border-box;font:inherit;}
+    .aha-psych-history-node{margin:14px 0 14px 8px;padding:16px;border-left:3px solid #64748b;min-width:0;overflow-wrap:anywhere;}
+    .aha-psych-history-node.is-selected{border-left:4px solid #3987dd;background:var(--aha-surface-soft,rgba(80,130,220,.09));}
+    .aha-psych-history-node p{white-space:pre-wrap;line-height:1.6;}
+    .aha-psych-history-node h3{font-size:1.1rem;}
+    .aha-psych-history-node h4{font-size:1rem;margin:12px 0 4px;}
+    .aha-psych-history-node :is(button,a){display:inline-flex;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:4px 8px 4px 0;}
+    #aha-psych-history[hidden]{display:none!important;}
     @media(max-width:600px){.aha-psych-dialectic-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
 </head>
@@ -87,6 +95,15 @@
       </div>
     </section>
 
+    <section class="aha-panel" id="aha-psych-history" aria-labelledby="aha-psych-history-heading">
+      <h2 id="aha-psych-history-heading">Innsiktenes utviklingshistorie</h2>
+      <p>Følg selvvalgte forbindelser bakover til tidligere innsikter og fremover til nye synteser. Datoen er når innsikten ble opprettet i AHA, ikke tidspunktet da erfaringen skjedde. Dette er eksisterende referanser til nåværende tekst, ikke en uforanderlig versjonslogg eller en psykologisk vurdering.</p>
+      <label for="aha-psych-history-root">Velg innsikten du vil følge</label>
+      <select id="aha-psych-history-root"></select>
+      <button type="button" id="aha-psych-history-refresh" class="aha-tile-btn aha-tile-btn-secondary">Oppdater historien</button>
+      <p id="aha-psych-history-status" role="status" aria-live="polite"></p>
+      <div id="aha-psych-history-results"></div>
+    </section>
     <section class="aha-panel" aria-labelledby="aha-psych-share-heading">
       <h2 id="aha-psych-share-heading">Ta med en valgt innsikt</h2>
       <p>Du bestemmer selv hvilken tekst du vil ta med fra Psyko. Ingen svar på tester, screening, profiler, øvelser eller notater leses automatisk. Du kan også skrive eller lime inn din egen korte innsikt her.</p>
@@ -123,6 +140,7 @@
   </script>
   <script src="js/ahaInsightRelationClassifierV2.js"></script>
   <script src="js/ahaPsykoInsightDiscovery.js"></script>
+  <script src="js/ahaPsykoInsightHistory.js"></script>
   <script src="js/ahaPsychologyRoomBridge.js"></script>
   <script src="js/ahaModules.js"></script>
   <script src="js/ahaGlobalNav.js"></script>
