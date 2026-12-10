@@ -305,5 +305,9 @@ test("a later correction withdraws an outdated common weekend in the pilot", asy
   await expect(card).toContainText(jointMonth);
   await expect(card).toContainText(correction);
   await expect(card).not.toContainText(jointWeek);
-  expect(posted).toEqual([original,both,both,both]);
+  quote="Hagefesten finner sted første helgen i juni hvert år.";
+  await submit(quote);
+  await expect(page.getByRole("status")).toContainText("Ingen innsikt vises");
+  await expect(card).toBeHidden();
+  expect(posted).toEqual([original,both,both,both,quote]);
 });

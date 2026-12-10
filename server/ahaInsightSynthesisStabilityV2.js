@@ -546,14 +546,25 @@ function sharedSeasonUncited(candidate, quotesBySource, sourcePair) {
     const claimed = seasonsIn(paraphrase?.month ?? sentence);
     if (!direct && (!paraphrase || !claimed.size)) return false;
     const subject = paraphrase?.subjects ?? sentence.slice(0,direct?.index);
-    const subjectTerms = new Set(evidenceAnchorTokens(subject));
-    const periods = ["note","article"].map(source => new Set(quotesBySource[source].flatMap(quote =>
-      scopedSentences(quote).filter(line=>recurringYear.test(line) && !qualification.test(line)
-        && !line.trimEnd().endsWith("?") && evidenceAnchorTokens(line).some(word=>subjectTerms.has(word))
-        && currentAnnualSchedule(line,quote,sourcePair[source],seasonsIn))
-        .flatMap(line=>[...seasonsIn(line)]))));
-    if (!claimed.size) return ![...periods[0]].some(period=>periods[1].has(period));
-    return [...claimed].some(period=>!periods.every(set=>set.has(period)));
+    const names = subject.trim().split(/\s+og\s+/iu);
+    const namedPair = names.length === 2 && names.every(name=>/^[\p{L}-]+$/u.test(name));
+    const sources = ["note","article"];
+    function citedPeriods(source, name) {
+      const terms = new Set(evidenceAnchorTokens(name));
+      return new Set(quotesBySource[source].flatMap(quote=>scopedSentences(quote)
+        .filter(line=>{
+          const scheduledSubject = namedPair && eventSchedule.test(line) ? scheduleEventName(line) : "";
+          return recurringYear.test(line) && !qualification.test(line) && !line.trimEnd().endsWith("?")
+            && evidenceAnchorTokens(scheduledSubject || line).some(word=>terms.has(word))
+            && currentAnnualSchedule(line,quote,sourcePair[source],seasonsIn);
+        }).flatMap(line=>[...seasonsIn(line)])));
+    }
+    const assignments = namedPair ? [names, [names[1], names[0]]] : [[subject, subject]];
+    return !assignments.some(assignment=>{
+      const [first, second] = sources.map((source,index)=>citedPeriods(source,assignment[index]));
+      return claimed.size ? [...claimed].every(period=>first.has(period) && second.has(period))
+        : [...first].some(period=>second.has(period));
+    });
   });
 }
 

@@ -13,6 +13,9 @@ const overlap='Kystmarkedet og seilutstillingen finner sted samtidig første hel
 const rows = [
  ['felles juli',n,july,shared,true],
  ['ulike måneder, brukbart råd',n,aug,safe,true],
+ ['omvendt kilderekkefølge',july,n,shared,true],
+ ['gjentatt arrangement',n,'Kystmarkedet finner sted i juli hvert år.',shared,false],
+ ['beslektet arrangement',n,'Båtmessen finner sted i juli hvert år.',shared,false],
  ['endre én måned',n,aug,shared,false],
  ['senere rettelse endrer samme messe',n,july+' Rettelse: '+aug,shared,false,july],
  ['senere rettelse om en annen messe',n,july+' Rettelse: Båtmessen finner sted i august hvert år.',shared,true,july],
