@@ -53,7 +53,7 @@
       "handleUserMessageInsightCandidatesInBackground", "buildAIState", "askAhaAgent"
     ),
     memory: names(
-      "isAhaSavingEnabled", "createAhaSavingGuard", "isAhaMemoryUseEnabled", "buildAhaMemoryOffContext",
+      "isAhaSavingEnabled", "createAhaSavingGuard", "isAhaMemoryUseEnabled", "createAhaMemoryUseGuard", "buildAhaMemoryOffContext",
       "loadAhaMemoryControls", "saveAhaMemoryControls", "setAhaMemoryControl",
       "resetAhaMemoryControls", "loadAhaMemoryExclusions", "saveAhaMemoryExclusions",
       "getAhaMemoryInsightStableKey", "getAhaMemoryInsightKey", "isAhaMemoryInsightExcluded",

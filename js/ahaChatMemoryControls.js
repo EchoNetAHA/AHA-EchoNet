@@ -242,24 +242,38 @@
       };
     }
 
-    function loadAhaMemoryControls() {
+    function readAhaMemoryControlsRecord() {
       try {
         const raw = global.localStorage?.getItem(controlsKey);
-        if (!raw) return defaultAhaMemoryControls();
-        return normalizeAhaMemoryControls(JSON.parse(raw));
+        return raw ? JSON.parse(raw) : null;
       } catch {
-        return defaultAhaMemoryControls();
+        return undefined;
       }
+    }
+
+    function loadAhaMemoryControls() {
+      return normalizeAhaMemoryControls(readAhaMemoryControlsRecord());
+    }
+
+    function newRevocationToken() {
+      return global.crypto?.randomUUID?.() || (Date.now() + ":" + Math.random());
     }
 
     function saveAhaMemoryControls(controls) {
       const next = normalizeAhaMemoryControls(controls);
-      // Revocation affects this tab's pending work immediately, even if the
-      // setting is turned back on before an asynchronous response returns.
-      if (next.saveNewInsights === false) savingRevocation++;
-      if (next.useExistingMemory === false) memoryUseRevocation++;
+      const current = readAhaMemoryControlsRecord();
+      // Keep independent revocation markers in the existing settings record
+      // after re-enabling, including when another tab reads between turns.
+      if (!next.saveNewInsights) savingRevocation++;
+      if (!next.useExistingMemory) memoryUseRevocation++;
       next.lastUpdated = new Date().toISOString();
-      try { global.localStorage?.setItem(controlsKey, JSON.stringify(next)); } catch {}
+      try {
+        global.localStorage?.setItem(controlsKey, JSON.stringify({
+          ...next,
+          savingRevocationToken: next.saveNewInsights ? current?.savingRevocationToken : newRevocationToken(),
+          memoryUseRevocationToken: next.useExistingMemory ? current?.memoryUseRevocationToken : newRevocationToken()
+        }));
+      } catch {}
       notifyUi(next);
       return next;
     }
@@ -272,7 +286,6 @@
     }
 
     function resetAhaMemoryControls() {
-      try { global.localStorage?.removeItem(controlsKey); } catch {}
       return saveAhaMemoryControls(defaultAhaMemoryControls());
     }
 
@@ -280,13 +293,22 @@
       return loadAhaMemoryControls().saveNewInsights !== false;
     }
 
-    function createAhaSavingGuard() {
-      const revision = savingRevocation;
-      let allowed = isAhaSavingEnabled();
+    function createRevocableGuard(flag, tokenField, localRevision) {
+      const revision = localRevision();
+      const initial = readAhaMemoryControlsRecord();
+      const token = initial?.[tokenField];
+      let allowed = initial !== undefined && normalizeAhaMemoryControls(initial)[flag];
       return () => {
-        allowed = allowed && revision === savingRevocation && isAhaSavingEnabled();
+        if (!allowed) return false;
+        const current = readAhaMemoryControlsRecord();
+        allowed = revision === localRevision() && current !== undefined
+          && current?.[tokenField] === token && normalizeAhaMemoryControls(current)[flag];
         return allowed;
       };
+    }
+
+    function createAhaSavingGuard() {
+      return createRevocableGuard("saveNewInsights", "savingRevocationToken", () => savingRevocation);
     }
 
     function isAhaMemoryUseEnabled() {
@@ -294,12 +316,7 @@
     }
 
     function createAhaMemoryUseGuard() {
-      const revision = memoryUseRevocation;
-      let allowed = isAhaMemoryUseEnabled();
-      return () => {
-        allowed = allowed && revision === memoryUseRevocation && isAhaMemoryUseEnabled();
-        return allowed;
-      };
+      return createRevocableGuard("useExistingMemory", "memoryUseRevocationToken", () => memoryUseRevocation);
     }
 
     function buildAhaMemoryOffContext(reason = "Bruk av eksisterende minne er slått av av brukeren.") {
