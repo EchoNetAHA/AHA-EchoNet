@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "atlas": {
+    "repo": "Paradispartiet/History-Go",
+    "commit": "443585596ff7e5b6286a5c351e632cf8b7095e07"
+  },
+  "timeline": {
+    "repo": "Paradispartiet/Paradisavisa",
+    "commit": "98db06db0cec44cfe8e8c67e70fe644fc785668d"
+  },
+  "files": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "e460bd4f7bcd37a58f0caa3a34800983fc24b2aa",
+      "bytes": 2664097
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-gjenbruk-pulje-41-42.json",
+      "sha": "d26cefddba6edefe19b6df4875688075d95d8e6d",
+      "bytes": 2246
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-konsolideringskandidater-47-50.json",
+      "sha": "1be54dd1f0d37db6ecb4c7e3ffdca10deb48107e",
+      "bytes": 5713
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-41.json",
+      "sha": "d81ca3e412917cb5cda83416192eb7eb8f609c87",
+      "bytes": 28395
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json",
+      "sha": "22f14f5837e0962facc2fa841becbc1017b433da",
+      "bytes": 26884
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-43.json",
+      "sha": "061627bd8ed2a9a4e80e382c0a0f40e203b0d7c6",
+      "bytes": 28654
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-44.json",
+      "sha": "0f3f97e10d2b9cd6c717ae9c2937e41b1a16453c",
+      "bytes": 28406
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-45.json",
+      "sha": "b3970f1b678213e5e019210a481e0f5a5f3a31b1",
+      "bytes": 28793
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-46.json",
+      "sha": "e4f235e6b80cd9de8a86b12d35367c0957aa02c4",
+      "bytes": 29713
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-47.json",
+      "sha": "5b623785cc2a0a9944a68ac8d71882ae33f6aabc",
+      "bytes": 30078
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-48.json",
+      "sha": "d9c60e56dcbbee08a7cd7a843961cce21f06dbf4",
+      "bytes": 29435
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-49.json",
+      "sha": "de0c003b88521b4cd6a20cab1b53dfef18a42109",
+      "bytes": 30892
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-50.json",
+      "sha": "f3056fa93f43c1ea11e0b3c572a000a031838eff",
+      "bytes": 30427
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-51.json",
+      "sha": "dc1392002901773227e96df5fbc0e7be712d39c6",
+      "bytes": 35163
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-52.json",
+      "sha": "96296a58ec0c1a9e02159a8ca02e24fbfd799502",
+      "bytes": 34866
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-53.json",
+      "sha": "03902abed955f13aae8c9963f77930efc07a86a9",
+      "bytes": 33530
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-54.json",
+      "sha": "20de6eb340948cb2c6d024c31de9ed321dae9fbe",
+      "bytes": 32978
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-55.json",
+      "sha": "219a2b47de744a670995391b49a5c45218fa975e",
+      "bytes": 34503
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-10/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-56.json",
+      "sha": "967cd45ebdf67ef4d0e44bdd9d3c0aca2ce37907",
+      "bytes": 33978
+    },
+    {
+      "path": "knowledge/klisjebibliotek/timeline.paradisavisa.v1000.json",
+      "sha": "de8e1f710a8adb8ce9abcd399c672f1868654cf3"
+    }
+  ]
+}
