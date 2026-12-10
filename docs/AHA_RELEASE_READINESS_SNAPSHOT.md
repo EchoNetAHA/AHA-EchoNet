@@ -50,6 +50,10 @@ Expected ready modules include all active modules except intentional non-ready m
 
 ## Intentional non-ready modules
 
+### Skrivekunstakademiet
+
+Faglig forhåndsvisning med lokale skriveøvelser, språkregistre og kildebelagt import. Ikke klar for ready-status før faglig og visuell kontroll samt produksjonsverifikasjon.
+
 ### Sync Hub
 
 Status: `planned`
@@ -108,7 +112,7 @@ The ready surface is:
 
 The local-only release-readiness status is now exposed read-only on `status.html#aha-release-readiness` through `js/ahaReleaseReadiness.js` and `js/ahaReleaseReadinessDashboard.js`.
 
-The surface derives module release state from the canonical registry, keeps every global network/training/write-back boundary disabled, and surfaces only the intentional non-ready modules: `meet` as shell and `sync-hub` as planned.
+The surface derives module release state from the canonical registry, keeps every global network/training/write-back boundary disabled, and surfaces only the intentional non-ready modules: `skrivekunstakademiet` as shell and `sync-hub` as planned.
 
 ## Ready-modules demo path
 

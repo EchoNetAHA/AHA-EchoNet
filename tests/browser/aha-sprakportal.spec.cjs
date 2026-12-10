@@ -13,6 +13,8 @@ test("AHA: akademiet, bibliotekene og lokale snarveier",async({page})=>{
  await expect(library.getByRole("link",{name:"Åpne Klisjébiblioteket"})).toHaveAttribute("href","klisjebibliotek.html");
  await library.getByRole("link",{name:"Åpne Dikotomiatlaset"}).click();
  await expect(page.locator("#controls")).toBeVisible();
+ const moduleResponse = await page.request.get("/js/ahaDikotomiatlas.mjs");
+ expect(moduleResponse.headers()["content-type"]).toContain("javascript");
  await expect(page.locator("#results .entry").first()).toBeVisible();
  await page.locator("#view").selectOption("candidates");
  await expect(page.locator("#results .entry").first()).toContainText("Uklassifisert forskningskandidat");
