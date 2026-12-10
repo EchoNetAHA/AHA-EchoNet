@@ -2,7 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
-import { explicitIsoCalendarYears, pairedTimingErrors, validatePairedDeadlineAssertions } from "./ahaPairedTimingV2.js";
+import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
 import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
@@ -596,6 +596,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     const daypart = pairedDaypartReview(candidate,exactQuotes,sourcePair);
     const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
+    const deadline = pairedDeadlineReview(candidate,sourcePair,exactQuotes);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -604,7 +605,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -642,7 +643,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of daypart.errors) composedErrors.add(code);
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of width.errors) composedErrors.add(code);
-    for (const code of validatePairedDeadlineAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
+    for (const code of deadline.errors) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
@@ -767,6 +768,12 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_deadline_decision_arrival_not_confirmed")) {
     instructions.push("Tidligst mulige oppmøte er ikke bekreftet oppmøte. Hvis personen kan rekke fristen, be om bekreftelse før du anbefaler rom.");
+  }
+  if (hasValidationCode(errors, "paired_deadline_question_scope")) {
+    instructions.push("Spør om bekreftet oppmøte for rollen, rommet og datoen som faktisk står i de to kildene. Ikke introduser et annet rom eller presenter spørsmålet som en bestilling.");
+  }
+  if (hasValidationCode(errors, "paired_deadline_decision_premise_incorrect")) {
+    instructions.push("Kontroller både oppmøtetiden og fristen i hvert sitt sitat, selv om romvalget er uendret. Ikke beskriv tidligst mulig oppmøte som bekreftet, eller samme klokkeslett som etter fristen.");
   }
   if (hasValidationCode(errors, "paired_deadline_decision_needs_review")) {
     instructions.push("Kontroller samme arrangement, dato og rolle i begge kilder. Hvis tidspunktet eller fristen er uavklart eller rettet, si hva som må sjekkes før du anbefaler rom.");

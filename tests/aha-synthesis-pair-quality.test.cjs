@@ -559,3 +559,72 @@ test("room advice uses current signup and room-limit roles, not a previous compa
   if(!wanted) assert.ok(response.validation_errors.some(code=>code.includes("paired_signup_room_")));
  }
 });
+
+test("a dated room recommendation cannot reuse an old arrival time or deadline even when the room stays right",async()=>{
+ const day="13. september 2027",event="Kunstkurset";
+ const booked=(time,mode="har bekreftet oppmøte")=>`Kursholder til ${event} ${day} ${mode} klokken ${time}.`;
+ const limit=(time,condition="innen")=>`${event} ${day} får sal C hvis kursholder møter ${condition} klokken ${time}. Ellers brukes sal D.`;
+ const main=`Bruk sal C til ${event} ${day}. Kursholder har bekreftet klokken 17:10 og rekker fristen klokken 17:30.`;
+ const late=`Bruk sal D til ${event} ${day}. Kursholder kan møte tidligst klokken 17.40, etter fristen klokken 17:30.`;
+ const cases=[
+  [booked("17:10"),limit("17:30"),main,{},1],
+  [booked("17:15"),limit("17:30"),main,{},0],
+  [booked("17:10"),limit("17:35"),main,{},0],
+  [booked("17:15"),limit("17:35"),main.replace("17:10","17:15").replace("17:30","17:35"),{},1],
+  [booked("17:10"),limit("17:30"),main.replace("17:10","17:30").replace("klokken 17:30.","klokken 17:10."),{},0],
+  [booked("17:10"),limit("17:30"),main.replace("Kursholder","Vakten"),{},0],
+  [booked("17:40","kan møte tidligst"),limit("17:30"),late,{},1],
+  [booked("17:40","kan møte tidligst"),limit("17:30"),late.replace("kan møte tidligst","har bekreftet"),{},0],
+  [booked("17:30"),limit("17:30","før"),late.replace("kan møte tidligst","har bekreftet").replace("17.40","17.30"),{},0],
+  [booked("17:10"),limit("17:30"),main,{uncertainty:"Kursholder har bekreftet klokken 17:25 og rekker fristen klokken 17:30."},0],
+ ];
+ for(const [note,article,insight,override,wanted] of cases){
+   const pair={note,article};
+   const c={...observationCandidate(pair,insight),why_it_matters:"Bekreft rommet før kursprogrammet deles.",...override};
+   const {response}=await run([[c]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({note,article,insight,override,errors:response.validation_errors}));
+   if(!wanted) assert.ok(response.validation_errors.some(code=>code.includes("paired_deadline_decision_")));
+ }
+});
+
+test("undated course excerpts can support confirmation, not a booking instruction",async()=>{
+ const note="Høstmøtet har avtalt med foredragsholder at hun kan komme tidligst klokken 18.";
+ const article="Høstmøtet får hovedsalen hvis foredragsholder kommer innen klokken 18. Ellers brukes sal D.";
+ for(const [insight,wanted] of [
+  ["Bruk hovedsalen til Høstmøtet. Foredragsholder kan komme klokken 18 og rekker fristen klokken 18.",0],
+  ["Avklar om foredragsholder har bekreftet klokken 18 før hovedsalen bestilles.",1],
+ ]){
+   const pair={note,article};
+   const c={...observationCandidate(pair,insight),why_it_matters:"Bekreft rommet før programmet deles."};
+   const {response}=await run([[c]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify(response.validation_errors));
+   if(!wanted) assert.ok(response.validation_errors.includes("candidate:0:paired_deadline_decision_needs_review"));
+ }
+});
+
+test("a scoped arrival question recognizes a Norwegian role inflection but not a different room or event",async()=>{
+ const note="Kursleder til Årsmøtet 2027-11-03 kan møte tidligst klokken 17:10.";
+ const article="Årsmøtet 3. november 2027 får møterom D hvis kursleder møter innen klokken 17:25. Ellers brukes sal E.";
+ const question="Avklar om kurslederen kan bekrefte oppmøte før fristen for møterom D.";
+ const exact=question.replace("kurslederen","kursleder");
+ const scoped=question.replace("oppmøte før","oppmøte til Årsmøtet 3. november 2027 før");
+ for (const [n,a,insight,wanted] of [
+  [note,article,question,1], [note,article,exact,1], [note,article,scoped,1],
+  [note,article,question.replace("møterom D","Årsmøtet"),1],
+  [note,article,scoped.replace("møterom D","Årsmøtet"),0],
+  [note,article,exact.replace("møterom D","møterom X"),0],
+  [note,article,exact.replace("møterom D","sal E"),0],
+  [note,article,exact.replace("kursleder","vaktleder"),0],
+  [note,article,scoped.replace("3. november","4. november"),0],
+  [note,article,scoped.replace("Årsmøtet","Samlingen"),0],
+  [note,article.replace("3. november","4. november"),exact,0],
+  [note,article+" Rettelse: Fristen er flyttet.",exact,0],
+  [note,article,question+" Bestill møterom D uten bekreftelse.",0],
+ ]){
+  const pair={note:n,article:a};
+  const c={...observationCandidate(pair,insight),why_it_matters:"Bekreft rommet før programmet deles."};
+  const {response}=await run([[c]],undefined,pair);
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({n,a,insight,errors:response.validation_errors}));
+  if(wanted) assert.deepEqual(response.evidence_sources,[["note","article"]]);
+ }
+});

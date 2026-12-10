@@ -9,7 +9,8 @@ const monthNames = ["januar","februar","mars","april","mai","juni","juli","augus
 const month = monthNames.join("|");
 const date = String.raw`(?<date>20\d{2}-\d{2}-\d{2}|\d{1,2}\.\s+(?:${month})\s+20\d{2})`;
 const dayMarker = String.raw`(?:den\s+)?${date}`;
-const clock = String.raw`(?<clock>(?:[01]?\d|2[0-3])[:.][0-5]\d)`;
+const clockValue = String.raw`(?:[01]?\d|2[0-3])[:.][0-5]\d`;
+const clock = `(?<clock>${clockValue})`;
 // Recognize the relationship independently of the duration spelling. A
 // recognized comparison with an unquantifiable gap must not pass unchecked.
 const duration = String.raw`(?<gap>[^.!?\r\n]{1,100}?)`;
@@ -79,31 +80,69 @@ const deadlineDay = String.raw`(?:\s+${date})?`;
 const appointmentAt = new RegExp(String.raw`^(?<person>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay} (?<mode>har bekreftet oppmøte|kan møte tidligst) klokken ${clock}\.`,"iu");
 const deadlineRule = new RegExp(String.raw`^(?<event>${deadlineLabel})${deadlineDay} får (?<room>${deadlineLabel}) hvis (?<person>${deadlineLabel}) møter (?<operator>innen|før) klokken ${clock}\. Ellers brukes (?<fallback>${deadlineLabel})\.`,"iu");
 const roomRecommendation = new RegExp(String.raw`^Bruk (?<room>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay}$`,"iu");
+// Only a complete time comparison attached to a recognized room decision.
+// The two clocks and arrival status are separate asserted facts.
+const deadlinePremise = new RegExp(String.raw`^(?<person>${deadlineLabel}) (?<mode>har bekreftet(?: oppmøte)?|kan møte tidligst) klokken (?<arrival>${clockValue})(?: (?<relation>og rekker|og rekker ikke) fristen|, (?<order>etter) fristen) klokken (?<limit>${clockValue})$`,"iu");
+
+
+const arrivalQuestion = new RegExp(String.raw`^Avklar om (?<person>${deadlineLabel}) kan bekrefte oppmøte(?: til (?<event>${deadlineLabel})${deadlineDay})? før fristen for (?<target>${deadlineLabel})\??$`,"iu");
+function sameDeadlineRole(value,sourceRole) {
+  const [answer,source]=[value,sourceRole].map(normalizeVenue);
+  return answer===source || (/(?:leder|holder|vakt|vert)$/u.test(source) && answer===source+"en");
+}
+
+// Older phrasing can identify a booking rule without proving a calendar
+// date. Detect it for abstention, not to derive a room recommendation.
+const hourOrClock = String.raw`(?:${clockValue}|[01]?\d|2[0-3])`;
+const undatedEarliest = new RegExp(String.raw`^(?<event>${deadlineLabel}) har avtalt med (?<person>${deadlineLabel}) at (?:hun|han|hen|vedkommende) kan komme tidligst klokken ${hourOrClock}\.`,"iu");
+const undatedDeadline = new RegExp(String.raw`^(?<event>${deadlineLabel}) får (?<room>${deadlineLabel}) hvis (?<person>${deadlineLabel}) kommer (?:innen|før) klokken ${hourOrClock}\. Ellers brukes (?<fallback>${deadlineLabel})\.`,"iu");
 
 // Reuse the local clock parser and threshold arithmetic. Do not interpret
 // earliest-possible arrival as a commitment or a completed observation.
-export function validatePairedDeadlineAssertions(candidate,sources,support) {
-  const errors = new Set();
+export function pairedDeadlineReview(candidate,sources,support) {
+  const errors = new Set(), anchors = new Set();
+  const review = {errors,anchors};
   const note=sources.note.trim();
   const article=sources.article.trim();
   const appointment=appointmentAt.exec(note), policy=deadlineRule.exec(article);
-  if (!appointment || !policy) return errors;
-  const claims=["insight","abstraction","why_it_matters","uncertainty"].flatMap(field =>
-    lines(candidate[field]).map(line=>roomRecommendation.exec(line)?.groups).filter(Boolean)
-  );
-  if (!claims.length) return errors;
+  const statements=["insight","abstraction","why_it_matters","uncertainty"].flatMap(field=>lines(candidate[field]));
+  const read = pattern => statements.map(line=>pattern.exec(line)?.groups).filter(Boolean);
+  const claims=read(roomRecommendation), questions=read(arrivalQuestion);
+  if (!claims.length && !questions.length) return review;
+  if (!appointment || !policy) {
+    if (claims.length && undatedEarliest.test(note) && undatedDeadline.test(article)) {
+      errors.add("paired_deadline_decision_needs_review");
+    }
+    return review;
+  }
   const meet=appointment.groups, rule=policy.groups;
   const norm=normalizeVenue;
   const day=meet.date && canonicalDay(meet.date);
   const sameScope=day && rule.date && day===canonicalDay(rule.date) && norm(meet.event)===norm(rule.event) &&
     norm(meet.person)===norm(rule.person) && norm(rule.room)!==norm(rule.fallback);
-  const cited=appointment[0]===note && policy[0]===article &&
-    support.note.some(quote=>quote.trim()===note) && support.article.some(quote=>quote.trim()===article);
+  const noteQuote=support.note.find(quote=>quote.trim()===note);
+  const policyQuote=support.article.find(quote=>quote.trim()===article);
+  const cited=appointment[0]===note && policy[0]===article && noteQuote && policyQuote;
   const head=sameScope && cited ? `Omfang: ${meet.event} ${meet.person} ${day}\nStørrelse: Oppmøtetid` : null;
   const comparison=head ? deriveReviewedThresholdDecision({
     note:`${head}\nMålt: ${clockMinutes(meet.clock)} minutter`,
     article:`${head}\nGrense: ${norm(rule.operator)==="innen" ? "<=" : "<"} ${clockMinutes(rule.clock)} minutter`
   }) : null;
+  if (comparison?.status==="derived") {
+    const currentArrival=clockMinutes(meet.clock), currentLimit=clockMinutes(rule.clock);
+    const earliestOnly=norm(meet.mode)==="kan møte tidligst";
+    for (const premise of read(deadlinePremise)) {
+      const earliestClaim=norm(premise.mode)==="kan møte tidligst";
+      const relation=premise.relation && norm(premise.relation);
+      if (norm(premise.person)!==norm(meet.person) || earliestOnly!==earliestClaim ||
+          clockMinutes(premise.arrival)!==currentArrival || clockMinutes(premise.limit)!==currentLimit ||
+          (premise.order && currentArrival<=currentLimit) ||
+          (relation==="og rekker" && (earliestClaim || !comparison.claim.met)) ||
+          (relation==="og rekker ikke" && comparison.claim.met)) {
+        errors.add("paired_deadline_decision_premise_incorrect");
+      }
+    }
+  }
   for (const claim of claims) {
     if (comparison?.status!=="derived" || norm(claim.event)!==norm(meet.event) ||
         (claim.date && canonicalDay(claim.date)!==day)) {
@@ -117,7 +156,29 @@ export function validatePairedDeadlineAssertions(candidate,sources,support) {
     const expected=comparison.claim.met ? rule.room : rule.fallback;
     if (norm(claim.room)!==norm(expected)) errors.add("paired_deadline_decision_wrong_room");
   }
-  return errors;
+  for (const question of questions) {
+    // In natural Norwegian this construction can name either the room
+    // whose cutoff applies or the event. Both must resolve to this rule.
+    const named=norm(question.target);
+    const targetMatches=named===norm(rule.room) ||
+      (!question.event && named===norm(meet.event) && named!==norm(rule.fallback));
+    if (comparison?.status!=="derived" || !sameDeadlineRole(question.person,meet.person) ||
+        !targetMatches ||
+        (question.event && norm(question.event)!==norm(meet.event)) ||
+        (question.date && canonicalDay(question.date)!==day)) {
+      errors.add("paired_deadline_question_scope");
+    }
+  }
+  const headline=lines(candidate.insight).filter(Boolean);
+  // Only a complete, validated clarification can supply nonlexical anchors.
+  // Do not allow this proof to support trailing claims or other booking advice.
+  if (!errors.size && !claims.length && comparison?.status==="derived" &&
+      norm(meet.mode)==="kan møte tidligst" && comparison.claim.met &&
+      headline.length===1 && arrivalQuestion.test(headline[0])) {
+    anchors.add(noteQuote);
+    anchors.add(policyQuote);
+  }
+  return review;
 }
 
 function timingFacts(text) {
