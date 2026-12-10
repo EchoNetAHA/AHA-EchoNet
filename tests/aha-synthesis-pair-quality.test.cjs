@@ -259,3 +259,31 @@ for (const [month,show] of [["oktober",false],["september",true]]) {
   if(!show) assert.ok(response.validation_errors.includes("candidate:0:paired_seasonal_scope_not_cited"));
  });
 }
+
+test("an unmeasured explanation is not licensed by a grounded headline",async()=>{
+ const pair={
+   note:"Det kom flere låneforespørsler om lydbøker etter skolestart.",
+   article:"Ventetiden for lydbøker ble kortere etter skolestart."
+ };
+ const headline="Flere låneforespørsler om lydbøker og kortere ventetid etter skolestart er ulike mål.";
+ const inferred="En mulig forklaring på kortere ventetid er at biblioteket fikk flere lydboklisenser.";
+ for(const [field,causal_status] of [["abstraction","interpretive"],["why_it_matters","interpretive"],["uncertainty","interpretive"],["why_it_matters","not_causal"]]){
+   const candidate={...observationCandidate(pair,headline),causal_status,
+     uncertainty:"Materialet fastslår ikke hva som endret ventetiden.",[field]:inferred};
+   const {response}=await run([[candidate]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,0,field);
+   assert.ok(response.validation_errors.includes("candidate:0:paired_causal_premise_not_cited"));
+ }
+});
+
+test("a measured premise can support an interpretation but still not a causal finding",async()=>{
+ const pair={
+  note:"Det kom flere låneforespørsler om lydbøker etter skolestart. Biblioteket fikk flere lydboklisenser.",
+  article:"Ventetiden for lydbøker ble kortere etter skolestart."
+ };
+ const candidate={...observationCandidate(pair,"Flere låneforespørsler om lydbøker og kortere ventetid etter skolestart er ulike mål."),causal_status:"interpretive",
+   why_it_matters:"En mulig forklaring på kortere ventetid er at biblioteket fikk flere lydboklisenser.",
+   uncertainty:"Materialet fastslår ikke hva som endret ventetiden."};
+ const {response}=await run([[candidate]],undefined,pair);
+ assert.equal(response.synthesis.candidates.length,1,JSON.stringify(response.validation_errors));
+});

@@ -424,10 +424,14 @@ const explanationPremise = /(?:\b(?:en\s+)?mulig forklaring\b[^.!?;:]{0,95}?\s+(
 const premisePredicator = /\s+(?:er|var|ble|blir|har|hadde|fikk|måtte|kunne|krevde)\s+/iu;
 const qualification = /\b(?:ikke|ingen|aldri|ukjent|usikker(?:t)?|uavklart|hypotese|kanskje|kan ha|kan være|uten å|spurt(?:e)? om|undersøk(?:te|er) om|vurder(?:te|er) om)\b/iu;
 function explicitCausalPremiseUncited(candidate, supportQuotes) {
-  if (candidate.causal_status !== "interpretive") return false;
-  return scopedSentences(candidate.insight).some(sentence => {
+  const fields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
+  return fields.some(field => scopedSentences(candidate[field]).some(sentence => {
+    const hasHeadline = field === "insight";
+    if (!hasHeadline && (sentence.endsWith("?") || /^(?:(?:undersøk|sjekk|avklar|vurder)\s+om\b|(?:det\s+er\s+)?(?:uavklart|ukjent|usikkert)\s+om\b)/iu.test(sentence))) return false;
+    // In secondary fields, inspect explicit hypotheses without mistaking
+    // ordinary decision advice using "fordi" for causal evidence.
     const premise = explanationPremise.exec(sentence)?.[1] ??
-      /\bfordi\s+([^.!?;:]{5,225})/iu.exec(sentence)?.[1];
+      (hasHeadline && candidate.causal_status === "interpretive" ? /\bfordi\s+([^.!?;:]{5,225})/iu.exec(sentence)?.[1] : null);
     if (!premise) return false;
     const split = premisePredicator.exec(premise);
     if (!split) return false;
@@ -442,7 +446,7 @@ function explicitCausalPremiseUncited(candidate, supportQuotes) {
       const words = evidenceAnchorTokens(line);
       return words.some((_,i)=>required.every((word,j)=>words[i+j]===word));
     }));
-  });
+  }));
 }
 
 // Saying that two examples share a season requires a recurring

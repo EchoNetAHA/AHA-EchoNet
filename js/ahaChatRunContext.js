@@ -322,6 +322,12 @@
       }
     }
 
+    function isUsableArticleResult(result) {
+      const article = result?.analysis;
+      return result?.ok === true && article?.access_status === "full"
+        && Boolean(article.short_summary || article.main_points?.length);
+    }
+
     async function prepareRetrieval(submission, textarea) {
       const { cleanText, urlInfo, transientAnalysisDocument, mayPersist, persistedUserMessage, linkReadPromise } = submission;
       const sourceKind = urlInfo.isSourceAction ? "url" : "pasted_text";
@@ -349,13 +355,16 @@
         // state. The first URL remains the primary source, even on denial.
         const primary = results?.[0];
         const article = primary?.analysis;
-        const usable = primary?.ok === true && article?.access_status === "full"
-          && Boolean(article.short_summary || article.main_points?.length);
-        if (!usable) {
-          const reason = ["blocked", "paywall"].includes(primary?.access_status)
-            ? "Jeg fikk ikke tilgang til artikkelteksten."
-            : "Jeg fant ikke nok av artikkelteksten til å analysere den.";
-          const message = `${reason} Lim inn et utdrag du har tilgang til, så kan jeg analysere det.`;
+        if (!isUsableArticleResult(primary)) {
+          const unavailable = ["blocked", "paywall"].includes(primary?.access_status);
+          const otherReadable = Array.isArray(results) && results.slice(1).some(isUsableArticleResult);
+          const reason = unavailable
+            ? (otherReadable ? "Jeg fikk ikke tilgang til teksten i den første lenken." : "Jeg fikk ikke tilgang til artikkelteksten.")
+            : (otherReadable ? "Jeg fant ikke nok av teksten i den første lenken." : "Jeg fant ikke nok av artikkelteksten til å analysere den.");
+          const next = otherReadable
+            ? "En annen lenke kunne leses, men er ikke brukt som erstatning. Lim inn et utdrag fra den første, eller send en lesbar lenke alene."
+            : "Lim inn et utdrag du har tilgang til, så kan jeg analysere det.";
+          const message = `${reason} ${next}`;
           if (textarea) textarea.value = "";
           analysis.clearActiveAnalysisState(analysisRun, reason);
           ui.appendChat("aha", message);

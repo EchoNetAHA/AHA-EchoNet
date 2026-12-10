@@ -5,7 +5,7 @@ const vm=require("node:vm");
 
 const url="https://example.invalid/aha-synthetic-article";
 const clue="Prøvekilden beskriver to forskjellige køer.";
-function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[], managed=false, rejectLocalSourceWrite=false, stubRemote=false}) {
+function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[], managed=false, rejectLocalSourceWrite=false, stubRemote=false, linkFixtures=null, inputOverride=null}) {
   const writes=[], remote=[], storage=new Map(), status={textContent:""}, visible=[], processing=[];
   let activeRun, candidateCalls=0, modelCalls=0;
   const draft={id:"run-synthetic"};
@@ -19,7 +19,17 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
       writes.push(key);storage.set(key,value);
     }},
     AHARepository: stubRemote ? {saveSourceEvent(event){remote.push(event.source_type);return new Promise(()=>{});}} : undefined,
-    fetch:async()=>{fetches++;await ready;return {ok:httpOk,status:httpOk ? 200 : 503,json:async()=>({ok:true,access_status:access,source:{url,title:"Prøvekilde"},policy:{transient_fulltext_read:true},analysis:hasContent ? {main_points:[clue]} : {claims:ungroundedClaims}})};}
+    fetch:async(_endpoint, request)=>{
+      fetches++;
+      await ready;
+      const requested=linkFixtures ? JSON.parse(request.body).url : url;
+      const fixture=linkFixtures?.[requested];
+      return {ok:httpOk,status:httpOk ? 200 : 503,json:async()=>({
+        ok:true,access_status:fixture?.access || access,source:{url:requested,title:fixture?.title || "Prøvekilde"},
+        policy:{transient_fulltext_read:true},analysis:fixture ? {main_points:fixture.points || []}
+          : hasContent ? {main_points:[clue]} : {claims:ungroundedClaims}
+      })};
+    }
   };
   ctx.window=ctx;
   vm.createContext(ctx);
@@ -45,7 +55,7 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
     ui:{renderChatMemoryStatus(){}, appendChat(role,value){visible.push([role,value]);},
       setStatusNote(value){status.textContent=value;},setProcessing(value){processing.push(value);}}
   });
-  const input=direct ? url : `Her er mine observasjoner, med ${url} som referanse.`;
+  const input=inputOverride || (direct ? url : `Her er mine observasjoner, med ${url} som referanse.`);
   return {run:()=>runtime.prepareSubmission(input), prepareText:text=>runtime.prepareSubmission(text), submit:(box)=>runtime.submitAhaChatMessage(input,box),
     prepare:()=>runtime.prepareRetrieval(runtime.prepareSubmission(input)),visible,processing,
     calls:()=>[candidateCalls,modelCalls],
@@ -232,4 +242,44 @@ test("no permission means no local or remote write attempt",async()=>{
   assert.deepEqual(x.writes,[]);
   assert.deepEqual(x.remote,[]);
   assert.match(x.status.textContent,/ikke lagret lokalt/iu);
+});
+
+test("a readable unrelated link is not substituted for a blocked primary; Chat explains the distinction",async()=>{
+  const primary="https://example.invalid/foerste";
+  const second="https://example.invalid/andre";
+  const x=setup({saving:false,inputOverride:primary+"\n"+second,linkFixtures:{
+    [primary]:{access:"paywall",title:"Den utilgjengelige hovedkilden"},
+    [second]:{access:"full",title:"Bare referanse",points:["Helt annet emne om solceller."]}
+  }});
+  const result=await x.submit({value:""});
+  assert.equal(result.type,"source_unavailable");
+  assert.deepEqual(x.calls(),[0,0]);
+  assert.deepEqual(x.writes,[]);
+  const response=x.visible.find(x=>x[0]==="aha")[1];
+  assert.doesNotMatch(response,/solceller/iu);
+  assert.match(response,/første lenken.*annen lenke.*ikke brukt.*send.*alene/iu);
+});
+
+test("multiple accessible links do not bleed secondary content into the primary analysis",async()=>{
+  const primary="https://example.invalid/primar",second="https://example.invalid/referanse";
+  const x=setup({saving:false,inputOverride:primary+"\n"+second,linkFixtures:{
+    [primary]:{access:"full",title:"Køløsning",points:["Tre køer på stasjonen."]},
+    [second]:{access:"full",title:"Plan for solceller",points:["Solceller på rådhuset."]}
+  }});
+  const context=await x.prepare();
+  assert.match(context.analysisInputText,/Tre køer/);
+  assert.doesNotMatch(context.analysisInputText,/solceller/iu);
+  assert.deepEqual(x.calls(),[1,0]);
+  assert.deepEqual(x.writes,[]);
+});
+
+test("Chat does not suggest a separately readable link when all links are blocked",async()=>{
+  const a="https://example.invalid/foerste",b="https://example.invalid/andre";
+  const x=setup({saving:false,inputOverride:a+"\n"+b,linkFixtures:{
+    [a]:{access:"paywall"},[b]:{access:"blocked"}
+  }});
+  assert.equal((await x.submit({value:""})).type,"source_unavailable");
+  assert.doesNotMatch(x.visible.find(x=>x[0]==="aha")[1],/send.*lenke.*alene/iu);
+  assert.deepEqual(x.calls(),[0,0]);
+  assert.deepEqual(x.writes,[]);
 });
