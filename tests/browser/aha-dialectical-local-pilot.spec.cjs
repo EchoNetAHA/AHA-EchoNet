@@ -92,3 +92,46 @@ test("legacy unstamped corpus comparison remains stable but a content edit rejec
  await expect(page.locator("#pilot-status")).toContainText("endret");
  await expect(page.locator("#pilot-result")).toBeEmpty();
 });
+
+async function fillReflection(page,sourceQuote=quote){
+ for(const [key,text] of Object.entries({incoming_quote:sourceQuote,contribution:"Rammer kan ha ulik effekt avhengig av handlingsrom.",preserved:"Rammer påvirker mulighetene.",changed:"Virkningen er betinget.",alternative:"Gruppene kan ha ulik erfaring.",open_question:"Hva skiller handlingsrommet?",reason:"Situasjonene kan ha ulikt utfall.",uncertainty:"Ingen sikker årsak."}))
+  await page.locator("#pilot-"+key).fill(text);
+ await page.locator("#pilot-submit").click();
+ await expect(page.locator("#pilot-result")).toContainText("Ditt lokale refleksjonsutkast");
+}
+test("revise, retain, and continue a question with a second approved source without writes",async({page})=>{
+ const {external,errors}=await open(page);
+ const text="Faste rammer styrker kreativ utforskning når lydvalgene er frie.";
+ await put(page,{notes:[...seed.notes,{id:"note-2",title:"Ny betingelse",text,last_source_event_id:"src-2"}],
+ sources:[...seed.sources,{id:"src-2",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Ny betingelse",text,user_created:true,meta:{note_id:"note-2"}}],
+ corpus:[...seed.corpus,{id:"new-2",source:"aha_notes",sourceType:"note",sourceId:"note-2",text,status:"approved",consent:{useForKnowledge:true}}]});
+ const before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ await choose(page);await page.locator("#pilot-inspect").click();await page.locator("#pilot-discuss").click();
+ await fillReflection(page);await page.locator("#pilot-revise").click();
+ await expect(page.locator("#pilot-open_question")).toHaveValue("Hva skiller handlingsrommet?");
+ await page.locator("#pilot-open_question").fill("Hvilke lydvalg er fortsatt åpne?");
+ await page.locator("#pilot-submit").click();await page.locator("#pilot-keep").click();
+ await expect(page.locator("#pilot-reflections")).toBeVisible();
+ await expect(page.locator("#pilot-reflection-list summary")).toHaveText("Hvilke lydvalg er fortsatt åpne?");
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ await page.locator("#pilot-incoming").selectOption({label:"Ny betingelse"});
+ await page.locator("#pilot-inspect").click();
+ await expect(page.locator(".pilot-follow-context")).toContainText("Hvilke lydvalg er fortsatt åpne?");
+ await expect(page.locator(".pilot-follow-context")).toContainText("ikke belegg");
+ await page.locator("#pilot-remove-reflection-1").click();
+ await expect(page.locator("#pilot-reflections")).toBeHidden();
+ await expect(page.locator(".pilot-follow-context")).toHaveCount(0);
+ await page.locator("#pilot-stop").click();
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
+ expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});
+test("retained question cannot survive an explicit source-only invalidation",async({page})=>{
+ await open(page);await choose(page);await page.locator("#pilot-inspect").click();
+ await page.locator("#pilot-discuss").click();await fillReflection(page);
+ await page.locator("#pilot-keep").click();await expect(page.locator("#pilot-reflections")).toBeVisible();
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent("aha:source-only",{detail:{sourceEvent:{id:"src-1"}}})));
+ await expect(page.locator("#pilot-reflection-list")).toBeEmpty();
+ await expect(page.locator("#pilot-result")).toBeEmpty();
+ await expect(page.locator("#pilot-selection")).toBeHidden();
+});

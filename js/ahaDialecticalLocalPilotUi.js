@@ -3,6 +3,7 @@
   const doc=global.document,$=id=>doc.getElementById(id);
   const pilot=global.AHADialecticalLocalPilot.create();
   const watch=global.AHADialecticalWatch.create({pilot});
+  const reflections=global.AHADialecticalReflectionSession.create({pilot});
   let choices=null,watching=false,rendered=null,scanBusy=false,scanAgain=false,epoch=0;
   const relevantStorage=new Set(["aha_notes_v1","aha_source_events_v1","aha_training_corpus_v1","aha_meta_insights_memory_v1"]);
   const types=[["unresolved_tension","Uløst motsetning"],["new_condition","Ny betingelse"],["counterexample","Moteksempel"],
@@ -10,7 +11,7 @@
   function el(tag,text){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
   function button(text,id){const n=el("button",text);n.type="button";n.id=id;return n;}
   function clearResult(){pilot.stop();$("pilot-result").replaceChildren();}
-  function stop(){epoch++;watching=false;rendered=null;scanAgain=false;watch.stop();clearResult();choices=null;$("pilot-incoming").replaceChildren();$("pilot-prior").replaceChildren();$("pilot-incoming").disabled=false;$("pilot-prior").disabled=false;$("pilot-inspect").hidden=false;$("pilot-watch").hidden=false;$("pilot-selection").hidden=true;$("pilot-status").textContent="";$("pilot-start").hidden=false;}
+  function stop(){reflections.clear();clearReflections();epoch++;watching=false;rendered=null;scanAgain=false;watch.stop();clearResult();choices=null;$("pilot-incoming").replaceChildren();$("pilot-prior").replaceChildren();$("pilot-incoming").disabled=false;$("pilot-prior").disabled=false;$("pilot-inspect").hidden=false;$("pilot-watch").hidden=false;$("pilot-selection").hidden=true;$("pilot-status").textContent="";$("pilot-start").hidden=false;}
   function options(select,rows){
     select.replaceChildren();
     const placeholder=el("option","Velg …");placeholder.value="";placeholder.disabled=true;placeholder.selected=true;select.append(placeholder);
@@ -24,21 +25,67 @@
     const l=el("label",label),t=el("textarea");t.id="pilot-"+key;l.htmlFor=t.id;
     t.rows=2;t.required=true;t.maxLength=max;t.value=initial;form.append(l,t);return t;
   }
-  function showDraft(card,draft){
+  function clearReflections(){
+    $("pilot-reflection-list").replaceChildren();
+    $("pilot-reflections").hidden=true;
+  }
+  function renderReflections(){
+    clearReflections();
+    if(doc.hidden)return;
+    const rows=reflections.list();
+    $("pilot-reflections").hidden=!rows.length;
+    for(const {id,draft} of rows.slice().reverse()){
+      const item=el("details");item.className="pilot-retained";
+      item.append(el("summary",draft.open_question),el("p",draft.contribution));
+      for(const [label,value] of [["Tidligere innsikt",draft.prior_statement.claim],["Belegg",draft.source_anchor.quote],
+        ["Bevart",draft.preserved],["Endret",draft.changed],["Alternativ",draft.alternative],
+        ["Usikkerhet",draft.uncertainty],["Begrunnelse",draft.reason]]){
+        const p=el("p");p.append(el("strong",label+": "),doc.createTextNode(value));item.append(p);
+      }
+      const remove=button("Fjern fra økten","pilot-remove-reflection-"+id);
+      remove.addEventListener("click",()=>{
+        reflections.remove(id);renderReflections();
+        // A displayed follow-up may refer to the removed draft.
+        for(const node of doc.querySelectorAll(".pilot-follow-context"))node.remove();
+      });
+      item.append(remove);$("pilot-reflection-list").append(item);
+    }
+  }
+  function showDraft(card,packet,decision,draft){
     card.replaceChildren(el("p","Ditt lokale refleksjonsutkast"),el("h2",draft.contribution));
     const fields=[["Tidligere innsikt",draft.prior_statement.claim],["Kildebelegg",draft.source_anchor.quote],
       ["Hva bevares",draft.preserved],["Hva endres",draft.changed],["Alternativ forklaring",draft.alternative],
-      ["Usikkerhet",draft.uncertainty],["Tenk videre",draft.open_question]];
+      ["Usikkerhet",draft.uncertainty],["Tenk videre",draft.open_question],["Begrunnelse",draft.reason]];
     for(const [label,value] of fields){const d=el("details");d.append(el("summary",label),el("p",value));card.append(d);}
     card.append(el("p","Ditt utkast er kildeforankret, men ikke en verifisert faglig konklusjon. Det er ikke lagret."));
-    const end=button("Ferdig – tøm utkast","pilot-finish");end.addEventListener("click",finishCurrent);card.append(end);
+    const actions=el("div");actions.className="pilot-actions";
+    const revise=button("Bearbeid utkast","pilot-revise"),keep=button("Behold spørsmålet i økten","pilot-keep"),end=button("Ferdig – tøm utkast","pilot-finish");
+    const feedback=el("p");feedback.id="pilot-retain-status";feedback.setAttribute("role","status");
+    revise.addEventListener("click",()=>{
+      if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}
+      card.replaceChildren(el("h2","Bearbeid utkastet videre"),el("p",packet.prior.claim));
+      const source=el("details");source.append(el("summary","Les den nye kilden"),el("p",packet.incoming.text));card.append(source);
+      openEditor(card,packet,null,decision,()=>showDraft(card,packet,decision,draft));
+    });
+    keep.addEventListener("click",()=>{
+      try{
+        reflections.save(packet,decision);renderReflections();
+        if(watching){finishCurrent();}
+        else{clearResult();$("pilot-status").textContent="Spørsmålet er beholdt i denne økten. Velg en ny godkjent kilde for å tenke videre.";}
+      }catch{
+        if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}
+        feedback.textContent="Utkastet kunne ikke beholdes. Fjern en tråd hvis økten er full (maks "+reflections.limit+"), eller kontroller kildene.";
+      }
+    });
+    end.addEventListener("click",finishCurrent);actions.append(revise,keep,end);card.append(actions,feedback);
   }
-  function openEditor(card,packet,actions){
-    actions.remove();
+  function openEditor(card,packet,actions,initialDecision=null,onCancel=null){
+    actions?.remove();
     const heading=el("h3","Bearbeid forbindelsen");
     const form=el("form");form.id="pilot-review-form";
     const l=el("label","Type faglig bidrag"),relation=el("select");relation.id="pilot-relation";l.htmlFor=relation.id;
     for(const [value,label] of types){const o=el("option",label);o.value=value;relation.append(o);}
+    if(initialDecision)relation.value=initialDecision.relation;
     form.append(l,relation);
     const fields={};
     for(const [key,label,initial,max] of [
@@ -50,11 +97,11 @@
       ["open_question","Hva bør undersøkes videre?",""],
       ["reason","Hvorfor er forbindelsen verdt å undersøke?",""],
       ["uncertainty","Hva er fortsatt usikkert?",""]]){
-      fields[key]=addField(form,key,label,initial,max);
+      fields[key]=addField(form,key,label,initialDecision?.[key]??initial,max);
     }
     const footer=el("div");footer.className="pilot-actions";
     const submit=el("button","Vis utkast");submit.type="submit";submit.id="pilot-submit";
-    const cancel=button("Avbryt","pilot-cancel");cancel.addEventListener("click",()=>{heading.remove();form.remove();card.append(actions);});
+    const cancel=button("Avbryt","pilot-cancel");cancel.addEventListener("click",()=>{if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}if(onCancel){onCancel();return;}heading.remove();form.remove();if(actions)card.append(actions);});
     footer.append(submit,cancel);form.append(footer);
     const feedback=el("p");feedback.id="pilot-review-status";feedback.setAttribute("role","status");form.append(feedback);
     card.append(heading,form);fields.incoming_quote.focus();
@@ -62,7 +109,7 @@
       event.preventDefault();
       const decision={relation:relation.value};
       for(const [key,input] of Object.entries(fields))decision[key]=input.value;
-      try{const d=pilot.submit(packet,decision);showDraft(card,d);$("pilot-status").textContent="Utkast kontrollert mot gjeldende kilder.";}
+      try{const d=pilot.submit(packet,decision);showDraft(card,packet,decision,d);$("pilot-status").textContent="Utkast kontrollert mot gjeldende kilder.";}
       catch{
         if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret eller godkjenningen er trukket tilbake.";return;}
         feedback.textContent="Utkastet kunne ikke valideres. Kontroller at sitatet finnes ordrett og entydig, og skill mellom bevart innsikt, endring og alternativ forklaring.";
@@ -72,6 +119,14 @@
   function showPacket(packet){
     const card=el("article");card.append(el("h2",packet.question),el("p","Tidligere innsikt: "+packet.prior.claim));
     const detail=el("details");detail.append(el("summary","Les den nye kilden"),el("p",packet.incoming.text));card.append(detail);
+    const previous=reflections.contextFor(packet);
+    if(previous){
+      const context=el("aside");context.className="pilot-follow-context";
+      context.append(el("h3","Fortsett en tidligere undersøkelse"),
+        el("p",previous.draft.open_question),el("p",previous.draft.contribution),
+        el("p","Ditt tidligere utkast er en hypotese til refleksjon, ikke belegg for den nye kilden."));
+      card.append(context);
+    }
     card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
     const actions=el("div");actions.className="pilot-actions";
     const discuss=button("Tenk videre","pilot-discuss"),dismiss=button("Avvis","pilot-dismiss");
@@ -118,7 +173,10 @@
       if(!watching||captured!==epoch)return;
       if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();return;}
       if(!report.enabled){stop();$("pilot-status").textContent="Oppfølgingen er avsluttet. Kildegrunnlaget er ikke lenger tilgjengelig.";return;}
-      const key=report.active?JSON.stringify(report.active):null;
+      renderReflections();
+      // Recompute any displayed earlier question after live approval checks.
+      const context=report.active?reflections.contextFor(report.active):null;
+      const key=report.active?JSON.stringify([report.active,context]):null;
       if(key!==rendered){
         $("pilot-result").replaceChildren();rendered=key;
         if(report.active){showPacket(report.active);$("pilot-status").textContent="Ny mulig forbindelse. Ikke en ferdig innsikt.";}
@@ -148,7 +206,16 @@
   });
   for(const id of ["pilot-incoming","pilot-prior"])$(id).addEventListener("change",()=>{clearResult();updateButton();$("pilot-status").textContent="Velg Undersøk forbindelsen.";});
   $("pilot-stop").addEventListener("click",stop);
-  global.addEventListener("storage",event=>{if(watching){if(event.key===null||relevantStorage.has(event.key))runWatchScan();}else stop();});
+  global.addEventListener("storage",event=>{
+    if(watching){if(event.key===null||relevantStorage.has(event.key)){
+      clearReflections();
+      for(const n of doc.querySelectorAll(".pilot-follow-context"))n.remove();
+      runWatchScan();
+    }}else stop();
+  });
+  // A source-only invalidation is stronger than a cached historical marker.
+  // End the entire session rather than allowing retained material to reappear.
+  global.addEventListener("aha:source-only",()=>stop());
   global.addEventListener("pagehide",stop);
-  doc.addEventListener("visibilitychange",()=>{if(watching){if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();}else runWatchScan();}else if(doc.hidden)stop();});
+  doc.addEventListener("visibilitychange",()=>{if(watching){if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();clearReflections();}else runWatchScan();}else if(doc.hidden)stop();});
 })(window);

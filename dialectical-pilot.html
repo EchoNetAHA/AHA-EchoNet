@@ -13,7 +13,7 @@
 <a href="personal-ai.html">Tilbake til Personal AI</a>
 <h1>Tenk videre</h1>
 <p>Undersøk hvordan godkjent kunnskap kan utfordre en tidligere innsikt.</p>
-<p class="pilot-note">Lokal prøve. Ingen modellkall, lagring eller automatisk oppdatering av innsikter. Du velger selv hva som undersøkes.</p>
+<p class="pilot-note">Lokal prøve. Ingen modellkall, varig lagring eller automatisk oppdatering av innsikter. Du velger selv hva som undersøkes. Du kan holde et refleksjonsutkast i denne økten og bruke spørsmålet når du undersøker en ny kilde.</p>
 <button type="button" id="pilot-start">Velg godkjente kilder</button>
 <section id="pilot-selection" hidden>
 <label for="pilot-incoming">Ny kunnskap</label>
@@ -25,6 +25,11 @@
 </section>
 <p id="pilot-status" role="status" aria-live="polite"></p>
 <section id="pilot-result" aria-live="polite"></section>
+<section id="pilot-reflections" aria-labelledby="pilot-reflections-title" hidden>
+<h2 id="pilot-reflections-title">Tråder å tenke videre på</h2>
+<p class="pilot-note">Dine utkast i denne fanen – ikke godkjente innsikter. Kildene kontrolleres på nytt. Avslutt økten for å tømme alt.</p>
+<div id="pilot-reflection-list"></div>
+</section>
 </main>
 <script src="js/ahaSources.js"></script>
 <script src="js/ahaNotes.js"></script>
@@ -37,6 +42,7 @@
 <script src="js/ahaDialecticalReview.js"></script>
 <script src="js/ahaDialecticalLocalPilot.js"></script>
 <script src="js/ahaDialecticalWatch.js"></script>
+<script src="js/ahaDialecticalReflectionSession.js"></script>
 <script src="js/ahaDialecticalLocalPilotUi.js"></script>
 </body>
 </html>

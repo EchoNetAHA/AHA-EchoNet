@@ -1,13 +1,13 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 function fixture(){
  const context={console};context.window=context;vm.createContext(context);
- for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
+ for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalReflectionSession"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
  const source={id:"s",source_type:"note",source_app:"aha",content_type:"text",text:"Faste rammer styrker kreativ utforskning.",user_created:true,meta:{semantic_insight_eligible:true,role:"user"}};
  const rows=[{id:"new",sourceId:"s",title:"Ny kilde",text:source.text,status:"approved",local_only:true,consent:{useForKnowledge:true}},{id:"old",sourceId:"old-insight",sourceType:"insight",title:"Tidligere",text:"Faste rammer svekker kreativ utforskning.",status:"approved",local_only:true,consent:{useForKnowledge:true}}];
  const notes=[];
  const handlers=new Map(),target={addEventListener(n,f){handlers.set(n,f)},removeEventListener(n){handlers.delete(n)}};
  const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims:[]})}),getSources:()=>({loadSourceEvents:()=>[source]}),getNotes:()=>({load:()=>notes}),target});
- return {pilot,source,rows,handlers,notes};
+ return {pilot,source,rows,handlers,notes,session:()=>context.AHADialecticalReflectionSession.create({pilot})};
 }
 const selection={claim_ids:[],corpus_ids:["old"]};
 test("explicit historical source inspection uses actual local comparison and relation classifier",()=>{
@@ -81,4 +81,56 @@ test("manual rejection and exact quote validation use existing review policy",()
  const rejected=h.pilot.submit(p,{relation:"unrelated",reason:"Ingen vesentlig sammenheng.",uncertainty:"Uavklart.",
   incoming_quote:null,contribution:null,preserved:null,changed:null,alternative:null,open_question:null});
  assert.equal(rejected.status,"suppressed_by_reviewer");
+});
+
+test("retained drafts are explicitly saved, isolated, rechecked and never replace active review",()=>{
+ const h=actualNote(fixture()),p=h.pilot.inspect("s",selection).packets[0],session=h.session();
+ assert.equal(session.list().length,0);
+ const d={...draft},id=session.save(p,d);
+ assert.equal(session.list().length,1);
+ assert.equal(session.list()[0].id,id);
+ assert.equal(session.list()[0].draft.canonical_write,false);
+ assert.equal(session.list()[0].draft.persistent_write,false);
+ assert.equal(h.pilot.isCurrent(p),true);
+ d.contribution="Modified externally";session.list()[0].draft.contribution="Modified externally";
+ assert.equal(session.list()[0].draft.contribution,draft.contribution);
+ assert.equal(session.save(p,{...draft,open_question:"Hvilke valg er åpne?"}),id);
+ assert.equal(session.list().length,1);
+ assert.equal(session.list()[0].draft.open_question,"Hvilke valg er åpne?");
+ assert.equal(session.contextFor(p),null);
+ const next={...p,incoming:{...p.incoming,source_event_id:"other"}};
+ assert.equal(session.contextFor(next).id,id);
+ assert.equal(session.contextFor({...next,prior:{...p.prior,claim:"Other"}}),null);
+ session.remove(id);assert.equal(session.list().length,0);
+});
+test("retained drafts permanently disappear on source edit or consent revocation",()=>{
+ for(const mutate of [h=>h.notes[0].text+=" Endret.",h=>h.rows[0].consent.useForKnowledge=false,h=>h.rows[1].status="raw"]){
+  const h=actualNote(fixture()),p=h.pilot.inspect("s",selection).packets[0],session=h.session();
+  session.save(p,draft);h.pilot.stop();mutate(h);
+  assert.equal(session.list().length,0);
+  h.notes[0].text=h.source.text;h.rows[0].consent.useForKnowledge=true;h.rows[1].status="approved";
+  assert.equal(session.list().length,0);
+  assert.equal(h.handlers.size,0);
+ }
+});
+test("no suppressed or invalid draft can enter the session; explicit clear works",()=>{
+ const h=actualNote(fixture()),p=h.pilot.inspect("s",selection).packets[0],session=h.session();
+ const suppressed={relation:"unrelated",reason:"Ingen sammenheng.",uncertainty:"Uavklart.",
+  incoming_quote:null,contribution:null,preserved:null,changed:null,alternative:null,open_question:null};
+ assert.throws(()=>session.save(p,suppressed),/Only a reviewed draft/);
+ assert.throws(()=>session.save(p,{...draft,incoming_quote:"Falskt sitat."}),/source quote/);
+ assert.equal(session.list().length,0);
+ session.save(p,draft);session.clear();assert.equal(session.list().length,0);
+});
+test("reflection session has a bounded capacity, rejects stale input and permits explicit removal",()=>{
+ // Capacity can be tested without weakening the real integration tests above.
+ const draftFor=(p,d)=>({status:"draft_for_human_review",source_event_id:p.incoming.source_event_id,prior_statement:p.prior,...d});
+ const context={};context.window=context;vm.createContext(context);
+ vm.runInContext(fs.readFileSync("js/ahaDialecticalReflectionSession.js","utf8"),context);
+ const active={submit:draftFor,recheckHistorical:draftFor},s=context.AHADialecticalReflectionSession.create({pilot:active});
+ const p=i=>({prior:{kind:"approved_insight",record_id:"old",claim:"Prior"},incoming:{source_event_id:"s"+i}});
+ for(let i=0;i<s.limit;i++)s.save(p(i),draft);
+ assert.throws(()=>s.save(p(100),draft),/full/);
+ assert.equal(s.list().length,s.limit);
+ s.remove(s.list()[0].id);s.save(p(100),draft);assert.equal(s.list().length,s.limit);
 });

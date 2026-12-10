@@ -52,7 +52,23 @@
       try{return review.review(active.sourceId,active.selection,packet,decision);}
       catch(error){if(!isCurrent(packet))stop();throw error;}
     }
-    return Object.freeze({list,inspect,current,isCurrent,submit,stop});
+    // Reopen a retained historical packet using a separate, short-lived local
+    // pilot so the active watcher/card is not replaced. No trust in cached text.
+    function recheckHistorical(packet,decision){
+      const prior=packet?.prior,incoming=packet?.incoming;
+      if(!validId(prior?.record_id)||!validId(incoming?.source_event_id)||
+         !["approved_insight","confirmed_self_insight"].includes(prior.kind))throw Error("Invalid retained packet");
+      const selected={claim_ids:prior.kind==="confirmed_self_insight"?[prior.record_id]:[],
+        corpus_ids:prior.kind==="approved_insight"?[prior.record_id]:[]};
+      const verifier=create({getCorpus,getMemory,getSources,getNotes,target});
+      try{
+        const report=verifier.inspect(incoming.source_event_id,selected);
+        const currentPacket=report.packets?.find(p=>JSON.stringify(p)===JSON.stringify(packet));
+        if(!currentPacket)throw Error("Retained material is no longer current");
+        return verifier.submit(currentPacket,decision);
+      }finally{verifier.stop();}
+    }
+    return Object.freeze({list,inspect,current,isCurrent,submit,recheckHistorical,stop});
   }
   global.AHADialecticalLocalPilot=Object.freeze({create});
 })(window);
