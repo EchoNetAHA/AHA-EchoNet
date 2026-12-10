@@ -442,6 +442,37 @@ const qualification = /\b(?:ikke|ingen|aldri|ukjent|usikker(?:t)?|uavklart|hypot
 const premiseRevisionLabel = /^\s*(?:rettelse|korrigering|oppdatert):\s*/iu;
 const comparablePremise = text => text.trim().replace(/[.!]$/u, "").replace(/\s+/gu, " ").toLowerCase();
 
+// Treat a scoped withdrawal as a correction even without a "Rettelse:"
+// label. Do not transfer it to another subject, measure, or time period.
+const scopedWithdrawal = /^opplysningen om (?:de )?(?:ekstra|flere) (?<measure>[\p{L}-]+) gjelder ikke (?<target>.+?) i (?<period>[\p{L}]+)$/iu;
+const additionalPremise = /^(?<actor>.+?) (?:fikk|hadde) (?:flere|ekstra) (?<measure>[\p{L}-]+) i (?<period>[\p{L}]+)$/iu;
+const pluralHead = word=>word.replace(/(?:ene|er)$/u,"");
+function withdrawsExactScopedPremise(line, affirm) {
+  const change=scopedWithdrawal.exec(comparablePremise(line))?.groups;
+  const earlier=additionalPremise.exec(affirm)?.groups;
+  return change && earlier && change.target===earlier.actor && change.period===earlier.period &&
+    pluralHead(change.measure)===pluralHead(earlier.measure);
+}
+
+const waitMonth = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember";
+const waitPeriod = `(?: i (?<period>${waitMonth}))?`;
+const waitReading = new RegExp(`^ventetiden (?:på|ved|for) (?<scope>.+?) ble (?<direction>kortere|lengre|lenger)${waitPeriod}$`,"iu");
+const waitComparison = new RegExp(`^(?<first>[^,.!?]{3,100}?) og (?<direction>kortere|lengre|lenger) ventetid er (?:to )?ulike mål (?:på|ved|for) (?<scope>.+?)${waitPeriod}$`,"iu");
+const waitDirection = value=>value.toLowerCase()==="kortere" ? "down" : "up";
+function citedWaitDirectionConflicts(candidate, quotesBySource) {
+  const readings=[...quotesBySource.note,...quotesBySource.article]
+    .flatMap(scopedSentences).map(line=>waitReading.exec(comparablePremise(line))?.groups).filter(Boolean);
+  return scopedSentences(candidate.insight).some(line=>{
+    const claim=waitComparison.exec(comparablePremise(line))?.groups;
+    if (!claim) return false;
+    const related=readings.filter(fact=>fact.scope===claim.scope && (!claim.period || claim.period===fact.period));
+    // An omitted period cannot select whichever of two periods fits the claim.
+    const directions=new Set(related.map(fact=>waitDirection(fact.direction)));
+    return directions.size>0 && (directions.size!==1 || !directions.has(waitDirection(claim.direction)));
+  });
+}
+
+
 function premiseWithdrawnInSource(premise, split, quote, source) {
   // Require the whole proposition on both sides, preserving the named
   // subject, finite verb, and all words that limit its scope.
@@ -456,8 +487,9 @@ function premiseWithdrawnInSource(premise, split, quote, source) {
   let sawAffirmation = false;
   for (const line of scopedSentences(source.slice(start))) {
     if (comparablePremise(line)===affirm) sawAffirmation = true;
-    if (sawAffirmation && premiseRevisionLabel.test(line) &&
-        comparablePremise(line.replace(premiseRevisionLabel, ""))===denial) return true;
+    if (sawAffirmation && ((premiseRevisionLabel.test(line) &&
+        comparablePremise(line.replace(premiseRevisionLabel, ""))===denial) ||
+        withdrawsExactScopedPremise(line, affirm))) return true;
   }
   return false;
 }
@@ -648,6 +680,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of deadline.errors) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
+    if (citedWaitDirectionConflicts(candidate, quotesBySource)) {
+      errors.push(`candidate:${index}:paired_wait_direction_conflicts`);
+    }
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:${code}`);
     }
@@ -802,6 +837,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_seat_decision_needs_review")) {
     instructions.push("Ikke avgjør om salen har nok sitteplasser når begge kildene ikke bekrefter samme arrangement, dato og sal uten uavklart forbehold. Si konkret hva som må avklares i stedet.");
+  }
+  if (hasValidationCode(errors, "paired_wait_direction_conflicts")) {
+    instructions.push("WAIT TIME DIRECTION: The exact citation for this location and period must support shorter versus longer waiting. Correct the direction or omit the comparison.");
   }
   if (hasValidationCode(errors, "paired_causal_premise_corrected")) {
     instructions.push("En senere rettelse i samme kilde trekker tilbake premisset. Ikke bruk det gamle sitatet som belegg. Gjengi rettelsen, eller la årsaken stå som et åpent spørsmål.");

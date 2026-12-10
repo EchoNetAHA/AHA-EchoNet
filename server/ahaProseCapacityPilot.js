@@ -186,6 +186,14 @@ function signupRoomErrors(statementsByField, sources, support) {
   return errors;
 }
 
+// Resolve a few complete, explicitly scoped formulations to the same
+// event, room and fit claim. Word order does not change available seating.
+const pairedSeatAssertions = [
+  /^(?<room>.{1,25}) har (?<negative>ikke )?nok sitteplasser til (?<event>.{1,100}?)\.?$/iu,
+  /^Til (?<event>.{1,100}?) er det (?<negative>ikke )?nok sitteplasser i (?<room>.{1,25}?)\.?$/iu,
+  /^Vi får (?<negative>ikke )?plass til alle i (?<room>.{1,25}?) under (?<event>.{1,100}?)\.?$/iu
+];
+
 export function validatePairedSeatAssertions(candidate, sources, support) {
   let decision;
   let hasScopedEvidence = false;
@@ -196,10 +204,10 @@ export function validatePairedSeatAssertions(candidate, sources, support) {
   const errors = signupRoomErrors(statementsByField,sources,support);
   const statements = statementsByField.flat();
   for (const sentence of statements) {
-    const match = /^(.{1,25}) har (ikke )?nok sitteplasser til (.{1,100}?)\.?$/iu.exec(sentence);
-    if (!match || !roomLabel.test(match[1])) continue;
-    const [,room,negative,label] = match;
-    const event = datedEvent(label);
+    const claim = pairedSeatAssertions.map(pattern=>pattern.exec(sentence)?.groups).find(Boolean);
+    if (!claim || !roomLabel.test(claim.room)) continue;
+    const {room,negative} = claim;
+    const event = datedEvent(claim.event);
     if (!event) continue;
     decision ??= evaluateProseCapacityPair(sources);
     if (decision.status !== "derived" || decision.event.date !== event.date ||

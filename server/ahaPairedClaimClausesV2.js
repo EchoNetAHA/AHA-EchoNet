@@ -12,3 +12,12 @@ export function reviewablePairedClause(line) {
 // A separate assertion may follow an otherwise open question.
 export const splitPairedContrasts = sentence => sentence
   .split(/;\s*|,\s+men\s+/iu).map(part=>part.trim());
+
+// Map complete directive leads to one review form. Keep open questions,
+// conditional advice and negative constructions outside this mapping.
+export function normalizePairedDirective(line) {
+  const direct = /^(?:bruk|velg|bestill|reserver|sett av|jeg ville valgt) (.+)$/iu.exec(line);
+  if (direct) return `Bruk ${direct[1]}`;
+  const passive = /^(?<target>[\p{L}\p{N}][\p{L}\p{N} -]{0,39}) bør brukes til (?<scope>.+)$/iu.exec(line);
+  return passive ? `Bruk ${passive.groups.target} til ${passive.groups.scope}` : line;
+}

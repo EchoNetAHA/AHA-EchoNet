@@ -1,5 +1,7 @@
 import { deriveReviewedThresholdDecision, validateReviewedThresholdClaim } from "./ahaReviewedThresholdDecision.js";
 
+import { normalizePairedDirective } from "./ahaPairedClaimClausesV2.js";
+
 // Bounded Norwegian prose adapter. Retain the whole cited statements and
 // compare the dimensions only for the same named transport task.
 const label = String.raw`[\p{L}\p{N}][\p{L}\p{N}-]*(?: [\p{L}\p{N}][\p{L}\p{N}-]*){0,3}?`;
@@ -42,8 +44,9 @@ export function pairedWidthReview(candidate,sources,support) {
     });
     premises.push(...parsed.filter(Boolean));
     lines.forEach((line,index)=>{
-      const explicit = routeClaim.exec(line)?.groups;
-      const short = parsed[index+1] ? routeByEvent.exec(line)?.groups : null;
+      const directive = normalizePairedDirective(line);
+      const explicit = routeClaim.exec(directive)?.groups;
+      const short = parsed[index+1] ? routeByEvent.exec(directive)?.groups : null;
       if (explicit || short) routes.push(explicit ?? {...short,item:parsed[index+1].item});
     });
   }

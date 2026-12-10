@@ -82,3 +82,80 @@ for (const scenario of ["valid", "empty", "unsupported", "wrong-label", "provide
     expect(posted[0].context.cost_control.synthesis_validation_attempt_limit).toBe(1);
   });
 }
+
+test("a changed note withdraws the old room advice before a supported replacement is shown", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const day="12. september 2029",event="Designøkten";
+  const sourceArticle=`${event} ${day} får sal D hvis kursleder møter før klokken 16:30. Ellers brukes rom T.`;
+  const noteAt=time=>`Kursleder til ${event} 2029-09-12 har bekreftet oppmøte klokken ${time}.`;
+  let room="sal D", sourceNote=noteAt("16:26");
+  const advice=()=>`Jeg ville valgt ${room} til ${event} ${day}.`;
+  const posted=[];
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fake-model",openai:{responses:{async create(){
+    const candidate={...result,insight:advice(),abstraction:"Oppmøtet avgjør rommet.",
+      why_it_matters:"Velg rom før programmet deles.",uncertainty:"",
+      evidence:[sourceNote,sourceArticle].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  await page.route(provider,async route=>{
+    const body=route.request().postDataJSON();
+    posted.push(body.source_pair);
+    let status=200;
+    await handler({body},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  await page.goto(path+"?modell=1");
+  const noteField=page.getByLabel("Notat",{exact:true});
+  const articleField=page.getByLabel("Artikkel",{exact:true});
+  const submit=page.getByRole("button",{name:"Send begge og finn innsikt"});
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await noteField.fill(sourceNote);
+  await articleField.fill(sourceArticle);
+  await submit.click();
+  await expect(card).toContainText(advice());
+  await expect(card).toContainText(sourceNote);
+  await expect(card).toContainText(sourceArticle);
+  sourceNote=noteAt("16:37");
+  // Replace the draft as one input event, then verify exactly what will be sent.
+  await noteField.evaluate((field, value)=>{ field.value=value; field.dispatchEvent(new Event("input",{bubbles:true})); },sourceNote);
+  await expect(noteField).toHaveValue(sourceNote);
+  await submit.click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Sjekk fristen");
+  await expect(page.getByRole("status")).not.toContainText("candidate:");
+  room="rom T";
+  await submit.click();
+  await expect(card).toContainText(advice());
+  await expect(card).toContainText(sourceNote);
+  await expect(card).not.toContainText("16:26");
+  expect(posted).toEqual([
+    {note:noteAt("16:26"),article:sourceArticle},
+    {note:noteAt("16:37"),article:sourceArticle},
+    {note:noteAt("16:37"),article:sourceArticle}
+  ]);
+});
+
+test("the pilot explains a reversed wait-time direction without exposing diagnostics", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const sourcePair={note:"Antallet besøk på bibliotekets servicetorg økte i mai.",article:"Ventetiden ved bibliotekets servicetorg ble lengre i mai."};
+  const wrong={...result,insight:"Flere besøk og kortere ventetid er ulike mål på bibliotekets servicetorg.",
+    why_it_matters:"Mål besøk og ventetid separat.",uncertainty:"",
+    evidence:[sourcePair.note,sourcePair.article].map(quote=>({quote,role:"supports"}))};
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fake-model",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[wrong]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(sourcePair.note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(sourcePair.article);
+  await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  await expect(page.getByRole("status")).toContainText("Sjekk om kilden sier at ventetiden ble kortere eller lengre");
+  await expect(page.getByRole("status")).not.toContainText("paired_wait_direction_conflicts");
+  await expect(page.getByRole("region",{name:"Én mulig innsikt"})).toBeHidden();
+});

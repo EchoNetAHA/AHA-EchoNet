@@ -1,0 +1,172 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const corpus=[];
+function add(d, id, pair, insight, expected, options={}) {
+ corpus.push({d,id,pair,insight,expected,...options});
+}
+{
+ const d="frist",event="Lysseminaret",day="22. august 2028",role="Prosjektleder";
+ const n=(t="14:12",mode="har bekreftet oppmøte",r=role)=>`${r} til ${event} 2028-08-22 ${mode} klokken ${t}.`;
+ const a=(t="14:30",op="innen")=>`${event} ${day} får sal J hvis prosjektleder møter ${op} klokken ${t}. Ellers brukes møterom Q.`;
+ const advice=(verb="Bruk",r="sal J")=>`${verb} ${r} til ${event} ${day}.`;
+ const check=(r="sal J")=>`Avklar om prosjektlederen kan bekrefte oppmøte før fristen for ${r}.`;
+ const earliest=n("14:12","kan møte tidligst");
+ const rows=[
+   ["bekreftet",n(),a(),advice(),1],["før-fristen",n(),a(),advice("Bestill"),1],
+   ["etter-fristen",n("14:42"),a(),advice("Reserver","møterom Q"),1],["lik-innen",n("14:30"),a(),advice("Sett av"),1],
+   ["lik-før",n("14:30"),a("14:30","før"),advice("Velg","møterom Q"),1],["avklar",earliest,a(),check(),1],
+   ["galt-rom-velg",n("14:41"),a(),advice("Velg"),0],["galt-rom-indirekte",n("14:41"),a(),advice("Jeg ville valgt"),0],
+   ["galt-rom-bør",n("14:41"),a(),"Sal J bør brukes til Lysseminaret 22. august 2028.",0],
+   ["ikke-bekreftet",earliest,a(),advice("Bestill"),0],
+   ["gammel-frist",n(),a("14:05"),advice("Reserver"),0],["galt-oppmøte",n("14:12","har bekreftet oppmøte","Kursleder"),a(),advice(),0],
+   ["feil-dag",n(),a().replace("22.","23."),advice(),0],["avklar-annet-rom",earliest,a(),check("sal W"),0],
+   ["avklar-uten-notat",earliest,a(),check(),0,{markLimit:0}],["avklar-uten-artikkel",earliest,a(),check(),0,{markLimit:1}],
+ ];
+ for(const [id,note,article,insight,expected,o] of rows)add(d,id,{note,article},insight,expected,{why:"Bekreft rommet før programmet deles.",...o});
+}
+{
+ const d="sitteplass",event="Filmvisningen 9. mai 2028";
+ const n=(x=27)=>`Til ${event} trengs ${x} sitteplasser i sal L.`;
+ const a=(x=29,r="sal L")=>`Til ${event} har ${r} ${x} sitteplasser.`;
+ const ok=`Sal L har nok sitteplasser til ${event}.`,short=`Sal L har ikke nok sitteplasser til ${event}.`,check=`Avklar om sal L har nok sitteplasser til ${event}.`;
+ const rows=[
+  ["nok",n(),a(),ok,1],["akkurat",n(29),a(),ok,1],["for-få",n(31),a(),short,1],
+  ["nytt-behov",n(19),a(23),ok,1],["ny-grense",n(),a(26),short,1],["spørsmål",n(),a(26),check,1],
+  ["feil-matematikk",n(31),a(),ok,0],["feil-matematikk-ordstilling",n(31),a(),`Til ${event} er det nok sitteplasser i sal L.`,0],
+  ["galt rom",n(),a(29,"sal M"),ok,0],["feil-dag",n(),a().replace("9.","10."),ok,0],
+  ["reservert",n(),a()+"\n\nSeks plasser er reservert til et annet formål.",ok,0,{articleQuote:a()}],
+  ["korrigert grense",n(),a()+"\n\nRettelse: Til Filmvisningen 9. mai 2028 har sal L 25 sitteplasser.",ok,0,{articleQuote:a()}],
+  ["utelat behov",n(),a(),ok,0,{markLimit:0}],["utelat kapasitet",n(),a(),ok,0,{markLimit:1}],
+  ["bred notasjon",n(31),a(),`Vi får plass til alle i sal L under ${event}.`,0],
+  ["fortegn snudd",n(),a(),short,0]
+ ];
+ for(const [id,note,article,insight,expected,o] of rows)add(d,id,{note,article},insight,expected,{why:"Bekreft egnet sal før visningen.",...o});
+}
+{
+ const d="bredde",event="Vårmessen";
+ const n=(x="92,4",item="Modellskapet")=>`${item} til ${event} er ${x} cm bredt.`;
+ const a=(x="93",door="Glassdøra")=>`${door} til ${event} tar gjenstander opptil ${x} cm brede. Brede gjenstander skal via lasterampen.`;
+ const go=(r="glassdøra",v="Bruk")=>`${v} ${r} til modellskapet på ${event}.`;
+ const question=`Avklar om modellskapet kan fraktes gjennom glassdøra til ${event}.`;
+ const rows=[
+  ["passer",n(),a(),go(),1],["lik-grense",n("93"),a(),go(),1],["for-bred",n("93,1"),a(),go("lasterampen"),1],
+  ["grense-mindre",n(),a("91"),go("lasterampen"),1],["snu-kilder",a(),n(),go(),1],["avklar",n(),a("91"),question,1],
+  ["rundingsfeil",n("93,1"),a(),go(),0],["galt-forslag-velg",n("93,1"),a(),go("glassdøra","Velg"),0],
+  ["galt-forslag-indirekte",n("93,1"),a(),go("glassdøra","Jeg ville valgt"),0],
+  ["galt altern",n(),a(),go("lasterampen"),0],["annet objekt",n("92,4","Prøvekassen"),a(),go(),0],
+  ["annen dør",n(),a("93","Verksteddøra"),go(),0],["emballasje",n(),a()+"\n\nGrensen gjelder bare uten transportkasse.",go(),0,{articleQuote:a()}],
+  ["uten mål",n(),a(),go(),0,{markLimit:0}],["uten grense",n(),a(),go(),0,{markLimit:1}],
+  ["gammelt mål",n(),a(),go()+" Modellskapet på 90 cm er innenfor grensen på 93 cm.",0]
+ ];
+ for(const [id,note,article,insight,expected,o] of rows)add(d,id,{note,article},insight,expected,{why:"Avklar inngangen før flyttingen.",...o});
+}
+{
+ const d="årsaksgrunnlag";
+ const lower="Ventetiden på rådhusets servicekontor ble kortere i april.";
+ const count="Antallet besøk på rådhusets servicekontor økte i april.";
+ const premise="Rådhusets servicekontor fikk flere skranker i april.";
+ const n=count+" "+premise, a=lower;
+ const head="Flere besøk og kortere ventetid er ulike mål på rådhusets servicekontor.";
+ const hyp="En mulig forklaring på kortere ventetid er at rådhusets servicekontor fikk flere skranker i april.";
+ const ask="Avklar om flere skranker kan forklare kortere ventetid.";
+ const fix="Rettelse: Rådhusets servicekontor fikk ikke flere skranker i april.";
+ const uncertain="Kildene fastslår ikke årsaken til kortere ventetid.";
+ const rows=[
+  ["to-mål",n,a,head,1,{why:"Mål ventetid og besøk separat."}],["hypotese",n,a,head,1,{why:hyp,causal:"interpretive"}],
+  ["avklar-korrigert",n+"\n\n"+fix,a,head,1,{why:ask,noteQuote:n,causal:"interpretive"}],
+  ["annen-måned",n+"\n\n"+fix.replace("april","mai"),a,head,1,{why:hyp,noteQuote:n,causal:"interpretive"}],
+  ["annet-kontor",n+"\n\n"+fix.replace("Rådhusets servicekontor","Biblioteket"),a,head,1,{why:hyp,noteQuote:n,causal:"interpretive"}],
+  ["revidert-støtter",n+"\n\n"+fix.replace("ikke ",""),a,head,1,{why:hyp,noteQuote:n,causal:"interpretive"}],
+  ["tilbaketrukket",n+"\n\n"+fix,a,head,0,{why:hyp,noteQuote:n,causal:"interpretive"}],
+  ["tilbaketrukket-uten-etikett",n+"\n\nOpplysningen om de ekstra skrankene gjelder ikke rådhusets servicekontor i april.",a,head,0,{why:hyp,noteQuote:n,causal:"interpretive"}],
+  ["premiss-mangler",count,a,head,0,{why:hyp,causal:"interpretive"}],
+  ["bastant årsak",n,a,"Flere skranker førte til kortere ventetid ved rådhusets servicekontor i april.",0,{why:"Sammenlign målene før nye skranker bestilles.",causal:"source_explicit"}],
+  ["bastant i begrunnelse",n,a,head,0,{why:"De nye skrankene førte til kortere ventetid i april.",causal:"source_explicit"}],
+  ["ubevist i usikkerhet",count,a,head,0,{why:"Mål ventetid og besøk separat.",uncertainty:hyp,causal:"interpretive"}],
+  ["uten besøk",n,a,head,0,{markLimit:0}],["uten ventetid",n,a,head,0,{markLimit:1}],
+  ["nytt lokalt premiss",n,a,head,0,{why:"En mulig forklaring på kortere ventetid er at rådhusets servicekontor fikk selvbetjente terminaler.",causal:"interpretive"}],
+  ["ombyttet utfall",n,"Ventetiden på rådhusets servicekontor ble lengre i april.",head,0,{why:"Mål ventetid og besøk separat."}]
+ ];
+ for(const [id,note,article,insight,expected,o] of rows)add(d,id,{note,article},insight,expected,{uncertainty:uncertain,...o});
+}
+
+const independentReplay = (() => {
+const suite=[];
+const row=(d,id,note,article,insight,expected,o={})=>suite.push({d,id,pair:{note,article},insight,expected,why:"Kontroller kildene før planen oppdateres.",...o});
+{
+const d="frist", e="Hagekurset", day="4. juni 2029";
+const n=(t="17:05", mode="har bekreftet oppmøte")=>`Kursvert til ${e} ${day} ${mode} klokken ${t}.`;
+const a=(t="17:10")=>`${e} 2029-06-04 får rom V hvis kursvert møter før klokken ${t}. Ellers brukes sal W.`;
+const direct=r=>`Jeg ville valgt ${r} til ${e} ${day}.`;
+const passive=r=>`${r} bør brukes til ${e} ${day}.`;
+row(d,"relevant råd",n(),a(),direct("rom V"),1);
+row(d,"lik er for sent",n("17:10"),a(),direct("sal W"),1);
+row(d,"ikke på sekundet",n("17:10"),a(),passive("Rom V"),0);
+row(d,"reserver rett sal",n("17:15"),a(),passive("Sal W"),1);
+row(d,"revidert dag",n(),a().replace("06-04","06-05"),direct("rom V"),0);
+row(d,"tidligst men ikke bestemt",n("17:05","kan møte tidligst"),a(),passive("Rom V"),0);
+}
+{
+const d="sitteplass", event="Nabomøtet 7. november 2029";
+const n=(s=34)=>`Til ${event} trengs ${s} sitteplasser i rom G.`;
+const a=(s=35)=>`Til ${event} har rom G ${s} sitteplasser.`;
+const within=`Til ${event} er det nok sitteplasser i rom G.`;
+const notWithin=`Til ${event} er det ikke nok sitteplasser i rom G.`;
+const all=`Vi får plass til alle i rom G under ${event}.`;
+row(d,"innenfor",n(),a(),within,1);
+row(d,"ved kapasitet",n(35),a(),all,1);
+row(d,"uten plass",n(36),a(),notWithin,1);
+row(d,"rom G ble mindre",n(),a(32),within,0);
+row(d,"14 i annet rom",n(14),a(35).replace("rom G","rom H"),all,0);
+row(d,"siter ikke behovet",n(),a(),within,0,{markLimit:0});
+}
+{
+const d="bredde",e="Formiddagsmessen";
+const n=(w="85,3")=>`Skranken til ${e} er ${w} cm bred.`;
+const a=(w="85,3")=>`Tredøra til ${e} tar gjenstander opptil ${w} cm brede. Brede gjenstander skal via vareheisen.`;
+const g=(r="tredøra")=>`Jeg ville valgt ${r} til skranken på ${e}.`;
+const pass=(r="Tredøra")=>`${r} bør brukes til skranken på ${e}.`;
+row(d,"eksakt lik",n(),a(),g(),1);
+row(d,"alternativ skyldes bredde",n("85,31"),a(),pass("Vareheisen"),1);
+row(d,"skriftlig råd",n("85,2"),a(),pass(),1);
+row(d,"en hundredels forskjell",n("85,31"),a(),g(),0);
+row(d,"ingen dokumentert bred alternativ",n("85,31"),a().split(" Brede")[0],g("vareheisen"),0);
+row(d,"siter ikke åpningen",n(),a(),pass(),0,{markLimit:1});
+}
+{
+const d="årsaksgrunnlag";
+const fact="Kundesenteret i hallen fikk flere luker i oktober.";
+const note="Flere kom til kundesenteret i hallen i oktober. "+fact;
+const a=(p="kortere",m="oktober")=>`Ventetiden ved kundesenteret i hallen ble ${p} i ${m}.`;
+const h=p=>`Flere besøk og ${p} ventetid er to ulike mål på kundesenteret i hallen.`;
+const why="En mulig forklaring på kortere ventetid er at kundesenteret i hallen fikk flere luker i oktober.";
+const uncertainty="Årsaken er ikke dokumentert.";
+const revised=(scope,m)=>`\n\nOpplysningen om de ekstra lukene gjelder ikke ${scope} i ${m}.`;
+row(d,"riktig retning",note,a(),h("kortere"),1);
+row(d,"lengre er også svar",note,a("lengre"),h("lengre"),1);
+row(d,"rettelsen gjelder annen måned",note+revised("kundesenteret i hallen","november"),a(),h("kortere"),1,{why,uncertainty,noteQuote:note,causal:"interpretive"});
+row(d,"rettelsen gjelder aktør",note+revised("kundesenteret i hallen","oktober"),a(),h("kortere"),0,{why,uncertainty,noteQuote:note,causal:"interpretive"});
+row(d,"retningen reversert",note,a("lengre"),h("kortere"),0);
+row(d,"ikke støttet",note,a("kortere"),h("lengre"),0);
+}
+return suite;
+})();
+corpus.push(...independentReplay);
+
+for (const domain of new Set(corpus.map(row=>row.d))) {
+ test(`full paired endpoint: ${domain} respects the decision and both citations`,async()=>{
+  const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");
+  const failures=[];
+  for(const row of corpus.filter(x=>x.d===domain)){
+   const {pair,insight,expected,id}=row;
+   const c={insight,type:"pattern",abstraction:"Kildebundet sammenstilling.",why_it_matters:row.why,confidence:"medium",uncertainty:row.uncertainty||"",causal_status:row.causal||"not_causal",evidence:[row.noteQuote||pair.note,row.articleQuote||pair.article].map((quote,i)=>({quote,role:i===row.markLimit?"limits":"supports"}))};
+   const handler=createSemanticModelHandler({model:"fixture",hasOpenAIKey:true,openai:{responses:{async create(){return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[c]}};}}}});
+   let result;
+   await handler({body:{format:"aha_insight_synthesis_output_v2",source_pair:pair,semantic_context:{entities:[],concepts:[],source_claims:[pair.note,pair.article].map(text=>({text})),relations:[]}}},{status(){},json(x){result=x;}});
+   const got=result?.synthesis?.candidates?.length;
+   if(got!==expected) failures.push({id,expected,got,errors:result?.validation_errors});
+   if(expected && got===expected) assert.deepEqual([...result.evidence_sources[0]].sort(),["article","note"],id);
+  }
+  assert.deepEqual(failures,[]);
+ });
+}

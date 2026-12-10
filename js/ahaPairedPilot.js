@@ -68,6 +68,7 @@
       [["paired_width_decision_needs_review"], "Finn gjeldende bredde og grense for samme inngang og oppgave. Sjekk om kilden har en rettelse eller et forbehold."],
       [["paired_seat_decision_counts", "paired_seat_decision_wrong"], "Sammenlign sitteplassbehov med oppgitt kapasitet. Knytt hvert av de nyeste tallene til riktig kilde."],
       [["paired_seat_decision_needs_review"], "Sjekk sitteplassene for samme arrangement, dato og sal. Avklar eventuelle reserverte plasser."],
+      [["paired_wait_direction_conflicts"], "Sjekk om kilden sier at ventetiden ble kortere eller lengre, for samme sted og tidsrom."],
       [["paired_causal_premise_corrected"], "Se etter en rettelse til forklaringen i kilden. Ikke bruk det gamle sitatet som belegg."],
       [["paired_typed_annual_test_result_not_cited"], "Finn en kilde som oppgir resultatet av den statistiske testen for samme gruppe. At en forskjell ikke er signifikant, betyr ikke at gruppene er like."],
       [["paired_typed_annual_equality_precision_unclear"], "Like avrundede tall betyr ikke nødvendigvis at målingen er uendret. Si at de oppgitte tallene er like, eller finn uavrundede tall."],
