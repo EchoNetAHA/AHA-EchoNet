@@ -220,3 +220,9 @@ Fire eksisterende kandidater kontrollert 2026-12-09: adobebygning, gesjeft(ig), 
 
 ## V60 – 1083 registrerte kildekontrollerte oppføringer
 Tre kandidater kontrollert 2026-12-09: bevende (hjerte), så saktens og tvetunge. NAOB og Ordbog over det danske Sprog. Tvetunge dokumentert som sjelden historisk dansk form, ikke etablert norsk bruk. Saktens dokumentert som grunnord. To nye etymologiske opplysninger om grunnord. Fjernet sekundærlenken til ubrent leire som ikke lot seg verifisere; SNLs adobe-artikkel dekker betydning og etymologi. 1083/1170, 634 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere oppføringer og ID-er bevart. Full CI gjenstår.
+
+## V61 – 1088 registrerte kildekontrollerte oppføringer
+Fem kandidater gjennomgått 2026-12-10: apoteket, efemerer, fjomp(enisse), omforlades og peppersmø. NAOB, Bokmålsordboka, UiO og SNL; uformelle belegg brukes bare som støtte for originalformer. Skiller bøyning, faglig betydning, sammensatte notatformer og usikre nærformer. Fire nye etymologiske opplysninger om dokumenterte ord. 1088/1170, 638 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, ID-er og originalformer bevart. Full CI gjenstår.
+
+## V62 – 1091 registrerte kildekontrollerte oppføringer
+Tre kandidater gjennomgått 2026-12-10: komme bums på meg, edle herre og utilhyllet beundrer. NAOB, Bokmålsordboka og direkte bruksbelegg hos Norges speiderforbund. Skiller dokumentert konstruksjon, tiltaleform og redaksjonelt forklart ordkombinasjon. Én ny etymologisk opplysning om grunnord. Autovogn fortsatt kandidat. 1091/1170, 639 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data, originalformer og ID-er bevart. Full CI gjenstår.

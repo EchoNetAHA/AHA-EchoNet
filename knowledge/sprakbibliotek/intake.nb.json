@@ -1464,18 +1464,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bestemt entall av apotek, et utsalgssted for legemidler og apotekvarer. Apotek kan også betegne en privat beholdning av medisiner. NAOB dokumenterer bøyningen; eventuell særbetydning i det opprinnelige talemåtenotatet er ikke avklart.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/apoteket",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "medisin"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Grunnordet apotek kommer fra gresk apotheke, med grunnbetydningen lagerrom eller forråd, av apotithenai, å legge bort eller oppbevare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/apoteket",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -6569,16 +6589,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Høytidelig tiltale til en mann, med et adjektiv som uttrykker aktelse eller opphøyd rang. Norges speiderforbund gjengir nøyaktig tiltaleform i en ridderfortelling fra Speiderguttboka (1949). Forklaringen er redaksjonell, ikke en ordbokdefinisjon av et fast idiom.",
+      "sources": [
+        {
+          "title": "Norges speiderforbund – Den hvite ridderen",
+          "url": "https://speiding.no/speiderprogram/speiderbasen/aktiviteter/den-hvite-ridderen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -6627,18 +6660,45 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "I botanisk sammenheng planter som fullfører livssyklusen i løpet av en kort gunstig periode, for eksempel etter regn i tørre områder. Universitetet i Oslo bruker selve flertallsformen efemerer; SNL omtaler den bredere gruppen efemere organismer. Betydningen i det opprinnelige lesenotatet er ikke endelig avklart.",
+      "sources": [
+        {
+          "title": "Universitetet i Oslo – Tørkestress",
+          "url": "https://www.mn.uio.no/ibv/tjenester/kunnskap/plantefys/leksikon/t/torkestress.html",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Store norske leksikon – Efemere organismer",
+          "url": "https://snl.no/efemere_organismer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Grunnordet efemer er fra gresk ephemeros, som varer én dag, avledet av hemera, dag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/ephemere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -8837,18 +8897,52 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Samlet notatform for fjomp og fjompenisse. Fjomp betegner en tåpelig person; fjompenisse en person som fremstår som treg eller klossete. Begge er muntlige og kan være ertende eller nedsettende. NAOB dokumenterer begge oppslagsord separat.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fjomp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/fjompenisse",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Fjomp knyttes av NAOB til dialektordet fump, om en klossete person. Fjompenisse er sammensatt av fjomp og nisse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fjomp",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          },
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/fjompenisse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -20930,18 +21024,39 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Komme brått eller overraskende på meg. NAOB dokumenterer adverbet bums og konstruksjonen komme bums på med et annet objekt; originalformen med meg er en tilsvarende fri variasjon.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/bums_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB fører adverbet bums tilbake til interjeksjonen bums. Dette gjelder grunnordet, ikke hele uttrykket.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/bums_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -28186,10 +28301,25 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trolig en muntlig eller notert variant av om forlatelse, brukt for å be om unnskyldning. NAOB dokumenterer om forlatelse og eldre former som om forladels. En forumdiskusjon omtaler også omforlades, men fast dialekttilhørighet og normert skrivemåte er ikke fastslått.",
+      "sources": [
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/forlatelse",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Kvinneguiden – Om forladels (uformelt bruksbelegg)",
+          "url": "https://forum.kvinneguiden.no/topic/744417-om-forladels/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
@@ -29478,18 +29608,53 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trolig notatform eller variant av peppermø eller peppermøy, en eldre, ofte spøkefull betegnelse på en voksen ugift kvinne. Originalformen peppersmø forekommer i en uformell ordliste, mens Bokmålsordboka og NAOB dokumenterer peppermø. Betydningen er knyttet til den normaliserte formen, ikke en selvstendig ordbokartikkel for peppersmø.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – peppermø, peppermøy",
+          "url": "https://ordbokene.no/bm/pepperm%C3%B8",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/pepperm%C3%B8",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Diskusjon.no – Glemte ord og uttrykk (uformelt formbelegg)",
+          "url": "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Den dokumenterte formen peppermø er dannet etter peppersvenn; siste ledd er mø, en form av møy. Opplysningen gjelder normalformen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – Det Norske Akademis ordbok",
+            "url": "https://naob.no/ordbok/pepperm%C3%B8",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -42950,16 +43115,36 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Person som viser sin beundring åpent, uten å forsøke å skjule den. Bokmålsordboka dokumenterer utilhyllet i overført betydning og NAOB dokumenterer beundrer; hele ordkombinasjonen er redaksjonelt forklart, ikke dokumentert som et fast uttrykk.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – utilhyllet, utilhylla",
+          "url": "https://ordbokene.no/nno/bm/65404",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "NAOB – Det Norske Akademis ordbok",
+          "url": "https://naob.no/ordbok/beundrer",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
