@@ -482,7 +482,7 @@
         }
         ui.renderChatMemoryStatus();
         const ahaRow = ui.appendChat("aha", visibleReply, { categoryChips, subjectMatches, memoryContext });
-        const answerEvaluation = analysis.evaluateAnswerForChat(cleanText, visibleReply, answerPackage, ahaRow);
+        const answerEvaluation = analysis.evaluateAnswerForChat(cleanText, visibleReply, answerPackage, ahaRow, { mayPersist });
         if (persistedAssistantMessage?.id && answerEvaluation) {
           global.AHAChatPersistence?.attachAnswerEvaluation?.(persistedAssistantMessage.id, answerEvaluation);
         }
