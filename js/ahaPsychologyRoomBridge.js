@@ -215,7 +215,7 @@
       discoveryHost.replaceChildren();
       if(!global.AHAPsykoInsightDiscovery){discoveryStatus.textContent="Forslagsmotoren er ikke tilgjengelig.";return;}
       let ideas=[];
-      try{ideas=global.AHAPsykoInsightDiscovery.suggest(readChamber().insights).filter(p=>!dismissed.has(p.key));}catch{}
+      try{ideas=global.AHAPsykoInsightDiscovery.suggest(readChamber().insights,[...dismissed]);}catch{}
       discoveryStatus.textContent=ideas.length?ideas.length+" mulige forbindelser å undersøke.":"Ingen tilstrekkelig tydelige nye forbindelser i denne gjennomgangen.";
       for(const idea of ideas){
         const pair=idea.parent_ids.map(id=>parents.find(p=>p.id===id));

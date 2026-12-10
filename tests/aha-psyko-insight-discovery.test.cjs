@@ -25,5 +25,14 @@ assert.deepEqual(plain(api.suggest([b,a])),expected);
 const large=Array.from({length:60},(_,i)=>note("n"+i,"Ulike formuleringer om usikkerhet i handling og erfaring nummer "+i));
 assert.ok(api.suggest(large).length<=3);
 assert.deepEqual(plain(api.suggest(null)),[]);
+assert.deepEqual(plain(api.suggest([a,b],[expected[0].key])),[]);
+const gold=JSON.parse(fs.readFileSync("tests/fixtures/psyko-insight-discovery-gold-v1.json","utf8"));
+assert.equal(gold.length,24);
+const report=gold.map(f=>{
+ const actual=api.suggest([note("old",f.earlier,{created_at:"2026-12-01"}),note("new",f.later,{created_at:"2026-12-02"})])[0]?.kind||"none";
+ if(f.expected!=="review")assert.equal(actual,f.expected,f.id+" "+f.reason);
+ return {id:f.id,expected:f.expected,actual};
+});
+console.log("Synthetic calibration (review cases are diagnostic only):",JSON.stringify(report));
 ctx.AHAInsightRelationClassifierV2=null;assert.deepEqual(plain(api.suggest([a,b])),[]);
 console.log("Psyko local insight discovery: selection, bounds, exclusions, novelty and no mutation passed");
