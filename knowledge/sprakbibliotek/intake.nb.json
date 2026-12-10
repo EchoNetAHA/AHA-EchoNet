@@ -11890,16 +11890,36 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Humoristisk selvmotsigelse: taleren antyder en avklaring, men uttrykker i stedet fortsatt eller forsterket usikkerhet. Nærformen med men er dokumentert i en norsk humortråd fra 2001; et senere produkttrykk dokumenterer en kortere variant. Opphav og eventuell opphavsperson er ikke verifisert.",
+      "sources": [
+        {
+          "title": "no.kultur.humor – Rare utsagn (2001, nærform)",
+          "url": "https://groups.google.com/g/no.kultur.humor/c/hMQ4Da1Ww00",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Kule T-shirts – kortere variant",
+          "url": "https://www.kuletshirts.no/for-var-jeg-i-tvil-men-na-er-jeg-ikke-sa-sikker-kaffekrus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -12290,16 +12310,29 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull eller kameratslig tiltale til en gammel venn eller bekjent, særlig ved gjensyn. NAOB dokumenterer uttrykket direkte.",
+      "sources": [
+        {
+          "title": "NAOB – bardun",
+          "url": "https://naob.no/ordbok/bardun",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -17367,16 +17400,36 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Forsterkende vending i spørsmål og utrop, ofte for å uttrykke undring, overraskelse eller forferdelse. NAOB har egen underartikkel for uttrykket med belegg fra 1954 og 1988.",
+      "sources": [
+        {
+          "title": "NAOB – rike",
+          "url": "https://naob.no/ordbok/rike",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Bergens Tidende – Jeg får kryptiske meldinger fra ungene",
+          "url": "https://www.bt.no/btmeninger/i/maKrL/jeg-faar-kryptiske-meldinger-fra-ungene",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "utrop"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -27543,16 +27596,34 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Kritisk eller ironisk karakteristikk av det som oppfattes som en snever, innadvendt eller selvtilfreds holdning, ofte i omtale av norsk kultur og nasjonal selvforståelse. Dokumentert direkte i Dagsavisen og en sosialantropologisk artikkel. Betydningen er en sammenfatning av bruken, ikke en normert definisjon.",
+      "sources": [
+        {
+          "title": "Dagsavisen – Stutum i den Norske folkesjelen",
+          "url": "https://www.dagsavisen.no/kultur/stutum-i-den-norske-folkesjelen/7228441",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Applied Social Anthropology in the Researcher’s Own Society",
+          "url": "https://content.scirp.org/html/3-2290126_42988.htm",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
+          "historie_og_samfunn",
           "personkarakteristikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -28076,16 +28147,29 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull reaksjon på noe som oppfattes som overdrevet eller som går for langt. NAOB dokumenterer nærformen med ha, ikke få, med et eksempel fra 1937. Betydningen av registerformen er tolket i lys av denne dokumenterte varianten.",
+      "sources": [
+        {
+          "title": "NAOB – wienerbrød (nærform med ha)",
+          "url": "https://naob.no/ordbok/wienerbr%C3%B8d",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "utrop"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33609,16 +33693,36 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Innleder en tenkt forutsetning eller formulering, omtrent la oss anta eller formulere det slik. NAOB dokumenterer konstruksjonen sett (nå) at; hele registerformen er også dokumentert som sangtittel i musikkpressen, ikke som et eget idiom.",
+      "sources": [
+        {
+          "title": "NAOB – sette (sett at)",
+          "url": "https://naob.no/ordbok/grankonglene",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Musikkavisen Puls – Ja, hva om vi sier det sånn?",
+          "url": "https://h.puls.no/17213.html",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
