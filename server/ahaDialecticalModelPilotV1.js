@@ -132,3 +132,27 @@ export function validateAuthoredDialecticalReference(){
     contributions:rows.filter(r=>r.draft?.status==="draft_for_human_review").length,
     suppressed:rows.filter(r=>r.draft?.status==="suppressed_by_reviewer").length};
 }
+
+// Reconstruct a report decision against the fixed synthetic material. Does not
+// authenticate the report's author or establish that an external call occurred.
+export function revalidateSyntheticBenchmarkDraft(caseId, draft){
+  const example=qualityCorpus.cases.find(c=>c.id===caseId);
+  if(!example||!draft||typeof draft!=="object")throw Error("Unknown benchmark draft");
+  const material=fixture(example);
+  if(!material)throw Error("Benchmark source not retrieved");
+  const {review,sourceId,selection,packet}=material;
+  if(draft.status!=="draft_for_human_review"&&draft.status!=="suppressed_by_reviewer")throw Error("Invalid draft status");
+  const positive=draft.status==="draft_for_human_review";
+  const decision={relation:draft.relation,reason:draft.reason,uncertainty:draft.uncertainty,
+    incoming_quote:positive?draft.source_anchor?.quote:null};
+  for(const key of ["contribution","preserved","changed","alternative","open_question"])decision[key]=positive?draft[key]:null;
+  const validated=review.review(sourceId,selection,packet,decision);
+  if(validated.status!==draft.status)throw Error("Draft status mismatch");
+  if(positive){
+    const a=validated.source_anchor,b=draft.source_anchor;
+    if(!b||["source_event_id","corpus_id","quote","start_utf16","end_utf16"].some(k=>a[k]!==b[k]))
+      throw Error("Draft source anchor mismatch");
+  }else if(["contribution","preserved","changed","alternative","open_question","source_anchor"].some(k=>draft[k]!=null))
+    throw Error("Suppression contains a contribution");
+  return decision;
+}
