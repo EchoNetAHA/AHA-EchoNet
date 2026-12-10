@@ -212,8 +212,9 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
       }
 
       if (synthesis) {
-        const stability = validateStabilitySynthesis(synthesis, sourceText);
         const provenance = paired ? resolvePairedEvidence(synthesis, sourcePair) : null;
+        const stability = validateStabilitySynthesis(synthesis, sourceText,
+          provenance?.errors.length === 0 ? provenance.provenDeadlineQuestions : undefined);
         if (stability.ok && !provenance?.errors.length) {
           evidenceSources = provenance?.evidenceSources;
           successfulAttempt = attempt;

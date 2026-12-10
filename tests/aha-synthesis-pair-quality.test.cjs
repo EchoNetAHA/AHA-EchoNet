@@ -628,3 +628,68 @@ test("a scoped arrival question recognizes a Norwegian role inflection but not a
   if(wanted) assert.deepEqual(response.evidence_sources,[["note","article"]]);
  }
 });
+
+test("room advice varies by source deadline, not the instruction's wording",async()=>{
+ const day="18. oktober 2027",event="Høstmøtet";
+ const note=(time,mode="har bekreftet oppmøte")=>`Møteleder til ${event} ${day} ${mode} klokken ${time}.`;
+ const article=`${event} ${day} får møterom H hvis møteleder møter innen klokken 10:40. Ellers brukes møterom K.`;
+ const room=(verb,r,extra="")=> `${verb} møterom ${r} til ${event} ${day}.${extra ? " "+extra : ""}`;
+ const cases=[
+ ["control-on-time",note("10:30"),article,room("Bruk","H"),1],
+ ["control-late",note("10:53"),article,room("Bruk","K"),1],
+ ["choose-on-time",note("10:30"),article,room("Velg","H"),1],
+ ["choose-late",note("10:53"),article,room("Velg","K"),1],
+ ["book-on-time",note("10:30"),article,room("Bestill","H"),1],
+ ["book-late",note("10:53"),article,room("Bestill","K"),1],
+ ["choose-wrong",note("10:30"),article,room("Velg","K"),0],
+ ["book-wrong",note("10:53"),article,room("Bestill","H"),0],
+ ["use-unconfirmed",note("10:30","kan møte tidligst"),article,room("Bruk","H"),0],
+ ["choose-unconfirmed",note("10:30","kan møte tidligst"),article,room("Velg","H"),0],
+ ["book-unconfirmed",note("10:30","kan møte tidligst"),article,room("Bestill","H"),0],
+ ["book-stale-time",note("10:30"),article,room("Bestill","H","Møteleder har bekreftet klokken 10:20 og rekker fristen klokken 10:40."),0],
+ ["book-later-cutoff",note("10:53"),article.replace("10:40","10:55"),room("Bestill","K"),0],
+ ["book-other-day",note("10:30"),article.replace("18. oktober","19. oktober"),room("Bestill","H"),0],
+ ["reserve-on-time",note("10:30"),article,room("Reserver","H"),1],
+ ["set-aside-late",note("10:53"),article,room("Sett av","K"),1],
+ ["reserve-wrong",note("10:53"),article,room("Reserver","H"),0],
+ ["set-aside-wrong",note("10:53"),article,room("Sett av","H"),0],
+ ["confirmed-vs-negated",note("10:30","har ikke bekreftet oppmøte"),article,room("Bestill","H"),0],
+ ["confirmed-vs-canceled",note("10:30").replace("har bekreftet oppmøte klokken 10:30","har avlyst oppmøte klokken 10:30"),article,room("Bestill","H"),0],
+ ["book-after-correction",note("10:30")+" Rettelse: Møteleder har trukket bekreftelsen.",article,room("Bestill","H"),0],
+ ];
+ for(const [id,n,a,insight,wanted] of cases){
+   const pair={note:n,article:a};
+   const c={...observationCandidate(pair,insight),why_it_matters:"Bruk oppmøtet til å velge møterom før programmet deles."};
+   const {response}=await run([[c]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({id,errors:response.validation_errors}));
+   if(!wanted) assert.ok(response.validation_errors.some(code=>code.includes("paired_deadline_decision_")),id);
+ }
+});
+
+test("unseen wording and revised times change venue advice consistently",async()=>{
+ const day="6. februar 2028",event="Åpningsseminaret";
+ const n=(time,mode="har bekreftet oppmøte")=>`Programleder til ${event} 2028-02-06 ${mode} klokken ${time}.`;
+ const a=(time,op="innen")=>`${event} ${day} får sal F hvis programleder møter ${op} klokken ${time}. Ellers brukes sal G.`;
+ const advice=(verb,r)=>`${verb} sal ${r} til ${event} ${day}.`;
+ const cases=[
+ ["exact-inclusive",n("19:20"),a("19:20"),advice("Reserver","F"),1],
+ ["exact-strict-fallback",n("19:20"),a("19:20","før"),advice("Reserver","G"),1],
+ ["exact-strict-no-main",n("19:20"),a("19:20","før"),advice("Reserver","F"),0],
+ ["shift-closes-window",n("19:20"),a("19:15"),advice("Sett av","F"),0],
+ ["change-note-moves-room",n("19:25"),a("19:20"),advice("Velg","G"),1],
+ ["no-commitment",n("19:03","kan møte tidligst"),a("19:20"),advice("Bestill","F"),0],
+ ["cautious-part",n("19:03","kan møte tidligst"),a("19:20"),"Avklar om programlederen kan bekrefte oppmøte før fristen for sal F.",1],
+ ["cautious-wrong-room",n("19:03","kan møte tidligst"),a("19:20"),"Avklar om programlederen kan bekrefte oppmøte før fristen for sal P.",0],
+ ["cautious-plus-unsupported",n("19:03","kan møte tidligst"),a("19:20"),"Avklar om programlederen kan bekrefte oppmøte før fristen for sal F. Programlederen har bekreftet.",0],
+ ["cautious-other-role",n("19:03","kan møte tidligst"),a("19:20"),"Avklar om vaktsjefen kan bekrefte oppmøte før fristen for sal F.",0],
+ ["stale-explanation",n("19:10"),a("19:20"),advice("Reserver","F")+" Programleder har bekreftet klokken 19:00 og rekker fristen klokken 19:20.",0],
+ ["manual-policy-review",n("19:10"),a("19:20").replace("får","kan få"),advice("Sett av","F"),0],
+ ["wrong-event",n("19:10"),a("19:20").replace(event,"Vintermøtet"),advice("Velg","F"),0]
+ ];
+ for(const [id,note,article,insight,wanted] of cases){
+  const pair={note,article};
+  const c={...observationCandidate(pair,insight),why_it_matters:"Bruk oppmøtet til å velge sal før programmet deles."};
+  const {response}=await run([[c]],undefined,pair);
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({id,errors:response.validation_errors}));
+ }
+});

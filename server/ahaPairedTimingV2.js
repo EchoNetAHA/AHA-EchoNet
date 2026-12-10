@@ -79,7 +79,7 @@ const deadlineLabel = String.raw`[\p{L}\p{N}][\p{L}\p{N}-]*(?: [\p{L}\p{N}][\p{L
 const deadlineDay = String.raw`(?:\s+${date})?`;
 const appointmentAt = new RegExp(String.raw`^(?<person>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay} (?<mode>har bekreftet oppmøte|kan møte tidligst) klokken ${clock}\.`,"iu");
 const deadlineRule = new RegExp(String.raw`^(?<event>${deadlineLabel})${deadlineDay} får (?<room>${deadlineLabel}) hvis (?<person>${deadlineLabel}) møter (?<operator>innen|før) klokken ${clock}\. Ellers brukes (?<fallback>${deadlineLabel})\.`,"iu");
-const roomRecommendation = new RegExp(String.raw`^Bruk (?<room>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay}$`,"iu");
+const roomRecommendation = new RegExp(String.raw`^(?:Bruk|Velg|Bestill|Reserver|Sett av) (?<room>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay}$`,"iu");
 // Only a complete time comparison attached to a recognized room decision.
 // The two clocks and arrival status are separate asserted facts.
 const deadlinePremise = new RegExp(String.raw`^(?<person>${deadlineLabel}) (?<mode>har bekreftet(?: oppmøte)?|kan møte tidligst) klokken (?<arrival>${clockValue})(?: (?<relation>og rekker|og rekker ikke) fristen|, (?<order>etter) fristen) klokken (?<limit>${clockValue})$`,"iu");
@@ -110,7 +110,12 @@ export function pairedDeadlineReview(candidate,sources,support) {
   const claims=read(roomRecommendation), questions=read(arrivalQuestion);
   if (!claims.length && !questions.length) return review;
   if (!appointment || !policy) {
-    if (claims.length && undatedEarliest.test(note) && undatedDeadline.test(article)) {
+    // A matching dated policy/appointment identifies a decision that
+    // still needs both sides. A missing or negated commitment is not
+    // an invitation to bypass review with a different instruction verb.
+    const partialScope = [appointment?.groups, policy?.groups].filter(Boolean);
+    if (claims.some(claim=>partialScope.some(p=>normalizeVenue(p.event)===normalizeVenue(claim.event))) ||
+        (claims.length && undatedEarliest.test(note) && undatedDeadline.test(article))) {
       errors.add("paired_deadline_decision_needs_review");
     }
     return review;

@@ -583,6 +583,7 @@ function sampleExtrapolationUncited(candidate, quotesBySource) {
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
+  const provenDeadlineQuestions = new Set();
   const evidenceSources = synthesis.candidates.map((candidate, index) => {
     const sourcesWithSupport = new Set();
     const citedYears = new Set();
@@ -597,6 +598,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const daypart = pairedDaypartReview(candidate,exactQuotes,sourcePair);
     const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
     const deadline = pairedDeadlineReview(candidate,sourcePair,exactQuotes);
+    if (deadline.anchors.size === 2) provenDeadlineQuestions.add(index);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -669,10 +671,10 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     return sources;
   });
-  return { errors, evidenceSources };
+  return { errors, evidenceSources, provenDeadlineQuestions };
 }
 
-function validateStabilitySynthesis(synthesis, sourceText) {
+function validateStabilitySynthesis(synthesis, sourceText, provenDeadlineQuestions) {
   const source = String(sourceText || "");
   const errors = [];
   const candidates = Array.isArray(synthesis?.candidates) ? synthesis.candidates : [];
@@ -698,7 +700,9 @@ function validateStabilitySynthesis(synthesis, sourceText) {
   });
 
   candidates.forEach((candidate, index) => {
-    if (!hasCitedSupportAnchor(candidate)) {
+    // A complete, scope-checked clarification already links both exact
+    // sources even when inflections or a short room name hide token overlap.
+    if (!provenDeadlineQuestions?.has(index) && !hasCitedSupportAnchor(candidate)) {
       errors.push(`candidate:${index}:source_support_semantically_disconnected`);
     }
     if (omitsEvidenceBoundFrictionBoundary(candidate)) {
