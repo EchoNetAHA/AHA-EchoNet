@@ -4,10 +4,10 @@ function fixture(){
  for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalReflectionSession"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
  const source={id:"s",source_type:"note",source_app:"aha",content_type:"text",text:"Faste rammer styrker kreativ utforskning.",user_created:true,meta:{semantic_insight_eligible:true,role:"user"}};
  const rows=[{id:"new",sourceId:"s",title:"Ny kilde",text:source.text,status:"approved",local_only:true,consent:{useForKnowledge:true}},{id:"old",sourceId:"old-insight",sourceType:"insight",title:"Tidligere",text:"Faste rammer svekker kreativ utforskning.",status:"approved",local_only:true,consent:{useForKnowledge:true}}];
- const notes=[];
+ const notes=[],sources=[source];
  const handlers=new Map(),target={addEventListener(n,f){handlers.set(n,f)},removeEventListener(n){handlers.delete(n)}};
- const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims:[]})}),getSources:()=>({loadSourceEvents:()=>[source]}),getNotes:()=>({load:()=>notes}),target});
- return {pilot,source,rows,handlers,notes,session:()=>context.AHADialecticalReflectionSession.create({pilot})};
+ const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims:[]})}),getSources:()=>({loadSourceEvents:()=>sources}),getNotes:()=>({load:()=>notes}),target});
+ return {pilot,source,sources,rows,handlers,notes,session:()=>context.AHADialecticalReflectionSession.create({pilot})};
 }
 const selection={claim_ids:[],corpus_ids:["old"]};
 test("explicit historical source inspection uses actual local comparison and relation classifier",()=>{
@@ -156,4 +156,57 @@ test("an older question with matching words outranks a recent unrelated question
  session.remove(older);
  assert.equal(session.prioritize([other,next]),other);
  assert.equal(session.contextFor(other),null);
+});
+
+function addContinuationSource(h,id,text){
+ h.sources.push({id,source_type:"note",source_app:"aha_notes",content_type:"text",text,user_created:true,meta:{note_id:"note-"+id}});
+ h.notes.push({id:"note-"+id,last_source_event_id:id,text});
+ const row={id:"corpus-"+id,source:"aha_notes",sourceType:"note",sourceId:"note-"+id,text,status:"approved",local_only:true,consent:{useForKnowledge:true}};
+ h.rows.push(row);return row;
+}
+test("explicitly linked reflection history preserves each actual approved source and prior",()=>{
+ const h=actualNote(fixture()),session=h.session();
+ const first=h.pilot.inspect("s",selection).packets[0],a=session.save(first,draft);
+ const text="Faste rammer styrker kreativ utforskning når lydvalgene er frie.";
+ addContinuationSource(h,"s2",text);
+ const second=h.pilot.inspect("s2",selection).packets[0];
+ const next={...draft,incoming_quote:text,contribution:"Kreativ frihet kan ligge i andre virkemidler enn kamera.",open_question:"Har lydvalg ulik betydning ved lik erfaring?"};
+ const b=session.save(second,next,{parent_id:a});
+ const chain=session.history(b);
+ assert.equal(chain.length,2);assert.equal(chain[0].id,a);assert.equal(chain[1].parent_id,a);
+ assert.equal(chain[0].draft.source_anchor.quote,h.source.text);
+ assert.equal(chain[1].draft.source_anchor.quote,text);
+ assert.equal(chain[1].draft.prior_statement.claim,chain[0].draft.prior_statement.claim);
+ assert.equal(chain[1].draft.canonical_write,false);assert.equal(chain[1].draft.persistent_write,false);
+ chain[0].draft.contribution="external change";assert.equal(session.history(b)[0].draft.contribution,draft.contribution);
+ h.pilot.inspect("s",selection);
+ assert.throws(()=>session.save(first,{...draft,open_question:"Et annet spørsmål?"}),/linked later steps/);
+ assert.equal(session.history(b).length,2);
+ session.remove(a);assert.equal(session.list().length,0);
+});
+test("a revoked parent removes its descendants but not an independent draft",()=>{
+ const h=actualNote(fixture()),session=h.session();
+ const a=session.save(h.pilot.inspect("s",selection).packets[0],draft);
+ const text="Faste rammer påvirker kreativ utforskning når lydvalgene er frie.";
+ addContinuationSource(h,"s2",text);
+ const b=session.save(h.pilot.inspect("s2",selection).packets[0],{...draft,incoming_quote:text},{parent_id:a});
+ const third="Faste rammer påvirker kreativ utforskning i grupper med erfaring.";
+ addContinuationSource(h,"s3",third);
+ const c=session.save(h.pilot.inspect("s3",selection).packets[0],{...draft,incoming_quote:third});
+ assert.equal(session.history(b).length,2);
+ h.rows[0].consent.useForKnowledge=false;
+ assert.equal(session.history(b).length,0);assert.deepEqual(Array.from(session.list(),r=>r.id),[c]);
+ h.rows[0].consent.useForKnowledge=true;assert.deepEqual(Array.from(session.list(),r=>r.id),[c]);
+});
+test("linked history requires explicit existing same-prior different-source parent and refuses cycles",()=>{
+ const h=actualNote(fixture()),session=h.session();
+ const p=h.pilot.inspect("s",selection).packets[0],a=session.save(p,draft);
+ assert.throws(()=>session.save(p,draft,{parent_id:a}),/incompatible/);
+ assert.throws(()=>session.save(p,draft,{parent_id:999}),/incompatible/);
+ const text="Faste rammer påvirker kreativ utforskning i andre situasjoner.";
+ addContinuationSource(h,"s2",text);
+ const next=h.pilot.inspect("s2",selection).packets[0],b=session.save(next,{...draft,incoming_quote:text},{parent_id:a});
+ h.pilot.inspect("s",selection);
+ assert.throws(()=>session.save(p,draft,{parent_id:b}),/incompatible/);
+ assert.equal(session.history(b).length,2);
 });

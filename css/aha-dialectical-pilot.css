@@ -24,3 +24,8 @@
 .dialectical-pilot .pilot-extra-prior{display:flex;align-items:center;gap:.75rem;min-height:44px;margin:.2rem 0;font-weight:400;cursor:pointer}
 .pilot-extra-prior input{flex:none;width:1.25rem;height:1.25rem}
 #pilot-scope-count{font-size:.9rem}
+
+.pilot-reflection-history{padding-inline-start:1.5rem}
+.pilot-reflection-history li{padding-block:.5rem;border-bottom:1px solid currentColor}
+.pilot-reflection-history li:last-child{border-bottom:0}
+.pilot-reflection-history p{margin:.35rem 0}

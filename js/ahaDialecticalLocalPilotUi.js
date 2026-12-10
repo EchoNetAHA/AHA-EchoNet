@@ -62,15 +62,25 @@
     if(doc.hidden)return;
     const rows=reflections.list();
     $("pilot-reflections").hidden=!rows.length;
-    for(const {id,draft} of rows.slice().reverse()){
+    for(const {id,parent_id,draft} of rows.slice().reverse()){
       const item=el("details");item.className="pilot-retained";
       item.append(el("summary",draft.open_question),el("p",draft.contribution));
+      if(parent_id!==null){
+        const history=reflections.history(id);
+        if(history.length>1){
+          const lineage=el("ol");lineage.className="pilot-reflection-history";
+          for(const step of history){
+            const row=el("li");row.append(el("strong",step.draft.open_question),el("p",step.draft.contribution),el("p","Eget kildebelegg: "+step.draft.source_anchor.quote));lineage.append(row);
+          }
+          item.append(el("h3","Utvikling av spørsmålet"),lineage);
+        }
+      }
       for(const [label,value] of [["Tidligere innsikt",draft.prior_statement.claim],["Belegg",draft.source_anchor.quote],
         ["Bevart",draft.preserved],["Endret",draft.changed],["Alternativ",draft.alternative],
         ["Usikkerhet",draft.uncertainty],["Begrunnelse",draft.reason]]){
         const p=el("p");p.append(el("strong",label+": "),doc.createTextNode(value));item.append(p);
       }
-      const remove=button("Fjern fra økten","pilot-remove-reflection-"+id);
+      const remove=button(rows.some(r=>r.parent_id===id)?"Fjern trinn og tilknyttede senere trinn":"Fjern fra økten","pilot-remove-reflection-"+id);
       remove.addEventListener("click",()=>{
         reflections.remove(id);renderReflections();
         // A displayed follow-up may refer to the removed draft.
@@ -86,6 +96,14 @@
       ["Usikkerhet",draft.uncertainty],["Tenk videre",draft.open_question],["Begrunnelse",draft.reason]];
     for(const [label,value] of fields){const d=el("details");d.append(el("summary",label),el("p",value));card.append(d);}
     card.append(el("p","Ditt utkast er kildeforankret, men ikke en verifisert faglig konklusjon. Det er ikke lagret."));
+    const earlier=reflections.contextFor(packet);
+    let link=null;
+    if(earlier){
+      const label=el("label");label.className="pilot-extra-prior";
+      link=el("input");link.type="checkbox";link.id="pilot-link-previous";
+      label.append(link,el("span","Knytt utkastet til tidligere spørsmål: "+earlier.draft.open_question));
+      card.append(label,el("p","En kobling viser hvordan du har tenkt videre. Den gjør ikke tidligere utkast til kildebelegg."));
+    }
     const actions=el("div");actions.className="pilot-actions";
     const revise=button("Bearbeid utkast","pilot-revise"),keep=button("Behold spørsmålet i økten","pilot-keep"),end=button("Ferdig – tøm utkast","pilot-finish");
     const feedback=el("p");feedback.id="pilot-retain-status";feedback.setAttribute("role","status");
@@ -97,12 +115,12 @@
     });
     keep.addEventListener("click",()=>{
       try{
-        reflections.save(packet,decision);renderReflections();
+        reflections.save(packet,decision,link?.checked?{parent_id:earlier.id}:{});renderReflections();
         if(watching){finishCurrent();}
         else{clearResult();$("pilot-status").textContent="Spørsmålet er beholdt i denne økten. Velg en ny godkjent kilde for å tenke videre.";}
       }catch{
         if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}
-        feedback.textContent="Utkastet kunne ikke beholdes. Fjern en tråd hvis økten er full (maks "+reflections.limit+"), eller kontroller kildene.";
+        feedback.textContent="Utkastet kunne ikke beholdes. Kontroller en eventuell kobling eller fjern en tråd hvis økten er full (maks "+reflections.limit+"), eller kontroller kildene.";
       }
     });
     end.addEventListener("click",finishCurrent);actions.append(revise,keep,end);card.append(actions,feedback);

@@ -163,3 +163,32 @@ test("optional multi-insight scope follows a second approved prior while keeping
  await page.locator("#pilot-stop").click();await expect(page.locator("#pilot-selection")).toBeHidden();
  await other.close();
 });
+
+test("two explicitly linked drafts retain separate evidence and cascade removal in the local session",async({page})=>{
+ const {external,errors}=await open(page);
+ const text="Faste rammer styrker kreativ utforskning når lydvalgene er frie.";
+ await put(page,{notes:[...seed.notes,{id:"note-2",title:"Ny betingelse",text,last_source_event_id:"src-2"}],
+ sources:[...seed.sources,{id:"src-2",source_app:"aha_notes",source_type:"note",content_type:"text",title:"Ny betingelse",text,user_created:true,meta:{note_id:"note-2"}}],
+ corpus:[...seed.corpus,{id:"new-2",source:"aha_notes",sourceType:"note",sourceId:"note-2",text,status:"approved",consent:{useForKnowledge:true}}]});
+ const before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ await choose(page);await page.locator("#pilot-inspect").click();await page.locator("#pilot-discuss").click();
+ await fillReflection(page);await page.locator("#pilot-keep").click();
+ await page.locator("#pilot-incoming").selectOption({label:"Ny betingelse"});
+ await page.locator("#pilot-inspect").click();await page.locator("#pilot-discuss").click();
+ await fillReflection(page,text);
+ await expect(page.locator("#pilot-link-previous")).not.toBeChecked();
+ await page.locator("#pilot-link-previous").check();
+ await page.locator("#pilot-keep").click();
+ await expect(page.locator("#pilot-reflection-list > details")).toHaveCount(2);
+ await page.locator("#pilot-reflection-list > details").first().locator("summary").click();
+ const history=page.locator(".pilot-reflection-history");
+ await expect(history.locator("li")).toHaveCount(2);
+ await expect(history.locator("li").first()).toContainText(quote);
+ await expect(history.locator("li").last()).toContainText(text);
+ await page.locator("#pilot-reflection-list > details").last().locator("summary").click();
+ await page.locator("#pilot-remove-reflection-1").click();
+ await expect(page.locator("#pilot-reflections")).toBeHidden();
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
+ expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});

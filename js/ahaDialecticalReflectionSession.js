@@ -9,34 +9,71 @@
       throw new TypeError("Existing local review pilot required");
     let next=1,records=[];
     function clear(){records=[];}
+    function samePrior(a,b){
+      return a?.kind===b?.kind&&a?.record_id===b?.record_id&&a?.claim===b?.claim;
+    }
     function list(){
-      const keep=[],out=[];
-      for(const r of records){
+      // Validate the complete lineage in creation order. A child must not
+      // survive an unavailable parent: it may depend on the parent's text.
+      const keep=[],out=[],valid=new Set();
+      for(const r of records.slice().sort((a,b)=>a.id-b.id)){
+        if(r.parent_id!==null&&!valid.has(r.parent_id))continue;
         try{
           const draft=pilot.recheckHistorical(r.packet,r.decision);
           if(draft.status!=="draft_for_human_review")continue;
-          keep.push(r);out.push({id:r.id,draft:copy(draft)});
+          keep.push(r);valid.add(r.id);
+          out.push({id:r.id,parent_id:r.parent_id,draft:copy(draft)});
         }catch{/* changed or inaccessible sources: permanently discard */}
       }
-      records=keep;
-      return out;
+      const retained=new Set(keep.map(r=>r.id));
+      // Preserve the recency order for question prioritization.
+      records=records.filter(r=>retained.has(r.id));
+      const byId=new Map(out.map(r=>[r.id,r]));
+      return records.map(r=>byId.get(r.id));
     }
-    function save(packet,decision){
-      // Revalidate the active review and the retained historical provenance.
-      // Suppression is not a reflection draft and must never enter the session.
+    function save(packet,decision,options={}){
+      if(!options||typeof options!=="object"||Array.isArray(options)||
+         Object.keys(options).some(k=>k!=="parent_id"))throw Error("Invalid continuation options");
       const draft=pilot.submit(packet,decision);
       if(draft.status!=="draft_for_human_review")throw Error("Only a reviewed draft may be retained");
       if(pilot.recheckHistorical(packet,decision).status!==draft.status)
         throw Error("Retained draft unavailable");
-      list();
+      const live=list();
       const key=JSON.stringify(packet),existing=records.find(r=>JSON.stringify(r.packet)===key);
+      const parent_id=Object.hasOwn(options,"parent_id")?options.parent_id:(existing?.parent_id??null);
+      if(parent_id!==null){
+        const parent=live.find(r=>r.id===parent_id);
+        if(!Number.isInteger(parent_id)||!parent||
+          !samePrior(parent.draft.prior_statement,draft.prior_statement)||
+          parent.draft.source_event_id===draft.source_event_id||
+          (existing&&parent_id>=existing.id))throw Error("Unavailable or incompatible previous reflection");
+      }
+      if(existing&&records.some(r=>r.parent_id===existing.id)){
+        // Do not silently rewrite the premise of an already retained child.
+        if(parent_id!==existing.parent_id||JSON.stringify(decision)!==JSON.stringify(existing.decision))
+          throw Error("Reflection has linked later steps");
+        return existing.id;
+      }
       if(!existing&&records.length>=MAX)throw Error("Reflection session full");
-      const record={id:existing?.id??next++,packet:copy(packet),decision:copy(decision)};
+      const record={id:existing?.id??next++,parent_id,packet:copy(packet),decision:copy(decision)};
       records=records.filter(r=>r.id!==record.id);
       records.push(record);
       return record.id;
     }
-    function remove(id){records=records.filter(r=>r.id!==id);}
+    function remove(id){
+      const removed=new Set([id]);
+      for(const r of records.slice().sort((a,b)=>a.id-b.id)){
+        if(removed.has(r.parent_id))removed.add(r.id);
+      }
+      records=records.filter(r=>!removed.has(r.id));
+    }
+    function history(id){
+      const rows=list(),byId=new Map(rows.map(r=>[r.id,r]));
+      const chain=[];
+      let cursor=byId.get(id);
+      while(cursor){chain.unshift(cursor);cursor=byId.get(cursor.parent_id);}
+      return chain;
+    }
     function matchContext(packet,rows){
       // Only questions for the exact same still-approved prior qualify.
       // No retained contribution is used as evidence or added to the index.
@@ -79,7 +116,7 @@
       // Always return an original canonical packet, never a synthesized one.
       return best;
     }
-    return Object.freeze({save,list,remove,clear,contextFor,prioritize,limit:MAX});
+    return Object.freeze({save,list,remove,clear,contextFor,prioritize,history,limit:MAX});
   }
   global.AHADialecticalReflectionSession=Object.freeze({create});
 })(window);
