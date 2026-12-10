@@ -63,8 +63,15 @@
     </section>
 
     <section class="aha-panel" id="aha-psych-dialectic" aria-labelledby="aha-psych-dialectic-heading">
+      <details open>
+        <summary>Mulige nye innsiktssammenhenger</summary>
+        <p>Lokale tekstbaserte forslag fra allerede delte Psyko-innsikter. Dette er ikke en vurdering av sannhet, psykisk helse eller personlighet. Forslag kan være feil, og ingen sammenheng lagres automatisk.</p>
+        <p id="aha-psych-discovery-status" role="status" aria-live="polite"></p>
+        <div id="aha-psych-discovery-results"></div>
+        <button type="button" id="aha-psych-discovery-refresh" class="aha-tile-btn aha-tile-btn-secondary">Undersøk på nytt</button>
+      </details>
       <h2 id="aha-psych-dialectic-heading">Utvikle en tidligere innsikt</h2>
-      <p>Velg to innsikter du allerede har delt med AHAs ordinære arkiv. Undersøk hva som har endret seg, hva som motsier den første forståelsen, og hva som fortsatt er uavklart. Det er du som formulerer syntesen.</p>
+      <p>Velg to innsikter du allerede har delt med AHAs ordinære arkiv, eller undersøk et lokalt tekstbasert forslag. Undersøk hva som har endret seg, hva som motsier den første forståelsen, og hva som fortsatt er uavklart. Det er du som formulerer syntesen.</p>
       <div class="aha-psych-form">
         <div class="aha-psych-dialectic-grid">
           <div><label for="aha-psych-first">Tidligere innsikt</label><select id="aha-psych-first"></select><p id="aha-psych-previous"></p></div>
@@ -74,7 +81,7 @@
         <select id="aha-psych-relation"><option value="">Velg sammenheng</option><option value="extends">Videreutvikler</option><option value="challenges">Utfordrer</option><option value="qualifies">Avgrenser</option><option value="complements">Utfyller</option><option value="unresolved">Uavklart motsetning</option></select>
         <label for="aha-psych-synthesis">Hva forstår du annerledes nå, og hva mangler du fortsatt belegg for?</label>
         <textarea id="aha-psych-synthesis" maxlength="1500" placeholder="Skriv din egen syntese, ikke en diagnose eller vurdering av andre …"></textarea>
-        <p class="aha-muted">Ingen AI-analyse eller automatisk deling. Ikke-delte refleksjoner er ikke valgbare her. Først når du lagrer og deretter bekrefter deling, kan den nye teksten og de to referansene inngå i ordinære Innsikter.</p>
+        <p class="aha-muted">Ingen generativ AI-analyse eller automatisk deling. Ikke-delte refleksjoner er ikke valgbare her. Først når du lagrer og deretter bekrefter deling, kan den nye teksten og de to referansene inngå i ordinære Innsikter.</p>
         <button type="button" id="aha-psych-prepare" class="aha-tile-btn aha-tile-btn-primary" disabled>Gjør klar min syntese</button>
         <p id="aha-psych-dialectic-status" role="status" aria-live="polite"></p>
       </div>
@@ -114,6 +121,8 @@
       document.getElementById("aha-psych-vault-pilot-entry").hidden = false;
     }
   </script>
+  <script src="js/ahaInsightRelationClassifierV2.js"></script>
+  <script src="js/ahaPsykoInsightDiscovery.js"></script>
   <script src="js/ahaPsychologyRoomBridge.js"></script>
   <script src="js/ahaModules.js"></script>
   <script src="js/ahaGlobalNav.js"></script>

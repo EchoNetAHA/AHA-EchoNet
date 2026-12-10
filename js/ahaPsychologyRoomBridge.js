@@ -207,6 +207,37 @@
       prepare=document.getElementById("aha-psych-prepare"),dialecticStatus=document.getElementById("aha-psych-dialectic-status");
     const pilot=Boolean(dialecticPanel&&first&&second&&relation&&synthesis&&previous&&next&&prepare&&dialecticStatus);
     let parents=[];
+    const discoveryHost=document.getElementById("aha-psych-discovery-results");
+    const discoveryStatus=document.getElementById("aha-psych-discovery-status");
+    const dismissed=new Set();
+    function renderDiscovery(){
+      if(!pilot||!discoveryHost||!discoveryStatus)return;
+      discoveryHost.replaceChildren();
+      if(!global.AHAPsykoInsightDiscovery){discoveryStatus.textContent="Forslagsmotoren er ikke tilgjengelig.";return;}
+      let ideas=[];
+      try{ideas=global.AHAPsykoInsightDiscovery.suggest(readChamber().insights).filter(p=>!dismissed.has(p.key));}catch{}
+      discoveryStatus.textContent=ideas.length?ideas.length+" mulige forbindelser å undersøke.":"Ingen tilstrekkelig tydelige nye forbindelser i denne gjennomgangen.";
+      for(const idea of ideas){
+        const pair=idea.parent_ids.map(id=>parents.find(p=>p.id===id));
+        if(pair.some(p=>!p))continue;
+        const article=document.createElement("article");article.className="aha-psych-entry";
+        const heading=document.createElement("h3");heading.textContent=idea.kind==="possible_tension"?"Mulig språklig spenning":"Mulig tematisk forbindelse";
+        const a=document.createElement("p");a.textContent=pair[0].summary;
+        const b=document.createElement("p");b.textContent=pair[1].summary;
+        const explanation=document.createElement("p");explanation.textContent=idea.kind==="possible_tension"?"Tekstene har overlappende ord, men forskjellig negasjon eller retning. Det kan være en motsetning, en nyanse eller bare forskjellig kontekst. Hva er faktisk endret?":"Tekstene har en del felles ord, men ulike formuleringer. Kan de utfylle hverandre, eller gjelder de forskjellige situasjoner?";
+        const use=document.createElement("button");use.type="button";use.className="aha-tile-btn aha-tile-btn-primary";use.textContent="Undersøk sammenhengen";
+        use.addEventListener("click",()=>{
+          let current=[];
+          try{current=eligibleParents(readChamber().insights);}catch{}
+          if(!pair.every(p=>current.some(n=>n.id===p.id&&n.summary===p.summary))){refreshDialectic();message("En innsikt er endret eller fjernet. Velg på nytt.");return;}
+          if(synthesis.value.trim()&&!global.confirm("Bytte sammenligning og tømme den usendte syntesen?"))return;
+          first.value=pair[0].id;second.value=pair[1].id;relation.value="";synthesis.value="";drawDialectic();first.focus();
+        });
+        const skip=document.createElement("button");skip.type="button";skip.className="aha-tile-btn aha-tile-btn-secondary";skip.textContent="Ikke nå";
+        skip.addEventListener("click",()=>{dismissed.add(idea.key);renderDiscovery();});
+        article.append(heading,a,b,explanation,use,skip);discoveryHost.append(article);
+      }
+    }
     function refreshDialectic(){
       if(!pilot)return;
       try{parents=eligibleParents(readChamber().insights);}catch{parents=[];}
@@ -217,7 +248,7 @@
         for(const item of parents){const option=document.createElement("option");option.value=item.id;option.textContent=String(item.title||item.summary).slice(0,120);select.append(option);}
         select.value=parents.some(p=>p.id===selected)?selected:"";
       }
-      drawDialectic();
+      drawDialectic();renderDiscovery();
     }
     function drawDialectic(){
       if(!pilot)return;
@@ -228,6 +259,8 @@
       dialecticStatus.textContent=parents.length<2?"Du trenger to tidligere, aktivt delte Psyko-innsikter. Ingen private, ikke-delte notater hentes.":"Velg to forskjellige innsikter og formuler din egen forståelse. Ingen automatisk analyse.";
     }
     if(pilot){
+      global.addEventListener("storage",event=>{if(event.key===CHAMBER_KEY||event.key===null)refreshDialectic();});
+      document.getElementById("aha-psych-discovery-refresh")?.addEventListener("click",()=>{dismissed.clear();refreshDialectic();});
       for(const el of [first,second,relation])el.addEventListener("change",drawDialectic);
       synthesis.addEventListener("input",drawDialectic);
       prepare.addEventListener("click",()=>{
