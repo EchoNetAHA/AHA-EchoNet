@@ -261,6 +261,7 @@
       let choices=[];
       try{choices=global.AHAPsykoInsightHistory?.choices(readChamber().insights)||[];}catch{}
       const requested=historyInitialized?historySelect.value:historyRequested();
+      const directEntry=!historyInitialized&&Boolean(requested);
       const initial=!historyInitialized&&!requested?(choices.find(c=>c.synthesis)||choices[0])?.id||"":requested;
       historyInitialized=true;
       const empty=document.createElement("option");empty.value="";empty.textContent="Velg en innsikt";
@@ -268,6 +269,7 @@
       for(const c of choices){const option=document.createElement("option");option.value=c.id;option.textContent=c.label;historySelect.append(option);}
       historySelect.value=choices.some(c=>c.id===initial)?initial:"";
       drawHistory();
+      if(directEntry)historySelect.focus();
     }
     historySelect?.addEventListener("change",drawHistory);
     document.getElementById("aha-psych-history-refresh")?.addEventListener("click",refreshHistory);
