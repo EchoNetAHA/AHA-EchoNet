@@ -12,7 +12,7 @@
     const result=await global.crypto.subtle.digest("SHA-256",bytes);
     return Array.from(new Uint8Array(result),n=>n.toString(16).padStart(2,"0")).join("");
   }
-  function create({pilot,hashText=digest}={}){
+  function create({pilot,reflections=null,hashText=digest}={}){
     if(typeof pilot?.list!=="function"||typeof pilot?.inspect!=="function"||
        typeof pilot?.current!=="function"||typeof pilot?.stop!=="function")throw new TypeError("Local pilot required");
     let enabled=false,busy=false,generation=0,selection=null,priors=[],active=null,processed=0,admitted=0;
@@ -51,6 +51,13 @@
         enabled=true;return status("started");
       }catch(error){stop();throw error;}
     }
+    function choose(packets){
+      if(!Array.isArray(packets)||!packets.length)return null;
+      // Optional session questions can prioritize existing comparison packets
+      // only. No newly retrieved or fabricated packet is accepted.
+      const selected=reflections?.prioritize?.(packets);
+      return packets.includes(selected)?selected:packets[0];
+    }
     async function scan(){
       if(!enabled)return status("disabled");
       if(busy)return status("busy");
@@ -77,7 +84,7 @@
         for(let i=0;i<MAX_PER_SCAN&&pending.length&&processed<MAX_PROCESSED;i++){
           const id=pending.shift();processed++;
           const report=pilot.inspect(id,selection);
-          const packet=report.packets?.[0];
+          const packet=choose(report.packets);
           if(report.status!=="awaiting_explicit_review"||!packet){pilot.stop();continue;}
           const key=await hashText(packet.incoming.text);
           if(epoch!==generation||!enabled)return status("stale_discarded");
@@ -86,7 +93,10 @@
           const fresh=pilot.current();
           if(!fresh.packets?.some(p=>JSON.stringify(p)===JSON.stringify(packet))){pilot.stop();continue;}
           if(seen.has(key)){pilot.stop();continue;}
-          seen.add(key);active=clone(packet);break;
+          const selected=choose(fresh.packets);
+          if(!selected||selected.incoming.source_event_id!==packet.incoming.source_event_id||
+             selected.incoming.text!==packet.incoming.text){pilot.stop();continue;}
+          seen.add(key);active=clone(selected);break;
         }
         busy=false;return status(active?"card_ready":"no_new_connection");
       }catch{

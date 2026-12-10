@@ -2,8 +2,8 @@
   "use strict";
   const doc=global.document,$=id=>doc.getElementById(id);
   const pilot=global.AHADialecticalLocalPilot.create();
-  const watch=global.AHADialecticalWatch.create({pilot});
   const reflections=global.AHADialecticalReflectionSession.create({pilot});
+  const watch=global.AHADialecticalWatch.create({pilot,reflections});
   let choices=null,watching=false,rendered=null,scanBusy=false,scanAgain=false,epoch=0;
   const extras=new Set();
   const relevantStorage=new Set(["aha_notes_v1","aha_source_events_v1","aha_training_corpus_v1","aha_meta_insights_memory_v1"]);
@@ -150,9 +150,9 @@
     const previous=reflections.contextFor(packet);
     if(previous){
       const context=el("aside");context.className="pilot-follow-context";
-      context.append(el("h3","Fortsett en tidligere undersøkelse"),
+      context.append(el("h3",previous.question_score>0?"Mulig treff på et tidligere spørsmål":"Fortsett en tidligere undersøkelse"),
         el("p",previous.draft.open_question),el("p",previous.draft.contribution),
-        el("p","Ditt tidligere utkast er en hypotese til refleksjon, ikke belegg for den nye kilden."));
+        el("p","Ditt tidligere utkast er en hypotese til refleksjon, ikke belegg for den nye kilden. Et språklig treff betyr ikke at spørsmålet er besvart."));
       card.append(context);
     }
     card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));

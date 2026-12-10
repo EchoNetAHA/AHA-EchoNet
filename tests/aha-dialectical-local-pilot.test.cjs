@@ -134,3 +134,26 @@ test("reflection session has a bounded capacity, rejects stale input and permits
  assert.equal(s.list().length,s.limit);
  s.remove(s.list()[0].id);s.save(p(100),draft);assert.equal(s.list().length,s.limit);
 });
+
+test("an older question with matching words outranks a recent unrelated question without changing canonical material",()=>{
+ const context={console};context.window=context;vm.createContext(context);
+ for(const name of ["ahaPersonalRetrieval","ahaDialecticalReflectionSession"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
+ const make=(p,d)=>({status:"draft_for_human_review",source_event_id:p.incoming.source_event_id,prior_statement:p.prior,...d});
+ const session=context.AHADialecticalReflectionSession.create({pilot:{submit:make,recheckHistorical:make}});
+ const prior={kind:"approved_insight",record_id:"old",claim:"Rammer påvirker utforskning."};
+ const packet=(id,text,p=prior)=>({prior:p,incoming:{source_event_id:id,text}});
+ const older=session.save(packet("older","Lydvalg i film."),{...draft,open_question:"Hvordan påvirker lydvalg utforskningen?"});
+ const newer=session.save(packet("newer","Scenografi i film."),{...draft,open_question:"Hvordan påvirker scenografi utforskningen?"});
+ const next=packet("new","Lydvalg og klipping ble endret.");
+ const result=session.contextFor(next);
+ assert.equal(result.id,older);assert.ok(result.question_score>0);
+ assert.equal(result.question_answered,false);assert.equal(result.semantic_relevance_verified,false);
+ assert.equal(session.contextFor(packet("other","Vinterjakken hang i skapet.")).id,newer);
+ const other=packet("new",next.incoming.text,{...prior,record_id:"other"});
+ const before=JSON.stringify([other,next]);
+ assert.equal(session.prioritize([other,next]),next);
+ assert.equal(JSON.stringify([other,next]),before);
+ session.remove(older);
+ assert.equal(session.prioritize([other,next]),other);
+ assert.equal(session.contextFor(other),null);
+});
