@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1100);
+assert.equal(api.stats(entries).checked,1106);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,642);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1100);
+assert.equal(api.stats(entries).checked,1106);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1428,3 +1428,11 @@ assert.equal(byWord("blodtåka").status,"kildekontrollert");assert.equal(byWord(
 assert.equal(byWord("fader rullan").status,"kildekontrollert");assert.equal(byWord("fader rullan").sources[0].url,"https://www.dagsavisen.no/nyheter/om-forlatelse/7936764");
 assert.equal(byWord("skittenromantisk").status,"kildekontrollert");assert.equal(byWord("skittenromantisk").sources[0].url,"https://leffeslab.com/bokdebutant-kathinka-steenstrup/");
 assert.equal(byWord("død og grønne erter").status,"kildekontrollert");assert.equal(byWord("død og grønne erter").sources[0].url,"https://lokalhistoriewiki.no/wiki/Kjeldearkiv%3AOppvekst_p%C3%A5_Sinsen_-_Familien%2C_voksne_og_voksenliv_%28Erik_Skaudal%29");
+
+// V64 – dokumenterte talemåter og kontekstbelegg
+assert.equal(byWord("gamle bardun").status,"kildekontrollert");assert.equal(byWord("gamle bardun").sources[0].url,"https://naob.no/ordbok/bardun");
+assert.equal(byWord("i all verdens land og rike").status,"kildekontrollert");assert.equal(byWord("i all verdens land og rike").sources[0].url,"https://naob.no/ordbok/rike");
+assert.equal(byWord("nå skal de fattige få wienerbrød").status,"kildekontrollert");assert.equal(byWord("nå skal de fattige få wienerbrød").sources[0].url,"https://naob.no/ordbok/wienerbr%C3%B8d");
+assert.equal(byWord("nisseluementalitet").status,"kildekontrollert");assert.equal(byWord("nisseluementalitet").sources[0].url,"https://www.dagsavisen.no/kultur/stutum-i-den-norske-folkesjelen/7228441");
+assert.equal(byWord("sett at vi sier det sånn").status,"kildekontrollert");assert.equal(byWord("sett at vi sier det sånn").sources[0].url,"https://naob.no/ordbok/grankonglene");
+assert.equal(byWord("før var jeg i tvil, nå er jeg ikke så sikker lenger").status,"kildekontrollert");assert.equal(byWord("før var jeg i tvil, nå er jeg ikke så sikker lenger").sources[0].url,"https://groups.google.com/g/no.kultur.humor/c/hMQ4Da1Ww00");
