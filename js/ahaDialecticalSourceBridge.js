@@ -76,7 +76,20 @@
       return null;
     }
     function readCurrent(id){return completed.has(id)?resolve(id):null;}
-    return Object.freeze({start,stop,status,readNext,readCurrent});
+    // Explicit inspection of a historical source, NOT a synthetic ingest event.
+    // The original top-level skip_insight flag may not survive source storage.
+    // Require affirmative stored eligibility, as well as current approval.
+    function queueApproved(id){
+      if(!enabled||!allowed.has(id)||completed.has(id)||pending.size>=LIMIT)return false;
+      try{
+        const rows=getSources()?.loadSourceEvents?.();
+        if(!Array.isArray(rows))return false;
+        const matches=rows.filter(s=>s?.id===id);
+        if(matches.length!==1||matches[0].meta?.semantic_insight_eligible!==true||!resolve(id))return false;
+        pending.add(id);return true;
+      }catch{return false;}
+    }
+    return Object.freeze({start,stop,status,readNext,readCurrent,queueApproved});
   }
   global.AHADialecticalSourceBridge=Object.freeze({create});
 })(window);

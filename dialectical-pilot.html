@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHA · Lokal innsiktsprøve</title>
+<link rel="stylesheet" href="css/aha-dashboard.css">
+<link rel="stylesheet" href="css/aha-ai-surfaces.css">
+<link rel="stylesheet" href="css/aha-dialectical-pilot.css">
+</head>
+<body>
+<main class="dialectical-pilot">
+<a href="personal-ai.html">Tilbake til Personal AI</a>
+<h1>Tenk videre</h1>
+<p>Undersøk hvordan godkjent kunnskap kan utfordre en tidligere innsikt.</p>
+<p class="pilot-note">Lokal prøve. Ingen modellkall, lagring eller automatisk oppdatering av innsikter.</p>
+<button type="button" id="pilot-start">Velg godkjente kilder</button>
+<section id="pilot-selection" hidden>
+<label for="pilot-incoming">Ny kunnskap</label>
+<select id="pilot-incoming"></select>
+<label for="pilot-prior">Tidligere innsikt</label>
+<select id="pilot-prior"></select>
+<div class="pilot-actions"><button type="button" id="pilot-inspect">Undersøk forbindelsen</button><button type="button" id="pilot-stop">Avslutt og tøm</button></div>
+</section>
+<p id="pilot-status" role="status" aria-live="polite"></p>
+<section id="pilot-result" aria-live="polite"></section>
+</main>
+<script src="js/ahaSources.js"></script>
+<script src="js/metaInsightsMemory.js"></script>
+<script src="js/ahaTrainingCorpus.js"></script>
+<script src="js/ahaPersonalRetrieval.js"></script>
+<script src="js/ahaInsightRelationClassifierV2.js"></script>
+<script src="js/ahaDialecticalSourceBridge.js"></script>
+<script src="js/ahaDialecticalComparison.js"></script>
+<script src="js/ahaDialecticalReview.js"></script>
+<script src="js/ahaDialecticalLocalPilot.js"></script>
+<script src="js/ahaDialecticalLocalPilotUi.js"></script>
+</body>
+</html>
