@@ -3,7 +3,6 @@
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, renameSync} from "node:fs";
-import {tmpdir} from "node:os";
 import {resolve, dirname, join, relative, isAbsolute} from "node:path";
 const sources=[
  {repo:"Paradispartiet/Skrivekunstakademiet",commit:"2e3e7d7a6206a0bb3a803ab947df9101579dd5e1",target:"akademi/skrivekunst",select:()=>true,minimum:168},
@@ -13,7 +12,7 @@ const root=process.cwd(),apply=process.argv.includes("--apply");
 function git(cwd,args){const r=spawnSync("git",args,{cwd,maxBuffer:64*1024*1024});if(r.error||r.status!==0)throw Error("git "+args[0]+" failed: "+(r.error?.message||r.stderr.toString()));return r.stdout;}
 function hash(b){return createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");}
 function safe(base,p){const dest=resolve(base,p),rel=relative(base,dest);if(!rel||rel===".."||rel.startsWith("../")||isAbsolute(rel))throw Error("Unsafe path: "+p);return dest;}
-const temp=mkdtempSync(join(tmpdir(),"aha-academy-import-")),staged=[];
+const temp=mkdtempSync(join(root,".aha-academy-import-")),staged=[];
 try{
  for(const [i,s] of sources.entries()){
   const repo=join(temp,"repo-"+i),out=join(temp,"copy-"+i);mkdirSync(repo);mkdirSync(out);
