@@ -5,10 +5,11 @@ import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {runLocalSyntheticDialecticalBenchmark} from "../server/ahaDialecticalModelPilotV1.js";
 const script=fileURLToPath(new URL("../experiments/dialectical-local-model/infer.py",import.meta.url));
-const REVISION="7ae557604adf67be50417f59c2c2f167def9a775";
-const [modelDir,outDir,flag,...rest]=process.argv.slice(2);
-if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||rest.length){
-  console.error("Usage: node scripts/run-dialectical-local-model.mjs LOCAL_MODEL_DIR NEW_OUTPUT_DIR --allow-local-synthetic");
+const registry=JSON.parse(readFileSync(new URL("../experiments/dialectical-local-model/models.json",import.meta.url),"utf8"));
+const [modelDir,outDir,flag,modelKey,...rest]=process.argv.slice(2);
+const spec=Object.hasOwn(registry,modelKey)?registry[modelKey]:null;
+if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||!spec||rest.length){
+  console.error("Usage: node scripts/run-dialectical-local-model.mjs LOCAL_MODEL_DIR NEW_OUTPUT_DIR --allow-local-synthetic MODEL_KEY");
   process.exitCode=1;
 }else{
   try{
@@ -16,8 +17,8 @@ if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||rest.length){
     const diagnostics=[];
     const client={responses:{create:async request=>{
       const call=diagnostics.length+1;
-      const result=spawnSync("python",[script,resolve(modelDir)],{
-        input:JSON.stringify(request),encoding:"utf8",timeout:180000,maxBuffer:131072,
+      const result=spawnSync("python",[script,resolve(modelDir),modelKey],{
+        input:JSON.stringify(request),encoding:"utf8",timeout:360000,maxBuffer:131072,
         env:{...process.env,HF_HUB_OFFLINE:"1",TRANSFORMERS_OFFLINE:"1",HF_HUB_DISABLE_TELEMETRY:"1",
           HF_TOKEN:"",HUGGING_FACE_HUB_TOKEN:"",OPENAI_API_KEY:""}
       });
@@ -27,7 +28,7 @@ if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||rest.length){
         throw Error("Local runtime failed");
       }
       const response=JSON.parse(result.stdout);
-      if(response.revision!==REVISION||typeof response.output_text!=="string"||response.output_text.length>16000||
+      if(response.revision!==spec.revision||response.parameters!==spec.parameters||typeof response.output_text!=="string"||response.output_text.length>16000||
          !["completed","incomplete"].includes(response.status))throw Error("Invalid local response");
       diagnostics.push({call,status:response.status,generated_tokens:response.generated_tokens,
         prompt_tokens:response.prompt_tokens,generation_seconds:response.generation_seconds,parameters:response.parameters,
@@ -36,9 +37,9 @@ if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||rest.length){
       console.log("LOCAL_MODEL_CASE",JSON.stringify(summary));
       return {status:response.status,output_text:response.output_text};
     }}};
-    const report=await runLocalSyntheticDialecticalBenchmark({client,model:"Qwen2.5-0.5B-Instruct",
+    const report=await runLocalSyntheticDialecticalBenchmark({client,model:spec.name,
       maxCalls:4,allowLocalSynthetic:true});
-    const full={...report,model_revision:REVISION,execution_mode:"local_cpu_subprocess",
+    const full={...report,model_revision:spec.revision,execution_mode:"local_cpu_subprocess",
       external_model_calls:0,model_execution_authenticated:false};
     writeFileSync(resolve(dir,"report.json"),JSON.stringify(full,null,2)+"\n",{flag:"wx",mode:0o600});
     writeFileSync(resolve(dir,"diagnostics.json"),JSON.stringify(diagnostics,null,2)+"\n",{flag:"wx",mode:0o600});

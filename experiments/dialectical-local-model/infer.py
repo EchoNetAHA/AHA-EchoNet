@@ -5,15 +5,14 @@ import pathlib
 import sys
 import time
 
-MODEL_REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
+from model_spec import verify_receipt
 MAX_TOKENS = 768
 
 def main():
-    if len(sys.argv) != 2:
-        raise ValueError("local model directory required")
+    if len(sys.argv) != 3:
+        raise ValueError("local model directory and model key required")
     path = pathlib.Path(sys.argv[1]).resolve(strict=True)
-    if not (path / "model.safetensors").is_file():
-        raise ValueError("safetensors model required")
+    spec = verify_receipt(path, sys.argv[2])
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
@@ -39,8 +38,11 @@ def main():
     torch.manual_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(path, local_files_only=True,
-        trust_remote_code=False, use_safetensors=True, torch_dtype=torch.float32)
+        trust_remote_code=False, use_safetensors=True, torch_dtype=torch.float32, low_cpu_mem_usage=True)
     model.eval()
+    parameters = sum(p.numel() for p in model.parameters())
+    if parameters != spec["parameters"]:
+        raise ValueError("Unexpected parameter count")
     rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False)
     n = inputs["input_ids"].shape[-1]
@@ -58,7 +60,7 @@ def main():
         "output_text":tokenizer.decode(generated, skip_special_tokens=True),
         "generated_tokens":len(generated), "prompt_tokens":n,
         "generation_seconds":round(time.monotonic()-start,3),
-        "parameters":sum(p.numel() for p in model.parameters()), "revision":MODEL_REVISION},
+        "parameters":parameters, "revision":spec["revision"]},
         ensure_ascii=False))
 
 if __name__ == "__main__":

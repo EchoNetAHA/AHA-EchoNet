@@ -11,7 +11,7 @@ import pathlib
 import sys
 import time
 
-REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
+from model_spec import verify_receipt
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "server/fixtures/aha-dialectical-quality-v1.json"
 OPTIONS = {
@@ -65,10 +65,11 @@ def summarize(rows):
     return summary
 
 def main():
-    if len(sys.argv) != 3 or not pathlib.Path(sys.argv[1], "model.safetensors").is_file():
-        raise ValueError("Usage: discrimination.py LOCAL_MODEL_DIR NEW_REPORT")
+    if len(sys.argv) != 4:
+        raise ValueError("Usage: discrimination.py LOCAL_MODEL_DIR NEW_REPORT MODEL_KEY")
     path = pathlib.Path(sys.argv[1]).resolve(strict=True)
     output = pathlib.Path(sys.argv[2])
+    spec = verify_receipt(path, sys.argv[3])
     if output.exists():
         raise ValueError("Output already exists")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
@@ -78,8 +79,11 @@ def main():
     torch.manual_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(path, local_files_only=True,
-        trust_remote_code=False, use_safetensors=True, torch_dtype=torch.float32)
+        trust_remote_code=False, use_safetensors=True, torch_dtype=torch.float32, low_cpu_mem_usage=True)
     model.eval()
+    parameters = sum(p.numel() for p in model.parameters())
+    if parameters != spec["parameters"]:
+        raise ValueError("Unexpected parameter count")
     token_ids = {}
     for label in ("A", "B"):
         ids = tokenizer.encode(label, add_special_tokens=False)
@@ -117,8 +121,8 @@ def main():
                     "conditional_B":round(float(conditional[1]),6),
                     "prompt_tokens":length})
     report = {"format":"aha-local-discrimination-probe-v1","mode":"synthetic",
-        "model":"Qwen2.5-0.5B-Instruct","revision":REVISION,
-        "parameters":sum(p.numel() for p in model.parameters()),"corpus_sha256":corpus_hash,
+        "model":spec["name"],"revision":spec["revision"],
+        "parameters":parameters,"corpus_sha256":corpus_hash,
         "case_count":len(cases),"presentations":len(rows),"elapsed_seconds":round(time.monotonic()-start,3),
         "external_model_calls":0,"semantic_value_verified":False,"independent_quality_verified":False,
         "summary":summarize(rows),"rows":rows}

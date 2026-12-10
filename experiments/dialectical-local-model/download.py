@@ -1,17 +1,20 @@
-"""Download only the pinned public model files; never send benchmark data."""
+"""Download pinned public weights; do not send benchmark data."""
+import json
 import pathlib
 import sys
 from huggingface_hub import snapshot_download
-
-REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
-if len(sys.argv) != 2:
-    raise SystemExit("Expected empty local model directory")
+from model_spec import spec, verify_download
+if len(sys.argv) != 3:
+    raise SystemExit("Expected empty local model directory and allowlisted model key")
 path = pathlib.Path(sys.argv[1]).resolve()
+key = sys.argv[2]
+s = spec(key)
 if path.exists():
     raise SystemExit("Model directory already exists")
-snapshot_download(repo_id="Qwen/Qwen2.5-0.5B-Instruct", revision=REVISION,
+snapshot_download(repo_id=s["repo_id"], revision=s["revision"],
     local_dir=str(path), token=False, allow_patterns=[
         "model.safetensors", "config.json", "generation_config.json",
         "tokenizer.json", "tokenizer_config.json", "merges.txt", "vocab.json", "LICENSE"])
-if not (path / "model.safetensors").is_file():
-    raise SystemExit("Missing model weights")
+verify_download(path, key)
+with (path / "aha-download-receipt.json").open("x", encoding="utf-8") as f:
+    json.dump({"key":key,"revision":s["revision"],"weight_sha256":s["weight_sha256"]}, f)
