@@ -99,12 +99,52 @@ const undatedDeadline = new RegExp(String.raw`^(?<event>${deadlineLabel}) får (
 
 // Reuse the local clock parser and threshold arithmetic. Do not interpret
 // earliest-possible arrival as a commitment or a completed observation.
+function deadlineContextStatements(text) {
+  return text.trim().split(/(?<=\.)\s+(?=(?!(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s+20\d{2}\b)\p{Lu})|[\r\n]+/u).filter(Boolean);
+}
+function contextIsOutsideDeadline(source,quote,scope) {
+  // Only remove a unique whole premise; all remaining text must be
+  // recognized and unambiguously about a different dated scope.
+  const index=source.indexOf(quote);
+  if (index<0 || source.indexOf(quote,index+1)!==-1 ||
+      (index>0&&!/\.\s+$/u.test(source.slice(0,index))) ||
+      (index+quote.length<source.length&&!/\s/u.test(source[index+quote.length]))) return false;
+  const leftovers=[source.slice(0,index),source.slice(index+quote.length)];
+  return leftovers.every(part=>{
+    const lines=deadlineContextStatements(part);
+    for (let i=0;i<lines.length;i++) {
+      const line=lines[i].replace(/^(?:rettelse|oppdatert|korrigering):\s*/iu,"");
+      const meet=appointmentAt.exec(line);
+      const two=lines[i+1] ? line+" "+lines[i+1] : line;
+      const rule=deadlineRule.exec(two);
+      const parsed=meet?.[0]===line ? meet.groups : rule?.[0]===two ? rule.groups : null;
+      if (!parsed?.date || !canonicalDay(parsed.date)) return false;
+      if (rule?.groups===parsed && lines[i+1]) i++;
+      if (canonicalDay(parsed.date)===canonicalDay(scope.date) &&
+          normalizeVenue(parsed.event)===normalizeVenue(scope.event) &&
+          (sameDeadlineRole(parsed.person,scope.person)||sameDeadlineRole(scope.person,parsed.person))) return false;
+    }
+    return true;
+  });
+}
+function isolateDeadlinePremise(source,support,pattern) {
+  const full=pattern.exec(source);
+  const candidates=(support??[]).map(quote=>quote.trim()).filter(quote=>{
+    const parsed=pattern.exec(quote);
+    return parsed?.[0]===quote && parsed.groups.date &&
+      contextIsOutsideDeadline(source,quote,parsed.groups);
+  });
+  const unique=[...new Set(candidates)];
+  if (unique.length===1) return {text:unique[0],match:pattern.exec(unique[0])};
+  // Existing unresolved/uncited paths keep the conservative outcome.
+  return {text:source,match:full};
+}
+
 export function pairedDeadlineReview(candidate,sources,support) {
   const errors = new Set(), anchors = new Set();
   const review = {errors,anchors};
-  const note=sources.note.trim();
-  const article=sources.article.trim();
-  const appointment=appointmentAt.exec(note), policy=deadlineRule.exec(article);
+  const {text:note,match:appointment}=isolateDeadlinePremise(sources.note.trim(),support.note,appointmentAt);
+  const {text:article,match:policy}=isolateDeadlinePremise(sources.article.trim(),support.article,deadlineRule);
   const statements=["insight","abstraction","why_it_matters","uncertainty"].flatMap(field=>lines(candidate[field]));
   const read = pattern => statements.map(line=>pattern.exec(line)?.groups).filter(Boolean);
   const claims=statements.map(line=>roomRecommendation.exec(normalizePairedDirective(line))?.groups).filter(Boolean);

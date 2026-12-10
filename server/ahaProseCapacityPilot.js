@@ -194,6 +194,30 @@ const pairedSeatAssertions = [
   /^Vi får (?<negative>ikke )?plass til alle i (?<room>.{1,25}?) under (?<event>.{1,100}?)\.?$/iu
 ];
 
+function isolatedSeatPremise(raw,quotes,patterns) {
+  const source=raw.trim();
+  const candidates=(quotes??[]).flatMap(quote=>{
+    const proof=readPremise(quote,patterns);
+    if (!proof) return [];
+    const pos=source.indexOf(proof.quote);
+    if (pos<0 || source.indexOf(proof.quote,pos+1)!==-1 ||
+        (pos>0&&!/\.\s+$/u.test(source.slice(0,pos))) ||
+        (pos+proof.quote.length<source.length&&!/\s/u.test(source[pos+proof.quote.length]))) return [];
+    const extra=[source.slice(0,pos),source.slice(pos+proof.quote.length)].flatMap(part=>
+      part.trim().split(/(?<!\d\.)(?<=\.)\s+|[\r\n]+/u).map(x=>x.trim()).filter(Boolean));
+    for (const line of extra) {
+      const statement=line.replace(/^(?:rettelse|oppdatert|korrigering):\s*/iu,"");
+      const other=readPremise(statement,demandPatterns)??readPremise(statement,capacityPatterns);
+      if (!other || (other.event.date===proof.event.date &&
+          comparable(other.event.name)===comparable(proof.event.name) &&
+          comparable(other.room)===comparable(proof.room))) return [];
+    }
+    return [proof.quote];
+  });
+  const unique=[...new Set(candidates)];
+  return unique.length===1 ? unique[0] : source;
+}
+
 export function validatePairedSeatAssertions(candidate, sources, support) {
   let decision;
   let hasScopedEvidence = false;
@@ -209,7 +233,10 @@ export function validatePairedSeatAssertions(candidate, sources, support) {
     const {room,negative} = claim;
     const event = datedEvent(claim.event);
     if (!event) continue;
-    decision ??= evaluateProseCapacityPair(sources);
+    decision ??= evaluateProseCapacityPair({
+      note:isolatedSeatPremise(sources.note,support.note,demandPatterns),
+      article:isolatedSeatPremise(sources.article,support.article,capacityPatterns)
+    });
     if (decision.status !== "derived" || decision.event.date !== event.date ||
         comparable(decision.event.name) !== comparable(event.name) ||
         comparable(decision.room) !== comparable(room) ||

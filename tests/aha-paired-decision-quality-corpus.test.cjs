@@ -215,6 +215,61 @@ row("samme uke viser entydig til tredje uke",n,"I den tredje uken var barnehagen
 row("kilde kan ikke bare være forbehold",a,n,h,0,{markLimit:1});
 }
 
+
+{
+const d="motstrid";
+const addRow=(id,n,a,h,j,o={})=>add(d,id,{note:n,article:a},h,j,{why:"Avklar avviket før bestilling.",...o});
+const n="Til Fagkvelden 16. juni 2030 trengs 27 sitteplasser i sal S.";
+const a="Til Fagkvelden 16. juni 2030 har sal S 29 sitteplasser.";
+const h="Sal S har nok sitteplasser til Fagkvelden 16. juni 2030.";
+const h2="Avklar om sal S har nok sitteplasser til Fagkvelden 16. juni 2030.";
+const down=a.replace("29","23"), more=n.replace("27","32");
+addRow("støttet kapasitet",n,a,h,1);
+addRow("artikkel med motstridende behov",n,a+" "+more,h,0,{articleQuote:a});
+addRow("notat med motstridende kapasitet",n+" "+down,a,h,0,{noteQuote:n});
+addRow("dokumentert usikre tall",n+" "+down,a,h2,1,{noteQuote:n});
+addRow("annet rom er uavhengig",n+" "+down.replace("sal S","sal T"),a,h,1,{noteQuote:n});
+addRow("annen dato er uavhengig",n+" "+down.replace("16.","17."),a,h,1,{noteQuote:n});
+const t="Foredragsholder til Kveldsøkten 2030-06-16 har bekreftet oppmøte klokken 14:20.";
+const b="Kveldsøkten 16. juni 2030 får sal Q hvis foredragsholder møter innen klokken 14:30. Ellers brukes møterom U.";
+const g="Bruk sal Q til Kveldsøkten 16. juni 2030.";
+const g2="Avklar om foredragsholderen kan bekrefte oppmøte før fristen for sal Q.";
+addRow("klart oppmøte",t,b,g,1);
+addRow("artikkel sier annet oppmøte",t,b+" "+t.replace("14:20","14:40"),g,0,{articleQuote:b});
+addRow("notat gir annen frist",t+" "+b.replace("14:30","14:10"),b,g,0,{noteQuote:t});
+addRow("ekstra tid gjelder annen rolle",t,b+" "+t.replace("Foredragsholder","Tekniker").replace("14:20","14:40"),g,1,{articleQuote:b});
+addRow("ekstra tid gjelder annen dato",t,b+" "+t.replace("2030-06-16","2030-06-17").replace("14:20","14:40"),g,1,{articleQuote:b});
+addRow("én kilde trekker bekreftelsen tilbake",t,b+" Rettelse: "+t.replace("har bekreftet oppmøte klokken 14:20","kan møte tidligst klokken 14:20"),g,0,{articleQuote:b});
+}
+
+{
+const d="motstrid separat utvalg";
+const row=(id,n,a,h,j,o={})=>add(d,id,{note:n,article:a},h,j,{why:"Avklar datagrunnlaget før bestilling.",...o});
+const n="Det trengs 18 sitteplasser i auditorium H til Lyskurset 2031-02-03.";
+const a="For Lyskurset 3. februar 2031 har auditorium H 22 sitteplasser.";
+const h="Auditorium H har nok sitteplasser til Lyskurset 3. februar 2031.";
+const other="Til Lyskurset 4. februar 2031 har auditorium J 14 sitteplasser.";
+row("annen dag før sitatet",other+" "+n,a,h,1,{noteQuote:n});
+row("annet arrangement med samme dato",n,a+" "+other.replace("Lyskurset 4.","Lydkurset 3."),h,1,{articleQuote:a});
+row("forbehold uten eksplisitt dato må vurderes",n,a+" Disse er ikke alle tilgjengelige.",h,0,{articleQuote:a});
+row("motstridende sittebehov i regelkilden",n,a+" "+n.replace("18","30"),h,0,{articleQuote:a});
+row("irrelevant rom kan ikke dekke manglende belegg",other+" "+n,a,h,0,{noteQuote:other});
+row("uavklart om tall faktisk gjelder rommet",n+" Rettelsen gjelder kapasitet, men rommet er ikke oppgitt.",a,h,0,{noteQuote:n});
+const t="Fagleder til Oppstarten 2031-02-03 har bekreftet oppmøte klokken 11:35.";
+const rule="Oppstarten 3. februar 2031 får sal K hvis fagleder møter innen klokken 11:45. Ellers brukes møterom V.";
+const g="Bruk sal K til Oppstarten 3. februar 2031.";
+const tOther=t.replace("Fagleder","Programleder").replace("11:35","11:55");
+const rOther=rule.replace("3. februar","4. februar").replace("11:45","11:20");
+row("annen rolle før bekreftelsen",tOther+" "+t,rule,g,1,{noteQuote:t});
+row("annen regel på en annen dato",t,rule+" "+rOther,g,1,{articleQuote:rule});
+row("to uavhengige ekstra roller",t+" "+tOther,rule+" "+tOther.replace("Programleder","Tekniker"),g,1,{noteQuote:t,articleQuote:rule});
+row("tidligst er ikke bekreftet",t,rule+" Rettelse: "+t.replace("har bekreftet oppmøte","kan møte tidligst"),g,0,{articleQuote:rule});
+row("tvetydig avlysning må vurderes",t,rule+" Oppmøtet er avlyst.",g,0,{articleQuote:rule});
+row("rollevariant viser til samme person",t,rule+" "+t.replace("Fagleder","Faglederen").replace("11:35","11:55"),g,0,{articleQuote:rule});
+row("samme dato og rolle men en ny sal",t,rule+" "+rule.replace("sal K","sal L"),g,0,{articleQuote:rule});
+row("sitat utelater bekreftelse",tOther+" "+t,rule,g,0,{noteQuote:tOther});
+}
+
 for (const domain of new Set(corpus.map(row=>row.d))) {
  test(`full paired endpoint: ${domain} respects the decision and both citations`,async()=>{
   const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");
