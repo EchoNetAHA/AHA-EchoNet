@@ -156,3 +156,28 @@ test("innskutt avrunding tillates, men et nytt målepunkt eller et nytt avsnitt 
   assert.deepEqual(check(" Oppgitte verdier er avrundet.\n\nMålingen gjelder utelukkende elever i klasse sju."),[]);
   assert.deepEqual(check(" Vannforbruket ved Løken skole var 65 liter per elev i 2024. Tallet gjelder bare første klasse."),[]);
 });
+
+test("a same-paragraph source limitation qualifies the figure across a recording note, not a new topic",()=>{
+  const rows=JSON.parse(execFileSync(process.execPath,[script,"--paragraph-probe"],{encoding:"utf8",timeout:15000})).results;
+  for(const r of rows) {
+    assert.equal(r.observed,r.want,r.id);
+    if(r.want==="withhold") assert.ok(r.errors.includes("candidate:0:paired_typed_annual_visible_qualification"),r.id);
+  }
+});
+
+test("narrowed processing counts do not transfer between topics or paragraphs",async()=>{
+  const {pairedTypedAnnualErrors}=await import("../server/ahaPairedAnnualFactsV2.js");
+  const a="I 2024 var gjennomsnittlig saksbehandlingstid 8 minutter per person ved Mo kontor.";
+  const b="I 2025 var gjennomsnittlig saksbehandlingstid 6 minutter per person ved Mo kontor.";
+  const claim="Saksbehandlingstiden ved Mo kontor var i snitt to minutter kortere per person i 2025 enn i 2024.";
+  const check=next=>pairedTypedAnnualErrors(claim,[a,b],{note:a,article:b+next});
+  const wanted=["paired_typed_annual_visible_qualification"];
+  assert.deepEqual(check(" Det er kun manuelt behandlede søknader vi har regnet med."),wanted);
+  assert.deepEqual(check(" Tallene ble registrert i regnearket. Det er bare elektroniske søknader vi regnet med."),wanted);
+  assert.deepEqual(check(" Verdiene ble ført i det kommunale regnearket. Det er utelukkende skriftlige søknader vi har regnet med."),wanted);
+  assert.deepEqual(check(" Biblioteket innførte et nytt opptellingssystem. Det er bare elektroniske søknader vi regnet med."),[]);
+  assert.deepEqual(check(" Innkjøpene ble registrert i regnearket. Det er bare elektroniske søknader vi regnet med."),[]);
+  assert.deepEqual(check("\n\nDet er bare elektroniske søknader vi regnet med."),[]);
+  assert.deepEqual(check(" Det er ikke bare elektroniske søknader vi regnet med."),[]);
+  assert.deepEqual(check(" Det er bare elektroniske søknader vi ikke regnet med."),[]);
+});

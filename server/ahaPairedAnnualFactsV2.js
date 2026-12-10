@@ -32,6 +32,7 @@ const trailingPlace = /^(?<topic>[\p{L}][\p{L} -]+?)\s+(?:ved|på|i)\s+(?<place>
 const deltaPattern = new RegExp(String.raw`\b(?:(?<kind>fall|nedgang|økning|oppgang|endring)\s+på\s+(?<value>${amount})\s+(?<unit>${unit})|(?<value2>${amount})\s+(?<unit2>${unit})\s+(?<kind2>mindre|mer|lavere|høyere))(?:\s+per\s+(?<deltaGroup>[\p{L}]+))?(?=\s|$)`,"giu");
 const revisedScopedValue = new RegExp(String.raw`^[Rr]iktig\s+tall\s+for\s+(?<place>\p{Lu}[\p{L} -]{1,70}?)\s+i\s+(?<year>${year})\s+er\s+${observation}$`,"u");
 const measurementQualification = /^(?:(?:men|og)\s+)?(?:tallet|verdien|målingen|estimatet|dette tallet)\s+(?:gjelder|dekker|omfatter|inkluderer|er målt for)\s+(?:bare|kun|utelukkende)\s+(?!ikke\b)\p{L}/iu;
+const countedSubset = /^(?:men\s+)?det er (?:bare|kun|utelukkende) (?<subset>[\p{L}][\p{L} -]{2,88}?) vi (?:har regnet|regnet) med$/iu;
 const lateQualification = /\b(?:rettelse|korrigering|korrigert|revidert|gjelder bare|omfatter bare|kun for|oppdatert tall)\b/iu;
 
 const sentences = text => text.split(/(?<=[.!?])\s+|[\r\n]+/u).map(line=>line.trim().replace(/\.$/u,""));
@@ -54,20 +55,28 @@ function splitScope(subject) {
   return {topic:subject,place:""};
 }
 const presentationNote = /^(?:tallet|tallene|verdien|verdiene|det oppgitte tallet|de oppgitte verdiene|oppgitte verdier)\s+(?:er|ble)\s+(?:avrundet|rundet av)(?:\s+til\s+(?:nærmeste\s+heltall|\d{1,2}\s+desimal(?:er)?))?$/iu;
+// A transparent recording note adds no new measurement. A named subject
+// only preserves the reference if it matches the quoted metric, not its site.
+const recordingNote = /^(?<subject>tallene|verdiene|innkjøpene) ble (?:registrert|ført) i (?:regnearket|et (?:kommunalt )?regneark|det (?:kommunale )?regnearket)$/iu;
 const datedExclusion = /^(?:men\s+)?i\s+(?:tallet|verdien|målingen|estimatet)\s+for\s+(?<year>(?:19|20)\d{2})\s+er\s+(?<excluded>[\p{L}][\p{L} -]{1,82}?)\s+(?:utelatt|holdt utenfor|ikke med|ikke inkludert)(?=$|[,;])/iu;
 
-function measurementContextNarrowsScope(after, measurementYear) {
+function measurementContextNarrowsScope(after, measurementYear, topic) {
   if (!/^[.!?]/u.test(after)) return false;
   const [withinParagraph] = after.slice(1).split(/\r?\n[ \t]*\r?\n/u,1);
   const neighbors = sentences(withinParagraph).filter(Boolean).slice(0,3);
   for (const neighbor of neighbors) {
     if (measurementQualification.test(neighbor)) return true;
+    const subset = countedSubset.exec(neighbor)?.groups?.subset;
+    if (subset && !/(?:^|\s)(?:alle|alt|hele|ikke|ingen)(?:\s|$)/iu.test(subset)) return true;
     const excluded = datedExclusion.exec(neighbor)?.groups;
     if (excluded) return excluded.year===measurementYear && !/(?:^|\s)(?:ikke|ingen)(?:\s|$)/iu.test(excluded.excluded);
     // Only explicitly non-substantive text preserves ownership. Once a new
     // metric, action or other subject is mentioned, a later “tallet” could
     // refer to it instead. Never jump over that sentence.
-    if (!presentationNote.test(neighbor)) break;
+    const recorded = recordingNote.exec(neighbor)?.groups?.subject.toLowerCase();
+    const sameRecording = recorded === "tallene" || recorded === "verdiene" ||
+      (recorded === "innkjøpene" && /innkjøp(?:et|ene)?$/iu.test(topic));
+    if (!presentationNote.test(neighbor) && !sameRecording) break;
   }
   return false;
 }
@@ -87,7 +96,7 @@ function getRows(supportQuotes, sourcePair) {
       const rowOffset = quote.indexOf(line);
       if (!line || rowOffset<0) return false;
       for (let at=source.indexOf(quote); at>=0; at=source.indexOf(quote,at+1)) {
-        if (measurementContextNarrowsScope(source.slice(at+rowOffset+line.length),year)) return true;
+        if (measurementContextNarrowsScope(source.slice(at+rowOffset+line.length),year,topic)) return true;
       }
       return false;
     });
