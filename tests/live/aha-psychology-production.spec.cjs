@@ -2,8 +2,10 @@ const { test, expect } = require("@playwright/test");
 
 // Production smoke uses only fabricated, non-personal text and isolated browser
 // profiles. No signed-in account, backend writes, model requests or analytics.
-// Use the Vercel project-name candidate while checking the public aliases.
-const AHA = "https://aha-echo-net.vercel.app";
+// AHA's current dedicated Pages origin, and the separate Psyko app.
+const AHA_ORIGIN = "https://echonetaha.github.io";
+const AHA = AHA_ORIGIN + "/AHA-EchoNet";
+const PSYKO = "https://aha-echonet.github.io/Psyko/";
 const GH = "https://paradispartiet.github.io";
 const PRIVATE_KEY = "aha_psychology_private_reflections_v1";
 const CHAMBER_KEY = "aha_insight_chamber_v1";
@@ -18,10 +20,10 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
-test("actual AHA Vercel: consent -> local archive -> opted-in insight -> map, list and path", async ({ page }) => {
+test("actual AHA Pages: consent -> local archive -> opted-in insight -> map, list and path", async ({ page }) => {
   const response = await page.goto(AHA + "/psykologi.html", { waitUntil: "domcontentloaded" });
   expect(response?.status(), "Public AHA psychology page must load").toBe(200);
-  await expect(page.getByRole("heading", { name: "Psykologirommet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Psyko", exact: true })).toBeVisible();
   await expect(page.locator("#aha-psych-selected-text")).toBeEnabled();
   await expect(page.locator("#aha-psych-import-consent")).not.toBeChecked();
   expect(await page.evaluate(k => localStorage.getItem(k), PRIVATE_KEY)).toBeNull();
@@ -81,29 +83,36 @@ test("actual AHA Vercel: consent -> local archive -> opted-in insight -> map, li
   expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k) || "[]").length, PRIVATE_KEY)).toBe(1);
 });
 
-test("actual GitHub Pages refuses to store a private psychology archive on the shared origin", async ({ page }) => {
-  const response = await page.goto(GH + "/AHA-EchoNet/psykologi.html", { waitUntil: "domcontentloaded" });
+test("actual AHA and Psyko Pages use separate origins and preserve legacy recovery", async ({ page }) => {
+  const response = await page.goto(AHA + "/psykologi.html", { waitUntil: "domcontentloaded" });
   expect(response?.status()).toBe(200);
-  await expect(page.locator("#aha-psych-selected-text")).toBeDisabled();
-  await expect(page.getByRole("link", { name: "Åpne Psykologirommet på AHAs separate adresse" }))
-    .toHaveAttribute("href", AHA + "/psykologi.html");
+  await expect(page.getByRole("link", { name: "Åpne Psyko", exact: true })).toHaveAttribute("href", PSYKO);
+  await expect(page.getByRole("link", { name: "Tidligere PsykoRom – hent lokale data" })).toHaveAttribute("href", GH + "/History-Go/?room=psychology");
+  await expect(page.locator("#aha-psych-selected-text")).toBeEnabled();
+  expect(await page.evaluate(k => localStorage.getItem(k), PRIVATE_KEY)).toBeNull();
+  await page.goto(AHA + "/psykologi-vault.html", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#aha-psych-vault-restore-history-go")).toHaveAttribute("href", PSYKO);
+  const psykoResponse = await page.goto(PSYKO, { waitUntil: "domcontentloaded" });
+  expect(psykoResponse?.status()).toBe(200);
+  await expect.poll(() => page.evaluate(() => Boolean(window.PsychologyRoom))).toBe(true);
+  expect(new URL(page.url()).origin).not.toBe(AHA_ORIGIN);
   expect(await page.evaluate(k => localStorage.getItem(k), PRIVATE_KEY)).toBeNull();
 });
 
-test("actual Vercel popup accepts one selected text from trusted History-Go origin", async ({ context, page }) => {
+test("actual AHA Pages popup accepts one selected text from trusted History-Go origin", async ({ context, page }) => {
   const senderUrl = GH + "/History-Go/test-psychology-local-only-opener.html";
   const html = `<!doctype html><html lang="no"><meta charset="utf-8">
     <title>Syntetisk testavsender</title><button id="send">Send</button><script>
     let recipient = null;
     window.addEventListener("message", event => {
-      if (!recipient || event.source !== recipient || event.origin !== "${AHA}"
+      if (!recipient || event.source !== recipient || event.origin !== "${AHA_ORIGIN}"
         || event.data?.type !== "aha.psychology.ready.v1") return;
       recipient.postMessage({
         type: "historygo.psychology.selection.v1",
         schema_version: "aha_psychology_selection_v1",
         source_app: "historygo",
         text: ${JSON.stringify(SYNTHETIC)}
-      }, "${AHA}");
+      }, "${AHA_ORIGIN}");
     });
     document.getElementById("send").addEventListener("click", () => {
       recipient = window.open("${AHA}/psykologi.html", "_blank");

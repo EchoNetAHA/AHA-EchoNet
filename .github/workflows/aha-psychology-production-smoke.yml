@@ -9,6 +9,7 @@ on:
       - "tests/live/aha-psychology-production.spec.cjs"
       - "js/ahaPsychologyRoomBridge.js"
       - "psykologi.html"
+      - "psykologi-vault.html"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ permissions:
 
 jobs:
   public-browser-smoke:
-    name: Actual Vercel and GitHub Pages (synthetic data only)
+    name: Actual AHA and Psyko GitHub Pages (synthetic data only)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -29,30 +30,29 @@ jobs:
       - name: Diagnose public psychology URLs (GET only)
         shell: bash
         run: |
-          for base in "https://aha-echonet.vercel.app" "https://aha-echo-net.vercel.app" "https://paradispartiet.github.io/AHA-EchoNet"; do
+          for base in "https://echonetaha.github.io/AHA-EchoNet" "https://aha-echo-net.vercel.app"; do
             for path in "/" "/psykologi.html" "/js/ahaPsychologyRoomBridge.js"; do
               status="$(curl --location --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "${base}${path}" || true)"
               echo "HTTP ${status:-unreachable} ${base}${path}"
             done
           done
-      - name: Wait for corrected GitHub Pages link and working Vercel destination
+      - name: Wait for current AHA and Psyko production links
         shell: bash
         run: |
-          # Vercel's free deployment quota may prevent a new build of the same
-          # frontend, but the existing canonical AHA site already serves the
-          # psychology page. No new Vercel build is required for this URL fix.
           for attempt in $(seq 1 36); do
-            vercel_code="$(curl --location --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' https://aha-echo-net.vercel.app/psykologi.html || true)"
-            pages="$(curl --fail --silent --show-error --max-time 15 https://paradispartiet.github.io/AHA-EchoNet/js/ahaPsychologyRoomBridge.js || true)"
-            if [[ "$vercel_code" == "200" &&
-                  "$pages" == *"https://aha-echo-net.vercel.app/psykologi.html"* ]]; then
-              echo "Vercel psychology destination works; GitHub Pages link is corrected."
+            aha="$(curl --fail --silent --show-error --max-time 15 https://echonetaha.github.io/AHA-EchoNet/psykologi.html || true)"
+            psyko="$(curl --fail --silent --show-error --max-time 15 https://aha-echonet.github.io/Psyko/ || true)"
+            vault="$(curl --fail --silent --show-error --max-time 15 https://echonetaha.github.io/AHA-EchoNet/psykologi-vault.html || true)"
+            if [[ "$aha" == *'href="https://aha-echonet.github.io/Psyko/"'* &&
+                  "$psyko" == *'js/standalone.js'* &&
+                  "$vault" == *'href="https://aha-echonet.github.io/Psyko/"'* ]]; then
+              echo "Current AHA, Psyko and vault destinations serve the expected pages."
               exit 0
             fi
-            echo "Awaiting corrected GitHub Pages link and live AHA destination (${attempt}/36)"
+            echo "Awaiting current production links (${attempt}/36)"
             sleep 10
           done
-          echo "Canonical destination or GitHub Pages link is not ready." >&2
+          echo "Current AHA or Psyko production links are not ready." >&2
           exit 1
       - run: npx playwright install --with-deps chromium webkit
       - name: Verify production in isolated browser profiles
