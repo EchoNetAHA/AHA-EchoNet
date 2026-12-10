@@ -466,3 +466,23 @@ test("a room recommendation verifies the deadline without treating earliest arri
    if(!expected) assert.match(calls[1].input[0].content,/paired_deadline_decision/);
  }
 });
+
+test("two independent facts and a generic overview are not a new conclusion",async()=>{
+ const pair={note:"På fredagsseminaret har 18 deltakere meldt seg på.",article:"For fredagsseminaret har det lille rommet plass til 20 deltakere. Ved flere brukes sal B."};
+ const answer={...recap,
+  insight:"Fredagsseminaret har 18 deltakere, og det lille rommet har plass til 20 deltakere.",
+  abstraction:"To opplysninger om seminaret.",why_it_matters:"Dette gir en oversikt.",
+  evidence:Object.values(pair).map(quote=>({quote,role:"supports"}))
+ };
+ const plain=await run([[answer]],undefined,pair);
+ assert.equal(plain.response.synthesis.candidates.length,0,JSON.stringify(plain.response.validation_errors));
+ assert.ok(plain.response.validation_errors.includes("candidate:0:paired_summary_only"));
+ for(const overrides of [
+  {insight:"Det lille rommet dekker det oppgitte behovet for fredagsseminaret: 18 påmeldte innenfor 20 plasser."},
+  {why_it_matters:"Sammenlign påmelding og kapasitet før rommet bestilles."},
+  {why_it_matters:"Dette gir en oversikt over kapasiteten som kan brukes til å planlegge en terskel for bytte av rom."}
+ ]){
+  const useful=await run([[{...answer,...overrides}]],undefined,pair);
+  assert.equal(useful.response.synthesis.candidates.length,1,JSON.stringify(useful.response.validation_errors));
+ }
+});

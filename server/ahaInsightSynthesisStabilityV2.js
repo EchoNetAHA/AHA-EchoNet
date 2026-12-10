@@ -329,8 +329,9 @@ function affirmsMajority(line) {
   const part = read(count[1]), whole = read(count[2]);
   return part > whole/2 && part <= whole;
 }
+const recapNumbers = value => String(value).match(/(?<![\p{L}\p{N}])\d+(?:[.,:]\d+)*(?![\p{L}\p{N}])/gu) ?? [];
 const relationCue = /\b(?:avklarer|avkrefter|gjelder bare|skiller|skjuler|utelukker|dermed|derfor|betyr at|kan ikke|er ikke|sier lite om|må vurderes|ulike mål|ikke det samme|til forskjell fra|bør)\b/iu;
-const genericRationale = /^(?:det|dette)\s+(?:(?:er|blir)\s+(?:nyttig|viktig)\s+å\s+(?:vite|kjenne\s+til)(?:\s+(?:dette|situasjonen|saken|konteksten))?|gir\s+(?:et\s+)?(?:nyttig|viktig|bedre)\s+(?:bakgrunn|kontekst|oversikt|grunnlag))\.?$|^[\p{L}-]{3,35}\s+er\s+(?:relevant|viktig|nyttig)\.?$/iu;
+const genericRationale = /^(?:det|dette)\s+(?:(?:er|blir)\s+(?:nyttig|viktig)\s+å\s+(?:vite|kjenne\s+til)(?:\s+(?:dette|situasjonen|saken|konteksten))?|gir\s+(?:(?:en|et)\s+)?(?:(?:nyttig|viktig|bedre)\s+)?(?:bakgrunn|kontekst|oversikt|grunnlag))\.?$|^[\p{L}-]{3,35}\s+er\s+(?:relevant|viktig|nyttig)\.?$/iu;
 
 function isPairedSummaryOnly(candidate, quotesBySource) {
   if (candidate.causal_status !== "not_causal" ||
@@ -351,7 +352,20 @@ function isPairedSummaryOnly(candidate, quotesBySource) {
         return words.every(word => sourceWords.has(word));
       });
     }));
-    return matched.length === 1 ? matched[0] : null;
+    if (matched.length < 2) return matched[0] ?? null;
+    // Short figures are absent from the lexical tokens. When both quotes
+    // use the same vocabulary, disambiguate with written numbers in a
+    // single supporting sentence, not another number elsewhere in a quote.
+    const values = recapNumbers(clause);
+    if (!values.length || majority) return null;
+    const numericOwners = matched.filter(key=>quotesBySource[key].some(quote=>
+      scopedSentences(quote).some(line=>{
+        const sourceWords = new Set(recapWords(line).map(recapNoun));
+        const sourceNumbers = new Set(recapNumbers(line));
+        return words.every(word=>sourceWords.has(word)) && values.every(number=>sourceNumbers.has(number));
+      })
+    ));
+    return numericOwners.length === 1 ? numericOwners[0] : null;
   });
   return owner.every(Boolean) && owner[0] !== owner[1];
 }
