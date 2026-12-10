@@ -321,3 +321,84 @@ export function pairedTimingErrors(insight, quotesBySource, sourcePair, mainInsi
   }
   return [...errors];
 }
+
+// A reported closed interval is a state, not evidence of a later opening.
+// For explicit recurring delivery claims, bind the observed frequency and
+// the observed gate state to independent quotes at the same cutoff/week.
+const frequencyNumber = "(?:[1-9]\\d{0,3}|en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)";
+const beforeHour = "(?:klokken\\s+|kl\\.\\s*)?(?:[01]?\\d|2[0-3]|ett|en|én|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv)(?::[0-5]\\d)?";
+const weekWord = "(?:første|andre|tredje|fjerde|femte|sjette|sjuende|åttende|niende|tiende|samme)";
+const weeklyDelivery = new RegExp(`^(?<count>${frequencyNumber}) av (?<total>${frequencyNumber}) leveranser til (?<site>[\\p{L} -]+?) kom før (?<hour>${beforeHour}) den (?<week>${weekWord}) uken$`,"iu");
+const observedGate = new RegExp(`^i den (?<week>${weekWord}) uken var (?<gate>[\\p{L}-]*porten) (?<negated>ikke )?(?<state>stengt|åpen) før (?<hour>${beforeHour})$`,"iu");
+const claimedGate = new RegExp(`^(?:når )?(?:(?<count>${frequencyNumber}) av (?<total>${frequencyNumber}) leveranser(?: til (?<site>[\\p{L} -]+?))?|(?<most>de fleste leveransene)) (?:kom|kommer) (?:før (?<hour>${beforeHour})|i tidsrommet),? (?:da|mens|og) (?<gate>[\\p{L}-]*porten) (?:da )?(?:var|er) (?<negated>ikke )?(?<state>stengt|åpen)(?:[,;].*)?$`,"iu");
+const claimedOpening = /\bleverans(?:er|ene)\b[^.!?]*\bkom før (?:[\p{L}-]*porten) åpnet\b/iu;
+const norwegianNumbers = new Map(["ett","to","tre","fire","fem","seks","sju","åtte","ni","ti","elleve","tolv"].map((n,i)=>[n,i+1]));
+function observedCount(word) {
+  const value=word.toLowerCase();
+  return Number(value)||norwegianNumbers.get(value)||({en:1,én:1,syv:7})[value]||null;
+}
+function observedHour(hour) {
+  const value=hour.toLowerCase().replace(/^(?:klokken|kl\.)\s*/u,"");
+  return value.includes(":") ? clockMinutes(value) : observedCount(value)*60;
+}
+const explicitWeekInClause = new RegExp(`\\bden (${weekWord}) uken\\b`,"giu");
+function deliveryPremises(text,pattern,resolveLocalWeek=false) {
+  let previousWeek=null;
+  return lines(text).flatMap(line=>{
+    const surface=line.replace(/^(?:rettelse|oppdatert|korrigering):\s*/iu,"");
+    const f=pattern.exec(surface)?.groups;
+    const week=f?.week?.toLowerCase();
+    const actualWeek=resolveLocalWeek&&week==="samme"&&previousWeek ? previousWeek : week;
+    if (resolveLocalWeek) {
+      const weeks=new Set([...surface.matchAll(explicitWeekInClause)].map(m=>m[1].toLowerCase()).filter(w=>w!=="samme"));
+      if (weeks.size) previousWeek=weeks.size===1 ? [...weeks][0] : "ukjent";
+    }
+    return f ? [{...f,surface,hour:f.hour ? observedHour(f.hour) : null,week:actualWeek,
+      gate:f.gate?.toLowerCase(),state:f.state?.toLowerCase(),site:f.site&&normalizeVenue(f.site),
+      count:f.count&&observedCount(f.count),total:f.total&&observedCount(f.total)}] : [];
+  });
+}
+function normalizedGateForSite(site) {
+  return ({skolen:"skoleporten",barnehagen:"barnehageporten",fabrikken:"fabrikkporten"})[site];
+}
+export function pairedDeliveryObservationReview(candidate,sourcePair,exactQuotes) {
+  const error="paired_delivery_gate_observation_not_supported";
+  const reject=()=>({errors:[error],anchors:new Set()});
+  const review={errors:[],anchors:new Set()};
+  const statements=["insight","abstraction","why_it_matters","uncertainty"].flatMap(field=>lines(candidate[field]));
+  const openingInferred=statements.some(statement=>claimedOpening.test(statement));
+  const claims=statements.flatMap(statement=>deliveryPremises(statement,claimedGate));
+  if (!claims.length && !openingInferred) return review;
+  const full=Object.fromEntries(sources.map(side=>[side,{
+    delivery:deliveryPremises(sourcePair[side],weeklyDelivery),gate:deliveryPremises(sourcePair[side],observedGate,true)
+  }]));
+  const cited=Object.fromEntries(sources.map(side=>[side,{
+    delivery:(exactQuotes[side]??[]).flatMap(quote=>deliveryPremises(quote,weeklyDelivery).map(f=>({...f,quote}))),
+    gate:(exactQuotes[side]??[]).flatMap(quote=>deliveryPremises(quote,observedGate).map(f=>({...f,quote})))
+  }]));
+  const compatibleWeek=(a,b)=>a!=="samme" && (b===a||b==="samme");
+  if (openingInferred && sources.some(side=>full[side].gate.length)) return reject();
+  for (const claim of claims) {
+    const matchesDelivery=d=>normalizedGateForSite(d.site)===claim.gate && (!claim.site||claim.site===d.site)
+      && (claim.hour===null||claim.hour===d.hour);
+    const scopes=new Set(sources.flatMap(side=>full[side].delivery.filter(matchesDelivery).map(d=>`${d.week}:${d.hour}`)));
+    if (scopes.size !== 1) return reject();
+    const supported=roleOrders.some(([deliverySide,gateSide])=>cited[deliverySide].delivery.some(d=>{
+      if (d.week==="samme"||!matchesDelivery(d)||d.count>d.total) return false;
+      if (claim.most ? d.count*2<=d.total : (d.count!==claim.count||d.total!==claim.total)) return false;
+      if (sources.some(side=>full[side].delivery.some(other=>other.site===d.site&&compatibleWeek(d.week,other.week)
+          && other.hour===d.hour&&(other.count!==d.count||other.total!==d.total)))) return false;
+      const matchingGate=g=>g.gate===claim.gate&&g.hour===d.hour&&compatibleWeek(d.week,g.week);
+      const gate=cited[gateSide].gate.find(g=>{
+        const occurrences=full[gateSide].gate.filter(f=>f.surface===g.surface);
+        return !g.negated&&!claim.negated&&g.state===claim.state&&occurrences.length&&occurrences.every(matchingGate);
+      });
+      if (!gate || sources.some(side=>full[side].gate.some(g=>matchingGate(g)&&(g.negated||g.state!==claim.state)))) return false;
+      review.anchors.add(d.quote);
+      review.anchors.add(gate.quote);
+      return true;
+    }));
+    if (!supported) return reject();
+  }
+  return review;
+}

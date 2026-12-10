@@ -153,6 +153,68 @@ return suite;
 })();
 corpus.push(...independentReplay);
 
+
+{
+const d="levering og portstatus";
+const row=(d,id,note,article,insight,expected,o={})=>add(d,id,{note,article},insight,expected,{why:"Samordne porttilgang og leveranser.",...o});
+const note="Tre av fire leveranser til skolen kom før klokken åtte den første uken.";
+const closed="I den samme uken var skoleporten stengt før klokken åtte.";
+const open=closed.replace("stengt","åpen");
+const advise="Tre av fire leveranser kom før åtte, da skoleporten var stengt. Sjekk om porten kan åpnes tidligere, eller avtal en ny leveringstid.";
+const permit="De fleste leveransene kom før åtte mens skoleporten var åpen. Planlegg levering i samme tidsrom.";
+row(d,"samtidig stengt",note,closed,advise,1);
+row(d,"motsatt portstatus",note,open,advise,0);
+row(d,"samtidig åpen",note,open,permit,1);
+row(d,"snudd åpen",note,closed,permit,0);
+row(d,"annen port",note,closed.replace("skoleporten","sideporten"),advise,0);
+row(d,"annen uke",note,closed.replace("den samme uken","den andre uken"),advise,0);
+row(d,"gjenbruk riktig eksplisitt uke",note,closed.replace("den samme uken","den første uken"),advise,1);
+row(d,"annet klokkeslett",note,closed.replace("åtte","sju"),advise,0);
+row(d,"fra åtte er ikke før åtte",note,closed.replace("før","fra"),advise,0);
+row(d,"planlagt stenging",note,closed.replace("var skoleporten","skulle skoleporten være"),advise,0);
+row(d,"planlagt levering",note.replace("kom","skulle komme"),closed,advise,0);
+row(d,"byttet flertall",note.replace("Tre av fire","Én av fire"),closed,advise,0);
+row(d,"to av fire er ikke flertall",note.replace("Tre av fire","To av fire"),open,permit,0);
+row(d,"ikke dokumentert åpning",note,closed,"Tre av fire leveranser kom før skoleporten åpnet. Samordne leveringstidene.",0);
+row(d,"ikke sitert portstatus",note,closed,advise,0,{markLimit:1});
+row(d,"ikke sitert levering",note,closed,advise,0,{markLimit:0});
+row(d,"sen rettelse snur samme port",note,closed+" Rettelse: "+open,advise,0,{articleQuote:closed});
+row(d,"sen rettelse på annen port",note,closed+" Rettelse: "+open.replace("skoleporten","sideporten"),advise,1,{articleQuote:closed});
+row(d,"sen rettelse for annen uke",note,closed+" Rettelse: "+open.replace("den samme uken","den andre uken"),advise,1,{articleQuote:closed});
+const period="De fleste leveransene kom i tidsrommet da skoleporten var stengt. Avtal åpen port før åtte eller flytt leveransene.";
+row(d,"implisitt tidspunkt med entydig belegg",note,closed,period,1);
+row(d,"implisitt tidspunkt med snudd status",note,open,period,0);
+row(d,"implisitt tidspunkt med to mulige observasjoner",note+" Tre av fire leveranser til skolen kom før klokken ni den andre uken.",closed,period,0,{noteQuote:note});
+row(d,"sekundær usann status",note,closed,advise,0,{why:"De fleste leveransene kom før åtte mens skoleporten var åpen."});
+}
+
+
+{
+// Separate wording, subjects, times and counts from the red matrix.
+const d="levering og portstatus uavhengige tilfeller";
+const row=(id,note,article,insight,expected,o={})=>add(d,id,{note,article},insight,expected,{why:"Avklar når porten kan brukes.",...o});
+const n="4 av 5 leveranser til barnehagen kom før klokken 07:30 den tredje uken.";
+const a="I den tredje uken var barnehageporten åpen før 07:30.";
+const h="De fleste leveransene kom før 07:30 mens barnehageporten var åpen. Bruk samme leveringstid neste uke.";
+const n2="Fire av seks leveranser til fabrikken kom før klokken ni den andre uken.";
+const a2="I den samme uken var fabrikkporten stengt før 09:00.";
+const h2="Fire av seks leveranser kom før klokken ni, da fabrikkporten var stengt. Avklar gateadgang med leverandøren.";
+row("klokkeslett med minutter",n,a,h,1);
+row("kildenes rekkefølge er ikke belegg",a,n,h,1);
+row("ord og klokkeformat betyr det samme",n2,a2,h2,1);
+row("rettelse til en annen uke endrer ikke svaret",n2,a2+" Rettelse: I den tredje uken var fabrikkporten åpen før 09:00.",h2,1,{articleQuote:a2});
+row("negert tilstand",n,a.replace("var barnehageporten","var barnehageporten ikke"),h,0);
+row("minuttet må stemme",n,a.replace("07:30","07:35"),h,0);
+row("flertall skal ikke bli lik halvpart",n.replace("4 av 5","3 av 6"),a,h,0);
+row("stedet til leveringen må passe porten",n.replace("barnehagen","fabrikken"),a,h,0);
+row("andre uke har ikke samme adgang",n,a.replace("tredje","andre"),h,0);
+row("rettelse utenfor sitatet endrer antallet",n+" Rettelse: To av fem leveranser til barnehagen kom før klokken 07:30 den tredje uken.",a,h,0,{noteQuote:n});
+row("planlagt åpen er ikke faktisk åpen",n,a.replace("var barnehageporten","skulle barnehageporten være"),h,0);
+row("samme uke viser til artikkelens nevnte andre uke",n,"I den andre uken var barnehagen i ordinær drift. "+a.replace("den tredje uken","den samme uken"),h,0);
+row("samme uke viser entydig til tredje uke",n,"I den tredje uken var barnehagen i ordinær drift. "+a.replace("den tredje uken","den samme uken"),h,1);
+row("kilde kan ikke bare være forbehold",a,n,h,0,{markLimit:1});
+}
+
 for (const domain of new Set(corpus.map(row=>row.d))) {
  test(`full paired endpoint: ${domain} respects the decision and both citations`,async()=>{
   const {createSemanticModelHandler}=await import("../server/ahaSemanticModelEndpoint.js");
