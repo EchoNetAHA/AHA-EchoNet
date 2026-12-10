@@ -85,6 +85,16 @@ if(qualityCorpus.format!=="aha-dialectical-quality-v1"||qualityCorpus.mode!=="sy
    new Set(qualityCorpus.cases.map(c=>c.id)).size!==12)throw Error("Invalid synthetic benchmark");
 export async function runSyntheticDialecticalBenchmark(options={}){
   validateOptIn(options);
+  return runBenchmark(options);
+}
+// Explicit local synthetic experiment: no external provider is required.
+export async function runLocalSyntheticDialecticalBenchmark(options={}){
+  if(options.allowLocalSynthetic!==true||typeof options.client?.responses?.create!=="function"||typeof options.model!=="string"||!options.model.trim()||options.model.length>100)
+    throw Error("Explicit local synthetic model experiment required");
+  const report=await runBenchmark(options);
+  return {...report,execution_mode:"supplied_local_model",provider_execution_authenticated:false};
+}
+async function runBenchmark(options){
   if(!Number.isInteger(options.maxCalls)||options.maxCalls<1||options.maxCalls>12)throw Error("Explicit request budget 1–12 required");
   let attempted=0;
   const rows=[];
