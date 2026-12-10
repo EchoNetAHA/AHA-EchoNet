@@ -523,6 +523,17 @@
       };
     }
 
+    function blockedSourceAdvice(trace, activeRun) {
+      const id = runIdentity(activeRun);
+      if (!id || trace?.analysis_run_id !== id || trace.status !== "blocked_source_validation") return null;
+      const kinds = new Set(Array.isArray(trace.source_validation_categories) ? trace.source_validation_categories : []);
+      if (kinds.has("quote_mismatch")) return "AHA holdt tilbake forslaget fordi sitatet ikke finnes ordrett i teksten den leste. Lim inn det nøyaktige utdraget og prøv igjen.";
+      if (kinds.has("causal_overreach")) return "AHA kunne ikke bekrefte årsaken fra kilden. Be om en beskrivelse av sammenhengen, eller legg ved et utdrag som dokumenterer årsaken.";
+      if (kinds.has("insufficient_support")) return "Sitatene underbygger ikke forslaget godt nok. Legg inn et utdrag som viser det du vil undersøke.";
+      if (kinds.has("repetition")) return "Forslaget gjentok kilden. Still et konkret spørsmål om en forskjell, en begrensning eller noe du vil undersøke videre.";
+      return "Forslaget besto ikke kildekontrollen. Ingen innsikt vises.";
+    }
+
     function renderAutoOutputPayload(payload) {
       const host = global.document.getElementById("aha-auto-output");
       if (!host || !payload) return false;
@@ -560,6 +571,7 @@
         ? '<section class="auto-output-group" data-group="source-research-brief-status"><h3>Kildegrunnlag ikke tilgjengelig her</h3><p>Send lenken på nytt for å se de bearbeidede kildepunktene.</p></section>'
         : "";
       const researchBriefMarkup = buildSourceResearchBriefMarkup(payload, reviewSource) || restoreNotice;
+      const sourceAdvice = blockedSourceAdvice(payload.analysisRuntime, activeRun);
       const bundleStatus = String(payload?.analysisBundleV2?.status || "");
       const bundleReasons = Array.isArray(payload?.analysisBundleV2?.quality?.reasons)
         ? payload.analysisBundleV2.quality.reasons.filter(Boolean)
@@ -573,7 +585,7 @@
         || bundleReasons.includes("core_analysis_readiness_blocked")
         || bundleReasons.includes("authoritative_semantic_synthesis_not_ready");
       if (bundleStatus && bundleStatus !== "ready" && coreAnalysisBlocked) {
-        const reasons = bundleReasons.length ? bundleReasons.join(", ") : "core_analysis_not_ready";
+        const reasons = sourceAdvice || (bundleReasons.length ? bundleReasons.join(", ") : "core_analysis_not_ready");
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Analysen er bundet til aktiv tekst, men bestod ikke alle kjerneportene.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>AHA-analysen er blokkert</h3>
@@ -598,7 +610,7 @@
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Kun kildeverifiserte analysefelt vises.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>Delvis analyse</h3>
-            <article class="auto-card auto-card-primary"><p>${safeMarkupText(withheldCount ? `${withheldCount} felt er holdt tilbake av kvalitetssperren.` : "Ufullstendige felt er holdt tilbake av kvalitetssperren.")}</p></article>
+            <article class="auto-card auto-card-primary"><p>${safeMarkupText(withheldCount ? `${withheldCount} felt er holdt tilbake av kvalitetssperren.` : "Ufullstendige felt er holdt tilbake av kvalitetssperren.")}</p>${sourceAdvice ? `<p>${safeMarkupText(sourceAdvice)}</p>` : ""}</article>
           </section>
           ${verifiedClaims.length ? `<section class="auto-output-group" data-group="verified-claims"><h3>Kildeverifiserte funn</h3><div class="auto-output-grid">${verifiedClaims.map(([label, value]) => `<article class="auto-card"><h4>${safeMarkupText(label)}</h4><p>${safeMarkupText(value)}</p></article>`).join("")}</div></section>` : `<section class="auto-output-group"><article class="auto-card"><p><strong>Ingen analysepåstander er kvalitetssikret ennå.</strong></p></article></section>`}
           ${researchBriefMarkup}
@@ -611,7 +623,7 @@
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Automatisk analyse av siste melding og svar.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>AHA trenger mer grunnlag</h3>
-            <article class="auto-card auto-card-primary"><p>${safeMarkupText(payload.qualityGate.message)}</p><p><strong>Ingen analysepåstander er lagret eller vist som kvalitetssikret.</strong></p></article>
+            <article class="auto-card auto-card-primary"><p>${safeMarkupText(sourceAdvice || payload.qualityGate.message)}</p><p><strong>Ingen analysepåstander er lagret eller vist som kvalitetssikret.</strong></p></article>
           </section>${researchBriefMarkup}${deps.renderAnalysisDebugPanel(payload)}`;
         deps.setExportButtonsEnabled(false);
         deps.refreshAhaExplorer();

@@ -315,3 +315,17 @@ host.dataset.sourceText = originalSource;
   assert.equal(exportEnabled,false,"runtime cannot re-enable export which the renderer closed");
 
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+const qualityBlockedBundle={status:"invalid",quality:{reasons:["authoritative_semantic_synthesis_not_ready"]}};
+const proofTrace={status:"blocked_source_validation",analysis_run_id:"run_current",source_validation_categories:["quote_mismatch"]};
+blockedView.renderAutoOutputPayload({runId:"run_current",analysisBundleV2:qualityBlockedBundle,analysisRuntime:proofTrace});
+assert.match(host.innerHTML,/sitatet ikke finnes ordrett.*Lim inn det nøyaktige utdraget/iu);
+assert.doesNotMatch(host.innerHTML,/quote_mismatch|authoritative_semantic_synthesis_not_ready/);
+blockedView.renderAutoOutputPayload({runId:"run_current",analysisBundleV2:qualityBlockedBundle,analysisRuntime:{...proofTrace,analysis_run_id:"previous-run"}});
+assert.doesNotMatch(host.innerHTML,/sitatet ikke finnes ordrett/iu);
+blockedView.renderAutoOutputPayload({runId:"run_current",analysisBundleV2:qualityBlockedBundle,analysisRuntime:{...proofTrace,source_validation_categories:["<script>ukjent</script>"]}});
+assert.match(host.innerHTML,/forslaget besto ikke kildekontrollen/iu);
+assert.doesNotMatch(host.innerHTML,/ukjent|<script>/iu);
+blockedView.renderAutoOutputPayload({runId:"run_current",analysisBundleV2:{status:"partial",quality:{incomplete_field_ids:["insight"]}},analysisRuntime:proofTrace});
+assert.match(host.innerHTML,/1 felt er holdt tilbake/iu);
+assert.match(host.innerHTML,/Lim inn det nøyaktige utdraget/iu);

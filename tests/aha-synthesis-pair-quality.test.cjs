@@ -433,3 +433,36 @@ test("a valid alternate transport route needs its own cited rule; retries can ch
    assert.ok(response.validation_errors.includes("candidate:0:paired_width_decision_needs_review"));
  }
 });
+
+test("a room recommendation verifies the deadline without treating earliest arrival as confirmed",async()=>{
+ const event="Lesekvelden", day="12. november 2027";
+ const on=(time,mode="har bekreftet oppmøte",date=day)=>`Lydteknikeren til ${event}${date?" "+date:""} ${mode} klokken ${time}.`;
+ const rule=(time,op="innen",date=day,role="lydteknikeren")=>`${event}${date?" "+date:""} får hovedsalen hvis ${role} møter ${op} klokken ${time}. Ellers brukes sidesalen.`;
+ const standard=`Bruk hovedsalen til ${event}. Lydteknikeren rekker fristen.`;
+ const fallback=`Bruk sidesalen til ${event}. Fristen for hovedsalen kan ikke holdes med den oppgitte tiden.`;
+ const question=`Avklar om lydteknikeren kan bekrefte oppmøte før fristen for ${event}.`;
+ for(const [note,quote,tail,answer,expected] of [
+   [on("17:40"),rule("17.45"),"",standard,1],
+   [on("17:45"),rule("17.45"),"",standard,1],
+   [on("17:45"),rule("17.45","før"),"",standard,0],
+   [on("17:45"),rule("17.45","før"),"",fallback,1],
+   [on("17:50"),rule("17.45"),"",standard,0],
+   [on("17:40"),rule("17.35"),"",standard,0],
+   [on("17:50"),rule("17.45"),"",fallback,1],
+   [on("17:40","kan møte tidligst"),rule("17.45"),"",standard,0],
+   [on("17:40","kan møte tidligst"),rule("17.45"),"",question,1],
+   [on("17:50","kan møte tidligst"),rule("17.45"),"",fallback,1],
+   [on("17:40","har bekreftet oppmøte",""),rule("17.45","innen",""),"",standard,0],
+   [on("17:40","har bekreftet oppmøte","2027-11-13"),rule("17.45"),"",standard,0],
+   [on("17:40"),rule("17.45","innen",day,"vakten"),"",standard,0],
+   [on("17:40"),rule("17.45"),"\n\nRettelse: Fristen er flyttet til klokken 17.35.",standard,0]
+ ]) {
+   const pair={note,article:quote+tail};
+   const c={...observationCandidate({note,article:quote},answer),
+    abstraction:"Oppmøtetid må vurderes mot fristen.",
+    why_it_matters:"Bekreft rommet før programmet deles.",uncertainty:"Dette gjelder oppmøtevilkåret."};
+   const {response,calls}=await run([[c]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,expected,JSON.stringify({note,quote,tail,answer,errors:response.validation_errors}));
+   if(!expected) assert.match(calls[1].input[0].content,/paired_deadline_decision/);
+ }
+});

@@ -137,6 +137,18 @@
     return allowed;
   }
 
+  function sourceValidationCategories(errors) {
+    const kinds = new Set();
+    for (const value of Array.isArray(errors) ? errors.slice(0,32) : []) {
+      if (typeof value !== "string") continue;
+      if (/^candidate:\d+:evidence:\d+:quote_not_in_source$/u.test(value)) kinds.add("quote_mismatch");
+      else if (/^candidate:\d+:source_support_semantically_disconnected$/u.test(value)) kinds.add("insufficient_support");
+      else if (/^candidate:\d+:(?:causal_claim_contradicts_source_limitation|source_explicit_causality_not_in_evidence|not_causal_contains_causal_language)$/u.test(value)) kinds.add("causal_overreach");
+      else if (/^candidate:\d+:(?:insight_is_literal_source|insight_equals_evidence)$/u.test(value)) kinds.add("repetition");
+    }
+    return [...kinds];
+  }
+
   function setRuntimeTrace(value) {
     lastRuntimeTrace = clone(value);
     return lastRuntimeTrace;
@@ -372,6 +384,25 @@
           blocking_reasons: envelopeReasons,
           authoritative_retry_attempt: requestAttempt,
           rejected_model_envelope: clone(data)
+        });
+        return [];
+      }
+      if (data.validation_status === "blocked") {
+        // The producer rejected this synthesis. Record only bounded categories,
+        // not provider strings, rejected answers or purported evidence.
+        writeRunTrace({
+          schema: "aha_analysis_runtime_trace_v1",
+          status: "blocked_source_validation",
+          frontend_build_sha: String(global.AHA_FRONTEND_BUILD_SHA || "unknown"),
+          backend: data.runtime,
+          provider_validation_attempts: Number(data.synthesis_attempts || 0),
+          provider_cost_control: clone(data.cost_control || null),
+          transport_attempts: transport.transport_attempts,
+          authoritative_retry_attempt: requestAttempt,
+          candidate_count_received: 0,
+          candidate_count_after_prefilter: 0,
+          blocking_reasons: ["source_validation_failed"],
+          source_validation_categories: sourceValidationCategories(data.validation_errors)
         });
         return [];
       }

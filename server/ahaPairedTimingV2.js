@@ -1,3 +1,4 @@
+import { deriveReviewedThresholdDecision } from "./ahaReviewedThresholdDecision.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 
 // Compare two dated local times, with one cited premise per source.
@@ -72,6 +73,53 @@ function clockMinutes(input) {
   const [h,m]=input.split(/[:.]/u).map(Number);
   return h*60+m;
 }
+
+const deadlineLabel = String.raw`[\p{L}\p{N}][\p{L}\p{N}-]*(?: [\p{L}\p{N}][\p{L}\p{N}-]*){0,3}?`;
+const deadlineDay = String.raw`(?:\s+${date})?`;
+const appointmentAt = new RegExp(String.raw`^(?<person>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay} (?<mode>har bekreftet oppmøte|kan møte tidligst) klokken ${clock}\.`,"iu");
+const deadlineRule = new RegExp(String.raw`^(?<event>${deadlineLabel})${deadlineDay} får (?<room>${deadlineLabel}) hvis (?<person>${deadlineLabel}) møter (?<operator>innen|før) klokken ${clock}\. Ellers brukes (?<fallback>${deadlineLabel})\.`,"iu");
+const roomRecommendation = new RegExp(String.raw`^Bruk (?<room>${deadlineLabel}) til (?<event>${deadlineLabel})${deadlineDay}$`,"iu");
+
+// Reuse the local clock parser and threshold arithmetic. Do not interpret
+// earliest-possible arrival as a commitment or a completed observation.
+export function validatePairedDeadlineAssertions(candidate,sources,support) {
+  const errors = new Set();
+  const note=sources.note.trim();
+  const article=sources.article.trim();
+  const appointment=appointmentAt.exec(note), policy=deadlineRule.exec(article);
+  if (!appointment || !policy) return errors;
+  const claims=["insight","abstraction","why_it_matters","uncertainty"].flatMap(field =>
+    lines(candidate[field]).map(line=>roomRecommendation.exec(line)?.groups).filter(Boolean)
+  );
+  if (!claims.length) return errors;
+  const meet=appointment.groups, rule=policy.groups;
+  const norm=normalizeVenue;
+  const day=meet.date && canonicalDay(meet.date);
+  const sameScope=day && rule.date && day===canonicalDay(rule.date) && norm(meet.event)===norm(rule.event) &&
+    norm(meet.person)===norm(rule.person) && norm(rule.room)!==norm(rule.fallback);
+  const cited=appointment[0]===note && policy[0]===article &&
+    support.note.some(quote=>quote.trim()===note) && support.article.some(quote=>quote.trim()===article);
+  const head=sameScope && cited ? `Omfang: ${meet.event} ${meet.person} ${day}\nStørrelse: Oppmøtetid` : null;
+  const comparison=head ? deriveReviewedThresholdDecision({
+    note:`${head}\nMålt: ${clockMinutes(meet.clock)} minutter`,
+    article:`${head}\nGrense: ${norm(rule.operator)==="innen" ? "<=" : "<"} ${clockMinutes(rule.clock)} minutter`
+  }) : null;
+  for (const claim of claims) {
+    if (comparison?.status!=="derived" || norm(claim.event)!==norm(meet.event) ||
+        (claim.date && canonicalDay(claim.date)!==day)) {
+      errors.add("paired_deadline_decision_needs_review");
+      continue;
+    }
+    if (comparison.claim.met && norm(meet.mode)==="kan møte tidligst") {
+      errors.add("paired_deadline_decision_arrival_not_confirmed");
+      continue;
+    }
+    const expected=comparison.claim.met ? rule.room : rule.fallback;
+    if (norm(claim.room)!==norm(expected)) errors.add("paired_deadline_decision_wrong_room");
+  }
+  return errors;
+}
+
 function timingFacts(text) {
   const facts = [];
   for (const paragraph of String(text ?? "").split(/\r?\n[\t ]*\r?\n/u)) {

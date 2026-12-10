@@ -2,7 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
-import { explicitIsoCalendarYears, pairedTimingErrors } from "./ahaPairedTimingV2.js";
+import { explicitIsoCalendarYears, pairedTimingErrors, validatePairedDeadlineAssertions } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { validatePairedWidthAssertions } from "./ahaPairedWidthDecisionV2.js";
 import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
@@ -627,6 +627,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of daypart.errors) composedErrors.add(code);
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of validatePairedWidthAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
+    for (const code of validatePairedDeadlineAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
@@ -745,6 +746,15 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_causal_premise_not_cited")) {
     instructions.push("En hypotese kan uttrykke en usikker lenke mellom belagte observasjoner. Ikke bruk et ubekreftet faktum som premiss. Beskriv det som faktisk er observert, eller gjør det ubekreftede om til et konkret spørsmål som bør testes.");
+  }
+  if (hasValidationCode(errors, "paired_deadline_decision_wrong_room")) {
+    instructions.push("Sammenlign oppmøtet med romfristen på nytt. «Innen» inkluderer fristtidspunktet; «før» gjør ikke det. Bruk bare det alternativet kilden oppgir.");
+  }
+  if (hasValidationCode(errors, "paired_deadline_decision_arrival_not_confirmed")) {
+    instructions.push("Tidligst mulige oppmøte er ikke bekreftet oppmøte. Hvis personen kan rekke fristen, be om bekreftelse før du anbefaler rom.");
+  }
+  if (hasValidationCode(errors, "paired_deadline_decision_needs_review")) {
+    instructions.push("Kontroller samme arrangement, dato og rolle i begge kilder. Hvis tidspunktet eller fristen er uavklart eller rettet, si hva som må sjekkes før du anbefaler rom.");
   }
   if (hasValidationCode(errors, "paired_width_decision_wrong_route")) {
     instructions.push("Regn ut bredden mot dørens grense på nytt. Lik bredde er innenfor den oppgitte grensen. Bruk en alternativ inngang bare når kilden uttrykkelig angir den.");

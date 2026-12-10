@@ -83,3 +83,22 @@ test("statistical significance needs the actual test result",async()=>{
 test("an unsupported weather assertion asks for a matching inspection",async()=>{
   assert.match(await evaluate("blocked",["candidate:0:paired_measurement_weather_not_supported"]),/hvilket vær.*samme sted.*rom/iu);
 });
+
+test("blocked decision answers tell the reader what to verify, not just that they failed",async()=>{
+ const cases=[
+   ["paired_deadline_decision_arrival_not_confirmed",/tidligst.*bekreftet.*be om bekreftet oppmøtetid/iu],
+   ["paired_deadline_decision_wrong_room",/innen.*før/iu],
+   ["paired_deadline_decision_needs_review",/samme arrangement.*dato.*person/iu],
+   ["paired_width_decision_wrong_route",/gjenstandens bredde.*grensen.*alternativ/iu],
+   ["paired_width_decision_needs_review",/bredde.*inngang.*forbehold/iu],
+   ["paired_seat_decision_counts",/sitteplassbehov.*kapasitet/iu],
+   ["paired_seat_decision_wrong",/sitteplassbehov.*kapasitet/iu],
+   ["paired_seat_decision_needs_review",/samme arrangement.*dato.*sal/iu],
+   ["paired_causal_premise_corrected",/rettelse.*gamle sitatet/iu]
+ ];
+ for (const [code,copy] of cases) {
+   const msg=await evaluate("blocked",["candidate:0:"+code,"private-model-detail"]);
+   assert.match(msg,copy);
+   assert.doesNotMatch(msg,/paired_|private-model-detail/);
+ }
+});
