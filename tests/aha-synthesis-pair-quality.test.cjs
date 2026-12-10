@@ -387,3 +387,49 @@ test("the right seat decision does not license an old or swapped number in its e
    if(!expected) assert.ok(response.validation_errors.includes("candidate:0:paired_seat_decision_counts"));
  }
 });
+
+test("a transport recommendation follows the cited object width and doorway limit",async()=>{
+ const buildNote=(width,event="Høstutstillingen")=>`Radioskapet til ${event} er ${width} cm bredt.`;
+ const buildArticle=(limit,door="Sidedøra",event="Høstutstillingen")=>`${door} til ${event} tar gjenstander opptil ${limit} cm brede. Brede gjenstander skal via vareporten.`;
+ const side="Bruk sidedøra til radioskapet på Høstutstillingen. Skapet får plass.";
+ const other="Bruk vareporten til radioskapet på Høstutstillingen. Skapet er for bredt for sidedøra.";
+ const open="Avklar om radioskapet kan fraktes gjennom sidedøra til Høstutstillingen.";
+ for(const [note,quote,tail,answer,expected] of [
+   [buildNote(86),buildArticle(88),"",side,1],
+   [buildNote(88),buildArticle(88),"",side,1],
+   [buildNote(91),buildArticle(88),"",side,0],
+   [buildNote(86),buildArticle(83),"",side,0],
+   [buildNote(91),buildArticle(88),"",other,1],
+   [buildNote(86),buildArticle(88),"",other,0],
+   [buildNote(86),buildArticle(88,"Hoveddøra"),"",side,0],
+   [buildNote(86),buildArticle(88,"Sidedøra","Vårutstillingen"),"",side,0],
+   [buildNote(86),buildArticle(88),"\n\nGrensen gjelder bare uten transportkasse.",side,0],
+   [buildNote(86),buildArticle(83),"",open,1],
+   [buildNote("86,2"),buildArticle("86,25"),"",side,1],
+   [buildNote("86,3"),buildArticle("86,25"),"",side,0]
+ ]) {
+   const pair={note,article:quote+tail};
+   const c={...observationCandidate({note,article:quote},answer),
+     abstraction:"Bredden på skapet må vurderes mot åpningen.",why_it_matters:"Avklar inngangen før flyttingen.",
+     uncertainty:"Dette gjelder bare bredden."};
+   const {response,calls}=await run([[c]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,expected,JSON.stringify({note,quote,tail,answer,errors:response.validation_errors}));
+   if(!expected) assert.match(calls[1].input[0].content,/paired_width_decision/);
+ }
+});
+
+test("a valid alternate transport route needs its own cited rule; retries can choose it",async()=>{
+ const note="Flyttekassa til Formiddagsmarkedet er 107 cm bred.";
+ const narrow="Bakdøra til Formiddagsmarkedet tar gjenstander opptil 105 cm brede.";
+ const full=narrow+" Brede gjenstander skal via hallporten.";
+ const make=(article,place)=>observationCandidate({note,article},`Bruk ${place} til flyttekassa på Formiddagsmarkedet.`);
+ const pair={note,article:full};
+ const result=await run([[make(full,"bakdøra")],[make(full,"hallporten")]],undefined,pair);
+ assert.equal(result.calls.length,2);
+ assert.deepEqual(result.response.synthesis.candidates,[make(full,"hallporten")]);
+ for(const [a,quoted] of [[narrow,narrow],[full,narrow],[full+" Oppdatert grense: 112 cm.",full]]) {
+   const {response}=await run([[make(quoted,"hallporten")]],undefined,{note,article:a});
+   assert.equal(response.synthesis.candidates.length,0,JSON.stringify([a,quoted,response.validation_errors]));
+   assert.ok(response.validation_errors.includes("candidate:0:paired_width_decision_needs_review"));
+ }
+});

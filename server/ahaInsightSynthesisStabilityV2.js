@@ -4,6 +4,7 @@
 
 import { explicitIsoCalendarYears, pairedTimingErrors } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
+import { validatePairedWidthAssertions } from "./ahaPairedWidthDecisionV2.js";
 import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
@@ -625,6 +626,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
+    for (const code of validatePairedWidthAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
@@ -743,6 +745,12 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_causal_premise_not_cited")) {
     instructions.push("En hypotese kan uttrykke en usikker lenke mellom belagte observasjoner. Ikke bruk et ubekreftet faktum som premiss. Beskriv det som faktisk er observert, eller gjør det ubekreftede om til et konkret spørsmål som bør testes.");
+  }
+  if (hasValidationCode(errors, "paired_width_decision_wrong_route")) {
+    instructions.push("Regn ut bredden mot dørens grense på nytt. Lik bredde er innenfor den oppgitte grensen. Bruk en alternativ inngang bare når kilden uttrykkelig angir den.");
+  }
+  if (hasValidationCode(errors, "paired_width_decision_needs_review")) {
+    instructions.push("Ikke anbefal en inngang uten at begge kildene viser samme gjenstand, arrangement, inngangsvilkår og måleenhet. Si hva som må avklares.");
   }
   if (hasValidationCode(errors, "paired_seat_decision_wrong")) {
     instructions.push("Sitteplassbehovet og den oppgitte kapasiteten gir motsatt resultat. Kontroller begge sitatene og regn ut på nytt; like mange plasser som deltakere er nok.");
