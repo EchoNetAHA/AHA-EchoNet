@@ -22685,7 +22685,16 @@
       "alternative": "Vurder hver oppgaves kvalitet, kostnad og risiko.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Between – Automatiser det dere vil. Gjør resten som før.",
+          "url": "https://between.as/funksjoner/automasjoner",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-10",
+          "evidence_note": "Ordrett mellomtittel i norsk kommersiell produktomtale. Brødteksten avgrenser automatiseringen til arbeidsrutiner og presiserer at manuelle steg kan beholdes. Dokumenterer bruk, ikke at full automatisering er ønskelig eller mulig i alle sammenhenger."
+        }
+      ],
       "status": "utkast"
     },
     {
