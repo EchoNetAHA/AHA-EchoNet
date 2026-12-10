@@ -1,0 +1,332 @@
+{
+  "schema": "aha_pinned_import_v1",
+  "source": "Paradispartiet/History-Go",
+  "commit": "da5ba6bd212ef9da96a9621a967ac5416ec24687",
+  "status": "unreviewed-source-snapshot",
+  "files": [
+    {
+      "path": "css/dikotomiatlas.css",
+      "sha": "2a3369e98f284b50ed3699dd5171240f36894354",
+      "bytes": 2571,
+      "mode": "100644"
+    },
+    {
+      "path": "data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "aade0804584e191e1d5689467333008022c9527b",
+      "bytes": 2282618,
+      "mode": "100644"
+    },
+    {
+      "path": "dikotomiatlas.html",
+      "sha": "27698498586e661a1659d624312b5c2f704928ff",
+      "bytes": 2797,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-16-kategorier-rekonstruksjon.json",
+      "sha": "04e2c3448fcf60e9dd0c9bfc187449ef97949c2e",
+      "bytes": 40325,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-allmenn-pilot-01.json",
+      "sha": "b6d17ebb1f2441d41bca496178972a24625d069f",
+      "bytes": 29538,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-anerkjennelse-pilot-01.json",
+      "sha": "f31bcc07b8225d72580dbfc8f8b21a9c7f5e0616",
+      "bytes": 35134,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-arbeidsregister.md",
+      "sha": "55bcb1b983a97fc2ce3ae2675105f3c2956b9bab",
+      "bytes": 90127,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-argumentasjon-pilot-01.json",
+      "sha": "0283cb433daef75f837d1c83063cc3bf6ccd8567",
+      "bytes": 15386,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-gjenbruk-pulje-37-38.json",
+      "sha": "6968429accfcf71d91f4dfd75a18a9dfaa2b1753",
+      "bytes": 1353,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-gjenbruk-pulje-39-40.json",
+      "sha": "658b5e76eacb7b39c04dba8f7081f75765c4cbc9",
+      "bytes": 3295,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-37.json",
+      "sha": "4c4893e8ef1e788d6a3ace2ccef5c0f64892aaed",
+      "bytes": 27004,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-38.json",
+      "sha": "349048c26b0a021cb48a5305cf618dd8a23db71e",
+      "bytes": 29342,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-39.json",
+      "sha": "1033432977193a7f51429ab83f324cdf2da93cbf",
+      "bytes": 27990,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-40.json",
+      "sha": "15490704030228eb7913b91955e03eb94764c266",
+      "bytes": 27469,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-civication-kilderegister.json",
+      "sha": "b19482f301f06008d2351ff421d80f6423abe2ce",
+      "bytes": 6680,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-dialektikk-pilot-01.json",
+      "sha": "580f93b716bc66668e6a1751795f9f77b5b2a75b",
+      "bytes": 24858,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-eksistens-pilot-01.json",
+      "sha": "e5cd29a75199e7ac8d019aa08d6ca83cd13395c2",
+      "bytes": 21444,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-epistemologi-pilot-01.json",
+      "sha": "48b71f7cb0ce0900415795cf37820e08e33aa490",
+      "bytes": 14061,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-erkjennelse-pilot-01.json",
+      "sha": "5b7aeb98a2e13fade2595bcc6957453e3a738d69",
+      "bytes": 22422,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-fagverk-kandidater-01.json",
+      "sha": "11c49f995e360660daa80da07af2763e7770dfb3",
+      "bytes": 1006973,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-fagverk-kandidater-02.json",
+      "sha": "88f8cce61abc1338430ff83f285404eea85a08e4",
+      "bytes": 293760,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-fenomenologi-pilot-01.json",
+      "sha": "0d83b04377ad88be61f7d59402760405cfecb766",
+      "bytes": 22915,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-filosofi-idehistorie-pilot-01.json",
+      "sha": "616618feafbacbe7b3efff9cc7635eb20195e57e",
+      "bytes": 32347,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-hermeneutikk-pilot-01.json",
+      "sha": "c315e9feb5723226acdbfdacc5cf1d210916de44",
+      "bytes": 21780,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-ideologi-pilot-01.json",
+      "sha": "f0f01e8490916c369613c74f8b4344a3cd6f7a77",
+      "bytes": 23995,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-idrett-pilot-01.json",
+      "sha": "e5b08494ca26cf1c482fc8ecb217d078d16ff295",
+      "bytes": 44726,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-klassifisering-pilot-01.json",
+      "sha": "9420b0f792e85a1aa44ad6f497e2d798b3c2c902",
+      "bytes": 13664,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-klassifisering-pilot-02.json",
+      "sha": "9613ee15bffc56a93c29e03a7d714d5a58e1343d",
+      "bytes": 23661,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-klassifisering-pilot-03.json",
+      "sha": "bdfa7790c830b3690d1bbf69a76f8179bf1a4c25",
+      "bytes": 23337,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-kognisjon-pilot-01.json",
+      "sha": "1b1fd03e873c5fb0a7b9c3df974187eacdac8cbe",
+      "bytes": 25137,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-kulturelle-ordningssystemer-pilot-01.json",
+      "sha": "10a0cb4a14669b75b7a9020fcf09c398f7fc2926",
+      "bytes": 20532,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-leksikalsk-indeks.json",
+      "sha": "4beda16ee386af55bc004c2a7a509ca28b788f85",
+      "bytes": 1673473,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-medier-offentlighet-pilot-01.json",
+      "sha": "4205cc65c51bf133a8d97b5431e474d30d9eefaf",
+      "bytes": 33091,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-medier-offentlighet-pilot-02.json",
+      "sha": "fe568778bda9ecae26a96b989b4ffbe6dad3dd47",
+      "bytes": 17499,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-moralfilosofi-pilot-01.json",
+      "sha": "9da0a5a56681d9cddd693888302ec86f1e908fb4",
+      "bytes": 23878,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-politisk-filosofi-pilot-01.json",
+      "sha": "a3b33e62a83aba2fe5e256692fc1c285a61b6cad",
+      "bytes": 25396,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-pragmatikk-pilot-01.json",
+      "sha": "9ebf1296058edc2d6db7e876c1c94f21fd33ccbb",
+      "bytes": 32411,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-psykologi-sosiologi-pilot-01.json",
+      "sha": "817af388f3719d0d3c53d9b3cca789fb22be5430",
+      "bytes": 27348,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-retorikk-argumentasjon-pilot-02.json",
+      "sha": "c53e3bd537a2792d2ce298a3d030307c013e47c1",
+      "bytes": 30152,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-retorikk-pilot-01.json",
+      "sha": "fbaa34ff6ce46bc522465bc9635b629b32d18957",
+      "bytes": 23246,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-samtalens-sosiale-orden-pilot-01.json",
+      "sha": "42a860922912da4361a7254b8fcdb25f29d7365b",
+      "bytes": 31502,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-semantikk-pilot-01.json",
+      "sha": "88947810cd2066adcda2f9afea169a0863277198",
+      "bytes": 27500,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-sosialpsykologi-pilot-01.json",
+      "sha": "e8eba03f461491ad89d42bb49703ca5b4f948724",
+      "bytes": 25118,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-sosiologi-pilot-01.json",
+      "sha": "9032149a0ff95c41a329710c5cc0501442586bbc",
+      "bytes": 24767,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-sprakmonstre-pilot-01.json",
+      "sha": "b9744e2fd4783a11167533195e419bb3ae98175b",
+      "bytes": 16066,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-strukturalisme-pilot-01.json",
+      "sha": "a7b55da32e8a90c66c0fc0337ffc58935bf7c083",
+      "bytes": 24422,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-metode-pilot-01.json",
+      "sha": "ce3e63f60ef29a42a100a4f194b591fbbd9e9635",
+      "bytes": 24287,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json",
+      "sha": "4c1c238aab6db8f946a3d30a92b04554755f1cfe",
+      "bytes": 23029,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-pulje-34-36-kildekontroll.md",
+      "sha": "ada3350eb7c22e2ea3fa7d81fe8ff0e72e2bc508",
+      "bytes": 5072,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-34.json",
+      "sha": "3fcac08c802680bbef50941f5d1c2fd1322dc630",
+      "bytes": 25889,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-35.json",
+      "sha": "0b6bdc317c9fa963dbe09cd7573017fa7d615198",
+      "bytes": 26507,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json",
+      "sha": "3fa9bac869728f506d4d2a1f352983ca7f82b3fb",
+      "bytes": 25564,
+      "mode": "100644"
+    },
+    {
+      "path": "js/leksikon/dikotomiatlas.mjs",
+      "sha": "7f4122d3a01a6d35435ee4f4b1ae5756fd73a09a",
+      "bytes": 10907,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/dikotomiatlas-preview.test.mjs",
+      "sha": "80ef94076e5f7ee74340820caf8ade3c07f838f4",
+      "bytes": 33403,
+      "mode": "100644"
+    }
+  ]
+}
