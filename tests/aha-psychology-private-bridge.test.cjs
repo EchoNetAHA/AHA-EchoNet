@@ -16,7 +16,7 @@ const ids = [
   "aha-psych-import-form", "aha-psych-selected-text",
   "aha-psych-import-consent", "aha-psych-import-status",
   "aha-psych-saved-list", "aha-psych-delete-all", "aha-psych-clear-preview",
-  "aha-psych-dialectic","aha-psych-first","aha-psych-second","aha-psych-relation","aha-psych-synthesis","aha-psych-previous","aha-psych-next","aha-psych-prepare","aha-psych-dialectic-status"
+  "aha-psych-dialectic","aha-psych-first","aha-psych-second","aha-psych-relation","aha-psych-synthesis","aha-psych-previous","aha-psych-next","aha-psych-prepare","aha-psych-dialectic-status","aha-psych-discovery-results","aha-psych-discovery-status","aha-psych-discovery-refresh"
 ];
 const nodes = Object.fromEntries(ids.map((id) => [id, node()]));
 const contents = new Map();
@@ -38,6 +38,7 @@ const doc = {
   getElementById(id) { return nodes[id] || null; },
   createElement() { return node(); }
 };
+for(const path of ["js/ahaInsightRelationClassifierV2.js","js/ahaPsykoInsightDiscovery.js"])vm.runInNewContext(fs.readFileSync(path,"utf8"),{window:win,console});
 vm.runInNewContext(source, { window: win, document: doc, Date, Math, JSON }, {
   filename: "ahaPsychologyRoomBridge.js"
 });
@@ -181,3 +182,23 @@ contents.set(chamberKey,JSON.stringify({insights:[a,{...b,status:"archived"}]}))
 consent.checked=true;submit({preventDefault(){}});assert.ok(!JSON.parse(contents.get(key)).some(x=>x.text==="En foreldet kobling"));
 assert.match(nodes["aha-psych-import-status"].textContent,/ikke lenger tilgjengelig/);
 console.log("Explicit dialectical synthesis pilot passed");
+
+// Refresh after a chamber change, with suggestions that do not set a relation or write.
+const older=parent("older","Jeg tenkte at usikkerhet alltid reduserer muligheten for handling i nye situasjoner.");
+const newer=parent("newer","Jeg tenkte at usikkerhet ikke alltid reduserer muligheten for handling i nye situasjoner.");
+contents.set(chamberKey,JSON.stringify({insights:[older,newer]}));
+const savedBefore=JSON.stringify([...contents]);messages.storage({key:chamberKey});
+const suggestions=nodes["aha-psych-discovery-results"];
+assert.equal(suggestions.children.length,1);
+assert.equal(JSON.stringify([...contents]),savedBefore);
+assert.match(suggestions.children[0].children[0].textContent,/Mulig språklig spenning/);
+syn.value="";suggestions.children[0].children.find(x=>x.textContent==="Undersøk sammenhengen").handlers.click();
+assert.deepEqual([first.value,second.value].sort(),["newer","older"]);
+assert.equal(rel.value,"");assert.equal(prepare.disabled,true);
+assert.equal(JSON.stringify([...contents]),savedBefore);
+suggestions.children[0].children.find(x=>x.textContent==="Ikke nå").handlers.click();assert.equal(suggestions.children.length,0);
+nodes["aha-psych-discovery-refresh"].handlers.click();assert.equal(suggestions.children.length,1);
+contents.set(chamberKey,JSON.stringify({insights:[older,{...newer,status:"archived"}]}));
+messages.storage({key:chamberKey});assert.equal(suggestions.children.length,0);
+assert.ok(!accesses.some(x=>x.includes("hg_psychology_")));
+console.log("Local insight discovery UI passed");
