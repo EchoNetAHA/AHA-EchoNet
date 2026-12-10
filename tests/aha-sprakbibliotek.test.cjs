@@ -19,9 +19,9 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1083);
+assert.equal(api.stats(entries).checked,1088);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,634);
+assert.equal(api.stats(entries).etymologies,638);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1083);
+assert.equal(api.stats(entries).checked,1088);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1405,3 +1405,10 @@ assert.equal(byWord("krinein").status,"kildekontrollert");assert.equal(byWord("k
 assert.equal(byWord("bevende (hjerte)").status,"kildekontrollert");assert.equal(byWord("bevende (hjerte)").sources[0].url,"https://naob.no/ordbok/bevet");
 assert.equal(byWord("så saktens").status,"kildekontrollert");assert.equal(byWord("så saktens").sources[0].url,"https://naob.no/ordbok/saktens");
 assert.equal(byWord("tvetunge").status,"kildekontrollert");assert.equal(byWord("tvetunge").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Tvetunge");
+
+// V61 – bøyningsform, botanisk fagord og dokumenterte nærformer
+assert.equal(byWord("apoteket").status,"kildekontrollert");assert.equal(byWord("apoteket").sources[0].url,"https://naob.no/ordbok/apoteket");
+assert.equal(byWord("efemerer").status,"kildekontrollert");assert.equal(byWord("efemerer").sources[0].url,"https://www.mn.uio.no/ibv/tjenester/kunnskap/plantefys/leksikon/t/torkestress.html");
+assert.equal(byWord("fjomp(enisse)").status,"kildekontrollert");assert.equal(byWord("fjomp(enisse)").sources[0].url,"https://naob.no/ordbok/fjomp");
+assert.equal(byWord("omforlades").status,"kildekontrollert");assert.equal(byWord("omforlades").sources[0].url,"https://naob.no/ordbok/forlatelse");
+assert.equal(byWord("peppersmø").status,"kildekontrollert");assert.equal(byWord("peppersmø").sources[0].url,"https://ordbokene.no/bm/pepperm%C3%B8");
