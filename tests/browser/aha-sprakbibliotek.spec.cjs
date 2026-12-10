@@ -20,7 +20,7 @@ test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
  await page.route("**/knowledge/sprakbibliotek/intake.nb.json",r=>r.abort());await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("kunne ikke lastes");await expect(page.locator("#sp-query")).toBeDisabled();
 });
 
-test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
+test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
 
 test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
@@ -68,7 +68,7 @@ test("Språkbibliotek: glede, ros og normalisert oppslagsform",async({page})=>{
 
 test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page})=>{
  await page.goto("/sprakbibliotek.html");
- await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("aforisme");await page.locator("#sp-results button[data-entry-id='sp-00009']").click();
  await expect(page.locator("#sp-detail")).toContainText("Korte litterære former og fyndord");
  await page.locator("#sp-detail button[data-related-id='sp-00187']").click();
@@ -90,7 +90,7 @@ test("Språkbibliotek: litterære begreper og betydningsforskjeller",async({page
 });
 
 test("Språkbibliotek: filosofiske begreper og kryssnavigasjon",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("ontologi");await page.locator("#sp-results button[data-entry-id='sp-00688']").click();
  await expect(page.locator("#sp-detail")).toContainText("Væren, eksistens og filosofiske grunnbegreper");
  await page.locator("#sp-detail button[data-related-id='sp-00689']").click();await expect(page.locator("#sp-detail h2")).toHaveText("ontologisk");
@@ -100,7 +100,7 @@ test("Språkbibliotek: filosofiske begreper og kryssnavigasjon",async({page})=>{
 });
 
 test("Språkbibliotek: karakteristikker og brukstoner",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("lathans");await page.locator("#sp-results button[data-entry-id='sp-00569']").click();
  await expect(page.locator("#sp-detail")).toContainText("Latskap og somling");
  await page.locator("#sp-detail button[data-related-id='sp-00887']").click();await expect(page.locator("#sp-detail h2")).toHaveText("somlepave");
@@ -111,7 +111,7 @@ test("Språkbibliotek: karakteristikker og brukstoner",async({page})=>{
 });
 
 test("Språkbibliotek: karakterroller, kilder og ordhistorie",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("ringrev");await page.locator("#sp-results button[data-entry-id='sp-00781']").click();
  await expect(page.locator("#sp-detail")).toContainText("Erfaring, skinnkompetanse og klossethet");
  await expect(page.locator("#sp-detail a[href='https://ordbokene.no/bm/48633']").first()).toBeVisible();
@@ -121,7 +121,7 @@ test("Språkbibliotek: karakterroller, kilder og ordhistorie",async({page})=>{
 });
 
 test("Språkbibliotek: sjeldne ord og homonymkilder",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("fillefrans");await page.locator("#sp-results button[data-entry-id='sp-00218']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/fillefrans_2']").first()).toBeVisible();
  await expect(page.locator("#sp-detail")).toContainText("Etymologi");
@@ -130,7 +130,7 @@ test("Språkbibliotek: sjeldne ord og homonymkilder",async({page})=>{
 });
 
 test("Språkbibliotek: litterære adjektiver og ordhistorie",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("betuttet");await page.locator("#sp-results button[data-entry-id='sp-00075']").click();
  await expect(page.locator("#sp-detail")).toContainText("Forvirring, rådvillhet og forlegenhet");
  await expect(page.locator("#sp-detail")).toContainText("middelnedertysk");
@@ -139,7 +139,7 @@ test("Språkbibliotek: litterære adjektiver og ordhistorie",async({page})=>{
 });
 
 test("Språkbibliotek: handlinger og bevegelser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("spankulere");await page.locator("#sp-results button[data-entry-id='sp-00890']").click();
  await expect(page.locator("#sp-detail")).toContainText("Bevegelse og kroppslig uttrykk");
  await page.locator("#sp-detail button[data-related-id='sp-00103']").click();await expect(page.locator("#sp-detail h2")).toHaveText("buksere");
@@ -148,7 +148,7 @@ test("Språkbibliotek: handlinger og bevegelser",async({page})=>{
 });
 
 test("Språkbibliotek: stemninger, farger og landskap",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("elegisk");await page.locator("#sp-results button[data-entry-id='sp-00177']").click();
  await expect(page.locator("#sp-detail")).toContainText("Vemod, lykkerus og lettelse");
  await page.locator("#sp-detail button[data-related-id='sp-01130']").click();await expect(page.locator("#sp-detail h2")).toHaveText("lise");
@@ -157,7 +157,7 @@ test("Språkbibliotek: stemninger, farger og landskap",async({page})=>{
 });
 
 test("Språkbibliotek: tanker, erkjennelse og fagkilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("klokkertro");await page.locator("#sp-results button[data-entry-id='sp-00501']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='overbevisning_v15']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00508']").click();await expect(page.locator("#sp-detail h2")).toHaveText("kognitiv dissonans");
@@ -165,7 +165,7 @@ test("Språkbibliotek: tanker, erkjennelse og fagkilde",async({page})=>{
 });
 
 test("Språkbibliotek: menneskelige relasjoner og omgangsformer",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("beleven");await page.locator("#sp-results button[data-entry-id='sp-00064']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='vennlig_omgang_v16']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00463']").click();await expect(page.locator("#sp-detail h2")).toHaveText("jovial");
@@ -174,7 +174,7 @@ test("Språkbibliotek: menneskelige relasjoner og omgangsformer",async({page})=>
 });
 
 test("Språkbibliotek: samfunnsvisjoner og kontrast",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("utopi");await page.locator("#sp-results button[data-entry-id='sp-01046']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='samfunnsbilder_v17']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00156']").click();await expect(page.locator("#sp-detail h2")).toHaveText("dystopi");
@@ -183,7 +183,7 @@ test("Språkbibliotek: samfunnsvisjoner og kontrast",async({page})=>{
 });
 
 test("Språkbibliotek: reliefftyper og kunsthistoriske kilder",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("relieff");await page.locator("#sp-results button[data-entry-id='sp-00776']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='skulptur_v18']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00055']").click();await expect(page.locator("#sp-detail h2")).toHaveText("basrelieff");
@@ -194,7 +194,7 @@ test("Språkbibliotek: reliefftyper og kunsthistoriske kilder",async({page})=>{
 });
 
 test("Språkbibliotek: takdeler og arkitektonisk homonym",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("gavl");await page.locator("#sp-results button[data-entry-id='sp-00307']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='tak_og_byggemateriale_v19']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00647']").click();await expect(page.locator("#sp-detail h2")).toHaveText("møne");
@@ -204,7 +204,7 @@ test("Språkbibliotek: takdeler og arkitektonisk homonym",async({page})=>{
 });
 
 test("Språkbibliotek: naturbegreper, himmelpunkter og homonymer",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("senit");await page.locator("#sp-results button[data-entry-id='sp-00807']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='utsyn_og_himmel_v20']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00649']").click();await expect(page.locator("#sp-detail h2")).toHaveText("nadir");await expect(group).toContainText("Kontrast (valgt ord)");
@@ -212,7 +212,7 @@ test("Språkbibliotek: naturbegreper, himmelpunkter og homonymer",async({page})=
 });
 
 test("Språkbibliotek: låneord, ordklasse og etymologi",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("ad notam");await page.locator("#sp-results button[data-entry-id='sp-00004']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='samtale_og_sitat_v21']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00979']").click();await expect(page.locator("#sp-detail h2")).toHaveText("touché");await expect(page.locator("#sp-detail")).toContainText("fekting");
@@ -220,7 +220,7 @@ test("Språkbibliotek: låneord, ordklasse og etymologi",async({page})=>{
 });
 
 test("Språkbibliotek: historisk handel og kildehomonym",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("kolonial");await page.locator("#sp-results button[data-entry-id='sp-00513']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='historisk_handel_v22']");await expect(group).toBeVisible();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/kolonial_1']").first()).toBeVisible();
@@ -230,7 +230,7 @@ test("Språkbibliotek: historisk handel og kildehomonym",async({page})=>{
 
 
 test("Språkbibliotek: litterære ord og poetiske nyanser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("elyseisk");await page.locator("#sp-results button[data-entry-id='sp-00179']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='myte_og_undring_v23']");await expect(group).toBeVisible();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/elyseisk']").first()).toBeVisible();
@@ -240,7 +240,7 @@ test("Språkbibliotek: litterære ord og poetiske nyanser",async({page})=>{
 
 
 test("Språkbibliotek: milepæl 500 og betydningsnyanser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("lemfeldig");await page.locator("#sp-results button[data-entry-id='sp-00574']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='arbeidsmaater_v24']");await expect(group).toBeVisible();
  await expect(page.locator("#sp-detail")).toContainText("skånsom");await expect(page.locator("#sp-detail")).toContainText("skjødesløs");
@@ -250,7 +250,7 @@ test("Språkbibliotek: milepæl 500 og betydningsnyanser",async({page})=>{
 
 
 test("Språkbibliotek: protest og homonymkilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("å kny");await page.locator("#sp-results button[data-entry-id='sp-01111']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='protest_og_tale_v25']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/kny_1']").first()).toBeVisible();
  await group.locator("button[data-related-id='sp-01116']").click();await expect(page.locator("#sp-detail h2")).toHaveText("å mukke");
@@ -258,7 +258,7 @@ test("Språkbibliotek: protest og homonymkilde",async({page})=>{
 
 
 test("Språkbibliotek: skalk og historiske personbetegnelser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("skalk");await page.locator("#sp-results button[data-entry-id='sp-00831']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='skoyere_v26']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/skalk_1']").first()).toBeVisible();
  await group.locator("button[data-related-id='sp-00526']").click();await expect(page.locator("#sp-detail h2")).toHaveText("krabat");
@@ -266,7 +266,7 @@ test("Språkbibliotek: skalk og historiske personbetegnelser",async({page})=>{
 
 
 test("Språkbibliotek: besyv og talemåten",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("besyv");await page.locator("#sp-results button[data-entry-id='sp-00074']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='kortspill_og_fellesskap_v27']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/besyv']").first()).toBeVisible();
  await group.locator("button[data-related-id='sp-00320']").click();await expect(page.locator("#sp-detail h2")).toHaveText("gi sitt besyv med");
@@ -274,7 +274,7 @@ test("Språkbibliotek: besyv og talemåten",async({page})=>{
 
 
 test("Språkbibliotek: folkelige uttrykk og fransk låneuttrykk",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("pø om pø");await page.locator("#sp-results button[data-entry-id='sp-00753']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='tempo_og_omfang_v28']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail")).toContainText("peu à peu");
  await group.locator("button[data-related-id='sp-00867']").click();await expect(page.locator("#sp-detail h2")).toHaveText("smått om senn");
@@ -282,7 +282,7 @@ test("Språkbibliotek: folkelige uttrykk og fransk låneuttrykk",async({page})=>
 
 
 test("Språkbibliotek: historiske telleenheter",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("dusin");await page.locator("#sp-results button[data-entry-id='sp-00154']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='handel_og_telling_v29']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00871']").click();await expect(page.locator("#sp-detail h2")).toHaveText("snes");await expect(page.locator("#sp-detail")).toContainText("Tjue");
@@ -290,7 +290,7 @@ test("Språkbibliotek: historiske telleenheter",async({page})=>{
 
 
 test("Språkbibliotek: beskrivende adjektiver og nyanser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("loslitt");await page.locator("#sp-results button[data-entry-id='sp-01138']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='slitasje_og_ytre_v30']");await expect(group).toBeVisible();
  await group.locator("button[data-related-id='sp-00826']").click();await expect(page.locator("#sp-detail h2")).toHaveText("sjaskete");
@@ -298,7 +298,7 @@ test("Språkbibliotek: beskrivende adjektiver og nyanser",async({page})=>{
 
 
 test("Språkbibliotek: filosofiske fagbegreper med SNL-kilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("animal laborans");await page.locator("#sp-results button[data-entry-id='sp-00031']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='filosofi_og_menneske_v31']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail a[href='https://snl.no/Hannah_Arendt']").first()).toBeVisible();
  await group.locator("button[data-related-id='sp-00401']").click();await expect(page.locator("#sp-detail h2")).toHaveText("homo faber");
@@ -306,7 +306,7 @@ test("Språkbibliotek: filosofiske fagbegreper med SNL-kilde",async({page})=>{
 
 
 test("Språkbibliotek: kliniske begreper med kilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("somnolent");await page.locator("#sp-results button[data-entry-id='sp-01154']").click();
  const group=page.locator("#sp-detail [data-meaning-group-id='bevissthet_og_reaksjon_v32']");await expect(group).toBeVisible();await expect(page.locator("#sp-detail a[href='https://sml.snl.no/bevissthetsforstyrrelse']").first()).toBeVisible();
  await group.locator("button[data-related-id='sp-01156']").click();await expect(page.locator("#sp-detail h2")).toHaveText("stuporøs");
@@ -314,7 +314,7 @@ test("Språkbibliotek: kliniske begreper med kilde",async({page})=>{
 
 
 test("Språkbibliotek: litterære talemåter og historiske opphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("rette baker for smed");await page.locator("#sp-results button[data-entry-id='sp-00780']").click();
  await expect(page.locator("#sp-detail")).toContainText("Wessel");
  const group=page.locator("#sp-detail [data-meaning-group-id='kritikk_og_oppgjor_v33']");await expect(group).toBeVisible();
@@ -324,7 +324,7 @@ test("Språkbibliotek: litterære talemåter og historiske opphav",async({page})
 
 
 test("Språkbibliotek: milepæl 750 og virakens ordhistorie",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("virak");await page.locator("#sp-results button[data-entry-id='sp-01077']").click();
  await expect(page.locator("#sp-detail")).toContainText("røkelse");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/virak']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='sosial_dynamikk_v34']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00857']").click();await expect(page.locator("#sp-detail h2")).toHaveText("slendrian");
@@ -332,7 +332,7 @@ test("Språkbibliotek: milepæl 750 og virakens ordhistorie",async({page})=>{
 
 
 test("Språkbibliotek: jobspost og økenavn med kilde",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("jobspost");await page.locator("#sp-results button[data-entry-id='sp-00461']").click();
  await expect(page.locator("#sp-detail")).toContainText("Det gamle testamentet");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/jobspost']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='sprak_og_samfunn_v35']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-01097']").click();await expect(page.locator("#sp-detail h2")).toHaveText("økenavn");
@@ -340,7 +340,7 @@ test("Språkbibliotek: jobspost og økenavn med kilde",async({page})=>{
 
 
 test("Språkbibliotek: milepæl 800 og tyske låneord",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("miskmask");await page.locator("#sp-results button[data-entry-id='sp-00626']").click();
  await expect(page.locator("#sp-detail")).toContainText("Mischmasch");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/miskmask']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='tyske_laan_v36']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00308']").click();await expect(page.locator("#sp-detail h2")).toHaveText("gefundenes fressen");
@@ -348,7 +348,7 @@ test("Språkbibliotek: milepæl 800 og tyske låneord",async({page})=>{
 
 
 test("Språkbibliotek: eldre verb og norrønt opphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("styve");await page.locator("#sp-results button[data-entry-id='sp-00918']").click();
  await expect(page.locator("#sp-detail")).toContainText("stýfa");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/styve']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='materiale_og_endring_v37']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-01076']").click();await expect(page.locator("#sp-detail h2")).toHaveText("vingestekke");
@@ -356,7 +356,7 @@ test("Språkbibliotek: eldre verb og norrønt opphav",async({page})=>{
 
 
 test("Språkbibliotek: historiske munnhell og dansk opphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("ugler i mosen");await page.locator("#sp-results button[data-entry-id='sp-01028']").click();
  await expect(page.locator("#sp-detail")).toContainText("ulve i mosen");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/ugler']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='skepsis_og_bedrag_v38']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00493']").click();await expect(page.locator("#sp-detail h2")).toHaveText("kjøpe katta i sekken");
@@ -364,7 +364,7 @@ test("Språkbibliotek: historiske munnhell og dansk opphav",async({page})=>{
 
 
 test("Språkbibliotek: folkelige ord og usikkert opphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("jubalong");await page.locator("#sp-results button[data-entry-id='sp-00464']").click();
  await expect(page.locator("#sp-detail")).toContainText("opphavet er ikke sikkert");await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/jubalong']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='fest_og_begeistring_v39']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00914']").click();await expect(page.locator("#sp-detail h2")).toHaveText("storartet");
@@ -372,7 +372,7 @@ test("Språkbibliotek: folkelige ord og usikkert opphav",async({page})=>{
 
 
 test("Språkbibliotek: milepæl 900 og historiske referanser",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("gå over rubicon");await page.locator("#sp-results button[data-entry-id='sp-00350']").click();
  await expect(page.locator("#sp-detail a[href='https://snl.no/Rubicon']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='historiske_referanser_v40']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00970']").click();await expect(page.locator("#sp-detail h2")).toHaveText("tigerstaden");
@@ -380,7 +380,7 @@ test("Språkbibliotek: milepæl 900 og historiske referanser",async({page})=>{
 
 
 test("Språkbibliotek: V41 delpakke med gem og kilder",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("gem");await page.locator("#sp-results button[data-entry-id='sp-00310']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/gem']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='sinnelag_dommekraft_v41']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00682']").click();await expect(page.locator("#sp-detail h2")).toHaveText("olm");
@@ -388,7 +388,7 @@ test("Språkbibliotek: V41 delpakke med gem og kilder",async({page})=>{
 
 
 test("Språkbibliotek: milepæl 925 og Bokmålsordboka",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("snurt");await page.locator("#sp-results button[data-entry-id='sp-00875']").click();
  await expect(page.locator("#sp-detail a[href='https://ordbokene.no/nno/bm/snurt']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='personbeskrivelser_v41']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00220']").click();await expect(page.locator("#sp-detail h2")).toHaveText("fjetret");
@@ -396,7 +396,7 @@ test("Språkbibliotek: milepæl 925 og Bokmålsordboka",async({page})=>{
 
 
 test("Språkbibliotek: V42 og oppløpen",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("oppløpen");await page.locator("#sp-results button[data-entry-id='sp-00691']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/oppl%C3%B8pen']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='kropp_og_karakter_v42']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-01032']").click();await expect(page.locator("#sp-detail h2")).toHaveText("ulenkelig");
@@ -404,7 +404,7 @@ test("Språkbibliotek: V42 og oppløpen",async({page})=>{
 
 
 test("Språkbibliotek: 950 og historiske faste vendinger",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("over en lav sko");await page.locator("#sp-results button[data-entry-id='sp-00696']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/sko_1']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='sosial_opptreden_v42']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-01007']").click();await expect(page.locator("#sp-detail h2")).toHaveText("tørr bak ørene");
@@ -412,7 +412,7 @@ test("Språkbibliotek: 950 og historiske faste vendinger",async({page})=>{
 
 
 test("Språkbibliotek: V43 i utrengsmål og usikkert uttrykksopphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("i utrengsmål");await page.locator("#sp-results button[data-entry-id='sp-00430']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/utrengsm%C3%A5l']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='handling_og_tilbakeholdenhet_v43']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00560']").click();await expect(page.locator("#sp-detail h2")).toHaveText("la humla suse");
@@ -420,7 +420,7 @@ test("Språkbibliotek: V43 i utrengsmål og usikkert uttrykksopphav",async({page
 
 
 test("Språkbibliotek: 975 og supperådets dokumenterte opphav",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("supperåd");await page.locator("#sp-results button[data-entry-id='sp-00932']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/supper%C3%A5d']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='stagnasjon_og_kritikk_v43']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-00347']").click();await expect(page.locator("#sp-detail h2")).toHaveText("gå i frø");
@@ -428,7 +428,7 @@ test("Språkbibliotek: 975 og supperådets dokumenterte opphav",async({page})=>{
 
 
 test("Språkbibliotek: V44 folketro og kilde til mare",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1091 kildekontrollerte");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1100 kildekontrollerte");
  await page.locator("#sp-query").fill("mare");await page.locator("#sp-results button[data-entry-id='sp-00611']").click();
  await expect(page.locator("#sp-detail a[href='https://naob.no/ordbok/mare_2']").first()).toBeVisible();
  const group=page.locator("#sp-detail [data-meaning-group-id='folketro_vesener_v44']");await expect(group).toBeVisible();await group.locator("button[data-related-id='sp-01053']").click();await expect(page.locator("#sp-detail h2")).toHaveText("vardøgger");
