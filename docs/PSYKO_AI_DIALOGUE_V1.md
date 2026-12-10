@@ -1,0 +1,5 @@
+# Psyko 4.0.4 — videre undersøkelse i AHA Chat
+
+Brukeren velger 1–3 allerede delte innsikter i utviklingshistorien. Kun ID-er i URL-fragment, fjernes ved åpning. Ingen tekst leses av den nye adapteren før aktiv forhåndsvisning. Oppdatert innhold revalideres ved innsetting, og endret kammer tømmer forhåndsvisningen. Fire valg av spørsmål; sitert, redigerbart meldingsutkast; separat bekreftelse. Ingen automatisk innsending, modellkall, ny lagringsnøkkel, analyse eller tilgang til privat refleksjonsarkiv fra adapteren. Ordinær AHA Chat har egne minne- og lagringsinnstillinger og kan sende til modell, analysere og lagre ved vanlig innsending; brukeren får dette forklart før innsetting. Etter innsetting kan utkastet redigeres eller slettes som vanlig; tilbakekalling kan ikke trekke tilbake allerede sendt tekst. Ingen påstand om sikker modellrespons, ny kontekstkontrakt eller faglig godkjenning.
+
+Målrettet Node-test og Chromium/iPad-WebKit-regresjon med syntetisk innhold, blokkerte POST-forsøk og ingen ekte modellkall. Fysisk iPad, faktisk dialogkvalitet og samkjøring av hele PR-stakken før publisering gjenstår.

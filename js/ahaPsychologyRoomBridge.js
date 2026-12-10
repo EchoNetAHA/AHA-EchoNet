@@ -210,6 +210,15 @@
     let parents=[];
     const historySelect=document.getElementById("aha-psych-history-root"),historyHost=document.getElementById("aha-psych-history-results"),
       historyStatus=document.getElementById("aha-psych-history-status");
+    const chatLink=document.getElementById("aha-psych-history-chat"),chatCount=document.getElementById("aha-psych-history-chat-count");
+    const chatIds=new Set();
+    function updateChatLink(){
+      if(!chatLink||!chatCount)return;
+      chatCount.textContent=chatIds.size+" av 3 innsikter valgt";
+      chatLink.hidden=chatIds.size===0;
+      chatLink.href=chatIds.size?"chat.html#psyko-insights="+encodeURIComponent(JSON.stringify([...chatIds])):"chat.html";
+      historyHost?.querySelectorAll?.("input[data-psyko-chat-id]").forEach(input=>{input.checked=chatIds.has(input.value);input.disabled=chatIds.size>=3&&!input.checked;});
+    }
     let historyInitialized=false;
     function historyRequested(){
       try{const hash=global.location?.hash||"";return hash.startsWith("#insight-history=")?decodeURIComponent(hash.slice(17)):"";}catch{return "";}
@@ -220,7 +229,9 @@
       if(!global.AHAPsykoInsightHistory){historyStatus.textContent="Utviklingshistorien er ikke tilgjengelig.";return;}
       let graph;
       try{graph=global.AHAPsykoInsightHistory.build(readChamber().insights,historySelect.value);}catch{}
-      if(!graph?.root_id){historyStatus.textContent="Velg en tidligere delt innsikt. Ingen private notater leses her.";return;}
+      if(!graph?.root_id){chatIds.clear();updateChatLink();historyStatus.textContent="Velg en tidligere delt innsikt. Ingen private notater leses her.";return;}
+      const visible=new Set(graph.nodes.map(n=>n.id));
+      for(const id of chatIds)if(!visible.has(id))chatIds.delete(id);
       const labels=global.AHAPsykoInsightHistory.labels;
       historyStatus.textContent=graph.nodes.length+" innsikter · "+graph.edges.length+" selvvalgte forbindelser"+
         (graph.missing_count?" · "+graph.missing_count+" utilgjengelige referanser":"")+
@@ -234,6 +245,16 @@
         const heading=document.createElement("h3");heading.textContent=n.title;
         const content=document.createElement("p");content.textContent=n.summary;
         article.append(role,heading,content);
+        if(chatLink&&chatCount){
+          const label=document.createElement("label");label.className="aha-psych-check";
+          const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.value=n.id;checkbox.dataset.psykoChatId=n.id;checkbox.checked=chatIds.has(n.id);checkbox.disabled=chatIds.size>=3&&!checkbox.checked;
+          checkbox.addEventListener("change",()=>{
+            if(checkbox.checked&&chatIds.size<3)chatIds.add(n.id);else if(!checkbox.checked)chatIds.delete(n.id);
+            updateChatLink();
+          });
+          const text=document.createElement("span");text.textContent="Velg til samtale med AHA AI";
+          label.append(checkbox,text);article.append(label);
+        }
         const incoming=graph.edges.filter(e=>e.to===n.id),outgoing=graph.edges.filter(e=>e.from===n.id);
         if(n.relation){
           const relation=document.createElement("p");relation.textContent="Selvvalgt sammenheng: "+labels[n.relation];article.append(relation);
@@ -255,6 +276,7 @@
         const open=document.createElement("a");open.href="insights.html#insight-"+encodeURIComponent(n.id);open.textContent="Åpne i Innsikter";open.className="aha-tile-btn";article.append(open);
         historyHost.append(article);
       }
+      updateChatLink();
     }
     function refreshHistory(){
       if(!historySelect||!historyHost||!historyStatus)return;
@@ -272,6 +294,7 @@
       if(directEntry)historySelect.focus();
     }
     historySelect?.addEventListener("change",drawHistory);
+    document.getElementById("aha-psych-history-chat-clear")?.addEventListener("click",()=>{chatIds.clear();updateChatLink();});
     document.getElementById("aha-psych-history-refresh")?.addEventListener("click",refreshHistory);
     const discoveryHost=document.getElementById("aha-psych-discovery-results");
     const discoveryStatus=document.getElementById("aha-psych-discovery-status");

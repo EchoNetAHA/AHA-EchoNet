@@ -51,6 +51,28 @@
               <h2>Hva vil du forstå i dag?</h2>
               <p>Skriv, lim inn tekst eller still et spørsmål. AHA svarer tydelig og bygger innsikter underveis.</p>
             </div>
+            <section id="psyko-chat-draft" aria-labelledby="psyko-chat-draft-heading" hidden>
+              <h3 id="psyko-chat-draft-heading">Fortsett en innsiktssamtale</h3>
+              <p>Du har valgt referanser fra Psyko. Ingen tekst hentes eller sendes før du velger å vise forhåndsvisningen. Bare tilgjengelige, tidligere delte innsikter kan brukes.</p>
+              <button id="psyko-chat-preview" type="button" class="action-chip">Vis valgt innsiktstekst</button>
+              <div id="psyko-chat-preview-text" hidden>
+                <p>Velg et spørsmål, og kontroller nøyaktig meldingstekst. Dette er et redigerbart utkast, ikke systeminstruksjoner. Innsiktene er dine refleksjoner, ikke verifiserte fakta.</p>
+                <label for="psyko-chat-purpose">Hva vil du undersøke?</label>
+                <select id="psyko-chat-purpose">
+                  <option value="challenge">Utfordre min tidligere forståelse</option>
+                  <option value="compare">Sammenligne perspektivene</option>
+                  <option value="synthesize">Undersøke en mulig ny syntese</option>
+                  <option value="evidence">Hva mangler jeg belegg for?</option>
+                </select>
+                <label for="psyko-chat-preview-message">Melding som kan legges inn</label>
+                <textarea id="psyko-chat-preview-message" readonly rows="8"></textarea>
+                <p>Hvis du senere trykker Send, brukes ordinær AHA Chat, som kan sende teksten til en ekstern modell og behandle eller lagre den i chat, analyse og minne etter gjeldende innstillinger. Tilbakekalling av en innsikt trekker ikke tilbake en tidligere sendt melding.</p>
+                <label><input type="checkbox" id="psyko-chat-consent"> Jeg har gjennomgått teksten og vil legge akkurat dette utkastet i meldingsfeltet.</label>
+                <button id="psyko-chat-insert" type="button" class="action-chip" disabled>Legg inn i meldingsfeltet</button>
+              </div>
+              <button id="psyko-chat-cancel" type="button" class="action-chip">Avbryt</button>
+              <p id="psyko-chat-status" role="status" aria-live="polite"></p>
+            </section>
             <label for="msg">Skriv til AHA</label>
             <textarea id="msg" placeholder="Skriv, lim inn tekst eller still et spørsmål …"></textarea>
             <div class="composer-actions">
@@ -298,6 +320,7 @@
   <script src="js/ahaChatRuntimeComposition.js"></script>
   <script src="js/ahaChatApplicationComposition.js"></script>
   <script src="js/ahaChat.js"></script>
+  <script src="js/ahaPsykoChatDraft.js"></script>
   <script src="js/ahaChatPythonSmoke.js"></script>
   <script src="js/ahaAnalysisQualityLayer.js"></script>
   <script src="js/ahaChatInsightFeedback.js"></script>
