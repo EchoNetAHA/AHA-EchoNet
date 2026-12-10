@@ -5,8 +5,8 @@ const vm=require("node:vm");
 
 const url="https://example.invalid/aha-synthetic-article";
 const clue="Prøvekilden beskriver to forskjellige køer.";
-function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[], managed=false}) {
-  const writes=[], storage=new Map(), status={textContent:""}, visible=[], processing=[];
+function setup({saving, direct = true, access="full", delayed=false, hasContent=true, httpOk=true, ungroundedClaims=[], managed=false, rejectLocalSourceWrite=false, stubRemote=false}) {
+  const writes=[], remote=[], storage=new Map(), status={textContent:""}, visible=[], processing=[];
   let activeRun, candidateCalls=0, modelCalls=0;
   const draft={id:"run-synthetic"};
   let allow=saving, release=()=>{}, fetches=0;
@@ -14,7 +14,11 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
   const ctx={
     console, URL, AHA_AGENT_API:"https://example.invalid",
     document:{getElementById:()=>status},
-    localStorage:{getItem:key=>storage.get(key)??null,setItem(key,value){writes.push(key);storage.set(key,value);}},
+    localStorage:{getItem:key=>storage.get(key)??null,setItem(key,value){
+      if(rejectLocalSourceWrite && key==="aha_source_events_v1") throw Error("synthesized quota error");
+      writes.push(key);storage.set(key,value);
+    }},
+    AHARepository: stubRemote ? {saveSourceEvent(event){remote.push(event.source_type);return new Promise(()=>{});}} : undefined,
     fetch:async()=>{fetches++;await ready;return {ok:httpOk,status:httpOk ? 200 : 503,json:async()=>({ok:true,access_status:access,source:{url,title:"Prøvekilde"},policy:{transient_fulltext_read:true},analysis:hasContent ? {main_points:[clue]} : {claims:ungroundedClaims}})};}
   };
   ctx.window=ctx;
@@ -45,7 +49,7 @@ function setup({saving, direct = true, access="full", delayed=false, hasContent=
   return {run:()=>runtime.prepareSubmission(input), prepareText:text=>runtime.prepareSubmission(text), submit:(box)=>runtime.submitAhaChatMessage(input,box),
     prepare:()=>runtime.prepareRetrieval(runtime.prepareSubmission(input)),visible,processing,
     calls:()=>[candidateCalls,modelCalls],
-    release, status, writes, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false; controls?.setAhaMemoryControl("saveNewInsights",false);},
+    release, status, writes, remote, fetches:()=>fetches, saved:()=>Array.from(ctx.AHASources.loadSourceEvents(),x=>x.source_type).sort(), stop:()=>{allow=false; controls?.setAhaMemoryControl("saveNewInsights",false);},
     start:()=>{allow=true; controls?.setAhaMemoryControl("saveNewInsights",true);}};
 }
 
@@ -199,4 +203,33 @@ test("enabling for the first time does not authorize an already running private 
   x.release();
   assert.equal((await old.linkReadPromise)[0].persisted,false);
   assert.deepEqual(x.saved(),[]);
+});
+
+test("a local source save is confirmed even when the Insights engine is absent",async()=>{
+  for(const access of ["full","metadata_only","blocked"]){
+    const x=setup({saving:true,direct:false,access});
+    const [result]=await x.run().linkReadPromise;
+    assert.deepEqual(x.saved(),["web_article"]);
+    assert.equal(result.persisted,true);
+    assert.match(x.status.textContent,/lagret lokalt/iu);
+    assert.doesNotMatch(x.status.textContent,/ikke lagret lokalt|kunne ikke bekrefte/iu);
+  }
+});
+
+test("a blocked local write does not become a successful save because remote work was started",async()=>{
+  const x=setup({saving:true,direct:false,access:"metadata_only",rejectLocalSourceWrite:true,stubRemote:true});
+  const [result]=await x.run().linkReadPromise;
+  assert.deepEqual(x.remote,["web_article"]);
+  assert.deepEqual(x.saved(),[]);
+  assert.equal(result.persisted,false);
+  assert.match(x.status.textContent,/kunne ikke bekrefte.*lokal lagring/iu);
+});
+
+test("no permission means no local or remote write attempt",async()=>{
+  const x=setup({saving:false,direct:false,stubRemote:true});
+  const [result]=await x.run().linkReadPromise;
+  assert.equal(result.persisted,false);
+  assert.deepEqual(x.writes,[]);
+  assert.deepEqual(x.remote,[]);
+  assert.match(x.status.textContent,/ikke lagret lokalt/iu);
 });

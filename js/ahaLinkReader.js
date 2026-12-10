@@ -177,6 +177,17 @@
       .filter((item) => item.text);
   }
 
+  function confirmedLocalSourceSave(sourceEvent) {
+    if (!sourceEvent?.id) return false;
+    const sources = global.AHAModuleApi?.resolve?.("sources", "AHASources", { version: 1 }) || global.AHASources;
+    try {
+      const events = sources?.loadSourceEvents?.();
+      return Array.isArray(events) && events.some(event => event?.id === sourceEvent.id);
+    } catch {
+      return false;
+    }
+  }
+
   async function analyzeSingleUrl(url, context) {
     const endpoint = buildAhaAgentUrl("analyze-url");
     if (!endpoint) throw new Error("AHA_AGENT_API mangler");
@@ -198,13 +209,15 @@
     const safeAnalysis = buildSafeArticleAnalysis(data, url, candidates);
     // A current opt-in is needed after the asynchronous article read, not
     // merely at submission time. Keep transient analysis available either way.
-    let ingestResult = null;
+    let savingStatus = "not_requested";
     if (context?.mayPersist?.() === true) {
       const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
-      ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
+      const ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
+      // Candidate generation and cloud sync cannot attest to a local save.
+      savingStatus = confirmedLocalSourceSave(ingestResult?.sourceEvent) ? "local_confirmed" : "local_unconfirmed";
       global.refreshAhaExplorer?.();
     }
-    return { url, data, sourcePayload, analysis: safeAnalysis, candidate_count: candidates.length, ingestResult };
+    return { url, data, sourcePayload, analysis: safeAnalysis, candidate_count: candidates.length, savingStatus };
   }
 
   async function processUrlsFromMessage(text, context) {
@@ -227,7 +240,8 @@
       access_status: item.data?.access_status || "error",
       source: item.data?.source || null,
       candidate_count: item.candidate_count || 0,
-      persisted: Boolean(item.ingestResult?.sourceEvent),
+      persisted: item.savingStatus === "local_confirmed",
+      saving_status: item.savingStatus || "not_requested",
       analysis: item.analysis || null,
       policy: item.data?.policy || { raw_article_stored: false, raw_article_returned: false }
     }));
@@ -237,17 +251,21 @@
     lastLinkReadResults = readResults;
     const first = (context?.reference_only ? readResults.find(item=>item.ok) : null) || readResults[0];
     setLatestArticleAnalysis(first?.analysis);
-    if (!first || !first.ok) renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
-    else if (first.access_status === "full") {
-      const where = first.persisted
-        ? `Rå artikkeltekst er ikke lagret. ${first.candidate_count} mulige innsikter i Utforsk det AHA fant.`
-        : "Kildeopplysninger fra lenkelesingen ble ikke lagret lokalt.";
-      renderLinkStatus(`Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}. ${where}`);
+    if (!first || !first.ok) {
+      renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
+    } else {
+      const storageNote = first.saving_status === "local_confirmed"
+        ? "Kildeopplysninger ble lagret lokalt."
+        : first.saving_status === "local_unconfirmed"
+          ? "AHA kunne ikke bekrefte lokal lagring av kildeopplysningene."
+          : "Kildeopplysninger fra lenkelesingen ble ikke lagret lokalt.";
+      const readStatus = first.access_status === "full"
+        ? `Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}.`
+        : ["paywall", "blocked"].includes(first.access_status)
+          ? "Kilden krever innlogging eller er blokkert."
+          : "Kun metadata tilgjengelig. Full artikkel kunne ikke leses.";
+      renderLinkStatus(`${readStatus} ${storageNote}`);
     }
-    else if (first.access_status === "paywall" || first.access_status === "blocked") renderLinkStatus("Kilden krever innlogging eller er blokkert.");
-    else renderLinkStatus(first.persisted
-      ? "Kun metadata tilgjengelig – full artikkel kunne ikke leses."
-      : "Kun metadata tilgjengelig, ikke lagret lokalt.");
     return readResults;
   }
 
