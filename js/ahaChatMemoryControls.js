@@ -21,6 +21,7 @@
     const loadChamber = dependencies.loadChamber;
     let savingRevocation = 0;
     let memoryUseRevocation = 0;
+    let temporaryRestriction = null;
     let viewBindings = Object.freeze({ renderControls: null, updateStatus: null });
 
     function bindView(bindings = {}) {
@@ -251,8 +252,22 @@
       }
     }
 
+    function effectiveAhaMemoryControls(record) {
+      const controls = normalizeAhaMemoryControls(record);
+      if (record === undefined) {
+        return { ...controls, saveNewInsights: false, useExistingMemory: false, storageConfirmed: false };
+      }
+      if (!temporaryRestriction) return controls;
+      return {
+        ...controls,
+        saveNewInsights: controls.saveNewInsights && temporaryRestriction.saveNewInsights,
+        useExistingMemory: controls.useExistingMemory && temporaryRestriction.useExistingMemory,
+        storageConfirmed: false
+      };
+    }
+
     function loadAhaMemoryControls() {
-      return normalizeAhaMemoryControls(readAhaMemoryControlsRecord());
+      return effectiveAhaMemoryControls(readAhaMemoryControlsRecord());
     }
 
     function newRevocationToken() {
@@ -267,13 +282,31 @@
       if (!next.saveNewInsights) savingRevocation++;
       if (!next.useExistingMemory) memoryUseRevocation++;
       next.lastUpdated = new Date().toISOString();
+      const previous = effectiveAhaMemoryControls(current);
       try {
-        global.localStorage?.setItem(controlsKey, JSON.stringify({
+        const storage = global.localStorage;
+        if (!storage) throw new Error("Memory settings unavailable");
+        storage.setItem(controlsKey, JSON.stringify({
           ...next,
           savingRevocationToken: next.saveNewInsights ? current?.savingRevocationToken : newRevocationToken(),
           memoryUseRevocationToken: next.useExistingMemory ? current?.memoryUseRevocationToken : newRevocationToken()
         }));
-      } catch {}
+        const saved = readAhaMemoryControlsRecord();
+        if (saved?.saveNewInsights !== next.saveNewInsights || saved?.useExistingMemory !== next.useExistingMemory) {
+          throw new Error("Memory settings could not be confirmed");
+        }
+        temporaryRestriction = null;
+      } catch {
+        // Failed storage can only make current-tab processing more restrictive.
+        // Enabling a previously disabled action requires a successful save.
+        temporaryRestriction = {
+          saveNewInsights: previous.saveNewInsights && next.saveNewInsights,
+          useExistingMemory: previous.useExistingMemory && next.useExistingMemory
+        };
+        const effective = effectiveAhaMemoryControls(current);
+        notifyUi(effective);
+        return effective;
+      }
       notifyUi(next);
       return next;
     }
@@ -297,12 +330,12 @@
       const revision = localRevision();
       const initial = readAhaMemoryControlsRecord();
       const token = initial?.[tokenField];
-      let allowed = initial !== undefined && normalizeAhaMemoryControls(initial)[flag];
+      let allowed = effectiveAhaMemoryControls(initial)[flag];
       return () => {
         if (!allowed) return false;
         const current = readAhaMemoryControlsRecord();
         allowed = revision === localRevision() && current !== undefined
-          && current?.[tokenField] === token && normalizeAhaMemoryControls(current)[flag];
+          && current?.[tokenField] === token && effectiveAhaMemoryControls(current)[flag];
         return allowed;
       };
     }

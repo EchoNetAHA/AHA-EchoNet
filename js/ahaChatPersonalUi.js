@@ -460,6 +460,7 @@
           <div class="aha-memory-controls-status" aria-live="polite">
             <span><strong>Lagring:</strong> ${current.saveNewInsights ? "på" : "av"}</span>
             <span><strong>Minnebruk:</strong> ${current.useExistingMemory ? "på" : "av"}</span>
+            ${controls?.storageConfirmed === false ? "<p>Kunne ikke lagre innstillingen i nettleseren. Av-valg gjelder bare i denne fanen frem til den lastes på nytt.</p>" : ""}
             <span><strong>Ekskluderte innsikter:</strong> ${escHtml(String(exclusionCount))}</span>
           </div>
           <details class="aha-memory-exclusions">
@@ -486,7 +487,9 @@
       if (!key) return;
       const next = setAhaMemoryControl(key, Boolean(input.checked));
       renderAhaMemoryControls(next);
-      setStatusNote(`Minnestyring oppdatert: lagring ${next.saveNewInsights ? "på" : "av"}, minnebruk ${next.useExistingMemory ? "på" : "av"}.`);
+      setStatusNote(next.storageConfirmed === false
+        ? "Innstillingen ble ikke lagret. Av-valg gjelder foreløpig bare i denne fanen."
+        : `Minnestyring oppdatert: lagring ${next.saveNewInsights ? "på" : "av"}, minnebruk ${next.useExistingMemory ? "på" : "av"}.`);
     });
     host.addEventListener("click", (event) => {
       const button = event?.target?.closest?.("[data-aha-memory-exclusion-action]") || event?.target;
