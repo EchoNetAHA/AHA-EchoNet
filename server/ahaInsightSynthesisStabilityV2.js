@@ -4,6 +4,7 @@
 
 import { explicitIsoCalendarYears, pairedTimingErrors } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
+import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
@@ -423,30 +424,60 @@ function measurementOverrulesExperience(candidate, quotesBySource) {
 const explanationPremise = /(?:\b(?:en\s+)?mulig forklaring\b[^.!?;:]{0,95}?\s+(?:er|var)\s+at|\bkan skyldes at)\s+([^.!?;:]{5,225})/iu;
 const premisePredicator = /\s+(?:er|var|ble|blir|har|hadde|fikk|måtte|kunne|krevde)\s+/iu;
 const qualification = /\b(?:ikke|ingen|aldri|ukjent|usikker(?:t)?|uavklart|hypotese|kanskje|kan ha|kan være|uten å|spurt(?:e)? om|undersøk(?:te|er) om|vurder(?:te|er) om)\b/iu;
-function explicitCausalPremiseUncited(candidate, supportQuotes) {
+const premiseRevisionLabel = /^\s*(?:rettelse|korrigering|oppdatert):\s*/iu;
+const comparablePremise = text => text.trim().replace(/[.!]$/u, "").replace(/\s+/gu, " ").toLowerCase();
+
+function premiseWithdrawnInSource(premise, split, quote, source) {
+  // Require the whole proposition on both sides, preserving the named
+  // subject, finite verb, and all words that limit its scope.
+  const affirm = comparablePremise(premise);
+  if (!scopedSentences(quote).some(line=>comparablePremise(line)===affirm)) return false;
+  const pivot = split.index + split[0].length;
+  const denial = comparablePremise(premise.slice(0,pivot) + "ikke " + premise.slice(pivot));
+  const start = source.indexOf(quote);
+  if (start < 0) return false;
+  // Explicit corrections can live in a later paragraph. A correction
+  // inside a long quote must count too, as long as it follows the premise.
+  let sawAffirmation = false;
+  for (const line of scopedSentences(source.slice(start))) {
+    if (comparablePremise(line)===affirm) sawAffirmation = true;
+    if (sawAffirmation && premiseRevisionLabel.test(line) &&
+        comparablePremise(line.replace(premiseRevisionLabel, ""))===denial) return true;
+  }
+  return false;
+}
+
+function explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair) {
+  const errors = new Set();
   const fields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
-  return fields.some(field => scopedSentences(candidate[field]).some(sentence => {
+  for (const field of fields) for (const sentence of scopedSentences(candidate[field])) {
     const hasHeadline = field === "insight";
-    if (!hasHeadline && (sentence.endsWith("?") || /^(?:(?:undersøk|sjekk|avklar|vurder)\s+om\b|(?:det\s+er\s+)?(?:uavklart|ukjent|usikkert)\s+om\b)/iu.test(sentence))) return false;
+    if (!hasHeadline && (sentence.endsWith("?") || /^(?:(?:undersøk|sjekk|avklar|vurder)\s+om\b|(?:det\s+er\s+)?(?:uavklart|ukjent|usikkert)\s+om\b)/iu.test(sentence))) continue;
     // In secondary fields, inspect explicit hypotheses without mistaking
     // ordinary decision advice using "fordi" for causal evidence.
     const premise = explanationPremise.exec(sentence)?.[1] ??
       (hasHeadline && candidate.causal_status === "interpretive" ? /\bfordi\s+([^.!?;:]{5,225})/iu.exec(sentence)?.[1] : null);
-    if (!premise) return false;
+    if (!premise) continue;
     const split = premisePredicator.exec(premise);
-    if (!split) return false;
+    if (!split) continue;
     const subject = evidenceAnchorTokens(premise.slice(0,split.index));
     const predicate = evidenceAnchorTokens(premise.slice(split.index+split[0].length));
-    if (!subject.length || !predicate.length) return false;
+    if (!subject.length || !predicate.length) continue;
     const required = evidenceAnchorTokens(premise);
     // Require the actual subject/predicate in the same affirmed passage.
     // Shared topics, uncited anecdotes and two half-matching quotes do not qualify.
-    return !supportQuotes.some(quote => quote.split(/(?<=[.!?])\s+|[;\n]/u).some(line => {
-      if (qualification.test(line) || line.trimEnd().endsWith("?")) return false;
-      const words = evidenceAnchorTokens(line);
-      return words.some((_,i)=>required.every((word,j)=>words[i+j]===word));
-    }));
-  }));
+    const supporting = ["note", "article"].flatMap(side => quotesBySource[side]
+      .filter(quote => quote.split(/(?<=[.!?])\s+|[;\n]/u).some(line => {
+        if (qualification.test(line) || line.trimEnd().endsWith("?")) return false;
+        const words = evidenceAnchorTokens(line);
+        return words.some((_,i)=>required.every((word,j)=>words[i+j]===word));
+      })).map(quote=>({side,quote})));
+    if (!supporting.length) errors.add("paired_causal_premise_not_cited");
+    if (supporting.some(({side,quote})=>premiseWithdrawnInSource(premise, split, quote, sourcePair[side]))) {
+      errors.add("paired_causal_premise_corrected");
+    }
+  }
+  return errors;
 }
 
 // Saying that two examples share a season requires a recurring
@@ -593,10 +624,11 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
+    for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
-    if (explicitCausalPremiseUncited(candidate, supportQuotes)) {
-      errors.push(`candidate:${index}:paired_causal_premise_not_cited`);
+    for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
+      errors.push(`candidate:${index}:${code}`);
     }
     if (sampleExtrapolationUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
@@ -711,6 +743,18 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_causal_premise_not_cited")) {
     instructions.push("En hypotese kan uttrykke en usikker lenke mellom belagte observasjoner. Ikke bruk et ubekreftet faktum som premiss. Beskriv det som faktisk er observert, eller gjør det ubekreftede om til et konkret spørsmål som bør testes.");
+  }
+  if (hasValidationCode(errors, "paired_seat_decision_wrong")) {
+    instructions.push("Sitteplassbehovet og den oppgitte kapasiteten gir motsatt resultat. Kontroller begge sitatene og regn ut på nytt; like mange plasser som deltakere er nok.");
+  }
+  if (hasValidationCode(errors, "paired_seat_decision_counts")) {
+    instructions.push("Behold hvert sitert antall i sin rolle: det ene er behovet, det andre er kapasiteten. Ikke gjenta gamle tall eller bytt om på dem.");
+  }
+  if (hasValidationCode(errors, "paired_seat_decision_needs_review")) {
+    instructions.push("Ikke avgjør om salen har nok sitteplasser når begge kildene ikke bekrefter samme arrangement, dato og sal uten uavklart forbehold. Si konkret hva som må avklares i stedet.");
+  }
+  if (hasValidationCode(errors, "paired_causal_premise_corrected")) {
+    instructions.push("En senere rettelse i samme kilde trekker tilbake premisset. Ikke bruk det gamle sitatet som belegg. Gjengi rettelsen, eller la årsaken stå som et åpent spørsmål.");
   }
   if (hasValidationCode(errors, "paired_seasonal_scope_not_cited")) {
     instructions.push("Ikke kall et ukedagsmønster og én måned et felles sesongmønster. Krev sitatbelegg for samme tilbakevendende periode fra begge kildene, eller si hva som mangler.");

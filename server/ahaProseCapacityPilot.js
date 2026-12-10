@@ -111,6 +111,47 @@ export function evaluateProseCapacityPair({note,article} = {}) {
   };
 }
 
+// Gate only complete, explicitly dated seat decisions; this doesn't activate
+// the separate capacity endpoint or authorize human review of longer inputs.
+const seatTotals = rx(`^(.{1,25}) trenger ${seats} ${seatNoun} og har ${seats} ${seatNoun}\\.?$`);
+
+export function validatePairedSeatAssertions(candidate, sources, support) {
+  let decision;
+  let hasScopedEvidence = false;
+  const errors = new Set();
+  const statements = ["insight","abstraction","why_it_matters","uncertainty"].flatMap(field =>
+    // Don't split "14. mars" into two sentences.
+    String(candidate[field] ?? "").split(/(?<=[!?])\s+|(?<!\d\.)(?<=\.)\s+|[\r\n]+/u).map(line=>line.trim())
+  );
+  for (const sentence of statements) {
+    const match = /^(.{1,25}) har (ikke )?nok sitteplasser til (.{1,100}?)\.?$/iu.exec(sentence);
+    if (!match || !roomLabel.test(match[1])) continue;
+    const [,room,negative,label] = match;
+    const event = datedEvent(label);
+    if (!event) continue;
+    decision ??= evaluateProseCapacityPair(sources);
+    if (decision.status !== "derived" || decision.event.date !== event.date ||
+        comparable(decision.event.name) !== comparable(event.name) ||
+        comparable(decision.room) !== comparable(room) ||
+        !decision.evidence.every(({source,quote}) => support[source]?.some(cited => cited.trim() === quote))) {
+      errors.add("paired_seat_decision_needs_review");
+    } else {
+      hasScopedEvidence = true;
+      if (decision.fits !== !negative) errors.add("paired_seat_decision_wrong");
+    }
+  }
+  // In a decision already bound to one event/room, a bare same-room
+  // restatement of both counts cannot switch the numbers or their roles.
+  if (hasScopedEvidence) for (const sentence of statements) {
+    const counts = seatTotals.exec(comparable(sentence));
+    if (!counts || counts[1] !== comparable(decision.room)) continue;
+    if (parseCardinal(counts[2]) !== decision.needed || parseCardinal(counts[3]) !== decision.available) {
+      errors.add("paired_seat_decision_counts");
+    }
+  }
+  return errors;
+}
+
 // Local experiment: only the caller that reviewed the complete sources may
 // supply these records. A digest detects edits; it is not reviewer authority.
 // Do not expose this function to an HTTP body or pass model annotations here.

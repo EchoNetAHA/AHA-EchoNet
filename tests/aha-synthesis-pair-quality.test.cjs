@@ -287,3 +287,103 @@ test("a measured premise can support an interpretation but still not a causal fi
  const {response}=await run([[candidate]],undefined,pair);
  assert.equal(response.synthesis.candidates.length,1,JSON.stringify(response.validation_errors));
 });
+
+test("an explicit correction later in the same source can withdraw a cited explanatory premise",async()=>{
+ const cited="Billettkontoret fikk flere skranker.";
+ const note="Antallet billettkjøp ved billettkontoret økte i november. "+cited;
+ const article="Ventetiden for billettkjøp ved billettkontoret ble kortere i november.";
+ const headline="Flere billettkjøp og kortere ventetid er to ulike mål på driften av billettkontoret.";
+ const hypothesis="En mulig forklaring på kortere ventetid er at billettkontoret fikk flere skranker.";
+ const question="Avklar om flere skranker kan forklare kortere ventetid.";
+ for(const [n,a,rationale,expected] of [
+   [note+"\n\nRettelse: Billettkontoret fikk ikke flere skranker.",article,hypothesis,0],
+   [note+"\n\nRettelse: Nabokontoret fikk ikke flere skranker.",article,hypothesis,1],
+   ["Rettelse: Billettkontoret fikk ikke flere skranker.\n\n"+note,article,hypothesis,1],
+   [note,article,hypothesis,1],
+   [note+"\n\nRettelse: Billettkontoret fikk ikke flere skranker.",article,question,1]
+ ]){
+   const pair={note:n,article:a};
+   const candidate={...observationCandidate({note,article},headline),causal_status:"interpretive",
+     why_it_matters:rationale,uncertainty:"Ingen årsakssammenheng er dokumentert."};
+   const {response}=await run([[candidate]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,expected,JSON.stringify(response.validation_errors));
+   if(!expected) assert.ok(response.validation_errors.includes("candidate:0:paired_causal_premise_corrected"));
+ }
+});
+
+test("a corrected article premise is scoped to its own time period and cannot sneak into uncertainty",async()=>{
+ const note="Flere leveranser kom inn til lageret i juni.";
+ const quoted="Lageret hadde større bemanning i juni. Ventetiden på leveranser ble kortere i juni.";
+ const headline="Flere leveranser og kortere ventetid på lageret må måles hver for seg.";
+ const premise="Kortere ventetid kan skyldes at lageret hadde større bemanning i juni.";
+ for(const [revision,expected] of [
+   ["Korrigering: Lageret hadde ikke større bemanning i juni.",0],
+   ["Korrigering: Lageret hadde ikke større bemanning i juli.",1],
+   ["Oppdatert: Lageret hadde ikke større bemanning i juni.",0],
+   ["Oppdatert: Lageret hadde større bemanning i juni.",1]
+ ]){
+   const pair={note,article:quoted+"\n\n"+revision};
+   const candidate={...observationCandidate({note,article:quoted},headline),causal_status:"interpretive",uncertainty:premise};
+   const {response,calls}=await run([[candidate]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,expected,JSON.stringify(response.validation_errors));
+   if(!expected) assert.match(calls[1].input[0].content,/paret|trekker tilbake premisset/u);
+ }
+});
+
+test("a scoped seat recommendation must change when either source flips the decision",async()=>{
+ const day="Familiekvelden 14. mars 2027";
+ const makeNote=(n)=>`Til ${day} trengs ${n} sitteplasser i sal D.`;
+ const makeArticle=(n,room="sal D")=>`Til ${day} har ${room} ${n} sitteplasser.`;
+ const say=(fits,room="Sal D")=>`${room} har ${fits ? "" : "ikke "}nok sitteplasser til ${day}.`;
+ for (const [note,quote,context,answer,wanted] of [
+  [makeNote(24),makeArticle(28),"",say(true),1],
+  [makeNote(24),makeArticle(24),"",say(true),1],
+  [makeNote(24),makeArticle(21),"",say(true),0],
+  [makeNote(30),makeArticle(28),"",say(true),0],
+  [makeNote(30),makeArticle(28),"",say(false),1],
+  [makeNote(24),makeArticle(28),"\n\nMen fire plasser er avsatt; avklar hvem som omfattes.",say(true),0],
+  [makeNote(24),makeArticle(28,"sal E"),"",say(true),0],
+  [makeNote(24),makeArticle(28),"",say(true,"Sal E"),0],
+  [makeNote(24),makeArticle(22),"","Avklar om sal D har nok sitteplasser til "+day+".",1]
+ ]) {
+  const pair={note,article:quote+context};
+  const candidate={...observationCandidate({note,article:quote},answer),
+   abstraction:"Sitteplassbehovet bør vurderes mot den tilgjengelige kapasiteten.",
+   why_it_matters:"Bekreft egnet rom før planen deles."};
+  const {response,calls}=await run([[candidate]],undefined,pair);
+  assert.equal(response.synthesis.candidates.length,wanted,JSON.stringify({answer,note,quote,context,errors:response.validation_errors}));
+  if(!wanted) assert.match(calls[1].input[0].content,/paired_seat_decision/);
+ }
+});
+
+test("a wrong seat decision can recover to a supported answer instead of only being blocked",async()=>{
+ const pair={
+   note:"For Leseferien 2027-08-01 trenger vi 16 sitteplasser i sal C.",
+   article:"Det er 14 sitteplasser i sal C til Leseferien 1. august 2027."
+ };
+ const positive=observationCandidate(pair,"Sal C har nok sitteplasser til Leseferien 1. august 2027.");
+ const negative={...positive,insight:"Sal C har ikke nok sitteplasser til Leseferien 1. august 2027."};
+ const {response,calls}=await run([[positive],[negative]],undefined,pair);
+ assert.equal(calls.length,2);
+ assert.match(calls[1].input[0].content,/paired_seat_decision_wrong/);
+ assert.deepEqual(response.synthesis.candidates,[negative]);
+ assert.deepEqual(response.evidence_sources,[["note","article"]]);
+});
+
+test("the right seat decision does not license an old or swapped number in its explanation",async()=>{
+ const pair={
+   note:"Til Fortellerkvelden 17. april 2027 trengs 18 sitteplasser i sal B.",
+   article:"Til Fortellerkvelden 17. april 2027 har sal B 19 sitteplasser."
+ };
+ const base=observationCandidate(pair,"Sal B har nok sitteplasser til Fortellerkvelden 17. april 2027.");
+ for (const [words,expected] of [
+   ["Sal B trenger 18 sitteplasser og har 19 sitteplasser.",1],
+   ["Sal B trenger 18 sitteplasser og har 28 sitteplasser.",0],
+   ["Sal B trenger 19 sitteplasser og har 18 sitteplasser.",0],
+   ["Undersøk om kapasiteten kan økes til 28 sitteplasser.",1]
+ ]) {
+   const {response}=await run([[{...base,why_it_matters:words}]],undefined,pair);
+   assert.equal(response.synthesis.candidates.length,expected,words);
+   if(!expected) assert.ok(response.validation_errors.includes("candidate:0:paired_seat_decision_counts"));
+ }
+});
