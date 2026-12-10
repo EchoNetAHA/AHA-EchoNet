@@ -11,7 +11,7 @@
     { id: "home", label: "Start", href: "index.html", files: ["index.html"] },
     { id: "chat", label: "Chat", href: "chat.html", files: ["chat.html"] },
     { id: "friends", label: "Venner", href: "friend-chat.html", files: ["friend-chat.html"] },
-    { id: "library", label: "Bibliotek", href: "search.html", files: ["search.html"] },
+    { id: "library", label: "Bibliotek", href: "search.html", files: ["search.html", "skrivekunstakademiet.html", "sprakbibliotek.html", "klisjebibliotek.html", "dikotomiatlas.html"] },
     { id: "personal-ai", label: "Personal AI", href: "personal-ai.html", files: ["personal-ai.html"] },
     { id: "profile", label: "Mitt AHA", href: "profile.html", files: ["profile.html"] }
   ]);
@@ -46,6 +46,7 @@
         { moduleId: "notes", label: "Notater", hint: "Skriv og analyser egne notater" },
         { moduleId: "psykologirommet", label: "Psykologirommet", hint: "Ditt private refleksjonsrom koblet til History GO" },
         { moduleId: "kunstrommet", label: "Kunstrommet", hint: "Ditt personlige atelier med lerret og skissebok" },
+        { moduleId: "skrivekunstakademiet", hint: "Språk, fortellerkunst, undervisning og skriveverksteder" },
         { moduleId: "gallery", label: "Galleri", hint: "Samle visuelt materiale" },
         { moduleId: "insta", label: "AHA Insta", hint: "Personlig mediearkiv" },
         { moduleId: "music", label: "AHA Music", hint: "Musikkmetadata og oppdagelser" },

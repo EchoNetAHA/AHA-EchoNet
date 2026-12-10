@@ -35,7 +35,10 @@ const userFacingPages = [
   'mindmap.html',
   'knowledge-workbench.html',
   'demo.html',
-  'demo-seed.html'
+  'demo-seed.html',
+  'skrivekunstakademiet.html',
+  'sprakbibliotek.html',
+  'klisjebibliotek.html'
 ];
 for (const file of userFacingPages) {
   const html = read(file);
@@ -46,7 +49,7 @@ for (const file of userFacingPages) {
 
 // Every important existing destination stays reachable, but technical implementation
 // vocabulary is intentionally subordinate to the normal journey.
-for (const id of ['insights', 'knowledge-workbench', 'lists', 'paths', 'mindmap', 'notes', 'gallery', 'insta', 'music', 'feed', 'avisa', 'privacy', 'historygo']) {
+for (const id of ['insights', 'knowledge-workbench', 'lists', 'paths', 'mindmap', 'notes', 'skrivekunstakademiet', 'gallery', 'insta', 'music', 'feed', 'avisa', 'privacy', 'historygo']) {
   assert.ok(nav.includes(`moduleId: "${id}"`), `${id} should remain reachable from Mer`);
 }
 for (const id of ['sources', 'data-intake', 'knowledge-curation', 'knowledge-map', 'training', 'sync-hub']) {

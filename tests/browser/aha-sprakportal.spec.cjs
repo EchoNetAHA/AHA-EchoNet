@@ -38,3 +38,14 @@ test("Dikotomiatlaset: lesefeil håndteres",async({page})=>{
  await expect(page.locator("#status")).toContainText("kunne ikke lastes");
  await expect(page.locator("#controls")).toBeHidden();
 });
+
+test("Akademiet: kryssnavigasjon uten å endre språkregistrene",async({page})=>{
+ await page.goto("/sprakbibliotek.html");
+ await page.getByRole("link",{name:"Skrivekunstakademiet",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Åpne Klisjébiblioteket",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Klisjébiblioteket",exact:true})).toBeVisible();
+ await expect(page.getByRole("link",{name:"Dikotomiatlaset",exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Skrivekunstakademiet",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
+});
