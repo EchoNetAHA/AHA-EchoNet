@@ -1,0 +1,8 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),crypto=require("node:crypto");
+for(const [p,sha] of [["knowledge/klisjebibliotek/timeline.paradisavisa.json","0d2e8e257675f7b11f8346ae043b51063aaa34fd"],["js/ahaKlisjemeter.js","5cee80a65860906043c9ce1db49538e70dd49f89"]]){const b=fs.readFileSync(p);assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex"),sha);}
+const ctx=vm.createContext({URL});for(const p of ["js/ahaKlisjebibliotek.js","js/ahaKlisjemeter.js"])vm.runInContext(fs.readFileSync(p,"utf8"),ctx);
+const data=JSON.parse(fs.readFileSync("knowledge/klisjebibliotek/timeline.paradisavisa.json","utf8")),reg=JSON.parse(fs.readFileSync("knowledge/klisjebibliotek/nb.json","utf8")),map=new Map(reg.entries.map(e=>[e.id,e]));
+assert.equal(data.entries.length,800);assert.equal(data.journeys.length,160);assert.equal(data.families.length,15);
+const ids=new Set(data.entries.map(e=>e.id));assert.equal(ids.size,800);assert.ok(data.journeys.every(j=>j.steps.every(s=>ids.has(s.point_id))));assert.equal(ctx.Klisjemeter.paginateTimeline(data,"","",0,"","",map).total,800);assert.equal(ctx.Klisjemeter.filterJourneys(data,"",map).length,160);
+const m=ctx.AHAKlisjebibliotek.createMatcher(reg.entries),result=ctx.Klisjemeter.measure("Tiden leger alle sår.",m);assert.ok(result.hits.some(h=>h.entry_id==="kl-00001"));assert.equal(ctx.Klisjemeter.summarize(result,new Set()).count,0);
+const missing=data.entries.filter(e=>!map.has(e.entry_id));console.log("Klisjeverkstedet: originalhash, referanser, søk og måling kontrollert. Historiske punkter uten treff i aktivt register: "+missing.length);
