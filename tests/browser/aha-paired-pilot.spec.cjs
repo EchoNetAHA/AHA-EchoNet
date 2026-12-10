@@ -255,11 +255,11 @@ test("transport pilot follows a changed doorway rule without borrowing another e
 
 test("a later correction withdraws an outdated common weekend in the pilot", async ({ page }) => {
   const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
-  const note="Hagefesten arrangeres første helgen i juni hvert år.";
-  const original="Matmarkedet arrangeres første helgen i juni hvert år.";
-  const correction="Matmarkedet arrangeres andre helgen i juni hvert år.";
-  const jointWeek="Hagefesten og matmarkedet finner sted samtidig første helgen i juni.";
-  const jointMonth="Hagefesten og matmarkedet har et felles sesongmønster i juni.";
+  const note="Nordre hagefest arrangeres første helgen i juni hvert år.";
+  const original="Søndre hagefest arrangeres første helgen i juni hvert år.";
+  const correction="Søndre hagefest arrangeres andre helgen i juni hvert år.";
+  const jointWeek="Nordre hagefest og søndre hagefest finner sted samtidig første helgen i juni.";
+  const jointMonth="Nordre hagefest og søndre hagefest har et felles sesongmønster i juni.";
   const why="Kontroller helgene før programmet deles.";
   let quote=original, insight=jointWeek, whyText=why;
   const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
@@ -305,7 +305,7 @@ test("a later correction withdraws an outdated common weekend in the pilot", asy
   await expect(card).toContainText(jointMonth);
   await expect(card).toContainText(correction);
   await expect(card).not.toContainText(jointWeek);
-  quote="Hagefesten finner sted første helgen i juni hvert år.";
+  quote="Nordre hagefest finner sted første helgen i juni hvert år.";
   await submit(quote);
   await expect(page.getByRole("status")).toContainText("Ingen innsikt vises");
   await expect(card).toBeHidden();

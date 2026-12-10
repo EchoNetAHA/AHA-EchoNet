@@ -10,7 +10,14 @@ const n1='Kystmarkedet arrangeres første helgen i juli hvert år.';
 const a1='Seilutstillingen arrangeres første helgen i juli hvert år.';
 const a2='Seilutstillingen arrangeres andre helgen i juli hvert år.';
 const overlap='Kystmarkedet og seilutstillingen finner sted samtidig første helgen i juli.';
+const north="Nordre marked holder åpent i juli hvert år.";
+const south="Søndre marked finner sted i juli hvert år.";
+const bothMarkets="Nordre marked og søndre marked har et felles sesongmønster i juli.";
 const rows = [
+ ['flerordsnavn med fellesord',north,south,bothMarkets,true],
+ ['omvendt rekkefølge for flerordsnavn',south,north,bothMarkets,true],
+ ['gjentatt flerordsnavn',north,'Nordre marked finner sted i juli hvert år.',bothMarkets,false],
+ ['annet marked med fellesord',north,'Vestre marked finner sted i juli hvert år.',bothMarkets,false],
  ['felles juli',n,july,shared,true],
  ['ulike måneder, brukbart råd',n,aug,safe,true],
  ['omvendt kilderekkefølge',july,n,shared,true],

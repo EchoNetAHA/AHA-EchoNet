@@ -547,15 +547,20 @@ function sharedSeasonUncited(candidate, quotesBySource, sourcePair) {
     if (!direct && (!paraphrase || !claimed.size)) return false;
     const subject = paraphrase?.subjects ?? sentence.slice(0,direct?.index);
     const names = subject.trim().split(/\s+og\s+/iu);
-    const namedPair = names.length === 2 && names.every(name=>/^[\p{L}-]+$/u.test(name));
+    const namedPair = names.length === 2 && names.every(name=>/^[\p{L}-]+(?:\s+[\p{L}-]+)*$/u.test(name));
     const sources = ["note","article"];
     function citedPeriods(source, name) {
       const terms = new Set(evidenceAnchorTokens(name));
       return new Set(quotesBySource[source].flatMap(quote=>scopedSentences(quote)
         .filter(line=>{
           const scheduledSubject = namedPair && eventSchedule.test(line) ? scheduleEventName(line) : "";
+          const normalizedName = name.toLocaleLowerCase("nb-NO").replace(/\s+/gu," ");
+          const matchesSubject = namedPair && normalizedName.includes(" ")
+            ? (scheduledSubject ? scheduledSubject === normalizedName
+              : line.toLocaleLowerCase("nb-NO").replace(/\s+/gu," ").startsWith(normalizedName + " "))
+            : evidenceAnchorTokens(scheduledSubject || line).some(word=>terms.has(word));
           return recurringYear.test(line) && !qualification.test(line) && !line.trimEnd().endsWith("?")
-            && evidenceAnchorTokens(scheduledSubject || line).some(word=>terms.has(word))
+            && matchesSubject
             && currentAnnualSchedule(line,quote,sourcePair[source],seasonsIn);
         }).flatMap(line=>[...seasonsIn(line)])));
     }
