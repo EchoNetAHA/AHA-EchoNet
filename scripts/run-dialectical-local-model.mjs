@@ -6,10 +6,10 @@ import {fileURLToPath} from "node:url";
 import {runLocalSyntheticDialecticalBenchmark} from "../server/ahaDialecticalModelPilotV1.js";
 const script=fileURLToPath(new URL("../experiments/dialectical-local-model/infer.py",import.meta.url));
 const registry=JSON.parse(readFileSync(new URL("../experiments/dialectical-local-model/models.json",import.meta.url),"utf8"));
-const [modelDir,outDir,flag,modelKey,...rest]=process.argv.slice(2);
+const [modelDir,outDir,flag,modelKey,promptMode="baseline",...rest]=process.argv.slice(2);
 const spec=Object.hasOwn(registry,modelKey)?registry[modelKey]:null;
-if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||!spec||rest.length){
-  console.error("Usage: node scripts/run-dialectical-local-model.mjs LOCAL_MODEL_DIR NEW_OUTPUT_DIR --allow-local-synthetic MODEL_KEY");
+if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||!spec||!["baseline","staged"].includes(promptMode)||rest.length){
+  console.error("Usage: node scripts/run-dialectical-local-model.mjs LOCAL_MODEL_DIR NEW_OUTPUT_DIR --allow-local-synthetic MODEL_KEY [baseline|staged]");
   process.exitCode=1;
 }else{
   try{
@@ -17,8 +17,8 @@ if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||!spec||rest.length){
     const diagnostics=[];
     const client={responses:{create:async request=>{
       const call=diagnostics.length+1;
-      const result=spawnSync("python",[script,resolve(modelDir),modelKey],{
-        input:JSON.stringify(request),encoding:"utf8",timeout:360000,maxBuffer:131072,
+      const result=spawnSync("python",[script,resolve(modelDir),modelKey,promptMode],{
+        input:JSON.stringify(request),encoding:"utf8",timeout:promptMode==="staged"?600000:360000,maxBuffer:131072,
         env:{...process.env,HF_HUB_OFFLINE:"1",TRANSFORMERS_OFFLINE:"1",HF_HUB_DISABLE_TELEMETRY:"1",
           HF_TOKEN:"",HUGGING_FACE_HUB_TOKEN:"",OPENAI_API_KEY:""}
       });
@@ -29,21 +29,23 @@ if(!modelDir||!outDir||flag!=="--allow-local-synthetic"||!spec||rest.length){
       }
       const response=JSON.parse(result.stdout);
       if(response.revision!==spec.revision||response.parameters!==spec.parameters||typeof response.output_text!=="string"||response.output_text.length>16000||
-         !["completed","incomplete"].includes(response.status))throw Error("Invalid local response");
+         !["completed","incomplete"].includes(response.status)||response.prompt_mode!==promptMode||!Number.isInteger(response.inference_calls)||response.inference_calls<1||response.inference_calls>(promptMode==="staged"?2:1))throw Error("Invalid local response");
       diagnostics.push({call,status:response.status,generated_tokens:response.generated_tokens,
         prompt_tokens:response.prompt_tokens,generation_seconds:response.generation_seconds,parameters:response.parameters,
-        output_text:response.output_text});
-      const {output_text,...summary}=diagnostics.at(-1);
+        output_text:response.output_text,prompt_mode:promptMode,inference_calls:response.inference_calls,
+        protocol_status:response.protocol_status??null,stages:response.stages??null});
+      const {output_text,stages,...summary}=diagnostics.at(-1);
       console.log("LOCAL_MODEL_CASE",JSON.stringify(summary));
       return {status:response.status,output_text:response.output_text};
     }}};
     const report=await runLocalSyntheticDialecticalBenchmark({client,model:spec.name,
       maxCalls:4,allowLocalSynthetic:true});
     const full={...report,model_revision:spec.revision,execution_mode:"local_cpu_subprocess",
-      external_model_calls:0,model_execution_authenticated:false};
+      external_model_calls:0,model_execution_authenticated:false,prompt_mode:promptMode,
+      local_inference_calls:diagnostics.reduce((n,d)=>n+(d.inference_calls??0),0)};
     writeFileSync(resolve(dir,"report.json"),JSON.stringify(full,null,2)+"\n",{flag:"wx",mode:0o600});
     writeFileSync(resolve(dir,"diagnostics.json"),JSON.stringify(diagnostics,null,2)+"\n",{flag:"wx",mode:0o600});
-    const summary={attempted:full.model_requests_attempted,structurally_valid:full.structurally_valid,
+    const summary={prompt_mode:promptMode,local_inference_calls:full.local_inference_calls,attempted:full.model_requests_attempted,structurally_valid:full.structurally_valid,
       deferred:full.deferred,invalid_or_failed:full.invalid_or_failed,
       author_label_agreement:full.author_label_agreement,rows:full.rows.filter(r=>r.model_request_attempted).map(r=>({id:r.id,status:r.status,draft_status:r.draft?.status,relation:r.draft?.relation})),
       external_model_calls:0};

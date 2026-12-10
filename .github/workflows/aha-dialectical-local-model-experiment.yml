@@ -13,6 +13,11 @@ on:
         description: Fixed public reference model
         default: qwen-1.5b
         options: [qwen-0.5b, qwen-1.5b]
+      prompt_mode:
+        type: choice
+        description: Prompt experiment mode
+        default: staged
+        options: [baseline, staged]
 permissions:
   contents: read
 concurrency:
@@ -24,6 +29,7 @@ jobs:
     timeout-minutes: 35
     env:
       MODEL_KEY: ${{ inputs.model_key || 'qwen-1.5b' }}
+      PROMPT_MODE: ${{ inputs.prompt_mode || 'staged' }}
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
       TOKENIZERS_PARALLELISM: "false"
@@ -41,11 +47,12 @@ jobs:
           python -m pip install transformers==4.51.3 huggingface-hub==0.30.2 accelerate==1.6.0
       - name: Download pinned public model weights
         run: python experiments/dialectical-local-model/download.py "$RUNNER_TEMP/qwen-dialectical" "$MODEL_KEY"
-      - name: Run four synthetic examples on CPU (no model API)
-        run: node scripts/run-dialectical-local-model.mjs "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results" --allow-local-synthetic "$MODEL_KEY"
-      - name: Test probe accounting
+      - name: Test protocol and probe accounting
         run: python -m unittest discover -s experiments/dialectical-local-model -p 'test_*.py'
+      - name: Run four synthetic examples on CPU (no model API)
+        run: node scripts/run-dialectical-local-model.mjs "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results" --allow-local-synthetic "$MODEL_KEY" "$PROMPT_MODE"
       - name: Counterbalanced 12-case local discrimination probe
+        if: env.PROMPT_MODE == 'baseline'
         run: python experiments/dialectical-local-model/discrimination.py "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results/discrimination.json" "$MODEL_KEY"
       - if: always()
         uses: actions/upload-artifact@v4

@@ -6,11 +6,15 @@ import sys
 import time
 
 from model_spec import verify_receipt
+from staged_review import staged
 MAX_TOKENS = 768
 
 def main():
-    if len(sys.argv) != 3:
-        raise ValueError("local model directory and model key required")
+    if len(sys.argv) not in (3,4):
+        raise ValueError("local model directory, model key and optional prompt mode required")
+    mode=sys.argv[3] if len(sys.argv)==4 else "baseline"
+    if mode not in ("baseline","staged"):
+        raise ValueError("Unknown prompt mode")
     path = pathlib.Path(sys.argv[1]).resolve(strict=True)
     spec = verify_receipt(path, sys.argv[2])
     os.environ["HF_HUB_OFFLINE"] = "1"
@@ -43,6 +47,32 @@ def main():
     parameters = sum(p.numel() for p in model.parameters())
     if parameters != spec["parameters"]:
         raise ValueError("Unexpected parameter count")
+    if mode=="staged":
+        def generate(stage_messages, max_tokens):
+            rendered = tokenizer.apply_chat_template(stage_messages, tokenize=False, add_generation_prompt=True)
+            inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False)
+            n = inputs["input_ids"].shape[-1]
+            if n > 4096:
+                raise ValueError("prompt exceeds experiment limit")
+            start = time.monotonic()
+            with torch.inference_mode():
+                out = model.generate(**inputs,max_new_tokens=max_tokens,do_sample=False,
+                    pad_token_id=tokenizer.eos_token_id,use_cache=True)
+            generated=out[0,n:]
+            ids=model.generation_config.eos_token_id
+            eos=set(ids if isinstance(ids,list) else [ids])
+            complete=len(generated)>0 and int(generated[-1]) in eos
+            return {"status":"completed" if complete else "incomplete",
+                "output_text":tokenizer.decode(generated,skip_special_tokens=True),
+                "generated_tokens":len(generated),"prompt_tokens":n,
+                "generation_seconds":round(time.monotonic()-start,3)}
+        result=staged(data,generate)
+        for key in ("generated_tokens","prompt_tokens","generation_seconds"):
+            result[key]=sum(t[key] for t in result["stages"])
+        result.update(parameters=parameters,revision=spec["revision"],prompt_mode="staged",
+                      inference_calls=len(result["stages"]))
+        print(json.dumps(result,ensure_ascii=False))
+        return
     rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False)
     n = inputs["input_ids"].shape[-1]
@@ -60,7 +90,7 @@ def main():
         "output_text":tokenizer.decode(generated, skip_special_tokens=True),
         "generated_tokens":len(generated), "prompt_tokens":n,
         "generation_seconds":round(time.monotonic()-start,3),
-        "parameters":parameters, "revision":spec["revision"]},
+        "parameters":parameters, "revision":spec["revision"], "prompt_mode":"baseline", "inference_calls":1},
         ensure_ascii=False))
 
 if __name__ == "__main__":
