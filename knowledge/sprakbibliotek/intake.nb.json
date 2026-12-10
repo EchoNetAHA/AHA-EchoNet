@@ -1441,16 +1441,31 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull betegnelse på banan. NAOB dokumenterer ordet med et aviseksempel fra 2003.",
+      "sources": [
+        {
+          "title": "NAOB – apeloff",
+          "url": "https://naob.no/ordbok/apeloff",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "spøkefullt"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -4064,20 +4079,43 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Muntlig økenavn på en person med briller, særlig tykke briller. Ordet kan virke nedsettende; det er dokumentert litterært, ikke en anbefalt tiltaleform.",
+      "sources": [
+        {
+          "title": "NAOB – brillejesus",
+          "url": "https://naob.no/ordbok/brillejesus",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig",
+          "nedsettende"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "NAOB foreslår at ordet er dannet etter mønster av reservejesus; opphavet er ikke sikkert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brillejesus",
+            "url": "https://naob.no/ordbok/brillejesus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -4483,16 +4521,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bestemt entall av bøtteballett, en humoristisk betegnelse på en gruppe rengjøringsarbeidere. I vendingen hele bøtteballetten betyr det alle som hører til en gruppe. Begge bruksmåtene er dokumentert.",
+      "sources": [
+        {
+          "title": "NAOB – bøtteballett",
+          "url": "https://naob.no/ordbok/b%C3%B8tteballett",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "Bokmålsordboka – bøtteballett",
+          "url": "https://ordbokene.no/bm/8554",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "hverdagsliv",
+          "talemåter"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "spøkefullt"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -5913,20 +5973,40 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektadjektiv i Venneslamålet om en som er sårende, spottende eller ubehagelig spydig. Den lokale ordlisten dokumenterer både form og betydning på trykt side 107 (PDF-side 39). Notatets geografiske opphav er ikke kjent.",
+      "sources": [
+        {
+          "title": "Venneslamålet – ordliste, s. 107",
+          "url": "https://www.vennesla.kommune.no/_f/p1/i346bf021-9e00-4696-acf8-98b7d16d3d4f/venneslamalet_til_web_ordliste-1.pdf#page=39",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "dialekt"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Venneslamålets ordliste forklarer formen som perfektum partisipp av dride, brukt adjektivisk.",
+        "etymology_sources": [
+          {
+            "title": "Venneslamålet – ordliste, s. 107",
+            "url": "https://www.vennesla.kommune.no/_f/p1/i346bf021-9e00-4696-acf8-98b7d16d3d4f/venneslamalet_til_web_ordliste-1.pdf#page=39",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -14163,16 +14243,36 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rosende eller kameratslig uttrykk om en som er tøff og ikke lar seg avskrekke av motgang. NAOB dokumenterer uttrykket med et litterært eksempel fra 1925.",
+      "sources": [
+        {
+          "title": "NAOB – røyk",
+          "url": "https://naob.no/ordbok/r%C3%B8yk",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        },
+        {
+          "title": "NAOB – gutt",
+          "url": "https://naob.no/ordbok/gutt",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -33302,20 +33402,41 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk norsk og dansk prestekjole, brukt som embetsdrakt med pipekrage. I Den norske kirke ble den avskaffet som embetsdrakt i 1980.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – samarie",
+          "url": "https://snl.no/samarie",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
-        "etymology": null,
-        "etymology_sources": []
+        "domains": [
+          "historie_og_samfunn",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "historisk"
+        ],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": "Via tysk fra eldre fransk simarre eller chamarre, en lang kjole.",
+        "etymology_sources": [
+          {
+            "title": "Store norske leksikon – samarie",
+            "url": "https://snl.no/samarie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-10"
+          }
+        ]
       }
     },
     {
@@ -43756,18 +43877,26 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Humoristisk ordrekke i omtale av den fiktive figuren Roms Dal. Ordleken behandler navn på ting eller handlinger som om de var dyrearter, ved å utnytte dyreord som etterledd. 730.no gjengir den nøyaktige rekken i 2010, med henvisning til Wikipedia; første bruk i serien er ikke fastslått. Forklaringen er redaksjonell.",
+      "sources": [
+        {
+          "title": "730.no – Brødrene Dal og vikingsverdets forbannelse (2010)",
+          "url": "https://730.no/brodrene-dal-og-vikingsverdets-forbannelse/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-10"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
