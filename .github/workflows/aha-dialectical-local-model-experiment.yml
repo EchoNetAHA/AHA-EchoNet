@@ -16,20 +16,20 @@ on:
       prompt_mode:
         type: choice
         description: Prompt experiment mode
-        default: staged
-        options: [baseline, staged]
+        default: fieldwise
+        options: [baseline, staged, fieldwise]
 permissions:
   contents: read
 concurrency:
-  group: aha-dialectical-local-model-${{ github.ref }}
+  group: aha-dialectical-local-model-${{ github.ref }}-${{ inputs.prompt_mode || 'fieldwise' }}
   cancel-in-progress: true
 jobs:
   experiment:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       MODEL_KEY: ${{ inputs.model_key || 'qwen-1.5b' }}
-      PROMPT_MODE: ${{ inputs.prompt_mode || 'staged' }}
+      PROMPT_MODE: ${{ inputs.prompt_mode || 'fieldwise' }}
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
       TOKENIZERS_PARALLELISM: "false"

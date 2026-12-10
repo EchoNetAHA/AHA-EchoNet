@@ -7,13 +7,14 @@ import time
 
 from model_spec import verify_receipt
 from staged_review import staged
+from fieldwise_review import fieldwise
 MAX_TOKENS = 768
 
 def main():
     if len(sys.argv) not in (3,4):
         raise ValueError("local model directory, model key and optional prompt mode required")
     mode=sys.argv[3] if len(sys.argv)==4 else "baseline"
-    if mode not in ("baseline","staged"):
+    if mode not in ("baseline","staged","fieldwise"):
         raise ValueError("Unknown prompt mode")
     path = pathlib.Path(sys.argv[1]).resolve(strict=True)
     spec = verify_receipt(path, sys.argv[2])
@@ -47,7 +48,7 @@ def main():
     parameters = sum(p.numel() for p in model.parameters())
     if parameters != spec["parameters"]:
         raise ValueError("Unexpected parameter count")
-    if mode=="staged":
+    if mode in ("staged","fieldwise"):
         def generate(stage_messages, max_tokens):
             rendered = tokenizer.apply_chat_template(stage_messages, tokenize=False, add_generation_prompt=True)
             inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False)
@@ -66,10 +67,10 @@ def main():
                 "output_text":tokenizer.decode(generated,skip_special_tokens=True),
                 "generated_tokens":len(generated),"prompt_tokens":n,
                 "generation_seconds":round(time.monotonic()-start,3)}
-        result=staged(data,generate)
+        result=(staged if mode=="staged" else fieldwise)(data,generate)
         for key in ("generated_tokens","prompt_tokens","generation_seconds"):
             result[key]=sum(t[key] for t in result["stages"])
-        result.update(parameters=parameters,revision=spec["revision"],prompt_mode="staged",
+        result.update(parameters=parameters,revision=spec["revision"],prompt_mode=mode,
                       inference_calls=len(result["stages"]))
         print(json.dumps(result,ensure_ascii=False))
         return
