@@ -1,0 +1,33 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const ctx={window:null};ctx.window=ctx;
+vm.runInNewContext(fs.readFileSync("js/ahaPsykoInsightHistory.js","utf8"),ctx);
+const api=ctx.AHAPsykoInsightHistory,plain=v=>JSON.parse(JSON.stringify(v));
+const note=(id,parents=null,extra={})=>({id,title:id,summary:"Synthetic "+id,created_at:"2026-12-01T00:00:00Z",status:"draft",local_only:true,source_app:"aha_psychology_room",claim_kind:"personal_reflection",meta:{manual_promotion:true,...(parents?{user_dialectic:{schema:"psyko_user_dialectic_v1",relation:"qualifies",parent_ids:parents}}:{})},...extra});
+const a=note("a"),b=note("b"),c=note("c",["a","b"]),d=note("d",["c","b"]),e=note("e",["d","x"]),x=note("x"),u=note("u",null,{meta:{manual_promotion:false},summary:"PRIVATE NEVER SHOW"});
+const all=[a,b,c,d,e,x,u],before=JSON.stringify(all);
+let graph=plain(api.build(all,"c"));
+assert.deepEqual(graph.nodes.map(n=>n.id),["a","b","c","d","e"]);
+assert.equal(graph.edges.length,5);assert.equal(graph.nodes.find(n=>n.id==="e").omitted_parents,1);
+assert.equal(graph.nodes.find(n=>n.id==="c").role,"selected");
+assert.equal(graph.nodes.find(n=>n.id==="a").role,"earlier");
+assert.equal(graph.nodes.find(n=>n.id==="d").role,"later");
+assert.equal(JSON.stringify(all),before);
+assert.deepEqual(plain(api.build(all.slice().reverse(),"c")),graph);
+assert.equal(api.build(all,"u").root_id,null);
+assert.equal(api.choices(all).length,6);
+for(const extra of [{status:"archived"},{status:"rejected"},{merged_into:"b"},{local_only:false},{claim_kind:"diagnosis"},{meta:{manual_promotion:false}}]){
+ graph=plain(api.build([{...a,...extra},b,c],"c"));
+ assert.equal(graph.missing_count,1);assert.equal(graph.edges.length,1);assert.ok(!graph.nodes.some(n=>n.id==="a"));
+}
+graph=plain(api.build([a,a,b,c],"c"));assert.equal(graph.missing_count,1);
+graph=plain(api.build([a,b,note("c",["a","a"])],"c"));assert.equal(graph.invalid_count,1);assert.equal(graph.edges.length,0);
+graph=plain(api.build([a,b,note("c",["c","a"])],"c"));assert.equal(graph.cycle_count,1);assert.equal(graph.edges.length,1);
+graph=plain(api.build([a,note("b",["c","a"]),note("c",["b","a"])],"c"));assert.equal(graph.cycle_count,2);assert.ok(graph.edges.every(e=>e.from==="a"));
+graph=plain(api.build([note("a",null,{created_at:"nonsense"}),note("b",null,{created_at:"2026-12-02T00:00:00Z"}),c],"c"));assert.equal(graph.nodes.at(-1).id,"a");assert.equal(graph.nodes.at(-1).created_at,"");
+const many=[note("base"),note("side")];for(let i=0;i<50;i++)many.push(note("child"+i,["base","side"]));
+graph=plain(api.build(many,"base"));assert.ok(graph.nodes.length<=24);assert.equal(graph.truncated,true);
+const chain=[note("base"),note("side")];for(let i=0;i<15;i++)chain.push(note("chain"+i,[i?"chain"+(i-1):"base","side"]));
+graph=plain(api.build(chain,"chain14"));assert.ok(graph.nodes.length<=24);assert.equal(graph.truncated,true);
+assert.deepEqual(plain(api.build(null,"missing")).nodes,[]);
+assert.ok(!JSON.stringify(api.build(all,"c")).includes("PRIVATE NEVER SHOW"));
+console.log("Psyko insight history: branches, limits, withdrawal, duplicates, malformed references, cycles and no mutations passed");
