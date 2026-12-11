@@ -615,3 +615,39 @@ test("unknown driver membership asks one booking question, not an unsupported re
   await expect(card).toContainText(note);
   await expect(card).toContainText(article);
 });
+
+test("a comparison stops when the second source switches from loans to reservations",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Nord filial registrerte 32 utlån mandag i uke 20.";
+  const matched="Nord filial registrerte 44 utlån tirsdag i uke 20.";
+  const switched="Nord filial registrerte 44 bestillinger tirsdag i uke 20.";
+  let article=matched;
+  const insight="Nord filial hadde tolv flere utlån tirsdag enn mandag i uke 20.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Sammenlign samme måling begge dager.",why_it_matters:"Kontroller flere ukedager før du endrer bemanningen.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const articleField=page.getByLabel("Artikkel",{exact:true});
+  const submit=async(value)=>{
+    article=value;
+    await articleField.evaluate((field,value)=>{
+      field.value=value;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    },value);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  await submit(matched);
+  await expect(card).toContainText(insight);
+  await submit(switched);
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("måler det samme");
+});

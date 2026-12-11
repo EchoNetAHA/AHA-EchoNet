@@ -72,6 +72,12 @@
     if (codes.has("paired_planned_work_not_completed")) {
       return "Kilden sier at arbeidet var planlagt, ikke at det ble gjennomført. Finn en logg eller rapport som bekrefter gjennomføringen.";
     }
+    if (codes.has("paired_daily_count_scope_not_supported")) {
+      return "Sjekk at tallene måler det samme, på samme sted og i samme uke.";
+    }
+    if (codes.has("paired_daily_count_difference_wrong")) {
+      return "Regn ut forskjellen på nytt, og sjekk hvilken dag som hadde flest.";
+    }
     if (codes.has("paired_respondent_rate_wrong")) {
       return "Prosenten stemmer ikke med svarene. Del antallet som ga dette svaret på antallet som svarte.";
     }
