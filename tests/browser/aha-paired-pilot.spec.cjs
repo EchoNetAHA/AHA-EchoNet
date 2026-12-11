@@ -651,3 +651,35 @@ test("a comparison stops when the second source switches from loans to reservati
   await expect(card).toBeHidden();
   await expect(page.getByRole("status")).toContainText("måler det samme");
 });
+
+test("a newsletter only counts as independent when its separate observation is cited",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Feltnotatet registrerte seks sykler ved sørporten.";
+  const retelling="Nyhetsbrevet gjengir feltnotatets seks sykler ved sørporten uten egen opptelling.";
+  const independent="Nyhetsbrevet registrerte seks sykler ved sørporten i en separat opptelling.";
+  let cited=retelling;
+  const insight="To uavhengige opptellinger fant seks sykler ved sørporten.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Sjekk om kildene bygger på samme observasjon.",why_it_matters:"Bruk bare selvstendig telte opplysninger.",uncertainty:"",
+      evidence:[note,cited].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(independent+" "+retelling);
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Finn en kilde med en egen observasjon");
+  cited=independent;
+  await click();
+  await expect(card).toContainText(insight);
+  await expect(card).toContainText(independent);
+  await expect(card).not.toContainText(retelling);
+});

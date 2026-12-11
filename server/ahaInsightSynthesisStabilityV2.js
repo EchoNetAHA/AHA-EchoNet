@@ -667,14 +667,28 @@ function sampleExtrapolationUncited(candidate, quotesBySource) {
 // scoped to direct attribution, not general similarity or shared topics.
 const soleFieldNote = /^(?:denne )?artikkel(?:en)?\s+(?:(?:bygger\s+(?:kun|bare|utelukkende)\s+på)|(?:(?:siterer|gjengir)\s+(?:kun|bare|utelukkende)))\s+(?:(?:det samme|dette)\s+)?feltnotatet[.!]?$/iu;
 const selfIdentifiedFieldNote = /^(?:(?:dette|vårt)\s+)?feltnotat(?:et)?(?!\p{L})/iu;
-const independenceClaim = /(?:^|[^\p{L}])uavhengige?\s+(?:kilder|observasjoner|bekreftelser|målinger|rapporter)\b|^(?:kildene|observasjonene|målingene|rapportene)\s+er\s+uavhengige\b/iu;
+const independenceClaim = /(?:^|[^\p{L}])uavhengige?\s+(?:kilder|observasjoner|bekreftelser|målinger|rapporter|opptellinger|tellinger)\b|^(?:kildene|observasjonene|målingene|rapportene|opptellingene|tellingene)\s+er\s+uavhengige\b/iu;
+const fieldNoteObservation = /^feltnotatet (?:registrerte|fant|målte|telte) (?<fact>[\p{L}\p{N} -]{5,110})$/u;
+const retoldObservation = /^(?<publisher>artikkelen|nyhetsbrevet|rapporten|notisen|oppsummeringen) gjengir feltnotatets (?<fact>[\p{L}\p{N} -]{5,110}) uten (?:egen (?:opptelling|telling|observasjon|måling)|å gjøre en ny (?:opptelling|telling|observasjon|måling))$/u;
+const selfObserved = /^(?<publisher>artikkelen|nyhetsbrevet|rapporten|notisen|oppsummeringen) (?:registrerte|fant|målte|telte) (?<fact>[\p{L}\p{N} -]{5,110}?) (?:i en separat|ved egen|etter en egen) (?:opptelling|telling|observasjon|måling)$/u;
 
-function falselyIndependentFieldNote(candidate, sourcePair) {
-  const linked = [["note", "article"], ["article", "note"]].some(([summary, original]) =>
-    selfIdentifiedFieldNote.test(sourcePair[original].trim()) &&
-    scopedSentences(sourcePair[summary]).some(line=>soleFieldNote.test(line.trim())));
-  return linked && visibleAssertionClauses(candidate).some(line=>
+function falselyIndependentFieldNote(candidate, sourcePair, exactQuotes) {
+  const unqualifiedIndependent = visibleAssertionClauses(candidate).filter(line=>
     !line.endsWith("?") && !qualification.test(line) && independenceClaim.test(line));
+  if (!unqualifiedIndependent.length) return false;
+  return [["note", "article"], ["article", "note"]].some(([summary, original])=>{
+    if (!selfIdentifiedFieldNote.test(sourcePair[original].trim())) return false;
+    if (scopedSentences(sourcePair[summary]).some(line=>soleFieldNote.test(line.trim()))) return true;
+    const observed=fieldNoteObservation.exec(comparablePremise(sourcePair[original]))?.groups;
+    if (!observed) return false;
+    const retellings=scopedSentences(sourcePair[summary]).map(line=>retoldObservation.exec(comparablePremise(line))?.groups);
+    const citedSeparate=exactQuotes[summary].flatMap(scopedSentences).map(line=>selfObserved.exec(comparablePremise(line))?.groups);
+    const linkedFact = fact=>observed.fact===fact ||
+      [" i "," ved "," under "," på "].some(place=>observed.fact.startsWith(fact+place));
+    return retellings.some(retold=>retold && linkedFact(retold.fact) &&
+      unqualifiedIndependent.some(line=>comparablePremise(line).endsWith(" "+observed.fact)) &&
+      !citedSeparate.some(row=>row?.fact===observed.fact && row.publisher===retold.publisher));
+  });
 }
 
 // An explicit result limited to a subgroup cannot establish the same
@@ -812,7 +826,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     if (sampleExtrapolationUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
     }
-    if (falselyIndependentFieldNote(candidate, sourcePair)) {
+    if (falselyIndependentFieldNote(candidate, sourcePair, exactQuotes)) {
       errors.push(`candidate:${index}:paired_field_note_not_independent`);
     }
     if (hasPlannedWorkAssertedComplete(visibleAssertionClauses(candidate), sourcePair, exactQuotes)) {
