@@ -66,6 +66,9 @@
     if (codes.has("paired_planned_work_not_completed")) {
       return "Kilden sier at arbeidet var planlagt, ikke at det ble gjennomført. Finn en logg eller rapport som bekrefter gjennomføringen.";
     }
+    if (codes.has("paired_respondent_rate_not_population")) {
+      return "Prosenten gjelder bare dem som svarte. Avgrens påstanden til svargruppen, eller finn en kilde som dekker hele gruppen.";
+    }
     if (codes.has("paired_explicit_subgroup_not_population")) {
       return "Resultatet gjelder bare gruppen kilden beskriver. Avgrens påstanden til den gruppen, eller finn belegg for hele gruppen.";
     }

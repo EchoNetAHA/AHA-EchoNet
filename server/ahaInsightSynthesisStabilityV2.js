@@ -9,6 +9,7 @@ import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
+import { overstatesRespondentPercentage } from "./ahaPairedRespondentRateV2.js";
 import { hasPlannedWorkAssertedComplete } from "./ahaPairedCompletionStatusV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
@@ -793,6 +794,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:${code}`);
     }
+    if (overstatesRespondentPercentage(visibleAssertionClauses(candidate), exactQuotes, evidenceAnchorTokens)) {
+      errors.push(`candidate:${index}:paired_respondent_rate_not_population`);
+    }
     if (sampleExtrapolationUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
     }
@@ -1001,6 +1005,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_planned_work_not_completed")) {
     instructions.push("COMPLETION STATUS: A plan does not document completion. Cite a record of the same completed work, keep the statement explicitly planned, or ask for confirmation. This applies to the headline and explanation.");
+  }
+  if (hasValidationCode(errors, "paired_respondent_rate_not_population")) {
+    instructions.push("RESPONSE GROUP: A response-group percentage does not establish the same percentage of all invitees. Preserve the true denominator, cite evidence for the full group, or ask for missing evidence.");
   }
   if (hasValidationCode(errors, "paired_sample_ratio_cannot_scale_population")) {
     instructions.push("SAMPLE CHECK: The respondent-group rate cannot be multiplied by the population count in a separate quote. Name the actual respondent group; do not estimate a population total.");

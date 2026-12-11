@@ -426,3 +426,39 @@ test("the pilot separates scheduled work from completed work", async ({ page }) 
   await expect(page.getByRole("status")).toContainText("planlagt, ikke at det ble gjennomført");
   await expect(card).toBeHidden();
 });
+
+test("the pilot keeps a survey percentage scoped to respondents", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Av 200 bibliotekbrukere svarte 80 på en undersøkelse om søndagsåpent.";
+  const article="Av de 80 som svarte, ønsket 48 søndagsåpent bibliotek.";
+  const scoped="60 prosent av dem som svarte ønsker søndagsåpent bibliotek.";
+  const broad="60 prosent av alle bibliotekbrukere ønsker søndagsåpent bibliotek.";
+  let insight=scoped;
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Kildegrunnlaget kan sammenlignes.",
+      why_it_matters:"Sjekk om synet er delt utenfor svargruppen.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const submit=async ()=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));},article);
+    await expect(box).toHaveValue(article);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await submit();
+  await expect(card).toContainText(scoped);
+  insight=broad;
+  await submit();
+  await expect(page.getByRole("status")).toContainText("Prosenten gjelder bare dem som svarte.");
+  await expect(card).toBeHidden();
+});
