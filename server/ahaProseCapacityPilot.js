@@ -285,6 +285,55 @@ export function ordinaryRoomEvidence(candidate,sources,quotes) {
   return {anchors,errors};
 }
 
+// Capacity includes the driver only when the source says so. An unresolved
+// membership statement can justify a question, not a booking.
+const vehicleNumber=String.raw`(?<part>\d{1,3}|\p{L}{2,18})`;
+const vehicleNames="bilen|minibussen|varebilen";
+const travelGroup="reiselaget|reisefølget|gruppen";
+const passengerCount=roomRx(String.raw`^(?:${travelGroup}) består av ${vehicleNumber} personer\.$`);
+const totalVehicleSeats=roomRx(String.raw`^(?<vehicle>${vehicleNames}) har ${vehicleNumber} seter inkludert førersetet, (?<answer>men bestillingen sier ikke om føreren er en av de \p{L}+|og føreren er en av de \p{L}+|og føreren kommer i tillegg)\.$`);
+const vehicleQuestion=roomRx(String.raw`^Avklar om føreren er medregnet i (?:${travelGroup}) før (?<vehicle>${vehicleNames}) reserveres[.?]$`);
+const vehicleFitAssertion=roomRx(String.raw`^(?=.*\b(?:${vehicleNames})\b)(?=.*\b(?:${travelGroup})\b)(?=.*\b(?:får plass|kan reservere|garantert nok plass)\b).{4,180}[.!]$`);
+const uncertaintySentence=roomRx(String.raw`^Ellers kan (?:én|en) av de ${vehicleNumber} mangle sete\.$`);
+export function driverSeatEvidence(candidate,sources,quotes) {
+  const errors=new Set(), anchors=new Set();
+  const note=sources.note.trim(), article=sources.article.trim();
+  const demand=passengerCount.exec(note)?.groups;
+  const rule=totalVehicleSeats.exec(article)?.groups;
+  if (!demand || !rule) return {errors,anchors};
+  const people=parseCardinal(comparable(demand.part)), seatsAvailable=parseCardinal(comparable(rule.part));
+  const answer=comparable(rule.answer), explicitAdd=answer.endsWith("kommer i tillegg");
+  const unknown=answer.startsWith("men ");
+  const membershipCount=explicitAdd ? people : parseCardinal(answer.split(" ").at(-1));
+  const settled=!unknown && membershipCount===people;
+  const exact=quotes.note.find(q=>q.trim()===note) && quotes.article.find(q=>q.trim()===article);
+  for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
+    for (const raw of String(candidate[field]??"").split(roomSentence)) {
+      const sentence=raw.trim();
+      if (vehicleFitAssertion.test(sentence) && (!settled || people+(explicitAdd ? 1 : 0)>seatsAvailable)) {
+        errors.add("paired_vehicle_driver_seat_unproven");
+      }
+      const question=vehicleQuestion.exec(sentence)?.groups;
+      if (question) {
+        if (!unknown || !exact || membershipCount!==people ||
+            !Number.isInteger(people) || people<1 || seatsAvailable!==people ||
+            comparable(question.vehicle)!==comparable(rule.vehicle)) {
+          errors.add("paired_vehicle_driver_question_not_supported");
+        } else if (field==="insight") {
+          for (const q of [...quotes.note,...quotes.article]) {
+            if (q.trim()===note || q.trim()===article) anchors.add(q);
+          }
+        }
+      }
+      const conditional=uncertaintySentence.exec(sentence)?.groups;
+      if (conditional && parseCardinal(comparable(conditional.part))!==people) {
+        errors.add("paired_vehicle_driver_question_not_supported");
+      }
+    }
+  }
+  return {errors,anchors};
+}
+
 // Resolve a few complete, explicitly scoped formulations to the same
 // event, room and fit claim. Word order does not change available seating.
 const pairedSeatAssertions = [

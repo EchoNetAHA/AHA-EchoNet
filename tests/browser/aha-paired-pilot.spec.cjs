@@ -583,3 +583,35 @@ test("an attributed work plan needs a completion log for the same work and perio
   await expect(card).toContainText(insight);
   await expect(card).toContainText(log);
 });
+
+test("unknown driver membership asks one booking question, not an unsupported recommendation", async ({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Reiselaget består av ni personer.";
+  const article="Bilen har ni seter inkludert førersetet, men bestillingen sier ikke om føreren er en av de ni.";
+  const clarification="Avklar om føreren er medregnet i reisefølget før bilen reserveres.";
+  let insight="Reiselaget på ni får plass i bilen med ni seter.";
+  let reason="Reserver bilen nå.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Sammenlign antall personer med antall seter.",why_it_matters:reason,uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(article);
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  await click();
+  await expect(page.getByRole("status")).toContainText("Sjekk om føreren er medregnet i gruppen");
+  await expect(card).toBeHidden();
+  insight=clarification; reason="Ellers kan én av de ni mangle sete.";
+  await click();
+  await expect(card).toContainText(clarification);
+  await expect(card).toContainText(note);
+  await expect(card).toContainText(article);
+});

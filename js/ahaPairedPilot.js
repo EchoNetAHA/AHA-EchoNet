@@ -54,6 +54,9 @@
          "paired_sample_ratio_cannot_scale_population"].some(code => codes.has(code))) {
       return "Kildene gir ikke grunnlag for sammenligningen. Sjekk om tallene gjelder samme gruppe og tidsrom.";
     }
+    if (codes.has("paired_vehicle_driver_seat_unproven") || codes.has("paired_vehicle_driver_question_not_supported")) {
+      return "Sjekk om føreren er medregnet i gruppen, og om tallet gjelder passasjerseter eller alle setene.";
+    }
     if (codes.has("paired_seat_values_conflict")) {
       return "Det er oppgitt ulike sitteplasstall for samme sal og dato. Bekreft hvilket tall som gjelder før du velger rom.";
     }
