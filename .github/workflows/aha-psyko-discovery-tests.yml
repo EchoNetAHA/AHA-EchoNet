@@ -1,0 +1,50 @@
+name: Psyko insight discovery tests
+on:
+  pull_request:
+    paths:
+      - 'js/ahaPsykoInsightDiscovery.js'
+      - 'js/ahaPsykoInsightHistory.js'
+      - 'js/ahaPsykoChatDraft.js'
+      - 'chat.html'
+      - 'psyko-samtale.html'
+      - 'tests/aha-psyko-chat-draft.test.cjs'
+      - 'js/ahaInsights.js'
+      - 'psykologi.html'
+      - 'tests/aha-psyko-insight-history.test.cjs'
+      - 'tests/browser/aha-psyko-insight-history.spec.cjs'
+      - 'js/ahaInsightRelationClassifierV2.js'
+      - 'js/ahaPsychologyRoomBridge.js'
+      - 'tests/aha-psyko-insight-discovery.test.cjs'
+      - 'tests/aha-psychology-private-bridge.test.cjs'
+      - 'tests/fixtures/psyko-insight-discovery-gold-v1.json'
+      - '.github/workflows/aha-psyko-discovery-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tests/aha-insight-relation-classifier-v2.test.cjs
+      - run: node tests/aha-psyko-insight-discovery.test.cjs
+      - run: node tests/aha-psyko-insight-history.test.cjs
+      - run: node tests/aha-psyko-chat-draft.test.cjs
+      - run: node tests/aha-psychology-private-bridge.test.cjs
+      - run: node tests/aha-psychology-insight-products.test.cjs
+
+  history-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test tests/browser/aha-psyko-insight-history.spec.cjs --config=playwright.config.cjs

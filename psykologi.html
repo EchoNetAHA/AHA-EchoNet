@@ -23,6 +23,20 @@
     .aha-psych-entry small { display: block; margin-bottom: .4rem; opacity: .8; }
     .aha-psych-status { min-height: 1.6rem; }
     .aha-psych-page button { cursor: pointer; }
+    .aha-psych-dialectic-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+    .aha-psych-dialectic-grid > div {min-width:0;}
+    .aha-psych-dialectic-grid select,#aha-psych-relation {width:100%;min-height:44px;box-sizing:border-box;font:inherit;}
+    .aha-psych-dialectic-grid p {white-space:pre-wrap;overflow-wrap:anywhere;}
+    #aha-psych-prepare:disabled {opacity:.55;cursor:default;}
+    #aha-psych-history-root{width:100%;min-height:44px;box-sizing:border-box;font:inherit;}
+    .aha-psych-history-node{margin:14px 0 14px 8px;padding:16px;border-left:3px solid #64748b;min-width:0;overflow-wrap:anywhere;}
+    .aha-psych-history-node.is-selected{border-left:4px solid #3987dd;background:var(--aha-surface-soft,rgba(80,130,220,.09));}
+    .aha-psych-history-node p{white-space:pre-wrap;line-height:1.6;}
+    .aha-psych-history-node h3{font-size:1.1rem;}
+    .aha-psych-history-node h4{font-size:1rem;margin:12px 0 4px;}
+    .aha-psych-history-node :is(button,a){display:inline-flex;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:4px 8px 4px 0;}
+    #aha-psych-history[hidden],#aha-psych-history-chat[hidden]{display:none!important;}
+    @media(max-width:600px){.aha-psych-dialectic-grid{grid-template-columns:minmax(0,1fr);}}
   </style>
 </head>
 <body>
@@ -56,6 +70,46 @@
       </div>
     </section>
 
+    <section class="aha-panel" id="aha-psych-dialectic" aria-labelledby="aha-psych-dialectic-heading">
+      <details open>
+        <summary>Mulige nye innsiktssammenhenger</summary>
+        <p>Lokale tekstbaserte forslag fra allerede delte Psyko-innsikter. Dette er ikke en vurdering av sannhet, psykisk helse eller personlighet. Forslag kan være feil, og ingen sammenheng lagres automatisk.</p>
+        <p id="aha-psych-discovery-status" role="status" aria-live="polite"></p>
+        <div id="aha-psych-discovery-results"></div>
+        <button type="button" id="aha-psych-discovery-refresh" class="aha-tile-btn aha-tile-btn-secondary">Undersøk på nytt</button>
+      </details>
+      <h2 id="aha-psych-dialectic-heading">Utvikle en tidligere innsikt</h2>
+      <p>Velg to innsikter du allerede har delt med AHAs ordinære arkiv, eller undersøk et lokalt tekstbasert forslag. Undersøk hva som har endret seg, hva som motsier den første forståelsen, og hva som fortsatt er uavklart. Det er du som formulerer syntesen.</p>
+      <div class="aha-psych-form">
+        <div class="aha-psych-dialectic-grid">
+          <div><label for="aha-psych-first">Tidligere innsikt</label><select id="aha-psych-first"></select><p id="aha-psych-previous"></p></div>
+          <div><label for="aha-psych-second">Nyere eller annet perspektiv</label><select id="aha-psych-second"></select><p id="aha-psych-next"></p></div>
+        </div>
+        <label for="aha-psych-relation">Hvordan forholder de seg til hverandre? (ditt valg)</label>
+        <select id="aha-psych-relation"><option value="">Velg sammenheng</option><option value="extends">Videreutvikler</option><option value="challenges">Utfordrer</option><option value="qualifies">Avgrenser</option><option value="complements">Utfyller</option><option value="unresolved">Uavklart motsetning</option></select>
+        <label for="aha-psych-synthesis">Hva forstår du annerledes nå, og hva mangler du fortsatt belegg for?</label>
+        <textarea id="aha-psych-synthesis" maxlength="1500" placeholder="Skriv din egen syntese, ikke en diagnose eller vurdering av andre …"></textarea>
+        <p class="aha-muted">Ingen generativ AI-analyse eller automatisk deling. Ikke-delte refleksjoner er ikke valgbare her. Først når du lagrer og deretter bekrefter deling, kan den nye teksten og de to referansene inngå i ordinære Innsikter.</p>
+        <button type="button" id="aha-psych-prepare" class="aha-tile-btn aha-tile-btn-primary" disabled>Gjør klar min syntese</button>
+        <p id="aha-psych-dialectic-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="aha-panel" id="aha-psych-history" aria-labelledby="aha-psych-history-heading">
+      <h2 id="aha-psych-history-heading">Innsiktenes utviklingshistorie</h2>
+      <p>Følg selvvalgte forbindelser bakover til tidligere innsikter og fremover til nye synteser. Datoen er når innsikten ble opprettet i AHA, ikke tidspunktet da erfaringen skjedde. Dette er eksisterende referanser til nåværende tekst, ikke en uforanderlig versjonslogg eller en psykologisk vurdering.</p>
+      <label for="aha-psych-history-root">Velg innsikten du vil følge</label>
+      <select id="aha-psych-history-root"></select>
+      <button type="button" id="aha-psych-history-refresh" class="aha-tile-btn aha-tile-btn-secondary">Oppdater historien</button>
+      <p id="aha-psych-history-status" role="status" aria-live="polite"></p>
+      <div class="aha-psych-actions">
+        <span id="aha-psych-history-chat-count" role="status">0 av 3 innsikter valgt</span>
+        <button type="button" id="aha-psych-history-chat-clear" class="aha-tile-btn aha-tile-btn-secondary">Fjern valg</button>
+        <a id="aha-psych-history-chat" class="aha-tile-btn aha-tile-btn-primary" href="psyko-samtale.html" hidden>Forbered samtale med AHA AI</a>
+      </div>
+      <p class="aha-muted">Bare referanser til de valgte innsiktene åpnes på en egen samtaleforberedelsesside. Der kan du kontrollere teksten og velge å kopiere den før du selv limer den inn i Chat. Ved vanlig innsending kan teksten behandles av modell, analyse, minne og lagring i tråd med chatens innstillinger.</p>
+      <div id="aha-psych-history-results"></div>
+    </section>
     <section class="aha-panel" aria-labelledby="aha-psych-share-heading">
       <h2 id="aha-psych-share-heading">Ta med en valgt innsikt</h2>
       <p>Du bestemmer selv hvilken tekst du vil ta med fra Psyko. Ingen svar på tester, screening, profiler, øvelser eller notater leses automatisk. Du kan også skrive eller lime inn din egen korte innsikt her.</p>
@@ -90,6 +144,9 @@
       document.getElementById("aha-psych-vault-pilot-entry").hidden = false;
     }
   </script>
+  <script src="js/ahaInsightRelationClassifierV2.js"></script>
+  <script src="js/ahaPsykoInsightDiscovery.js"></script>
+  <script src="js/ahaPsykoInsightHistory.js"></script>
   <script src="js/ahaPsychologyRoomBridge.js"></script>
   <script src="js/ahaModules.js"></script>
   <script src="js/ahaGlobalNav.js"></script>
