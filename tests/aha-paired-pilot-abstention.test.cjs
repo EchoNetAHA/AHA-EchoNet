@@ -113,3 +113,9 @@ test("port guidance remains specific with incomplete citations",async()=>{
   assert.match(msg,/samme uke.*klokkeslett.*utdrag fra hver kilde/iu);
   assert.doesNotMatch(msg,/porten var (åpen|stengt)\./iu);
 });
+
+test("repeated field notes call for another observation, not a rewritten quote",async()=>{
+  const msg=await evaluate("blocked",["candidate:0:paired_field_note_not_independent","private-model-detail"]);
+  assert.match(msg,/samme feltnotat.*egen observasjon/iu);
+  assert.doesNotMatch(msg,/paired_|private-model-detail/u);
+});

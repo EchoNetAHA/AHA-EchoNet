@@ -311,3 +311,46 @@ test("a later correction withdraws an outdated common weekend in the pilot", asy
   await expect(card).toBeHidden();
   expect(posted).toEqual([original,both,both,both,quote]);
 });
+
+test("the pilot asks for an independent observation when the article only repeats the field note", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Feltnotatet dokumenterer kø ved vestinngangen under lørdagsmarkedet.";
+  const original="Artikkelens egne observasjoner viser kø ved vestinngangen under lørdagsmarkedet.";
+  const repeat="Artikkelen omtaler kø ved vestinngangen under lørdagsmarkedet.";
+  const dependent=repeat+" Artikkelen bygger kun på feltnotatet.";
+  const insight="To uavhengige observasjoner bekrefter kø ved vestinngangen under lørdagsmarkedet.";
+  let quote=original;
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Kildegrunnlaget kan sammenlignes.",
+      why_it_matters:"Kontroller køen før neste marked.",uncertainty:"",
+      evidence:[note,quote].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  const posted=[];
+  await page.route(provider,async route=>{
+    const body=route.request().postDataJSON();
+    posted.push(body.source_pair.article);
+    let status=200;
+    await handler({body},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const submit=async text=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((field,value)=>{field.value=value;field.dispatchEvent(new Event("input",{bubbles:true}));},text);
+    await expect(box).toHaveValue(text);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await submit(original);
+  await expect(card).toContainText(insight);
+
+  quote=repeat;
+  await submit(dependent);
+  await expect(page.getByRole("status")).toContainText("Finn en kilde med en egen observasjon");
+  await expect(page.getByRole("status")).not.toContainText(/candidate:|paired_/u);
+  await expect(card).toBeHidden();
+  expect(posted).toEqual([original,dependent]);
+});

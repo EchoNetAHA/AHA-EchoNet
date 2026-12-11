@@ -534,11 +534,11 @@ const recurringYear = /(?<!\p{L})(?:hvert\s+år|årlig|år\s+etter\s+år|gjentar
 const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember|våren|sommeren|høsten|vinteren)\b/giu;
 const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
 const namedSharedMonth = /^(?<month>[\p{L}]+)\s+er\s+(?:en\s+)?(?:fast\s+)?fellesmåned\s+for\s+(?<subjects>[^.!?;:]{3,160})/iu;
-const scheduleFields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
-const scheduleClauses = candidate => scheduleFields.flatMap(field=>scopedSentences(String(candidate[field]??""))
+const visibleAssertionFields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
+const visibleAssertionClauses = candidate => visibleAssertionFields.flatMap(field=>scopedSentences(String(candidate[field]??""))
   .flatMap(splitPairedContrasts).map(reviewablePairedClause).filter(Boolean));
 function sharedSeasonUncited(candidate, quotesBySource, sourcePair) {
-  return scheduleClauses(candidate).some(sentence => {
+  return visibleAssertionClauses(candidate).some(sentence => {
     if (/\b(?:undersøk om|sjekk om|vet ikke om|usikkert om)\b/iu.test(sentence) ||
         sentence.trimEnd().endsWith("?")) return false;
     const direct = commonSeasonalClaim.exec(sentence);
@@ -607,7 +607,7 @@ function currentAnnualSchedule(line,quote,source,keys) {
   });
 }
 function explicitScheduleOverlapUncited(candidate, quotesBySource, sourcePair) {
-  return scheduleClauses(candidate).some(sentence=>{
+  return visibleAssertionClauses(candidate).some(sentence=>{
     if (sentence.endsWith("?") || qualification.test(sentence) || /\b(?:undersøk om|sjekk om)\b/iu.test(sentence)) return false;
     const claim = /^(?<subjects>[\p{L} -]{3,150}?)\s+(?:faller sammen|finner sted samtidig|overlapper)\s+(?<period>.+)$/iu.exec(sentence)?.groups;
     if (!claim) return false;
@@ -656,6 +656,22 @@ function sampleExtrapolationUncited(candidate, quotesBySource) {
       return false;
     });
   });
+}
+
+
+// An exact quote is not evidence of a second observation when the article
+// explicitly says it relies only on the submitted field note. Keep this
+// scoped to direct attribution, not general similarity or shared topics.
+const soleFieldNote = /^(?:denne )?artikkel(?:en)?\s+(?:(?:bygger\s+(?:kun|bare|utelukkende)\s+på)|(?:(?:siterer|gjengir)\s+(?:kun|bare|utelukkende)))\s+(?:(?:det samme|dette)\s+)?feltnotatet[.!]?$/iu;
+const selfIdentifiedFieldNote = /^(?:(?:dette|vårt)\s+)?feltnotat(?:et)?(?!\p{L})/iu;
+const independenceClaim = /(?:^|[^\p{L}])uavhengige?\s+(?:kilder|observasjoner|bekreftelser|målinger|rapporter)\b|^(?:kildene|observasjonene|målingene|rapportene)\s+er\s+uavhengige\b/iu;
+
+function falselyIndependentFieldNote(candidate, sourcePair) {
+  const linked = [["note", "article"], ["article", "note"]].some(([summary, original]) =>
+    selfIdentifiedFieldNote.test(sourcePair[original].trim()) &&
+    scopedSentences(sourcePair[summary]).some(line=>soleFieldNote.test(line.trim())));
+  return linked && visibleAssertionClauses(candidate).some(line=>
+    !line.endsWith("?") && !qualification.test(line) && independenceClaim.test(line));
 }
 
 // Resolve each quote using exact, unambiguous membership in the original inputs.
@@ -736,6 +752,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     if (sampleExtrapolationUncited(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_sample_ratio_cannot_scale_population`);
+    }
+    if (falselyIndependentFieldNote(candidate, sourcePair)) {
+      errors.push(`candidate:${index}:paired_field_note_not_independent`);
     }
     if (explicitScheduleOverlapUncited(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:paired_schedule_overlap_not_cited`);
