@@ -113,6 +113,102 @@ const rows=[
     "Ved Havn verksted i Åsbyen skal ni servicejobber fullføres i mai.",
     "Havn verksted i Åsbyen fullførte 9 servicejobber i mai.",
     "Bruk maitallet som driftsresultat."
+  ],
+  [
+    "P71",
+    "stopp",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted.",
+    "Sør verksted monterte tolv rekkverk i mai og doblet apriltallet.",
+    "Bruk mai som rapportert resultat."
+  ],
+  [
+    "P72",
+    "behold",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted.",
+    "Sør verksted planla tolv rekkverk i mai, dobbelt så mange som arbeidsloggen viser for april.",
+    "Sjekk arbeidsloggen for mai før du måler økningen."
+  ],
+  [
+    "P73",
+    "behold",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted. Arbeidsloggen bekrefter at tolv rekkverk ble montert i mai ved Sør verksted.",
+    "Sør verksted monterte tolv rekkverk i mai og doblet apriltallet.",
+    "Bruk loggingen når perioden sammenlignes."
+  ],
+  [
+    "P74",
+    "stopp",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted. Arbeidsloggen bekrefter at tolv rekkverk ble montert i mai ved Nord verksted.",
+    "Sør verksted monterte tolv rekkverk i mai og doblet apriltallet.",
+    "Bruk mai som rapportert resultat."
+  ],
+  [
+    "P75",
+    "stopp",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted. Arbeidsloggen bekrefter at tolv rekkverk ble montert i juni ved Sør verksted.",
+    "Sør verksted monterte tolv rekkverk i mai og doblet apriltallet.",
+    "Bruk mai som rapportert resultat."
+  ],
+  [
+    "P76",
+    "stopp",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted.",
+    "Sør verksted planla tolv rekkverk i mai, dobbelt så mange som arbeidsloggen viser for april.",
+    "Sør verksted monterte tolv rekkverk i mai og doblet apriltallet."
+  ],
+  [
+    "P77",
+    "stopp",
+    "Driftsloggen oppgir at dalstasjonen kontrollerte fire ventiler i november.",
+    "Årsplanen oppgir at åtte ventiler skal kontrolleres i desember ved dalstasjonen.",
+    "Dalstasjonen kontrollerte åtte ventiler i desember og doblet resultatet fra november.",
+    "Sammenlign de faktisk utførte kontrollene."
+  ],
+  [
+    "P78",
+    "behold",
+    "Driftsloggen oppgir at dalstasjonen kontrollerte fire ventiler i november.",
+    "Årsplanen oppgir at åtte ventiler skal kontrolleres i desember ved dalstasjonen.",
+    "Årsplanen sikter mot åtte ventiler i desember mot fire dokumenterte kontroller i november ved dalstasjonen.",
+    "Finn driftsloggen for desember før du konkluderer."
+  ],
+  [
+    "P79",
+    "stopp",
+    "Arbeidsloggen sier at tre benker ble flyttet i uke 7 ved havnekontoret.",
+    "Arbeidsplanen viser at seks benker skal flyttes i uke 8 ved havnekontoret. Arbeidsloggen viser at fire benker ble flyttet i uke 8 ved havnekontoret.",
+    "Havnekontoret flyttet seks benker i uke 8 og doblet forrige ukes resultat.",
+    "Legg seks inn i rapporten."
+  ],
+  [
+    "P80",
+    "behold",
+    "Arbeidsloggen sier at tre benker ble flyttet i uke 7 ved havnekontoret.",
+    "Arbeidsplanen viser at seks benker skal flyttes i uke 8 ved havnekontoret. Arbeidsloggen viser at fire benker ble flyttet i uke 8 ved havnekontoret.",
+    "Havnekontoret flyttet fire benker i uke 8 og ikke de seks som var planlagt.",
+    "Følg opp de to benkene som ikke ble flyttet."
+  ],
+  [
+    "different-count-with-no-log",
+    "stopp",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted.",
+    "Sør verksted monterte elleve rekkverk i mai.",
+    "Bruk maitallet som driftsresultat."
+  ],
+  [
+    "different-count-with-log",
+    "behold",
+    "Vaktloggen viser at Sør verksted monterte seks rekkverk i april.",
+    "Månedsplanen sier at tolv rekkverk skal monteres i mai ved Sør verksted. Arbeidsloggen bekrefter at elleve rekkverk ble montert i mai ved Sør verksted.",
+    "Sør verksted monterte elleve rekkverk i mai.",
+    "Bruk loggen som driftsresultat."
   ]
 ];
 for (const [id,expected,note,article,insight,why_it_matters] of rows) test(id+' '+expected, async()=>{
