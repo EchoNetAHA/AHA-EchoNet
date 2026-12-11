@@ -63,6 +63,9 @@
     if (codes.has("paired_delivery_gate_observation_not_supported")) {
       return "Sjekk om porten faktisk var åpen eller stengt i samme uke og før samme klokkeslett som leveransene. Finn ett relevant utdrag fra hver kilde.";
     }
+    if (codes.has("paired_explicit_subgroup_not_population")) {
+      return "Resultatet gjelder bare gruppen kilden beskriver. Avgrens påstanden til den gruppen, eller finn belegg for hele gruppen.";
+    }
     if (codes.has("paired_field_note_not_independent")) {
       return "Artikkelen gjengir bare det samme feltnotatet. Finn en kilde med en egen observasjon før du omtaler det som en uavhengig bekreftelse.";
     }

@@ -354,3 +354,38 @@ test("the pilot asks for an independent observation when the article only repeat
   await expect(card).toBeHidden();
   expect(posted).toEqual([original,dependent]);
 });
+
+test("a subgroup result does not turn into a result for everyone", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Skoleprosjektet omfatter elever med og uten spesialundervisning.";
+  const restricted="I prosjektet falt fraværet bare blant elever uten spesialundervisning.";
+  const broad="Fraværet falt for alle elever i prosjektet.";
+  const scoped="Fraværet falt blant elever uten spesialundervisning i prosjektet.";
+  let insight=scoped;
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Kildegrunnlaget kan sammenlignes.",
+      why_it_matters:"Undersøk den andre gruppen separat.",uncertainty:"",
+      evidence:[note,restricted].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const submit=async ()=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));},restricted);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await submit();
+  await expect(card).toContainText(scoped);
+  insight=broad;
+  await submit();
+  await expect(page.getByRole("status")).toContainText(/gjelder bare.*gruppe/iu);
+  await expect(card).toBeHidden();
+});

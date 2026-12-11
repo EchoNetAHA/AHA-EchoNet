@@ -674,6 +674,48 @@ function falselyIndependentFieldNote(candidate, sourcePair) {
     !line.endsWith("?") && !qualification.test(line) && independenceClaim.test(line));
 }
 
+// An explicit result limited to a subgroup cannot establish the same
+// result for everyone. Match the outcome, direction, group and context
+// rather than using generic token overlap or treating "bare" alone as evidence.
+const groupScopeText = String.raw`[\p{L}][\p{L}\p{N} -]{0,79}?`;
+const groupScopeName = String.raw`[\p{L}][\p{L}-]{1,35}`;
+const groupTrend = "falt|steg|økte|sank";
+const subgroupLimit = String.raw`bare\s+(?:blant|for)\s+(?<group>${groupScopeName})\s+(?:med|uten|i)\s+(?<subset>${groupScopeText})`;
+const explicitSubgroupReadings = [
+  new RegExp(String.raw`^i (?<scope>${groupScopeText}) (?<trend>${groupTrend}) (?<metric>${groupScopeText}) ${subgroupLimit}$`, "iu"),
+  new RegExp(String.raw`^(?<metric>${groupScopeText}) (?<trend>${groupTrend}) ${subgroupLimit} i (?<scope>${groupScopeText})$`, "iu")
+];
+const wholeGroupReading = new RegExp(String.raw`^(?<metric>${groupScopeText}) (?<trend>${groupTrend}) (?:blant|for) (?:alle|samtlige) (?<group>${groupScopeName}) i (?<scope>${groupScopeText})$`, "iu");
+const groupScopeCorrection = /^(?:retting|rettelse|korrigering|oppdatert)\s*:\s*/iu;
+function resultGroupKey({metric, trend, group, scope}) {
+  const direction = /^(?:falt|sank)$/u.test(trend) ? "down" : "up";
+  return JSON.stringify([metric, direction, group.replace(/(?:ene|ane)$/u,"er"), scope.replace(/^hele /u,"")]);
+}
+function expandsExplicitSubgroup(candidate, sourcePair) {
+  const limited = new Set();
+  for (const source of Object.values(sourcePair)) {
+    const limitsInSource = new Set();
+    for (const raw of scopedSentences(source)) {
+      const line = comparablePremise(raw);
+      if (qualification.test(line) || line.endsWith("?")) continue;
+      const restriction = explicitSubgroupReadings.map(pattern=>pattern.exec(line)?.groups).find(Boolean);
+      if (restriction) limitsInSource.add(resultGroupKey(restriction));
+      if (groupScopeCorrection.test(line)) {
+        const revision = wholeGroupReading.exec(line.replace(groupScopeCorrection,""))?.groups;
+        if (revision) limitsInSource.delete(resultGroupKey(revision));
+      }
+    }
+    for (const key of limitsInSource) limited.add(key);
+  }
+  if (!limited.size) return false;
+  return visibleAssertionClauses(candidate).some(raw=>{
+    const line = comparablePremise(raw);
+    if (qualification.test(line) || line.endsWith("?")) return false;
+    const broad = wholeGroupReading.exec(line)?.groups;
+    return broad && limited.has(resultGroupKey(broad));
+  });
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -755,6 +797,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     if (falselyIndependentFieldNote(candidate, sourcePair)) {
       errors.push(`candidate:${index}:paired_field_note_not_independent`);
+    }
+    if (expandsExplicitSubgroup(candidate, sourcePair)) {
+      errors.push(`candidate:${index}:paired_explicit_subgroup_not_population`);
     }
     if (explicitScheduleOverlapUncited(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:paired_schedule_overlap_not_cited`);
