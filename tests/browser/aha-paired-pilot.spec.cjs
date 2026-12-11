@@ -749,3 +749,43 @@ test("a volunteer percentage stays with the people who actually answered",async(
   await click();
   await expect(card).toContainText(supported);
 });
+
+test("a delivery finding follows the dated door state without inventing an opening",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="I uke 23 ble fem av sju pakker levert før klokken ni ved Bekk skole.";
+  const closed="I uke 23 var sidedøren til Bekk skole låst fram til klokken ni.";
+  const unlocked="I uke 23 var sidedøren til Bekk skole ulåst fra klokken sju.";
+  let article=closed;
+  let insight="Fem av sju pakker kom før ni i uke 23 selv om sidedøren på Bekk skole var låst fram til klokken ni.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Bruk klokkeslettet fra begge kildene.",why_it_matters:"Finn ut hvilken dør budene faktisk brukte.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const articleField=page.getByLabel("Artikkel",{exact:true});
+  const submit=async(value)=>{
+    article=value;
+    await articleField.evaluate((field,value)=>{
+      field.value=value;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    },value);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  await submit(closed);
+  await expect(card).toContainText(insight);
+  await submit(unlocked);
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Sjekk om porten faktisk var åpen eller stengt");
+  insight="Fem av sju pakker kom før ni i uke 23 selv om sidedøren på Bekk skole først ble åpnet klokken ni.";
+  await submit(closed);
+  await expect(page.getByRole("status")).toContainText("Sjekk om porten faktisk var åpen eller stengt");
+  await expect(card).toBeHidden();
+});

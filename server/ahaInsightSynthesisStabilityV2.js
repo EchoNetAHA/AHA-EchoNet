@@ -2,7 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
-import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pairedDeliveryObservationReview } from "./ahaPairedTimingV2.js";
+import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pairedDeliveryObservationReview, datedEntranceObservation } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
 import { dailyCountEvidence } from "./ahaPairedDailyCountV2.js";
@@ -753,10 +753,11 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
     const deadline = pairedDeadlineReview(candidate,sourcePair,exactQuotes);
     const delivery = pairedDeliveryObservationReview(candidate,sourcePair,exactQuotes);
+    const datedEntrance = datedEntranceObservation(candidate,sourcePair,exactQuotes);
     const room = ordinaryRoomEvidence(candidate,sourcePair,exactQuotes);
     const vehicle = driverSeatEvidence(candidate,sourcePair,exactQuotes);
     const daily = dailyCountEvidence(candidate,sourcePair,exactQuotes);
-    if (deadline.anchors.size === 2 || room.anchors.size >= 2 || vehicle.anchors.size === 2 || daily.anchors.size === 2) provenStructuredAnchors.add(index);
+    if (deadline.anchors.size === 2 || room.anchors.size >= 2 || vehicle.anchors.size === 2 || daily.anchors.size === 2 || datedEntrance.anchors.size === 2) provenStructuredAnchors.add(index);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -765,7 +766,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || room.anchors.has(item.quote) || vehicle.anchors.has(item.quote) || daily.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || room.anchors.has(item.quote) || vehicle.anchors.has(item.quote) || daily.anchors.has(item.quote) || datedEntrance.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -809,6 +810,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of width.errors) composedErrors.add(code);
     for (const code of deadline.errors) composedErrors.add(code);
     for (const code of delivery.errors) composedErrors.add(code);
+    for (const code of datedEntrance.errors) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
     for (const code of volunteerSampleErrors(visibleAssertionClauses(candidate), exactQuotes, evidenceAnchorTokens)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);

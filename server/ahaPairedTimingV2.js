@@ -478,3 +478,62 @@ export function pairedDeliveryObservationReview(candidate,sourcePair,exactQuotes
   }
   return review;
 }
+
+// A measured locked interval isn't an observed opening time. Bind weekly
+// parcel observations to the same building, named door and cutoff.
+const calendarWeek=String.raw`uke (?<week>[1-9]|[1-4]\d|5[0-3])`;
+const entrance=String.raw`(?<door>sidedøren|bakdøren|hoveddøren|inngangsdøren)`;
+const entranceSite=String.raw`(?<site>[\p{L}][\p{L} -]{2,79}?)`;
+const parcelFrequency=String.raw`(?<count>${frequencyNumber}) av (?<total>${frequencyNumber}) pakker`;
+const deliveryCutoff=String.raw`før (?<cutoff>${beforeHour})`;
+const parcelsAtSite=new RegExp(String.raw`^I ${calendarWeek} ble ${parcelFrequency} levert ${deliveryCutoff} ved ${entranceSite}$`,"iu");
+const entranceInterval=new RegExp(String.raw`^I ${calendarWeek} var ${entrance} til ${entranceSite} (?<state>låst|stengt|ulåst|åpen) (?<extent>fram til|frem til|fra) (?<time>${beforeHour})$`,"iu");
+const entranceOpened=new RegExp(String.raw`^I ${calendarWeek} ble ${entrance} til ${entranceSite} (?:først )?åpnet (?<time>${beforeHour})$`,"iu");
+const claimedEntranceBeat=new RegExp(String.raw`^${parcelFrequency} kom ${deliveryCutoff} i ${calendarWeek} selv om ${entrance} på ${entranceSite} (?:(?:først )?ble åpnet (?<opening>${beforeHour})|var (?<state>låst|stengt|ulåst|åpen) (?<extent>fram til|frem til|fra) (?<time>${beforeHour}))$`,"iu");
+function entranceState(state) {
+  return /^(?:låst|stengt)$/iu.test(state) ? "closed" : "open";
+}
+const entranceExtent=extent=>normalizeVenue(extent)==="fra" ? "from" : "until";
+export function datedEntranceObservation(candidate,sourcePair,exactQuotes) {
+  const errors=new Set(), anchors=new Set();
+  const all=Object.fromEntries(sources.map(side=>[side,lines(sourcePair[side])]));
+  const bind=(side,regex)=>all[side].flatMap(line=>{
+    const row=regex.exec(line)?.groups;
+    if (!row) return [];
+    return [{...row,quote:(exactQuotes[side]??[]).find(raw=>lines(raw).includes(line))}];
+  });
+  const pairs=roleOrders.flatMap(([parcelSide,doorSide])=>bind(parcelSide,parcelsAtSite).map(report=>({
+    report,intervals:bind(doorSide,entranceInterval),openings:bind(doorSide,entranceOpened)
+  })));
+  if (!pairs.length) return {errors,anchors};
+  for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
+    for (const sentence of lines(candidate[field])) {
+      const claim=claimedEntranceBeat.exec(sentence)?.groups;
+      if (!claim) continue;
+      const clock=observedHour(claim.cutoff);
+      const count=observedCount(claim.count), total=observedCount(claim.total);
+      const solutions=[];
+      for (const {report,intervals,openings} of pairs) {
+        const site=normalizeVenue(report.site);
+        const assertedSite=normalizeVenue(claim.site);
+        const sameSite=assertedSite===site ||
+          (assertedSite==="skolen" && site.endsWith(" skole") && new Set(pairs.map(p=>normalizeVenue(p.report.site))).size===1);
+        if (!report.quote || !sameSite || report.week!==claim.week ||
+            clock!==observedHour(report.cutoff) || count!==observedCount(report.count) ||
+            total!==observedCount(report.total) || !count || count>total) continue;
+        const applicable=(rows)=>rows.filter(f=>normalizeVenue(f.site)===site &&
+          f.week===claim.week && normalizeVenue(f.door)===normalizeVenue(claim.door));
+        const alternatives=applicable(claim.opening ? openings : intervals);
+        const requested=observedHour(claim.opening??claim.time);
+        const agree=f=>observedHour(f.time)===requested && (claim.opening ||
+          (entranceState(f.state)===entranceState(claim.state)&&entranceExtent(f.extent)===entranceExtent(claim.extent)));
+        if (requested!==clock || !alternatives.length || !alternatives.every(agree)) continue;
+        const supported=alternatives.find(f=>f.quote);
+        if (supported) solutions.push([report.quote,supported.quote]);
+      }
+      if (!solutions.length) errors.add("paired_delivery_gate_observation_not_supported");
+      else if (field==="insight") for (const quote of solutions[0]) anchors.add(quote);
+    }
+  }
+  return {errors,anchors};
+}
