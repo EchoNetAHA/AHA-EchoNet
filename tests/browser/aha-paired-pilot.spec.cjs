@@ -389,3 +389,40 @@ test("a subgroup result does not turn into a result for everyone", async ({ page
   await expect(page.getByRole("status")).toContainText(/gjelder bare.*gruppe/iu);
   await expect(card).toBeHidden();
 });
+
+test("the pilot separates scheduled work from completed work", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Havn verksted i Åsbyen registrerte fire ferdige servicejobber i april.";
+  const plan="Ved Havn verksted i Åsbyen skal ni servicejobber fullføres i mai.";
+  const log=plan+" Driftsloggen viser at Havn verksted i Åsbyen fullførte ni servicejobber i mai.";
+  const insight="Havn verksted i Åsbyen fullførte ni servicejobber i mai, som er fem flere enn i april.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Kildegrunnlaget kan sammenlignes.",
+      why_it_matters:"Sjekk om nivået holder seg.",uncertainty:"",
+      evidence:[note,currentArticle].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  let currentArticle;
+  await page.route(provider,async route=>{
+    const body=route.request().postDataJSON();
+    currentArticle=body.source_pair.article;
+    let status=200;
+    await handler({body},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const submit=async article=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));},article);
+    await expect(box).toHaveValue(article);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await submit(log);
+  await expect(card).toContainText(insight);
+  await submit(plan);
+  await expect(page.getByRole("status")).toContainText("planlagt, ikke at det ble gjennomført");
+  await expect(card).toBeHidden();
+});

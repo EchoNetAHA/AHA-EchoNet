@@ -9,6 +9,7 @@ import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
+import { hasPlannedWorkAssertedComplete } from "./ahaPairedCompletionStatusV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
 const MAX_VALIDATION_ATTEMPTS = 4;
@@ -798,6 +799,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     if (falselyIndependentFieldNote(candidate, sourcePair)) {
       errors.push(`candidate:${index}:paired_field_note_not_independent`);
     }
+    if (hasPlannedWorkAssertedComplete(visibleAssertionClauses(candidate), sourcePair, exactQuotes)) {
+      errors.push(`candidate:${index}:paired_planned_work_not_completed`);
+    }
     if (expandsExplicitSubgroup(candidate, sourcePair)) {
       errors.push(`candidate:${index}:paired_explicit_subgroup_not_population`);
     }
@@ -994,6 +998,9 @@ function retryInstruction(validationErrors = []) {
   }
   if (hasValidationCode(errors, "paired_followup_scope_not_proven")) {
     instructions.push("FOLLOW-UP SCOPE: When asking to compare morning and later readings as a next step, verify that both premises concern the same room and site and cite both day-parts. Otherwise ask what room or time the source covers.");
+  }
+  if (hasValidationCode(errors, "paired_planned_work_not_completed")) {
+    instructions.push("COMPLETION STATUS: A plan does not document completion. Cite a record of the same completed work, keep the statement explicitly planned, or ask for confirmation. This applies to the headline and explanation.");
   }
   if (hasValidationCode(errors, "paired_sample_ratio_cannot_scale_population")) {
     instructions.push("SAMPLE CHECK: The respondent-group rate cannot be multiplied by the population count in a separate quote. Name the actual respondent group; do not estimate a population total.");

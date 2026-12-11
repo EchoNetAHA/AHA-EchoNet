@@ -63,6 +63,9 @@
     if (codes.has("paired_delivery_gate_observation_not_supported")) {
       return "Sjekk om porten faktisk var åpen eller stengt i samme uke og før samme klokkeslett som leveransene. Finn ett relevant utdrag fra hver kilde.";
     }
+    if (codes.has("paired_planned_work_not_completed")) {
+      return "Kilden sier at arbeidet var planlagt, ikke at det ble gjennomført. Finn en logg eller rapport som bekrefter gjennomføringen.";
+    }
     if (codes.has("paired_explicit_subgroup_not_population")) {
       return "Resultatet gjelder bare gruppen kilden beskriver. Avgrens påstanden til den gruppen, eller finn belegg for hele gruppen.";
     }
