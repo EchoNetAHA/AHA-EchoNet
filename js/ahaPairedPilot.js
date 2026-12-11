@@ -93,6 +93,9 @@
     if (codes.has("paired_respondent_rate_not_population")) {
       return "Prosenten gjelder bare dem som svarte. Avgrens påstanden til svargruppen, eller finn en kilde som dekker hele gruppen.";
     }
+    if (codes.has("paired_group_did_not_perform_test")) {
+      return "Bare én gruppe gjennomførte selve testen. Finn en egen måling før du sammenligner gruppene.";
+    }
     if (codes.has("paired_explicit_subgroup_not_population")) {
       return "Resultatet gjelder bare gruppen kilden beskriver. Avgrens påstanden til den gruppen, eller finn belegg for hele gruppen.";
     }

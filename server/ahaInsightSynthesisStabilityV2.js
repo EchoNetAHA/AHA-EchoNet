@@ -733,6 +733,43 @@ function expandsExplicitSubgroup(candidate, sourcePair) {
   });
 }
 
+// A group that only assessed the instructions did not perform the test.
+const trialTasks = {løst:"løse",godkjent:"godkjenne",sortert:"sortere",kontrollert:"kontrollere",montert:"montere"};
+const trialObject=String.raw`(?<object>[\p{L}][\p{L}-]{2,45})`;
+const trialRole=String.raw`(?<group>[\p{L}][\p{L} -]{2,65}?)`;
+const trialCount=String.raw`(?:[1-9]\d{0,4}|en|én|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv)`;
+const trialDone=Object.keys(trialTasks).join("|");
+const trialInfinitive=Object.values(trialTasks).join("|");
+const measuredTrial=new RegExp(String.raw`^${trialCount} av ${trialCount} ${trialObject} ble (?<operation>${trialDone}) i en prøve med ${trialRole}$`,"u");
+const didNotTrial=new RegExp(String.raw`^(?:${trialCount} )?${trialRole} vurderte [\p{L} -]{2,70},? men prøvde ikke (?:å (?<operation>${trialInfinitive}) )?${trialObject}$`,"u");
+const claimsOtherTrial=new RegExp(String.raw`^(?:omtrent )?(?:\d{1,3}(?:[,.]\d{1,2})?\s*(?:prosent|%) av|${trialCount} av ${trialCount}) ${trialObject} ble (?<operation>${trialDone}) også av ${trialRole}$`,"u");
+const participantKey=value=>value.replace(/(?:ene|erne|ane)$/u,"er");
+const taskObjectKey=value=>value.replace(/(?:ene|er)$/u,"e");
+function claimsUntestedGroupResult(candidate,sourcePair) {
+  const pairOrders=[["note","article"],["article","note"]];
+  const unsupported=pairOrders.flatMap(([actual,other])=>{
+    const measurements=scopedSentences(sourcePair[actual]).flatMap(line=>{
+      const trial=measuredTrial.exec(comparablePremise(line))?.groups;
+      return trial ? [trial] : [];
+    });
+    const groups=scopedSentences(sourcePair[other]).flatMap(line=>{
+      const trial=didNotTrial.exec(comparablePremise(line))?.groups;
+      return trial ? [trial] : [];
+    });
+    return groups.flatMap(group=>measurements.filter(m=>
+      participantKey(m.group)!==participantKey(group.group) &&
+      taskObjectKey(m.object)===taskObjectKey(group.object) &&
+      (!group.operation || trialTasks[m.operation]===group.operation)
+    ).map(m=>({group:participantKey(group.group),object:taskObjectKey(m.object),operation:m.operation})));
+  });
+  return unsupported.length>0 && visibleAssertionClauses(candidate).some(line=>{
+    if (line.endsWith("?")||qualification.test(line)) return false;
+    const claim=claimsOtherTrial.exec(comparablePremise(line))?.groups;
+    return claim && unsupported.some(row=>row.group===participantKey(claim.group) &&
+      row.object===taskObjectKey(claim.object) && row.operation===claim.operation);
+  });
+}
+
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
@@ -837,6 +874,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     if (hasPlannedWorkAssertedComplete(visibleAssertionClauses(candidate), sourcePair, exactQuotes)) {
       errors.push(`candidate:${index}:paired_planned_work_not_completed`);
+    }
+    if (claimsUntestedGroupResult(candidate, sourcePair)) {
+      errors.push(`candidate:${index}:paired_group_did_not_perform_test`);
     }
     if (expandsExplicitSubgroup(candidate, sourcePair)) {
       errors.push(`candidate:${index}:paired_explicit_subgroup_not_population`);
