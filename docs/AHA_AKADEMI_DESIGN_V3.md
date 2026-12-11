@@ -1,0 +1,4 @@
+# Akademi design V3
+Felles mørke AHA-tokens og avgrenset CSS på seks akademiflater. Undervisningsplattformens originale dokumenter, JS, CSS og importmanifest beholdes. Den tilpassede AHA-inngangen beholder relative filstier og eksisterende lokal progresjon. Atlasets kildestil beholdes, med mørke token-overstyringer. Analyseverkstedet får egen seksjon på akademiforsiden; direkte lenke til Klisjéfangeriet åpner riktig fane. Ingen nye backend-, synkroniserings- eller lagringsfunksjoner. Kontroll på Chromium og iPad WebKit samt 390/834 px er lagt til; fysisk iPad og produksjon må fortsatt verifiseres.
+
+V3.1: Første fullkjøring ga 527 beståtte, 1 WebKit-feil og 8 hoppet over. Avgrenset breddekontroll, tekstbryting og intrinsiske grid-/kontrollbredder på akademisidene; ingen global overflow-skjuling. Testen beholder samme breddekrav og skriver nå ut side, viewport og elementer som stikker ut. Ny CI kreves.
