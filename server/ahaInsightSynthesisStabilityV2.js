@@ -10,7 +10,7 @@ import { datedCapacityMargin, driverSeatEvidence, ordinaryRoomEvidence, validate
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
-import { overstatesRespondentPercentage, respondentRateEvidence } from "./ahaPairedRespondentRateV2.js";
+import { overstatesRespondentPercentage, respondentRateEvidence, volunteerSampleErrors } from "./ahaPairedRespondentRateV2.js";
 import { hasPlannedWorkAssertedComplete } from "./ahaPairedCompletionStatusV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
@@ -810,6 +810,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of deadline.errors) composedErrors.add(code);
     for (const code of delivery.errors) composedErrors.add(code);
     for (const code of pairedVisitGroupErrors(candidate, exactQuotes, sourcePair)) composedErrors.add(code);
+    for (const code of volunteerSampleErrors(visibleAssertionClauses(candidate), exactQuotes, evidenceAnchorTokens)) composedErrors.add(code);
     for (const code of composedErrors) errors.push(`candidate:${index}:${code}`);
     if (citedWaitDirectionConflicts(candidate, quotesBySource)) {
       errors.push(`candidate:${index}:paired_wait_direction_conflicts`);

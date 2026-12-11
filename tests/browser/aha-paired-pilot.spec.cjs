@@ -720,3 +720,32 @@ test("a past head count is not the capacity for a later room booking",async({pag
   await expect(card).toContainText(insight);
   await expect(card).toContainText(current);
 });
+
+test("a volunteer percentage stays with the people who actually answered",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Ved Østbadet ble 15 svar registrert fredag.";
+  const article="På Østbadet svarte ni av 15 frivillige at dusjene føltes kalde.";
+  const supported="60 prosent av de frivillige som svarte ved Østbadet syntes dusjene var kalde.";
+  let insight="60 prosent av alle badegjestene på Østbadet syntes dusjene var kalde.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Utvalget består av frivillige som svarte.",why_it_matters:"Sjekk dusjtemperaturen før tiltak.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(article);
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Prosenten gjelder bare dem som svarte");
+  insight=supported;
+  await click();
+  await expect(card).toContainText(supported);
+});

@@ -84,6 +84,9 @@
     if (codes.has("paired_respondent_rate_wrong")) {
       return "Prosenten stemmer ikke med svarene. Del antallet som ga dette svaret på antallet som svarte.";
     }
+    if (codes.has("paired_volunteer_scope_not_supported")) {
+      return "Sjekk at prosenttallet gjelder samme sted og det samme spørsmålet som de frivillige svarte på.";
+    }
     if (codes.has("paired_respondent_rate_not_population")) {
       return "Prosenten gjelder bare dem som svarte. Avgrens påstanden til svargruppen, eller finn en kilde som dekker hele gruppen.";
     }

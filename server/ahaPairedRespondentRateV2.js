@@ -126,3 +126,52 @@ export function respondentRateEvidence(insight, citations, anchorTokens) {
   for (const {f,s} of matches) { anchors.add(f.quote); anchors.add(s.quote); }
   return {anchors,wrongRate:false};
 }
+
+// A counted volunteer subgroup is not the population, even when the text
+// supplies the correct arithmetic for the subgroup. Bind it to the site
+// and a separate response tally before interpreting the denominator.
+const volunteerSite = String.raw`(?<site>[\p{L}][\p{L} .-]{2,65}?)`;
+const volunteerWords = new Map("null én to tre fire fem seks sju åtte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split(" ").map((word,i)=>[word,i]));
+volunteerWords.set("en",1);
+volunteerWords.set("syv",7);
+const volunteerNumeral = String.raw`\d{1,5}|\p{L}{2,18}`;
+const volunteerCount = word=>/^\d{1,5}$/u.test(word) ? Number(word) : volunteerWords.get(word);
+const volunteerFrame = new RegExp(String.raw`^(?:på|ved|i) ${volunteerSite} ble (?<size>\d{1,5}) svar registrert(?: [\p{L}-]+)?$`,"u");
+const volunteerSample = new RegExp(String.raw`^(?:på|ved|i) ${volunteerSite} (?:svarte|oppga) (?<hits>${volunteerNumeral}) av (?<size>${volunteerNumeral}) frivillige at (?<topic>[^.!?]+)$`,"u");
+const volunteerRate = String.raw`(?:omtrent |cirka )?(?<rate>\d{1,3}(?:[,.]\d{1,2})?)\s*(?:prosent|%) av`;
+const volunteerOpinion = String.raw`(?:syntes|mente|rapporterte|oppga|sa) (?<topic>[^.!?]+)`;
+const scopedVolunteerRate = new RegExp(String.raw`^${volunteerRate} (?:de frivillige som svarte|frivillige som svarte) (?:på|ved|i) ${volunteerSite} ${volunteerOpinion}$`,"u");
+const expandedVolunteerRate = new RegExp(String.raw`^${volunteerRate} (?:alle|samtlige) ${group} (?:på|ved|i) ${volunteerSite} ${volunteerOpinion}$`,"u");
+const volunteerPopulationCount = new RegExp(String.raw`^(?:fulltellingen|registeret) (?:på|ved|i) ${volunteerSite} (?:viser|bekrefter) at (?<hits>\d{1,5}) av (?:alle|samtlige) (?<size>\d{1,5}) ${group} ${volunteerOpinion}$`,"u");
+
+export function volunteerSampleErrors(assertions,citations,anchorTokens) {
+  const observed=side=>(citations[side]??[]).flatMap(excerpt).filter(line=>!caveat.test(line)&&!line.endsWith("?"));
+  const pairs=[["note","article"],["article","note"]].flatMap(([frameSide,sampleSide])=>{
+    const frames=observed(frameSide).map(line=>volunteerFrame.exec(line)?.groups).filter(Boolean);
+    return observed(sampleSide).map(line=>volunteerSample.exec(line)?.groups).filter(Boolean).flatMap(sample=>{
+      const hits=volunteerCount(sample.hits), size=volunteerCount(sample.size);
+      return Number.isInteger(hits) && Number.isInteger(size) && size>=1 && hits<=size &&
+        frames.some(frame=>frame.site===sample.site&&Number(frame.size)===size) ? [{...sample,hits,size}] : [];
+    });
+  });
+  const errors=new Set();
+  if (new Set(pairs.map(({site,hits,size,topic})=>JSON.stringify([site,hits,size,topic]))).size!==1) return errors;
+  const [sample]=pairs;
+  const related=topicRelation(anchorTokens);
+  const totals=["note","article"].flatMap(observed).map(line=>volunteerPopulationCount.exec(line)?.groups).filter(Boolean);
+  for (const line of assertions.map(clean)) {
+    if (caveat.test(line) || line.endsWith("?")) continue;
+    const scoped=scopedVolunteerRate.exec(line)?.groups;
+    if (scoped) {
+      if (scoped.site!==sample.site || !related(scoped.topic,sample.topic)) errors.add("paired_volunteer_scope_not_supported");
+      else if (!sameRoundedRate(scoped.rate,sample.hits,sample.size)) errors.add("paired_respondent_rate_wrong");
+    }
+    const broad=expandedVolunteerRate.exec(line)?.groups;
+    if (broad && broad.site===sample.site && related(broad.topic,sample.topic) &&
+        !totals.some(row=>row.site===broad.site && nounKey(row.group)===nounKey(broad.group) &&
+          row.topic===broad.topic && sameRoundedRate(broad.rate,Number(row.hits),Number(row.size)))) {
+      errors.add("paired_respondent_rate_not_population");
+    }
+  }
+  return errors;
+}
