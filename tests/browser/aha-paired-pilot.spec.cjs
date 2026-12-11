@@ -462,3 +462,38 @@ test("the pilot keeps a survey percentage scoped to respondents", async ({ page 
   await expect(page.getByRole("status")).toContainText("Prosenten gjelder bare dem som svarte.");
   await expect(card).toBeHidden();
 });
+
+test("the pilot uses coincident counts and topic to keep a valid respondent result", async ({ page }) => {
+  const { createSemanticModelHandler } = await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="12 av 48 borettslagsmedlemmer deltok i en spørreundersøkelse om sykkelparkering.";
+  const article="Av de 12 som svarte, ønsket 9 et sykkelstativ under tak.";
+  const correct="75 prosent av respondentene ønsker et sykkelstativ under tak.";
+  let insight=correct;
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    const candidate={...result,insight,abstraction:"Kildegrunnlaget kan sammenlignes.",
+      why_it_matters:"Avgrens resultatet til dem som svarte.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))};
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[candidate]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},async json(json){
+      await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});
+    }});
+  });
+  const submit=async ()=>{
+    await page.goto(path+"?modell=1");
+    await page.getByLabel("Notat",{exact:true}).fill(note);
+    const box=page.getByLabel("Artikkel",{exact:true});
+    await box.evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));},article);
+    await expect(box).toHaveValue(article);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await submit();
+  await expect(card).toContainText(correct);
+  insight=correct.replace("75","85");
+  await submit();
+  await expect(page.getByRole("status")).toContainText("Prosenten stemmer ikke med svarene.");
+  await expect(card).toBeHidden();
+});

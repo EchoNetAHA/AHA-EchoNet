@@ -9,7 +9,7 @@ import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
-import { overstatesRespondentPercentage } from "./ahaPairedRespondentRateV2.js";
+import { overstatesRespondentPercentage, respondentRateEvidence } from "./ahaPairedRespondentRateV2.js";
 import { hasPlannedWorkAssertedComplete } from "./ahaPairedCompletionStatusV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
@@ -733,6 +733,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       const owners = ["note","article"].filter(side=>sourcePair[side].includes(item.quote));
       if (owners.length===1 && item.role==="supports") exactQuotes[owners[0]].push(item.quote);
     }
+    const respondentRate = respondentRateEvidence(candidate.insight, exactQuotes, evidenceAnchorTokens);
     const daypart = pairedDaypartReview(candidate,exactQuotes,sourcePair);
     const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
     const deadline = pairedDeadlineReview(candidate,sourcePair,exactQuotes);
@@ -746,7 +747,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -793,6 +794,10 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const code of explicitCausalPremiseErrors(candidate, quotesBySource, sourcePair)) {
       errors.push(`candidate:${index}:${code}`);
+    }
+    if (respondentRate.wrongRate || visibleAssertionClauses(candidate).some(line=>
+      line!==candidate.insight && respondentRateEvidence(line, exactQuotes, evidenceAnchorTokens).wrongRate)) {
+      errors.push(`candidate:${index}:paired_respondent_rate_wrong`);
     }
     if (overstatesRespondentPercentage(visibleAssertionClauses(candidate), exactQuotes, evidenceAnchorTokens)) {
       errors.push(`candidate:${index}:paired_respondent_rate_not_population`);

@@ -57,9 +57,16 @@ const claimPreference = /^(?:ønsker|ønsket|vil|ville|støtter|støttet|foretre
 const withoutRound = text=>text.replace(/\s+i (?:første|andre|tredje|fjerde) runde$/u,"");
 const nounKey = value=>value.replace(/(?:ene|ane)$/u,"er");
 function sameRound(a,b){return !a || !b || a===b;}
+// Norwegian compounds may connect a survey heading and its specific answer.
+const genericTopic = /^(?:undersøk|spørsmål|respondent|deltak|ønsk|svar)/u;
+function topicRelation(anchorTokens) {
+  const specific = value=>anchorTokens(value).filter(token=>!genericTopic.test(token));
+  return (a,b)=>specific(a).some(x=>specific(b).some(y=>
+    x===y || (Math.min(x.length,y.length)>=8 && x.slice(0,6)===y.slice(0,6)) ||
+    (Math.min(x.length,y.length)>=7 && x.slice(0,7)===y.slice(0,7))));
+}
 export function overstatesRespondentPercentage(assertions, citations, anchorTokens) {
-  const related = (a,b)=>anchorTokens(a).some(x=>anchorTokens(b).some(y=>
-    x===y || (Math.min(x.length,y.length)>=7 && x.slice(0,7)===y.slice(0,7))));
+  const related=topicRelation(anchorTokens);
   const fullCounts=Object.values(citations).flat().flatMap(excerpt).flatMap(fullPopulationReading);
   return assertions.map(clean).some(statement=>{
     if (caveat.test(statement) || statement.endsWith("?")) return false;
@@ -86,4 +93,36 @@ export function overstatesRespondentPercentage(assertions, citations, anchorToke
       });
     });
   });
+}
+
+const boundedRate = /^(?<rate>\d{1,3}(?:[,.]\d{1,2})?)\s*(?:prosent|%) av (?:respondentene|svargruppen|(?:de|dem)(?: spurte)? som svarte) (?<topic>.+)$/u;
+export function respondentRateEvidence(insight, citations, anchorTokens) {
+  const anchors=new Set();
+  const statement=clean(String(insight??""));
+  const claim=boundedRate.exec(statement)?.groups;
+  if (!claim || caveat.test(statement) || statement.endsWith("?")) return {anchors,wrongRate:false};
+  const related=topicRelation(anchorTokens);
+  const claimRound=round.exec(statement)?.[1];
+  const matches=[];
+  for (const [frameSide,sampleSide] of [["note","article"],["article","note"]]) {
+    const frames=(citations[frameSide]??[]).flatMap(quote=>excerpt(quote).flatMap(line=>frameReading(line).map(row=>({row,quote}))));
+    const samples=(citations[sampleSide]??[]).flatMap(quote=>excerpt(quote).flatMap(line=>sampleReading(line).map(row=>({row,quote}))));
+    for (const f of frames) for (const s of samples) {
+      if (f.row.count!==s.row.measured || Number(f.row.count)>Number(f.row.total) ||
+          Number(s.row.support)>Number(s.row.measured) ||
+          !sameRound(f.row.round,s.row.round) || !sameRound(claimRound,f.row.round) ||
+          !sameRound(claimRound,s.row.round) || !related(f.row.topic,claim.topic) ||
+          !related(s.row.topic,claim.topic)) continue;
+      matches.push({f,s});
+    }
+  }
+  // A matching number is not enough when there are competing source records.
+  const keys=new Set(matches.map(({f,s})=>JSON.stringify([f.row.count,f.row.total,f.row.group,
+    s.row.support,f.row.round??s.row.round??null])));
+  if (keys.size!==1) return {anchors,wrongRate:false};
+  if (matches.some(({s})=>!sameRoundedRate(claim.rate,Number(s.row.support),Number(s.row.measured)))) {
+    return {anchors,wrongRate:true};
+  }
+  for (const {f,s} of matches) { anchors.add(f.quote); anchors.add(s.quote); }
+  return {anchors,wrongRate:false};
 }
