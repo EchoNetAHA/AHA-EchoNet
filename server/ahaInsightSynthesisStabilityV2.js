@@ -11,7 +11,7 @@ import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 import { overstatesRespondentPercentage, respondentRateEvidence, volunteerSampleErrors } from "./ahaPairedRespondentRateV2.js";
-import { hasPlannedWorkAssertedComplete } from "./ahaPairedCompletionStatusV2.js";
+import { hasPlannedWorkAssertedComplete, documentDeferralEvidence } from "./ahaPairedCompletionStatusV2.js";
 import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
 
 const MAX_VALIDATION_ATTEMPTS = 4;
@@ -794,8 +794,9 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const room = ordinaryRoomEvidence(candidate,sourcePair,exactQuotes);
     const vehicle = driverSeatEvidence(candidate,sourcePair,exactQuotes);
     const daily = dailyCountEvidence(candidate,sourcePair,exactQuotes);
+    const docDeferral = documentDeferralEvidence(candidate,sourcePair,exactQuotes);
     const concurrence = reportedCooccurrenceEvidence(candidate,sourcePair,exactQuotes);
-    if (deadline.anchors.size === 2 || room.anchors.size >= 2 || vehicle.anchors.size === 2 || daily.anchors.size === 2 || datedEntrance.anchors.size === 2 || concurrence.anchors.size === 2) provenStructuredAnchors.add(index);
+    if (deadline.anchors.size === 2 || room.anchors.size >= 2 || vehicle.anchors.size === 2 || daily.anchors.size === 2 || datedEntrance.anchors.size === 2 || concurrence.anchors.size === 2 || docDeferral.anchors.size === 2) provenStructuredAnchors.add(index);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -804,7 +805,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || room.anchors.has(item.quote) || vehicle.anchors.has(item.quote) || daily.anchors.has(item.quote) || datedEntrance.anchors.has(item.quote) || concurrence.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || room.anchors.has(item.quote) || vehicle.anchors.has(item.quote) || daily.anchors.has(item.quote) || datedEntrance.anchors.has(item.quote) || concurrence.anchors.has(item.quote) || docDeferral.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -846,6 +847,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of vehicle.errors) composedErrors.add(code);
     for (const code of daily.errors) composedErrors.add(code);
     for (const code of concurrence.errors) composedErrors.add(code);
+    for (const code of docDeferral.errors) composedErrors.add(code);
     for (const code of width.errors) composedErrors.add(code);
     for (const code of deadline.errors) composedErrors.add(code);
     for (const code of delivery.errors) composedErrors.add(code);

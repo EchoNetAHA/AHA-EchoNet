@@ -72,6 +72,9 @@
     if (codes.has("paired_delivery_gate_observation_not_supported")) {
       return "Sjekk om porten faktisk var åpen eller stengt i samme uke og før samme klokkeslett som leveransene. Finn ett relevant utdrag fra hver kilde.";
     }
+    if (codes.has("paired_document_deferral_not_supported") || codes.has("paired_document_filing_not_confirmed")) {
+      return "Knytt utsettelsen til riktig dokument. En varslet frist er ikke en bekreftelse på at dokumentet kom.";
+    }
     if (codes.has("paired_planned_work_not_completed")) {
       return "Kilden sier at arbeidet var planlagt, ikke at det ble gjennomført. Finn en logg eller rapport som bekrefter gjennomføringen.";
     }

@@ -848,3 +848,33 @@ test("reading test instructions does not make the second group a tested group",a
   await click();
   await expect(card).toContainText(grounded);
 });
+
+test("document deferral keeps planned sending separate from actual receipt",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Notatet sier at møtet ble utsatt fordi budsjettvedlegget ikke var ferdig.";
+  const article="Møtereferatet oppgir at budsjettvedlegget skulle ettersendes i uke 17.";
+  const insight="Utsettelsen gjaldt et vedlegg som ifølge møtereferatet skulle komme i uke 17.";
+  let reason="Budsjettvedlegget ble mottatt i uke 17.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Skillet mellom plan og levering.",why_it_matters:reason,uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(article);
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("En varslet frist er ikke en bekreftelse");
+  reason="Sjekk om dokumentet faktisk ble mottatt.";
+  await click();
+  await expect(card).toContainText(insight);
+  await expect(card).toContainText(note);
+});
