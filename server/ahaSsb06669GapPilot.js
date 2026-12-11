@@ -15,6 +15,26 @@ const admittedNotes=new Set([
 ]);
 const review=reason=>({status:"needs_review",reason});
 
+// Rank only when both regions grew and the displayed rates distinguish them.
+function growthContrast(fromOslo, fromFinnmark, toOslo, toFinnmark) {
+  const oslo = {name:"Oslo", start:fromOslo, gain:toOslo-fromOslo};
+  const finnmark = {name:"Finnmark", start:fromFinnmark, gain:toFinnmark-fromFinnmark};
+  if (!oslo.start || !finnmark.start || oslo.gain <= 0 || finnmark.gain <= 0 ||
+      oslo.gain === finnmark.gain) return "";
+
+  const [larger, smaller] = oslo.gain > finnmark.gain ? [oslo, finnmark] : [finnmark, oslo];
+  const percent = new Intl.NumberFormat("nb-NO", {maximumFractionDigits:1});
+  const largerRate = larger.gain / larger.start;
+  const smallerRate = smaller.gain / smaller.start;
+  if (smallerRate <= largerRate) return "";
+  const high = percent.format(smallerRate * 100);
+  const low = percent.format(largerRate * 100);
+  if (high === low || low === "0") return "";
+
+  return `${larger.name} hadde størst økning i antall påstigninger per innbygger (${larger.gain} mot ${smaller.gain}). ` +
+    `${smaller.name} hadde størst prosentvis vekst (${high} % mot ${low} %), regnet fra et lavere utgangspunkt. `;
+}
+
 export function compareSsb06669Gap(snapshot,{fromYear,toYear}={}) {
   if (fromYear!==2024 || toYear!==2025) return review("year_not_available");
   if (typeof snapshot!=="string" || snapshot.length>200000) return review("invalid_snapshot");
@@ -58,5 +78,5 @@ export function compareSsb06669Gap(snapshot,{fromYear,toYear}={}) {
   const comparison={fromYear,toYear,fromGap,toGap,delta,unit:"påstigninger per innbygger",coverage:"fylkeskommunale bussruter",direction:"Oslo minus Finnmark"};
   return {status:"derived",comparison,evidence,
     source:{url,tableId,seriesCode,updated:d.updated??null,snapshotDigest:sourceSnapshotDigest(snapshot),notes},
-    explanation:`Forskjellen i påstigninger per innbygger på fylkeskommunale bussruter (Oslo minus Finnmark) var ${fromGap} i ${fromYear} og ${toGap} i ${toYear}. Endring: ${delta>0?"+":""}${delta}. Påstigninger er ikke antall unike passasjerer.`};
+    explanation:`Forskjellen i påstigninger per innbygger på fylkeskommunale bussruter (Oslo minus Finnmark) var ${fromGap} i ${fromYear} og ${toGap} i ${toYear}. Endring: ${delta>0?"+":""}${delta}. ${growthContrast(fromOslo,fromFinnmark,toOslo,toFinnmark)}Påstigninger er ikke antall unike passasjerer.`};
 }

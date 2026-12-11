@@ -83,3 +83,29 @@ test("the authored question replay prevents regressions in source selection and 
   assert.equal(result.wrongAnswers,0);
   assert.equal(result.rows.length,24);
 });
+
+test("the gap answer distinguishes absolute and relative growth from the four cells",()=>{
+  const result=answer(q,bus);
+  assert.match(result.explanation,/Oslo hadde størst økning i antall.*8 mot 2/u);
+  assert.match(result.explanation,/Finnmark hadde størst prosentvis vekst.*10 % mot 5,1 %/u);
+  const reversed=answer(q,mutate(d=>{
+    [d.value[0],d.value[1],d.value[4],d.value[5]]=[20,22,157,165];
+  }));
+  assert.match(reversed.explanation,/Finnmark hadde størst økning i antall.*8 mot 2/u);
+  assert.match(reversed.explanation,/Oslo hadde størst prosentvis vekst.*10 % mot 5,1 %/u);
+});
+
+test("avoid a ranking contrast when bases, growth or distinct rankings are missing",()=>{
+  for (const [a,b,c,d] of [
+    [157,165,0,2], [157,165,20,20], [157,165,20,19], [157,165,20,21],
+    [157,165,20,28], [100,110,20,22],
+    [10000,11000,9890,10880]
+  ]) {
+    const result=answer(q,mutate(source=>{
+      [source.value[0],source.value[1],source.value[4],source.value[5]]=[a,b,c,d];
+    }));
+    assert.equal(result.status,"derived");
+    assert.equal(result.comparison.delta,(b-a)-(d-c));
+    assert.doesNotMatch(result.explanation,/størst|NaN|Infinity/u);
+  }
+});
