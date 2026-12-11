@@ -75,6 +75,9 @@
     if (codes.has("paired_planned_work_not_completed")) {
       return "Kilden sier at arbeidet var planlagt, ikke at det ble gjennomført. Finn en logg eller rapport som bekrefter gjennomføringen.";
     }
+    if (codes.has("paired_reported_cooccurrence_scope")) {
+      return "Finn belegg for at endringene gjaldt samme uke. At de skjedde samtidig, viser ikke hva som forårsaket den ene.";
+    }
     if (codes.has("paired_daily_count_scope_not_supported")) {
       return "Sjekk at tallene måler det samme, på samme sted og i samme uke.";
     }

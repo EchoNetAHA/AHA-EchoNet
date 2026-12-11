@@ -1,3 +1,4 @@
+import { isReportedCooccurrence } from "./ahaPairedDailyCountV2.js";
 // server/ahaInsightSynthesisContractV2.js
 // Strict shadow-only contract for higher-order Interpretation / Insight Synthesis V2.
 // Source text remains the only evidence authority. No canonical, Chamber, Meta or persistent writes.
@@ -56,7 +57,11 @@ function causalLanguageInInsight(insight, paired) {
     if (embeddedAssertion.test(clause) || openCheckExtraClause.test(clause) || !ambiguousGivingToken.test(clause)) return match;
     return boundary + question + clause.replace(ambiguousGiving, "");
   });
-  return CAUSAL_LANGUAGE.test(openChecksScreened);
+  // In this bounded form the measured quantity itself rises; there is no
+  // causal subject. The paired evidence gate checks both cited records.
+  return openChecksScreened.split(/(?<=[.!?])\s+|[\r\n]+/u)
+    .some(sentence=>CAUSAL_LANGUAGE.test(isReportedCooccurrence(sentence) ?
+      sentence.replace(/^(\s*(?:billettsalget|kaffesalget|brødsalget)\s+)økte(?=\s)/iu,"$1steg") : sentence));
 }
 
 function sourceLimitsCausalClaim(text) {

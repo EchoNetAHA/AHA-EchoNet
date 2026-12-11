@@ -789,3 +789,33 @@ test("a delivery finding follows the dated door state without inventing an openi
   await expect(page.getByRole("status")).toContainText("Sjekk om porten faktisk var åpen eller stengt");
   await expect(card).toBeHidden();
 });
+
+test("verified simultaneous changes retain the measured rise but not the causal leap",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Det daglige salget av billetter økte fra ti til femten.";
+  const article="Hallen byttet inngangsskilt samme uke.";
+  const supported="Billettsalget økte med fem per dag i uken hallen byttet inngangsskilt.";
+  let insight="Det nye inngangsskiltet økte billettsalget med fem per dag.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Begge endringene ble observert i samme uke.",why_it_matters:"Kontroller andre endringer i samme uke.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await page.getByLabel("Artikkel",{exact:true}).fill(article);
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  await click();
+  await expect(page.getByRole("status")).toContainText("Ingen innsikt vises");
+  await expect(card).toBeHidden();
+  insight=supported;
+  await click();
+  await expect(card).toContainText(supported);
+  await expect(card).toContainText(note);
+});
