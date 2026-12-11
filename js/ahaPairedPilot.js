@@ -60,6 +60,9 @@
     if (codes.has("paired_seat_values_conflict")) {
       return "Det er oppgitt ulike sitteplasstall for samme sal og dato. Bekreft hvilket tall som gjelder før du velger rom.";
     }
+    if (codes.has("paired_room_period_not_supported")) {
+      return "Finn bekreftet kapasitet for akkurat dette rommet og datoen. Et tidligere deltakertall er ikke en kapasitetsgrense.";
+    }
     if (codes.has("paired_seat_decision_counts") || codes.has("paired_seat_decision_wrong")) {
       return "Sammenlign sitteplassbehov med oppgitt kapasitet. Knytt hvert av de nyeste tallene til riktig kilde.";
     }

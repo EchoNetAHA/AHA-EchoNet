@@ -683,3 +683,40 @@ test("a newsletter only counts as independent when its separate observation is c
   await expect(card).toContainText(independent);
   await expect(card).not.toContainText(retelling);
 });
+
+test("a past head count is not the capacity for a later room booking",async({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const earlier="Glassrommet tok 18 personer i august.";
+  const current="Glassrommet har plass til 18 personer i hele september.";
+  const register="Møtenotatet oppgir 16 påmeldte i Glassrommet 4. september.";
+  let capacity=earlier;
+  const insight="Det er akkurat to ledige plasser i Glassrommet 4. september.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Kapasiteten må gjelde møtedatoen.",why_it_matters:"Kontroller endringer før rommet bestilles.",uncertainty:"",
+      evidence:[capacity,register].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  await page.getByLabel("Artikkel",{exact:true}).fill(register);
+  const note=page.getByLabel("Notat",{exact:true});
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const submit=async(value)=>{
+    capacity=value;
+    await note.evaluate((field,value)=>{
+      field.value=value;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    },value);
+    await page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  };
+  await submit(earlier);
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("Et tidligere deltakertall er ikke en kapasitetsgrense");
+  await submit(current);
+  await expect(card).toContainText(insight);
+  await expect(card).toContainText(current);
+});

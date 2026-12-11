@@ -285,6 +285,52 @@ export function ordinaryRoomEvidence(candidate,sources,quotes) {
   return {anchors,errors};
 }
 
+// An earlier head count is not a room capacity rule. A monthly rule
+// can cover a dated booking only when stated for that whole month.
+const venueName=String.raw`(?<venue>[\p{L}][\p{L}\p{N}-]{2,39})`;
+const capacityMonth=String.raw`(?<month>${months.join("|")})(?: (?<year>20\d{2}))?`;
+const attendanceDate=String.raw`(?<day>\d{1,2})\. ${capacityMonth}`;
+const periodCapacitySource=roomRx(String.raw`^${venueName} (?<basis>tok|har plass til) (?<capacity>\d{1,5}) personer i (?<whole>hele )?${capacityMonth}\.$`);
+const datedRegistration=roomRx(String.raw`^Møtenotatet oppgir (?<need>\d{1,5}) påmeldte i ${venueName} ${attendanceDate}\.$`);
+const explicitSeatMargin=roomRx(String.raw`^Det (?<direction>er|mangler) akkurat (?<margin>\d{1,5}|\p{L}+) (?:ledig(?:e)? )?plass(?:er)? i ${venueName} ${attendanceDate}\.?$`);
+function periodDay(fact) {
+  const month=months.indexOf(comparable(fact.month)), day=Number(fact.day);
+  const checked=new Date(Date.UTC(Number(fact.year??2000),month,day));
+  return checked.getUTCDate()===day && checked.getUTCMonth()===month ? day : null;
+}
+const sameCapacityPeriod=(a,b)=>comparable(a.venue)===comparable(b.venue) &&
+  comparable(a.month)===comparable(b.month) && a.year===b.year;
+export function datedCapacityMargin(candidate,sources,quotes) {
+  const errors=new Set();
+  const pairs=[["note","article"],["article","note"]].flatMap(([capSide,regSide])=>{
+    const capacity=periodCapacitySource.exec(sources[capSide].trim())?.groups;
+    const signup=datedRegistration.exec(sources[regSide].trim())?.groups;
+    return capacity && signup ? [{capSide,regSide,capacity,signup}] : [];
+  });
+  if (pairs.length!==1) return errors;
+  const {capSide,regSide,capacity,signup}=pairs[0];
+  const hasBoth=[capSide,regSide].every(side=>quotes[side].some(quote=>quote.trim()===sources[side].trim()));
+  for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
+    for (const raw of String(candidate[field]??"").split(roomSentence)) {
+      const fact=explicitSeatMargin.exec(raw.trim())?.groups;
+      if (!fact) continue;
+      if (!hasBoth || !capacity.whole || comparable(capacity.basis)!=="har plass til" ||
+          !sameCapacityPeriod(capacity,signup) || !sameCapacityPeriod(signup,fact) ||
+          !periodDay(fact) || periodDay(signup)!==periodDay(fact)) {
+        errors.add("paired_room_period_not_supported");
+        continue;
+      }
+      const margin=Number(capacity.capacity)-Number(signup.need);
+      const asserted=parseCardinal(comparable(fact.margin));
+      if (Math.abs(margin)!==asserted || margin===0 ||
+          (margin>0)!==(comparable(fact.direction)==="er")) {
+        errors.add("paired_seat_decision_counts");
+      }
+    }
+  }
+  return errors;
+}
+
 // Capacity includes the driver only when the source says so. An unresolved
 // membership statement can justify a question, not a booking.
 const vehicleNumber=String.raw`(?<part>\d{1,3}|\p{L}{2,18})`;
