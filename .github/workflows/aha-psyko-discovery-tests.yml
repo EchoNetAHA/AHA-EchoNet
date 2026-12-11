@@ -6,6 +6,7 @@ on:
       - 'js/ahaPsykoInsightHistory.js'
       - 'js/ahaPsykoChatDraft.js'
       - 'chat.html'
+      - 'psyko-samtale.html'
       - 'tests/aha-psyko-chat-draft.test.cjs'
       - 'js/ahaInsights.js'
       - 'psykologi.html'

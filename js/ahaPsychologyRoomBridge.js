@@ -216,7 +216,7 @@
       if(!chatLink||!chatCount)return;
       chatCount.textContent=chatIds.size+" av 3 innsikter valgt";
       chatLink.hidden=chatIds.size===0;
-      chatLink.href=chatIds.size?"chat.html#psyko-insights="+encodeURIComponent(JSON.stringify([...chatIds])):"chat.html";
+      chatLink.href=chatIds.size?"psyko-samtale.html#psyko-insights="+encodeURIComponent(JSON.stringify([...chatIds])):"psyko-samtale.html";
       historyHost?.querySelectorAll?.("input[data-psyko-chat-id]").forEach(input=>{input.checked=chatIds.has(input.value);input.disabled=chatIds.size>=3&&!input.checked;});
     }
     let historyInitialized=false;

@@ -74,9 +74,9 @@ test("Psyko dialogue handoff previews explicit selection without sending",async(
   await expect(page.locator("#aha-psych-history-chat-count")).toHaveText("2 av 3 innsikter valgt");
   await page.locator("#aha-psych-history-chat").click();
   await expect(page.locator("#psyko-chat-draft")).toBeVisible();
-  await expect(page).toHaveURL(/chat\.html$/);
+  await expect(page).toHaveURL(/psyko-samtale\.html$/);
   await expect(page.locator("#psyko-chat-preview-text")).toBeHidden();
-  await expect(page.locator("#msg")).toHaveValue("");
+  await expect(page.locator("#msg")).toHaveCount(0);
   await page.locator("#psyko-chat-preview").click();
   const preview=page.locator("#psyko-chat-preview-message");
   await expect(preview).toHaveValue(/Fiktiv tidligere forståelse/);
@@ -88,8 +88,10 @@ test("Psyko dialogue handoff previews explicit selection without sending",async(
   await expect(preview).toHaveValue(/Hvilke opplysninger mangler/);
   await page.locator("#psyko-chat-consent").check();
   const expected=await preview.inputValue();
+  await page.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__copiedForTest=text;}}});});
   await page.locator("#psyko-chat-insert").click();
-  await expect(page.locator("#msg")).toHaveValue(expected);
+  await expect(page.locator("#psyko-chat-status")).toContainText("kopiert til utklippstavlen");
+  expect(await page.evaluate(()=>window.__copiedForTest)).toBe(expected);
   await expect(page.locator("#psyko-chat-preview-text")).toBeHidden();
   expect(posts).toEqual([]);
 });

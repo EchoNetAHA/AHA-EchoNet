@@ -1,4 +1,4 @@
-// Explicit preview-to-composer handoff; never sends, persists, or auto-loads private notes.
+// Explicit standalone preview and clipboard handoff; never sends, persists, or auto-loads private notes.
 (function(global){
   "use strict";
   const CHAMBER="aha_insight_chamber_v1";
@@ -38,10 +38,11 @@
     // Do not leave selected IDs in the visible URL or browser-history entry.
     try{global.history.replaceState(global.history.state,"",global.location.pathname+global.location.search);}catch{return;}
     const el=id=>doc?.getElementById(id);
-    const panel=el("psyko-chat-draft"),preview=el("psyko-chat-preview"),box=el("psyko-chat-preview-text"),purpose=el("psyko-chat-purpose"),message=el("psyko-chat-preview-message"),consent=el("psyko-chat-consent"),insert=el("psyko-chat-insert"),cancel=el("psyko-chat-cancel"),status=el("psyko-chat-status"),composer=el("msg");
-    if(![panel,preview,box,purpose,message,consent,insert,cancel,status,composer].every(Boolean))return;
+    const panel=el("psyko-chat-draft"),preview=el("psyko-chat-preview"),box=el("psyko-chat-preview-text"),purpose=el("psyko-chat-purpose"),message=el("psyko-chat-preview-message"),consent=el("psyko-chat-consent"),insert=el("psyko-chat-insert"),cancel=el("psyko-chat-cancel"),status=el("psyko-chat-status");
+    if(![panel,preview,box,purpose,message,consent,insert,cancel,status].every(Boolean))return;
     if(global.location.hostname==="paradispartiet.github.io")return;
     panel.hidden=false;
+    const unavailable=el("psyko-chat-unavailable");if(unavailable)unavailable.hidden=true;
     let selected=null,closed=false;
     const read=()=>{try{return select(JSON.parse(global.localStorage.getItem(CHAMBER)||"{}").insights,ids);}catch{return null;}};
     const clear=()=>{selected=null;box.hidden=true;message.value="";consent.checked=false;insert.disabled=true;};
@@ -55,16 +56,24 @@
     });
     purpose.addEventListener("change",()=>{if(selected)refresh();});
     consent.addEventListener("change",()=>{insert.disabled=!selected||!consent.checked||!message.value;});
-    insert.addEventListener("click",()=>{
+    insert.addEventListener("click",async()=>{
       if(closed||!selected||!consent.checked)return;
       const current=read(),draft=compose(current,purpose.value);
       if(!current||JSON.stringify(current)!==JSON.stringify(selected)||draft!==message.value){clear();status.textContent="Innsiktsteksten er endret eller trukket tilbake. Vis ny forhåndsvisning.";return;}
-      if(composer.value.trim()&&!global.confirm("Erstatte eksisterende, usendt melding med dette utkastet?"))return;
-      composer.value=draft;
-      composer.dispatchEvent(new global.Event("input",{bubbles:true}));
-      clear();closed=true;preview.disabled=true;cancel.disabled=true;
-      status.textContent="Utkastet ligger i meldingsfeltet. Rediger eller slett det, og trykk Send bare hvis du vil bruke vanlig AHA Chat.";
-      composer.focus();
+      insert.disabled=true;
+      try{
+        if(!global.navigator?.clipboard?.writeText)throw Error("clipboard_unavailable");
+        await global.navigator.clipboard.writeText(draft);
+        clear();closed=true;preview.disabled=true;cancel.disabled=true;
+        status.textContent="Utkastet er kopiert til utklippstavlen. Åpne AHA Chat, lim inn og rediger selv. Ingen melding er sendt.";
+      }catch{
+        if(!selected||closed)return;
+        const latest=read();
+        if(!latest||JSON.stringify(latest)!==JSON.stringify(selected)){clear();status.textContent="Innsikten er endret. Vis ny forhåndsvisning.";return;}
+        message.focus();message.select();
+        status.textContent="Automatisk kopiering var ikke tilgjengelig. Kopier den markerte teksten selv, eller avbryt.";
+        insert.disabled=!consent.checked;
+      }
     });
     cancel.addEventListener("click",()=>{clear();closed=true;panel.hidden=true;});
     global.addEventListener("storage",event=>{if(!closed&&selected&&(event.key===CHAMBER||event.key===null)){clear();status.textContent="Innsiktsarkivet er endret. Vis forhåndsvisningen på nytt.";}});
