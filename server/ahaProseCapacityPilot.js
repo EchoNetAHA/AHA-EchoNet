@@ -186,6 +186,105 @@ function signupRoomErrors(statementsByField, sources, support) {
   return errors;
 }
 
+// A dated room inventory can contain both the old count and its explicit
+// replacement. Resolve the room and date before comparing counts.
+const roomScope = String.raw`(?<room>(?:sal|rom|møterom|auditorium) [a-zæøå0-9][a-zæøå0-9-]{0,7})`;
+const roomDate = String.raw`(?<date>\d{1,2}\. (?:${months.join("|")})(?: 20\d{2})?)`;
+const chairs = "(?:seter|sitteplasser|plasser)";
+const personNoun = "(?:deltakere|personer)";
+const roomRx = body => new RegExp(body,"iu");
+const roomSentence = roomRx(String.raw`(?<=[!?])\s+|(?<!\d\.)(?<=\.)\s+|(?<=\d\.)\s+(?!(?:${months.join("|")})\b)|[\r\n]+`);
+const headDemand = [
+  roomRx(String.raw`^[\p{L}\p{N} -]{2,90} (?:har|samler|dokumenterer) (?<need>\d{1,5}) ${personNoun} i ${roomScope} ${roomDate}\.$`),
+  roomRx(String.raw`^[\p{L}\p{N} -]{2,90}: (?<need>\d{1,5}) ${personNoun} i ${roomScope} ${roomDate}\.$`)
+];
+const inventory = [
+  roomRx(String.raw`^${roomScope} har (?<capacity>\d{1,5}) ${chairs} ${roomDate}\.$`),
+  roomRx(String.raw`^Kapasiteten i ${roomScope} ${roomDate} er (?<capacity>\d{1,5}) ${chairs}\.$`),
+  roomRx(String.raw`^Den første (?:planen|romplanen) oppga (?<capacity>\d{1,5}) ${chairs} i ${roomScope} ${roomDate}\.$`)
+];
+const twoLists = roomRx(String.raw`^Den ene romlisten sier at ${roomScope} har (?<capacity>\d{1,5}) ${chairs} ${roomDate}\. Den andre sier (?<other>\d{1,5}), uten å oppgi hvilken som er nyest\.$`);
+const roomStatements = [
+  [roomRx(String.raw`^${roomScope} har (?<capacity>\d{1,5}) ${chairs} til de (?<need>\d{1,5}) deltakerne ${roomDate}\.?$`), "capacity"],
+  [roomRx(String.raw`^${roomScope} har plass til alle (?<need>\d{1,5})(?: deltakerne)? ${roomDate},? med (?<gap>\p{L}+|\d{1,5}) ${chairs} (?:til overs|ledig)\.?$`), "surplus"],
+  [roomRx(String.raw`^${roomScope} mangler (?<gap>\p{L}+|\d{1,5}) ${chairs} til de (?<need>\d{1,5}) deltakerne ${roomDate}\.?$`), "shortfall"],
+  [roomRx(String.raw`^${roomScope} har (?<capacity>\d{1,5}) ${chairs} og (?:nok plass|får plass) til alle (?<need>\d{1,5})(?: ${personNoun}| deltakerne)? ${roomDate}\.?$`), "fits"],
+  [roomRx(String.raw`^Det mangler (?<gap>\p{L}+|\d{1,5}) ${chairs} til de (?<need>\d{1,5}) deltakerne i ${roomScope} ${roomDate}\.?$`), "shortfall"],
+  [roomRx(String.raw`^${roomScope} har (?<gap>\p{L}+|\d{1,5}) flere ${chairs} enn de (?<need>\d{1,5}) deltakerne trenger ${roomDate}\.?$`), "surplus"],
+  [roomRx(String.raw`^${roomScope} har plass til alle de (?<need>\d{1,5}) deltakerne ${roomDate} med (?<gap>\p{L}+|\d{1,5}) ${chairs} ledig\.?$`), "surplus"],
+  [roomRx(String.raw`^Avklar gjeldende kapasitet for ${roomScope} ${roomDate} før de (?<need>\d{1,5}) deltakerne får en bekreftet plass\.?$`), "question"]
+];
+function roomFacts(line, patterns) {
+  return patterns.map(re=>re.exec(line)?.groups).find(Boolean);
+}
+function roomKey(fact) {
+  const [day,month,year]=comparable(fact.date).split(" ");
+  const m=months.indexOf(month), d=Number(day.slice(0,-1));
+  // No year is not interchangeable with any explicit year.
+  const date=new Date(Date.UTC(Number(year??2000),m,d));
+  if (m<0 || date.getUTCMonth()!==m || date.getUTCDate()!==d) return null;
+  return comparable(fact.room)+"|"+(year??"year-unknown")+":"+m+":"+d;
+}
+const revisedRoomLine = /^(?:korrigert(?: romplan)?|rettelse|oppdatert(?: romplan)?|korrigering):\s*/iu;
+const archivalRoomLine = /^(?:opprinnelig (?:romoversikt|romplan)|første romplan):\s*/iu;
+const archivalRoomSuffix = / i den gamle (?:planen|romplanen)\.$/iu;
+
+export function ordinaryRoomEvidence(candidate,sources,quotes) {
+  const anchors=new Set(), errors=new Set();
+  const required=roomFacts(sources.note.trim(),headDemand);
+  if (!required || !roomKey(required) || Number(required.need)<1) return {anchors,errors};
+  const article=sources.article.trim();
+  const contradictory=twoLists.exec(article)?.groups;
+  const lines=article.split(roomSentence).map(line=>line.trim()).filter(Boolean);
+  const rows=lines.map(line=>{
+    const correction=revisedRoomLine.test(line);
+    const archived=archivalRoomLine.test(line)||archivalRoomSuffix.test(line)||/^Den første /u.test(line);
+    const fact=roomFacts(line.replace(revisedRoomLine,"").replace(archivalRoomLine,"").replace(archivalRoomSuffix,"."),inventory);
+    return fact ? {...fact,correction,archived,line} : null;
+  });
+  const validRows=rows.filter(row=>row && roomKey(row)===roomKey(required));
+  const latest=validRows.filter(row=>row.correction);
+  const current=latest.length ? latest : validRows.filter(row=>!row.archived);
+  const capacities=new Set(current.map(row=>Number(row.capacity)));
+  if (contradictory && roomKey(contradictory)===roomKey(required)) {
+    capacities.add(Number(contradictory.capacity));
+    capacities.add(Number(contradictory.other));
+  }
+  const noteQuote=quotes.note.find(quote=>quote.trim()===sources.note.trim());
+  const articleQuote=quotes.article.find(quote=>quote.trim()===article);
+  // A whole-source correction is checked even when the model selected a stale
+  // snippet. An answer can cite the current complete sentence instead.
+  const currentQuotes=current.map(({line})=>quotes.article.find(quote=>quote.trim()===line));
+  const citedArticle=articleQuote ? [articleQuote] :
+    currentQuotes.length && currentQuotes.every(Boolean) ? currentQuotes : [];
+  const exact=Boolean(noteQuote && citedArticle.length);
+  const conflictCited=Boolean(articleQuote || (capacities.size>1 && citedArticle.length>1));
+  const complete=rows.every(Boolean)||Boolean(contradictory);
+  for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
+    for (const sentence of String(candidate[field]??"").split(roomSentence)) {
+      for (const [pattern,kind] of roomStatements) {
+        const fact=pattern.exec(sentence.trim())?.groups;
+        if (!fact) continue;
+        const comparableScope=roomKey(fact)===roomKey(required);
+        const need=Number(required.need), capacity=[...capacities][0];
+        const gap=fact.gap ? parseCardinal(comparable(fact.gap)) : undefined;
+        const proof=kind==="question" ? capacities.size>1 && conflictCited :
+          capacities.size===1 && (kind==="fits" || kind==="capacity" ? Number(fact.capacity)===capacity && (kind==="capacity" || capacity>=need) :
+            kind==="shortfall" ? gap>0 && gap===need-capacity : gap>=0 && gap===capacity-need);
+        if (!exact || !complete || !comparableScope || Number(fact.need)!==need || !proof) {
+          errors.add(!exact || !complete || !comparableScope || kind==="question" ? "paired_seat_decision_needs_review" :
+            capacities.size>1 ? "paired_seat_values_conflict" :
+            capacities.size===1 ? "paired_seat_decision_counts" : "paired_seat_decision_needs_review");
+        } else if (field==="insight") {
+          anchors.add(noteQuote);
+          for (const quote of citedArticle) anchors.add(quote);
+        }
+      }
+    }
+  }
+  return {anchors,errors};
+}
+
 // Resolve a few complete, explicitly scoped formulations to the same
 // event, room and fit claim. Word order does not change available seating.
 const pairedSeatAssertions = [

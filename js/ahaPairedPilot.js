@@ -57,6 +57,9 @@
     if (codes.has("paired_seat_values_conflict")) {
       return "Det er oppgitt ulike sitteplasstall for samme sal og dato. Bekreft hvilket tall som gjelder før du velger rom.";
     }
+    if (codes.has("paired_seat_decision_counts") || codes.has("paired_seat_decision_wrong")) {
+      return "Sammenlign sitteplassbehov med oppgitt kapasitet. Knytt hvert av de nyeste tallene til riktig kilde.";
+    }
     if (codes.has("paired_deadline_values_conflict")) {
       return "Det er oppgitt ulike oppmøtetider eller frister for samme person eller rolle. Bekreft gjeldende tidspunkt før du velger rom.";
     }
@@ -90,7 +93,6 @@
       [["paired_deadline_decision_needs_review"], "Sjekk oppmøte og frist for samme arrangement, dato og person eller rolle. Bruk den gjeldende fristen."],
       [["paired_width_decision_wrong_route"], "Sammenlign gjenstandens bredde med grensen for inngangen. Se etter et alternativ som kilden faktisk oppgir."],
       [["paired_width_decision_needs_review"], "Finn gjeldende bredde og grense for samme inngang og oppgave. Sjekk om kilden har en rettelse eller et forbehold."],
-      [["paired_seat_decision_counts", "paired_seat_decision_wrong"], "Sammenlign sitteplassbehov med oppgitt kapasitet. Knytt hvert av de nyeste tallene til riktig kilde."],
       [["paired_seat_decision_needs_review"], "Sjekk sitteplassene for samme arrangement, dato og sal. Avklar eventuelle reserverte plasser."],
       [["paired_wait_direction_conflicts"], "Sjekk om kilden sier at ventetiden ble kortere eller lengre, for samme sted og tidsrom."],
       [["paired_causal_premise_corrected"], "Se etter en rettelse til forklaringen i kilden. Ikke bruk det gamle sitatet som belegg."],

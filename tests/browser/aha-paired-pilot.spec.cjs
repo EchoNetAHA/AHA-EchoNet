@@ -497,3 +497,48 @@ test("the pilot uses coincident counts and topic to keep a valid respondent resu
   await expect(page.getByRole("status")).toContainText("Prosenten stemmer ikke med svarene.");
   await expect(card).toBeHidden();
 });
+
+test("dated room correction withdraws a stale recommendation and allows the measured shortage", async ({page})=>{
+  const {createSemanticModelHandler}=await import("../../server/ahaSemanticModelEndpoint.js");
+  const note="Nabolagsmøtet har 26 deltakere i Sal C 14. mai.";
+  const initial="Sal C har 30 seter 14. mai.";
+  const correction="Korrigert romplan: Sal C har 22 seter 14. mai.";
+  const revised=initial+" "+correction;
+  let article=initial;
+  let insight="Sal C har 30 seter og nok plass til alle 26 14. mai.";
+  const handler=createSemanticModelHandler({hasOpenAIKey:true,model:"fixture",openai:{responses:{async create(){
+    return {output_parsed:{schema:"aha_insight_synthesis_output_v2",candidates:[{...result,insight,
+      abstraction:"Sammenlign de to tallene.",why_it_matters:"Sjekk før du velger sal.",uncertainty:"",
+      evidence:[note,article===initial ? initial : correction].map(quote=>({quote,role:"supports"}))}]}};
+  }}}});
+  await page.route(provider,async route=>{
+    let status=200;
+    await handler({body:route.request().postDataJSON()},{status(code){status=code;return this;},
+      async json(json){await route.fulfill({status,json,headers:{"access-control-allow-origin":"*"}});}});
+  });
+  await page.goto(path+"?modell=1");
+  const card=page.getByRole("region",{name:"Én mulig innsikt"});
+  const click=()=>page.getByRole("button",{name:"Send begge og finn innsikt"}).click();
+  const articleInput=page.getByLabel("Artikkel",{exact:true});
+  await page.getByLabel("Notat",{exact:true}).fill(note);
+  await articleInput.evaluate((field,value)=>{
+    field.value=value;
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  },article);
+  await expect(articleInput).toHaveValue(article);
+  await click();
+  await expect(card).toContainText(insight);
+  article=revised;
+  await articleInput.evaluate((field,value)=>{
+    field.value=value;
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  },article);
+  await expect(articleInput).toHaveValue(article);
+  await click();
+  await expect(card).toBeHidden();
+  await expect(page.getByRole("status")).toContainText("hvert av de nyeste tallene");
+  insight="Det mangler fire seter til de 26 deltakerne i Sal C 14. mai.";
+  await click();
+  await expect(card).toContainText(insight);
+  await expect(card).toContainText("Sal C har 22 seter");
+});

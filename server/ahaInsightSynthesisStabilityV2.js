@@ -5,7 +5,7 @@
 import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pairedDeliveryObservationReview } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
-import { validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
+import { ordinaryRoomEvidence, validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
@@ -721,7 +721,7 @@ function expandsExplicitSubgroup(candidate, sourcePair) {
 // Resolve each quote using exact, unambiguous membership in the original inputs.
 function resolvePairedEvidence(synthesis, sourcePair) {
   const errors = [];
-  const provenDeadlineQuestions = new Set();
+  const provenStructuredAnchors = new Set();
   const evidenceSources = synthesis.candidates.map((candidate, index) => {
     const sourcesWithSupport = new Set();
     const citedYears = new Set();
@@ -738,7 +738,8 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const width = pairedWidthReview(candidate,sourcePair,exactQuotes);
     const deadline = pairedDeadlineReview(candidate,sourcePair,exactQuotes);
     const delivery = pairedDeliveryObservationReview(candidate,sourcePair,exactQuotes);
-    if (deadline.anchors.size === 2) provenDeadlineQuestions.add(index);
+    const room = ordinaryRoomEvidence(candidate,sourcePair,exactQuotes);
+    if (deadline.anchors.size === 2 || room.anchors.size >= 2) provenStructuredAnchors.add(index);
     const sources = candidate.evidence.map((item, evidenceIndex) => {
       const matches = ["note", "article"].filter(source => sourcePair[source].includes(item.quote));
       if (matches.length !== 1) {
@@ -747,7 +748,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         return null;
       }
       const [source] = matches;
-      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
+      if (item.role === "supports" && (respondentRate.anchors.has(item.quote) || daypart.anchors.has(item.quote) || width.anchors.has(item.quote) || deadline.anchors.has(item.quote) || delivery.anchors.has(item.quote) || room.anchors.has(item.quote) || evidenceAnchorTokens(item.quote).some(word => claim.has(word)))) {
         sourcesWithSupport.add(source);
         supportQuotes.push(item.quote);
         quotesBySource[source].push(item.quote);
@@ -784,6 +785,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
+    for (const code of room.errors) composedErrors.add(code);
     for (const code of width.errors) composedErrors.add(code);
     for (const code of deadline.errors) composedErrors.add(code);
     for (const code of delivery.errors) composedErrors.add(code);
@@ -831,10 +833,10 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     return sources;
   });
-  return { errors, evidenceSources, provenDeadlineQuestions };
+  return { errors, evidenceSources, provenStructuredAnchors };
 }
 
-function validateStabilitySynthesis(synthesis, sourceText, provenDeadlineQuestions) {
+function validateStabilitySynthesis(synthesis, sourceText, provenStructuredAnchors) {
   const source = String(sourceText || "");
   const errors = [];
   const candidates = Array.isArray(synthesis?.candidates) ? synthesis.candidates : [];
@@ -860,9 +862,9 @@ function validateStabilitySynthesis(synthesis, sourceText, provenDeadlineQuestio
   });
 
   candidates.forEach((candidate, index) => {
-    // A complete, scope-checked clarification already links both exact
+    // A complete, scope-checked conclusion or clarification already links both exact
     // sources even when inflections or a short room name hide token overlap.
-    if (!provenDeadlineQuestions?.has(index) && !hasCitedSupportAnchor(candidate)) {
+    if (!provenStructuredAnchors?.has(index) && !hasCitedSupportAnchor(candidate)) {
       errors.push(`candidate:${index}:source_support_semantically_disconnected`);
     }
     if (omitsEvidenceBoundFrictionBoundary(candidate)) {
