@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "Paradispartiet/History-Go",
+    "commit": "c86d535bc18208881fa414bdd3b916e7c5df8343",
+    "previous_commit": "2643d94f7ba9a13e8e02c68ef57fe7a0200c982b"
+  },
+  "files": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "9cd2ab83b6d7e354f38ab196ebc9095206d2d5f1",
+      "bytes": 3320884
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-78.json",
+      "sha": "9666abd70fa3345d40a288a6bb97b48554b695e0",
+      "bytes": 31680
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-79.json",
+      "sha": "7a16aa4a14d2c73d41d10d7018075e972f059ed5",
+      "bytes": 30177
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-80.json",
+      "sha": "74a2ae1fa89ce9f68ae5ba08bb7b14c58469dec6",
+      "bytes": 31315
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-by-arkitektur-pulje-81.json",
+      "sha": "72a1158fe350ab88defec0338bcc67e36d7e1b0c",
+      "bytes": 30951
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-psykologi-pulje-82.json",
+      "sha": "bfd806ccf98fece321eb3b592599f8024bb935b5",
+      "bytes": 29856
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-psykologi-pulje-83.json",
+      "sha": "251053bd5d9e96dc0616920f72eda29d9e54cfed",
+      "bytes": 22103
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-psykologi-pulje-84.json",
+      "sha": "47265186ccdb4826964086fc2a038589ea69e558",
+      "bytes": 24041
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v5/docs/sprakleksikon/dikotomier-psykologi-pulje-85.json",
+      "sha": "63ab7f203536678544e2c667932665f88a9ca1a6",
+      "bytes": 21868
+    }
+  ]
+}
