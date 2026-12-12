@@ -35,10 +35,13 @@ test("AHA: akademiet, bibliotekene og lokale snarveier",async({page})=>{
  await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
 });
 test("Dikotomiatlaset: lesefeil håndteres",async({page})=>{
- await page.route("**/knowledge/dikotomiatlas/updates/2026-12-12/data/leksikon/sprak/dikotomiatlas/preview.json",r=>r.abort());
+ let intercepted=0;
+ await page.route(url=>/\/knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json$/.test(url.pathname),async route=>{intercepted++;await route.abort();});
  await page.goto("/dikotomiatlas.html");
  await expect(page.locator("#status")).toContainText("kunne ikke lastes");
+ expect(intercepted).toBe(1);
  await expect(page.locator("#controls")).toBeHidden();
+ await expect(page.locator("#quiz")).toBeHidden();
 });
 
 test("Akademiet: kryssnavigasjon uten å endre språkregistrene",async({page})=>{

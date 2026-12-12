@@ -8,10 +8,16 @@ export function timelinePath(js){
  if(!path)throw Error("Missing versioned active timeline");
  return path;
 }
+export function atlasPath(js){
+ const path=js.match(/\.\.\/(knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json)"/)?.[1];
+ if(!path)throw Error("Missing versioned active atlas");
+ return path;
+}
 export function digest(bytes){return createHash("sha256").update(bytes).digest("hex")}
 export async function verify({read=readFile,fetcher=fetch,revision="unknown"}={}){
  const js=await read("js/ahaKlisjeverkstedPage.js","utf8");
- const paths=[...fixed,timelinePath(js)];
+ const atlas=await read("js/ahaDikotomiatlas.mjs","utf8");
+ const paths=[...fixed,timelinePath(js),atlasPath(atlas)];
  const results=[];
  for(const path of paths){
   const local=await read(path);
