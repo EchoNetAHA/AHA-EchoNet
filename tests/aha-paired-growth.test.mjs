@@ -59,3 +59,35 @@ test("incomparable or ambiguous records stay on the ordinary synthesis path",asy
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+const meals = "Onsdag kastet kantina 9 kg mat etter å ha servert 150 måltider.";
+const nextDay = "Torsdag serverte kantina 300 måltider og kastet 12 kilo mat.";
+for (const [one,two,expected] of [
+  [meals,nextDay,"lavere for torsdag (40 mot 60 gram per måltid)"],
+  [meals,nextDay.replace("300","160"),"høyere for torsdag (75 mot 60 gram per måltid)"],
+  ["I mai returnerte kundene 20 av de 400 pakkene sendt fra nettbutikken.",
+   "I juni kom 10 av 100 utsendte pakker fra nettbutikken i retur.","lavere for mai (5 mot 10 % i retur)"],
+  ["På taket på rådhuset produserte 30 solpaneler til sammen 900 kWh i juli.",
+   "Skolens 10 solpaneler produserte til sammen 400 kWh samme juli.","lavere for rådhuset (30 mot 40 kWh per solpanel)"],
+  ["Dal bibliotek lånte ut 600 bøker på 20 åpningsdager i april.",
+   "I mai lånte Dal bibliotek ut 380 bøker på 10 åpningsdager.","lavere for april (30 mot 38 utlån per åpningsdag)"]
+]) test("compare totals and rates in both source orders: "+expected, async()=>{
+  for (const [note,article] of [[one,two],[two,one]]) {
+    const result = await evaluate(note,article);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [candidate] = result.synthesis.candidates;
+    assert.ok(candidate.insight.includes(expected),candidate.insight);
+    assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    assert.deepEqual(result.evidence_sources,[["note","article"]]);
+  }
+});
+
+test("ambiguous or invalid denominators do not produce an automatic ranking",async()=>{
+  for (const article of [
+    nextDay.replace("300","0"),nextDay.replace("300","200"),nextDay.replace("Torsdag","Onsdag"),
+    nextDay.replace("måltider","gjester"),nextDay+" Rettelse: Det var 120 måltider."
+  ]) assert.equal((await evaluate(meals,article)).cost_control.model_call_count,1);
+  const returns = await evaluate("I mai returnerte kundene 20 av de 400 pakkene sendt fra nettbutikken.",
+    "I juni kom 101 av 100 utsendte pakker fra nettbutikken i retur.");
+  assert.equal(returns.cost_control.model_call_count,1);
+});
