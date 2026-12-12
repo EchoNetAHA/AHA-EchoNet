@@ -11,6 +11,13 @@ const monthly = "i (?<label>"+month+")";
 const library = "(?<scope>[a-zæøå-]+ bibliotek)";
 const measures = [
   {
+    unit:"kWh per kvadratmeter", basis:"kvadratmeter", scale:1, subject:"Strømforbruket", quantity:"kWh",
+    patterns:[
+      record(`i (?<scope>${month}) brukte (?<label>hus [a-zæøå]|bygg [a-zæøå]) ${total} kWh på ${base} (?:kvadratmeter|m²)`),
+      record(`(?<label>hus [a-zæøå]|bygg [a-zæøå]) brukte ${total} kWh på ${base} (?:kvadratmeter|m²) i (?<scope>${month})`)
+    ]
+  },
+  {
     kind:"return", unit:"% i retur", share:true, basis:"utsendte kolli", scale:100,
     subject:"Antall kolli i retur", quantity:"kolli",
     patterns:[
@@ -53,6 +60,9 @@ export function pairedRateCandidate(pair) {
   const facts = [pair.note,pair.article].map(text=>extractRateFact(text.trim(),measures));
   const comparison = compareRateFacts(...facts);
   if (!comparison) return null;
+  if (comparison.more.measure.basis === "kvadratmeter") {
+    for (const fact of facts) fact.label = fact.label.replace(/.$/u, letter=>letter.toUpperCase());
+  }
   const {more,less,first,second,direction} = comparison;
   const {measure,scope} = more;
   const average = measure.share ? "Returandelen" : "Gjennomsnittet";

@@ -546,16 +546,19 @@ const destination = "(?<place>kaia|stasjonen|bussterminalen)";
 const service = "(?<mode>ferge|tog|buss)";
 const exactSchedule = pattern => new RegExp("^"+pattern+"\\.$","iu");
 const ending = [
+  exactSchedule(`(?:koret|laget|gruppen|orkesteret) er ferdig med (?<event>øvelsen|treningen|møtet) ${atTime} ${travelDay}`),
   exactSchedule(`${eventName} slutter ${travelDay} ${atTime}`),
   exactSchedule(`${eventName} er (?:ferdig|over) ${atTime} ${travelDay}`),
   exactSchedule(`på ${travelDay} er ${eventName} (?:over|ferdig) ${atTime}`)
 ];
 const walkTime = [
+  exactSchedule("det tar minst (?<duration>.+?) til (?<stop>bussen|toget|fergen)"),
   exactSchedule(`det tar minst (?<duration>.+?) å gå fra (?<origin>teatret|konsertlokalet) til ${destination}`),
   exactSchedule(`fra (?<origin>teatret|konsertlokalet) til ${destination} er det minst (?<duration>.+?) gange`),
   exactSchedule(`regn med minst (?<duration>.+?) til fots derfra til ${destination}`)
 ];
 const departures = [
+  exactSchedule(`siste ${service} går ${atTime} ${travelDay}`),
   exactSchedule(`${travelDay} går siste ${service} fra ${destination} ${atTime}`),
   exactSchedule(`${travelDay}ens siste ${service} går fra ${destination} ${atTime}`),
   exactSchedule(`siste ${service} fra ${destination} på ${travelDay} har avgang ${atTime}`)
@@ -576,7 +579,8 @@ function travelMargin(note, article) {
   const walk = scheduleFieldsFor(walkTime,parts[1]);
   const departure = scheduleFieldsFor(departures,article.toLowerCase());
   if (!show || !walk || !departure || show.day !== departure.day || walk.place !== departure.place) return null;
-  const venue = show.event === "konserten" ? "konsertlokalet" : "teatret";
+  if (walk.stop && ({bussen:"buss",toget:"tog",fergen:"ferge"})[walk.stop] !== departure.mode) return null;
+  const venue = show.event === "konserten" ? "konsertlokalet" : /^(teaterforestillingen|forestillingen)$/.test(show.event) ? "teatret" : null;
   if (walk.origin && walk.origin !== venue) return null;
   const duration = gapMinutes(walk.duration.replace(/minutters$/u,"minutter"));
   if (!duration) return null;
@@ -589,11 +593,12 @@ function travelMargin(note, article) {
   let timing = `akkurat når ${last} går`;
   if (margin < 0) timing = `${minutes} etter at ${last} har gått`;
   if (margin > 0) timing = `i beste fall ${minutes} før ${last} går`;
+  const location = walk.stop ? "ved "+walk.stop : "på "+walk.place;
   return {
-    insight:`Etter ${show.event} ${show.day} er du tidligst på ${walk.place} klokken ${arrival}, ${timing}.`,
-    why_it_matters:margin < 0 ? `Planlegg en annen hjemreise hvis du vil se hele ${show.event}.` :
-      `Sjekk oppmøtefristen på ${walk.place} før du velger hjemreise.`,
-    uncertainty:"Gangtiden er en nedre grense. Ombordstigning kan stenge før avgang."
+    insight:`Etter ${show.event} ${show.day} er du tidligst ${location} klokken ${arrival}, ${timing}.`,
+    why_it_matters:margin < 0 ? `Planlegg en annen hjemreise hvis du vil bli til ${show.event} er ferdig.` :
+      `Sjekk oppmøtefristen ${location} før du velger hjemreise.`,
+    uncertainty:"Tiden til avgangsstedet er en nedre grense. Ombordstigning kan stenge før avgang."
   };
 }
 
@@ -667,7 +672,7 @@ export function schedulePremiseMissing(clauses, pair) {
   const sources = [pair.note.trim(),pair.article.trim()];
   for (const [a,b] of [sources,[sources[1],sources[0]]]) {
     if (scheduleFieldsFor(departures,b.toLowerCase()) &&
-        /(?:teaterforestillingen|konserten|forestillingen)/iu.test(a) &&
+        /(?:teaterforestillingen|konserten|forestillingen|øvelsen|treningen|møtet)/iu.test(a) &&
         clauses.some(text=>/\b(?:rekker|mister|for sent til|tidligst på)\b/iu.test(text)) &&
         !travelMargin(a,b)) return true;
     if ((venueNeed.test(a) || staffingNeed.test(a)) &&

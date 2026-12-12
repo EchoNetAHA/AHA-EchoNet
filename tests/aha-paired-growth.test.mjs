@@ -345,3 +345,34 @@ test("model rankings require a strict annual lead on the claimed measure",async(
     }
   }
 });
+
+test("derive minimum travel time, usable chairs and energy intensity in either order",async()=>{
+  const end = "Laget er ferdig med treningen klokken 18.49 tirsdag. Det tar minst 14 minutter til toget.";
+  const train = "Siste tog går klokken 19.02 tirsdag.";
+  const need = "På seminaret trengs 42 sitteplasser.";
+  const chairs = "Rommet har 50 stoler, hvorav 9 er ødelagt.";
+  const building = "Bygg C brukte 300 kWh på 50 m² i juni.";
+  const other = "I juni brukte bygg D 450 kWh på 100 kvadratmeter.";
+  for (const [a,b,expected] of [
+    [end,train,/19.03, 1 minutt etter/],
+    [end,train.replace("19.02","19.10"),/i beste fall 7 minutter før/],
+    [end,train.replace("19.02","19.03"),/akkurat når/],
+    [need,chairs,/mangler det 1 stol\./],
+    [need,chairs.replace("9 er","8 er"),/akkurat nok/],
+    [need,chairs.replace("9 er","6 er"),/2 stoler til overs/],
+    [building,other,/lavere for bygg D \(4,5 mot 6 kWh per kvadratmeter/],
+    [building,other.replace("450","750"),/høyere for bygg D \(7,5 mot 6 kWh per kvadratmeter/]
+  ]) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [candidate] = result.synthesis.candidates;
+    assert.match(candidate.insight,expected);
+    assert.deepEqual(candidate.evidence.map(e=>e.quote),pair);
+  }
+  for (const [a,b] of [
+    [end,train.replace("tirsdag","fredag")],[end,train.replace("tog","buss")],
+    [need,chairs.replace("9 er","51 er")],[need,chairs+" Fem er reservert."],
+    [building,other.replace("juni","juli")],[building,other.replace("100","0")],
+    [building,other.replace("bygg D","bygg C")]
+  ]) assert.deepEqual((await evaluate(a,b)).synthesis.candidates,[]);
+});

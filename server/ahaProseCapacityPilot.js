@@ -589,9 +589,21 @@ function matchedCapacity(demand,supply) {
     condition:`Hvis alle ${need.needed} ${need.people} skal delta samtidig`};
 }
 
+function chairCapacity(demand,supply) {
+  const need = /^På (samlingen|møtet|kurset|seminaret) trengs ([1-9]\d{0,5}) sitteplasser\.?$/iu.exec(demand);
+  const stock = /^(Salen|rommet|lokalet) har ([1-9]\d{0,5}) stoler, hvorav (0|[1-9]\d{0,5}) er (?:ødelagt|ubrukelige)\.?$/iu.exec(supply);
+  if (!need || !stock || Number(stock[3]) > Number(stock[2])) return null;
+  return {
+    needed:Number(need[2]), available:Number(stock[2])-Number(stock[3]), singular:"stol", plural:"stoler",
+    detail:`Av ${stock[2]} stoler i ${stock[1].toLowerCase()} er ${stock[3]} ubrukelige.`,
+    planning:`Sjekk at de brukbare stolene er tilgjengelige for ${need[1]}.`,
+    condition:`Hvis ${need[1]} holdes der med behov for ${need[2]} sitteplasser`
+  };
+}
+
 function resolveCapacity(quotes) {
   for (const [need,stock] of [quotes,[quotes[1],quotes[0]]]) {
-    const facts = capacityFacts(need,stock) ?? matchedCapacity(need,stock);
+    const facts = capacityFacts(need,stock) ?? chairCapacity(need,stock) ?? matchedCapacity(need,stock);
     if (facts) return facts;
   }
   return null;
@@ -621,7 +633,7 @@ export function pairedCapacityCandidate({note,article}) {
     type:"pattern", confidence:"medium", causal_status:"not_causal",
     insight:`${detail} ${condition}, ${result}.`,
     abstraction:"Sammenlign tilgjengelig kapasitet med samtidig behov.",
-    why_it_matters:facts.maximum ? "Sjekk hvor mange gjester hver guide faktisk kan ta med." : `Planlegg for ${needed} deltakere med ${available} tilgjengelige ${available === 1 ? singular : plural}.`,
+    why_it_matters:facts.planning ?? (facts.maximum ? "Sjekk hvor mange gjester hver guide faktisk kan ta med." : `Planlegg for ${needed} deltakere med ${available} tilgjengelige ${available === 1 ? singular : plural}.`),
     uncertainty:"Beregningen bygger på kapasiteten som er oppgitt i utdragene.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))
   };
