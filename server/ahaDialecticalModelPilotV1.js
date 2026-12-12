@@ -186,7 +186,10 @@ export async function runLocalSyntheticDialecticalSequence(options={}){
     if(result.status==="structurally_validated"){
       if(result.draft.status==="draft_for_human_review"){prior=result.draft.contribution;transition="provisional_revision";}
       else transition="retain";
-    }else stopped=true;
+    }else{
+      stopped=true;
+      if(result.status==="not_retrieved")transition="stop_not_retrieved";
+    }
     rows.push({...result,id:step.id,previous_statement,new_source:step.incoming,transition,
       next_hypothesis:stopped?null:prior,author_expected:step.expected,
       author_label_agreement:stopped?null:(transition==="provisional_revision"?"contribution":"suppress")===step.expected});
@@ -196,6 +199,9 @@ export async function runLocalSyntheticDialecticalSequence(options={}){
     model_requests_attempted:rows.filter(r=>r.model_request_attempted).length,
     structurally_valid:rows.filter(r=>r.status==="structurally_validated").length,
     author_agreement:rows.filter(r=>r.author_label_agreement===true).length,
+    not_retrieved:rows.filter(r=>r.status==="not_retrieved").length,
+    invalid_or_failed:rows.filter(r=>r.model_request_attempted&&r.status!=="structurally_validated").length,
+    chain_deferred:rows.filter(r=>r.status==="chain_deferred").length,
     all_steps_structurally_valid:rows.every(r=>r.status==="structurally_validated"),
     all_author_labels_agree:rows.every(r=>r.author_label_agreement===true),
     independent_quality_verified:false,semantic_value_verified:false,truth_verified:false,
