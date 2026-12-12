@@ -170,3 +170,35 @@ test("avoid automatic conclusions for incomplete or conflicting schedules",async
     [duty,shifts.replace("Tre","Flere")]
   ]) assert.equal((await evaluate(a,b)).cost_control.model_call_count,1);
 });
+
+test("rates bind units, actions and counts to the corresponding verbatim source", async()=>{
+  for (const [a,b,expected] of [
+    ["Linje R produserte 640 flasker på 8 timer.","Linje S produserte 450 flasker på fem timer.","80 mot 90 flasker per time"],
+    ["Gruppe Blå behandlet 125 søknader på 5 dager.","Gruppe Rød behandlet 96 søknader fordelt på tre dager.","25 mot 32 søknader per dag"],
+    ["Linje A leverte 800 deler i løpet av en åttetimersøkt.","Linje B leverte 450 deler på fem timer.","100 mot 90 deler per time"],
+    ["I mai sendte vi ut 500 kolli. Av disse fikk vi 25 i retur.","I juni ble 16 av 200 utsendte kolli sendt tilbake.","5 mot 8 %"],
+    ["I mai var Vik bibliotek åpent i 15 dager og lånte ut 300 bøker.","I juni lånte Vik bibliotek ut 270 bøker på 10 åpningsdager.","20 mot 27 utlån"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("rate facts must be comparable and unqualified", async()=>{
+  const note = "Gruppe Blå behandlet 125 søknader på 5 dager.";
+  for (const article of [
+    "Gruppe Rød behandlet 96 søknader på tre timer.",
+    "Gruppe Rød behandlet 96 klager på tre dager.",
+    "Gruppe Rød registrerte 96 søknader på tre dager.",
+    "Gruppe Rød behandlet 96 søknader på omtrent tre dager.",
+    "Gruppe Rød behandlet 96 søknader på tre dager. Rettelse: fire dager.",
+    "Gruppe Rød behandlet 96 søknader på null dager.",
+    "Gruppe Blå behandlet 96 søknader på tre dager."
+  ]) assert.equal((await evaluate(note,article)).cost_control.model_call_count,1,article);
+});

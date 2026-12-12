@@ -1,3 +1,5 @@
+import {extractRateFact, compareRateFacts} from "./ahaRateFacts.js";
+
 // Each complete record binds a total to its own denominator and scope.
 const day = "mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag";
 const month = "januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember";
@@ -8,6 +10,14 @@ const weekday = "(?<label>"+day+")";
 const monthly = "i (?<label>"+month+")";
 const library = "(?<scope>[a-zæøå-]+ bibliotek)";
 const measures = [
+  {
+    kind:"return", unit:"% i retur", share:true, basis:"utsendte kolli", scale:100,
+    subject:"Antall kolli i retur", quantity:"kolli",
+    patterns:[
+      record(`${monthly} sendte vi ut ${base} kolli\\. Av disse fikk vi ${total} i retur`),
+      record(`${monthly} ble ${total} av ${base} utsendte kolli sendt tilbake`)
+    ]
+  },
   {
     unit:"gram per måltid", basis:"måltider", scale:1000, subject:"Matsvinnet i kantina", quantity:"kg",
     patterns:[
@@ -27,6 +37,7 @@ const measures = [
     patterns:[
       record(`${library} lånte ut ${total} bøker (?:fordelt )?på ${base} åpningsdager ${monthly}`),
       record(`${monthly} lånte ${library} ut ${total} bøker (?:fordelt )?på ${base} åpningsdager`)
+      ,record(`${monthly} var ${library} åpent i ${base} dager og lånte ut ${total} bøker`)
     ]
   },
   {
@@ -38,40 +49,23 @@ const measures = [
   }
 ];
 
-function parse(text, measure) {
-  for (const pattern of measure.patterns) {
-    const fields = pattern.exec(text)?.groups;
-    if (!fields) continue;
-    const count = Number(fields.total);
-    const denominator = Number(fields.base);
-    if (measure.share && count > denominator) return null;
-    return {label:fields.label.toLowerCase(), scope:fields.scope,
-      count, denominator, rate:count * measure.scale / denominator};
-  }
-  return null;
-}
-
 export function pairedRateCandidate(pair) {
-  const quotes = [pair.note.trim(), pair.article.trim()];
-  for (const measure of measures) {
-    const [a,b] = quotes.map(text=>parse(text,measure));
-    if (!a || !b || a.scope?.toLowerCase() !== b.scope?.toLowerCase() || a.label === b.label || a.count === b.count) continue;
-    const [more,less] = a.count > b.count ? [a,b] : [b,a];
-    const format = new Intl.NumberFormat("nb-NO",{maximumFractionDigits:2});
-    const first = format.format(more.rate);
-    const second = format.format(less.rate);
-    if (first === second || (first === "0" && more.count) || (second === "0" && less.count)) continue;
-    const direction = more.rate > less.rate ? "høyere" : "lavere";
-    const average = measure.share ? "Returandelen" : "Gjennomsnittet";
-    const subject = measure.subject + (a.scope ? " ("+a.scope+")" : "");
-    return {
-      type:"pattern", confidence:"medium", causal_status:"not_causal",
-      insight:`${subject} var størst totalt for ${more.label} (${more.count} mot ${less.count} ${measure.quantity} for ${less.label}). ${average} var ${direction} for ${more.label} (${first} mot ${second} ${measure.unit}).`,
-      abstraction:"Totalen og forholdstallet svarer på ulike spørsmål.",
-      why_it_matters:`Grunnlaget for sammenligningen er ${more.denominator} ${measure.basis} for ${more.label} og ${less.denominator} for ${less.label}.`,
-      uncertainty:"Beregningen gjelder de to oppgitte observasjonene.",
-      evidence:quotes.map(quote=>({quote,role:"supports"}))
-    };
-  }
-  return null;
+  const facts = [pair.note,pair.article].map(text=>extractRateFact(text.trim(),measures));
+  const comparison = compareRateFacts(...facts);
+  if (!comparison) return null;
+  const {more,less,first,second,direction} = comparison;
+  const {measure,scope} = more;
+  const average = measure.share ? "Returandelen" : "Gjennomsnittet";
+  const subject = measure.subject + (scope ? " ("+scope+")" : "");
+  const totals = measure.kind && !measure.share
+    ? `${more.label} ${measure.kind} ${more.count} ${measure.quantity} mot ${less.count} for ${less.label}.`
+    : `${subject} var størst totalt for ${more.label} (${more.count} mot ${less.count} ${measure.quantity} for ${less.label}).`;
+  return {
+    type:"pattern", confidence:"medium", causal_status:"not_causal",
+    insight:`${totals} ${average} var ${direction} for ${more.label} (${first} mot ${second} ${measure.unit}).`,
+    abstraction:"Totalen og forholdstallet svarer på ulike spørsmål.",
+    why_it_matters:`Grunnlaget for sammenligningen er ${more.denominator} ${measure.basis} for ${more.label} og ${less.denominator} for ${less.label}.`,
+    uncertainty:"Beregningen gjelder de to oppgitte observasjonene.",
+    evidence:facts.map(({quote})=>({quote,role:"supports"}))
+  };
 }
