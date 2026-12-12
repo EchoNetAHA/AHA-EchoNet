@@ -5105,16 +5105,28 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Uttrykk for at andre får stå for sitt eget syn eller valg, mens den talende markerer avstand eller uenighet. Redaksjonell kontekstforklaring; dokumentert som selvstendig ytring i en kronikk fra 7. september 2025.",
+      "sources": [
+        {
+          "title": "E24 – Guttastemming, kronikk 07.09.2025",
+          "url": "https://e24.no/norsk-oekonomi/i/93Pz6w/guttastemming",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -11650,16 +11662,36 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Jakke fra klesmerket Fusalp, blant annet brukt til skikjøring. Redaksjonell forklaring av en gjennomsiktig sammensetning; produsentens arkiv og norsk forhandler dokumenterer referenten, men ikke sammenskrevet norsk originalform.",
+      "sources": [
+        {
+          "title": "Fusalp – Alpine Memoirs, Heidi og Gilles",
+          "url": "https://fusalp.com/en-au/pages/alpine-memoirs-1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Hafjell Sport – Fusalp, jakker og skijakker",
+          "url": "https://hafjellsport.no/butikk/?filter_brand=fusalp",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "klaer",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -18001,16 +18033,36 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ildsprutende drage i folketro. Formen ilddrake er belagt i den norske nettoversettelsen av fortellingen om Thorstein gårdsmakt; NAOB har oppslagsformen ilddrage. Oversettelsens datering er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Norsesaga – Thorstein bæjarmagns tått, del 2",
+          "url": "https://www.norsesaga.no/thorstein-baeligjarmagns-ta778tt.html",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Det Norske Akademis ordbok – ilddrage",
+          "url": "https://naob.no/ordbok/ilddrage",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
