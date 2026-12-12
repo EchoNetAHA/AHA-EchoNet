@@ -628,13 +628,29 @@ function unsupportedCountComparison(candidate,quotes,pair) {
 // Attributed assessments must retain the speaker, subject and judgment.
 // A correction only supersedes the same speaker's assessment of that subject.
 const assessmentPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (vurderer|vurderte) ([\p{L}-]+(?: [\p{L}-]+){0,5}) som (.+)$/u;
+const opinionPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (mener|mente) at ([\p{L}-]+(?: [\p{L}-]+){0,5}?) (er|var) (.+)$/u;
+
+// Normalize only complete adequacy judgments. Keep modality, negation
+// and the time of both the attribution and the assessment explicit.
+const adequacy = /^(?:(kanskje|trolig|sannsynligvis) )?(nok|tilstrekkelig|ikke nok|ikke tilstrekkelig|utilstrekkelig)$/u;
 function assessments(text) {
   const result = [];
   for (const line of scopedSentences(text)) {
-    const match = assessmentPattern.exec(comparablePremise(line.replace(premiseRevisionLabel,"")));
-    if (!match) continue;
-    const [,speaker,verb,subject,judgment] = match;
-    result.push({key:[speaker,verb,subject].join("|"),judgment,revision:premiseRevisionLabel.test(line)});
+    const statement = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const direct = assessmentPattern.exec(statement);
+    const opinion = direct ? null : opinionPattern.exec(statement);
+    if (!direct && !opinion) continue;
+    const [,speaker,verb,subject] = direct ?? opinion;
+    const judgment = direct ? direct[4] : opinion[5];
+    const match = adequacy.exec(judgment);
+    const past = verb === "vurderte" || verb === "mente";
+    const time = past ? "var" : "er";
+    const key = [speaker,time,subject,opinion?.[4] ?? time];
+    const equivalent = match && (!opinion || opinion[4] === time);
+    const meaning = equivalent
+      ? [match[1],["nok","tilstrekkelig"].includes(match[2]) ? "nok" : "ikke nok"].join("|")
+      : [verb,judgment].join("|");
+    result.push({key:key.join("|"),judgment:meaning,revision:premiseRevisionLabel.test(line)});
   }
   return result;
 }

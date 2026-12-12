@@ -541,3 +541,39 @@ test("a mixed summary needs an independent contribution and a cited assessment",
     assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({first,second,suffix,errors:result.validation_errors}));
   }
 });
+
+test("adequacy paraphrases preserve polarity, attribution, time and uncertainty",async()=>{
+  const a = "Øst filial registrerte 100 besøk i mars.";
+  const b = "Øst filial registrerte 130 besøk i april.";
+  const direct = meaning=>"Styret vurderer kapasiteten som "+meaning+".";
+  const opinion = meaning=>"Styret mener at kapasiteten er "+meaning+".";
+  const cases = [];
+  for (const [i,source] of ["tilstrekkelig","utilstrekkelig","kanskje tilstrekkelig"].entries()) {
+    for (const [j,claim] of ["nok","ikke nok","kanskje nok"].entries()) {
+      cases.push([direct(source),opinion(claim),i===j],[opinion(claim),direct(source),i===j]);
+    }
+  }
+  const yes = direct("tilstrekkelig");
+  cases.push(
+    [yes,opinion("nok").replace("Styret","Ledelsen"),false],
+    [yes,opinion("nok").replace("kapasiteten","bemanningen"),false],
+    [yes,opinion("nok").replace(" er "," var "),false],
+    [yes,opinion("nok").replace("mener","mente"),false],
+    [yes.replace("vurderer","vurderte"),"Styret mente at kapasiteten var nok.",true],
+    [direct("trolig utilstrekkelig"),opinion("trolig ikke nok"),true],
+    [direct("ikke tilstrekkelig"),opinion("ikke nok"),true],
+    [yes+" Rettelse: "+opinion("ikke nok"),yes,false],
+    [yes+" Rettelse: "+opinion("ikke nok"),direct("utilstrekkelig"),true],
+    [yes+" Rettelse: "+direct("usikker"),yes,false]
+  );
+  for (const [source,claim,valid] of cases) for (const split of [false,true]) for (const reverse of [false,true]) {
+    const pair = split ? [a,b+" "+source] : [a+" "+b,source];
+    if (reverse) pair.reverse();
+    const evidence = pair.map(quote=>({quote,role:"supports"}));
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:a+" "+b+" "+claim,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller grunnlaget før planlegging.",
+      uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({pair,claim,errors:result.validation_errors}));
+    if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+  }
+});
