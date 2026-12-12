@@ -3522,18 +3522,36 @@
       "batches": [
         "notat_7"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bildeskapende sammenligning: blå som lasurstein (lapis lazuli), vanligvis en klar eller dyp asurblå farge. Redaksjonell forklaring basert på dokumentert farge og litterære sammenligninger i NAOB; den nøyaktige notatformen er ikke direkte belagt.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – lapis lazuli",
+          "url": "https://snl.no/lapis_lazuli",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Det Norske Akademis ordbok – lapislasuli",
+          "url": "https://naob.no/ordbok/lapislasuli",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "farger_og_former"
+          "farger_og_former",
+          "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -13325,18 +13343,29 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Bildeskapende adjektiv: svært tynn, gjerne med langstrakte proporsjoner, som en figur i Alberto Giacomettis skulpturer. Redaksjonell forklaring basert på det dokumenterte kunstneriske formspråket. Ikke direkte belagt som etablert norsk ord; notatets konkrete kontekst er ukjent.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – Alberto Giacometti",
+          "url": "https://snl.no/Alberto_Giacometti",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "språk_og_litteratur"
+          "språk_og_litteratur",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
@@ -40291,16 +40320,33 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sammensetning av teglstein og patio: indre gårdsrom med teglstein som bygnings- eller belegningsmateriale. Redaksjonell sammensetningsforklaring basert på NAOBs to oppslagsord; materialets konkrete bruk i originalnotatet er ukjent. Sammenskrevet form ikke direkte belagt.",
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – patio",
+          "url": "https://naob.no/ordbok/patio",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Det Norske Akademis ordbok – teglstein",
+          "url": "https://naob.no/ordbok/teglstein",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "arkitektur_og_håndverk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
