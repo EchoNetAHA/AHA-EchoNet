@@ -1,0 +1,98 @@
+{
+  "schema": "aha-authentic-fagverk-candidate-v1",
+  "source_repo": "Paradispartiet/History-Go",
+  "purpose": "source_provenance_audit_only",
+  "training_approved": false,
+  "evaluation_approved": false,
+  "independent_review_complete": false,
+  "entries": [
+    {
+      "subject": "by",
+      "source_ref": "d52cebbe2c6c01e5780be301e9b0e4a9c61c5254",
+      "path": "data/fagverk/by/administrasjon-plan-kontroll-beredskap/01-grunnlag.json",
+      "blob_sha": "0324170638589f890e8beacb89620eb71877657d",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 0,
+      "local_sources": 0,
+      "partition": "development_candidate"
+    },
+    {
+      "subject": "historie",
+      "source_ref": "c16a187453d16a40f9cab4ca694c32e96014f31b",
+      "path": "data/fagverk/historie/1814_statsdannelse/01-grunnlov-representasjon-og-embetsstat.json",
+      "blob_sha": "f41193765045c4af450f9677e8b8ddb97f9cb4e8",
+      "paragraphs": 12,
+      "trace_paragraphs": 12,
+      "claim_ids": 9,
+      "local_sources": 10,
+      "partition": "development_candidate"
+    },
+    {
+      "subject": "kunst",
+      "source_ref": "d52cebbe2c6c01e5780be301e9b0e4a9c61c5254",
+      "path": "data/fagverk/kunst/estetisk-sprak-og-form/01-grunnlag.json",
+      "blob_sha": "931b30ffa8556003ecd5fb9d6b74561cd6b0ec7d",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 0,
+      "local_sources": 0,
+      "partition": "development_candidate"
+    },
+    {
+      "subject": "musikk",
+      "source_ref": "d52cebbe2c6c01e5780be301e9b0e4a9c61c5254",
+      "path": "data/fagverk/musikk/etnomusikologi-kultur-samfunn/01-feltarbeid-intervju-identitet.json",
+      "blob_sha": "4dd85d4c1b857d055f5b2f033d5f64cce915ee0d",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 0,
+      "local_sources": 0,
+      "partition": "development_candidate"
+    },
+    {
+      "subject": "naeringsliv",
+      "source_ref": "c16a187453d16a40f9cab4ca694c32e96014f31b",
+      "path": "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/01-grunnlag.json",
+      "blob_sha": "52ebf1a586b96eda9bfd28f4ac05c8643515f820",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 0,
+      "local_sources": 0,
+      "partition": "evaluation_candidate"
+    },
+    {
+      "subject": "natur",
+      "source_ref": "c16a187453d16a40f9cab4ca694c32e96014f31b",
+      "path": "data/fagverk/natur/artskunnskap_systematikk.json",
+      "blob_sha": "f618e935e8bb3e5b576843f894d7ed2e4effeb76",
+      "paragraphs": 15,
+      "trace_paragraphs": 0,
+      "claim_ids": 0,
+      "local_sources": 4,
+      "partition": "evaluation_candidate"
+    },
+    {
+      "subject": "politikk",
+      "source_ref": "c16a187453d16a40f9cab4ca694c32e96014f31b",
+      "path": "data/fagverk/politikk/fordeling-velferd-ulikhet/01-grunnlag.json",
+      "blob_sha": "33021757ac0d196b9c4152b7701e617a4a4164fb",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 0,
+      "local_sources": 0,
+      "partition": "evaluation_candidate"
+    },
+    {
+      "subject": "subkultur",
+      "source_ref": "c16a187453d16a40f9cab4ca694c32e96014f31b",
+      "path": "data/fagverk/subkultur/fellesskap_scener_egenorganisering/01-grunnlag.json",
+      "blob_sha": "1067039adfd20080af46ccf63cfc4c598b5168ea",
+      "paragraphs": 9,
+      "trace_paragraphs": 9,
+      "claim_ids": 6,
+      "local_sources": 7,
+      "partition": "evaluation_candidate"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: AHA authentic Fagverk candidate audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py'
+      - 'experiments/dialectical-qwen3-reference/authentic-fagverk-candidate-v1.json'
+      - '.github/workflows/aha-authentic-fagverk-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test provenance and approval boundaries
+        run: python experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py --self-test
+      - name: Retrieve pinned public source snapshots
+        run: |
+          set -euo pipefail
+          for ref in d52cebbe2c6c01e5780be301e9b0e4a9c61c5254 c16a187453d16a40f9cab4ca694c32e96014f31b; do
+            dest="$RUNNER_TEMP/fagverk/$ref"
+            mkdir -p "$dest"
+            git -C "$dest" init -q
+            git -C "$dest" remote add origin https://github.com/Paradispartiet/History-Go.git
+            git -C "$dest" sparse-checkout init --cone
+            git -C "$dest" sparse-checkout set data/fagverk
+            git -C "$dest" fetch --depth=1 --filter=blob:none origin "$ref"
+            git -C "$dest" checkout --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$ref"
+          done
+      - name: Audit authentic source identities and trace coverage
+        run: python experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py "$RUNNER_TEMP/fagverk" "$RUNNER_TEMP/authentic-audit.json" --audit-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-authentic-fagverk-audit-v1
+          path: ${{ runner.temp }}/authentic-audit.json
+          if-no-files-found: error
+          retention-days: 14
