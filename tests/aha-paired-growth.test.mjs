@@ -376,3 +376,32 @@ test("derive minimum travel time, usable chairs and energy intensity in either o
     [building,other.replace("bygg D","bygg C")]
   ]) assert.deepEqual((await evaluate(a,b)).synthesis.candidates,[]);
 });
+
+test("reported counts retain qualifiers and follow corrections within the same scope",async()=>{
+  const a = "Havna registrerte 120 anløp i april.";
+  const b = "Havna registrerte 160 anløp i mai.";
+  const fixed = b.replace("160","90");
+  const revision = b+" Rettelse: "+fixed;
+  const estimate = b.replace("160","anslagsvis 160");
+  for (const [source,quote,claim,valid] of [
+    [b,b,b,true],[revision,b,b,false],[revision,revision,b,false],
+    [revision,fixed,fixed,true],[revision,b,fixed,false],
+    [revision+" Oppdatert: "+b,b,b,true],
+    [revision.replace("90 anløp i mai","90 anløp i juni"),b,b,true],
+    [b+" Rettelse: "+fixed.replace("Havna","Kaia"),b,b,true],
+    [b+" Rettelse: "+fixed.replace("anløp","passasjerer"),b,b,true],
+    [estimate,estimate,b,false],[estimate,estimate,estimate,true],
+    [estimate,estimate,estimate.replace("anslagsvis","minst"),false],
+    [b+" "+fixed,b,b,false]
+  ]) for (const reverse of [false,true]) {
+    const pair = reverse ? [source,a] : [a,source];
+    const evidence = (reverse ? [quote,a] : [a,quote]).map(quote=>({quote,role:"supports"}));
+    const result = await evaluate(pair[0],pair[1],[{
+      type:"pattern",confidence:"medium",causal_status:"not_causal",insight:a+" "+claim,
+      abstraction:"Sammenlign de to månedene.",why_it_matters:"Kontroller grunnlaget før neste planlegging.",
+      uncertainty:"",evidence
+    }]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({source,quote,claim,errors:result.validation_errors}));
+    if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_not_confirmed"));
+  }
+});

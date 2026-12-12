@@ -539,6 +539,42 @@ const seasonNames = /(?<!\p{L})(?:januar|februar|mars|april|mai|juni|juli|august
 const seasonsIn = text => new Set(Array.from(text.matchAll(seasonNames), ([name])=>name.toLowerCase()));
 const namedSharedMonth = /^(?<month>[\p{L}]+)\s+er\s+(?:en\s+)?(?:fast\s+)?fellesmåned\s+for\s+(?<subjects>[^.!?;:]{3,160})/iu;
 const visibleAssertionFields = ["insight", "abstraction", "why_it_matters", "uncertainty"];
+// A verbatim excerpt can predate a correction elsewhere in the same source.
+// Keep revisions local to one actor, measure and reporting period.
+const reportedCount = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9}) ([\p{L}-]+(?: [\p{L}-]+){0,3}) i ([\p{L}]+(?: \d{4})?|\d{4})$/u;
+
+function countReadings(text) {
+  const readings = [];
+  for (const line of scopedSentences(text)) {
+    const revision = premiseRevisionLabel.test(line);
+    const match = reportedCount.exec(comparablePremise(line.replace(premiseRevisionLabel,"")));
+    if (!match) continue;
+    const [,actor,qualifier,value,measure,period] = match;
+    readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision});
+  }
+  return readings;
+}
+
+function unsupportedReportedCount(candidate, quotes, pair) {
+  const claims = visibleAssertionFields.flatMap(field=>countReadings(String(candidate[field] ?? "")));
+  if (!claims.length) return false;
+  for (const source of ["note","article"]) {
+    const cited = quotes[source].flatMap(countReadings);
+    const readings = countReadings(pair[source]);
+    for (const claim of claims) {
+      if (!cited.some(item=>item.key === claim.key)) continue;
+      const relevant = readings.filter(item=>item.key === claim.key);
+      if (!relevant.length) continue;
+      const latest = relevant.findLastIndex(item=>item.revision);
+      const supports = item=>item.value === claim.value && (item.qualifier === claim.qualifier ||
+        (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
+      if (!relevant.slice(Math.max(0,latest)).every(supports) ||
+          !cited.some(item=>item.key === claim.key && supports(item))) return true;
+    }
+  }
+  return false;
+}
+
 const visibleAssertionClauses = candidate => visibleAssertionFields.flatMap(field=>scopedSentences(String(candidate[field]??""))
   .flatMap(splitPairedContrasts).map(reviewablePairedClause).filter(Boolean));
 function sharedSeasonUncited(candidate, quotesBySource, sourcePair) {
@@ -840,6 +876,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         }
       }
     }
+    if (unsupportedReportedCount(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_count_not_confirmed");
     if (unsupportedAnnualWinner(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_annual_winner_not_supported");
     if (schedulePremiseMissing(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_schedule_premise_missing");
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
