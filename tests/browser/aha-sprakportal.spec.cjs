@@ -35,7 +35,7 @@ test("AHA: akademiet, bibliotekene og lokale snarveier",async({page})=>{
  await expect(page.getByRole("heading",{name:"Skrivekunstakademiet",exact:true})).toBeVisible();
 });
 test("Dikotomiatlaset: lesefeil håndteres",async({page})=>{
- await page.route("**/knowledge/dikotomiatlas/updates/2026-12-10/data/leksikon/sprak/dikotomiatlas/preview.json",r=>r.abort());
+ await page.route("**/knowledge/dikotomiatlas/updates/2026-12-12/data/leksikon/sprak/dikotomiatlas/preview.json",r=>r.abort());
  await page.goto("/dikotomiatlas.html");
  await expect(page.locator("#status")).toContainText("kunne ikke lastes");
  await expect(page.locator("#controls")).toBeHidden();

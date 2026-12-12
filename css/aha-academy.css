@@ -51,3 +51,15 @@
 .aha-academy-surface main :is(img,svg),.aha-academy-learning main img,.aha-academy-atlas main img{max-width:100%}
 @media(max-width:700px){.aha-academy-surface main .kl-filters{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.aha-academy-atlas .filters{grid-template-columns:minmax(0,1fr)}.aha-academy-learning .lesson-list li{flex-wrap:wrap}}
+
+/* Atlas V3.2: constrain intrinsic tracks, native legend and anonymous flex text in WebKit.
+   Keep the original source stylesheet and all quiz content intact. */
+.aha-academy-atlas #results{grid-template-columns:minmax(0,1fr)}
+.aha-academy-atlas :is(#quiz,form,fieldset){width:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.aha-academy-atlas fieldset legend{display:table;table-layout:fixed;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box}
+.aha-academy-atlas fieldset label{display:grid;grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere;word-break:break-word}
+.aha-academy-atlas fieldset input[type=radio]{width:auto;max-width:none;justify-self:start}
+.aha-academy-atlas .pager,.aha-academy-atlas .related-articles{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.aha-academy-atlas .related-articles h3{flex-basis:100%}
+.aha-academy-atlas :is(p,h1,h2,h3,summary,legend,span,li){overflow-wrap:anywhere;max-width:100%}
+.aha-academy-atlas .filters select{width:100%;min-inline-size:0;max-inline-size:100%}
