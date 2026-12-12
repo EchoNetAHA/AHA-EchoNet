@@ -853,3 +853,7 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+
+## V80 – redaksjonell restrevisjon
+2026-12-13: alle 32 restkandidater har en eksplisitt, maskinlesbar redaksjonell beslutning i `restreview.nb.json`. Dette er triage, ikke nye betydningsbelegg. mulig_nærform: 5; kontekst_mangler: 19; form_uten_betydning: 6; avgrenset_betydning: 2. Ingen endring i inntaksregister, ID-er, originalformer, betydningsgrupper eller publisert grensesnitt. Ved neste godkjenning oppdateres restregisteret samtidig med inntaket. Eksakte formtreff og nærformer er ikke tilstrekkelige alene. Full CI kreves.

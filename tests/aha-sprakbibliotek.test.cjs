@@ -1571,3 +1571,23 @@ assert.ok(byWord("holdt non").review_flags.includes("uavklart_form"));
 assert.equal(byWord("holdt non").sources[0].url,"https://ordbokene.no/bm,nn/non");
 assert.match(byWord("holdt non").meaning,/halde non/);
 assert.equal(byWord("tautonisk").status,"kandidat");
+
+// V80: restrevisjonen skal følge kandidatregisteret uten å telle som betydningsbelegg.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const remaining=data.entries.filter(e=>e.status==='kandidat');
+ assert.equal(review.schema_version,1);
+ assert.equal(new Set(review.entries.map(e=>e.id)).size,review.entries.length);
+ assert.deepEqual(review.entries.map(e=>e.id).sort(),remaining.map(e=>e.id).sort());
+ const allowed=new Set(['mulig_nærform','form_uten_betydning','kontekst_mangler','avgrenset_betydning']);
+ for(const row of review.entries){
+  const entry=remaining.find(e=>e.id===row.id);
+  assert.equal(row.headword,entry.headword);
+  assert.deepEqual(row.original_forms,entry.original_forms);
+  assert.deepEqual(row.batches,entry.batches);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(allowed.has(row.review_status));
+  assert.ok(row.reason.trim().length>10);
+  assert.ok(row.evidence_urls.every(url=>api.safeSource(url)));
+ }
+}
