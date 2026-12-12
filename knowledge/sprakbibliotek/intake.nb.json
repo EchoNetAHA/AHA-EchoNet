@@ -40321,7 +40321,9 @@
         "lesenotater_3"
       ],
       "status": "kildekontrollert",
-      "review_flags": [],
+      "review_flags": [
+        "uavklart_form"
+      ],
       "meaning": "Sammensetning av teglstein og patio: indre gårdsrom med teglstein som bygnings- eller belegningsmateriale. Redaksjonell sammensetningsforklaring basert på NAOBs to oppslagsord; materialets konkrete bruk i originalnotatet er ukjent. Sammenskrevet form ikke direkte belagt.",
       "sources": [
         {
