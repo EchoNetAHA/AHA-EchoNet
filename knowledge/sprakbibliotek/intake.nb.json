@@ -22342,18 +22342,37 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Redsel for eller vegring mot farger, særlig i arkitektur og design. Skrivemåten kromoforbi forekommer i den tilgjengelige tekstuttrekkingen fra Egersunds fargeveileder fra 2018, side 7, der ordet forklares i parentes. Kunsthøgskolen i Oslo dokumenterer formen kromofobi i samme faglige betydning. Sidebildet i fargeveilederen lot seg ikke åpne til visuell kontroll; en mulig trykk- eller tekstuttrekkingsfeil kan derfor ikke utelukkes. Ikke brukt her som medisinsk diagnose.",
+      "sources": [
+        {
+          "title": "Eigersund kommune – Okka farger, fargeveileder for Egersund sentrum (2018), trykt side 7 / PDF-side 9, tekstuttrekk",
+          "url": "https://img1.custompublish.com/getfile.php/4408415.1621.pltpmnitm7zwka/Okka-farger-fargeveileder-01-2018.pdf?return=www.eigersund.kommune.no#page=9",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Kunsthøgskolen i Oslo – Who’s afraid of red and blue? (04.10.2018), formen kromofobi",
+          "url": "https://khio.no/en/events/703",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "medisin"
+          "arkitektur_og_håndverk",
+          "kunst_og_musikk",
+          "farger_og_former"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,

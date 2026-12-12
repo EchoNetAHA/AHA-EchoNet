@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1127);
+assert.equal(api.stats(entries).checked,1128);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1127);
+assert.equal(api.stats(entries).checked,1128);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1458,7 +1458,7 @@ assert.equal(byWord("dem om det").sources[0].url,"https://e24.no/norsk-oekonomi/
 assert.equal(byWord("fusalpjakke").status,"kildekontrollert");
 assert.equal(byWord("fusalpjakke").sources[0].url,"https://fusalp.com/en-au/pages/alpine-memoirs-1");
 assert.equal(byWord("malisè").status,"kandidat");
-assert.equal(byWord("kromoforbi").status,"kandidat");
+assert.equal(byWord("kromoforbi").status,"kildekontrollert");
 
 // V67 – historisk nærform og direkte kontekstbelegg
 assert.equal(byWord("knott i ost").status,"kildekontrollert");
@@ -1507,3 +1507,10 @@ assert.equal(byWord("ha et geip rund kjeften").sources[0].url,"https://naob.no/o
 assert.ok(byWord("ha et geip rund kjeften").review_flags.includes("uavklart_form"));
 assert.equal(byWord("malisè").status,"kandidat");
 assert.equal(byWord("autovogn").status,"kandidat");
+
+// V72 – tekstbelegg, faglig nærform og eksplisitt usikkerhet
+assert.equal(byWord("kromoforbi").sources[0].url,"https://img1.custompublish.com/getfile.php/4408415.1621.pltpmnitm7zwka/Okka-farger-fargeveileder-01-2018.pdf?return=www.eigersund.kommune.no#page=9");
+assert.equal(byWord("kromoforbi").sources[1].url,"https://khio.no/en/events/703");
+assert.ok(byWord("kromoforbi").review_flags.includes("uavklart_form"));
+assert.equal(byWord("kromoforbi").lexical.domains.includes("medisin"),false);
+assert.equal(byWord("misantropologi").status,"kandidat");
