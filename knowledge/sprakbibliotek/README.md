@@ -467,3 +467,59 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+## V72 – originalformen kromoforbi og kvalitetsskille
+2026-12-12: Kromoforbi funnet med eksakt notatstavemåte i tekstuttrekk fra Eigersund kommunes fargeveileder Okka farger (2018), trykt side 7 / PDF-side 9, med parentetisk forklaring redsel for farger. KHiOs utstillingsomtale 04.10.2018 dokumenterer kromofobi i arkitektur og design. To forsøk på å hente PDF-sidebilde feilet; mulig trykk- eller tekstuttrekkingsfeil er derfor eksplisitt markert. Uavklart_form beholdes. Ingen medisinsk diagnose eller ny etymologi påstås. 1128/1170 betydninger registrert som kildekontrollert, hvorav 11 fortsatt har uavklart_form. Dette flagget er ikke i seg selv en fullstendig klassifisering av beleggsstyrke. 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle ID-er og originalformer bevart. Full CI kreves.
+
+### Ny etterkontroll – fortsatt kandidat
+- Malisè: NAOB og Bokmålsordboka dokumenterer malise (https://naob.no/ordbok/malise og https://ordbokene.no/bm/malise); også norsk-polsk ordboks lemmaliste dokumenterer grunnformen. Ingen presis attestasjon av notatets aksentform funnet.
+- Misantropologi: både norsk og dansk albumtittel dokumentert i søkeindeks (https://coldnorthernbreeze.bigcartel.com/product/cnb035-myrlik666-nor-misantropologi-cd og https://www.nocleansinging.com/2017/06/20/an-ncs-album-premiere-and-a-review-undergang-misantropologi/). EasyTrans og YourDictionary gjengir samme definisjon, men gir ikke uavhengig faglig dokumentasjon. Notatets referent fortsatt uavklart.
+- Pistus: treff på personnavn/brukernavn, vinbetegnelse og latinsk partisipp er ikke belegg for tilsiktet notatbetydning.
+- Autovogn: Kryssordboka har ordet under bil og kjøretøy; norsk forumordliste fra 2009 har formen uten definisjon. Dansk jernbanehistorisk treff gjelder transport av biler på tog. Ikke grunnlag for entydig historisk norsk betydning.
+- Hedensk lykke: søkeresultat fra essay om lykke som hedensk kategori, ikke attestasjon av hele notatformen.
+- Rommelsk strategi: svensk rommelsk belagt i Svensk Tidskrift 1953; norsk uttrykk ikke fastslått.
+- Forvisserlig, flettstaur, sprekkåpent, stolpetufs, tautonisk, kaldvølne, emigrantus emeritus, prenosjonelle, et perlekjede av latter, overdimensjonale samtaler, profan auraopplevelse, skal du synde skal det svi, rote i spinatsuppen, hasidisk mundur, sukkertøybryster, jævla god seksti, holdt non og der ligger huneren begravet: ingen tilstrekkelig presis ny kilde i målrettede søk. Ingen statusendring.
+
+### Restregister V72 – 42 kandidater
+- sp-00043: autovogn (talemater_1)
+- sp-00126: der ligger huneren begravet (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00295: få på pungen (ordliste_2)
+- sp-00303: gamle kalosj (ordliste_2)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00370: hasidisk mundur (lesenotater_3)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00458: jerry (lesenotater_3)
+- sp-00467: jævla god seksti (talemater_1)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00605: malisè (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00819: sitter som skudd i ost (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
