@@ -61,11 +61,11 @@ jobs:
       - name: Download and verify pinned public weights
         run: python experiments/dialectical-qwen3-reference/reference.py download "$RUNNER_TEMP/qwen3-reference"
       - name: Run three successive source encounters
-        run: node scripts/run-dialectical-qwen3-sequence.mjs "$RUNNER_TEMP/qwen3-reference" "$RUNNER_TEMP/qwen3-results" --allow-local-synthetic
+        run: node scripts/run-dialectical-qwen3-sequence.mjs "$RUNNER_TEMP/qwen3-reference" "$RUNNER_TEMP/qwen3-results" --allow-local-synthetic critical-norwegian-v1
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qwen3-sequence-costumes
+          name: qwen3-sequence-costumes-critical-norwegian-v1
           path: ${{ runner.temp }}/qwen3-results/
           if-no-files-found: warn
           retention-days: 14
