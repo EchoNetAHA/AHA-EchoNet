@@ -20960,18 +20960,44 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I uttrykket gå som knott i ost: gå greit, lett eller uten vesentlige problemer. Redaksjonell kontekstforklaring basert på flere selvstendige bruksbelegg fra 2009–2011; ordrekken er også belagt i Klassekampen 26.06.2004. Uttrykkets opphav er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Klassekampen – For å si det sånn, 26.06.2004",
+          "url": "https://klassekampen.no/artikkel/2004-06-26/for-a-si-det-sann",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "ByggeBolig – Fjerne fjell i kjeller, innlegg 29.09.2010",
+          "url": "https://byggebolig.no/grunnarbeider-mur-og-betong/fjerne-fjell-i-kjeller/msg222736",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Norbrygg – Lodding av myke kobberrør, innlegg 21.10.2011",
+          "url": "https://forum.norbrygg.no/threads/lodding-av-myke-kobberror.7553/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
       ],
-      "meaning": null,
-      "sources": [],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -45707,16 +45733,37 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Ungdomsårene, særlig tiden som ung mann. Redaksjonell forklaring av sammensetningen; den danske historiske formen Ynglingedage er belagt i Ordbog over det danske Sprog under Rose. Norsk grunnord yngling er dokumentert i NAOB. Den nøyaktige norske flertallsformen er ikke selvstendig belagt her.",
+      "sources": [
+        {
+          "title": "Ordbog over det danske Sprog – Rosen/Rose, litterært belegg for Ynglingedage",
+          "url": "https://www.ordnet.dk/ods/ordbog/Rosen",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Det Norske Akademis ordbok – yngling",
+          "url": "https://naob.no/ordbok/yngling_1",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
