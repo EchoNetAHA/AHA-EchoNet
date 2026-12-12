@@ -287,3 +287,40 @@ test("simulated conclusions require the right day, destination, place and role",
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+test("annual visits compare absolute and relative gains from verbatim sources", async()=>{
+  const a = "I 2022 tok Nord park imot 240 besøk. I 2023 var besøkstallet 300.";
+  const b = "Tilsvarende besøkstall for Sør park var 80 i 2022 og 120 i 2023.";
+  for (const [other, expected] of [
+    [b, /Nord park hadde størst .*60 mot 40.*Sør park hadde størst prosentvis vekst \(50 % mot 25 %/],
+    [b.replace("120","95"), /Nord park hadde størst .*60 mot 15 for Sør park.*25 % mot 18,8 %/]
+  ]) for (const pair of [[a,other],[other,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [candidate] = result.synthesis.candidates;
+    assert.match(candidate.insight,expected);
+    assert.deepEqual(candidate.evidence.map(e=>e.quote),pair);
+  }
+  for (const other of [b.replace("2022","2021"), b.replace("Sør","Nord"), b.replace("120","100"),
+    b.replace("80","0"), b+" Tallet er foreløpig.", b.replace("besøkstall","utlånstall")]) {
+    assert.deepEqual((await evaluate(a,other)).synthesis.candidates,[]);
+  }
+});
+
+test("the following year must align with the explicit interval", async()=>{
+  const a = "I 2024 fikk tegnekurset 50 påmeldinger. Året etter var tallet 75.";
+  const b = "Malekurset gikk fra 300 påmeldinger i 2024 til 345 i 2025.";
+  for (const [other, expected] of [
+    [b, /Malekurset .*45 mot 25.*Tegnekurset .*50 % mot 15 %/],
+    [b.replace("345","315"), /Tegnekurset .*25 mot 15 for Malekurset.*50 % mot 5 %/]
+  ]) for (const pair of [[a,other],[other,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [candidate] = result.synthesis.candidates;
+    assert.match(candidate.insight,expected);
+    assert.deepEqual(candidate.evidence.map(e=>e.quote),pair);
+  }
+  for (const other of [b.replace("2025","2026"), b.replace("påmeldinger","besøk"), b.replace("Malekurset","Tegnekurset")]) {
+    assert.deepEqual((await evaluate(a,other)).synthesis.candidates,[]);
+  }
+});
