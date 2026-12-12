@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1119);
+assert.equal(api.stats(entries).checked,1124);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1119);
+assert.equal(api.stats(entries).checked,1124);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1465,11 +1465,32 @@ assert.equal(byWord("knott i ost").status,"kildekontrollert");
 assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artikkel/2004-06-26/for-a-si-det-sann");
 assert.equal(byWord("ynglingedager").status,"kildekontrollert");
 assert.equal(byWord("ynglingedager").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Rosen");
-assert.equal(byWord("sigrumpa").status,"kandidat");
+assert.equal(byWord("sigrumpa").status,"kildekontrollert");
 assert.equal(byWord("stivsinnet blindhet").status,"kandidat");
 
 // V68 – dokumentert dialektkrysshenvisning og usikre nærformer
 assert.equal(byWord("ølgubbe").status,"kildekontrollert");
 assert.equal(byWord("ølgubbe").sources[0].url,"https://abcdocz.com/doc/2806846/last-ned-ordlista----verdal-historielag");
-assert.equal(byWord("klondrian").status,"kandidat");
+assert.equal(byWord("klondrian").status,"kildekontrollert");
 assert.equal(byWord("lassiss").status,"kandidat");
+
+// V69 – redaksjonelle billedforklaringer; usikker originalform beholdt
+assert.equal(byWord("blå som lapis").status,"kildekontrollert");
+assert.equal(byWord("blå som lapis").sources[0].url,"https://snl.no/lapis_lazuli");
+assert.ok(byWord("blå som lapis").review_flags.includes("uavklart_form"));
+assert.equal(byWord("giacometti-tynn").status,"kildekontrollert");
+assert.equal(byWord("giacometti-tynn").sources[0].url,"https://snl.no/Alberto_Giacometti");
+assert.ok(byWord("giacometti-tynn").review_flags.includes("uavklart_form"));
+assert.equal(byWord("teglsteinspatio").status,"kildekontrollert");
+assert.equal(byWord("teglsteinspatio").sources[0].url,"https://naob.no/ordbok/patio");
+assert.ok(byWord("teglsteinspatio").review_flags.includes("uavklart_form"));
+assert.equal(byWord("misantropologi").status,"kandidat");
+assert.equal(byWord("tanngard av perlemor").status,"kandidat");
+
+// V70 – direkte bruksbelegg med usikker nærform
+assert.equal(byWord("klondrian").status,"kildekontrollert");
+assert.equal(byWord("klondrian").sources[0].url,"https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/");
+assert.ok(byWord("klondrian").review_flags.includes("uavklart_form"));
+assert.equal(byWord("sigrumpa").status,"kildekontrollert");
+assert.equal(byWord("sigrumpa").sources[0].url,"https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/");
+assert.ok(byWord("sigrumpa").review_flags.includes("uavklart_form"));
