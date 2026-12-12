@@ -309,3 +309,88 @@ Tre eksisterende kandidater dokumentert 2026-12-12: ilddrake (direkte norsk saga
 - autovogn: norsk kryssordbelegg og danske historiske treff gir ikke sikkert norsk faglig belegg.
 - ølgubbe: to ulike betydninger i indekserte trønderordlister; direkte sider lot seg ikke åpne ved etterkontrollen.
 - flettstaur, forvisserlig, ynglingedager, sprekkåpent, sigrumpa, stivsinnet blindhet, få på pungen, stolpetufs og linseprins: nye målrettede søk uten tilstrekkelig direkte kilde i denne gjennomgangen.
+
+## V67 – historisk belegg og uttrykksbruk
+To nye kildekontrollerte oppføringer 2026-12-12: knott i ost (Klassekampen 2004 og uavhengige daterte bruksbelegg; redaksjonell kontekstforklaring), ynglingedager (historisk dansk Ynglingedage i ODS, norsk grunnord i NAOB; norsk sammensatt form ikke direkte belagt). 1118/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle ID-er, originalformer og grupper bevart. Full CI gjenstår.
+
+### Etterkontroll – fortsatt kandidater
+- sigrumpa: direkte formbelegg 11.08.2001 på https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/; NAOB dokumenterer sidrumpet/sidrumpa, https://naob.no/ordbok/sidrumpet. Primærkilden NRK 15.03.2025 har faktisk sidrumpa, ikke sigrumpa slik forumgjengivelsen lød. Kobling mellom formene er plausibel, men ikke fastslått.
+- stivsinnet blindhet: primærkilde funnet i Obamas pressekonferanse 27.06.2010, https://obamawhitehouse.archives.gov/the-press-office/remarks-president-obama-g-20-press-conference-toronto-canada; originalen har willful blindness to consistent problems. Norsk oversettelse i indeksert sitatsamling https://livet.se/ord/rubrik/livets_utmaningar/9812_f%C3%B6r%C3%A4ndring_och_utveckling kunne ikke åpnes direkte. Behold som kandidat til norsk belegg er kontrollert.
+- ølgubbe: indeksert Verdalsbilder-ordliste viser både vedskive og varm luftlomme, https://verdalsbilder.no/TronderOrd.php?s_Beskriv=&tronderordDir=DESC&tronderordOrder=Sorter_Ordet&tronderordPage=1&tronderordPageSize=100. Direkte åpning feilet; ikke godkjent. Ordliste på ordoguttrykk.wordpress.com viser en omtale datert 10.07.2014, men artikkel ikke tilgjengelig.
+- gamle kalosj: indeksert Kulturelle fotspor s. 12 gjengir Jan Erik Vold, https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12; direkte side krever JavaScript. Tilsiktet notatbetydning og referent ikke fastslått.
+- autovogn: norsk kryssordkilde og danske treff med annen betydning, fortsatt utilstrekkelig. vedklemme: nettbutikkbelegg kan være maskinoversettelse; ingen sikker notatbetydning. få på pungen: ordlister uten definisjon. forvisserlig, flettstaur, sprekkåpent, blå som lapis, et perlekjede av latter, tanngard av perlemor, hasidisk mundur og teglsteinspatio: målrettede søk uten tilstrekkelig belegg.
+
+### Arbeidsregister for alle 52 resterende kandidater
+Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Originalnotater må oppsøkes der formuleringen er løsrevet. Ikke oppgradere ved ren gjetning.
+
+#### Original notatkontekst eller mulig sitat
+- sp-00126: der ligger huneren begravet (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-00303: gamle kalosj (ordliste_2)
+- sp-00356: ha et geip rund kjeften (talemater_1)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00467: jævla god seksti (talemater_1)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00819: sitter som skudd i ost (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-01168: blå som lapis (notat_7)
+- sp-01123: giacometti-tynn (notat_4)
+- sp-01122: stivsinnet blindhet (notat_4)
+
+#### Ordform, dialekt eller mulig normalisering
+- sp-00137: din sprett (talemater_1)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00295: få på pungen (ordliste_2)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00502: klondrian (ordliste_2)
+- sp-01153: kromoforbi (notat_6)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00605: malisè (ordliste_2)
+- sp-00646: mæland (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-00817: sigrumpa (ordliste_2)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01098: ølgubbe (talemater_1)
+
+#### Faglig referent eller sammensetning
+- sp-00043: autovogn (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00370: hasidisk mundur (lesenotater_3)
+- sp-00458: jerry (lesenotater_3)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00965: teglsteinspatio (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
+
+## V68 – dialektbelegg og kildekritisk restgjennomgang
+2026-12-12: Ølgubbe dokumentert gjennom åpnet tekstgjengivelse av Verdal historielags ordliste (krysshenvisninger ved godværsdis/varmedis). Verdalsbilders to indekserte oppføringer 10411 og 9989 har henholdsvis varm luftlomme og vedskive, men direkte åpning feilet; dette markeres i teksten og teller ikke som selvstendige verifiserte betydninger. Norsk Ordboks indekserte artikkel øl (norrønt ylr, varme) viser henvisning fra ølgubbe; ingen ny etymologi for sammensetningen godkjent. 1119/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. 51 kandidater gjenstår. Alle tidligere ID-er, originalformer og grupper beholdt. Full CI kreves.
+
+### Kildekritiske funn – fortsatt kandidater
+- Klondrian, lassiss, linseprins, sigrumpa, gamle kalosj og egge seg ut forekommer i den samme åpnete ordsamlingen: https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/ . Dette er formbelegg, ikke en ordbok. En annen ordsamling, https://grubstad.blogspot.com/2025/06/blog-post.html , har lassiss og få på pungen, men klodrian i stedet for klondrian. Samlingene kan være avhengige av hverandre. Notatenes konkrete opphav er ikke fastslått.
+- Klondrian: NAOBs direkte artikkel https://naob.no/ordbok/klodrian dokumenterer klodrian som klossete person, med litterære belegg tilbake til 1842. Ikke tilstrekkelig til sikker identifikasjon av klondrian. Sigrumpa: direkte bruksbelegg på Flightsim 2001 er kontrollert på nytt; NAOBs sidrumpet har både konkret og overført betydning. Forholdet mellom formene fortsatt uavklart.
+- Linseprins: NRK P3s arkiv https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/ viser form i navneoppramsing, ikke sikker betydning.
+- Autovogn: norsk kryssordbok registrerer formen under bil/kjøretøy, https://kryssord.no/kryssordbok/bil . Historisk norsk betydningsbelegg mangler. Danske treff kan gjelde jernbanevogn for biler; ikke overfør disse automatisk.
+- Være flaskefôr: Bergens Sjøfartsmuseum https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/ dokumenterer gjenstanden flaskefor. Vendingen være flaskefôr er fortsatt uavklart.
+- Jerry: Bokmåls- og Nynorskordboka https://ordbokene.no/bm%2Cnn/jerrykanne dokumenterer det engelske slanggrunnlaget for jerrykanne. Ingen sikker notatbetydning for jerry alene.
+- Dtille spørsmål rett på klingen: form og kontekst fortsatt uavklart; andre kilder dokumenterer gå noen på klingen, ikke hele originalformen. Ikke normalisert.
+- Rommelsk strategi, kaldvølne, pistus, stolpetufs, flettstaur, forvisserlig, dølamoral, sprekkåpent, teglsteinspatio, hasidisk mundur og kladdkokt ris: målrettede søk ga ikke tilstrekkelig belegg i denne runden.
+- OneNote: den tilkoblede kontoen returnerte ingen eide notatbøker. Ingen påstand om at originalnotatene ikke finnes; kontekstkontroll gjenstår.
