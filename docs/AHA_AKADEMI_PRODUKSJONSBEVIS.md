@@ -1,0 +1,5 @@
+# Akademiet – direkte produksjonsbevis
+
+GitHub Pages deploy success og lokal browser-CI er ikke direkte live-verifikasjon. Den separate, skrivebeskyttede workflowen Academy Pages live verification kjører etter godkjent main-deploy og kan også startes manuelt på main. Den kontrollerer seks sentrale akademisider, tilhørende moduler og aktiv tidslinjekilde mot eksakte bytes i den deployede revisjonen. Ved forsinket deploy prøver den igjen; HTTP-feil, omdirigering eller hashavvik gir feil. En nyere parallell deploy kan gi mismatch og må avklares mot riktig revisjon, ikke godkjennes som samme deploy.
+
+Testen er HTTP-/filintegritet, ikke en faktisk visuell iPad-test på produksjons-URL. Behold eksisterende browser-CI og alle obligatoriske gates. Denne kontrollen endrer ikke deploy, workflow-krav eller kildeinnhold. Ingen credentials, skrivetilgang eller bruk av kode fra ubetrodd PR i workflow_run. Test med mock transport dekker feil og riktig innhold; live-bevis foreligger først etter reell kjøring på main.
