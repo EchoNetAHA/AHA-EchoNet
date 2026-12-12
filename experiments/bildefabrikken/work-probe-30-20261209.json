@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "orderId": "work-probe-30-20261209",
+  "mode": "isolated-capability-test",
+  "requestedImages": 30,
+  "engine": "ChatGPT built-in image generation",
+  "separatePaidApiAllowed": false,
+  "runwayAllowed": false,
+  "productionPublicationAllowed": false,
+  "trigger": "pull_request.ready_for_review",
+  "status": "awaiting-trigger-configuration",
+  "motifs": [
+    {
+      "id": "probe-01",
+      "brief": "Én gul sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-02",
+      "brief": "Én gul trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-03",
+      "brief": "Én gul kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-04",
+      "brief": "Én gul stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-05",
+      "brief": "Én gul sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-06",
+      "brief": "Én blå sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-07",
+      "brief": "Én blå trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-08",
+      "brief": "Én blå kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-09",
+      "brief": "Én blå stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-10",
+      "brief": "Én blå sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-11",
+      "brief": "Én rød sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-12",
+      "brief": "Én rød trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-13",
+      "brief": "Én rød kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-14",
+      "brief": "Én rød stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-15",
+      "brief": "Én rød sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-16",
+      "brief": "Én grønn sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-17",
+      "brief": "Én grønn trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-18",
+      "brief": "Én grønn kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-19",
+      "brief": "Én grønn stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-20",
+      "brief": "Én grønn sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-21",
+      "brief": "Én oransje sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-22",
+      "brief": "Én oransje trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-23",
+      "brief": "Én oransje kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-24",
+      "brief": "Én oransje stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-25",
+      "brief": "Én oransje sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-26",
+      "brief": "Én lilla sirkel midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-27",
+      "brief": "Én lilla trekant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-28",
+      "brief": "Én lilla kvadrat midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-29",
+      "brief": "Én lilla stjerne midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    },
+    {
+      "id": "probe-30",
+      "brief": "Én lilla sekskant midt i en enkel, kvadratisk illustrasjon på mørk bakgrunn. Ingen tekst."
+    }
+  ]
+}
