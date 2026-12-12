@@ -229,3 +229,83 @@ Tre kandidater gjennomgått 2026-12-10: komme bums på meg, edle herre og utilhy
 
 ## V63 – 1100 registrerte kildekontrollerte oppføringer
 Ni kandidater gjennomgått 2026-12-10: bøtteknott, noksagt, brillefin, skrabbelars, skrabbis, blodtåka, fader rullan, skittenromantisk, død og grønne erter. NAOB, Bokmålsordboka, Språkrådet og direkte bruksbelegg i norske redaksjonelle kilder. Skiller ordbokbetydning fra konteksttolkning. Tre nye etymologiske opplysninger, inkludert eksplisitt usikkerhet om brillefin. 1100/1170, 642 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle tidligere data, originalformer og ID-er bevart. Full CI gjenstår.
+
+## V64 – 1106 registrerte kildekontrollerte oppføringer
+Seks kandidater gjennomgått 2026-12-10: gamle bardun, i all verdens land og rike, nå skal de fattige få wienerbrød, nisseluementalitet, sett at vi sier det sånn, før var jeg i tvil, nå er jeg ikke så sikker lenger. 35 kandidater undersøkt med målrettede nettsøk; 29 beholdt som kandidater. NAOB og direkte bruksbelegg; wienerbrød og det humoristiske tvil-uttrykket har nærformbelegg, ikke fullstendig originalform. Ingen ny etymologi påstått. 1106/1170, 642 etymologiske opplysninger, 214 grupper, 968 eksempler. Tidligere data og ID-er bevart. Full CI gjenstår.
+
+### V64 – undersøkte, fortsatt uavklarte kandidater
+- dem om det: forum- og brukstreff, trenger sikrere kilde.
+- sprekkåpent: ingen relevant presis kilde funnet.
+- forvisserlig: treff for forvisse, ikke originalformen.
+- sigrumpa: indirekte gjengivelse av NRK-anmeldelse; primærkilde blokkert.
+- ynglingedager: ingen presis kilde.
+- ølgubbe: lokal ordliste har to ulike betydninger, uklar notatkontekst.
+- vedklemme: produktbetegnelse, ikke sikker notatbetydning.
+- linseprins: bruk i NRK-arkiv uten tilstrekkelig betydningskontekst.
+- få på pungen: ordlistetreff uten betydning.
+- være flaskefôr: museumsbelegg for flaskefôr som gjenstand, ikke uttrykket.
+- dølamoral: ingen presis kilde.
+- autovogn: kryssordtreff, ikke tilstrekkelig faglig eller historisk kilde.
+- skal du synde skal det svi: ingen presis kilde.
+- hasidisk mundur: ingen presis kilde.
+- fusalpjakke: ingen presis kilde.
+- gamle kalosj: litterært treff, men uklar betydning og kontekst.
+- stolpetufs: ingen presis kilde.
+- sukkertøybryster: ingen presis kilde.
+- teglsteinspatio: ingen presis kilde.
+- misantropologi: ingen presis kilde.
+- kromoforbi: ingen presis kilde.
+- ilddrake: originalform ikke bekreftet.
+- klondrian: originalform ikke bekreftet.
+- han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er: ingen presis kilde.
+- nei nå gir jeg meg over til kattemusikken: forum dokumenterer formen, betydning ikke tilstrekkelig avklart.
+- din sprett: Nynorskordboka har sprett om en spirrevipp, ikke hele tiltalen.
+- ruse sine krigsmaskiner: ingen presis kilde.
+- et perlekjede av latter: ingen presis kilde.
+- ha et geip rund kjeften: ordboka dokumenterer geip, men ikke den fulle notatformen.
+
+## V65 – 1113 registrerte kildekontrollerte oppføringer
+Sju kandidater dokumentert 2026-12-10: apeloff, brillejesus, bøtteballetten, gutten i røyken, dreden, samarie, valutaslanger, kinnhester og knehøner. NAOB, Bokmålsordboka, Venneslamålets ordliste (side 107, kontrollert sidebilde), Store norske leksikon og 730.no (sekundært formbelegg for ordlek). Tre etymologiske opplysninger, med usikkerhetsforbehold for brillejesus. Originalformflagget fjernet fra dreden, samarie og den dokumenterte ordrekken; sensitiv markering beholdt for brillejesus. 1113/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Full CI gjenstår.
+
+### V65 – 28 undersøkte, fortsatt uavklarte kandidater
+- hedensk lykke: Ingen entydig kontekst funnet.
+- tanngard av perlemor: Treff med begge enkeltord, men ikke hele vendingen.
+- kladdkokt ris: Ingen presis kilde i søk på full form eller kladdkokt.
+- kaldvølne: Ingen entydig kilde på originalform eller kaldvølen.
+- emigrantus emeritus: Ingen sikker kilde på hele uttrykket.
+- blå som lapis: Ingen presis treffkontekst for sammenligningen.
+- flettstaur: Ingen sikker ordbokartikkel.
+- giacometti-tynn: Ingen direkte formbelegg.
+- tautonisk: Forumtreff, ikke nok til å fastslå betydning eller normalform.
+- egge seg ut: Forumdiskusjon nevner formen, men mangler forklaring.
+- jerry: Navnebelegg og engelsk slanggrunnlag i jerrykanne; notatbetydningen er flertydig.
+- lassiss: Ingen presis norsk kilde.
+- malisè: NAOB dokumenterer malise, men originalens aksentform og tilsiktet betydning må avklares.
+- pistus: Ingen sikker norsk betydning.
+- rommelsk strategi: Ingen presis kilde på norsk ordkombinasjon.
+- knott i ost: Flere forumtreff, omdiskutert betydning; ingen sikker ordbokforklaring.
+- sitter som skudd i ost: Ingen direkte treff for hele originalformen.
+- profan auraopplevelse: Ingen presis kilde.
+- overdimensjonale samtaler: Ingen presis kilde.
+- prenosjonelle: Ingen presis kilde.
+- stivsinnet blindhet: Sitater på sekundære sitatsider, original tale ikke kontrollert.
+- rote i spinatsuppen: Ingen presis kilde.
+- der ligger huneren begravet: Ingen sikker treff på originalformen.
+- jævla god seksti: Ingen relevant treff på hele formen.
+- holdt non: Ingen entydig form eller betydning.
+- dtille spørsmål rett på klingen: Ingen presis treff på originalform.
+- taterbytte: Ingen sikker kilde; sensitiv markering beholdt.
+- mæland: Treff for steds- og slektsnavn, ikke sikker notatbetydning.
+
+## V66 – ny kildegjennomgang etter V65
+Tre eksisterende kandidater dokumentert 2026-12-12: ilddrake (direkte norsk sagakontekst, NAOBs nærform ilddrage), dem om det (E24-kronikk 07.09.2025, konteksttolkning), fusalpjakke (produsentens historiske arkiv og norsk forhandler; sammensetningsforklaring, ikke direkte belegg på sammenskrevet form). 1116/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle 1170 ID-er og originalformer bevart. Full CI gjenstår.
+
+### Ny etterkontroll – ikke godkjent
+- malisè: Bokmålsordboka har malise, https://ordbokene.no/nob/bm/malise (ondskap/skadefryd); notatets aksentform og tilsiktede betydning uavklart.
+- kromoforbi: sannsynlig nærform kromofobi, dokumentert i faglig arkitekturdiskurs (https://khio.no/en/events/703); ingen bekreftelse av originalform.
+- tautonisk: tautologisk er dokumentert i NAOB (https://naob.no/ordbok/tautologisk); kobling til originalformen ikke fastslått.
+- kaldvølne: kaldvoren finnes i NAOB (https://naob.no/ordbok/kaldvoren); ikke grunnlag for å identifisere notatformen med denne.
+- klondrian: flere uformelle norske treff, blant annet https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/; ingen sikker definisjon eller forhold til nærformer.
+- autovogn: norsk kryssordbelegg og danske historiske treff gir ikke sikkert norsk faglig belegg.
+- ølgubbe: to ulike betydninger i indekserte trønderordlister; direkte sider lot seg ikke åpne ved etterkontrollen.
+- flettstaur, forvisserlig, ynglingedager, sprekkåpent, sigrumpa, stivsinnet blindhet, få på pungen, stolpetufs og linseprins: nye målrettede søk uten tilstrekkelig direkte kilde i denne gjennomgangen.
