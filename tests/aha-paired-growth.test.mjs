@@ -486,3 +486,28 @@ test("a count reference needs an adjacent unambiguous anchor inside the quote",a
     if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),evidence.map(e=>e.quote));
   }
 });
+
+test("multi-actor summaries require each cited source to contribute its own count",async()=>{
+  const april = "Vest filial registrerte 120 utlån i april.";
+  const may = "Vest filial registrerte 150 utlån i mai.";
+  const east = may.replace("Vest","Øst");
+  const first = "Rapporten omfatter begge bibliotekene. "+april+" Øst filial registrerte 150 utlån i april.";
+  const summary = april+" "+may;
+  for (const [note,record,claim,valid] of [
+    [first,may,summary,true],[first,east,april+" "+east,true],
+    [first,east,summary,false],[first,may.replace("utlån","besøk"),summary,false],
+    [first,may.replace("mai","juni"),summary,false],[first,april,summary,false],
+    [first,may.replace("150","90"),summary,false],[first+" "+may,april,summary,false],
+    [first+" "+may,east,summary,false],[first,may,summary+" "+east,false],
+    [first,may+" "+east,summary+" "+east,true]
+  ]) for (const reverse of [false,true]) {
+    const article = "Begge filialene var åpne hele måneden. "+record+" Vest filial holdt lesekvelder i mai.";
+    const pair = reverse ? [article,note] : [note,article];
+    const evidence = pair.map(quote=>({quote,role:"supports"}));
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:claim,abstraction:"Sammenlign filialenes tall.",why_it_matters:"Kontroller grunnlaget før planlegging.",
+      uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({record,claim,errors:result.validation_errors}));
+    if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_not_confirmed"));
+  }
+});

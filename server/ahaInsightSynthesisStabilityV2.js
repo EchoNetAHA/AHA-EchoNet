@@ -626,7 +626,9 @@ function unsupportedCountComparison(candidate,quotes,pair) {
 }
 
 function unsupportedReportedCount(candidate, quotes, pair) {
-  const claims = visibleAssertionFields.flatMap(field=>countReadings(String(candidate[field] ?? "")));
+  const insight = countReadings(String(candidate.insight ?? ""));
+  const claims = insight.concat(visibleAssertionFields.filter(field=>field !== "insight")
+    .flatMap(field=>countReadings(String(candidate[field] ?? ""))));
   if (!claims.length) return false;
   const support = new Map(claims.map(claim=>[claim,new Set()]));
   for (const source of ["note","article"]) {
@@ -642,6 +644,20 @@ function unsupportedReportedCount(candidate, quotes, pair) {
           !cited.some(item=>item.key === claim.key && supports(item))) return true;
       support.get(claim).add(source);
     }
+  }
+  // A missing actor/measure/period match is just as significant as a
+  // conflicting value. Topic overlap alone cannot substantiate a number.
+  if (claims.some(claim=>support.get(claim).size === 0)) return true;
+
+  // For summaries made entirely of counts, each source must contribute
+  // a distinct observation. Repeating a count adds no independent evidence.
+  if (insight.length > 1 && insight.length === scopedSentences(candidate.insight).filter(line=>line.trim()).length) {
+    const independent = new Set();
+    for (const claim of insight) {
+      const sources = support.get(claim);
+      if (sources.size === 1) independent.add([...sources][0]);
+    }
+    if (independent.size !== 2) return true;
   }
   for (const claim of claims) {
     if (!claim.anchor) continue;
