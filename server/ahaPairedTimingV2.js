@@ -539,27 +539,60 @@ export function datedEntranceObservation(candidate,sourcePair,exactQuotes) {
   return {errors,anchors};
 }
 
-const travelDay = "(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)";
-const showEnd = new RegExp(String.raw`^Teaterforestillingen slutter ${travelDay} klokken (${clockValue})\. Det tar minst (.+?) å gå fra teatret til kaia\.$`, "iu");
-const lastFerry = new RegExp(String.raw`^${travelDay} går siste ferge fra kaia klokken (${clockValue})\.$`, "iu");
+const travelDay = "(?<day>mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)";
+const atTime = String.raw`(?:klokken|kl\.) (?<time>${clockValue})`;
+const eventName = "(?<event>teaterforestillingen|konserten|forestillingen)";
+const destination = "(?<place>kaia|stasjonen|bussterminalen)";
+const service = "(?<mode>ferge|tog|buss)";
+const exactSchedule = pattern => new RegExp("^"+pattern+"\\.$","iu");
+const ending = [
+  exactSchedule(`${eventName} slutter ${travelDay} ${atTime}`),
+  exactSchedule(`${eventName} er (?:ferdig|over) ${atTime} ${travelDay}`),
+  exactSchedule(`på ${travelDay} er ${eventName} (?:over|ferdig) ${atTime}`)
+];
+const walkTime = [
+  exactSchedule(`det tar minst (?<duration>.+?) å gå fra (?<origin>teatret|konsertlokalet) til ${destination}`),
+  exactSchedule(`fra (?<origin>teatret|konsertlokalet) til ${destination} er det minst (?<duration>.+?) gange`),
+  exactSchedule(`regn med minst (?<duration>.+?) til fots derfra til ${destination}`)
+];
+const departures = [
+  exactSchedule(`${travelDay} går siste ${service} fra ${destination} ${atTime}`),
+  exactSchedule(`${travelDay}ens siste ${service} går fra ${destination} ${atTime}`),
+  exactSchedule(`siste ${service} fra ${destination} på ${travelDay} har avgang ${atTime}`)
+];
 
-function ferryMargin(note, article) {
-  const show = showEnd.exec(note);
-  const ferry = lastFerry.exec(article);
-  if (!show || !ferry || show[1].toLowerCase() !== ferry[1].toLowerCase()) return null;
-  const walk = gapMinutes(show[3]);
-  const earliest = clockMinutes(show[2]) + walk;
-  if (!walk || earliest >= 1440) return null;
+function scheduleFieldsFor(patterns, text) {
+  for (const pattern of patterns) {
+    const match = pattern.exec(text);
+    if (match) return match.groups;
+  }
+  return null;
+}
+
+function travelMargin(note, article) {
+  const parts = note.toLowerCase().split(/(?<=\.)\s+(?=det tar|fra |regn med)/u);
+  if (parts.length !== 2) return null;
+  const show = scheduleFieldsFor(ending,parts[0]);
+  const walk = scheduleFieldsFor(walkTime,parts[1]);
+  const departure = scheduleFieldsFor(departures,article.toLowerCase());
+  if (!show || !walk || !departure || show.day !== departure.day || walk.place !== departure.place) return null;
+  const venue = show.event === "konserten" ? "konsertlokalet" : "teatret";
+  if (walk.origin && walk.origin !== venue) return null;
+  const duration = gapMinutes(walk.duration.replace(/minutters$/u,"minutter"));
+  if (!duration) return null;
+  const earliest = clockMinutes(show.time) + duration;
+  if (earliest >= 1440) return null;
   const arrival = Math.floor(earliest/60)+"."+String(earliest%60).padStart(2,"0");
-  const margin = clockMinutes(ferry[2])-earliest;
+  const margin = clockMinutes(departure.time)-earliest;
   const minutes = Math.abs(margin) === 1 ? "1 minutt" : Math.abs(margin)+" minutter";
-  let timing = "akkurat når siste ferge går";
-  if (margin < 0) timing = `${minutes} etter at siste ferge har gått`;
-  if (margin > 0) timing = `i beste fall ${minutes} før siste ferge går`;
+  const last = "siste "+departure.mode;
+  let timing = `akkurat når ${last} går`;
+  if (margin < 0) timing = `${minutes} etter at ${last} har gått`;
+  if (margin > 0) timing = `i beste fall ${minutes} før ${last} går`;
   return {
-    insight:`Etter teaterforestillingen ${show[1].toLowerCase()} er du tidligst på kaia klokken ${arrival}, ${timing}.`,
-    why_it_matters:margin < 0 ? "Planlegg en annen hjemreise hvis du vil se hele forestillingen." :
-      "Sjekk oppmøtefristen på kaia før du velger hjemreise.",
+    insight:`Etter ${show.event} ${show.day} er du tidligst på ${walk.place} klokken ${arrival}, ${timing}.`,
+    why_it_matters:margin < 0 ? `Planlegg en annen hjemreise hvis du vil se hele ${show.event}.` :
+      `Sjekk oppmøtefristen på ${walk.place} før du velger hjemreise.`,
     uncertainty:"Gangtiden er en nedre grense. Ombordstigning kan stenge før avgang."
   };
 }
@@ -569,30 +602,47 @@ const people = "([1-9]\\d{0,3}|[a-zæøåé]+)";
 const staffingNeed = new RegExp(String.raw`^På dugnaden trengs ${people} frivillige samtidig mellom klokken ${shiftHour} og ${shiftHour}\.$`, "iu");
 const roster = new RegExp(String.raw`^${people} frivillige er satt opp fra ${shiftHour} til ${shiftHour}\. ${people} andre (?:møter klokken ${shiftHour}|jobber fra ${shiftHour} til ${shiftHour})\.$`, "iu");
 
+const dutyPlace = "([a-zæøå-]+)";
+const dutyRole = "(verter|vakter|frivillige)";
+const venueNeed = exactSchedule(`vi trenger ${people} ${dutyRole} i ${dutyPlace} hele tidsrommet ${shiftHour}[–-]${shiftHour}`);
+const venuePlan = exactSchedule(String.raw`${people} ${dutyRole} (?:står|jobber) i ${dutyPlace} fra ${shiftHour} til ${shiftHour}\. de øvrige ${people} jobber der fra ${shiftHour} til ${shiftHour}`);
+
 function shiftCoverage(note, article) {
+  const demand = venueNeed.exec(note.toLowerCase());
+  const shifts = venuePlan.exec(article.toLowerCase());
+  if (demand && shifts && demand[2] === shifts[2] && demand[3] === shifts[3]) {
+    return coverage({count:demand[1], start:demand[4], end:demand[5], place:`I ${demand[3]}`, role:demand[2]},
+      [[shifts[1],shifts[4],shifts[5]], [shifts[6],shifts[7],shifts[8]]]);
+  }
   const need = staffingNeed.exec(note);
   const plan = roster.exec(article);
   if (!need || !plan) return null;
-  const [required,first,second] = [need[1],plan[1],plan[4]].map(word=>parseCardinal(word.toLowerCase()));
-  if (!required || !first || !second) return null;
-  const start = Number(need[2]), end = Number(need[3]);
-  const from = Number(plan[2]), until = Number(plan[3]);
-  if (start >= end || from >= until) return null;
-  // Arrival alone establishes absence before that hour, not a shift duration.
-  if (plan[5] && Number(plan[5]) < end) return null;
-  const otherFrom = Number(plan[6] ?? plan[5]), otherUntil = Number(plan[7] ?? 24);
-  if (otherFrom >= otherUntil) return null;
-  let minimum = first + second;
+  if (plan[5] && Number(plan[5]) < Number(need[3])) return null;
+  return coverage({count:need[1], start:need[2], end:need[3], place:"På dugnaden", role:"frivillige"},
+    [[plan[1],plan[2],plan[3]], [plan[4],plan[6] ?? plan[5],plan[7] ?? 24]]);
+}
+
+function coverage(demand, groups) {
+  const {place,role} = demand;
+  const required = parseCardinal(demand.count.toLowerCase());
+  const start = Number(demand.start), end = Number(demand.end);
+  const shifts = groups.map(([count,from,until])=>({
+    size:parseCardinal(count.toLowerCase()), from:Number(from), until:Number(until)
+  }));
+  if (!required || start >= end || shifts.some(s=>!s.size || s.from >= s.until)) return null;
+  let minimum = Infinity;
   for (let hour = start; hour < end; hour++) {
-    const active = (from <= hour && hour < until ? first : 0) +
-      (otherFrom <= hour && hour < otherUntil ? second : 0);
+    let active = 0;
+    for (const shift of shifts) {
+      if (shift.from <= hour && hour < shift.until) active += shift.size;
+    }
     minimum = Math.min(minimum,active);
   }
   const shortage = required-minimum;
   const conclusion = shortage > 0 ? `På det meste mangler det ${shortage} ${shortage===1?"person":"personer"}.` :
     "Vaktplanen dekker behovet hele perioden.";
   return {
-    insight:`På dugnaden trengs ${required} frivillige samtidig mellom klokken ${start} og ${end}. Laveste planlagte bemanning er ${minimum}. ${conclusion}`,
+    insight:`${place} trengs ${required} ${role} samtidig mellom klokken ${start} og ${end}. Laveste planlagte bemanning er ${minimum}. ${conclusion}`,
     why_it_matters:"Sjekk antallet på vakt i hver time før du fordeler oppgavene.",
     uncertainty:"Vaktplanen viser planlagt bemanning. Faktisk oppmøte kan variere."
   };
@@ -600,7 +650,7 @@ function shiftCoverage(note, article) {
 
 export function pairedScheduleCandidate({note,article}) {
   const quotes = [note.trim(),article.trim()];
-  for (const compare of [ferryMargin,shiftCoverage]) {
+  for (const compare of [travelMargin,shiftCoverage]) {
     const result = compare(...quotes) ?? compare(quotes[1],quotes[0]);
     if (result) return {
       ...result, type:"pattern", confidence:"medium", causal_status:"not_causal",
@@ -609,4 +659,20 @@ export function pairedScheduleCandidate({note,article}) {
     };
   }
   return null;
+}
+
+// If the provider takes over after an incompatible pair, verify that a
+// definite conclusion still has a matching schedule in the two sources.
+export function schedulePremiseMissing(clauses, pair) {
+  const sources = [pair.note.trim(),pair.article.trim()];
+  for (const [a,b] of [sources,[sources[1],sources[0]]]) {
+    if (scheduleFieldsFor(departures,b.toLowerCase()) &&
+        /(?:teaterforestillingen|konserten|forestillingen)/iu.test(a) &&
+        clauses.some(text=>/\b(?:rekker|mister|for sent til|tidligst på)\b/iu.test(text)) &&
+        !travelMargin(a,b)) return true;
+    if ((venueNeed.test(a) || staffingNeed.test(a)) &&
+        clauses.some(text=>/\b(?:mangler|dekker behovet|nok på vakt)\b/iu.test(text)) &&
+        !shiftCoverage(a,b)) return true;
+  }
+  return false;
 }

@@ -244,3 +244,46 @@ test("a model cannot fill in a missing capacity premise",async()=>{
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+const concert = "På torsdag er konserten over kl. 20.48. Regn med minst 17 minutter til fots derfra til bussterminalen.";
+const bus = "Torsdagens siste buss går fra bussterminalen klokken 21.04.";
+const venue = "Vi trenger sju vakter i hallen hele tidsrommet 14–17.";
+const plan = "Fire vakter jobber i hallen fra 13 til 17. De øvrige tre jobber der fra 15 til 18.";
+
+test("combine independently worded event, walk and departure facts or staffing intervals",async()=>{
+  for (const [a,b,expected] of [
+    [concert,bus,"21.05, 1 minutt etter"],
+    [concert,bus.replace("21.04","21:05"),"akkurat når siste buss går"],
+    [concert,bus.replace("21.04","21:15"),"i beste fall 10 minutter før"],
+    [venue,plan,"mangler det 3 personer"],
+    [venue,plan.replace("15 til","14 til"),"dekker behovet hele perioden"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result=await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate]=result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    }
+  }
+});
+
+test("simulated conclusions require the right day, destination, place and role",async()=>{
+  for (const [note,article] of [
+    [concert,bus.replace("Torsdagens","Fredagens")],
+    [concert,bus.replace("bussterminalen","stasjonen")],
+    [venue,plan.replace("hallen","foajeen")],
+    [venue,plan.replace("vakter","verter")]
+  ]) {
+    const candidate={
+      type:"pattern", confidence:"medium", causal_status:"not_causal",
+      insight:note===concert ? "Etter konserten rekker publikum siste buss fra bussterminalen." :
+        "I hallen mangler det tre vakter den første timen.",
+      abstraction:"Sammenlign tidene i planen.",why_it_matters:"Sjekk planen før den deles.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))
+    };
+    const result=await evaluate(note,article,[candidate]);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_schedule_premise_missing"));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});

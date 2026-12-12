@@ -2,7 +2,7 @@
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
 
-import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pairedDeliveryObservationReview, datedEntranceObservation } from "./ahaPairedTimingV2.js";
+import { schedulePremiseMissing, explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pairedDeliveryObservationReview, datedEntranceObservation } from "./ahaPairedTimingV2.js";
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
 import { dailyCountEvidence, reportedCooccurrenceEvidence } from "./ahaPairedDailyCountV2.js";
@@ -839,6 +839,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         }
       }
     }
+    if (schedulePremiseMissing(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_schedule_premise_missing");
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
     if (unsupportedCapacityMargin(candidate,sourcePair)) composedErrors.add("paired_capacity_margin_not_supported");
