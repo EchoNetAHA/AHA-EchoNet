@@ -31,10 +31,10 @@ const client={responses:{create:async req=>{
     return {status:result.status,output_text:result.output_text};
   }catch{runtimeFailures++;diagnostics.push({status:"local_runtime_error"});throw Error("Local runtime failure");}
 }}};
-const report=await runLocalSyntheticDialecticalSequence({client,model:"Qwen3-1.7B:"+mode,maxCalls:3,allowLocalSynthetic:true});
+const report=await runLocalSyntheticDialecticalSequence({client,model:"Qwen3-1.7B:"+mode,maxCalls:3,allowLocalSynthetic:true,retrievalMode:"lineage_anchor"});
 const full={...report,model_revision:revision,prompt_mode:mode,external_model_calls:0,runtime_failures:runtimeFailures};
 const save=(name,data)=>writeFileSync(resolve(dir,name),JSON.stringify(data,null,2)+"\n",{flag:"wx",mode:0o600});
 save("report.json",full);save("diagnostics.json",diagnostics);
 save("sequence-review.json",{sequence_id:report.sequence_id,rows:report.rows,independent_review_required:true});
-console.log("QWEN3_SEQUENCE_REPORT",JSON.stringify({attempted:report.model_requests_attempted,structurally_valid:report.structurally_valid,author_agreement:report.author_agreement,all_steps_structurally_valid:report.all_steps_structurally_valid,all_author_labels_agree:report.all_author_labels_agree,rows:report.rows.map(r=>({id:r.id,status:r.status,transition:r.transition})),external_model_calls:0,semantic_value_verified:false}));
+console.log("QWEN3_SEQUENCE_REPORT",JSON.stringify({retrieval_mode:report.retrieval_mode,anchor_fallbacks:report.anchor_fallbacks,attempted:report.model_requests_attempted,structurally_valid:report.structurally_valid,author_agreement:report.author_agreement,all_steps_structurally_valid:report.all_steps_structurally_valid,all_author_labels_agree:report.all_author_labels_agree,rows:report.rows.map(r=>({id:r.id,status:r.status,transition:r.transition,retrieval_basis:r.retrieval_basis})),external_model_calls:0,semantic_value_verified:false}));
 if(runtimeFailures||diagnostics.length!==report.model_requests_attempted)process.exitCode=1;

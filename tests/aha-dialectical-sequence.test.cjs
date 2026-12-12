@@ -56,3 +56,47 @@ test("a structurally accepted but lexically disconnected hypothesis stops at ret
  assert.equal(calls.length,1);
  assert.equal(r.semantic_value_verified,false);
 });
+
+test("fixed lineage anchor can continue an English model hypothesis against Norwegian sources",async()=>{
+ const {runLocalSyntheticDialecticalSequence:run}=await load();
+ const calls=[];
+ const english="The new source demonstrates that standardization can introduce new challenges, contradicting the original assertion about ease of finding.";
+ const client={responses:{create:async req=>{
+   const data=JSON.parse(req.input[1].content);calls.push(data);
+   const output=calls.length===2?abstain:{...make(data.new_source),contribution:calls.length===1?english:
+      "Felles merking kan hjelpe gjester, men registreringskategorier og tilgang til register kan også være avgjørende."};
+   return {status:"completed",output_parsed:output};
+ }}};
+ const r=await run({client,model:"mock",allowLocalSynthetic:true,maxCalls:3,retrievalMode:"lineage_anchor"});
+ assert.equal(r.structurally_valid,3,JSON.stringify(r.rows.map(x=>({id:x.id,status:x.status,retrieval_basis:x.retrieval_basis}))));
+ assert.equal(r.anchor_fallbacks,2);
+ assert.equal(r.rows[0].retrieval_basis,"current_hypothesis");
+ assert.equal(r.rows[1].retrieval_basis,"original_lineage_anchor");
+ assert.equal(r.rows[2].retrieval_basis,"original_lineage_anchor");
+ assert.equal(calls[1].previous_statement,english);
+ assert.equal(calls[2].previous_statement,english);
+ assert.equal(r.rows[1].transition,"retain");
+ assert.equal(r.semantic_retrieval_verified,false);
+ assert.equal(r.semantic_value_verified,false);
+ assert.equal(r.canonical_write,false);
+});
+test("synthetic anchor is explicit and does not permit an invented source quote",async()=>{
+ const {runLocalSyntheticDialecticalSequence:run}=await load();
+ let calls=0;
+ const client={responses:{create:async req=>{
+   calls++;
+   const data=JSON.parse(req.input[1].content);
+   return {status:"completed",output_parsed:{...make(data.new_source),
+     contribution:"Standardization may produce new barriers.",
+     ...(calls===2?{incoming_quote:"This fabricated sentence is not in the source."}:{})}};
+ }}};
+ const opts={client,model:"mock",allowLocalSynthetic:true,maxCalls:3};
+ await assert.rejects(run({...opts,retrievalMode:"arbitrary"}),/Unknown synthetic/);
+ assert.equal(calls,0);
+ const r=await run({...opts,retrievalMode:"lineage_anchor"});
+ assert.equal(calls,2);
+ assert.equal(r.rows[1].retrieval_basis,"original_lineage_anchor");
+ assert.equal(r.rows[1].status,"rejected_model_output");
+ assert.equal(r.rows[2].status,"chain_deferred");
+ assert.equal(r.invalid_or_failed,1);
+});
