@@ -132,3 +132,41 @@ test("unmatched activities, conflicting counts and qualifications need review", 
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+const show = "Teaterforestillingen slutter fredag klokken 19:50. Det tar minst 20 minutter å gå fra teatret til kaia.";
+const ferry = "Fredag går siste ferge fra kaia klokken 20.10.";
+const duty = "På dugnaden trengs fem frivillige samtidig mellom klokken 10 og 13.";
+const shifts = "Tre frivillige er satt opp fra 9 til 13. To andre jobber fra 10 til 14.";
+
+test("earliest arrival and minimum simultaneous staffing in either source order", async()=>{
+  for (const [a,b,expected] of [
+    [show,ferry,"20.10, akkurat når siste ferge går"],
+    [show,ferry.replace("20.10","20.09"),"1 minutt etter"],
+    [show,ferry.replace("20.10","20.22"),"i beste fall 12 minutter før"],
+    [duty,shifts,"dekker behovet hele perioden"],
+    [duty,shifts.replace("10 til 14","11 til 14"),"mangler det 2 personer"],
+    [duty,shifts.replace("9 til 13","9 til 12"),"mangler det 3 personer"],
+    [duty,shifts.replace("jobber fra 10 til 14","møter klokken 13"),"mangler det 2 personer"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("avoid automatic conclusions for incomplete or conflicting schedules",async()=>{
+  for (const [a,b] of [
+    [show,ferry.replace("Fredag","Mandag")],
+    [show.replace("19:50","23:50"),ferry],
+    [show.replace("minst","rundt"),ferry],
+    [show,ferry+" Rettelse: Avgangen er flyttet."],
+    [duty,shifts.replace("jobber fra 10 til 14","møter klokken 10")],
+    [duty,shifts.replace("10 til 14","14 til 10")],
+    [duty,shifts.replace("Tre","Flere")]
+  ]) assert.equal((await evaluate(a,b)).cost_control.model_call_count,1);
+});

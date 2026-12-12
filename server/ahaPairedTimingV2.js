@@ -1,3 +1,4 @@
+import { parseCardinal } from "./ahaProseCapacityPilot.js";
 import { deriveReviewedThresholdDecision } from "./ahaReviewedThresholdDecision.js";
 import { normalizePairedDirective, reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 
@@ -536,4 +537,76 @@ export function datedEntranceObservation(candidate,sourcePair,exactQuotes) {
     }
   }
   return {errors,anchors};
+}
+
+const travelDay = "(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)";
+const showEnd = new RegExp(String.raw`^Teaterforestillingen slutter ${travelDay} klokken (${clockValue})\. Det tar minst (.+?) å gå fra teatret til kaia\.$`, "iu");
+const lastFerry = new RegExp(String.raw`^${travelDay} går siste ferge fra kaia klokken (${clockValue})\.$`, "iu");
+
+function ferryMargin(note, article) {
+  const show = showEnd.exec(note);
+  const ferry = lastFerry.exec(article);
+  if (!show || !ferry || show[1].toLowerCase() !== ferry[1].toLowerCase()) return null;
+  const walk = gapMinutes(show[3]);
+  const earliest = clockMinutes(show[2]) + walk;
+  if (!walk || earliest >= 1440) return null;
+  const arrival = Math.floor(earliest/60)+"."+String(earliest%60).padStart(2,"0");
+  const margin = clockMinutes(ferry[2])-earliest;
+  const minutes = Math.abs(margin) === 1 ? "1 minutt" : Math.abs(margin)+" minutter";
+  let timing = "akkurat når siste ferge går";
+  if (margin < 0) timing = `${minutes} etter at siste ferge har gått`;
+  if (margin > 0) timing = `i beste fall ${minutes} før siste ferge går`;
+  return {
+    insight:`Etter teaterforestillingen ${show[1].toLowerCase()} er du tidligst på kaia klokken ${arrival}, ${timing}.`,
+    why_it_matters:margin < 0 ? "Planlegg en annen hjemreise hvis du vil se hele forestillingen." :
+      "Sjekk oppmøtefristen på kaia før du velger hjemreise.",
+    uncertainty:"Gangtiden er en nedre grense. Ombordstigning kan stenge før avgang."
+  };
+}
+
+const shiftHour = "([01]?\\d|2[0-3])";
+const people = "([1-9]\\d{0,3}|[a-zæøåé]+)";
+const staffingNeed = new RegExp(String.raw`^På dugnaden trengs ${people} frivillige samtidig mellom klokken ${shiftHour} og ${shiftHour}\.$`, "iu");
+const roster = new RegExp(String.raw`^${people} frivillige er satt opp fra ${shiftHour} til ${shiftHour}\. ${people} andre (?:møter klokken ${shiftHour}|jobber fra ${shiftHour} til ${shiftHour})\.$`, "iu");
+
+function shiftCoverage(note, article) {
+  const need = staffingNeed.exec(note);
+  const plan = roster.exec(article);
+  if (!need || !plan) return null;
+  const [required,first,second] = [need[1],plan[1],plan[4]].map(word=>parseCardinal(word.toLowerCase()));
+  if (!required || !first || !second) return null;
+  const start = Number(need[2]), end = Number(need[3]);
+  const from = Number(plan[2]), until = Number(plan[3]);
+  if (start >= end || from >= until) return null;
+  // Arrival alone establishes absence before that hour, not a shift duration.
+  if (plan[5] && Number(plan[5]) < end) return null;
+  const otherFrom = Number(plan[6] ?? plan[5]), otherUntil = Number(plan[7] ?? 24);
+  if (otherFrom >= otherUntil) return null;
+  let minimum = first + second;
+  for (let hour = start; hour < end; hour++) {
+    const active = (from <= hour && hour < until ? first : 0) +
+      (otherFrom <= hour && hour < otherUntil ? second : 0);
+    minimum = Math.min(minimum,active);
+  }
+  const shortage = required-minimum;
+  const conclusion = shortage > 0 ? `På det meste mangler det ${shortage} ${shortage===1?"person":"personer"}.` :
+    "Vaktplanen dekker behovet hele perioden.";
+  return {
+    insight:`På dugnaden trengs ${required} frivillige samtidig mellom klokken ${start} og ${end}. Laveste planlagte bemanning er ${minimum}. ${conclusion}`,
+    why_it_matters:"Sjekk antallet på vakt i hver time før du fordeler oppgavene.",
+    uncertainty:"Vaktplanen viser planlagt bemanning. Faktisk oppmøte kan variere."
+  };
+}
+
+export function pairedScheduleCandidate({note,article}) {
+  const quotes = [note.trim(),article.trim()];
+  for (const compare of [ferryMargin,shiftCoverage]) {
+    const result = compare(...quotes) ?? compare(quotes[1],quotes[0]);
+    if (result) return {
+      ...result, type:"pattern", confidence:"medium", causal_status:"not_causal",
+      abstraction:"Tidspunktene avgjør om planen går opp.",
+      evidence:quotes.map(quote=>({quote,role:"supports"}))
+    };
+  }
+  return null;
 }

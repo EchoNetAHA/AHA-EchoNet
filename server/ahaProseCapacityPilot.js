@@ -17,7 +17,7 @@ for (const [i,tenth] of tens.entries()) {
   numberWords.set(tenth,base);
   for (let unit=1; unit<10; unit++) numberWords.set(tenth+cardinals[unit].replace("é","e"),base+unit);
 }
-function parseCardinal(raw) {
+export function parseCardinal(raw) {
   if (/^(?:0|[1-9]\d{0,4})$/u.test(raw)) return Number(raw);
   return numberWords.get(raw);
 }

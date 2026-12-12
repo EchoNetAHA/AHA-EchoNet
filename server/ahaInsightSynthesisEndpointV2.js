@@ -20,7 +20,7 @@ import {
 import { pairedCapacityCandidate } from "./ahaProseCapacityPilot.js";
 import { pairedRateCandidate } from "./ahaPairedRates.js";
 import { pairedGrowthCandidate } from "./ahaGrowthContrast.js";
-import { separateReceivingAdvice } from "./ahaPairedTimingV2.js";
+import { pairedScheduleCandidate, separateReceivingAdvice } from "./ahaPairedTimingV2.js";
 import { repairDirectionalBusGap } from "./ahaPairedBusGapV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
 import { classifyOpenAIError } from "./ahaOpenAIError.js";
@@ -172,7 +172,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
     const validationAttemptLimit = costControl.synthesis_validation_attempt_limit;
 
     const derived = paired && (pairedGrowthCandidate(sourcePair) ?? pairedRateCandidate(sourcePair)
-      ?? pairedCapacityCandidate(sourcePair));
+      ?? pairedCapacityCandidate(sourcePair) ?? pairedScheduleCandidate(sourcePair));
     // Attempt zero uses the two records directly and consumes no provider budget.
     const firstAttempt = derived ? 0 : 1;
     for (let attempt = firstAttempt; attempt <= validationAttemptLimit; attempt += 1) {
