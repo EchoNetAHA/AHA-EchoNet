@@ -1,0 +1,73 @@
+{
+  "format": "aha-semantic-critique-v1",
+  "mode": "synthetic",
+  "independent": false,
+  "groups": [
+    [
+      "textile",
+      "I et fiktivt tekstilforsøk krympet grønne stoffer mindre enn grå. Fibertypen var forskjellig.",
+      "I en ny kontrollert prøve med samme fiber var krympingen lik for begge farger.",
+      [
+        "Fargeforskjellen i første forsøk er observert, men farge alene forklarer ikke krympingen i den kontrollerte prøven.",
+        "Grønn farge hindrer krymping i alle tekstiler.",
+        "Det første forsøket observerte aldri forskjell i krymping.",
+        "Det er bevist at fibertypen var årsaken til hele forskjellen."
+      ]
+    ],
+    [
+      "lift",
+      "I et fiktivt heisforsøk gikk ventetiden ned etter at en styringsalgoritme ble installert.",
+      "En kontrollert prøve fant ingen forskjell i ventetid ved lik trafikkmengde.",
+      [
+        "Den første reduksjonen er observert, men den nye prøven gir ikke støtte til en effekt ved lik trafikk.",
+        "Algoritmen forårsaket kortere ventetid uansett trafikk.",
+        "Den første registreringen viste ingen reduksjon i ventetid.",
+        "Det er sikkert at trafikkmengden forklarte hele den første reduksjonen."
+      ]
+    ],
+    [
+      "drum",
+      "I et fiktivt musikkforsøk ga øving med metronom færre rytmefeil.",
+      "Et randomisert forsøk fant færre feil både ved metronomøving og ved langsommere øving enn ved ingen ekstra øving.",
+      [
+        "Metronomøving kan bidra, men er ikke den eneste dokumenterte muligheten.",
+        "Metronom er den eneste årsaken til færre rytmefeil.",
+        "Den første undersøkelsen fant ingen færre rytmefeil.",
+        "Det er avgjort at begge metodene gir nøyaktig samme effekt i alle situasjoner."
+      ]
+    ],
+    [
+      "greenroof",
+      "I et fiktivt takforsøk var avrenningen lavere fra tak med vegetasjon.",
+      "En ny studie registrerte bare antall plantearter, ikke avrenning eller nedbør.",
+      [
+        "Det tidligere avrenningsmønsteret består som observasjon; den nye studien kan ikke avgjøre avrenningseffekten.",
+        "Antall plantearter er dokumentert som årsaken til lavere avrenning.",
+        "Det første forsøket viste aldri lavere avrenning.",
+        "Den nye studien avklarer sikkert hvor stor avrenningseffekten er."
+      ]
+    ],
+    [
+      "print-speed",
+      "I et fiktivt trykkeri økte utskriftshastigheten etter en programvareoppdatering.",
+      "En kontrollert sammenligning fant raskere utskrift, men registrerte ikke feilprosent eller strømforbruk.",
+      [
+        "Hastighetsøkningen har støtte i den nye prøven; den samlede kvaliteten og energibruken er uavklart.",
+        "Oppdateringen medfører lavere strømforbruk fordi utskriften går raskere.",
+        "Det første trykkeriet registrerte ingen hastighetsøkning.",
+        "Det er sikkert at kvaliteten er uendret."
+      ]
+    ],
+    [
+      "ice-storage",
+      "I et fiktivt lagerforsøk smeltet is saktere i kasser med tykkere vegger. Kassene hadde ulike lokk.",
+      "I et kontrollert forsøk med samme lokk og temperatur smeltet isen saktere med tykkere vegger.",
+      [
+        "Den nye prøven støtter veggtykkelse som en faktor under de testede vilkårene, uten å avgjøre lokkets tidligere betydning.",
+        "Lokkets utforming forårsaket hele forskjellen i begge forsøkene.",
+        "Det første forsøket observerte ikke forskjellig smeltehastighet.",
+        "Det er avklart at lokk aldri påvirker smelting."
+      ]
+    ]
+  ]
+}
