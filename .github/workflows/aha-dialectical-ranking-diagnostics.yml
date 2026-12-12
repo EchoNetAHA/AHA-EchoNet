@@ -1,0 +1,64 @@
+name: AHA dialectical ranking diagnostics
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/evidence_ranking_diagnostics.py'
+      - '.github/workflows/aha-dialectical-ranking-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test error and retention diagnostics
+        run: python experiments/dialectical-qwen3-reference/evidence_ranking_diagnostics.py --self-test
+      - name: Retrieve fixed completed synthetic experiment
+        uses: actions/download-artifact@v4
+        with:
+          name: qwen3-evidence-ranking-v1
+          run-id: 48957921159
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ranking-input
+      - name: Validate original report and analyze error transitions
+        env:
+          INPUT: ${{ runner.temp }}/ranking-input/evidence-ranking.json
+          OUTPUT: ${{ runner.temp }}/ranking-diagnostics.json
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path(os.environ["INPUT"]).read_text())
+          assert data["model_revision"]=="70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+          assert data["training_fixture_sha256"]=="e980755e72d2cd23f254475f56c5800a91332bf03ad6685e2f7c7cb79b7af891"
+          assert data["fresh_fixture_sha256"]=="18a4176faef006ad5bdca49efc76c950b0ca1502ccf12a77feb66ac2dfcd2ff1"
+          for arm, expected in (("original",(33,10)),("regularized_pointwise",(32,7)),("regularized_pairwise",(32,7))):
+              for split, n in zip(("development","fresh_test"), expected):
+                  assert data["arms"][arm][split]["correct"]==n
+                  assert sum(r["correct"] for r in data["arms"][arm][split]["rows"])==n
+          PY
+          python experiments/dialectical-qwen3-reference/evidence_ranking_diagnostics.py "$INPUT" "$OUTPUT"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path(os.environ["OUTPUT"]).read_text())
+          summary={arm:{split:{"metrics":{k:v for k,v in x["metrics"].items() if k!="group_details"},
+                            "versus_original":{k:len(v) if isinstance(v,list) else v for k,v in x["versus_original"].items()}}
+                       for split,x in parts.items()} for arm,parts in data["results"].items()}
+          print("RANKING_DIAGNOSTICS_REPORT",json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen3-ranking-diagnostics-v1
+          path: ${{ runner.temp }}/ranking-diagnostics.json
+          if-no-files-found: error
+          retention-days: 14
