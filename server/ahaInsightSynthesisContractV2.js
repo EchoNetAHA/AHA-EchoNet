@@ -49,6 +49,17 @@ const pairedOpenCheck = /(^|[.!?]\s+)((?:avklar|undersøk|sjekk)\s+(?:også\s+)?
 const ambiguousGiving = /(?<![\p{L}\p{N}_])(?:ga|gir)(?![\p{L}\p{N}_])/giu;
 const ambiguousGivingToken = /(?<![\p{L}\p{N}_])(?:ga|gir)(?![\p{L}\p{N}_])/iu;
 const openCheckExtraClause = /\b(?:og|eller|men|som|der|uten|selv)\b/iu;
+// Keep the descriptive reading of "økte" tied to the same complete
+// sentence shape used by the paired count evidence check.
+export function reportedCountChange(sentence) {
+  const text = sentence.trim().toLowerCase().replace(/\s+/gu," ");
+  const match = /^antall(?:et)? ([\p{L}-]+(?: [\p{L}-]+){0,3}) (?:ved|hos|på) ([\p{L}-]+(?: [\p{L}-]+){0,5}) (økte|steg|falt|sank|var uendret) fra ([\p{L}]+(?: \d{4})?|\d{4}) til ([\p{L}]+(?: \d{4})?|\d{4})[.!]?$/u.exec(text);
+  if (!match) return null;
+  const [,measure,actor,verb,right,left] = match;
+  const direction = {økte:"flere",steg:"flere",falt:"færre",sank:"færre","var uendret":"like mange"}[verb];
+  return {actor,measure,direction,left,right};
+}
+
 function causalLanguageInInsight(insight, paired) {
   if (!paired) return CAUSAL_LANGUAGE.test(insight);
   const screened = insight.replace(pairedAdviceConnector, (match,boundary,imperative,rest)=>
@@ -60,8 +71,13 @@ function causalLanguageInInsight(insight, paired) {
   // In this bounded form the measured quantity itself rises; there is no
   // causal subject. The paired evidence gate checks both cited records.
   return openChecksScreened.split(/(?<=[.!?])\s+|[\r\n]+/u)
-    .some(sentence=>CAUSAL_LANGUAGE.test(isReportedCooccurrence(sentence) ?
-      sentence.replace(/^(\s*(?:billettsalget|kaffesalget|brødsalget)\s+)økte(?=\s)/iu,"$1steg") : sentence));
+    .some(sentence=>{
+      if (reportedCountChange(sentence)?.direction === "flere") {
+        sentence = sentence.replace(/\s+økte\s+fra\s+/iu," steg fra ");
+      }
+      return CAUSAL_LANGUAGE.test(isReportedCooccurrence(sentence) ?
+      sentence.replace(/^(\s*(?:billettsalget|kaffesalget|brødsalget)\s+)økte(?=\s)/iu,"$1steg") : sentence);
+    });
 }
 
 function sourceLimitsCausalClaim(text) {

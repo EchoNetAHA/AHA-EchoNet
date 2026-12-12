@@ -431,3 +431,31 @@ test("period comparisons use cited corrections and only conclusive bounds",async
     if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_comparison_not_supported"));
   }
 });
+
+test("period-first and directional descriptions use the same revised counts",async()=>{
+  const a = "I april registrerte havna 120 anløp.";
+  const b = "Havna registrerte 160 anløp i mai. Rettelse: I mai registrerte havna ";
+  for (const [value,sign] of [["90",-1],["120",0],["150",1],["minst 125",1],["omtrent 150",null]]) {
+    const article = b+value+" anløp.";
+    for (const [insight,expected] of [
+      ["I mai registrerte havna flere anløp enn i april.",1],
+      ["I april registrerte havna flere anløp enn i mai.",-1],
+      ["Antallet anløp ved havna økte fra april til mai.",1],
+      ["Antallet anløp ved havna falt fra april til mai.",-1],
+      ["Antallet anløp ved havna var uendret fra april til mai.",0],
+      ["Antallet anløp ved havna steg fra mai til april.",-1]
+    ]) for (const pair of [[a,article],[article,a]]) {
+      const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+        insight,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",
+        uncertainty:"",evidence:pair.map(quote=>({quote,role:"supports"}))}]);
+      assert.equal(result.synthesis.candidates.length,sign===expected ? 1 : 0,JSON.stringify({value,insight,errors:result.validation_errors}));
+      if (sign!==expected) assert.ok(result.validation_errors.includes("candidate:0:paired_count_comparison_not_supported"));
+    }
+  }
+  const pair = [a,b+"150 anløp."];
+  const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+    insight:"Antallet anløp ved havna økte fra april til mai fordi kaia åpnet.",
+    abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",
+    uncertainty:"",evidence:pair.map(quote=>({quote,role:"supports"}))}]);
+  assert.ok(result.validation_errors.includes("candidate:0:not_causal_contains_causal_language"));
+});

@@ -13,7 +13,7 @@ import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 import { overstatesRespondentPercentage, respondentRateEvidence, volunteerSampleErrors } from "./ahaPairedRespondentRateV2.js";
 import { hasPlannedWorkAssertedComplete, documentDeferralEvidence } from "./ahaPairedCompletionStatusV2.js";
-import { semanticContentTokens } from "./ahaInsightSynthesisContractV2.js";
+import { semanticContentTokens, reportedCountChange } from "./ahaInsightSynthesisContractV2.js";
 
 const MAX_VALIDATION_ATTEMPTS = 4;
 const SYNTHESIS_TEMPERATURE = 0.2;
@@ -543,11 +543,17 @@ const visibleAssertionFields = ["insight", "abstraction", "why_it_matters", "unc
 // Keep revisions local to one actor, measure and reporting period.
 const reportedCount = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9}) ([\p{L}-]+(?: [\p{L}-]+){0,3}) i ([\p{L}]+(?: \d{4})?|\d{4})$/u;
 
+// Normalize the period position for both source readings and claims.
+function periodLast(text) {
+  return text.replace(/^i ([\p{L}]+(?: \d{4})?|\d{4}) registrerte ([\p{L}-]+(?: [\p{L}-]+){0,5}?) ((?:flere |færre |like mange |(?:anslagsvis |omtrent |cirka |rundt |minst |høyst )?\d{1,9} )[\p{L}-]+(?: [\p{L}-]+){0,3}?)( (?:enn|som) .+)?$/u,
+    "$2 registrerte $3 i $1$4");
+}
+
 function countReadings(text) {
   const readings = [];
   for (const line of scopedSentences(text)) {
     const revision = premiseRevisionLabel.test(line);
-    const match = reportedCount.exec(comparablePremise(line.replace(premiseRevisionLabel,"")));
+    const match = reportedCount.exec(periodLast(comparablePremise(line.replace(premiseRevisionLabel,""))));
     if (!match) continue;
     const [,actor,qualifier,value,measure,period] = match;
     readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision});
@@ -582,12 +588,17 @@ function countInterval(sources,key) {
 
 function unsupportedCountComparison(candidate,quotes,pair) {
   const claims = visibleAssertionFields.flatMap(field=>scopedSentences(String(candidate[field] ?? "")))
-    .map(line=>countComparison.exec(comparablePremise(line))).filter(Boolean);
+    .map(line=>{
+      const match = countComparison.exec(periodLast(comparablePremise(line)));
+      if (!match) return reportedCountChange(line);
+      const [,actor,direction,measure,left,right] = match;
+      return {actor,direction,measure,left,right};
+    }).filter(Boolean);
   if (!claims.length) return false;
   const sources = ["note","article"].map(source=>({
     source, readings:countReadings(pair[source]), cited:quotes[source].flatMap(countReadings)
   }));
-  return claims.some(([,actor,direction,measure,left,right])=>{
+  return claims.some(({actor,direction,measure,left,right})=>{
     const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
     const a = interval(left), b = interval(right);
     if (left === right || !a || !b || new Set([...a.citedBy,...b.citedBy]).size !== 2) return true;
