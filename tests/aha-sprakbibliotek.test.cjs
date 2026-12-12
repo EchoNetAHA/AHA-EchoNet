@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1136);
+assert.equal(api.stats(entries).checked,1137);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1136);
+assert.equal(api.stats(entries).checked,1137);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1564,3 +1564,30 @@ assert.ok(byWord("jerry").review_flags.includes("uavklart_form"));
 assert.ok(byWord("jerry").review_flags.includes("historisk_eller_sensitiv_bruk"));
 assert.match(byWord("jerry").meaning,/ikke belegg for et selvstendig norsk oppslagsord/);
 assert.equal(byWord("misantropologi").status,"kandidat");
+
+// V79 – holde non, dokumentert grunnform og bevart notatform
+assert.equal(byWord("holdt non").status,"kildekontrollert");
+assert.ok(byWord("holdt non").review_flags.includes("uavklart_form"));
+assert.equal(byWord("holdt non").sources[0].url,"https://ordbokene.no/bm,nn/non");
+assert.match(byWord("holdt non").meaning,/halde non/);
+assert.equal(byWord("tautonisk").status,"kandidat");
+
+// V80: restrevisjonen skal følge kandidatregisteret uten å telle som betydningsbelegg.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const remaining=data.entries.filter(e=>e.status==='kandidat');
+ assert.equal(review.schema_version,1);
+ assert.equal(new Set(review.entries.map(e=>e.id)).size,review.entries.length);
+ assert.deepEqual(review.entries.map(e=>e.id).sort(),remaining.map(e=>e.id).sort());
+ const allowed=new Set(['mulig_nærform','form_uten_betydning','kontekst_mangler','avgrenset_betydning']);
+ for(const row of review.entries){
+  const entry=remaining.find(e=>e.id===row.id);
+  assert.equal(row.headword,entry.headword);
+  assert.deepEqual(row.original_forms,entry.original_forms);
+  assert.deepEqual(row.batches,entry.batches);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(allowed.has(row.review_status));
+  assert.ok(row.reason.trim().length>10);
+  assert.ok(row.evidence_urls.every(url=>api.safeSource(url)));
+ }
+}
