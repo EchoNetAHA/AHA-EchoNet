@@ -5780,16 +5780,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Mulig spøkefull eller nedsettende tiltale til en liten eller spinkel person. Bokmålsordboka dokumenterer sprett i personbetydningen spirrevipp, og en ordsamling fra 2010 fører sprett blant skjellsord og kallenavn. Forklaringen av den fulle tiltalen er redaksjonell; den nøyaktige ordrekken er ikke direkte belagt.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – sprett 1, betydning 4",
+          "url": "https://ordbokene.no/bm/56352",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Nettverksted – Gammeldagse skjellsord / kallenavn, 20.04.2010 (oppdatert 2022)",
+          "url": "https://www.nettverksted.no/artikler/gammeldagse-skjellsord-kallenavn/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "personkarakteristikk",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -14850,16 +14872,31 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Ha et surt, furent eller fortrukket uttrykk omkring munnen. Redaksjonell forklaring av den originale notatvendingen, basert på NAOBs betydning av geip og litterære eksempler på grimaser ved munnen. Formen rund er bevart, ikke normalisert til rundt. Hele notatvendingen er ikke direkte belagt.",
+      "sources": [
+        {
+          "title": "NAOB – geip, betydning 1 med litterære bruksbelegg",
+          "url": "https://naob.no/ordbok/jep",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -38206,18 +38243,35 @@
       "batches": [
         "notat_4"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Sta eller bevisst avvisning av å erkjenne vedvarende problemer. Uttrykket er dokumentert i en norsk gjengivelse av Barack Obamas pressekonferanse ved G20-møtet i Toronto 27. juni 2010. Den offisielle engelske utskriften bruker willful blindness; den norske oversettelsens opphav er ikke fastslått. Redaksjonell kontekstforklaring, ikke en etablert fagterm.",
+      "sources": [
+        {
+          "title": "Livet.se – norsk sitatgjengivelse under Förändring och utveckling",
+          "url": "https://livet.se/ord/rubrik/livets_utmaningar/9812_f%C3%B6r%C3%A4ndring_och_utveckling",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Det hvite hus – offisiell utskrift av G20-pressekonferansen, 27.06.2010",
+          "url": "https://obamawhitehouse.archives.gov/the-press-office/remarks-president-obama-g-20-press-conference-toronto-canada",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
