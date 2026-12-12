@@ -17,6 +17,7 @@ import {
   resolvePairedEvidence,
   addRetryInstruction
 } from "./ahaInsightSynthesisStabilityV2.js";
+import { pairedGrowthCandidate } from "./ahaGrowthContrast.js";
 import { separateReceivingAdvice } from "./ahaPairedTimingV2.js";
 import { repairDirectionalBusGap } from "./ahaPairedBusGapV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
@@ -168,10 +169,17 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
     let modelCallCount = 0;
     const validationAttemptLimit = costControl.synthesis_validation_attempt_limit;
 
-    for (let attempt = 1; attempt <= validationAttemptLimit; attempt += 1) {
+    const growth = paired && pairedGrowthCandidate(sourcePair);
+    // Attempt zero uses the two records directly and consumes no provider budget.
+    const firstAttempt = growth ? 0 : 1;
+    for (let attempt = firstAttempt; attempt <= validationAttemptLimit; attempt += 1) {
       try {
-        modelCallCount += 1;
-        response = await openai.responses.create(request);
+        if (attempt === 0) {
+          response = {output_parsed:{schema:SYNTHESIS_OUTPUT_SCHEMA, candidates:[growth]}};
+        } else {
+          modelCallCount += 1;
+          response = await openai.responses.create(request);
+        }
       } catch (error) {
         const providerError = classifyOpenAIError(error, {
           defaultError: "insight_synthesis_openai_error"
@@ -233,7 +241,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
         synthesis = null;
       }
 
-      if (attempt < validationAttemptLimit) {
+      if (attempt > 0 && attempt < validationAttemptLimit) {
         request = addRetryInstruction(request, lastValidationErrors);
       }
     }
@@ -255,7 +263,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
 
     const envelope = buildSynthesisResponseEnvelope({
       synthesis,
-      model: response?.model || model,
+      model: modelCallCount ? response?.model || model : null,
       responseId: response?.id || null
     });
     envelope.runtime = buildRuntimeManifest();
