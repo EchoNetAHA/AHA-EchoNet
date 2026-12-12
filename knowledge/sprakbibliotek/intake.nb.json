@@ -19020,16 +19020,43 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form",
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk britisk-engelsk slangbetegnelse på en tysker, særlig en tysk soldat under verdenskrigene. Oxford markerer bruken som foreldet og støtende; Bokmålsordboka forklarer også denne betydningen i opphavet til jerrykanne. Dette er dokumentasjon av den engelske betydningen, ikke belegg for et selvstendig norsk oppslagsord. Den tilsiktede betydningen i lesenotatet er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Oxford Advanced Learner's Dictionary – Jerry",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/jerry",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Bokmålsordboka og Nynorskordboka – jerrykanne, opphav",
+          "url": "https://ordbokene.no/bm%2Cnn/jerrykanne",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "fremmedspråklige",
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "historisk",
+          "nedsettende"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }

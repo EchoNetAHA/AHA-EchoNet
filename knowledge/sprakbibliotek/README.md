@@ -763,3 +763,49 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+
+## V78 – historisk engelsk slang og avviste nærtreff
+2026-12-12: 1136/1169 oppføringer med betydningsbelegg, 33 kandidater. Jerry (sp-00458) er dokumentert som historisk engelsk, støtende slang i Oxford og Bokmålsordbokas opphavsforklaring til jerrykanne. Originalform og uavklart_form beholdes; notatets tilsiktede betydning er ikke fastslått. Ingen ny etymologi, betydningsgruppe eller brukseksempel.
+
+### Etterkontroll uten statusendring
+- Vedklemme: https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108 dokumenterer handelsspråk om peisredskap, ikke notatkonteksten.
+- Misantropologi: https://www.easytrans.org/en/norwegian-english/?q=misantropi gir en forklaring uten verifisert fagbelegg; https://undergang.bandcamp.com/album/misantropologi dokumenterer albumtittel. Ingen etablert fagdisiplin påvist.
+- Være flaskefôr: https://naob.no/ordbok/f%C3%B4r_2 og https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/ dokumenterer substantivet, ikke talemåten.
+- Pistus og lassiss: https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/ dokumenterer eksakte former uten definisjon.
+- Forvisserlig: https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/ dokumenterer nærformen forvisselig, ikke originalformen.
+
+### Restregister V78 – 33 kandidater
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
