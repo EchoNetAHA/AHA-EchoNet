@@ -14,8 +14,9 @@
   }
   function create({pilot,reflections=null,hashText=digest}={}){
     if(typeof pilot?.list!=="function"||typeof pilot?.inspect!=="function"||
-       typeof pilot?.current!=="function"||typeof pilot?.stop!=="function")throw new TypeError("Local pilot required");
-    let enabled=false,busy=false,generation=0,selection=null,priors=[],active=null,processed=0,admitted=0;
+       typeof pilot?.current!=="function"||typeof pilot?.stop!=="function"||
+       typeof pilot?.snapshotSelection!=="function")throw new TypeError("Local pilot required");
+    let enabled=false,busy=false,generation=0,selection=null,priors=[],priorSnapshot=null,active=null,processed=0,admitted=0;
     const known=new Set(),pending=[],seen=new Set();
     function status(outcome="idle"){
       return {enabled,busy,outcome,active:active?clone(active):null,pending_count:pending.length,
@@ -24,12 +25,18 @@
         model_called:false,canonical_write:false,persistent_write:false};
     }
     function stop(){
-      generation++;enabled=false;busy=false;selection=null;priors=[];active=null;processed=0;admitted=0;
+      generation++;enabled=false;busy=false;selection=null;priors=[];priorSnapshot=null;active=null;processed=0;admitted=0;
       known.clear();pending.length=0;seen.clear();pilot.stop();return status("stopped");
     }
     function hasPrior(list){
       return list?.status==="ready"&&Array.isArray(list.prior)&&priors.length>0&&
         priors.every(prior=>list.prior.filter(p=>p.kind===prior.kind&&p.id===prior.id).length===1);
+    }
+    function scopeProblem(list){
+      if(!hasPrior(list))return "prior_unavailable";
+      const live=pilot.snapshotSelection(selection);
+      if(live===null)return "prior_unavailable";
+      return live===priorSnapshot?null:"prior_changed";
     }
     function start(value){
       stop();
@@ -45,6 +52,8 @@
       try{
         const list=pilot.list();
         if(!hasPrior(list))throw new Error("Prior insight unavailable");
+        priorSnapshot=pilot.snapshotSelection(selection);
+        if(priorSnapshot===null)throw new Error("Prior insight unavailable");
         const sources=list.incoming.filter(isNote);
         if(sources.length>MAX_BASELINE)throw new Error("Too many approved notes");
         for(const s of sources)known.add(s.id);
@@ -64,7 +73,8 @@
       const epoch=generation;busy=true;
       try{
         const list=pilot.list();
-        if(!hasPrior(list)){stop();return status("prior_unavailable");}
+        const initialProblem=scopeProblem(list);
+        if(initialProblem){stop();return status(initialProblem);}
         // Recheck the current card against live source and prior approval before reuse.
         if(active){
           const report=pilot.current();
@@ -89,13 +99,16 @@
           const key=await hashText(packet.incoming.text);
           if(epoch!==generation||!enabled)return status("stale_discarded");
           // A source can change or be revoked while the digest is computed.
-          if(!hasPrior(pilot.list())){stop();return status("prior_unavailable");}
+          const changedScope=scopeProblem(pilot.list());
+          if(changedScope){stop();return status(changedScope);}
           const fresh=pilot.current();
           if(!fresh.packets?.some(p=>JSON.stringify(p)===JSON.stringify(packet))){pilot.stop();continue;}
           if(seen.has(key)){pilot.stop();continue;}
           const selected=choose(fresh.packets);
           if(!selected||selected.incoming.source_event_id!==packet.incoming.source_event_id||
              selected.incoming.text!==packet.incoming.text){pilot.stop();continue;}
+          const finalProblem=scopeProblem(pilot.list());
+          if(finalProblem){stop();return status(finalProblem);}
           seen.add(key);active=clone(selected);break;
         }
         busy=false;return status(active?"card_ready":"no_new_connection");

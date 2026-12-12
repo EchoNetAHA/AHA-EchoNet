@@ -68,7 +68,8 @@
         return verifier.submit(currentPacket,decision);
       }finally{verifier.stop();}
     }
-    return Object.freeze({list,inspect,current,isCurrent,submit,recheckHistorical,stop});
+    return Object.freeze({list,inspect,current,isCurrent,submit,recheckHistorical,stop,
+      snapshotSelection:comparison.snapshotSelection});
   }
   global.AHADialecticalLocalPilot=Object.freeze({create});
 })(window);

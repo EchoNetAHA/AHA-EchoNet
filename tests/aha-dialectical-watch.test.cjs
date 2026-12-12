@@ -5,15 +5,16 @@ function fixture(){
  for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalReflectionSession","ahaDialecticalWatch"])
   vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
  const rows=[{id:"old",sourceId:"old-insight",sourceType:"insight",title:"Tidligere",text:"Faste rammer svekker kreativ utforskning.",status:"approved",local_only:true,consent:{useForKnowledge:true}}],sources=[],notes=[];
+ const confirmedClaims=[],feedback=new Map();
  const handlers=new Map(),target={addEventListener(n,f){handlers.set(n,f)},removeEventListener(n){handlers.delete(n)}};
- const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims:[]})}),getSources:()=>({loadSourceEvents:()=>sources}),getNotes:()=>({load:()=>notes}),target});
+ const pilot=context.AHADialecticalLocalPilot.create({getCorpus:()=>({loadCorpus:()=>rows}),getMemory:()=>({summarizeMemory:()=>({confirmedClaims}),getLatestFeedbackForClaim:text=>feedback.get(text)}),getSources:()=>({loadSourceEvents:()=>sources}),getNotes:()=>({load:()=>notes}),target});
  function add(id,text="Faste rammer styrker kreativ utforskning.",status="approved"){
    sources.push({id:"src-"+id,source_app:"aha_notes",source_type:"note",content_type:"text",title:id,text,user_created:true,meta:{note_id:"note-"+id}});
    notes.push({id:"note-"+id,last_source_event_id:"src-"+id,text});
    const row={id:"corpus-"+id,source:"aha_notes",sourceType:"note",sourceId:"note-"+id,text,status,local_only:true,consent:{useForKnowledge:true}};
    rows.push(row);return row;
  }
- return {pilot,rows,sources,notes,add,handlers,session:()=>context.AHADialecticalReflectionSession.create({pilot}),create:opts=>context.AHADialecticalWatch.create({pilot,...opts})};
+ return {pilot,rows,sources,notes,add,handlers,confirmedClaims,feedback,session:()=>context.AHADialecticalReflectionSession.create({pilot}),create:opts=>context.AHADialecticalWatch.create({pilot,...opts})};
 }
 const selection={claim_ids:[],corpus_ids:["old"]};
 test("disabled by default and baseline is silent; new approved notes create one local review card",async()=>{
@@ -120,4 +121,56 @@ test("watch refuses a packet invented by an optional prioritizer",async()=>{
  const h=fixture(),w=h.create({reflections:{prioritize:()=>({prior:{record_id:"fabricated"}})}});
  w.start(selection);h.add("one");const r=await w.scan();
  assert.equal(r.active.prior.record_id,"old");
+});
+
+test("watch stops if an approved prior changes text beyond the displayed title",async()=>{
+ const h=fixture(),w=h.create();
+ h.rows[0].text="Faste rammer svekker kreativ utforskning. "+"x".repeat(150)+" A";
+ w.start(selection);h.add("one");assert.ok((await w.scan()).active);
+ h.rows[0].text=h.rows[0].text.slice(0,-1)+"B";
+ const r=await w.scan();
+ assert.equal(r.outcome,"prior_changed");assert.equal(r.enabled,false);assert.equal(r.active,null);
+ assert.equal(Object.hasOwn(r,"priorSnapshot"),false);
+ assert.equal(h.handlers.size,0);
+});
+test("watch stops on changed origin of an otherwise identical prior",async()=>{
+ const h=fixture(),w=h.create();w.start(selection);
+ h.rows[0].sourceId="different-origin";
+ const r=await w.scan();assert.equal(r.outcome,"prior_changed");assert.equal(r.enabled,false);
+});
+test("watch cannot silently adopt a changed second prior while a first card is hashing",async()=>{
+ const h=fixture();let release;
+ addPrior(h,"water","Vanning av planter kan være gunstig i sandjord.");
+ const w=h.create({hashText:()=>new Promise(resolve=>{release=resolve;})});
+ w.start({claim_ids:[],corpus_ids:["old","water"]});
+ h.add("one");const pending=w.scan();
+ h.rows[1].text="Vanning av planter kan være skadelig i sandjord.";
+ release("digest");const r=await pending;
+ assert.equal(r.outcome,"prior_changed");assert.equal(r.active,null);assert.equal(r.enabled,false);
+ assert.equal(h.handlers.size,0);
+});
+test("unselected edits and display metadata do not alter the approved scope",async()=>{
+ const h=fixture(),w=h.create();addPrior(h,"other","Urelatert innsikt.");
+ w.start(selection);h.rows[0].title="Ny overskrift";h.rows[1].text="En annen urelatert innsikt.";
+ h.add("one");const r=await w.scan();
+ assert.equal(r.enabled,true);assert.equal(r.active.prior.record_id,"old");
+ w.stop();
+});
+test("confirmed claim requires matching latest feedback and unchanged confirmation version",async()=>{
+ const h=fixture(),w=h.create(),claim={claimId:"confirmed",claimText:"Faste rammer svekker kreativ utforskning.",createdAt:"2026-01-01"};
+ h.confirmedClaims.push(claim);
+ const selected={claim_ids:["confirmed"],corpus_ids:[]};
+ assert.throws(()=>w.start(selected),/Prior insight unavailable/);
+ h.feedback.set(claim.claimText,{...claim,response:"stemmer"});
+ w.start(selected);
+ claim.createdAt="2026-01-02";h.feedback.set(claim.claimText,{...claim,response:"stemmer"});
+ const r=await w.scan();assert.equal(r.outcome,"prior_changed");assert.equal(r.enabled,false);
+ w.start(selected);h.feedback.set(claim.claimText,{...claim,response:"feil"});
+ assert.equal((await w.scan()).outcome,"prior_unavailable");
+});
+test("a duplicate prior ID is unavailable even when the duplicate lacks consent",()=>{
+ const h=fixture(),w=h.create();
+ h.rows.push({...h.rows[0],consent:{useForKnowledge:false}});
+ assert.throws(()=>w.start(selection),/Prior insight unavailable/);
+ assert.equal(w.status().enabled,false);
 });

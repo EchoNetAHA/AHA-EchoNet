@@ -218,7 +218,9 @@
       const report=await watch.scan();
       if(!watching||captured!==epoch)return;
       if(doc.hidden){rendered=null;$("pilot-result").replaceChildren();return;}
-      if(!report.enabled){stop();$("pilot-status").textContent="Oppfølgingen er avsluttet. Kildegrunnlaget er ikke lenger tilgjengelig.";return;}
+      if(!report.enabled){stop();$("pilot-status").textContent=report.outcome==="prior_changed"?
+        "Oppfølgingen er avsluttet. En valgt innsikt er endret. Velg innsiktene på nytt.":
+        "Oppfølgingen er avsluttet. Kildegrunnlaget er ikke lenger tilgjengelig.";return;}
       renderReflections();
       // Recompute any displayed earlier question after live approval checks.
       const context=report.active?reflections.contextFor(report.active):null;

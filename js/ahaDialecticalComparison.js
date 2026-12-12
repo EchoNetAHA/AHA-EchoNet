@@ -21,23 +21,20 @@
   function create({sourceBridge,getCorpus=()=>global.AHATrainingCorpus,
     getMemory=()=>global.AHAMetaInsightsMemory,getRetrieval=()=>global.AHAPersonalRetrieval}={}){
     if(typeof sourceBridge?.readNext!=="function"||typeof sourceBridge?.readCurrent!=="function")throw new TypeError("Existing source bridge required");
-    function compare(incoming,selected){
-      const result={format:"aha-dialectical-comparison-v1",incoming_source_event_id:incoming?.source_event_id||null,
-        status:"no_eligible_source",comparisons:[],...policy};
-      if(!incoming||incoming.local_only!==true||!text(incoming.source_text))return result;
-      const scorer=getRetrieval()?.scoreItemAgainstQuery;
-      if(typeof scorer!=="function")return {...result,status:"retrieval_unavailable"};
+    // Share exactly the approval and identity rules between retrieval and
+    // follow-up scope checks. No new source selection or lexical scoring here.
+    function resolveSelected(selected){
       const options=[];
       if(selected.corpus_ids.length){
         const rows=getCorpus()?.loadCorpus?.();
-        if(!Array.isArray(rows))return {...result,status:"corpus_unavailable"};
+        if(!Array.isArray(rows))return {options:[],status:"corpus_unavailable"};
         for(const id of selected.corpus_ids){
           const matches=rows.filter(c=>c?.id===id);
           if(matches.length!==1)continue;
           const c=matches[0];
           if(!available(c)||c.status!=="approved"||c.sourceType!=="insight"||
              c.local_only!==true||c.consent?.useForKnowledge!==true||!validId(c.sourceId)||
-             c.id===incoming.corpus_id||c.sourceId===incoming.source_event_id||!text(c.text))continue;
+             !text(c.text))continue;
           options.push({kind:"approved_insight",record_id:c.id,origin_id:c.sourceId,claim:c.text,
             source:"training_corpus",sourceType:"corpus_item"});
         }
@@ -45,7 +42,7 @@
       if(selected.claim_ids.length){
         const memory=getMemory(),summary=memory?.summarizeMemory?.();
         if(!Array.isArray(summary?.confirmedClaims)||typeof memory?.getLatestFeedbackForClaim!=="function")
-          return {...result,status:"memory_unavailable"};
+          return {options:[],status:"memory_unavailable"};
         for(const id of selected.claim_ids){
           const matches=summary.confirmedClaims.filter(c=>c?.claimId===id);
           if(matches.length!==1||!text(matches[0].claimText))continue;
@@ -53,9 +50,32 @@
           if(!latest||latest.response!=="stemmer"||latest.claimId!==id||latest.claimText!==c.claimText||
              latest.createdAt!==c.createdAt)continue;
           options.push({kind:"confirmed_self_insight",record_id:id,origin_id:id,claim:c.claimText,
-            source:"meta_insights_memory",sourceType:"confirmed_claim"});
+            source:"meta_insights_memory",sourceType:"confirmed_claim",feedback_version:c.createdAt??null});
         }
       }
+      return {status:"ready",options};
+    }
+    function snapshotSelection(input){
+      const selected=selection(input),resolved=resolveSelected(selected);
+      if(resolved.status!=="ready"||!resolved.options.length||
+         resolved.options.length!==selected.corpus_ids.length+selected.claim_ids.length)return null;
+      // Keep exact content, not a truncated title or normalized approximation.
+      // The watcher holds this only in its closure, never in its status/UI.
+      return JSON.stringify(resolved.options.map(item=>({
+        kind:item.kind,record_id:item.record_id,origin_id:item.origin_id,claim:item.claim,
+        feedback_version:item.feedback_version??null
+      })));
+    }
+    function compare(incoming,selected){
+      const result={format:"aha-dialectical-comparison-v1",incoming_source_event_id:incoming?.source_event_id||null,
+        status:"no_eligible_source",comparisons:[],...policy};
+      if(!incoming||incoming.local_only!==true||!text(incoming.source_text))return result;
+      const scorer=getRetrieval()?.scoreItemAgainstQuery;
+      if(typeof scorer!=="function")return {...result,status:"retrieval_unavailable"};
+      const resolved=resolveSelected(selected);
+      if(resolved.status!=="ready")return {...result,status:resolved.status};
+      const options=resolved.options.filter(item=>item.kind!=="approved_insight"||
+        (item.record_id!==incoming.corpus_id&&item.origin_id!==incoming.source_event_id));
       const ranked=[];
       for(const item of options){
         if(norm(item.claim)===norm(incoming.source_text))continue;
@@ -76,7 +96,7 @@
     }
     function prepareNext(input){const selected=selection(input);return compare(sourceBridge.readNext(),selected);}
     function prepareCurrent(id,input){const selected=selection(input);if(!validId(id))throw new TypeError("Invalid source ID");return compare(sourceBridge.readCurrent(id),selected);}
-    return Object.freeze({prepareNext,prepareCurrent});
+    return Object.freeze({prepareNext,prepareCurrent,snapshotSelection});
   }
   global.AHADialecticalComparison=Object.freeze({create});
 })(window);
