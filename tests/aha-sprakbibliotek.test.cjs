@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1124);
+assert.equal(api.stats(entries).checked,1127);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1124);
+assert.equal(api.stats(entries).checked,1127);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1466,7 +1466,7 @@ assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artik
 assert.equal(byWord("ynglingedager").status,"kildekontrollert");
 assert.equal(byWord("ynglingedager").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Rosen");
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
-assert.equal(byWord("stivsinnet blindhet").status,"kandidat");
+assert.equal(byWord("stivsinnet blindhet").status,"kildekontrollert");
 
 // V68 – dokumentert dialektkrysshenvisning og usikre nærformer
 assert.equal(byWord("ølgubbe").status,"kildekontrollert");
@@ -1494,3 +1494,16 @@ assert.ok(byWord("klondrian").review_flags.includes("uavklart_form"));
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
 assert.equal(byWord("sigrumpa").sources[0].url,"https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/");
 assert.ok(byWord("sigrumpa").review_flags.includes("uavklart_form"));
+
+// V71 – sitatbelegg og grunnord, med tydelige forbehold
+assert.equal(byWord("stivsinnet blindhet").status,"kildekontrollert");
+assert.equal(byWord("stivsinnet blindhet").sources[0].url,"https://livet.se/ord/rubrik/livets_utmaningar/9812_f%C3%B6r%C3%A4ndring_och_utveckling");
+assert.ok(byWord("stivsinnet blindhet").review_flags.includes("uavklart_form"));
+assert.equal(byWord("din sprett").status,"kildekontrollert");
+assert.equal(byWord("din sprett").sources[0].url,"https://ordbokene.no/bm/56352");
+assert.ok(byWord("din sprett").review_flags.includes("uavklart_form"));
+assert.equal(byWord("ha et geip rund kjeften").status,"kildekontrollert");
+assert.equal(byWord("ha et geip rund kjeften").sources[0].url,"https://naob.no/ordbok/jep");
+assert.ok(byWord("ha et geip rund kjeften").review_flags.includes("uavklart_form"));
+assert.equal(byWord("malisè").status,"kandidat");
+assert.equal(byWord("autovogn").status,"kandidat");

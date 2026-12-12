@@ -411,3 +411,59 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 ### Etterkontroll uten godkjenning
 - Autovogn: norsk forum fra 2009 nevner formen i en ordliste; kryssordboka registrerer den under bil og kjøretøy, men ingen sikker historisk norsk brukskontekst. Danske jernbanetreff gjelder annen betydning. Behold kandidat.
 - Egge seg ut: NAOB dokumenterer legge seg ut, men ikke kobling til originalformen. Få på pungen: to ordlister uten sikker uttrykksforklaring. Lassiss: søketreff gjelder i hovedsak navn og brukernavn. Pistus: treff som navn eller latinsk ord er ikke belegg for norsk notatbetydning. Forvisserlig, flettstaur, stolpetufs, sprekkåpent og rommelsk strategi: ikke tilstrekkelig direkte kilde ved denne kontrollen.
+
+## V71 – sitatkontroll og dokumenterte grunnord
+2026-12-12: Tre nye betydningsforklaringer: stivsinnet blindhet (direkte norsk sitatgjengivelse og offisiell engelsk primærkilde fra 27.06.2010; sitatsiden oppgir 28.06., men dette er ikke datoen for pressekonferansen), din sprett (Bokmålsordboka og skjellsordliste; full tiltale ikke direkte belagt), ha et geip rund kjeften (NAOB, grunnord og litterære brukskontekster; full vending ikke direkte belagt). Alle tre markeres uavklart_form, og de to siste er redaksjonelle forklaringer basert på grunnord, ikke attestasjon av faste uttrykk. 1127/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. 43 kandidater gjenstår. ID-er og originalformer beholdt. Full CI kreves.
+
+### Kildeetterkontroll – ikke oppgradert
+- autovogn: kryssord.no/kryssordbok/bil og forumordliste fra 2009 bekrefter form og mulig betydningsområde, men norsk historisk kontekst mangler fortsatt. Danske jernbanekilder gjelder annen betydning.
+- gamle kalosj: søkeindeks for Kulturelle fotspor (Jan Erik Vold, https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12) og tegneserieindeks (https://www.xowcomics.com/issue_stories.htm?issue_id=341074) viser mulig humoristisk tiltale. Begge direkte åpninger manglet teksten. Fortsatt kandidat.
+- malisè: NAOBs direkte artikkel https://naob.no/ordbok/malise dokumenterer malise i betydningen ondskapsfullhet eller skadefryd; aksentformen i notatet er ikke bekreftet. Ikke normalisert.
+- vedklemme: CDONs produktkategori (https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/) har produktnavn med denne formen. Mulig maskinoversatt produkttekst; ikke sikker notatbetydning.
+- få på pungen: ordsamlinger (Diskusjon.no og Grubis) dokumenterer formen, men ikke betydningen. Et annet uttrykk, smekk på pungen, gir ikke tilstrekkelig belegg for den opprinnelige vendingen.
+- kaldvølne: Vallemåls ordliste (https://vallemal.no/ordliste/?l=k) og øvrige søk gir ikke presis form. Rommelsk strategi: svensk rommelsk finnes i Svensk Tidskrift 1953, men norsk fullform mangler. Egge seg ut, forvisserlig, flettstaur, sprekkåpent, stolpetufs og dølamoral: nye målrettede søk uten tilstrekkelig kilde. Ingen godkjenning på grunnlag av rene nærformer.
+
+### Oppdatert restregister V71 – 43 kandidater
+- sp-00043: autovogn (talemater_1)
+- sp-00126: der ligger huneren begravet (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00295: få på pungen (ordliste_2)
+- sp-00303: gamle kalosj (ordliste_2)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00370: hasidisk mundur (lesenotater_3)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00458: jerry (lesenotater_3)
+- sp-00467: jævla god seksti (talemater_1)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-01153: kromoforbi (notat_6)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00605: malisè (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00819: sitter som skudd i ost (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
