@@ -16736,18 +16736,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene.",
+      "sources": [
+        {
+          "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
+          "url": "https://ordbokene.no/bm,nn/non",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – nonsmat",
+          "url": "https://naob.no/ordbok/nonsmat",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "mat",
+          "hverdagsliv",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
