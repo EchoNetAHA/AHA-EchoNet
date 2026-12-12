@@ -12204,16 +12204,35 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Få kritikk eller bli klandret for noe man har gjort. Denne betydningen er en redaksjonell konteksttolkning av et foruminnlegg fra 2018 om kritikk av et skips vaktlag etter et havari. Der står uttrykket i en setning med en bøyningsfeil. En ordliste fra 2007 har den eksakte infinitivsformen sammen med andre uttrykk for å få kritikk. Kildene dokumenterer uformell bruk, ikke en autoritativ ordbokdefinisjon eller et sikkert opphav.",
+      "sources": [
+        {
+          "title": "Kvinneguiden – Helge Ingstad havariet, side 3 (2018), kontekstbelegg",
+          "url": "https://forum.kvinneguiden.no/topic/1233365-helge-ingstad-havariet/page/3/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Diskusjon.no – Glemte ord og uttrykk, side 11 (2007), ordliste",
+          "url": "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -12498,16 +12517,34 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull eller ertende tiltale til en person man henvender seg til. Bruken er belagt i et sitat fra Jan Erik Volds Briskeby-skildring gjengitt i Kulturelle fotspor og i den registrerte åpningsreplikken til en Billy-stripe. Forklaringen gjelder tiltaleformen i disse kontekstene, ikke en etablert ordbokbetydning eller en påstand om personens alder. De to tekstbeleggene er tilgjengelige i søkeindeksen; originalsidene kunne ikke åpnes direkte. NAOB dokumenterer grunnordet kalosje som overtrekkssko, ikke tiltaleformen.",
+      "sources": [
+        {
+          "title": "Kulturelle fotspor i Bydel Frogner – Biografier, Jan Erik Vold, side 12 i nettvisningen (indeksert tekstutdrag)",
+          "url": "https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Grand Comics Database – Billy klassiske originalstriper #1959, stripe 30, registrert åpningsreplikk (søkeindeks)",
+          "url": "https://www.comics.org/issue/1097741/?display=grid",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
         "word_classes": [],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -19257,31 +19294,6 @@
         ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
-        "etymology": null,
-        "etymology_sources": []
-      }
-    },
-    {
-      "id": "sp-00467",
-      "headword": "jævla god seksti",
-      "original_forms": [
-        "Jævla god seksti"
-      ],
-      "batches": [
-        "talemater_1"
-      ],
-      "status": "kandidat",
-      "review_flags": [
-        "uavklart_form"
-      ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": [],
-      "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34363,18 +34375,37 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mulig spøkefull vending om noe som passer, treffer eller lykkes svært godt. NAOB dokumenterer sitte som et skudd med betydningen at noe passer eller er perfekt. En erindring fra 2016 dokumenterer nærformen gå som skudd i ost om et forslag som raskt fikk tilslutning. Hele originalformen sitter som skudd i ost er ikke direkte belagt; forklaringen er derfor en redaksjonell sammenstilling av nærformer, ikke en etablert ordbokbetydning. Originalformen beholdes uendret.",
+      "sources": [
+        {
+          "title": "NAOB – skudd, uttrykket sitte som et skudd",
+          "url": "https://naob.no/ordbok/skudd",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Pål Steigan – Klassekampen og samvirkelagskaféen (2016), nærformen gikk som skudd i ost",
+          "url": "https://steigan.no/2016/05/klassekampen-og-samvirkelagskafeen/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
