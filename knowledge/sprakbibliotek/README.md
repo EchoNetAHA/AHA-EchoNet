@@ -857,3 +857,7 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 
 ## V80 – redaksjonell restrevisjon
 2026-12-13: alle 32 restkandidater har en eksplisitt, maskinlesbar redaksjonell beslutning i `restreview.nb.json`. Dette er triage, ikke nye betydningsbelegg. mulig_nærform: 5; kontekst_mangler: 19; form_uten_betydning: 6; avgrenset_betydning: 2. Ingen endring i inntaksregister, ID-er, originalformer, betydningsgrupper eller publisert grensesnitt. Ved neste godkjenning oppdateres restregisteret samtidig med inntaket. Eksakte formtreff og nærformer er ikke tilstrekkelige alene. Full CI kreves.
+
+
+## V81 – profan auraopplevelse
+2026-12-13: 1138/1169 oppføringer med betydningsbelegg, 31 kandidater. Dorthe Jørgensen forklarer profan aura og bruker den tyske formen profane Auraerfahrung (PDF-s. 6–7, dansk original 2002): https://pure.au.dk/ws/files/10760372/Erfahrung_von_G_ttlichkeit_in_einer_modernen_Welt.pdf#page=7. En masteroppgave ved Aalborg Universitet siterer hennes danske profan auraerfaring (s. 41): https://projekter.aau.dk/projekter/files/76966599/2_Speciale.pdf#page=41. PDF-sidene er visuelt kontrollert. Norsk notatform beholdes og merkes uavklart_form. Begrepsbelegg, ikke direkte attestasjon av norsk helform. Rettelse: Svensk Tidskrifts belegg for rommelsk er fra 1953, ikke 1954. Restregisteret er oppdatert til 31 kandidater. Ingen nye etymologier, grupper eller brukseksempler.

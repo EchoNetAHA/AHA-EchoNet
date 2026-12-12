@@ -31431,18 +31431,36 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Estetisk-filosofisk erfaring av en merbetydning, skjønnhet eller dybde i den hverdagslige verden, uten at opplevelsen må være knyttet til religiøs kult eller et bestemt kunstverk. Dorthe Jørgensen utvikler begrepet profan aura med utgangspunkt i Walter Benjamins filosofi. Hun bruker den tyske formen profane Auraerfahrung, og en dansk masteroppgave siterer hennes formulering profan auraerfaring. Den norske notatformen profan auraopplevelse er en nærliggende gjengivelse, men er ikke direkte belagt i disse kildene.",
+      "sources": [
+        {
+          "title": "Dorthe Jørgensen – Erfahrung von Göttlichkeit in einer modernen Welt, PDF-s. 6–7 (dansk original 2002)",
+          "url": "https://pure.au.dk/ws/files/10760372/Erfahrung_von_G_ttlichkeit_in_einer_modernen_Welt.pdf#page=7",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Aalborg Universitet – masteroppgave, s. 41, sitat fra Jørgensen (2001), s. 372",
+          "url": "https://projekter.aau.dk/projekter/files/76966599/2_Speciale.pdf#page=41",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,

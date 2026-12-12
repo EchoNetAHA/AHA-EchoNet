@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V79-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V81-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -287,20 +287,6 @@
       "decision": "behold_kandidat"
     },
     {
-      "id": "sp-01162",
-      "headword": "profan auraopplevelse",
-      "original_forms": [
-        "profan auraopplevelse"
-      ],
-      "batches": [
-        "notat_6"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Mulig estetisk eller filosofisk uttrykk. Finn faglig tekststed; ikke definere fra ledd alene.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
       "id": "sp-00784",
       "headword": "rommelsk strategi",
       "original_forms": [
@@ -310,7 +296,7 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Svensk Tidskrift 1954 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng.",
+      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng.",
       "evidence_urls": [
         "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/"
       ],
