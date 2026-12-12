@@ -537,22 +537,91 @@ function capacityFacts(demand, supply) {
   };
 }
 
+// Resolve the activity and resource independently in each source before
+// arithmetic. A maximum supports a lower bound on shortages only.
+const resources = new Map([
+  ["kamera","kameraer"], ["maskin","maskiner"], ["sykkel","sykler"],
+  ["nettbrett","nettbrett"], ["hjelm","hjelmer"], ["mikrofon","mikrofoner"]
+]);
+const activity = "([a-zæøå-]{3,40})";
+const personalNeed = new RegExp(String.raw`^alle ${seats} deltakerne (?:i|på) ${activity} trenger (?:hvert sitt|hver sin|hvert sitt fungerende|hver sin fungerende) ${activity} samtidig\.$`,"u");
+const scheduledNeed = new RegExp(String.raw`^til ${activity} skal ${seats} (elever|deltakere|studenter) bruke (?:én|en|ett) (?:fungerende )?${activity} hver (?:på samme tid|samtidig)\.$`,"u");
+const equipmentStock = new RegExp(String.raw`^(?:vi har|skolen disponerer|klubben har) ${seats} ${activity} til ${activity}(?:, hvorav ${seats} er ute av drift|\. ${seats} er til reparasjon og resten er klare til bruk)\.$`,"u");
+const groupNeed = new RegExp(String.raw`^alle de ${seats} gjestene må få omvisning samtidig\.$`,"u");
+const groupLimit = new RegExp(String.raw`^(?:museet|arrangøren|vi) stiller med ${seats} guider til omvisningen\. hver guide kan ta med inntil ${seats} gjester\.$`,"u");
+
+function demandRecord(text) {
+  const personal = personalNeed.exec(text);
+  if (personal) return {needed:parseCardinal(personal[1]), activity:personal[2], resource:personal[3], people:"deltakere"};
+  const scheduled = scheduledNeed.exec(text);
+  if (scheduled) return {needed:parseCardinal(scheduled[2]), activity:scheduled[1], resource:scheduled[4], people:scheduled[3]};
+  const group = groupNeed.exec(text);
+  if (group) return {needed:parseCardinal(group[1]), activity:"omvisning", resource:"plass", people:"gjester"};
+  return null;
+}
+
+function stockRecord(text) {
+  const stock = equipmentStock.exec(text);
+  if (stock) {
+    const total = parseCardinal(stock[1]);
+    const unavailable = parseCardinal(stock[4] ?? stock[5]);
+    if (!total || unavailable === undefined || unavailable > total) return null;
+    return {activity:stock[3], plural:stock[2], available:total-unavailable,
+      detail:`Til ${stock[3]} er ${unavailable} av ${total} ${stock[2]} ute av drift.`};
+  }
+  const group = groupLimit.exec(text);
+  if (!group) return null;
+  const guides = parseCardinal(group[1]);
+  const limit = parseCardinal(group[2]);
+  if (!guides || !limit) return null;
+  return {activity:"omvisning", plural:"plasser", maximum:true, available:guides*limit,
+    detail:`Med ${guides} guider og inntil ${limit} gjester per guide er det plass til høyst ${guides*limit} på omvisningen.`};
+}
+
+function matchedCapacity(demand,supply) {
+  const need = demandRecord(demand.toLowerCase());
+  if (!need?.needed) return null;
+  const stock = stockRecord(supply.toLowerCase());
+  if (!stock || need.activity !== stock.activity) return null;
+  const plural = need.resource === "plass" && stock.maximum ? "plasser" : resources.get(need.resource);
+  if (plural !== stock.plural) return null;
+  return {...need,...stock,singular:need.resource,
+    condition:`Hvis alle ${need.needed} ${need.people} skal delta samtidig`};
+}
+
+function resolveCapacity(quotes) {
+  for (const [need,stock] of [quotes,[quotes[1],quotes[0]]]) {
+    const facts = capacityFacts(need,stock) ?? matchedCapacity(need,stock);
+    if (facts) return facts;
+  }
+  return null;
+}
+
+export function unsupportedCapacityMargin(candidate, pair) {
+  const quotes = [pair.note.trim(),pair.article.trim()];
+  if (!quotes.some(text=>demandRecord(text.toLowerCase()))) return false;
+  const fields = [candidate.insight,candidate.why_it_matters,candidate.abstraction,candidate.uncertainty];
+  if (!fields.some(text=>/\b(?:mangler|underskudd|til overs|akkurat nok|nok til alle|dekker behovet)\b/iu.test(text))) return false;
+  return !resolveCapacity(quotes);
+}
+
 export function pairedCapacityCandidate({note,article}) {
   const quotes = [note.trim(),article.trim()];
-  const facts = capacityFacts(...quotes) ?? capacityFacts(quotes[1],quotes[0]);
+  const facts = resolveCapacity(quotes);
   if (!facts) return null;
   const {needed,available,singular,plural,detail,condition} = facts;
   const margin = available-needed;
   const amount = Math.abs(margin);
   const unit = amount === 1 ? singular : plural;
   let result = "er det akkurat nok";
-  if (margin < 0) result = `mangler det ${amount} ${unit}`;
+  if (margin < 0) result = `mangler det ${facts.maximum ? "minst " : ""}${amount} ${unit}`;
   if (margin > 0) result = `er det ${amount} ${unit} til overs`;
+  if (facts.maximum && margin >= 0) result = "er de innenfor den oppgitte grensen";
   return {
     type:"pattern", confidence:"medium", causal_status:"not_causal",
     insight:`${detail} ${condition}, ${result}.`,
     abstraction:"Sammenlign tilgjengelig kapasitet med samtidig behov.",
-    why_it_matters:`Planlegg for ${needed} deltakere med ${available} tilgjengelige ${available === 1 ? singular : plural}.`,
+    why_it_matters:facts.maximum ? "Sjekk hvor mange gjester hver guide faktisk kan ta med." : `Planlegg for ${needed} deltakere med ${available} tilgjengelige ${available === 1 ? singular : plural}.`,
     uncertainty:"Beregningen bygger på kapasiteten som er oppgitt i utdragene.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))
   };

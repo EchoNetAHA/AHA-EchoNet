@@ -6,7 +6,7 @@ import { explicitIsoCalendarYears, pairedTimingErrors, pairedDeadlineReview, pai
 import { pairedConditionErrors, pairedDaypartReview, pairedVisitGroupErrors } from "./ahaPairedConditionV2.js";
 import { pairedWidthReview } from "./ahaPairedWidthDecisionV2.js";
 import { dailyCountEvidence, reportedCooccurrenceEvidence } from "./ahaPairedDailyCountV2.js";
-import { datedCapacityMargin, driverSeatEvidence, ordinaryRoomEvidence, validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
+import { unsupportedCapacityMargin, datedCapacityMargin, driverSeatEvidence, ordinaryRoomEvidence, validatePairedSeatAssertions } from "./ahaProseCapacityPilot.js";
 import { pairedTypedAnnualErrors } from "./ahaPairedAnnualFactsV2.js";
 import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV2.js";
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
@@ -841,6 +841,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     }
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);
+    if (unsupportedCapacityMargin(candidate,sourcePair)) composedErrors.add("paired_capacity_margin_not_supported");
     for (const code of validatePairedSeatAssertions(candidate, sourcePair, exactQuotes)) composedErrors.add(code);
     for (const code of room.errors) composedErrors.add(code);
     for (const code of datedCapacityMargin(candidate,sourcePair,exactQuotes)) composedErrors.add(code);

@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import {createSemanticModelHandler} from "../server/ahaSemanticModelEndpoint.js";
 
 const format = "aha_insight_synthesis_output_v2";
-async function evaluate(note, article) {
+async function evaluate(note, article, candidates = []) {
   let calls = 0;
   const handler = createSemanticModelHandler({
     model:"fixture", hasOpenAIKey:true,
     openai:{responses:{async create() {
       calls++;
-      return {output_parsed:{schema:format, candidates:[]}};
+      return {output_parsed:{schema:format, candidates}};
     }}}
   });
   const body = {
@@ -201,4 +201,46 @@ test("rate facts must be comparable and unqualified", async()=>{
     "Gruppe Rød behandlet 96 søknader på null dager.",
     "Gruppe Blå behandlet 96 søknader på tre dager."
   ]) assert.equal((await evaluate(note,article)).cost_control.model_call_count,1,article);
+});
+
+const course = "Alle 19 deltakerne på lydkurset trenger hver sin mikrofon samtidig.";
+const supply = "Vi har 21 mikrofoner til lydkurset. Fire er til reparasjon og resten er klare til bruk.";
+const guests = "Alle de 51 gjestene må få omvisning samtidig.";
+const guides = "Arrangøren stiller med fem guider til omvisningen. Hver guide kan ta med inntil 10 gjester.";
+
+test("capacity depends on usable stock and distinguishes a maximum from a guarantee",async()=>{
+  for (const [need,stock,expected] of [
+    [course,supply,"mangler det 2 mikrofoner"],
+    [course,supply.replace("Fire","To"),"akkurat nok"],
+    [course,supply.replace("Fire","Én"),"1 mikrofon til overs"],
+    [guests,guides,"mangler det minst 1 plass"],
+    [guests,guides.replace("10 gjester","11 gjester"),"innenfor den oppgitte grensen"],
+    ["Til samlingen skal 24 studenter bruke ett nettbrett hver samtidig.",
+     "Skolen disponerer 27 nettbrett til samlingen, hvorav fem er ute av drift.","mangler det 2 nettbrett"]
+  ]) {
+    for (const [note,article] of [[need,stock],[stock,need]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0,expected);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    }
+  }
+});
+
+test("a model cannot fill in a missing capacity premise",async()=>{
+  for (const article of [
+    supply.replace("lydkurset","fotokurset"), supply.replace("mikrofoner","kameraer"),
+    supply.replace("Fire","Tretti"), supply+" Rettelse: Alle er klare."
+  ]) {
+    const candidate = {
+      type:"pattern", insight:"Lydkurset mangler to mikrofoner til deltakerne.",
+      why_it_matters:"Kontroller utstyret før kurset.", abstraction:"Sammenlign behov og utstyr.",
+      uncertainty:"", confidence:"medium", causal_status:"not_causal",
+      evidence:[course,article].map(quote=>({quote,role:"supports"}))
+    };
+    const result = await evaluate(course,article,[candidate]);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_capacity_margin_not_supported"));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
 });
