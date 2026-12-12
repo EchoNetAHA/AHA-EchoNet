@@ -20809,16 +20809,53 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Muntlig, spøkefullt eller nedsettende personord, brukt om en som virker vimsete eller klossete. Betydningen er en konteksttolkning av daterte norske nettinnlegg fra 2011–2012. NAOB dokumenterer nærformen klodrian om en klossete person; det historiske forholdet mellom formene er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Kvinneguiden – Morsomme og gamle banneord, 01.07.2011",
+          "url": "https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Kvinneguiden – Gjett dialektordet, 01.06.2012",
+          "url": "https://forum.kvinneguiden.no/topic/663056-gjett-dialektordet/page/5/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Hundesonen – Laminat eller gulvbelegg, 05.08.2011",
+          "url": "https://hundesonen.no/topic/58328-laminat-eller-gulvbelegg-noen-synspunkter/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – klodrian (nærform)",
+          "url": "https://naob.no/ordbok/klodrian",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -34172,16 +34209,46 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Muntlig adjektivform som i dokumenterte sammenhenger beskriver et tungt eller klossete utseende, eller gammeldags og lite fornyende holdning. En fysisk beskrivelse er belagt 11.08.2001; en overført bruk finnes i en forumgjengivelse av en TV-anmeldelse 15.03.2025. NAOB dokumenterer nærformen sidrumpet med konkret og overført betydning. Forholdet mellom stavemåtene er ikke endelig avklart.",
+      "sources": [
+        {
+          "title": "Flightsim.no – C5 Galaxy eller C17 på Gardermoen, 11.08.2001",
+          "url": "https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Kvinneguiden – Stjernekamp 2025, forumgjengivelse 15.03.2025",
+          "url": "https://forum.kvinneguiden.no/topic/1817799-stjernekamp-2025/page/4/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – sidrumpet (nærform)",
+          "url": "https://naob.no/ordbok/sidrumpet",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
-        "register": [],
-        "classification_status": "ikke_klassifisert",
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
