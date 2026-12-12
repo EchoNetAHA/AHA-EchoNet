@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1128);
+assert.equal(api.stats(entries).checked,1129);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1128);
+assert.equal(api.stats(entries).checked,1129);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1514,3 +1514,11 @@ assert.equal(byWord("kromoforbi").sources[1].url,"https://khio.no/en/events/703"
 assert.ok(byWord("kromoforbi").review_flags.includes("uavklart_form"));
 assert.equal(byWord("kromoforbi").lexical.domains.includes("medisin"),false);
 assert.equal(byWord("misantropologi").status,"kandidat");
+
+// V73 – kontekstavgrenset tiltaleform, ikke generell ordbokbetydning
+assert.equal(byWord("gamle kalosj").status,"kildekontrollert");
+assert.equal(byWord("gamle kalosj").id,"sp-00303");
+assert.equal(byWord("gamle kalosj").sources[0].url,"https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12");
+assert.equal(byWord("gamle kalosj").sources[1].url,"https://www.comics.org/issue/1097741/?display=grid");
+assert.match(byWord("gamle kalosj").meaning,/søkeindeksen/);
+assert.equal(byWord("nei nå gir jeg meg over til kattemusikken").status,"kandidat");

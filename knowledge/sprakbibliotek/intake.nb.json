@@ -12498,16 +12498,34 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spøkefull eller ertende tiltale til en person man henvender seg til. Bruken er belagt i et sitat fra Jan Erik Volds Briskeby-skildring gjengitt i Kulturelle fotspor og i den registrerte åpningsreplikken til en Billy-stripe. Forklaringen gjelder tiltaleformen i disse kontekstene, ikke en etablert ordbokbetydning eller en påstand om personens alder. De to tekstbeleggene er tilgjengelige i søkeindeksen; originalsidene kunne ikke åpnes direkte. NAOB dokumenterer grunnordet kalosje som overtrekkssko, ikke tiltaleformen.",
+      "sources": [
+        {
+          "title": "Kulturelle fotspor i Bydel Frogner – Biografier, Jan Erik Vold, side 12 i nettvisningen (indeksert tekstutdrag)",
+          "url": "https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Grand Comics Database – Billy klassiske originalstriper #1959, stripe 30, registrert åpningsreplikk (søkeindeks)",
+          "url": "https://www.comics.org/issue/1097741/?display=grid",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
         "word_classes": [],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }

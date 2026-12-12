@@ -523,3 +523,58 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+## V73 – gamle kalosj og kontekstavgrenset kildebelegg
+2026-12-12: 1129/1170 registrerte kildekontrollerte betydninger, 41 kandidater. Gamle kalosj (sp-00303) har to tekstbelegg i søkeindekser: en gjengitt Briskeby-skildring av Jan Erik Vold i Kulturelle fotspor (https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12) og en registrert åpningsreplikk i Billy (https://www.comics.org/issue/1097741/?display=grid). De direkte sidene er ikke tilgjengelige; beleggene gjelder tiltaleformen, ikke en etablert ordbokdefinisjon. NAOBs grunnord kalosje (https://naob.no/ordbok/kalosje) dokumenterer den konkrete gjenstanden. Ingen ny etymologi, ingen nye ID-er, alle originalformer bevart. 645 etymologier, 214 grupper og 968 eksempler uendret. Full CI kreves.
+
+### Ny etterkontroll – fortsatt kandidat
+- Nei nå gir jeg meg over til kattemusikken: forum 23.–24.01.2009 dokumenterer hele uttrykket og en brukers erindring om bestemorens språk, samt parallellformen nå gir jeg meg levende over (https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/). Bokmålsordboka dokumenterer gi seg over (https://ordbokene.no/bm/inngi%7Cgi%7Cgje%7Cgjeva%7Cgjeve), men betydningen og opphavet til hele vendingen er ikke sikkert etablert.
+- Autovogn: norsk forum 03.02.2009 og Kryssordboka (https://kryssord.no/kryssordbok/bil); historisk norsk bruk fortsatt ikke avklart.
+- Linseprins: NRK, Drømmedag for RR, 09.12.2010 (https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/), bruker formen som navn/tilnavn i bildetekst; ingen generell definisjon fastslått.
+- Egge seg ut: forumliste 2007 (https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/) har formen, men deltaker sier at betydningen i denne sammenhengen er ukjent.
+- Malisè: Bokmålsordboka og NAOB dokumenterer malise, ikke den eksakte aksentformen; beholdes som kandidat.
+- Rommelsk strategi: Svensk Tidskrift 1953 dokumenterer svensk rommelsk om Rommel (https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/), men ikke den norske notatvendingen.
+- Tanngard av perlemor, ruse sine krigsmaskiner, sprekkåpent og jævla god seksti: ingen presise nye belegg i målrettede søk.
+
+### Restregister V73 – 41 kandidater
+- sp-00043: autovogn (talemater_1)
+- sp-00126: der ligger huneren begravet (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00295: få på pungen (ordliste_2)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00370: hasidisk mundur (lesenotater_3)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00458: jerry (lesenotater_3)
+- sp-00467: jævla god seksti (talemater_1)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00605: malisè (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00819: sitter som skudd i ost (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
