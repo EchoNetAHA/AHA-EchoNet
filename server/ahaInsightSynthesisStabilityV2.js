@@ -555,6 +555,48 @@ function countReadings(text) {
   return readings;
 }
 
+function currentCounts(readings,key) {
+  const matching = readings.filter(item=>item.key === key);
+  return matching.slice(Math.max(0,matching.findLastIndex(item=>item.revision)));
+}
+
+const countComparison = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (flere|færre|like mange) ([\p{L}-]+(?: [\p{L}-]+){0,3}) i ([\p{L}]+(?: \d{4})?|\d{4}) (?:enn|som) (?:i )?([\p{L}]+(?: \d{4})?|\d{4})$/u;
+
+// A comparison needs two separately cited, current observations. A lower
+// or upper bound can establish a strict ordering, an estimate cannot.
+function countInterval(sources,key) {
+  let low = 0, high = Infinity;
+  const citedBy = new Set();
+  for (const {source,readings,cited} of sources) {
+    for (const item of currentCounts(readings,key)) {
+      if (item.qualifier && !["minst","høyst"].includes(item.qualifier)) return null;
+      const value = Number(item.value);
+      if (item.qualifier !== "høyst") low = Math.max(low,value);
+      if (item.qualifier !== "minst") high = Math.min(high,value);
+      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier)) citedBy.add(source);
+      else return null;
+    }
+  }
+  return low <= high && citedBy.size ? {low,high,citedBy} : null;
+}
+
+function unsupportedCountComparison(candidate,quotes,pair) {
+  const claims = visibleAssertionFields.flatMap(field=>scopedSentences(String(candidate[field] ?? "")))
+    .map(line=>countComparison.exec(comparablePremise(line))).filter(Boolean);
+  if (!claims.length) return false;
+  const sources = ["note","article"].map(source=>({
+    source, readings:countReadings(pair[source]), cited:quotes[source].flatMap(countReadings)
+  }));
+  return claims.some(([,actor,direction,measure,left,right])=>{
+    const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
+    const a = interval(left), b = interval(right);
+    if (left === right || !a || !b || new Set([...a.citedBy,...b.citedBy]).size !== 2) return true;
+    if (direction === "flere") return a.low <= b.high;
+    if (direction === "færre") return a.high >= b.low;
+    return a.low !== a.high || b.low !== b.high || a.low !== b.low;
+  });
+}
+
 function unsupportedReportedCount(candidate, quotes, pair) {
   const claims = visibleAssertionFields.flatMap(field=>countReadings(String(candidate[field] ?? "")));
   if (!claims.length) return false;
@@ -563,12 +605,11 @@ function unsupportedReportedCount(candidate, quotes, pair) {
     const readings = countReadings(pair[source]);
     for (const claim of claims) {
       if (!cited.some(item=>item.key === claim.key)) continue;
-      const relevant = readings.filter(item=>item.key === claim.key);
+      const relevant = currentCounts(readings,claim.key);
       if (!relevant.length) continue;
-      const latest = relevant.findLastIndex(item=>item.revision);
       const supports = item=>item.value === claim.value && (item.qualifier === claim.qualifier ||
         (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
-      if (!relevant.slice(Math.max(0,latest)).every(supports) ||
+      if (!relevant.every(supports) ||
           !cited.some(item=>item.key === claim.key && supports(item))) return true;
     }
   }
@@ -876,6 +917,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         }
       }
     }
+    if (unsupportedCountComparison(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_count_comparison_not_supported");
     if (unsupportedReportedCount(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_count_not_confirmed");
     if (unsupportedAnnualWinner(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_annual_winner_not_supported");
     if (schedulePremiseMissing(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_schedule_premise_missing");

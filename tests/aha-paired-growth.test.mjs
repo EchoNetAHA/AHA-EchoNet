@@ -405,3 +405,29 @@ test("reported counts retain qualifiers and follow corrections within the same s
     if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_not_confirmed"));
   }
 });
+
+test("period comparisons use cited corrections and only conclusive bounds",async()=>{
+  const a = "Terminalen registrerte 120 leveranser i april.";
+  const b = "Terminalen registrerte 160 leveranser i mai.";
+  const revised = value=>b+" Rettelse: "+b.replace("160",value);
+  const cases = [
+    [revised("minst 121"),"flere",true],[revised("minst 120"),"flere",false],
+    [revised("høyst 119"),"færre",true],[revised("høyst 121"),"færre",false],
+    [revised("omtrent 150"),"flere",false],[revised("90"),"flere",false,b],
+    [revised("150"),"flere",false,b],[revised("90").replace("90 leveranser i mai","90 leveranser i juni"),"flere",true],
+    [b.replace("mai","juni"),"flere",false],[b.replace("leveranser","returer"),"flere",false],
+    [b.replace("Terminalen","Lageret"),"flere",false],[b+" "+b.replace("160","90"),"flere",false]
+  ];
+  for (const [value,correct] of [[90,"færre"],[120,"like mange"],[150,"flere"]]) {
+    for (const word of ["flere","færre","like mange"]) cases.push([revised(value),word,word===correct]);
+  }
+  for (const [source,word,valid,quote=source] of cases) for (const reverse of [false,true]) {
+    const pair = reverse ? [source,a] : [a,source];
+    const evidence = (reverse ? [quote,a] : [a,quote]).map(quote=>({quote,role:"supports"}));
+    const insight = "Terminalen registrerte "+word+" leveranser i mai "+(word==="like mange"?"som":"enn")+" i april.";
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({source,word,errors:result.validation_errors}));
+    if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_comparison_not_supported"));
+  }
+});
