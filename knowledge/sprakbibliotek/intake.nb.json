@@ -5367,18 +5367,38 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trolig feilskrevet notatform av der ligger hunden begravet, det vil si at den egentlige forklaringen på noe er funnet. Bokmålsordboka og NAOB dokumenterer uttrykket med hunden, ikke huneren. Betydningen gjelder den sannsynlige normalformen, som allerede har egen oppføring sp-00125; dette er ikke en ny selvstendig betydning. Originalformen beholdes uendret.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – der ligger hunden begravet (normalform)",
+          "url": "https://ordbokene.no/bm/109290",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – hund, fast uttrykk (normalform)",
+          "url": "https://naob.no/ordbok/hund",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -25512,18 +25532,37 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trolig notatform av malise, som betyr ondskapsfullhet eller skadefryd. NAOB og Bokmålsordboka dokumenterer normalformen malise, men ikke skrivemåten malisè. Betydningen gjelder derfor den sannsynlige normalformen, og aksenten i originalnotatet er ikke verifisert. Originalformen beholdes uendret.",
+      "sources": [
+        {
+          "title": "NAOB – malise (normalform, betydning)",
+          "url": "https://naob.no/ordbok/malise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Bokmålsordboka – malise (normalform, betydning)",
+          "url": "https://ordbokene.no/bm/malise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }

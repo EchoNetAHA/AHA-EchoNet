@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1131);
+assert.equal(api.stats(entries).checked,1133);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1131);
+assert.equal(api.stats(entries).checked,1133);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1458,7 +1458,7 @@ assert.equal(byWord("dem om det").status,"kildekontrollert");
 assert.equal(byWord("dem om det").sources[0].url,"https://e24.no/norsk-oekonomi/i/93Pz6w/guttastemming");
 assert.equal(byWord("fusalpjakke").status,"kildekontrollert");
 assert.equal(byWord("fusalpjakke").sources[0].url,"https://fusalp.com/en-au/pages/alpine-memoirs-1");
-assert.equal(byWord("malisè").status,"kandidat");
+assert.equal(byWord("malisè").status,"kildekontrollert");
 assert.equal(byWord("kromoforbi").status,"kildekontrollert");
 
 // V67 – historisk nærform og direkte kontekstbelegg
@@ -1506,7 +1506,7 @@ assert.ok(byWord("din sprett").review_flags.includes("uavklart_form"));
 assert.equal(byWord("ha et geip rund kjeften").status,"kildekontrollert");
 assert.equal(byWord("ha et geip rund kjeften").sources[0].url,"https://naob.no/ordbok/jep");
 assert.ok(byWord("ha et geip rund kjeften").review_flags.includes("uavklart_form"));
-assert.equal(byWord("malisè").status,"kandidat");
+assert.equal(byWord("malisè").status,"kildekontrollert");
 assert.equal(byWord("autovogn").status,"kandidat");
 
 // V72 – tekstbelegg, faglig nærform og eksplisitt usikkerhet
@@ -1533,3 +1533,14 @@ assert.equal(byWord("sitter som skudd i ost").sources[0].url,"https://naob.no/or
 assert.equal(byWord("sitter som skudd i ost").sources[1].url,"https://steigan.no/2016/05/klassekampen-og-samvirkelagskafeen/");
 assert.ok(byWord("sitter som skudd i ost").review_flags.includes("uavklart_form"));
 assert.match(byWord("sitter som skudd i ost").meaning,/ikke direkte belagt/);
+
+// V75 – sannsynlige notatfeil; bare normalformenes betydning er dokumentert
+assert.equal(byWord("malisè").status,"kildekontrollert");
+assert.ok(byWord("malisè").review_flags.includes("uavklart_form"));
+assert.equal(byWord("malisè").sources[0].url,"https://naob.no/ordbok/malise");
+assert.match(byWord("malisè").meaning,/normalformen/);
+assert.equal(byWord("der ligger huneren begravet").status,"kildekontrollert");
+assert.ok(byWord("der ligger huneren begravet").review_flags.includes("uavklart_form"));
+assert.equal(byWord("der ligger huneren begravet").sources[0].url,"https://ordbokene.no/bm/109290");
+assert.match(byWord("der ligger huneren begravet").meaning,/normalformen/);
+assert.notEqual(byWord("der ligger huneren begravet").id,byWord("der ligger hunden begravet").id);
