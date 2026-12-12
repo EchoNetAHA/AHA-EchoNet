@@ -16736,18 +16736,39 @@
       "batches": [
         "ordliste_2"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene.",
+      "sources": [
+        {
+          "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
+          "url": "https://ordbokene.no/bm,nn/non",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – nonsmat",
+          "url": "https://naob.no/ordbok/nonsmat",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "mat",
+          "hverdagsliv",
+          "talemåter"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31299,18 +31320,46 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjelder forhåndsforestillinger eller forestillinger dannet før systematisk undersøkelse. Den franske adjektivformen prénotionnel, prénotionnelle er dokumentert i Littrés Dictionnaire de la langue française. Mélanie Plouviez bruker adjektivet i en fagartikkel fra 2008 om Durkheims skille mellom alminnelige forhåndsforestillinger og vitenskapelig sosiologisk kunnskap. Dette er en mulig faglig tolkning av den norske notatformen prenosjonelle, som ikke er direkte belagt i disse kildene. Notatets tilsiktede betydning er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Émile Littré – Dictionnaire de la langue française, prénotionnel, elle (PDF-s. 44, tekstuttrekk)",
+          "url": "https://www.e-rara.ch/download/pdf/12984084.pdf#page=44",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Mélanie Plouviez – Reproductions et transformations sociales, Klesis, januar 2008, s. 23 (PDF-tekst)",
+          "url": "https://revue-klesis.org/pdf/Klesis-Plouviez-Rev.pdf#page=18",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Collins English Dictionary – prenotion (substantiv)",
+          "url": "https://www.collinsdictionary.com/dictionary/english/prenotion",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi",
+          "fremmedspråklige",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
@@ -31410,18 +31459,36 @@
       "batches": [
         "notat_6"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Estetisk-filosofisk erfaring av en merbetydning, skjønnhet eller dybde i den hverdagslige verden, uten at opplevelsen må være knyttet til religiøs kult eller et bestemt kunstverk. Dorthe Jørgensen utvikler begrepet profan aura med utgangspunkt i Walter Benjamins filosofi. Hun bruker den tyske formen profane Auraerfahrung, og en dansk masteroppgave siterer hennes formulering profan auraerfaring. Den norske notatformen profan auraopplevelse er en nærliggende gjengivelse, men er ikke direkte belagt i disse kildene.",
+      "sources": [
+        {
+          "title": "Dorthe Jørgensen – Erfahrung von Göttlichkeit in einer modernen Welt, PDF-s. 6–7 (dansk original 2002)",
+          "url": "https://pure.au.dk/ws/files/10760372/Erfahrung_von_G_ttlichkeit_in_einer_modernen_Welt.pdf#page=7",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Aalborg Universitet – masteroppgave, s. 41, sitat fra Jørgensen (2001), s. 372",
+          "url": "https://projekter.aau.dk/projekter/files/76966599/2_Speciale.pdf#page=41",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "filosofi_og_psykologi"
+          "filosofi_og_psykologi",
+          "kunst_og_musikk"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
