@@ -380,3 +380,17 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00965: teglsteinspatio (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+## V68 – dialektbelegg og kildekritisk restgjennomgang
+2026-12-12: Ølgubbe dokumentert gjennom åpnet tekstgjengivelse av Verdal historielags ordliste (krysshenvisninger ved godværsdis/varmedis). Verdalsbilders to indekserte oppføringer 10411 og 9989 har henholdsvis varm luftlomme og vedskive, men direkte åpning feilet; dette markeres i teksten og teller ikke som selvstendige verifiserte betydninger. Norsk Ordboks indekserte artikkel øl (norrønt ylr, varme) viser henvisning fra ølgubbe; ingen ny etymologi for sammensetningen godkjent. 1119/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. 51 kandidater gjenstår. Alle tidligere ID-er, originalformer og grupper beholdt. Full CI kreves.
+
+### Kildekritiske funn – fortsatt kandidater
+- Klondrian, lassiss, linseprins, sigrumpa, gamle kalosj og egge seg ut forekommer i den samme åpnete ordsamlingen: https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/ . Dette er formbelegg, ikke en ordbok. En annen ordsamling, https://grubstad.blogspot.com/2025/06/blog-post.html , har lassiss og få på pungen, men klodrian i stedet for klondrian. Samlingene kan være avhengige av hverandre. Notatenes konkrete opphav er ikke fastslått.
+- Klondrian: NAOBs direkte artikkel https://naob.no/ordbok/klodrian dokumenterer klodrian som klossete person, med litterære belegg tilbake til 1842. Ikke tilstrekkelig til sikker identifikasjon av klondrian. Sigrumpa: direkte bruksbelegg på Flightsim 2001 er kontrollert på nytt; NAOBs sidrumpet har både konkret og overført betydning. Forholdet mellom formene fortsatt uavklart.
+- Linseprins: NRK P3s arkiv https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/ viser form i navneoppramsing, ikke sikker betydning.
+- Autovogn: norsk kryssordbok registrerer formen under bil/kjøretøy, https://kryssord.no/kryssordbok/bil . Historisk norsk betydningsbelegg mangler. Danske treff kan gjelde jernbanevogn for biler; ikke overfør disse automatisk.
+- Være flaskefôr: Bergens Sjøfartsmuseum https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/ dokumenterer gjenstanden flaskefor. Vendingen være flaskefôr er fortsatt uavklart.
+- Jerry: Bokmåls- og Nynorskordboka https://ordbokene.no/bm%2Cnn/jerrykanne dokumenterer det engelske slanggrunnlaget for jerrykanne. Ingen sikker notatbetydning for jerry alene.
+- Dtille spørsmål rett på klingen: form og kontekst fortsatt uavklart; andre kilder dokumenterer gå noen på klingen, ikke hele originalformen. Ikke normalisert.
+- Rommelsk strategi, kaldvølne, pistus, stolpetufs, flettstaur, forvisserlig, dølamoral, sprekkåpent, teglsteinspatio, hasidisk mundur og kladdkokt ris: målrettede søk ga ikke tilstrekkelig belegg i denne runden.
+- OneNote: den tilkoblede kontoen returnerte ingen eide notatbøker. Ingen påstand om at originalnotatene ikke finnes; kontekstkontroll gjenstår.

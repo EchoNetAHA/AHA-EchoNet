@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1118);
+assert.equal(api.stats(entries).checked,1119);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -80,7 +80,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1118);
+assert.equal(api.stats(entries).checked,1119);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1467,3 +1467,9 @@ assert.equal(byWord("ynglingedager").status,"kildekontrollert");
 assert.equal(byWord("ynglingedager").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Rosen");
 assert.equal(byWord("sigrumpa").status,"kandidat");
 assert.equal(byWord("stivsinnet blindhet").status,"kandidat");
+
+// V68 – dokumentert dialektkrysshenvisning og usikre nærformer
+assert.equal(byWord("ølgubbe").status,"kildekontrollert");
+assert.equal(byWord("ølgubbe").sources[0].url,"https://abcdocz.com/doc/2806846/last-ned-ordlista----verdal-historielag");
+assert.equal(byWord("klondrian").status,"kandidat");
+assert.equal(byWord("lassiss").status,"kandidat");

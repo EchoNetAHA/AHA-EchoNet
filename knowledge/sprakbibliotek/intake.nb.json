@@ -45906,17 +45906,30 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Trøndersk dialektord. I den tilgjengelige tekstgjengivelsen av Verdal historielags ordliste er ølgubbe en krysshenvisning under ord for godværsdis og varmedis. Verdalsbilders indekserte ordliste registrerer dessuten to forklaringer, varm luftlomme (10411) og vedskive (9989). De to nettsidene lot seg ikke åpne direkte; sistnevnte betydning er derfor foreløpig og notatets tilsiktede betydning er ikke avklart. Må ikke uten videre tolkes som en betegnelse på en øldrikker.",
+      "sources": [
+        {
+          "title": "Verdal historielag – Trøndersk ordliste, arkivert tekstgjengivelse, krysshenvisninger under goversdis/goversmo",
+          "url": "https://abcdocz.com/doc/2806846/last-ned-ordlista----verdal-historielag",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
-          "hverdagsliv"
+          "hverdagsliv",
+          "natur_og_geografi"
         ],
-        "word_classes": [],
-        "register": [],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialekt"
+        ],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
