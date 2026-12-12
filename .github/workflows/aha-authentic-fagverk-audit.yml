@@ -6,6 +6,8 @@ on:
       - 'experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py'
       - 'experiments/dialectical-qwen3-reference/authentic-fagverk-candidate-v1.json'
       - '.github/workflows/aha-authentic-fagverk-audit.yml'
+      - 'experiments/dialectical-qwen3-reference/fagverk_claim_resolution.py'
+      - 'experiments/dialectical-qwen3-reference/fagverk-claim-resolution-v1.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
           python-version: "3.11"
       - name: Test provenance and approval boundaries
         run: python experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py --self-test
+      - name: Test claim registry resolution
+        run: python experiments/dialectical-qwen3-reference/fagverk_claim_resolution.py --self-test
       - name: Retrieve pinned public source snapshots
         run: |
           set -euo pipefail
@@ -39,9 +43,13 @@ jobs:
           done
       - name: Audit authentic source identities and trace coverage
         run: python experiments/dialectical-qwen3-reference/authentic_fagverk_audit.py "$RUNNER_TEMP/fagverk" "$RUNNER_TEMP/authentic-audit.json" --audit-only
+      - name: Resolve claim registries without approving training
+        run: python experiments/dialectical-qwen3-reference/fagverk_claim_resolution.py "$RUNNER_TEMP/fagverk" "$RUNNER_TEMP/fagverk-claim-resolution.json" --audit-only
       - uses: actions/upload-artifact@v4
         with:
           name: aha-authentic-fagverk-audit-v1
-          path: ${{ runner.temp }}/authentic-audit.json
+          path: |
+            ${{ runner.temp }}/authentic-audit.json
+            ${{ runner.temp }}/fagverk-claim-resolution.json
           if-no-files-found: error
           retention-days: 14
