@@ -577,3 +577,27 @@ test("adequacy paraphrases preserve polarity, attribution, time and uncertainty"
     if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
   }
 });
+
+test("two attributed judgments need independent evidence even without counts",async()=>{
+  for (const [subject,one,two] of [
+    ["risikoen","lav","høy"],["planen","realistisk","urealistisk"],["kapasiteten","tilstrekkelig","utilstrekkelig"]
+  ]) {
+    const a = "Styret vurderer "+subject+" som "+one+".";
+    const b = "Ledelsen vurderer "+subject+" som "+two+".";
+    const opposite = b.replace(two,one);
+    for (const [left,right,valid] of [
+      [a,b,true],[a,opposite,false],[a,b.replace("Ledelsen","Styret"),false],
+      [a,b.replace(subject,"tidsbruken"),false],[a,b.replace(two,"kanskje "+two),false],
+      [a,b+" Rettelse: "+opposite,false],[a,opposite+" Rettelse: "+b,true],
+      [a+" "+b,a,false],[a+" "+opposite,b,false]
+    ]) for (const reverse of [false,true]) for (const insight of [a+" "+b,a.slice(0,-1)+", mens "+b]) {
+      const pair = ["Referatet er klart. "+left,"Status etter møtet. "+right];
+      if (reverse) pair.reverse();
+      const evidence = pair.map(quote=>({quote,role:"supports"}));
+      const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+        insight,abstraction:"Sammenlign vurderingene.",why_it_matters:"Avklar grunnlaget før møtet.",uncertainty:"",evidence}]);
+      assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({pair,insight,errors:result.validation_errors}));
+      if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    }
+  }
+});

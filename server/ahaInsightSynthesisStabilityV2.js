@@ -633,9 +633,20 @@ const opinionPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (mener|mente) at ([\p{L}
 // Normalize only complete adequacy judgments. Keep modality, negation
 // and the time of both the attribution and the assessment explicit.
 const adequacy = /^(?:(kanskje|trolig|sannsynligvis) )?(nok|tilstrekkelig|ikke nok|ikke tilstrekkelig|utilstrekkelig)$/u;
+// Only split contrasts when each side names its own speaker and judgment.
+// Otherwise the trailing words may qualify the first assessment.
+function assessmentClauses(sentence) {
+  const parts = sentence.split(/,\s+(?:men|mens)\s+|;\s*/iu);
+  if (parts.length === 1) return parts;
+  return parts.every(part=>{
+    const statement = comparablePremise(part.replace(premiseRevisionLabel,""));
+    return assessmentPattern.test(statement) || opinionPattern.test(statement);
+  }) ? parts : [sentence];
+}
+
 function assessments(text) {
   const result = [];
-  for (const line of scopedSentences(text)) {
+  for (const line of scopedSentences(text).flatMap(assessmentClauses)) {
     const statement = comparablePremise(line.replace(premiseRevisionLabel,""));
     const direct = assessmentPattern.exec(statement);
     const opinion = direct ? null : opinionPattern.exec(statement);
@@ -655,14 +666,14 @@ function assessments(text) {
   return result;
 }
 
-function unsupportedMixedSummary(text,counts,support,quotes,pair) {
+function unsupportedMixedSummary(text,counts,support,opinions,quotes,pair) {
   const independent = new Set();
   for (const count of counts) {
     const sources = support.get(count);
     if (sources.size === 1) independent.add([...sources][0]);
   }
   const sources = ["note","article"];
-  for (const claim of assessments(text)) {
+  for (const claim of opinions) {
     const matches = [];
     for (const source of sources) {
       const current = currentScopedReadings(assessments(pair[source]),claim.key);
@@ -674,7 +685,7 @@ function unsupportedMixedSummary(text,counts,support,quotes,pair) {
     if (!matches.length) return true;
     if (matches.length === 1) independent.add(matches[0]);
   }
-  if (counts.length < 2 || independent.size === 2) return false;
+  if (counts.length + opinions.length < 2 || independent.size === 2) return false;
 
   // A generic recommendation cannot replace missing evidence. Allow a
   // separately quoted contextual sentence, excluding repeated count claims.
@@ -689,8 +700,7 @@ function unsupportedMixedSummary(text,counts,support,quotes,pair) {
   return independent.size !== 2;
 }
 
-function unsupportedReportedCount(candidate, quotes, pair) {
-  const insight = countReadings(String(candidate.insight ?? ""));
+function unsupportedReportedCount(candidate, quotes, pair, insight, opinions) {
   const claims = insight.concat(visibleAssertionFields.filter(field=>field !== "insight")
     .flatMap(field=>countReadings(String(candidate[field] ?? ""))));
   if (!claims.length) return false;
@@ -713,7 +723,7 @@ function unsupportedReportedCount(candidate, quotes, pair) {
   // conflicting value. Topic overlap alone cannot substantiate a number.
   if (claims.some(claim=>support.get(claim).size === 0)) return true;
 
-  if (insight.length && unsupportedMixedSummary(candidate.insight,insight,support,quotes,pair)) return true;
+  if (insight.length && unsupportedMixedSummary(candidate.insight,insight,support,opinions,quotes,pair)) return true;
   for (const claim of claims) {
     if (!claim.anchor) continue;
     const first = support.get(claim.anchor), second = support.get(claim);
@@ -1024,7 +1034,14 @@ function resolvePairedEvidence(synthesis, sourcePair) {
       }
     }
     if (unsupportedCountComparison(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_count_comparison_not_supported");
-    if (unsupportedReportedCount(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_count_not_confirmed");
+    const summary = String(candidate.insight ?? "");
+    const counts = countReadings(summary);
+    const opinions = assessments(summary);
+    if (unsupportedReportedCount(candidate,quotesBySource,sourcePair,counts,opinions)) composedErrors.add("paired_count_not_confirmed");
+    if (opinions.length && !counts.length &&
+        unsupportedMixedSummary(summary,counts,new Map(),opinions,quotesBySource,sourcePair)) {
+      composedErrors.add("paired_assessment_not_confirmed");
+    }
     if (unsupportedAnnualWinner(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_annual_winner_not_supported");
     if (schedulePremiseMissing(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_schedule_premise_missing");
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
