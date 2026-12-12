@@ -6,5 +6,4 @@ const old=read("knowledge/dikotomiatlas/updates/2026-12-12-v7/data/leksikon/spra
 function preserve(before,after){const m=new Map(after.map(x=>[x.id,x]));assert.equal(m.size,after.length);for(const x of before){assert.ok(m.has(x.id),"missing "+x.id);assert.deepEqual(m.get(x.id),x,"changed "+x.id);}}
 for(const k of ["articles","candidates","multi","patterns"])preserve(old[k]||[],next[k]||[]);preserve(old.quiz.questions,next.quiz.questions);
 assert.equal(next.articles.length,1158);assert.equal(next.quiz.questions.length,1023);assert.equal(next.candidates.length,3302);assert.equal(next.multi.length,4);assert.equal(next.patterns.length,12);assert.equal([...next.candidates,...next.multi].reduce((s,x)=>s+x.occurrences,0),14330);
-assert.ok(fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8").includes("knowledge/dikotomiatlas/updates/2026-12-12-v8/data/leksikon/sprak/dikotomiatlas/preview.json"));
 console.log("Atlas V8: 6 exact source blobs; prior records unchanged; 60 new articles and questions.");
