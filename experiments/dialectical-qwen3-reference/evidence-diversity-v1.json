@@ -1,0 +1,201 @@
+{
+  "format": "aha-evidence-diversity-v1",
+  "mode": "synthetic",
+  "purpose": "isolated_readout_training_and_evaluation",
+  "academy_approved": false,
+  "author": "ChatGPT development fixtures, not independent",
+  "groups": [
+    {
+      "split": "train",
+      "id": "paper",
+      "priors": [
+        "Et beskyttende omslag kan redusere rifter i papirark.",
+        "Et beskyttende omslag kan redusere misfarging av papirark."
+      ],
+      "sources": [
+        "I et fiktivt arkiv fikk ark med omslag like mange rifter som ark uten omslag ved hyppig håndtering. Omslaget holdt arkene på plass. Fargetonen var ikke en del av undersøkelsen.",
+        "I et fiktivt arkiv ble papir med og uten omslag utsatt for lik belysning. Forskjellen i fargetone var mindre med ugjennomsiktige omslag. Arkene ble ikke håndtert under forsøket."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "bus",
+      "priors": [
+        "En ekstra bussavgang kan redusere ventetiden.",
+        "En ekstra bussavgang kan redusere trengselen om bord."
+      ],
+      "sources": [
+        "I et fiktivt forsøk ble klokkeslett ved holdeplassen registrert. En ekstra avgang forkortet køtiden bare når avgangene var jevnt fordelt. Antall ståplasser var ikke del av registreringen.",
+        "I et fiktivt forsøk ble antall passasjerer per buss registrert. En ekstra avgang førte ikke til færre stående passasjerer når de fleste fortsatt valgte samme avgang. Tidspunktene ved holdeplassen var ikke registrert."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "dye",
+      "priors": [
+        "Lavere temperatur kan redusere energibruken ved farging av stoff.",
+        "Lavere temperatur kan gjøre fargingen mindre holdbar."
+      ],
+      "sources": [
+        "I et fiktivt fargeri viste strømmåleren mindre forbruk ved lav temperatur, men bare når behandlingstiden ikke ble forlenget. Stoffet ble ikke vasket etter behandlingen.",
+        "I et fiktivt fargeri ble fargestyrken målt etter ti vask. Lavtemperaturbehandlet stoff mistet like mye farge som annet stoff med samme bindemiddel. Strømforbruket var ikke registrert."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "museumguide",
+      "priors": [
+        "En kort audioguide kan gjøre utstillingen lettere å huske.",
+        "En kort audioguide kan gjøre det lettere å finne frem i utstillingen."
+      ],
+      "sources": [
+        "I et fiktivt museum husket gjestene flere historiske detaljer etter korte lydklipp bare når klippene var knyttet til én gjenstand om gangen. Ruten gjennom museet var ikke registrert.",
+        "I et fiktivt museum registrerte observatører veivalg ved veikryss. Korte lydklipp reduserte antall feil svinger når de nevnte romnummer. Historiske detaljer ble ikke etterprøvd."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "battery",
+      "priors": [
+        "Lavere ladestrøm kan forlenge levetiden til et batteri.",
+        "Lavere ladestrøm kan redusere oppvarmingen under lading."
+      ],
+      "sources": [
+        "I et fiktivt laboratorieforsøk ble kapasiteten målt etter 500 sykluser. Lav strøm ga ikke bedre gjenværende kapasitet når batteriene var kalde. Overflatetemperaturen ble ikke fulgt.",
+        "I et fiktivt laboratorieforsøk ble varmeutviklingen fulgt under lading. Lav strøm reduserte temperaturtoppen bare ved manglende kjøling. Ingen langtidssykluser ble gjennomført."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "learning",
+      "priors": [
+        "Repetisjon med mellomrom kan bedre gjenkalling av navn.",
+        "Repetisjon med mellomrom kan bedre uttalen av navn."
+      ],
+      "sources": [
+        "I et fiktivt språkkurs kunne deltakerne skrive flere riktige navn etter en uke med fordelt øving, men bare når de forsøkte å huske uten fasit. Ingen lydopptak ble vurdert.",
+        "I et fiktivt språkkurs vurderte en lytter artikulasjon av navn. Fordelt øving ga færre uttalefeil når elevene fikk korrigerende tilbakemelding. Deltakerne kunne lese navnene under testen."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "window",
+      "priors": [
+        "Et utvendig vindusvern kan begrense innsyn.",
+        "Et utvendig vindusvern kan begrense soloppvarming."
+      ],
+      "sources": [
+        "I et fiktivt boligforsøk vurderte personer om de kunne se gjenstander gjennom vinduet. Vernet skjulte gjenstandene om dagen, men ikke når rommet var opplyst om kvelden. Ingen termometre ble brukt.",
+        "I et fiktivt boligforsøk ble innetemperatur registrert. Vernet reduserte toppverdien på sørvendte vinduer, men ikke på nordvendte. Ingen personer vurderte hva som var synlig utenfra."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "ship",
+      "priors": [
+        "En endring i skrogform kan redusere drivstoffbruken.",
+        "En endring i skrogform kan gjøre båten mer stabil."
+      ],
+      "sources": [
+        "I et fiktivt bassengforsøk ble energi per distanse målt. Endringen ga ingen besparelse ved lav fart, men mindre forbruk ved høy fart. Forsøket foregikk uten sidebølger.",
+        "I et fiktivt bassengforsøk ble krengningsvinkel målt. Endringen reduserte utslagene i korte sidebølger, men ikke lange. Båten ble slept uten å registrere drivstoff."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "wool",
+      "priors": [
+        "En tettere ullvev kan begrense varmetap.",
+        "En tettere ullvev kan redusere vanngjennomtrengning."
+      ],
+      "sources": [
+        "I et fiktivt tekstilforsøk ble varmefluksen målt. En tett vev begrenset tapet i vind, men ga liten forskjell i stillestående luft. Stoffet var tørt under testen.",
+        "I et fiktivt tekstilforsøk ble tiden til første dråpe gjennom stoffet målt. Tettere vev forsinket dråpen bare med vannavvisende behandling. Ingen varmeforsøk ble utført."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "routing",
+      "priors": [
+        "En ny leveringsrute kan redusere kjørelengden.",
+        "En ny leveringsrute kan redusere forsinkede leveranser."
+      ],
+      "sources": [
+        "I et fiktivt distribusjonsforsøk viste kilometertelleren en kortere rute i områder med tett bebyggelse, men ingen forskjell i spredtbygde områder. Tidspunkter for overlevering ble ikke lagret.",
+        "I et fiktivt distribusjonsforsøk ble leveringstider sammenlignet med avtalte klokkeslett. Den nye ruten ga ikke færre forsinkelser i rushtiden. Kjørelengden ble ikke registrert."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "refrigerator",
+      "priors": [
+        "En høyere innstilling på kjøleskapet kan spare strøm.",
+        "En høyere innstilling på kjøleskapet kan påvirke hvor lenge maten holder seg."
+      ],
+      "sources": [
+        "I et fiktivt kjøkkenforsøk viste energimåleren mindre bruk ved en varmere innstilling bare når døren ble åpnet sjelden. Ingen holdbarhetsprøver ble tatt.",
+        "I et fiktivt kjøkkenforsøk ble samme matvare undersøkt daglig. Den varmere innstillingen ga kortere holdbarhet for fersk fisk, men liten forskjell for syltede varer. Strømforbruket ble ikke målt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "drawing",
+      "priors": [
+        "En tykkere blyant kan gjøre lange tegneøkter mer behagelige.",
+        "En tykkere blyant kan påvirke presisjonen i små detaljer."
+      ],
+      "sources": [
+        "I et fiktivt atelier rapporterte deltakere mindre tretthet i hånden med bredere grep bare når de tegnet i over en time. Tegningenes detaljer ble ikke vurdert.",
+        "I et fiktivt atelier ble avvik fra små referansestreker målt. Et bredere grep ga ikke større avvik når blyantspissen var like fin. Ingen komfortmåling ble gjort."
+      ]
+    },
+    {
+      "split": "fresh",
+      "id": "sieve",
+      "priors": [
+        "En grovere sil kan øke hastigheten ved filtrering.",
+        "En grovere sil kan påvirke renheten til det filtrerte materialet."
+      ],
+      "sources": [
+        "I et fiktivt laboratorium ble tid per liter registrert. Den grovere silen ga raskere gjennomstrømning bare ved blandinger med mye partikler. Filtratet ble ikke analysert.",
+        "I et fiktivt laboratorium ble partikkelmengden i filtratet målt. Den grovere silen slapp gjennom flere små partikler, men ga ingen forskjell for store partikler. Gjennomstrømningstid ble ikke registrert."
+      ]
+    },
+    {
+      "split": "fresh",
+      "id": "stagecurtain",
+      "priors": [
+        "Et tyngre sceneteppe kan begrense lyslekkasje.",
+        "Et tyngre sceneteppe kan påvirke tiden det tar å skifte scene."
+      ],
+      "sources": [
+        "I et fiktivt teaterforsøk ble lyset bak teppet målt. Det tyngre teppet ga ingen ekstra skjerming dersom kantene fortsatt hadde åpninger. Ingen sceneskift ble gjennomført.",
+        "I et fiktivt teaterforsøk ble sekunder for sceneskift registrert. Det tyngre teppet forsinket skift ved manuell betjening, men ikke med motor. Belysningen var avslått."
+      ]
+    },
+    {
+      "split": "fresh",
+      "id": "glasses",
+      "priors": [
+        "Et nytt brilleglassbelegg kan redusere refleksjoner.",
+        "Et nytt brilleglassbelegg kan redusere riper."
+      ],
+      "sources": [
+        "I et fiktivt optikkforsøk målte en sensor gjenskinn. Belegget reduserte dette ved direkte lys, men ga liten forskjell i diffus belysning. Glassene var nye.",
+        "I et fiktivt optikkforsøk ble glassene utsatt for lik mekanisk belastning. Belegget ga ikke færre riper når partiklene var harde. Gjenskinn ble ikke målt."
+      ]
+    },
+    {
+      "split": "fresh",
+      "id": "path",
+      "priors": [
+        "Et dekke med grus kan redusere vannansamling på en sti.",
+        "Et dekke med grus kan påvirke fremkommeligheten på en sti."
+      ],
+      "sources": [
+        "I et fiktivt stiforsøk ble dammenes areal målt etter regn. Grus reduserte vannansamlingen over permeabel grunn, men ikke over tett grunn. Ingen gikk på stien under forsøket.",
+        "I et fiktivt stiforsøk ble tid og antall stopp registrert for gående med hjelpemidler. Grus ga lengre tid når steinene var løse, men ikke ved komprimert overflate. Forsøket foregikk i tørt vær."
+      ]
+    }
+  ]
+}
