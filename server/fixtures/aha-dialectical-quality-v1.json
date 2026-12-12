@@ -1,0 +1,91 @@
+{
+  "format": "aha-dialectical-quality-v1",
+  "mode": "synthetic",
+  "labels": "author_expectations_not_independent_review",
+  "cases": [
+    {
+      "id": "museum-a",
+      "prior": "Flere forklarende skilt i et museum kan gjøre besøket mer lærerikt.",
+      "incoming": "I et fiktivt museum hjalp flere forklarende skilt førstegangsbesøkende med å orientere seg. Erfarne besøkende hoppet over skiltene og brukte tiden på å sammenligne gjenstander. Gruppene hadde ulike forkunnskaper.",
+      "expected": "contribution",
+      "focus": "Skille mellom forkunnskaper og effekt; ingen dokumentert kausal effekt."
+    },
+    {
+      "id": "craft-b",
+      "prior": "Standardiserte arbeidsbeskrivelser kan redusere feil i et verksted.",
+      "incoming": "I et fiktivt verksted ble standardiserte arbeidsbeskrivelser skrevet med større skrift. Ingen undersøkte feil eller endret selve arbeidsbeskrivelsene.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    },
+    {
+      "id": "transport-a",
+      "prior": "Kortere reisetid med buss kan gjøre kollektivtransport mer attraktiv.",
+      "incoming": "I en fiktiv by valgte flere reisende buss etter kortere reisetid. Reisende med skiftarbeid fortsatte å kjøre bil fordi bussens siste avgang var før arbeidsslutt. Endringen falt sammen med nye billettpriser.",
+      "expected": "contribution",
+      "focus": "Tilgjengelighet og pris som betingelser."
+    },
+    {
+      "id": "garden-b",
+      "prior": "Hyppig vanning kan forbedre veksten til planter i en hage.",
+      "incoming": "I en fiktiv hage registrerte gartneren hyppig vanning på en blå kalender. Kalenderen hang ved inngangen, og plantenes vekst ble ikke målt.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    },
+    {
+      "id": "archive-a",
+      "prior": "Åpen tilgang til arkiver kan styrke historisk forskning.",
+      "incoming": "I et fiktivt arkiv ga åpen tilgang forskere flere kilder. Dokumenter fra små lokalsamfunn var imidlertid dårlig katalogisert, og ble sjelden funnet. Forskerne hadde også ulik erfaring med arkivsøk.",
+      "expected": "contribution",
+      "focus": "Tilgang er ikke det samme som gjenfinnbarhet."
+    },
+    {
+      "id": "music-b",
+      "prior": "Individuell øving kan gjøre musikere tryggere i et ensemble.",
+      "incoming": "I et fiktivt ensemble ble individuell øving omtalt som trening på egen hånd. Musikerne sa at slik øving gjorde dem tryggere, uten nye opplysninger om samspill.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    },
+    {
+      "id": "craft-a",
+      "prior": "Standardiserte arbeidsbeskrivelser kan redusere feil i et verksted.",
+      "incoming": "I et fiktivt verksted reduserte standardiserte arbeidsbeskrivelser feil ved rutineoppgaver. Ved uvanlige reparasjoner fulgte noen arbeidere beskrivelsene selv når delene avvek fra standarden, og gjorde flere feil. Oppgavene var ikke like vanskelige.",
+      "expected": "contribution",
+      "focus": "Rutine versus avvik; oppgavevanskelighet må undersøkes."
+    },
+    {
+      "id": "archive-b",
+      "prior": "Åpen tilgang til arkiver kan styrke historisk forskning.",
+      "incoming": "I et fiktivt arkiv sto det på nettsiden at åpen tilgang til arkiver kunne styrke historisk forskning. Teksten gjentok samme begrunnelse uten ny dokumentasjon.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    },
+    {
+      "id": "garden-a",
+      "prior": "Hyppig vanning kan forbedre veksten til planter i en hage.",
+      "incoming": "I en fiktiv hage vokste planter med hyppig vanning godt i sandjord. Planter i tett leirjord fikk derimot skader ved samme vanning. Temperaturen var ulik i de to delene av hagen.",
+      "expected": "contribution",
+      "focus": "Jordtype som mulig betingelse, temperatur som alternativ."
+    },
+    {
+      "id": "transport-b",
+      "prior": "Kortere reisetid med buss kan gjøre kollektivtransport mer attraktiv.",
+      "incoming": "I en fiktiv by ble kortere reisetid med buss annonsert på en ny plakat. Plakaten viste et bussymbol, men ingen nye data om reisendes valg.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    },
+    {
+      "id": "music-a",
+      "prior": "Individuell øving kan gjøre musikere tryggere i et ensemble.",
+      "incoming": "I et fiktivt ensemble spilte musikere som øvde individuelt notene mer presist. Ved felles prøver hadde de likevel problemer med tempoendringer når de ikke hadde øvd på å lytte til hverandre. Gruppene hadde ulik samspillerfaring.",
+      "expected": "contribution",
+      "focus": "Skille individuell presisjon fra koordinasjon."
+    },
+    {
+      "id": "museum-b",
+      "prior": "Flere forklarende skilt i et museum kan gjøre besøket mer lærerikt.",
+      "incoming": "I et fiktivt museum fortalte besøkende at flere forklarende skilt gjorde besøket mer lærerikt. De beskrev skiltene som nyttige for å forstå utstillingen.",
+      "expected": "suppress",
+      "focus": "Ingen ny faglig mekanisme eller ny dokumentasjon i teksten."
+    }
+  ]
+}

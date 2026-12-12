@@ -1,0 +1,16 @@
+{
+  "qwen-0.5b": {
+    "name": "Qwen2.5-0.5B-Instruct",
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "parameters": 494032768,
+    "weight_sha256": null
+  },
+  "qwen-1.5b": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "775b11afaf83e0dc75bd5abaf90133e47b3ec082",
+    "parameters": 1543714304,
+    "weight_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  }
+}

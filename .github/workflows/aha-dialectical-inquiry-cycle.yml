@@ -1,0 +1,26 @@
+name: AHA dialectical inquiry cycle
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/inquiry_cycle.py'
+      - '.github/workflows/aha-dialectical-inquiry-cycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inquiry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test evidence revision, lineage and revocation
+        run: python experiments/dialectical-qwen3-reference/inquiry_cycle.py --self-test
+      - name: Run four-round synthetic inquiry cycle
+        run: python experiments/dialectical-qwen3-reference/inquiry_cycle.py --synthetic-scenario

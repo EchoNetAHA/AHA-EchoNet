@@ -1,0 +1,59 @@
+{
+  "format": "aha-integrated-evaluation-v1",
+  "mode": "synthetic",
+  "independent": false,
+  "groups": [
+    [
+      "ventilation",
+      "Et fiktivt verkstedforsøk",
+      "Et nytt ventilasjonsfilter reduserer støvmengden i verkstedet.",
+      "Et nytt ventilasjonsfilter reduserer støyen i verkstedet.",
+      [
+        "Identiske verksteder fikk filter ved loddtrekning. Både støvmengde og støynivå falt sammenlignet med kontrollene.",
+        "Et kontrollert forsøk fant mindre støv med filter, men høyere støynivå.",
+        "Et kontrollert forsøk fant mer støv med filter, men lavere støynivå.",
+        "Verksteder som valgte filter selv hadde mindre støv og støy, men hadde også nyere maskiner.",
+        "Forsøket registrerte bare fargen på filterrammene og hvor mange esker som ble levert."
+      ]
+    ],
+    [
+      "paper-drying",
+      "Et fiktivt papirforsøk",
+      "Et ekstra tørketrinn reduserer bølger i papiret.",
+      "Et ekstra tørketrinn øker energibruken per ark.",
+      [
+        "Tilfeldig tildelte papirpartier fikk et ekstra tørketrinn. Arkene fikk færre bølger og målt energibruk per ark økte.",
+        "I en randomisert prøve fikk arkene færre bølger, men strømforbruk per ark sank med det ekstra tørketrinnet.",
+        "I et kontrollert forsøk økte antallet bølger med ekstra tørking; energibruken per ark økte også.",
+        "Papirfabrikker med ekstra tørketrinn rapporterte færre bølger og høyere energibruk, men brukte en annen papirmasse.",
+        "Undersøkelsen målte bare størrelsen på pappeskene og registrerte leveringsdatoer."
+      ]
+    ],
+    [
+      "bus-announcement",
+      "Et fiktivt kollektivforsøk",
+      "En ny holdeplassannonsering reduserer antall feilavstigninger.",
+      "En ny holdeplassannonsering øker reisendes tilfredshet.",
+      [
+        "Busser fikk annonseringen ved loddtrekning. Feilavstigninger ble færre og gjennomsnittlig tilfredshet økte på samme ruter.",
+        "I tilfeldig fordelte busser sank feilavstigningene med ny annonsering, mens tilfredsheten ble lavere.",
+        "Et randomisert forsøk viste flere feilavstigninger med annonseringen, men høyere tilfredshet.",
+        "Ruter som selv valgte ny annonsering hadde færre feilavstigninger og mer fornøyde reisende, men fikk samtidig nye busser.",
+        "Undersøkelsen registrerte bare fargen på bussene og nummeret på garasjeportene."
+      ]
+    ],
+    [
+      "bookbinding",
+      "Et fiktivt bokbinderforsøk",
+      "En ny limtype øker innbindingens bruddstyrke.",
+      "En ny limtype forkorter tiden før boka kan håndteres.",
+      [
+        "Like bøker fikk limtype ved loddtrekning. Det nye limet ga høyere bruddstyrke og kortere tid til trygg håndtering.",
+        "En kontrollert sammenligning fant sterkere binding med nytt lim, men lengre ventetid før håndtering.",
+        "Ved tilfeldig fordeling ga nytt lim svakere binding, men kortere tid til trygg håndtering.",
+        "Verksteder som selv valgte nytt lim rapporterte sterkere binding og raskere håndtering, men hadde nyere presser.",
+        "Forsøksloggen inneholdt bare fargen på bokomslagene og størrelsen på transportkassene."
+      ]
+    ]
+  ]
+}

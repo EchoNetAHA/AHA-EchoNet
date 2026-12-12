@@ -1,0 +1,76 @@
+name: AHA dialectical evidence contrast
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/reference.py'
+      - 'experiments/dialectical-qwen3-reference/evidence-contrast-v1.json'
+      - 'experiments/dialectical-qwen3-reference/evidence_contrast.py'
+      - 'experiments/dialectical-qwen3-reference/test_evidence_contrast.py'
+      - '.github/workflows/aha-dialectical-evidence-contrast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$ACTION" != "synchronize" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changed="$(git diff --name-only "$BEFORE" HEAD)"
+            if printf '%s\n' "$changed" | grep -Eq '^experiments/dialectical-qwen3-reference/(reference\.py|evidence-contrast-v1\.json|evidence_contrast\.py|test_evidence_contrast\.py)$'; then
+              echo "run=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "::warning::Prior commit unavailable; use manual dispatch if an experiment is needed."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+  probe:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Protocol tests
+        run: python -m unittest discover -s experiments/dialectical-qwen3-reference -p 'test_evidence_contrast.py'
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 huggingface-hub==0.30.2 accelerate==1.6.0
+      - name: Download pinned public weights
+        run: python experiments/dialectical-qwen3-reference/reference.py download "$RUNNER_TEMP/qwen3-reference"
+      - name: Run paired evidence classification
+        run: python experiments/dialectical-qwen3-reference/evidence_contrast.py "$RUNNER_TEMP/qwen3-reference" "$RUNNER_TEMP/evidence-contrast.json" --allow-local-synthetic
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwen3-evidence-contrast-v1
+          path: ${{ runner.temp }}/evidence-contrast.json
+          if-no-files-found: warn
+          retention-days: 14

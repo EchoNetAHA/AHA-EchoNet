@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHA · Lokal innsiktsprøve</title>
+<link rel="stylesheet" href="css/aha-dashboard.css">
+<link rel="stylesheet" href="css/aha-ai-surfaces.css">
+<link rel="stylesheet" href="css/aha-dialectical-pilot.css">
+</head>
+<body>
+<main class="dialectical-pilot">
+<a href="personal-ai.html">Tilbake til Personal AI</a>
+<h1>Tenk videre</h1>
+<p>Undersøk hvordan godkjent kunnskap kan utfordre en tidligere innsikt.</p>
+<p class="pilot-note">Lokal prøve. Ingen modellkall, varig lagring eller automatisk oppdatering av innsikter. Du velger selv hva som undersøkes. Du kan holde et refleksjonsutkast i denne økten og bruke spørsmålet når du undersøker en ny kilde.</p>
+<button type="button" id="pilot-start">Velg godkjente kilder</button>
+<section id="pilot-selection" hidden>
+<label for="pilot-incoming">Ny kunnskap</label>
+<select id="pilot-incoming"></select>
+<label for="pilot-prior">Tidligere innsikt</label>
+<select id="pilot-prior"></select>
+<details id="pilot-watch-scope"><summary>Følg flere tidligere innsikter (valgfritt)</summary>
+<p class="pilot-note">Velg inntil sju ekstra godkjente innsikter. Disse brukes bare når du starter oppfølging.</p>
+<div id="pilot-extra-priors" role="group" aria-label="Ekstra tidligere innsikter"></div>
+<p id="pilot-scope-count" role="status"></p>
+</details>
+<div class="pilot-actions"><button type="button" id="pilot-inspect">Undersøk forbindelsen</button><button type="button" id="pilot-watch" disabled>Følg nye godkjente notater</button><button type="button" id="pilot-stop">Avslutt og tøm</button></div>
+<p class="pilot-note">Velg én til åtte tidligere innsikter for lokal oppfølging av nye godkjente notater. Motoren prioriterer én mulig forbindelse per kilde. Denne fanen må være åpen. Ingen automatisk modellgenerering.</p>
+</section>
+<p id="pilot-status" role="status" aria-live="polite"></p>
+<section id="pilot-result" aria-live="polite"></section>
+<section id="pilot-reflections" aria-labelledby="pilot-reflections-title" hidden>
+<h2 id="pilot-reflections-title">Tråder å tenke videre på</h2>
+<p class="pilot-note">Dine utkast i denne fanen – ikke godkjente innsikter. Du kan knytte et nytt utkast til et tidligere spørsmål og lese utviklingen. Kildene kontrolleres på nytt; fjerning av et trinn fjerner også tilknyttede senere trinn. Avslutt økten for å tømme alt.</p>
+<div id="pilot-reflection-list"></div>
+</section>
+</main>
+<script src="js/ahaSources.js"></script>
+<script src="js/ahaNotes.js"></script>
+<script src="js/metaInsightsMemory.js"></script>
+<script src="js/ahaTrainingCorpus.js"></script>
+<script src="js/ahaPersonalRetrieval.js"></script>
+<script src="js/ahaInsightRelationClassifierV2.js"></script>
+<script src="js/ahaDialecticalSourceBridge.js"></script>
+<script src="js/ahaDialecticalComparison.js"></script>
+<script src="js/ahaDialecticalReview.js"></script>
+<script src="js/ahaDialecticalLocalPilot.js"></script>
+<script src="js/ahaDialecticalWatch.js"></script>
+<script src="js/ahaDialecticalReflectionSession.js"></script>
+<script src="js/ahaDialecticalLocalPilotUi.js"></script>
+</body>
+</html>
