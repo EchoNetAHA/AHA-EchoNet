@@ -576,3 +576,51 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 
 ### Brukerbestilt sletting
 Én uavklart kandidat er fjernet fra det aktive registeret og alle restlister. Historiske totalsummer ovenfor gjelder før slettingen; de øvrige ID-ene og originalformene er uendret. Nytt målregister: 1169, hvorav 1129 kildekontrollerte og 40 kandidater. ID sp-00467 skal ikke gjenbrukes. Full CI kreves.
+
+## V74 – to kontekstavgrensede betydningsforklaringer
+2026-12-12: 1131/1169 registrerte kildekontrollerte oppføringer, 38 kandidater. Få på pungen: direkte åpnet ordliste fra 2007 og forumkontekst fra 2018 om kritikk, med bøyningsfeil i kildesetningen. Sitter som skudd i ost: direkte åpnet NAOB-artikkel om sitte som et skudd og erindring fra 2016 med nærformen gikk som skudd i ost. Sistnevnte er en redaksjonell forklaring med uavklart_form, ikke direkte attestasjon av hele notatvendingen. Ingen ny etymologi; 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle 1169 gjenværende ID-er og originalformer beholdt; den brukerbestilte slettingen er bevart.
+
+### Etterkontroll uten statusendring
+- Kattemusikk: NAOB dokumenterer grunnordets betydninger (https://naob.no/ordbok/kattemusikk) og gi seg over til (https://naob.no/ordbok/gi_1). Forum fra 2009 dokumenterer hele notatformen og en erindring om muntlig bruk, men ikke entydig pragmatisk betydning.
+- Vedklemme: direkte produktbeskrivelse hos Elkjøp viser bruk om peistang (https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108); kan være automatisk oversatt produkttekst og gir ikke sikker identifikasjon av notatets referent.
+- Dølamoral, forvisserlig, taterbytte, flettstaur, sprekkåpent, hasidisk mundur, kladdkokt ris, tanngard av perlemor og sukkertøybryster: målrettede søk ga ikke tilstrekkelig presist betydningsbelegg.
+
+### Restregister V74 – 38 kandidater
+- sp-00043: autovogn (talemater_1)
+- sp-00126: der ligger huneren begravet (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00370: hasidisk mundur (lesenotater_3)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00458: jerry (lesenotater_3)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00605: malisè (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
