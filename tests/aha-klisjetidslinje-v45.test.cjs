@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const load=v=>JSON.parse(fs.readFileSync("knowledge/klisjebibliotek/timeline.paradisavisa.v"+v+".json","utf8"));
+const a=load(44),b=load(45);
+const changed=new Set(["time-044","time-053","time-133","time-907","time-344","time-345","time-346"]);
+assert.equal(b.entries.length,1000);assert.equal(b.entries.filter(e=>e.text_review).length,162);assert.equal(b.entries.filter(e=>e.text_review?.type==="originalspråk i digital utgave").length,159);
+assert.deepEqual(b.journeys,a.journeys);assert.deepEqual(b.families,a.families);assert.deepEqual(b.periods,a.periods);assert.equal(b.revision,a.revision);
+for(let i=0;i<a.entries.length;i++){const p=a.entries[i],q=b.entries[i];if(!changed.has(p.id)){assert.deepEqual(q,p);continue;}const {text_review,...rest}=q;assert.deepEqual(rest,p);assert.ok(!p.text_review);assert.equal(text_review.type,"originalspråk i digital utgave");assert.equal(text_review.checked_at,"2026-12-12");assert.ok(text_review.url.startsWith("https://")&&text_review.location&&text_review.evidence.includes("ikke egen fysisk originalkollasjon")||text_review.evidence.includes("Ikke egen fysisk originalkollasjon."));}
+for(const [id,quote] of [["time-044","bryde alle broer af"],["time-053","Nød gjør opfindsom"],["time-133","ikke bære Nag"],["time-907","gaa i Takt med Livet"],["time-344","Those who have plenty"],["time-345","Who will bell the Cat?"],["time-346","In unity is strength."]])assert.ok(b.entries.find(e=>e.id===id).text_review.evidence.includes(quote));
+for(const id of ["time-344","time-345","time-346"])assert.ok(b.entries.find(e=>e.id===id).text_review.evidence.includes("ikke antikk gresk original"));
+const active=fs.readFileSync("js/ahaKlisjeverkstedPage.js","utf8").match(/load\("(knowledge\/klisjebibliotek\/timeline\.paradisavisa\.v\d+\.json)"\)/)?.[1];assert.ok(active);const m=new Map(JSON.parse(fs.readFileSync(active,"utf8")).entries.map(e=>[e.id,e]));assert.ok(b.entries.every(e=>m.has(e.id)&&(!e.text_review||m.get(e.id).text_review)));console.log("V45: seven new reviews; existing data preserved");
