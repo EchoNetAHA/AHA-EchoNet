@@ -40,7 +40,7 @@ def download(path):
     verify_shards(path)
     (path/"reference-receipt.json").write_text(json.dumps(RECEIPT), encoding="utf-8")
 
-def benchmark_input(raw, sequence=False):
+def benchmark_input(raw, sequence=False, stage=None):
     if len(raw)>32000:
         raise ValueError("Request too large")
     req=json.loads(raw)
@@ -63,8 +63,17 @@ def benchmark_input(raw, sequence=False):
     if req["store"] is not False:
         raise ValueError("Storage is not permitted")
     schema=req["text"]["format"]["schema"]
-    if schema["additionalProperties"] is not False or len(schema["required"])!=9:
-        raise ValueError("Unexpected schema")
+    if stage is None:
+        if schema["additionalProperties"] is not False or len(schema["required"])!=9:
+            raise ValueError("Unexpected schema")
+    else:
+        fields={"decision":{"relation","reason","uncertainty"},
+                "contribution":{"incoming_quote","contribution","preserved","changed","alternative","open_question"}}
+        if (not sequence or stage not in fields or schema["additionalProperties"] is not False or
+            set(schema["required"])!=fields[stage] or len(schema["required"])!=len(fields[stage]) or
+            set(schema["properties"])!=fields[stage] or
+            req["text"]["format"]["name"]!="aha_sequence_"+stage+"_v1"):
+            raise ValueError("Unexpected fixed sequence stage schema")
     return [{"role":"system","content":messages[0]["content"]+
         "\nReturner ett JSON-objekt uten markdown. Alle felt er obligatoriske. Skjema: "+
         json.dumps(schema,ensure_ascii=False)},messages[1]]
@@ -84,12 +93,12 @@ def split_tokens(ids,mode,end_think,eos):
         return "incomplete",[],0
     return "completed",ids[:-1],0
 
-def infer(path,mode,sequence=False):
+def infer(path,mode,sequence=False,stage=None):
     if mode not in LIMITS:
         raise ValueError("Unknown mode")
     if json.loads((path/"reference-receipt.json").read_text())!=RECEIPT:
         raise ValueError("Model receipt mismatch")
-    messages=benchmark_input(sys.stdin.read(32001),sequence)
+    messages=benchmark_input(sys.stdin.read(32001),sequence,stage)
     os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1")
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -111,7 +120,7 @@ def infer(path,mode,sequence=False):
     # difference is native thinking and its larger fixed token budget.
     start=time.monotonic()
     with torch.inference_mode():
-        output=model.generate(**inputs,max_new_tokens=LIMITS[mode],do_sample=True,
+        output=model.generate(**inputs,max_new_tokens=1024 if stage=="decision" else LIMITS[mode],do_sample=True,
             temperature=0.6,top_p=0.95,top_k=20,pad_token_id=tokenizer.eos_token_id,use_cache=True)
     ids=output[0,n:].tolist()
     end=model.generation_config.eos_token_id
@@ -130,5 +139,7 @@ if __name__=="__main__":
         infer(Path(sys.argv[2]).resolve(strict=True),sys.argv[3])
     elif len(sys.argv)==5 and sys.argv[1]=="infer" and sys.argv[3:]==["thinking","--sequence"]:
         infer(Path(sys.argv[2]).resolve(strict=True),"thinking",True)
+    elif len(sys.argv)==5 and sys.argv[1]=="infer" and sys.argv[3]=="thinking" and sys.argv[4] in ("--sequence-decision","--sequence-contribution"):
+        infer(Path(sys.argv[2]).resolve(strict=True),"thinking",True,sys.argv[4].removeprefix("--sequence-"))
     else:
-        raise SystemExit("Use download DIR or infer DIR MODE [--sequence]")
+        raise SystemExit("Use download DIR or infer DIR MODE [--sequence|--sequence-decision|--sequence-contribution]")

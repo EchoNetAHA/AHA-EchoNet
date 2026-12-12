@@ -36,4 +36,15 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):benchmark_input(json.dumps(req))
         req["input"][1]["content"]=json.dumps({"previous_statement":"x"*1501,"new_source":seq["steps"][0]["incoming"]})
         with self.assertRaises(ValueError):benchmark_input(json.dumps(req),True)
+    def test_stage_schemas_require_explicit_fixed_sequence(self):
+        req=self.request()
+        seq=json.loads(CORPUS.with_name("aha-dialectical-sequence-v1.json").read_text())
+        req["input"][1]["content"]=json.dumps({"previous_statement":seq["prior"],"new_source":seq["steps"][0]["incoming"]})
+        for stage,keys in [("decision",["relation","reason","uncertainty"]),("contribution",["incoming_quote","contribution","preserved","changed","alternative","open_question"])]:
+            req["text"]["format"]={"name":"aha_sequence_"+stage+"_v1","schema":{"additionalProperties":False,"required":keys,"properties":{k:{"type":"string"} for k in keys}}}
+            self.assertEqual(len(benchmark_input(json.dumps(req),True,stage)),2)
+            with self.assertRaises(ValueError):benchmark_input(json.dumps(req),True)
+            with self.assertRaises(ValueError):benchmark_input(json.dumps(req),True,"unknown")
+            req["text"]["format"]["schema"]["required"]=keys+["extra"]
+            with self.assertRaises(ValueError):benchmark_input(json.dumps(req),True,stage)
 if __name__=="__main__":unittest.main()
