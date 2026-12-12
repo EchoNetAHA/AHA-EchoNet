@@ -296,3 +296,16 @@ Sju kandidater dokumentert 2026-12-10: apeloff, brillejesus, bøtteballetten, gu
 - dtille spørsmål rett på klingen: Ingen presis treff på originalform.
 - taterbytte: Ingen sikker kilde; sensitiv markering beholdt.
 - mæland: Treff for steds- og slektsnavn, ikke sikker notatbetydning.
+
+## V66 – ny kildegjennomgang etter V65
+Tre eksisterende kandidater dokumentert 2026-12-12: ilddrake (direkte norsk sagakontekst, NAOBs nærform ilddrage), dem om det (E24-kronikk 07.09.2025, konteksttolkning), fusalpjakke (produsentens historiske arkiv og norsk forhandler; sammensetningsforklaring, ikke direkte belegg på sammenskrevet form). 1116/1170, 645 etymologiske opplysninger, 214 grupper, 968 eksempler. Alle 1170 ID-er og originalformer bevart. Full CI gjenstår.
+
+### Ny etterkontroll – ikke godkjent
+- malisè: Bokmålsordboka har malise, https://ordbokene.no/nob/bm/malise (ondskap/skadefryd); notatets aksentform og tilsiktede betydning uavklart.
+- kromoforbi: sannsynlig nærform kromofobi, dokumentert i faglig arkitekturdiskurs (https://khio.no/en/events/703); ingen bekreftelse av originalform.
+- tautonisk: tautologisk er dokumentert i NAOB (https://naob.no/ordbok/tautologisk); kobling til originalformen ikke fastslått.
+- kaldvølne: kaldvoren finnes i NAOB (https://naob.no/ordbok/kaldvoren); ikke grunnlag for å identifisere notatformen med denne.
+- klondrian: flere uformelle norske treff, blant annet https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/; ingen sikker definisjon eller forhold til nærformer.
+- autovogn: norsk kryssordbelegg og danske historiske treff gir ikke sikkert norsk faglig belegg.
+- ølgubbe: to ulike betydninger i indekserte trønderordlister; direkte sider lot seg ikke åpne ved etterkontrollen.
+- flettstaur, forvisserlig, ynglingedager, sprekkåpent, sigrumpa, stivsinnet blindhet, få på pungen, stolpetufs og linseprins: nye målrettede søk uten tilstrekkelig direkte kilde i denne gjennomgangen.
