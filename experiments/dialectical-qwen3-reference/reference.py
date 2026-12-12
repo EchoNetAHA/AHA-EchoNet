@@ -40,7 +40,7 @@ def download(path):
     verify_shards(path)
     (path/"reference-receipt.json").write_text(json.dumps(RECEIPT), encoding="utf-8")
 
-def benchmark_input(raw):
+def benchmark_input(raw, sequence=False):
     if len(raw)>32000:
         raise ValueError("Request too large")
     req=json.loads(raw)
@@ -52,8 +52,16 @@ def benchmark_input(raw):
     if corpus["mode"]!="synthetic" or len(corpus["cases"])!=12:
         raise ValueError("Unexpected corpus")
     allowed=[{"previous_statement":c["prior"],"new_source":c["incoming"]} for c in corpus["cases"][:4]]
-    if data not in allowed or req["store"] is not False:
+    if sequence:
+        seq=json.loads(CORPUS.with_name("aha-dialectical-sequence-v1.json").read_text(encoding="utf-8"))
+        if (seq["mode"]!="synthetic" or set(data)!={"previous_statement","new_source"} or
+            not isinstance(data["previous_statement"],str) or not 1<=len(data["previous_statement"].strip())<=1500 or
+            data["new_source"] not in [s["incoming"] for s in seq["steps"]]):
+            raise ValueError("Fixed synthetic source and bounded provisional hypothesis required")
+    elif data not in allowed:
         raise ValueError("Only the first four fixed synthetic pairs are allowed")
+    if req["store"] is not False:
+        raise ValueError("Storage is not permitted")
     schema=req["text"]["format"]["schema"]
     if schema["additionalProperties"] is not False or len(schema["required"])!=9:
         raise ValueError("Unexpected schema")
@@ -76,12 +84,12 @@ def split_tokens(ids,mode,end_think,eos):
         return "incomplete",[],0
     return "completed",ids[:-1],0
 
-def infer(path,mode):
+def infer(path,mode,sequence=False):
     if mode not in LIMITS:
         raise ValueError("Unknown mode")
     if json.loads((path/"reference-receipt.json").read_text())!=RECEIPT:
         raise ValueError("Model receipt mismatch")
-    messages=benchmark_input(sys.stdin.read(32001))
+    messages=benchmark_input(sys.stdin.read(32001),sequence)
     os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1")
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -120,5 +128,7 @@ if __name__=="__main__":
         download(Path(sys.argv[2]).resolve())
     elif len(sys.argv)==4 and sys.argv[1]=="infer":
         infer(Path(sys.argv[2]).resolve(strict=True),sys.argv[3])
+    elif len(sys.argv)==5 and sys.argv[1]=="infer" and sys.argv[3:]==["thinking","--sequence"]:
+        infer(Path(sys.argv[2]).resolve(strict=True),"thinking",True)
     else:
-        raise SystemExit("Use download DIR or infer DIR MODE")
+        raise SystemExit("Use download DIR or infer DIR MODE [--sequence]")

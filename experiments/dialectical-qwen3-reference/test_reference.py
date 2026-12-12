@@ -28,4 +28,12 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(split_tokens([1,2],"nonthinking",9,{0})[0],"incomplete")
     def test_bounded_comparison(self):
         self.assertEqual(4*sum(LIMITS.values()),9216)
+    def test_fixed_sequence_source_and_bounded_hypothesis(self):
+        req=self.request()
+        seq=json.loads(CORPUS.with_name("aha-dialectical-sequence-v1.json").read_text())
+        req["input"][1]["content"]=json.dumps({"previous_statement":"A provisional hypothesis.","new_source":seq["steps"][0]["incoming"]})
+        self.assertEqual(len(benchmark_input(json.dumps(req),True)),2)
+        with self.assertRaises(ValueError):benchmark_input(json.dumps(req))
+        req["input"][1]["content"]=json.dumps({"previous_statement":"x"*1501,"new_source":seq["steps"][0]["incoming"]})
+        with self.assertRaises(ValueError):benchmark_input(json.dumps(req),True)
 if __name__=="__main__":unittest.main()

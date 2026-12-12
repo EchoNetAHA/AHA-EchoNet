@@ -166,3 +166,38 @@ export function revalidateSyntheticBenchmarkDraft(caseId, draft){
     throw Error("Suppression contains a contribution");
   return decision;
 }
+
+// Fixed offline continuation experiment. No caller-provided sources or replacement claims.
+// A model's structurally accepted contribution is provisional comparison material.
+export async function runLocalSyntheticDialecticalSequence(options={}){
+  if(options.allowLocalSynthetic!==true||typeof options.client?.responses?.create!=="function"||
+    typeof options.model!=="string"||!options.model.trim()||options.model.length>100||options.maxCalls!==3)
+    throw Error("Explicit three-call local synthetic experiment required");
+  const seq=JSON.parse(readFileSync(new URL("./fixtures/aha-dialectical-sequence-v1.json",import.meta.url),"utf8"));
+  if(seq.mode!=="synthetic"||seq.format!=="aha-dialectical-sequence-v1"||seq.id!=="costumes"||seq.steps.length!==3)
+    throw Error("Invalid sequence fixture");
+  let prior=seq.prior,stopped=false;
+  const rows=[];
+  for(const step of seq.steps){
+    if(stopped){rows.push({id:step.id,status:"chain_deferred",model_request_attempted:false});continue;}
+    const previous_statement=prior;
+    const result=await runCase(options,{prior,incoming:step.incoming});
+    let transition="stop_invalid";
+    if(result.status==="structurally_validated"){
+      if(result.draft.status==="draft_for_human_review"){prior=result.draft.contribution;transition="provisional_revision";}
+      else transition="retain";
+    }else stopped=true;
+    rows.push({...result,id:step.id,previous_statement,new_source:step.incoming,transition,
+      next_hypothesis:stopped?null:prior,author_expected:step.expected,
+      author_label_agreement:stopped?null:(transition==="provisional_revision"?"contribution":"suppress")===step.expected});
+  }
+  return {format:"aha-dialectical-sequence-report-v1",mode:"synthetic",model:options.model,
+    sequence_id:seq.id,initial_hypothesis:seq.prior,request_budget:3,
+    model_requests_attempted:rows.filter(r=>r.model_request_attempted).length,
+    structurally_valid:rows.filter(r=>r.status==="structurally_validated").length,
+    author_agreement:rows.filter(r=>r.author_label_agreement===true).length,
+    all_steps_structurally_valid:rows.every(r=>r.status==="structurally_validated"),
+    all_author_labels_agree:rows.every(r=>r.author_label_agreement===true),
+    independent_quality_verified:false,semantic_value_verified:false,truth_verified:false,
+    canonical_write:false,persistent_write:false,provider_execution_authenticated:false,rows};
+}
