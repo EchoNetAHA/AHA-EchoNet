@@ -502,3 +502,58 @@ export function evaluateReviewedCapacityPair(sources, reviews) {
   if (decision.status!=="derived") return decision;
   return {...decision,evidence:decision.evidence.map(row=>({...row,...bindings[row.source]}))};
 }
+
+// Both records must describe the same activity. Keep any trailing correction
+// or qualifier outside this automatic calculation.
+const schoolNeed = rx(`^Skolen har ${seats} elever som alle skal ha hver sin fungerende maskin under (prøven|eksamen)\\.$`);
+const schoolSupply = rx(`^Av skolens ${seats} maskiner er ${seats} ute av drift under (prøven|eksamen)\\.$`);
+const weekday = "(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)";
+const swimNeed = rx(`^Svømmeklubben har ${seats} påmeldte barn til ${weekday}ens trening\\. Alle skal ha plass i bassenget samtidig\\.$`);
+const swimSupply = rx(`^(?:Klubben|Svømmeklubben) har reservert ${seats} baner med plass til ${seats} barn i hver på ${weekday}\\.$`);
+
+function capacityFacts(demand, supply) {
+  const school = schoolNeed.exec(demand);
+  const need = school ?? swimNeed.exec(demand);
+  if (!need) return null;
+  const stock = (school ? schoolSupply : swimSupply).exec(supply);
+  if (!stock || need[2] !== stock[3]) return null;
+  const needed = parseCardinal(need[1]);
+  const units = parseCardinal(stock[1]);
+  const adjustment = parseCardinal(stock[2]);
+  if (!needed || !units || adjustment === undefined) return null;
+  if (school) {
+    if (adjustment > units) return null;
+    return {
+      needed, available:units-adjustment, singular:"maskin", plural:"maskiner",
+      detail:`Av skolens ${units} maskiner er ${adjustment} ute av drift under ${need[2]}.`,
+      condition:`Hvis alle ${needed} elever skal ta ${need[2]} samtidig`
+    };
+  }
+  if (!adjustment) return null;
+  return {
+    needed, available:units*adjustment, singular:"plass", plural:"plasser",
+    detail:`Svømmeklubben har reservert ${units} baner med plass til ${adjustment} barn i hver på ${need[2]}.`,
+    condition:`Hvis alle ${needed} barn skal trene samtidig`
+  };
+}
+
+export function pairedCapacityCandidate({note,article}) {
+  const quotes = [note.trim(),article.trim()];
+  const facts = capacityFacts(...quotes) ?? capacityFacts(quotes[1],quotes[0]);
+  if (!facts) return null;
+  const {needed,available,singular,plural,detail,condition} = facts;
+  const margin = available-needed;
+  const amount = Math.abs(margin);
+  const unit = amount === 1 ? singular : plural;
+  let result = "er det akkurat nok";
+  if (margin < 0) result = `mangler det ${amount} ${unit}`;
+  if (margin > 0) result = `er det ${amount} ${unit} til overs`;
+  return {
+    type:"pattern", confidence:"medium", causal_status:"not_causal",
+    insight:`${detail} ${condition}, ${result}.`,
+    abstraction:"Sammenlign tilgjengelig kapasitet med samtidig behov.",
+    why_it_matters:`Planlegg for ${needed} deltakere med ${available} tilgjengelige ${available === 1 ? singular : plural}.`,
+    uncertainty:"Beregningen bygger på kapasiteten som er oppgitt i utdragene.",
+    evidence:quotes.map(quote=>({quote,role:"supports"}))
+  };
+}

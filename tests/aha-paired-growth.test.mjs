@@ -91,3 +91,44 @@ test("ambiguous or invalid denominators do not produce an automatic ranking",asy
     "I juni kom 101 av 100 utsendte pakker fra nettbutikken i retur.");
   assert.equal(returns.cost_control.model_call_count,1);
 });
+
+const exam = "Skolen har 28 elever som alle skal ha hver sin fungerende maskin under eksamen.";
+const machines = "Av skolens 30 maskiner er tre ute av drift under eksamen.";
+const training = "Svømmeklubben har 25 påmeldte barn til onsdagens trening. Alle skal ha plass i bassenget samtidig.";
+const lanes = "Klubben har reservert tre baner med plass til åtte barn i hver på onsdag.";
+
+test("capacity margins use working machines and reserved lanes in either order", async()=>{
+  for (const [need,stock,expected] of [
+    [exam,machines,"mangler det 1 maskin."],
+    [exam,machines.replace("tre","2"),"akkurat nok."],
+    [exam,machines.replace("tre","0"),"2 maskiner til overs."],
+    [training,lanes,"mangler det 1 plass."],
+    [training.replace("25","24"),lanes,"akkurat nok."],
+    [training,lanes.replace("tre baner","4 baner"),"7 plasser til overs."]
+  ]) {
+    for (const [note,article] of [[need,stock],[stock,need]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.endsWith(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("unmatched activities, conflicting counts and qualifications need review", async()=>{
+  for (const [need,stock] of [
+    [exam,machines.replace("eksamen","prøven")],
+    [exam,machines.replace("tre","31")],
+    [exam,machines+" Rettelse: Alle virker."],
+    [training,lanes.replace("onsdag","mandag")],
+    [training,lanes.replace("åtte","omtrent åtte")],
+    [training,lanes.replace("tre baner","null baner")],
+    [training,machines]
+  ]) {
+    const result = await evaluate(need,stock);
+    assert.equal(result.cost_control.model_call_count,1);
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
