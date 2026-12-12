@@ -1828,16 +1828,42 @@
       "batches": [
         "talemater_1"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Bil eller motorkjøretøy, slik ordet er registrert i en norsk kryssordordliste. Kryssordboka fører autovogn under både bil og kjøretøy; en norsk forumliste fra 3. februar 2009 nevner dessuten ordet blant eldre ord og uttrykk uten definisjon. Betydningen er avgrenset til dette norske synonymbelegget; historisk bruk, alder og eventuell mer spesifikk referent er ikke fastslått. Dansk jernbanebruk er ikke lagt til grunn.",
+      "sources": [
+        {
+          "title": "Kryssordboka – bil, synonymoppføring autovogn",
+          "url": "https://kryssord.no/kryssordbok/bil",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Kryssordboka – kjøretøy, synonymoppføring autovogn",
+          "url": "https://kryssord.no/kryssordbok/kj%C3%B8ret%C3%B8y",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Diskusjon.no – GAMLE ord ord uttrykk!, 03.02.2009 (formbelegg; ingen definisjon)",
+          "url": "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,

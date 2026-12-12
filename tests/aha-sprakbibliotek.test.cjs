@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1134);
+assert.equal(api.stats(entries).checked,1135);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1134);
+assert.equal(api.stats(entries).checked,1135);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -594,7 +594,7 @@ assert.equal(byWord("fruentimmer").status,"kildekontrollert");assert.ok(byWord("
 assert.ok(["annal","forlene","vicomte","gemalen","konstabel","kvartermester","fylking","batalje","faneflukt","harnisk","bandolær","karjol","kolonial","disponent","gasje","husholderske","bestyrerinne","hustru","matrone","fruentimmer"].every(w=>byWord(w).lexical.etymology_sources[0].supports==="etymology"));
 assert.equal(byWord("kolonial").sources[0].url,"https://naob.no/ordbok/kolonial_1");
 assert.equal(byWord("gemalen").sources[0].url,"https://naob.no/ordbok/gemal");
-assert.equal(byWord("autovogn").status,"kandidat");assert.equal(byWord("herrekvipering").status,"kildekontrollert");
+assert.equal(byWord("autovogn").status,"kildekontrollert");assert.equal(byWord("herrekvipering").status,"kildekontrollert");
 assert.ok(data.meaning_groups.slice(91,97).every(g=>g.members.every(m=>m.example_basis==="redaksjonelt_eksempel"&&m.example)));
 
 // V23: litterært og poetisk språk
@@ -1507,7 +1507,7 @@ assert.equal(byWord("ha et geip rund kjeften").status,"kildekontrollert");
 assert.equal(byWord("ha et geip rund kjeften").sources[0].url,"https://naob.no/ordbok/jep");
 assert.ok(byWord("ha et geip rund kjeften").review_flags.includes("uavklart_form"));
 assert.equal(byWord("malisè").status,"kildekontrollert");
-assert.equal(byWord("autovogn").status,"kandidat");
+assert.equal(byWord("autovogn").status,"kildekontrollert");
 
 // V72 – tekstbelegg, faglig nærform og eksplisitt usikkerhet
 assert.equal(byWord("kromoforbi").sources[0].url,"https://img1.custompublish.com/getfile.php/4408415.1621.pltpmnitm7zwka/Okka-farger-fargeveileder-01-2018.pdf?return=www.eigersund.kommune.no#page=9");
@@ -1551,3 +1551,9 @@ assert.ok(byWord("hasidisk mundur").review_flags.includes("uavklart_form"));
 assert.equal(byWord("hasidisk mundur").sources[0].url,"https://ordbokene.no/bm/39476");
 assert.equal(byWord("hasidisk mundur").sources[1].url,"https://snl.no/ortodoks_j%C3%B8dedom");
 assert.match(byWord("hasidisk mundur").meaning,/ikke direkte belagt/);
+
+// V77 – synonymbelegg med uttrykkelig avgrensning
+assert.ok(byWord("autovogn").review_flags.includes("uavklart_form"));
+assert.equal(byWord("autovogn").sources[0].url,"https://kryssord.no/kryssordbok/bil");
+assert.match(byWord("autovogn").meaning,/historisk bruk/);
+assert.equal(byWord("forvisserlig").status,"kandidat");
