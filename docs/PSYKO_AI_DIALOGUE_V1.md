@@ -1,0 +1,5 @@
+# Psyko 4.0.4 — videre undersøkelse i AHA Chat
+
+Brukeren velger 1–3 allerede delte innsikter i utviklingshistorien. Kun ID-er i URL-fragment, fjernes ved åpning på egen side psyko-samtale.html. Ingen tekst leses av adapteren før aktiv forhåndsvisning. Oppdatert innhold revalideres før eksplisitt kopiering. Fire undersøkelsesmåter og sitert utkast. Brukeren åpner ordinær Chat, limer inn og sender selv. Utklippstavlen kan inneholde personlig tekst; fjern den etter bruk. Ingen automatisk modellkall, lagring eller analyse fra adapteren. Ordinær Chat kan sende, analysere og lagre etter gjeldende innstillinger; tidligere sendt tekst kan ikke trekkes tilbake ved å fjerne en innsikt.
+
+Integrasjonen er flyttet ut av chat.html for å bevare det produksjonsverifiserte Chat-artefaktet. Ingen endring av bevis, policy eller testgrense. Direkte innsetting i Chat krever separat ny produksjonsverifisering. Syntetiske Node- og nettlesertester, ingen reelle modellkall. Fysisk iPad og faktisk dialogkvalitet gjenstår.

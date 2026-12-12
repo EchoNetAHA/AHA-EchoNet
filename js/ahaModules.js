@@ -249,6 +249,15 @@
       phase: 2
     },
     {
+      id: "skrivekunstakademiet",
+      title: "Skrivekunstakademiet",
+      type: "knowledge",
+      status: "shell",
+      href: "skrivekunstakademiet.html",
+      description: "Faglig forhåndsvisning med språkregistre, undervisning og lokale skriveøvelser. Ingen automatisk ingest, backend, sync eller EchoNet.",
+      phase: 2
+    },
+    {
       id: "search",
       title: "Søk",
       type: "system",
@@ -284,6 +293,7 @@
     mindmap: moduleIcon('<circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m10.2 10.4-3.8-3M13.8 10.4l3.8-3M10.2 13.6l-3.8 3M13.8 13.6l3.8 3"/>'),
     psykologirommet: moduleIcon('<path d="M12 20c-5-3-8-6-8-10a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4-3 7-8 10Z"/><path d="M8.5 12h7M12 8.5v7"/>'),
     historygo: moduleIcon('<path d="M12 21s6-5.3 6-11a6 6 0 1 0-12 0c0 5.7 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/>'),
+    skrivekunstakademiet: moduleIcon('<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M21 9v6"/>'),
     kunstrommet: moduleIcon('<path d="M4 20l5-1 10-10-4-4L5 15l-1 5Z"/><path d="m13 7 4 4M6 4h3M19 16v3M16 19h3"/>'),
     gallery: moduleIcon('<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5.5 17 4.2-4 3 2.8 2.3-2 3.5 3.2"/>'),
     notes: moduleIcon('<path d="M6 4h9l3 3v13H6z"/><path d="M15 4v4h4M9 12h6M9 16h5"/>'),
@@ -340,6 +350,7 @@
     "feed",
     "gallery",
     "kunstrommet",
+    "skrivekunstakademiet",
     "insta",
     "insights",
     "sources",

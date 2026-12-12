@@ -1,0 +1,13 @@
+# Psyko 4.0.1 — lokale forslag til videre undersøkelse
+
+Pilot, ikke en validert semantisk motor. Gjenbruker AHAInsightRelationClassifierV2 i en lesebeskyttet adapter. Vurderer bare aktivt, eksplisitt kopierte Psyko-innsikter i ordinært lokalt AHA-kammer, maks 30 av de nyeste, maksimalt tre ikke-overlappende forslag. Tekstlikhet er et signal, ikke sannhet; negasjon eller retning er bare mulig språklig spenning. Identisk tekst, allerede syntetiserte par, direkte foreldre, arkiverte, tvetydige ID-er og udelte notater utelates. Ingen nye lagringsnøkler, nettverk, automatiske relasjoner, profilering, generert syntese eller endringer i canonical innsiktsmotoren. Oppdateres når Psyko-siden åpnes, etter lokal deling og ved endringer i kammeret fra en annen fane; avvisning er midlertidig for siden. Brukeren velger fortsatt relasjon og skriver syntese selv, og den eksisterende totrinnsbekreftelsen gjelder.
+
+Tersklene er foreløpige heuristikker. Før utrulling: test norske parafraser, falske motsetninger, temaoverlapp uten ny verdi, kontekstbytte, forskjellig negasjonsskop og reelle brukstilfeller med syntetisk materiale. Mål presisjon og nytte, ikke antall forslag. Ingen bakgrunnsanalyse på tvers av hele AHA i denne piloten.
+
+## Kalibrering
+
+24 syntetiske par i tests/fixtures/psyko-insight-discovery-gold-v1.json: to tydelige språklige spenningssignaler, åtte negative kontroller og fjorten diagnostiske eksempler (kontekst, negasjonsskop, komplementære retninger og parafraser). De to første kategoriene har automatiske forventninger; review-kategorien logges uten å late som faglig fasit. Dette er et redaksjonelt testsett, ikke en uavhengig validering av presisjon. Eksisterende synteser tas med i duplikatkontrollen også utenfor de 30 aktive analysepostene; avviste forslag filtreres før rangering. Tall- og datovariasjoner alene gir ikke forslag.
+
+## 4.0.2 — konservativ kvalitetsport
+
+Unicode-tokenisering for norske retningsord; språklig spenningsforslag krever samme sekvens av minst tre innholdsankre, uten endret betingelse. Ulike betingelser presenteres som et spørsmål om kontekst, ikke konflikt. Fyllord, numeriske endringer og ren gjentakelse gir ikke verdi. En liten, eksplisitt fagordliste kan gi et forslag ved to uavhengige felles fagbegreper, selv når ordlikhet er lav. Dette er ikke en generativ eller klinisk modell, og begrepssignalene kan feile. Begrunnelsen vises sammen med forslaget; ingen data lagres. 36 syntetiske par (19 faste forventninger, 17 diagnostiske). Målrettet Node-workflow kjører på alle PR-baser for relevante filer; testsettet er ikke uavhengig evaluert.

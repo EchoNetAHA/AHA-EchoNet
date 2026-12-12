@@ -1,0 +1,32 @@
+name: Import pinned writing academy snapshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/sprakportal-v1]
+    paths:
+      - '.github/workflows/import-writing-academy.yml'
+permissions:
+  contents: write
+concurrency:
+  group: aha-writing-academy-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/feat/sprakportal-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/sprakportal-v1
+      - name: Validate importer syntax
+        run: node --check scripts/import-skrivekunstakademiet.mjs
+      - name: Import and verify pinned source blobs
+        run: node scripts/import-skrivekunstakademiet.mjs --apply
+      - name: Commit verified snapshots to the existing PR branch
+        run: |
+          git add -- akademi/skrivekunst knowledge/dikotomiatlas/original
+          git diff --cached --stat
+          git diff --cached --quiet && exit 1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified writing academy and dichotomy atlas snapshots'
+          git push origin HEAD:refs/heads/feat/sprakportal-v1

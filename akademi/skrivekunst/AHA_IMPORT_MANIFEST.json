@@ -1,0 +1,1016 @@
+{
+  "schema": "aha_pinned_import_v1",
+  "source": "Paradispartiet/Skrivekunstakademiet",
+  "commit": "2e3e7d7a6206a0bb3a803ab947df9101579dd5e1",
+  "status": "unreviewed-source-snapshot",
+  "files": [
+    {
+      "path": "KURSSTANDARD.md",
+      "sha": "fbece442aa9e321c066edc10ec49ce875f97b28e",
+      "bytes": 12722,
+      "mode": "100644"
+    },
+    {
+      "path": "PLATTFORM.md",
+      "sha": "fdfec8970a806a0afd5eda8120c3910285b8071c",
+      "bytes": 47763,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "sha": "06875524f262fca848d8803ac178c1094397d0b2",
+      "bytes": 1343,
+      "mode": "100644"
+    },
+    {
+      "path": "akademi.css",
+      "sha": "5b9089f0882f35814b5d0ea082c3a6052ed0c0e3",
+      "bytes": 7788,
+      "mode": "100644"
+    },
+    {
+      "path": "akademi.js",
+      "sha": "229d01613209ed61acd20a0435f41f0fd34d176e",
+      "bytes": 31420,
+      "mode": "100644"
+    },
+    {
+      "path": "bevisregister.js",
+      "sha": "bc67ecf630f43790f21d675e984e96a9fd3a54b5",
+      "bytes": 2774,
+      "mode": "100644"
+    },
+    {
+      "path": "eksamen.js",
+      "sha": "9310783c15efc8eabff75de39c3346f4f0efa966",
+      "bytes": 6473,
+      "mode": "100644"
+    },
+    {
+      "path": "eksamensbank.js",
+      "sha": "f72bad0d93f53f1024405642a3df0695a6ab76e9",
+      "bytes": 38289,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/01-tradisjon.md",
+      "sha": "1996d55c83457a631a48fbbec31c23a17a7b4b0a",
+      "bytes": 2481,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/02-visuell-retorikk.md",
+      "sha": "65964252f5a08d7c5462bd87d8181ecf6b16f738",
+      "bytes": 2488,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/03-arbeidsmetode.md",
+      "sha": "d811e3417cb396a883e0503e6f33cf4986c44e20",
+      "bytes": 1797,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/04-verksted.md",
+      "sha": "9b42792c292a44a1e21a5cfddf0a161fc3fe3910",
+      "bytes": 2821,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/05-verkstudier.md",
+      "sha": "fef4b82ede1ddffc8c202f368679186a993365be",
+      "bytes": 6228,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/06-budskap-og-komikk.md",
+      "sha": "fc17b4cbb96aafc4167ae4c1b8cd7c6a1b567bb3",
+      "bytes": 2212,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/07-boligmarked-verksted.md",
+      "sha": "072013ff9aae55c8776208c7c2bedcb19b3ce526",
+      "bytes": 2244,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/08-fortellergrep.md",
+      "sha": "7597019a70452099b14068079ecfebaa16430247",
+      "bytes": 5933,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/09-visuell-grammatikk.md",
+      "sha": "3a7d26e06f9239eb68afd1b389e22ffff1d5b963",
+      "bytes": 2009,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/10-redaksjonelt-laboratorium.md",
+      "sha": "5a83b33287dfb93ae0409e540068251a861d77ee",
+      "bytes": 2233,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/11-illustrert-laerebok.md",
+      "sha": "460cebb2fd40281bcf4ad33f7154f82ac85f208f",
+      "bytes": 10779,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/12-strek-og-materialer.md",
+      "sha": "508c01b4a925f7e1f6ce8f90a5db3c7da517a012",
+      "bytes": 3867,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/13-kunstneriske-uttrykk.md",
+      "sha": "6388ba82ff174401c0b2d771a40a08b375f57d14",
+      "bytes": 2847,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/14-stilverksted.md",
+      "sha": "1b05c5ff0178e5184135886c5d240576d5235774",
+      "bytes": 5700,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/15-originalitet.md",
+      "sha": "10ebb1acd46981295ebd6986ef965cd4035b9c0c",
+      "bytes": 3514,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/16-underfundighet.md",
+      "sha": "902b1258704d1ec19abe9f015f40fd3fec95ebbb",
+      "bytes": 3140,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/17-idelaboratorium.md",
+      "sha": "722feb1224aaca4f40ad5468a614db930cb5a0ee",
+      "bytes": 3022,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/18-bildekritikk.md",
+      "sha": "6c03a2e5b80f232753018bcceed9182ed018da0d",
+      "bytes": 6921,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/19-bildekritikk-paradisavisa.md",
+      "sha": "efe4a447c505b902658a5854d11bd969044eb34e",
+      "bytes": 10066,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/KILDER.md",
+      "sha": "ac682a4faec7eff4bcf9662d87349a96f40d5d79",
+      "bytes": 4382,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/README.md",
+      "sha": "134cafdf6a4934a01e7aec2de00d8355cf6e34cf",
+      "bytes": 2132,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/bilder/K01-K06-motsetninger-og-komikk.webp",
+      "sha": "8752ab72037ac15cb6f60dd75799e5394818c83d",
+      "bytes": 860312,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/bilder/M01-M06-metafor-og-symbolikk.webp",
+      "sha": "27b98d1699ba0bb82f21d14021f8f7fca06c41f0",
+      "bytes": 921620,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/bilder/R01-R06-rom-og-komposisjon.webp",
+      "sha": "60dabad99f435541f02322aacc0e9f0f38531c98",
+      "bytes": 720942,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/bilder/S01-S08-stilverksted.webp",
+      "sha": "bc8d74edf6ff014eee6a7f979ab8fab53ce98184",
+      "bytes": 622622,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/bilder/T01-T04-O01-O02-tid-og-ord.webp",
+      "sha": "9a4e909ae165f8e33d2f36bc6ee27bc281c81daf",
+      "bytes": 792572,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/avistegning/fortellergrep.json",
+      "sha": "f6d6e755b7cbbc0f5cc9793c05512fa771ce9371",
+      "bytes": 6979,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/README.md",
+      "sha": "09b5d293210b54ee775471e74268558c1f3464de",
+      "bytes": 1553,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/fagbibliotek.md",
+      "sha": "e91e2f8b6de86ea099c32c5db492ca586df43bc6",
+      "bytes": 1505,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/handbok.md",
+      "sha": "a3f74a02cd2e3b0a185422823ecdb43862cfb15e",
+      "bytes": 2396,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/history-go.md",
+      "sha": "64208f7e32e78f4adfd596a76af47432a2e1f8e8",
+      "bytes": 3834,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/researchprotokoll.md",
+      "sha": "6bc475358065c841c7cd3eeadf325adbcaa6241c",
+      "bytes": 2734,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/historieskriving/undervisning.md",
+      "sha": "0fb6d029222bf9142308ad87c5e3c562fe70ce24",
+      "bytes": 8207,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/README.md",
+      "sha": "09a7f980d294931f11b327d2172cff741cb05b41",
+      "bytes": 1224,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/fagbibliotek.md",
+      "sha": "a221de3a540408cd42b98c6f21bb42fa90cd9092",
+      "bytes": 1644,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/handbok.md",
+      "sha": "fd2cad7103e2f678212eced9c91469af069f9409",
+      "bytes": 2888,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/presseetikk.md",
+      "sha": "30848ac5257cefdbbb6b00c5114997ab633df91b",
+      "bytes": 2459,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/undervisning.md",
+      "sha": "f63a8df0bc1f6f3772be69287d6b76389352e4df",
+      "bytes": 7625,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/journalistikk/verksted.md",
+      "sha": "ed44c99ec6f24fbd80fcb2618482509f8474568f",
+      "bytes": 2210,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/retorikk/README.md",
+      "sha": "6a04c68a7601e96d6d9654fbbf257b5a33c74c76",
+      "bytes": 1147,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/retorikk/analyseverksted.md",
+      "sha": "91e34a9e68a7f4aa551d9e64246ef44140a9c6b0",
+      "bytes": 3008,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/retorikk/fagbibliotek.md",
+      "sha": "5ff06f671a8331e4431fb013d29a3c93e62e23c7",
+      "bytes": 1851,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/retorikk/handbok.md",
+      "sha": "085c7053a55f694182ae87ba8ec37ca21314b6db",
+      "bytes": 2877,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/retorikk/undervisning.md",
+      "sha": "47323701685c1661d9f2a75cd26be391331fe664",
+      "bytes": 8981,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/skrivekunst/README.md",
+      "sha": "b6954ede6ccb27731fb2a95d053e5b73f658b102",
+      "bytes": 1300,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/skrivekunst/fagbibliotek.md",
+      "sha": "9221776531f3b0e2fe966fd0a208c1300f19cda2",
+      "bytes": 1730,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/skrivekunst/handbok.md",
+      "sha": "5d9cd4593ba796c6ff5e9e1e63bd315348422bf9",
+      "bytes": 3142,
+      "mode": "100644"
+    },
+    {
+      "path": "fag/skrivekunst/undervisning.md",
+      "sha": "d2d167605e133166b4978ec9d82d78dfda4ca66d",
+      "bytes": 8480,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning.js",
+      "sha": "5a6bf0ba817d74150c6ae074e51b2bd0800a3a5d",
+      "bytes": 14138,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/README.md",
+      "sha": "f5ccd3562f93e5035b3c0ad367d3e5dd6fbe4c7b",
+      "bytes": 9165,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/losningsverksted-01-18.md",
+      "sha": "a636b7cb3ad33a6f83352158bfc79e43872c7859",
+      "bytes": 13699,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/losningsverksted-11-13.md",
+      "sha": "bc1372d7d9ed6c8e45f15f5a54b0b103c296d0da",
+      "bytes": 17829,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/losningsverksted-19-36.md",
+      "sha": "523c20e60a24d0803db732cbbf9b193177a528be",
+      "bytes": 15140,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/losningsverksted-37-54.md",
+      "sha": "7e66003f2d67987acfc96849657b52ee364954e8",
+      "bytes": 16820,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-01.md",
+      "sha": "96824a4c43828d1a7c3fb9b154e138c53b8560dd",
+      "bytes": 12379,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-02.md",
+      "sha": "d6c9fcc403bde200cd4e0164f688ef5a905854d5",
+      "bytes": 11661,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-03.md",
+      "sha": "73c9defe55623d7899984bb9b850503629ef35b0",
+      "bytes": 11195,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-04.md",
+      "sha": "cec7bb269bf2cba59edcc167dd2f5c12d659e7ad",
+      "bytes": 8361,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-05.md",
+      "sha": "316841cc3ea11fc755fc370f26e0533fed410830",
+      "bytes": 7140,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-06.md",
+      "sha": "52d2311a81ec80c03821c524e78caf1f4fb8ba59",
+      "bytes": 8291,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-07.md",
+      "sha": "40e42d23fb84a21be226286fd368f8f835c88a22",
+      "bytes": 7989,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-08.md",
+      "sha": "16e80c2c2b7e61f545954ae89a15b6ba0e8c2831",
+      "bytes": 8171,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-09.md",
+      "sha": "52a90472dac1efe0719e2ad41c6fb4b98208a707",
+      "bytes": 8457,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-10.md",
+      "sha": "3dfa915ac56caf9d2f86fd377db133611825eb95",
+      "bytes": 8917,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-11.md",
+      "sha": "803019e07c9804063cf2d8a7d2717aeeef74261e",
+      "bytes": 8501,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-12.md",
+      "sha": "acd593cc42fe9cb424495a32c0fda8166c4f4e46",
+      "bytes": 8643,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypning/pulje-13.md",
+      "sha": "73940691e115f80bd45b127b156cac702eb08ee8",
+      "bytes": 9203,
+      "mode": "100644"
+    },
+    {
+      "path": "fordypningskurs.js",
+      "sha": "c6b6e450a59a8b393a633b224d3ce225af2661d6",
+      "bytes": 653476,
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "sha": "fb67b7a458f0863ba446cc0f0fcfe4211ff690b9",
+      "bytes": 2193,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/README.md",
+      "sha": "069e5df8ffc586d5ea99e50c493e8f3ee266d4ca",
+      "bytes": 6955,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/avistegning.js",
+      "sha": "9bdaa00f98966a2637ee7a3acf545276c7b6756d",
+      "bytes": 18869,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/distraktorrevisjon-01.json",
+      "sha": "77a7024969accc6d02f91705f942d9c162fc443a",
+      "bytes": 14566,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/historieskriving.js",
+      "sha": "5f5911f3dc55113db8583b18bc6dbd120d93a1bc",
+      "bytes": 14138,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/journalistikk.js",
+      "sha": "056b87bfa5fc8f916d1a5183feb2043f4b4153dd",
+      "bytes": 14084,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-avistegning-01-10.md",
+      "sha": "440e7910f4fd8b5cbecdf27d95e29fbcd1e821d0",
+      "bytes": 6125,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-avistegning-11-19.md",
+      "sha": "1f7f2f9b7fc71feaf98dcf5e1f13593a7e9c3dbe",
+      "bytes": 6125,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-historieskriving.md",
+      "sha": "3640f973085eb094fe1b80c763d1b4a34581de07",
+      "bytes": 16063,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-journalistikk.md",
+      "sha": "9dbabc436232d2ae1300a6f6d81f63673b070883",
+      "bytes": 16347,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-retorikk.md",
+      "sha": "7e4c67b62b8182655110bbd011d502ae3eaca026",
+      "bytes": 12919,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/modeller-skrivekunst.md",
+      "sha": "83b4aeeaf7b2e5fa023d5dc8ca54f67138acbdfd",
+      "bytes": 11887,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/retorikk.js",
+      "sha": "723100bb61248263ebe70555d22446f7b3e68e36",
+      "bytes": 11556,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/skrivekunst.js",
+      "sha": "de4177632556a6b63b046e82f9d080dcdd9dc20b",
+      "bytes": 10016,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-01.svg",
+      "sha": "7601cb406436b703bb7005970440e5417e2ad904",
+      "bytes": 1888,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-02.svg",
+      "sha": "c894a8ed11917d90ee369558384461e341ac66b2",
+      "bytes": 9753,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-03.svg",
+      "sha": "ecf6ba51bf45b4478e0772c042a76c1ba492bfc9",
+      "bytes": 7459,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-04.svg",
+      "sha": "2c9302a7278865f9d1f464554f93b54a55ae5a57",
+      "bytes": 2865,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-05.svg",
+      "sha": "1364dd43d6873356d08e7a062f2d4721df7c6eea",
+      "bytes": 3860,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-06.svg",
+      "sha": "53affce6c313dae0f18e1efca84ff2a116615f08",
+      "bytes": 5217,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-07.svg",
+      "sha": "0602c15e9aa26e3c32da6d45705e4162fb3ae26c",
+      "bytes": 4987,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-08.svg",
+      "sha": "11da6425c365f9b48f933bb868ca2e7566fbe65c",
+      "bytes": 7498,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-09.svg",
+      "sha": "7edbfbc1619aaa298945018a785a1f9afc398a20",
+      "bytes": 6377,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-10.svg",
+      "sha": "eec9ff7cca05c0115b526a6d71e141e0ab102d84",
+      "bytes": 1774,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-11.svg",
+      "sha": "cfa0a09e258f67affbf2a59283f763a46f1ac607",
+      "bytes": 2512,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-12.svg",
+      "sha": "e703a8802688b0648cd4e127a097f9f928811807",
+      "bytes": 3758,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-13.svg",
+      "sha": "22413c14890b0641e30f937ce023663462718bea",
+      "bytes": 3596,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-14.svg",
+      "sha": "c6202a9d673107d8aa8505bb7bc5339e3a8b818c",
+      "bytes": 7669,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-15.svg",
+      "sha": "e6a2373fe208891a398a7cd5d4cfda892a0dd557",
+      "bytes": 5642,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-16.svg",
+      "sha": "8950d172efd9df7ed20c18cf250d5769d45f7e9c",
+      "bytes": 4965,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-17.svg",
+      "sha": "0e366b6e176be8d490e3f78444da6d90e1a2fb6b",
+      "bytes": 4254,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-18.svg",
+      "sha": "8a368759be2ac834f842e8a2a59f89d66a3974f3",
+      "bytes": 6472,
+      "mode": "100644"
+    },
+    {
+      "path": "kapittelverksted/visuelle-modeller/kap-19.svg",
+      "sha": "cad2d34872e0ae5dd4bd7aa7caedb49c0353e55d",
+      "bytes": 8429,
+      "mode": "100644"
+    },
+    {
+      "path": "kompetanse.js",
+      "sha": "cafbe9bf3bdaf8b3ba941a5286d8df8b9e046cb3",
+      "bytes": 10361,
+      "mode": "100644"
+    },
+    {
+      "path": "kurstester.js",
+      "sha": "63dfed22e65399a5521e10d8f95630fcdfdbad52",
+      "bytes": 248751,
+      "mode": "100644"
+    },
+    {
+      "path": "ovelser.js",
+      "sha": "f764a762e1fd645081db882d741fd3341ae48402",
+      "bytes": 10459,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/README.md",
+      "sha": "578baaf627d767d377eded651ccdea98bcf970bd",
+      "bytes": 9374,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a103.md",
+      "sha": "1e52a9213956fb084cc43f5a9f577b6b1b742f65",
+      "bytes": 11040,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a110.md",
+      "sha": "06c26085266ff858e8c806406326ff9f54d20939",
+      "bytes": 8433,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a117.md",
+      "sha": "c03878167e729f46b6e72ecaba4b75e3ae15f8b3",
+      "bytes": 13031,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a124.md",
+      "sha": "dda96cd2d7b718b7f87922b72ca0001da36e41ab",
+      "bytes": 13080,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a131.md",
+      "sha": "9a25ff1fc96b1435464e5f61a71801cefd55e2a3",
+      "bytes": 16441,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a138-roman.md",
+      "sha": "93552a5ab0127de681a92385e76905c9af590bc6",
+      "bytes": 15325,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a138.md",
+      "sha": "1941c1838b2ab41ef48585fcfd0879a7ffa69545",
+      "bytes": 11927,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a145.md",
+      "sha": "8d87a7df08dd2cebf238b8e01ad4cbc7f6fab391",
+      "bytes": 14471,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a152.md",
+      "sha": "61ea3f5c5fd0af897ad5ca670282b7a7877ec022",
+      "bytes": 16391,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a73.md",
+      "sha": "0a7eccd4392fd57796729bb2be0363e22ba70f2d",
+      "bytes": 6365,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a77.md",
+      "sha": "a68cac238bfe84951dff9dc48fbec8fe79405755",
+      "bytes": 5954,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a81.md",
+      "sha": "9cd2a9652c194b45bc2b2c481321a7132b9532a9",
+      "bytes": 6396,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a85.md",
+      "sha": "dfb2ebe0fbbbfe2803ee8957d77d884af0e4e3b9",
+      "bytes": 8913,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a89.md",
+      "sha": "4306f3cfca3f53837e2a44ce3a84d59c747a7de9",
+      "bytes": 3645,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/sluttarbeid-a96.md",
+      "sha": "fc76b7f02d999cd0ebc794182e6b1ee9fa594356",
+      "bytes": 9439,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-avistegning-verksted.md",
+      "sha": "86a57d5f5ad4de630253a48f71e18023dabf87ea",
+      "bytes": 3426,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-avistegning.md",
+      "sha": "c2ead5baf8a3e98f0a8d4ecbd156f7cf5699ea07",
+      "bytes": 2750,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-barn-ungdom-verksted.md",
+      "sha": "82705a8511a8bd09fcc6644bc8de38783d28cb03",
+      "bytes": 8588,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-barn-ungdom.md",
+      "sha": "76fa4c2b8557758ce67f49f21f0b646483a16e37",
+      "bytes": 12083,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-biografi-verksted.md",
+      "sha": "2b208ef69870e64d279fd6db44afed47c6088958",
+      "bytes": 8714,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-biografi.md",
+      "sha": "43ede0ef112fde2b585b1fecd6b8c5ff5b40f81d",
+      "bytes": 11561,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-dramatikk-verksted.md",
+      "sha": "22c20d9161498c263363ff0b12212e7fd29ea458",
+      "bytes": 6327,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-dramatikk.md",
+      "sha": "96e7307a5c25e30c4eb47fd726a2228ba0778eef",
+      "bytes": 10753,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-essay-verksted.md",
+      "sha": "3cfe2cca2ce79f4b780ead7f1e4c4a1823348a06",
+      "bytes": 8195,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-essay.md",
+      "sha": "a144ab818b70c79740de35865eec23fbf62accb6",
+      "bytes": 10831,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-forfatter-verksted.md",
+      "sha": "b04d74f40c1ab947302ae1d6d22b4bb445a50cd7",
+      "bytes": 13686,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-forfatter.md",
+      "sha": "cadb91f9c146d503fb14f421f92803fb79d77c89",
+      "bytes": 11054,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-gastronomi-verksted.md",
+      "sha": "b0d5f0c933045160d7a4789d7916068b4ccb324d",
+      "bytes": 3067,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-gastronomi.md",
+      "sha": "0da274e79f8b58d895805dcee9de86638b6b107c",
+      "bytes": 2649,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-litteraturkritikk-verksted.md",
+      "sha": "f495fbbd735994a3599b85ac3caef5ce5dd4712a",
+      "bytes": 3347,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-litteraturkritikk.md",
+      "sha": "11d81d9d7e7e329311407c2e9373decb33dc7381",
+      "bytes": 2598,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-lyrikk-verksted.md",
+      "sha": "85229c74e490ba2c0b10536f12690add79db6d80",
+      "bytes": 9439,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-lyrikk.md",
+      "sha": "353315137ca24823b0eea6447f9ab357418ae39c",
+      "bytes": 10354,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-manus-verksted.md",
+      "sha": "bdc4170ace413fa1c92ac7d645495887cc04f7a2",
+      "bytes": 9679,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-manus.md",
+      "sha": "015a547d872d933b02e8bb9fd914b30a89c69938",
+      "bytes": 10971,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-nyhetsjournalistikk-verksted.md",
+      "sha": "218f5d69f41bad5402fb20b05c9eeedf9fca8f28",
+      "bytes": 3194,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-nyhetsjournalistikk.md",
+      "sha": "6a176b3cf423288275f9b928ecacf1c6fa37c016",
+      "bytes": 2464,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-oversettelse-verksted.md",
+      "sha": "31550c4989910b60241c9406abd077fc5d5e9126",
+      "bytes": 5893,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-oversettelse.md",
+      "sha": "3c8c1909c15b5daa3d3a26d9ce31faf5282f81bf",
+      "bytes": 11432,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-redaktor-verksted.md",
+      "sha": "660bf8f89f2e7d9dd6ae6bdb8fc6d7b9e9614257",
+      "bytes": 10521,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-redaktor.md",
+      "sha": "4948a9e92ea25703f4ec83713809ebcb2c1e86a1",
+      "bytes": 11355,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-stedshistorie-verksted.md",
+      "sha": "a3706836a6388682d2eb2accce557db66488e562",
+      "bytes": 3200,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/spesialist-stedshistorie.md",
+      "sha": "12997e29aebd9838115d606dbb983131fa2b4e54",
+      "bytes": 2716,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/tegninger/flaskehals.svg",
+      "sha": "f739dfd21915256a6b6ed02e809667519f4c8b76",
+      "bytes": 840,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/tegninger/ni-ideskisser.svg",
+      "sha": "f61b8e2c5e99540573651f093558f127bf737542",
+      "bytes": 19222,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/tegninger/sirkel.svg",
+      "sha": "ed38120dbff73f3f9d1ca5baee8424fa8c48ac82",
+      "bytes": 1051,
+      "mode": "100644"
+    },
+    {
+      "path": "spesialist/tegninger/ventetid.svg",
+      "sha": "2d87b41d91e9edbe9061c520809f4563e751a09c",
+      "bytes": 1067,
+      "mode": "100644"
+    },
+    {
+      "path": "studielop.js",
+      "sha": "e9a911c6b1255d83ba4df73c5d9d104c87bcd80a",
+      "bytes": 6809,
+      "mode": "100644"
+    },
+    {
+      "path": "studier.js",
+      "sha": "986913c607b659d98ba58fa06b46b378166c3c93",
+      "bytes": 13017,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/README.md",
+      "sha": "504daf2a4fb2b9f16fcffaa2f874db3399cd84c0",
+      "bytes": 1294,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/civication.md",
+      "sha": "c62a716bedf550a3cac79df7da13fef8bb24a1f9",
+      "bytes": 3609,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/fysen.md",
+      "sha": "f284985c51642788960d129223db8b5cbd478b82",
+      "bytes": 3243,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/history-go.md",
+      "sha": "fa93d0cc3b4662684c33d3f270f5515f5f1f660c",
+      "bytes": 3224,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/kvalitetsport.md",
+      "sha": "fd34f4509e789dd62ae6d38c6174a6bd2cd5c048",
+      "bytes": 3115,
+      "mode": "100644"
+    },
+    {
+      "path": "verksted/paradisavisa.md",
+      "sha": "81ec848531d10f89c39101c6327e2b969fd2591c",
+      "bytes": 3861,
+      "mode": "100644"
+    }
+  ]
+}

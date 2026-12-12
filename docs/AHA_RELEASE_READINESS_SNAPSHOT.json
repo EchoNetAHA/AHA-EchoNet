@@ -249,6 +249,14 @@
       "maturity": "ready",
       "release_state": "ready",
       "boundary": "Privacy dekker eksplisitt modne AHA-lag inkludert Music, Training, Knowledge Pipeline, Personal AI og Profile, med token/PKCE/OAuth/API-key blokkering, local-only flagg, safe export og tester for ingen hemmeligheter eller sync/backend/EchoNet-implikasjon."
+    },
+    {
+      "id": "skrivekunstakademiet",
+      "title": "Skrivekunstakademiet",
+      "registry_status": "shell",
+      "maturity": "shell",
+      "release_state": "shell",
+      "boundary": "Faglig forhåndsvisning med statiske registre og lokale skriveutkast. Ingen automatisk ingest, backend, sync eller EchoNet. Faglig og visuell kontroll gjenstår."
     }
   ],
   "intentional_non_ready": [
@@ -256,6 +264,11 @@
       "id": "sync-hub",
       "release_state": "planned",
       "reason": "planned/no-op only"
+    },
+    {
+      "id": "skrivekunstakademiet",
+      "release_state": "shell",
+      "reason": "Faglig forhåndsvisning; faglig, visuell og produksjonskontroll gjenstår."
     }
   ],
   "safe_next_steps": [
