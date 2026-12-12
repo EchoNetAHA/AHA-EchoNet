@@ -511,3 +511,33 @@ test("multi-actor summaries require each cited source to contribute its own coun
     if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_count_not_confirmed"));
   }
 });
+
+test("a mixed summary needs an independent contribution and a cited assessment",async()=>{
+  const a = "Vest filial registrerte 100 besøk i mars.";
+  const b = "Vest filial registrerte 130 besøk i april.";
+  const both = "Rapporten omfatter begge filialene. "+a+" "+b;
+  const review = "Styret vurderer kapasiteten som tilstrekkelig.";
+  const opposite = review.replace("tilstrekkelig","utilstrekkelig");
+  const advice = "Tallene bør følges opp.";
+  const context = "Vest filial utvidet åpningstiden i april.";
+  for (const [first,second,suffix,valid,quote=second] of [
+    [both,a+" "+review,review,true],[both,review,review,true],
+    [both,a+" "+opposite,review,false],[both,a+" "+context,review,false],
+    [both,a+" "+review.replace("Styret","Ledelsen"),review,false],
+    [both,a+" "+review.replace("kapasiteten","bemanningen"),review,false],
+    [both,a+" "+review.replace("vurderer","vurderte"),review,false],
+    [both,a+" "+review,review,false,a],
+    [both,a+" "+review+" Rettelse: "+opposite,review,false],
+    [both,a+" "+opposite+" Rettelse: "+review,review,true],
+    [both,a+" "+context,advice,false],[both,a+" "+context,context,true],
+    [both+" "+context,a+" "+context,context,false],
+    [a,b,advice,true],[a,b+" "+opposite,review,false],[a,b+" "+review,review,true]
+  ]) for (const reverse of [false,true]) {
+    const pair = reverse ? [second,first] : [first,second];
+    const evidence = (reverse ? [quote,first] : [first,quote]).map(quote=>({quote,role:"supports"}));
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:a+" "+b+" "+suffix,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller grunnlaget før planlegging.",
+      uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({first,second,suffix,errors:result.validation_errors}));
+  }
+});

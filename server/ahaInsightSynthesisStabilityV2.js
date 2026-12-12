@@ -578,7 +578,7 @@ function countReadings(text) {
   return readings;
 }
 
-function currentCounts(readings,key) {
+function currentScopedReadings(readings,key) {
   const matching = readings.filter(item=>item.key === key);
   return matching.slice(Math.max(0,matching.findLastIndex(item=>item.revision)));
 }
@@ -591,7 +591,7 @@ function countInterval(sources,key) {
   let low = 0, high = Infinity;
   const citedBy = new Set();
   for (const {source,readings,cited} of sources) {
-    for (const item of currentCounts(readings,key)) {
+    for (const item of currentScopedReadings(readings,key)) {
       if (item.qualifier && !["minst","høyst"].includes(item.qualifier)) return null;
       const value = Number(item.value);
       if (item.qualifier !== "høyst") low = Math.max(low,value);
@@ -625,6 +625,54 @@ function unsupportedCountComparison(candidate,quotes,pair) {
   });
 }
 
+// Attributed assessments must retain the speaker, subject and judgment.
+// A correction only supersedes the same speaker's assessment of that subject.
+const assessmentPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (vurderer|vurderte) ([\p{L}-]+(?: [\p{L}-]+){0,5}) som (.+)$/u;
+function assessments(text) {
+  const result = [];
+  for (const line of scopedSentences(text)) {
+    const match = assessmentPattern.exec(comparablePremise(line.replace(premiseRevisionLabel,"")));
+    if (!match) continue;
+    const [,speaker,verb,subject,judgment] = match;
+    result.push({key:[speaker,verb,subject].join("|"),judgment,revision:premiseRevisionLabel.test(line)});
+  }
+  return result;
+}
+
+function unsupportedMixedSummary(text,counts,support,quotes,pair) {
+  const independent = new Set();
+  for (const count of counts) {
+    const sources = support.get(count);
+    if (sources.size === 1) independent.add([...sources][0]);
+  }
+  const sources = ["note","article"];
+  for (const claim of assessments(text)) {
+    const matches = [];
+    for (const source of sources) {
+      const current = currentScopedReadings(assessments(pair[source]),claim.key);
+      if (!current.length) continue;
+      if (current.some(item=>item.judgment !== claim.judgment)) return true;
+      if (quotes[source].flatMap(assessments).some(item=>
+        item.key === claim.key && item.judgment === claim.judgment)) matches.push(source);
+    }
+    if (!matches.length) return true;
+    if (matches.length === 1) independent.add(matches[0]);
+  }
+  if (counts.length < 2 || independent.size === 2) return false;
+
+  // A generic recommendation cannot replace missing evidence. Allow a
+  // separately quoted contextual sentence, excluding repeated count claims.
+  const cited = sources.map(source=>new Set(quotes[source].flatMap(scopedSentences).map(comparablePremise)));
+  for (const line of scopedSentences(text)) {
+    const statement = comparablePremise(line);
+    if (!statement || countReadings(line).length || countReference.test(statement) || assessments(line).length) continue;
+    for (const [index,source] of sources.entries()) {
+      if (cited[index].has(statement) && !cited[1-index].has(statement)) independent.add(source);
+    }
+  }
+  return independent.size !== 2;
+}
+
 function unsupportedReportedCount(candidate, quotes, pair) {
   const insight = countReadings(String(candidate.insight ?? ""));
   const claims = insight.concat(visibleAssertionFields.filter(field=>field !== "insight")
@@ -636,7 +684,7 @@ function unsupportedReportedCount(candidate, quotes, pair) {
     const readings = countReadings(pair[source]);
     for (const claim of claims) {
       if (!cited.some(item=>item.key === claim.key)) continue;
-      const relevant = currentCounts(readings,claim.key);
+      const relevant = currentScopedReadings(readings,claim.key);
       if (!relevant.length) continue;
       const supports = item=>item.value === claim.value && (item.qualifier === claim.qualifier ||
         (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
@@ -649,16 +697,7 @@ function unsupportedReportedCount(candidate, quotes, pair) {
   // conflicting value. Topic overlap alone cannot substantiate a number.
   if (claims.some(claim=>support.get(claim).size === 0)) return true;
 
-  // For summaries made entirely of counts, each source must contribute
-  // a distinct observation. Repeating a count adds no independent evidence.
-  if (insight.length > 1 && insight.length === scopedSentences(candidate.insight).filter(line=>line.trim()).length) {
-    const independent = new Set();
-    for (const claim of insight) {
-      const sources = support.get(claim);
-      if (sources.size === 1) independent.add([...sources][0]);
-    }
-    if (independent.size !== 2) return true;
-  }
+  if (insight.length && unsupportedMixedSummary(candidate.insight,insight,support,quotes,pair)) return true;
   for (const claim of claims) {
     if (!claim.anchor) continue;
     const first = support.get(claim.anchor), second = support.get(claim);
