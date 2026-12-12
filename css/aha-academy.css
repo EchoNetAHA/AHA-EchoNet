@@ -63,3 +63,12 @@
 .aha-academy-atlas .related-articles h3{flex-basis:100%}
 .aha-academy-atlas :is(p,h1,h2,h3,summary,legend,span,li){overflow-wrap:anywhere;max-width:100%}
 .aha-academy-atlas .filters select{width:100%;min-inline-size:0;max-inline-size:100%}
+
+/* V3.3: WebKit may paint the native select label outside its measured box.
+   Use the standard HTML select with a CSS indicator and a bounded label. */
+.aha-academy-atlas .filters select{appearance:none;-webkit-appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding-inline-end:2.2rem;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--aha-color-muted) 50%),linear-gradient(135deg,var(--aha-color-muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.aha-academy-atlas .filters select option{white-space:normal}
+.aha-academy-atlas .atlas-header .academy-local-nav a{font-size:.84rem;min-width:0}
+.aha-academy-atlas .atlas-header>a:first-child{flex:0 0 auto}
+.aha-academy-atlas .atlas-header>span{flex:1 1 10rem}
+@media(max-width:520px){.aha-academy-atlas .atlas-header .academy-local-nav{width:100%;flex:0 1 100%}.aha-academy-atlas #query{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%}}

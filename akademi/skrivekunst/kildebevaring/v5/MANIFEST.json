@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "source": "Paradispartiet/Skrivekunstakademiet",
+  "previous_import": {
+    "pr": 16,
+    "commit": "2e3e7d7a6206a0bb3a803ab947df9101579dd5e1",
+    "files": 168
+  },
+  "status": "preserved-not-activated",
+  "files": [
+    {
+      "source_ref": "8b71eed3368d0701064df453442bda86461b1ed0",
+      "source_path": "README.md",
+      "path": "main-17/README.md",
+      "sha": "65347b17112ab1f865fa432abbb6353c38e61440"
+    },
+    {
+      "source_ref": "8b71eed3368d0701064df453442bda86461b1ed0",
+      "source_path": "fag/klisjefangeriet/README.md",
+      "path": "main-17/fag/klisjefangeriet/README.md",
+      "sha": "62b56885845b63eea54e9401a3f6ffd1ac73cf00"
+    },
+    {
+      "source_ref": "7a94e89b5230b6faa4d6d876368dcf975a8b6244",
+      "source_path": "fag/avistegning/11-bildekritikk.md",
+      "path": "pr-1/fag/avistegning/11-bildekritikk.md",
+      "sha": "fa04db6f0d63ec4bed0c72e497a77bc6abf7c01e"
+    },
+    {
+      "source_ref": "7a94e89b5230b6faa4d6d876368dcf975a8b6244",
+      "source_path": "fag/avistegning/12-bildekritikk-paradisavisa.md",
+      "path": "pr-1/fag/avistegning/12-bildekritikk-paradisavisa.md",
+      "sha": "a50e7c6cba3f83631a61a32cb6a4ac2ac8445c41"
+    },
+    {
+      "source_ref": "7a94e89b5230b6faa4d6d876368dcf975a8b6244",
+      "source_path": "fag/avistegning/README.md",
+      "path": "pr-1/fag/avistegning/README.md",
+      "sha": "7e2b290a0254f6c215313c9d9551c7655fcd3e52"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/README.md",
+      "path": "pr-11/verksted/README.md",
+      "sha": "f5b30d731879a3a80caa71fff2c17ee7d3543819"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/history-go-revisjon-02-artikkelutkast.md",
+      "path": "pr-11/verksted/history-go-revisjon-02-artikkelutkast.md",
+      "sha": "4b20642a351c6657b133f5a9383ae2bcfa117bc3"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/history-go-revisjon-02-kino-skole.md",
+      "path": "pr-11/verksted/history-go-revisjon-02-kino-skole.md",
+      "sha": "1b8c6de07720a6d9cc80603720d5b14742d6df13"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/history-go-revisjon-03-historiske-sjangre.md",
+      "path": "pr-11/verksted/history-go-revisjon-03-historiske-sjangre.md",
+      "sha": "5dfe62cf04fc6aacf5ec67209b06dc12abf129ce"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/history-go-revisjon-04-institusjoner-og-arkitektur.md",
+      "path": "pr-11/verksted/history-go-revisjon-04-institusjoner-og-arkitektur.md",
+      "sha": "63e08ad0d776b9f18c3c0842f7a3b42ad39cc53c"
+    },
+    {
+      "source_ref": "6f8b40a20cd6fdb9e9b6f3936faafe46102c5fa1",
+      "source_path": "verksted/history-go-revisjon-05-byhistorie-og-institusjoner.md",
+      "path": "pr-11/verksted/history-go-revisjon-05-byhistorie-og-institusjoner.md",
+      "sha": "1d4a34b12f6adb728e06c0426e137dadb34a28c9"
+    },
+    {
+      "source_ref": "0489df239de3312910e34a22aaff34a883f06403",
+      "source_path": "verksted/civication-dramaturgi-og-dagsrytme.md",
+      "path": "pr-13/verksted/civication-dramaturgi-og-dagsrytme.md",
+      "sha": "e7f38481f6f22a48690f6cab3d6bc9605ceba65c"
+    },
+    {
+      "source_ref": "e5ead8299e0b2498b3deb57606a2e7492d9db997",
+      "source_path": "verksted/paradisavisa-revisjon-02-ti-tekstcase.md",
+      "path": "pr-14/verksted/paradisavisa-revisjon-02-ti-tekstcase.md",
+      "sha": "898dcdc21edf6d8b44738e3f494b85912067d71f"
+    },
+    {
+      "source_ref": "e5ead8299e0b2498b3deb57606a2e7492d9db997",
+      "source_path": "verksted/paradisavisa.md",
+      "path": "pr-14/verksted/paradisavisa.md",
+      "sha": "04bbe261f4dce47f8d2e59550e7e6a5169e32849"
+    },
+    {
+      "source_ref": "1d10451f9cbc95f293e84188dd2d138cccb6f72f",
+      "source_path": "verksted/fysen-revisjon-02-ti-matleksikonartikler.md",
+      "path": "pr-15/verksted/fysen-revisjon-02-ti-matleksikonartikler.md",
+      "sha": "94adb241d16c8b51c2aa6ca722690328fd54c575"
+    },
+    {
+      "source_ref": "1d10451f9cbc95f293e84188dd2d138cccb6f72f",
+      "source_path": "verksted/fysen.md",
+      "path": "pr-15/verksted/fysen.md",
+      "sha": "499e76f163e3568a52ee0aa926c503223188094d"
+    }
+  ]
+}
