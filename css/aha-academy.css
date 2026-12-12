@@ -1,0 +1,74 @@
+/* AHA academy presentation. Source academy CSS and source registers remain unmodified. */
+.aha-academy-surface .academy-home{max-width:1120px}
+.aha-academy-surface .academy-home>.aha-panel{padding:clamp(12px,2vw,20px)}
+.aha-academy-surface .academy-home .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.aha-academy-surface .academy-home .module-grid>article{min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:6px;padding:14px;margin:0;border-radius:var(--aha-radius-card);box-shadow:none;background:var(--aha-color-surface);border:1px solid var(--aha-color-line)}
+.aha-academy-surface .academy-home article h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
+.aha-academy-surface .academy-home article p{font-size:.88rem;line-height:1.5;margin:0;color:var(--aha-color-muted)}
+.aha-academy-surface .academy-home article>a:first-of-type{margin-top:auto}
+.aha-academy-surface .academy-home .aha-tile-btn{white-space:normal;text-align:left;min-height:44px;overflow-wrap:anywhere}
+.aha-academy-learning,.aha-academy-atlas{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;--ink:var(--aha-color-text);--muted:var(--aha-color-muted);--paper:var(--aha-color-bg);--card:var(--aha-color-surface);--line:var(--aha-color-line);--green:var(--aha-color-cyan);--soft:var(--aha-color-surface-raised);--accent:var(--aha-color-accent);--bg:var(--aha-color-bg);--panel:var(--aha-color-surface);background:var(--aha-app-background);color:var(--aha-color-text);min-height:100vh}
+.aha-academy-learning .top,.aha-academy-atlas .atlas-header{background:var(--aha-color-surface);border-color:var(--aha-color-line);padding:12px max(16px,calc((100% - 1120px)/2));gap:10px}
+.aha-academy-learning .top .brand{font-size:1rem}
+.aha-academy-learning .top .monogram{font-family:inherit;border-radius:12px;font-size:1.3rem;background:var(--aha-color-accent);border-color:var(--aha-color-accent);color:#14110a}
+.aha-academy-learning .top nav,.aha-academy-atlas .academy-local-nav{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.aha-academy-learning .top nav a,.aha-academy-atlas .academy-local-nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--aha-color-line);border-radius:10px;text-decoration:none;font-size:.84rem;color:var(--aha-color-text)}
+.aha-academy-learning .top .academy-study-nav{flex-basis:100%;border-top:1px solid var(--aha-color-line);padding-top:8px}
+.aha-academy-learning main{padding:clamp(16px,3vw,28px) clamp(14px,3vw,22px) 48px}
+.aha-academy-learning h1,.aha-academy-learning h2,.aha-academy-learning h3,.aha-academy-learning .stat strong{font-family:inherit;font-weight:650}
+.aha-academy-learning h1{font-size:clamp(1.8rem,4vw,2.6rem)}
+.aha-academy-learning h2{font-size:clamp(1.25rem,2.5vw,1.65rem)}
+.aha-academy-learning .hero{padding:12px 0 18px;margin-bottom:16px}
+.aha-academy-learning .stats{gap:16px;margin:16px 0}
+.aha-academy-learning .panel,.aha-academy-learning .course,.aha-academy-learning .exercise,.aha-academy-learning .sample,.aha-academy-learning .quiz-question,.aha-academy-atlas .entry,.aha-academy-atlas #quiz{border-radius:var(--aha-radius-card);border-color:var(--aha-color-line)}
+.aha-academy-learning button,.aha-academy-learning .button{background:var(--aha-color-accent);border-color:var(--aha-color-accent);color:#14110a;min-height:44px;border-radius:var(--aha-radius-control)}
+.aha-academy-learning button.secondary,.aha-academy-learning .button.secondary{background:transparent;color:var(--aha-color-text);border-color:var(--aha-color-line-strong)}
+.aha-academy-learning .skip:focus{background:var(--aha-color-surface);color:var(--aha-color-text)}
+.aha-academy-learning .task-filter a[aria-current]{color:#07131a;background:var(--aha-color-cyan)}
+.aha-academy-learning select,.aha-academy-learning textarea,.aha-academy-learning input:not([type=radio]):not([type=checkbox]){color:var(--aha-color-text);background:var(--aha-color-input);border-color:var(--aha-color-line-strong)}
+.aha-academy-learning a:focus-visible,.aha-academy-learning button:focus-visible,.aha-academy-atlas a:focus-visible,.aha-academy-atlas button:focus-visible{outline:3px solid var(--aha-color-blue);outline-offset:3px}
+.aha-academy-atlas main{max-width:1120px}
+.aha-academy-atlas .atlas-header{flex-wrap:wrap}
+.aha-academy-atlas .notice{background:var(--aha-color-surface);border-color:var(--aha-color-line)}
+.aha-academy-atlas input[type=search],.aha-academy-atlas select{background:var(--aha-color-input);border-color:var(--aha-color-line-strong)}
+.aha-academy-atlas button{min-height:44px}
+@media(max-width:600px){.aha-academy-learning .top nav,.aha-academy-atlas .academy-local-nav{flex-basis:100%}.aha-academy-learning .top nav a,.aha-academy-atlas .academy-local-nav a{font-size:.8rem;padding-inline:8px}.aha-academy-surface .academy-home .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aha-academy-surface .academy-home .module-grid>article{padding:10px}.aha-academy-surface .academy-home .aha-tile-btn{font-size:.84rem;padding:8px}.aha-academy-learning .competency-row{flex-wrap:wrap}}
+@media(max-width:360px){.aha-academy-surface .academy-home .module-grid{grid-template-columns:1fr}}
+
+/* WebKit: intrinsic control and grid widths must never expand the document.
+   Wrap content rather than hiding horizontal overflow. */
+.aha-academy-surface main,.aha-academy-learning main,.aha-academy-atlas main{width:100%;min-width:0;box-sizing:border-box}
+.aha-academy-surface main :is(section,article,header,nav,fieldset,legend,form,div,label),.aha-academy-learning main :is(section,article,header,nav,fieldset,legend,form,div,label),.aha-academy-atlas main :is(section,article,header,nav,fieldset,legend,form,div,label){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.aha-academy-surface main :is(a,button,input,select,textarea),.aha-academy-learning :is(a,button,input,select,textarea),.aha-academy-atlas :is(a,button,input,select,textarea){max-width:100%;box-sizing:border-box}
+.aha-academy-surface main :is(a,button),.aha-academy-learning :is(a,button),.aha-academy-atlas :is(a,button){white-space:normal;overflow-wrap:anywhere}
+.aha-academy-surface main :is(input,select,textarea),.aha-academy-learning main :is(input,select,textarea),.aha-academy-atlas main :is(input,select,textarea){min-width:0}
+.aha-academy-surface main :is(.aha-tile-actions,.aha-workspace-switch,.kl-tabs,.kl-pages){flex-wrap:wrap;min-width:0;max-width:100%}
+.aha-academy-surface main .kv-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.aha-academy-atlas .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aha-academy-atlas .atlas-header>*,.aha-academy-learning .top>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.aha-academy-learning .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.aha-academy-learning .reading pre{overflow-wrap:anywhere}
+.aha-academy-surface main :is(img,svg),.aha-academy-learning main img,.aha-academy-atlas main img{max-width:100%}
+@media(max-width:700px){.aha-academy-surface main .kl-filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.aha-academy-atlas .filters{grid-template-columns:minmax(0,1fr)}.aha-academy-learning .lesson-list li{flex-wrap:wrap}}
+
+/* Atlas V3.2: constrain intrinsic tracks, native legend and anonymous flex text in WebKit.
+   Keep the original source stylesheet and all quiz content intact. */
+.aha-academy-atlas #results{grid-template-columns:minmax(0,1fr)}
+.aha-academy-atlas :is(#quiz,form,fieldset){width:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.aha-academy-atlas fieldset legend{display:table;table-layout:fixed;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box}
+.aha-academy-atlas fieldset label{display:grid;grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere;word-break:break-word}
+.aha-academy-atlas fieldset input[type=radio]{width:auto;max-width:none;justify-self:start}
+.aha-academy-atlas .pager,.aha-academy-atlas .related-articles{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.aha-academy-atlas .related-articles h3{flex-basis:100%}
+.aha-academy-atlas :is(p,h1,h2,h3,summary,legend,span,li){overflow-wrap:anywhere;max-width:100%}
+.aha-academy-atlas .filters select{width:100%;min-inline-size:0;max-inline-size:100%}
+
+/* V3.3: WebKit may paint the native select label outside its measured box.
+   Use the standard HTML select with a CSS indicator and a bounded label. */
+.aha-academy-atlas .filters select{appearance:none;-webkit-appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding-inline-end:2.2rem;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--aha-color-muted) 50%),linear-gradient(135deg,var(--aha-color-muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.aha-academy-atlas .filters select option{white-space:normal}
+.aha-academy-atlas .atlas-header .academy-local-nav a{font-size:.84rem;min-width:0}
+.aha-academy-atlas .atlas-header>a:first-child{flex:0 0 auto}
+.aha-academy-atlas .atlas-header>span{flex:1 1 10rem}
+@media(max-width:520px){.aha-academy-atlas .atlas-header .academy-local-nav{width:100%;flex:0 1 100%}.aha-academy-atlas #query{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%}}

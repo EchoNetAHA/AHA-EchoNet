@@ -6,10 +6,12 @@
 <meta name="robots" content="noindex">
 <title>Dikotomiatlaset · Skrivekunstakademiet · AHA</title>
 <link rel="stylesheet" href="knowledge/dikotomiatlas/original/css/dikotomiatlas.css">
+<link rel="stylesheet" href="css/aha-tokens.css">
 <script type="module" src="js/ahaDikotomiatlas.mjs"></script>
+<link rel="stylesheet" href="css/aha-academy.css">
 </head>
-<body>
-<header class="atlas-header"><a href="skrivekunstakademiet.html" aria-label="Tilbake til Skrivekunstakademiet">←</a><span>AHA · Skrivekunstakademiet</span></header>
+<body class="aha-academy-atlas">
+<header class="atlas-header"><a href="skrivekunstakademiet.html" aria-label="Tilbake til Skrivekunstakademiet">←</a><span>AHA · Skrivekunstakademiet</span><nav class="academy-local-nav" aria-label="Akademiets fagbiblioteker"><a href="sprakbibliotek.html">Språkbiblioteket</a><a href="klisjebibliotek.html">Klisjébiblioteket</a><a href="klisjeverksted.html#tidslinje">Klisjétidslinjen</a></nav></header>
 <main id="atlas">
 <p class="eyebrow">Fagbibliotek / Motsetninger</p>
 <h1>Dikotomiatlaset</h1>
@@ -18,7 +20,7 @@
 <p class="notice">Redaksjonell forhåndsvisning. Artikler er utkast, og forskningskandidatene er ikke faglig godkjente dikotomier.</p>
 <section id="controls" hidden aria-label="Søk og filtrer">
 <label for="query">Søk på ett eller begge ledd</label><input type="search" id="query" placeholder="For eksempel frihet, kvalitet, tillit">
-<div class="filters"><div><label for="view">Materiale</label><select id="view"><option value="articles">Allmenne artikler, konflikter og meta-dikotomier</option><option value="patterns">Språklige mønstre</option><option value="research">16 kategorier – forskningsrekonstruksjon</option><option value="candidates">Uklassifiserte par</option><option value="multi">Flerleddede motsetninger</option></select></div><div><label for="subject">Fagområde</label><select id="subject"><option value="">Alle fagområder</option></select></div></div>
+<p id="atlas-filter-help" class="muted">Artikler omfatter allmenne motsetninger, konflikter og meta-dikotomier. De 16 forskningskategoriene er en redaksjonell rekonstruksjon.</p><div class="filters"><div><label for="view">Materiale</label><select id="view" aria-describedby="atlas-filter-help"><option value="articles">Artikler og konflikter</option><option value="patterns">Språklige mønstre</option><option value="research">16 forskningskategorier</option><option value="candidates">Uklassifiserte par</option><option value="multi">Flerleddede motsetninger</option></select></div><div><label for="subject">Fagområde</label><select id="subject"><option value="">Alle fagområder</option></select></div></div>
 </section>
 <button id="clearSelection" type="button" hidden>Vis alle oppføringer igjen</button>
 <p id="status" role="status" aria-live="polite">Laster atlaset …</p>
