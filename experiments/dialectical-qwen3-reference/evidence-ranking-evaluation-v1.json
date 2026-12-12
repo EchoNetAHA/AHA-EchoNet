@@ -1,0 +1,52 @@
+{
+  "format": "aha-evidence-ranking-evaluation-v1",
+  "mode": "synthetic",
+  "training_approved": false,
+  "author": "ChatGPT development fixture, not independent",
+  "groups": [
+    {
+      "id": "beehive",
+      "priors": [
+        "En større åpning i en bikube kan bedre ventilasjonen.",
+        "En større åpning i en bikube kan påvirke bienes forsvar mot inntrengere."
+      ],
+      "sources": [
+        "I en fiktiv studie sank karbondioksidnivået ved større åpning bare når vinden traff kubens inngang. Observatørene holdt alle inntrengere ute med en netting.",
+        "I en fiktiv studie registrerte kameraer inntrengere. En større åpning medførte flere vellykkede inntrengninger bare i små kolonier. Gassnivået ble ikke registrert."
+      ]
+    },
+    {
+      "id": "sculpture",
+      "priors": [
+        "En grovere overflate kan gjøre en skulptur lettere å gripe.",
+        "En grovere overflate kan gjøre en skulptur vanskeligere å rengjøre."
+      ],
+      "sources": [
+        "I et fiktivt verksted målte man kraften som skulle til før en skulptur gled ut av en hånd. Grovere flater økte motstanden bare med tørre hansker. Ingen rengjøring ble utført.",
+        "I et fiktivt verksted ble rester av støv veid etter identisk rengjøring. Grovere flater beholdt like lite støv som glatte flater ved bruk av myk børste. Skulpturene sto fastspent."
+      ]
+    },
+    {
+      "id": "lecture",
+      "priors": [
+        "Et kort sammendrag før en forelesning kan bedre forståelsen.",
+        "Et kort sammendrag før en forelesning kan påvirke hvor lenge studentene følger med."
+      ],
+      "sources": [
+        "I en fiktiv studie fikk studentene oppgaver der de skulle bruke prinsippene fra forelesningen i nye situasjoner. Sammendraget hjalp bare gruppen som allerede kjente fagbegrepene. Det ble ikke gjort oppmerksomhetsobservasjoner.",
+        "I en fiktiv studie ble blikkretningen registrert under en forelesning. Sammendraget forlenget tiden studentene så mot tavlen i begynnelsen, men ikke mot slutten. Det ble ikke gitt faglige oppgaver."
+      ]
+    },
+    {
+      "id": "bridge",
+      "priors": [
+        "En ekstra avstivning kan redusere vibrasjoner i en gangbro.",
+        "En ekstra avstivning kan øke broens motstand mot varig deformasjon."
+      ],
+      "sources": [
+        "I et fiktivt forsøk ble svingningsutslag registrert ved samme gangtempo. Avstivningen dempet utslagene ved langsomme skritt, men ikke ved raske. Belastningen var alltid under grensen for varig deformasjon.",
+        "I et fiktivt forsøk ble gjenværende bøyning målt etter at en statisk last ble fjernet. Avstivningen reduserte bøyningen bare når festene var stive. Ingen bevegelig last ble brukt."
+      ]
+    }
+  ]
+}
