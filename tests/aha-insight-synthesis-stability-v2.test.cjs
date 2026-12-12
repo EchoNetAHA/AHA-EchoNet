@@ -114,7 +114,10 @@ async function run() {
     candidates: [{
       insight: "Flere bruksformer opptrer sammen med et bredere tidsmønster i fotgjengertrafikken.",
       abstraction: "Kobler bruksblanding og tidsmønster uten en kausal påstand.",
-      evidence: [],
+      evidence: [
+        { quote: "Fotgjengertrafikken ble jevnere fordelt.", role: "supports" },
+        { quote: "Materialet peker ikke ut ett enkelt tiltak som årsak, men viser at flere bruksformer opptrer samtidig med et bredere tidsmønster.", role: "limits" }
+      ],
       why_it_matters: "Bevarer mønsteret uten å overtolke årsak.",
       confidence: "high",
       uncertainty: "",
@@ -136,15 +139,15 @@ async function run() {
       abstraction: "Kobler lokal uavhengighet og grensesnittfeil.",
       uncertainty: "",
       evidence: [
-        { quote: "Etter at systemet ble delt i moduler med tydelige grensesnitt, kunne flere lokale endringer gjøres uavhengig." },
-        { quote: "Samtidig oppstod en større andel av feilene i antakelsene teamene gjorde om grensesnittene mellom modulene." }
+        { quote: "Etter at systemet ble delt i moduler med tydelige grensesnitt, kunne flere lokale endringer gjøres uavhengig.", role: "supports" },
+        { quote: "Samtidig oppstod en større andel av feilene i antakelsene teamene gjorde om grensesnittene mellom modulene.", role: "supports" }
       ]
     };
     const missingPremise = stability.validateStabilitySynthesis({ candidates: [modularityCandidate] }, modularitySource);
     assert.equal(missingPremise.ok, false);
     assert.ok(missingPremise.errors.includes("candidate:0:source_evidence_premise_not_preserved:coordination_delay"));
     const covered = structuredClone(modularityCandidate);
-    covered.evidence.unshift({ quote: "Da to utviklingsteam stadig endret den samme monolittiske kodebasen, ble små leveranser ofte forsinket av koordinering." });
+    covered.evidence.unshift({ quote: "Da to utviklingsteam stadig endret den samme monolittiske kodebasen, ble små leveranser ofte forsinket av koordinering.", role: "supports" });
     assert.equal(stability.validateStabilitySynthesis({ candidates: [covered] }, modularitySource).ok, true);
     const correction = stability.retryInstruction(missingPremise.errors);
     assert.match(correction, /MANDATORY EVIDENCE CORRECTION/i);
@@ -159,8 +162,8 @@ async function run() {
       abstraction: "Kobler gjenhentingsøvelse, vanskelighet og senere hukommelse.",
       uncertainty: "",
       evidence: [
-        { quote: "To elevgrupper brukte like lang tid på samme kapittel." },
-        { quote: "Gruppen som testet seg selv opplevde arbeidet som vanskeligere, men husket mer en uke senere." }
+        { quote: "To elevgrupper brukte like lang tid på samme kapittel.", role: "supports" },
+        { quote: "Gruppen som testet seg selv opplevde arbeidet som vanskeligere, men husket mer en uke senere.", role: "supports" }
       ]
     };
     const missingMethod = stability.validateStabilitySynthesis({ candidates: [retrievalCandidate] }, retrievalSource);
@@ -168,8 +171,8 @@ async function run() {
     assert.ok(missingMethod.errors.includes("candidate:0:source_evidence_premise_not_preserved:retrieval_method"));
     const covered = structuredClone(retrievalCandidate);
     covered.evidence = [
-      { quote: "Den ene leste teksten flere ganger, mens den andre forsøkte å hente fram innholdet fra hukommelsen mellom lesingene." },
-      { quote: "Gruppen som testet seg selv opplevde arbeidet som vanskeligere, men husket mer en uke senere." }
+      { quote: "Den ene leste teksten flere ganger, mens den andre forsøkte å hente fram innholdet fra hukommelsen mellom lesingene.", role: "supports" },
+      { quote: "Gruppen som testet seg selv opplevde arbeidet som vanskeligere, men husket mer en uke senere.", role: "supports" }
     ];
     assert.equal(stability.validateStabilitySynthesis({ candidates: [covered] }, retrievalSource).ok, true);
     const correction = stability.retryInstruction(missingMethod.errors);

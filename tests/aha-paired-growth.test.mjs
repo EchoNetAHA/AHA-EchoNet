@@ -1,0 +1,289 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createSemanticModelHandler} from "../server/ahaSemanticModelEndpoint.js";
+
+const format = "aha_insight_synthesis_output_v2";
+async function evaluate(note, article, candidates = []) {
+  let calls = 0;
+  const handler = createSemanticModelHandler({
+    model:"fixture", hasOpenAIKey:true,
+    openai:{responses:{async create() {
+      calls++;
+      return {output_parsed:{schema:format, candidates}};
+    }}}
+  });
+  const body = {
+    format, source_pair:{note, article},
+    semantic_context:{entities:[], concepts:[], relations:[], source_claims:[{text:note},{text:article}]},
+    context:{cost_control:{schema:"aha_insight_synthesis_cost_control_v1", mode:"live_smoke",
+      budget_id:"aha-paired-pilot", synthesis_validation_attempt_limit:1}}
+  };
+  let result;
+  await handler({body}, {status(code){assert.equal(code,200); return this;}, json(value){result=value;}});
+  assert.equal(result.cost_control.model_call_count, calls);
+  assert.equal(result.policy.persistent_write, false);
+  return result;
+}
+
+const north = "Nord filial registrerte 100 utlån i 2024 og 120 i 2025.";
+const south = "Sør filial registrerte 20 utlån i 2024 og 30 i 2025.";
+for (const [note,article,absolute,relative] of [
+  [north,south,"Nord filial","Sør filial"],
+  [south,north,"Nord filial","Sør filial"],
+  ["Vest verksted registrerte 40 reparasjoner i 2022 og 60 reparasjoner i 2023.",
+   "Øst verksted registrerte 200 reparasjoner i 2022 og 240 i 2023.","Øst verksted","Vest verksted"]
+]) test("derive a growth contrast from both quoted records: "+note, async()=>{
+  const result = await evaluate(note,article);
+  const [candidate] = result.synthesis.candidates;
+  assert.ok(candidate);
+  assert.ok(candidate.insight.includes(absolute+" hadde størst økning"));
+  assert.ok(candidate.insight.includes(relative+" hadde størst prosentvis vekst (50 % mot 20 %)"));
+  assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+  assert.deepEqual(result.evidence_sources,[["note","article"]]);
+  assert.equal(result.cost_control.model_call_count,0);
+  assert.equal(result.model,null);
+  assert.equal(result.synthesis_attempts,0);
+});
+
+test("incomparable or ambiguous records stay on the ordinary synthesis path",async()=>{
+  for (const article of [
+    "Ifølge Nord filial registrerte 20 utlån i 2024 og 30 i 2025.",
+    south.replace("Sør","Nord"), south.replace("utlån","besøk"), south.replace("2024","2023"),
+    south.replace("20 utlån","0 utlån"), south.replace("30 i","24 i"),
+    south.replace("30 i","19 i"), south.replace("30 i","50 i"),
+    south.replace("30 i","30 besøk i"), south+" Rettelse: Tallet var 21.",
+    south.replace("registrerte","registrerte trolig"), south.replace("utlån","utlån per uke")
+  ]) {
+    const result = await evaluate(north,article);
+    assert.equal(result.cost_control.model_call_count,1,article);
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+const meals = "Onsdag kastet kantina 9 kg mat etter å ha servert 150 måltider.";
+const nextDay = "Torsdag serverte kantina 300 måltider og kastet 12 kilo mat.";
+for (const [one,two,expected] of [
+  [meals,nextDay,"lavere for torsdag (40 mot 60 gram per måltid)"],
+  [meals,nextDay.replace("300","160"),"høyere for torsdag (75 mot 60 gram per måltid)"],
+  ["I mai returnerte kundene 20 av de 400 pakkene sendt fra nettbutikken.",
+   "I juni kom 10 av 100 utsendte pakker fra nettbutikken i retur.","lavere for mai (5 mot 10 % i retur)"],
+  ["På taket på rådhuset produserte 30 solpaneler til sammen 900 kWh i juli.",
+   "Skolens 10 solpaneler produserte til sammen 400 kWh samme juli.","lavere for rådhuset (30 mot 40 kWh per solpanel)"],
+  ["Dal bibliotek lånte ut 600 bøker på 20 åpningsdager i april.",
+   "I mai lånte Dal bibliotek ut 380 bøker på 10 åpningsdager.","lavere for april (30 mot 38 utlån per åpningsdag)"]
+]) test("compare totals and rates in both source orders: "+expected, async()=>{
+  for (const [note,article] of [[one,two],[two,one]]) {
+    const result = await evaluate(note,article);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [candidate] = result.synthesis.candidates;
+    assert.ok(candidate.insight.includes(expected),candidate.insight);
+    assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    assert.deepEqual(result.evidence_sources,[["note","article"]]);
+  }
+});
+
+test("ambiguous or invalid denominators do not produce an automatic ranking",async()=>{
+  for (const article of [
+    nextDay.replace("300","0"),nextDay.replace("300","200"),nextDay.replace("Torsdag","Onsdag"),
+    nextDay.replace("måltider","gjester"),nextDay+" Rettelse: Det var 120 måltider."
+  ]) assert.equal((await evaluate(meals,article)).cost_control.model_call_count,1);
+  const returns = await evaluate("I mai returnerte kundene 20 av de 400 pakkene sendt fra nettbutikken.",
+    "I juni kom 101 av 100 utsendte pakker fra nettbutikken i retur.");
+  assert.equal(returns.cost_control.model_call_count,1);
+});
+
+const exam = "Skolen har 28 elever som alle skal ha hver sin fungerende maskin under eksamen.";
+const machines = "Av skolens 30 maskiner er tre ute av drift under eksamen.";
+const training = "Svømmeklubben har 25 påmeldte barn til onsdagens trening. Alle skal ha plass i bassenget samtidig.";
+const lanes = "Klubben har reservert tre baner med plass til åtte barn i hver på onsdag.";
+
+test("capacity margins use working machines and reserved lanes in either order", async()=>{
+  for (const [need,stock,expected] of [
+    [exam,machines,"mangler det 1 maskin."],
+    [exam,machines.replace("tre","2"),"akkurat nok."],
+    [exam,machines.replace("tre","0"),"2 maskiner til overs."],
+    [training,lanes,"mangler det 1 plass."],
+    [training.replace("25","24"),lanes,"akkurat nok."],
+    [training,lanes.replace("tre baner","4 baner"),"7 plasser til overs."]
+  ]) {
+    for (const [note,article] of [[need,stock],[stock,need]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.endsWith(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("unmatched activities, conflicting counts and qualifications need review", async()=>{
+  for (const [need,stock] of [
+    [exam,machines.replace("eksamen","prøven")],
+    [exam,machines.replace("tre","31")],
+    [exam,machines+" Rettelse: Alle virker."],
+    [training,lanes.replace("onsdag","mandag")],
+    [training,lanes.replace("åtte","omtrent åtte")],
+    [training,lanes.replace("tre baner","null baner")],
+    [training,machines]
+  ]) {
+    const result = await evaluate(need,stock);
+    assert.equal(result.cost_control.model_call_count,1);
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+const show = "Teaterforestillingen slutter fredag klokken 19:50. Det tar minst 20 minutter å gå fra teatret til kaia.";
+const ferry = "Fredag går siste ferge fra kaia klokken 20.10.";
+const duty = "På dugnaden trengs fem frivillige samtidig mellom klokken 10 og 13.";
+const shifts = "Tre frivillige er satt opp fra 9 til 13. To andre jobber fra 10 til 14.";
+
+test("earliest arrival and minimum simultaneous staffing in either source order", async()=>{
+  for (const [a,b,expected] of [
+    [show,ferry,"20.10, akkurat når siste ferge går"],
+    [show,ferry.replace("20.10","20.09"),"1 minutt etter"],
+    [show,ferry.replace("20.10","20.22"),"i beste fall 12 minutter før"],
+    [duty,shifts,"dekker behovet hele perioden"],
+    [duty,shifts.replace("10 til 14","11 til 14"),"mangler det 2 personer"],
+    [duty,shifts.replace("9 til 13","9 til 12"),"mangler det 3 personer"],
+    [duty,shifts.replace("jobber fra 10 til 14","møter klokken 13"),"mangler det 2 personer"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("avoid automatic conclusions for incomplete or conflicting schedules",async()=>{
+  for (const [a,b] of [
+    [show,ferry.replace("Fredag","Mandag")],
+    [show.replace("19:50","23:50"),ferry],
+    [show.replace("minst","rundt"),ferry],
+    [show,ferry+" Rettelse: Avgangen er flyttet."],
+    [duty,shifts.replace("jobber fra 10 til 14","møter klokken 10")],
+    [duty,shifts.replace("10 til 14","14 til 10")],
+    [duty,shifts.replace("Tre","Flere")]
+  ]) assert.equal((await evaluate(a,b)).cost_control.model_call_count,1);
+});
+
+test("rates bind units, actions and counts to the corresponding verbatim source", async()=>{
+  for (const [a,b,expected] of [
+    ["Linje R produserte 640 flasker på 8 timer.","Linje S produserte 450 flasker på fem timer.","80 mot 90 flasker per time"],
+    ["Gruppe Blå behandlet 125 søknader på 5 dager.","Gruppe Rød behandlet 96 søknader fordelt på tre dager.","25 mot 32 søknader per dag"],
+    ["Linje A leverte 800 deler i løpet av en åttetimersøkt.","Linje B leverte 450 deler på fem timer.","100 mot 90 deler per time"],
+    ["I mai sendte vi ut 500 kolli. Av disse fikk vi 25 i retur.","I juni ble 16 av 200 utsendte kolli sendt tilbake.","5 mot 8 %"],
+    ["I mai var Vik bibliotek åpent i 15 dager og lånte ut 300 bøker.","I juni lånte Vik bibliotek ut 270 bøker på 10 åpningsdager.","20 mot 27 utlån"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+      assert.deepEqual(result.evidence_sources,[["note","article"]]);
+    }
+  }
+});
+
+test("rate facts must be comparable and unqualified", async()=>{
+  const note = "Gruppe Blå behandlet 125 søknader på 5 dager.";
+  for (const article of [
+    "Gruppe Rød behandlet 96 søknader på tre timer.",
+    "Gruppe Rød behandlet 96 klager på tre dager.",
+    "Gruppe Rød registrerte 96 søknader på tre dager.",
+    "Gruppe Rød behandlet 96 søknader på omtrent tre dager.",
+    "Gruppe Rød behandlet 96 søknader på tre dager. Rettelse: fire dager.",
+    "Gruppe Rød behandlet 96 søknader på null dager.",
+    "Gruppe Blå behandlet 96 søknader på tre dager."
+  ]) assert.equal((await evaluate(note,article)).cost_control.model_call_count,1,article);
+});
+
+const course = "Alle 19 deltakerne på lydkurset trenger hver sin mikrofon samtidig.";
+const supply = "Vi har 21 mikrofoner til lydkurset. Fire er til reparasjon og resten er klare til bruk.";
+const guests = "Alle de 51 gjestene må få omvisning samtidig.";
+const guides = "Arrangøren stiller med fem guider til omvisningen. Hver guide kan ta med inntil 10 gjester.";
+
+test("capacity depends on usable stock and distinguishes a maximum from a guarantee",async()=>{
+  for (const [need,stock,expected] of [
+    [course,supply,"mangler det 2 mikrofoner"],
+    [course,supply.replace("Fire","To"),"akkurat nok"],
+    [course,supply.replace("Fire","Én"),"1 mikrofon til overs"],
+    [guests,guides,"mangler det minst 1 plass"],
+    [guests,guides.replace("10 gjester","11 gjester"),"innenfor den oppgitte grensen"],
+    ["Til samlingen skal 24 studenter bruke ett nettbrett hver samtidig.",
+     "Skolen disponerer 27 nettbrett til samlingen, hvorav fem er ute av drift.","mangler det 2 nettbrett"]
+  ]) {
+    for (const [note,article] of [[need,stock],[stock,need]]) {
+      const result = await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0,expected);
+      const [candidate] = result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    }
+  }
+});
+
+test("a model cannot fill in a missing capacity premise",async()=>{
+  for (const article of [
+    supply.replace("lydkurset","fotokurset"), supply.replace("mikrofoner","kameraer"),
+    supply.replace("Fire","Tretti"), supply+" Rettelse: Alle er klare."
+  ]) {
+    const candidate = {
+      type:"pattern", insight:"Lydkurset mangler to mikrofoner til deltakerne.",
+      why_it_matters:"Kontroller utstyret før kurset.", abstraction:"Sammenlign behov og utstyr.",
+      uncertainty:"", confidence:"medium", causal_status:"not_causal",
+      evidence:[course,article].map(quote=>({quote,role:"supports"}))
+    };
+    const result = await evaluate(course,article,[candidate]);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_capacity_margin_not_supported"));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+const concert = "På torsdag er konserten over kl. 20.48. Regn med minst 17 minutter til fots derfra til bussterminalen.";
+const bus = "Torsdagens siste buss går fra bussterminalen klokken 21.04.";
+const venue = "Vi trenger sju vakter i hallen hele tidsrommet 14–17.";
+const plan = "Fire vakter jobber i hallen fra 13 til 17. De øvrige tre jobber der fra 15 til 18.";
+
+test("combine independently worded event, walk and departure facts or staffing intervals",async()=>{
+  for (const [a,b,expected] of [
+    [concert,bus,"21.05, 1 minutt etter"],
+    [concert,bus.replace("21.04","21:05"),"akkurat når siste buss går"],
+    [concert,bus.replace("21.04","21:15"),"i beste fall 10 minutter før"],
+    [venue,plan,"mangler det 3 personer"],
+    [venue,plan.replace("15 til","14 til"),"dekker behovet hele perioden"]
+  ]) {
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const result=await evaluate(note,article);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [candidate]=result.synthesis.candidates;
+      assert.ok(candidate.insight.includes(expected),candidate.insight);
+      assert.deepEqual(candidate.evidence.map(item=>item.quote),[note,article]);
+    }
+  }
+});
+
+test("simulated conclusions require the right day, destination, place and role",async()=>{
+  for (const [note,article] of [
+    [concert,bus.replace("Torsdagens","Fredagens")],
+    [concert,bus.replace("bussterminalen","stasjonen")],
+    [venue,plan.replace("hallen","foajeen")],
+    [venue,plan.replace("vakter","verter")]
+  ]) {
+    const candidate={
+      type:"pattern", confidence:"medium", causal_status:"not_causal",
+      insight:note===concert ? "Etter konserten rekker publikum siste buss fra bussterminalen." :
+        "I hallen mangler det tre vakter den første timen.",
+      abstraction:"Sammenlign tidene i planen.",why_it_matters:"Sjekk planen før den deles.",uncertainty:"",
+      evidence:[note,article].map(quote=>({quote,role:"supports"}))
+    };
+    const result=await evaluate(note,article,[candidate]);
+    assert.ok(result.validation_errors.includes("candidate:0:paired_schedule_premise_missing"));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});

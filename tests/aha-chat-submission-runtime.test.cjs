@@ -6,14 +6,28 @@ const code = fs.readFileSync('js/ahaChatRunContext.js', 'utf8');
 const events = [];
 const subjectInputs = [];
 const renderedSubjectMatches = [];
+let allowSaving = true;
+let beforeAutoSave = null;
+let agent = async () => ({ reply: 'Svar fra AHA', response_id: 'response_1', model: 'test' });
+let candidates = async () => [{
+  title: 'Analysebundet kandidat',
+  summary: 'En analysebundet kandidat følger aktiv kilde inn i den semantiske pakken.',
+  evidence_quotes: ['Analyser dette'],
+  candidate_type: 'ai'
+}];
+const deferred = () => {
+  let resolve, reject;
+  const promise = new Promise((yes,no)=>{resolve=yes;reject=no;});
+  return {promise,resolve,reject};
+};
 const context = {
   window: null,
   console,
   Date,
   Math,
   AHAChatPersistence: {
-    appendUserMessage: () => ({ id: 'user_1' }),
-    appendAssistantMessage: () => ({ id: 'assistant_1' }),
+    appendUserMessage: () => { events.push('persist-user'); return { id: 'user_1' }; },
+    appendAssistantMessage: () => { events.push('persist-assistant'); return { id: 'assistant_1' }; },
     attachAnswerPackage: () => events.push('attach-package'),
     attachAnswerEvaluation: () => events.push('attach-evaluation')
   },
@@ -39,17 +53,12 @@ const runtime = context.AHAChatRunContext.createSubmissionRuntime({
   input: {
     getUrlDominanceInfo: () => ({ isSourceAction: false, urlOnly: false, urlDominated: false }),
     isTransientAnalysisDocument: () => false,
-    isAhaSavingEnabled: () => true,
+    isAhaSavingEnabled: () => allowSaving,
     getThemeId: () => 'theme_test',
     getFieldId: () => 'field_test',
     handleUserMessage: () => 1,
     ingestUserMessageWithCandidates: (_text, candidates) => { events.push(`ingest-candidates:${candidates.length}`); return candidates.length; },
-    generateAnalysisInsightCandidates: async () => [{
-      title: 'Analysebundet kandidat',
-      summary: 'En analysebundet kandidat følger aktiv kilde inn i den semantiske pakken.',
-      evidence_quotes: ['Analyser dette'],
-      candidate_type: 'ai'
-    }],
+    generateAnalysisInsightCandidates: (...args) => candidates(...args),
     handleUserMessageInsightCandidatesInBackground: async () => 0
   },
   memory: {
@@ -79,7 +88,7 @@ const runtime = context.AHAChatRunContext.createSubmissionRuntime({
     clearActiveAnalysisState: () => events.push('clear-analysis'),
     isActiveAnalysisRun: (run) => run === activeRun,
     buildArticleSourceTextFromAnalysis: () => '',
-    askAgent: async () => ({ reply: 'Svar fra AHA', response_id: 'response_1', model: 'test' }),
+    askAgent: (...args) => agent(...args),
     cleanArticleText: (value) => `CLEANED:${value}`,
     detectTextType: () => 'short_note',
     collapseCanonicalSubjectMatches: (matches) => [{ subject_id: matches[0].subject_id, title: matches[0].subject_label, score: 14 }],
@@ -96,6 +105,9 @@ const runtime = context.AHAChatRunContext.createSubmissionRuntime({
     maybeHandleMetaAiAgentReply: () => {},
     renderAutoOutputs: async (_text, _reply, options) => {
       events.push('render-auto-output');
+      if (beforeAutoSave) await beforeAutoSave();
+      if (options.persist !== false && (typeof options.mayPersist !== 'function' || options.mayPersist())) events.push('persist-auto-output');
+      if (!options.insightCandidatesV2) return;
       renderedSubjectMatches.push(options.subjectMatches);
       assert.equal(options.insightCandidatesV2.length, 1);
       assert.equal(options.insightCandidatesV2[0].candidate_type, 'ai');
@@ -144,6 +156,43 @@ assert.equal(typeof runtime.submitAhaChatMessage, 'function');
   assert.deepEqual(renderedSubjectMatches.at(-1), [{ subject_id: 'litteratur', title: 'Litteratur', score: 14 }],
     'the primary Chat path must pass canonical subject-level matches rather than raw chapter matches');
 
+  const visibleButNotSaved = [];
+  for (const kind of ["success", "failure"]) {
+    events.length = 0;
+    allowSaving = true;
+    const entered = deferred(), outcome = deferred(), extra = deferred();
+    candidates = () => extra.promise;
+    agent = () => { entered.resolve(); return outcome.promise; };
+    const response = runtime.submitAhaChatMessage("Undersøk denne nye teksten");
+    await entered.promise;
+    assert.ok(events.includes("persist-user"), "the test turns saving off after submission");
+    events.length = 0;
+    allowSaving = false;
+    extra.resolve([{title:"Ny kandidat",candidate_type:"ai"}]);
+    if (kind === "success") outcome.resolve({reply:"Svar etter at lagring ble slått av"});
+    else outcome.reject(new Error("simulert leverandørfeil"));
+    const finished = await response;
+    assert.equal(finished.type, kind === "success" ? "agent_reply" : "agent_error");
+    assert.ok(events.some(event=>event.startsWith("chat:aha:")), "Chat must still show the result");
+    visibleButNotSaved.push([kind,events.filter(event=>
+      /^(?:persist-|ingest:aha_agent|ingest-candidates:|ensure-afterwork|attach-)/.test(event))]);
+  }
+  assert.deepEqual(visibleButNotSaved, [["success",[]],["failure",[]]],
+    `turning off saving must prevent all remaining writes: ${JSON.stringify(visibleButNotSaved)}`);
+  events.length = 0;
+  allowSaving = true;
+  candidates = async () => [{title:"Kandidat",candidate_type:"ai"}];
+  agent = async () => ({reply:"Vis etterarbeid"});
+  const enteredAuto = deferred(), finishAuto = deferred();
+  beforeAutoSave = () => { enteredAuto.resolve(); return finishAuto.promise; };
+  const thenStop = runtime.submitAhaChatMessage("Vis resultat uten å lagre etterarbeidet");
+  await enteredAuto.promise;
+  events.length = 0;
+  allowSaving = false;
+  finishAuto.resolve();
+  assert.equal((await thenStop).type,"agent_reply");
+  assert.ok(!events.some(event=>/persist-|ingest:aha_agent|ensure-afterwork/.test(event)),
+    "afterwork must observe the current setting at its asynchronous write boundary");
   console.log('aha-chat-submission-runtime passed');
 })().catch((err) => {
   console.error(err);

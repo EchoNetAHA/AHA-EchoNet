@@ -54,7 +54,7 @@ const academicBranch = autoAnalysisCode.indexOf('if (textType === "academic_arti
 const legacyAcademicBranch = autoAnalysisCode.indexOf('else if (textType === "academic_article")', buildStart);
 assert.ok(buildStart >= 0 && academicBranch > buildStart && academicBranch < legacyAcademicBranch, "source-grounded academic early return must precede legacy templates");
 assert.match(submissionCode, /skip_insight:\s*urlInfo\.isSourceAction \|\| transientAnalysisDocument/);
-assert.match(submissionCode, /savingEnabled && !urlInfo\.isSourceAction && !transientAnalysisDocument/);
+assert.match(submissionCode, /mayPersist\(\) && !urlInfo\.isSourceAction && !transientAnalysisDocument/);
 assert.match(canonicalAnalysisCode, /const domain = detectAutoAnalysisDomain\(sourceText \|\| "", safePayload \|\| \{\}\);/);
 assert.doesNotMatch(canonicalAnalysisCode, /policyAcademic \? "fagverk_routed_academic"/);
 assert.match(canonicalAnalysisCode, /Kildebasert fagkobling fra AHA Fagverk-kalibrering/);

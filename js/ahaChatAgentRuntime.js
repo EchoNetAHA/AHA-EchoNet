@@ -271,17 +271,19 @@
       const apiBase = String(getApiBase() || "").trim().replace(/\/$/, "");
       if (!apiBase) throw new Error("missing_api_base");
 
-      const memoryContext = options?.memoryContext?.used ? options.memoryContext : null;
+      const mayUseMemory = typeof options.mayUseMemory === "function" ? options.mayUseMemory : () => true;
+      const memoryContext = mayUseMemory() && options?.memoryContext?.used ? options.memoryContext : null;
       const preloadedOptions = memoryContext
         ? {
             preloadedChamber: loadChamber(),
             preloadedCurrentInsights: getCurrentInsights()
           }
         : {};
-      const semanticOptions = { ...options, ...preloadedOptions };
+      const withoutMemory = { memoryContext: null, personalContext: null, semanticContextV2: null };
+      const semanticOptions = mayUseMemory() ? { ...options, ...preloadedOptions } : withoutMemory;
       const semanticContextV2 = await buildAutomaticV2SemanticContext(message, semanticOptions);
-      const requestOptions = semanticContextV2 === options?.semanticContextV2
-        ? semanticOptions
+      const requestOptions = !mayUseMemory() ? withoutMemory
+        : semanticContextV2 === options?.semanticContextV2 ? semanticOptions
         : { ...semanticOptions, semanticContextV2 };
       const response = await fetchImpl(`${apiBase}/chat`, {
         method: "POST",

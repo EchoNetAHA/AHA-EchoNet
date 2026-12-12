@@ -11,6 +11,11 @@
   "use strict";
 
   const AUTO_OUTPUT_STORAGE_KEY = "aha_chat_auto_outputs_v1";
+  // Readable link analysis uses derived evidence while the run still
+  // belongs to its original URL. This handoff is never serialized.
+  const transientArticleEvidence = new WeakMap();
+  const runIdentity = run => String(run?.analysisRunId || run?.runId || "");
+
 
   function displayText(value) {
     if (value == null) return "";
@@ -378,15 +383,17 @@
           && typeof step.question === "string"
           && typeof step.sourceQuote === "string"
           && source.includes(step.sourceQuote));
+      const derived = payload?.articleEvidenceDerived === true;
+      const exhibit = value => derived ? safeMarkupText(value) : `«${safeMarkupText(value)}»`;
       return `<section class="auto-output-group" data-group="source-research-brief">
         <h3>Kildebasert forskningsutdrag</h3>
         <article class="auto-card" data-auto-card="source-research-brief">
-          <p><strong>Arbeidsutdrag – ikke godkjent faglig innsikt.</strong> Utdragene under er hentet ordrett fra den aktive teksten.</p>
-          <p><strong>Rapportert observasjon:</strong> «${safeMarkupText(observation)}»</p>
-          <p><strong>Metode eller begrensning:</strong> «${safeMarkupText(limitation)}»</p>
-          ${otherSource ? `<p><strong>Et annet spor i materialet:</strong> «${safeMarkupText(otherSource)}»</p>` : ""}
+          <p><strong>Arbeidsutdrag – ikke godkjent faglig innsikt.</strong> ${derived ? "Bearbeidet kildegrunnlag (ikke ordrette sitater)." : "Utdragene under er hentet ordrett fra den aktive teksten."}</p>
+          <p><strong>Rapportert observasjon:</strong> ${exhibit(observation)}</p>
+          <p><strong>Metode eller begrensning:</strong> ${exhibit(limitation)}</p>
+          ${otherSource ? `<p><strong>Et annet spor i materialet:</strong> ${exhibit(otherSource)}</p>` : ""}
           ${researchPath.length === 3 ? `<h4>Foreslått undersøkelsessti</h4><ol>${researchPath.map((step) => `<li><strong>${safeMarkupText(step.label)}:</strong> ${safeMarkupText(step.question)}</li>`).join("")}</ol>` : steps.length ? `<h4>Kontroller videre</h4><ol>${steps.map((step) => `<li>${safeMarkupText(step)}</li>`).join("")}</ol>` : ""}
-          <p><strong>Usikkerhet:</strong> Dette er kildeutdrag og kontrollspørsmål, ikke en selvstendig eller verifisert tolkning.</p>
+          <p><strong>Usikkerhet:</strong> Dette er ${derived ? "bearbeidede kildepunkter" : "kildeutdrag"} og kontrollspørsmål, ikke en selvstendig eller verifisert tolkning.</p>
         </article>
       </section>`;
     }
@@ -395,11 +402,12 @@
       const claims = (Array.isArray(payload?.analysisQuality?.claims) ? payload.analysisQuality.claims : [])
         .filter((claim) => claim?.kind === "interpretation");
       if (!claims.length) return "";
+      const derived = payload?.articleEvidenceDerived === true;
       return `<details class="aha-claim-evidence"><summary>Belegg, tolkning og usikkerhet</summary><div class="aha-claim-evidence-list">
         ${claims.map((claim) => `<article class="aha-claim-evidence-item">
           <h5>${safeMarkupText(claim.label)}</h5>
           <p><strong>Tolkning:</strong> ${safeMarkupText(claim.text)}</p>
-          <p><strong>Kildebelegg:</strong> ${claim.evidenceText ? `«${safeMarkupText(claim.evidenceText)}»` : "Mangler direkte kildebelegg."}</p>
+          <p><strong>${derived ? "Bearbeidet kildegrunnlag (ikke ordrett sitat)" : "Kildebelegg"}:</strong> ${claim.evidenceText ? (derived ? safeMarkupText(claim.evidenceText) : `«${safeMarkupText(claim.evidenceText)}»`) : "Mangler direkte kildebelegg."}</p>
           <p><strong>Usikkerhet:</strong> ${safeMarkupText(claim.uncertainty || "Tolkningen må prøves mot kilden.")}</p>
         </article>`).join("")}
       </div></details>`;
@@ -515,10 +523,28 @@
       };
     }
 
+    function blockedSourceAdvice(trace, activeRun) {
+      const id = runIdentity(activeRun);
+      if (!id || trace?.analysis_run_id !== id || trace.status !== "blocked_source_validation") return null;
+      const kinds = new Set(Array.isArray(trace.source_validation_categories) ? trace.source_validation_categories : []);
+      if (kinds.has("quote_mismatch")) return "AHA holdt tilbake forslaget fordi sitatet ikke finnes ordrett i teksten den leste. Lim inn det nøyaktige utdraget og prøv igjen.";
+      if (kinds.has("causal_overreach")) return "AHA kunne ikke bekrefte årsaken fra kilden. Be om en beskrivelse av sammenhengen, eller legg ved et utdrag som dokumenterer årsaken.";
+      if (kinds.has("insufficient_support")) return "Sitatene underbygger ikke forslaget godt nok. Legg inn et utdrag som viser det du vil undersøke.";
+      if (kinds.has("repetition")) return "Forslaget gjentok kilden. Still et konkret spørsmål om en forskjell, en begrensning eller noe du vil undersøke videre.";
+      return "Forslaget besto ikke kildekontrollen. Ingen innsikt vises.";
+    }
+
     function renderAutoOutputPayload(payload) {
       const host = global.document.getElementById("aha-auto-output");
-      if (!host || !payload) return;
-      payload = deps.enforceCanonicalSourceGrounding(payload, host.dataset.sourceText || "");
+      if (!host || !payload) return false;
+      const activeRun = deps.getActiveAnalysisRun();
+      const sourceIdentity = host.dataset.sourceText || "";
+      const transient = transientArticleEvidence.get(payload);
+      const hasActiveEvidence = transient && transient.submittedText === sourceIdentity
+        && transient.runId === runIdentity(activeRun)
+        && deps.artifactMatchesActiveRun(payload, activeRun);
+      const reviewSource = hasActiveEvidence ? transient.text : sourceIdentity;
+      payload = deps.enforceCanonicalSourceGrounding(payload, reviewSource);
       const bundleView = deps.analysisBundleV2?.toLegacyView?.(payload.analysisBundleV2);
       if (bundleView) {
         payload = Object.assign({}, payload, bundleView, {
@@ -528,19 +554,24 @@
           analysisBundleV2: bundleView.analysisBundleV2
         });
       }
-      const activeRun = deps.getActiveAnalysisRun();
       if (activeRun && !deps.artifactMatchesActiveRun(payload, activeRun)) {
         global.console.warn(`Skipped stale AHA analysis payload: expected ${activeRun.analysisRunId || activeRun.runId || activeRun.sourceHash}, got ${payload.analysisRunId || payload.runId || payload.sourceHash || payload.sourceTextHash || "unknown"}.`);
         host.innerHTML = '<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Venter på etterarbeid for aktiv analyse.</p></div>' + deps.renderAnalysisDebugPanel(payload);
         deps.setExportButtonsEnabled(false);
-        return;
+        return false;
       }
-      if (deps.analysisTopicMismatch(payload, activeRun, host.dataset.sourceText || "")) {
+      if (deps.analysisTopicMismatch(payload, activeRun, reviewSource)) {
         host.innerHTML = '<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Analyseobjektet matcher ikke aktiv tekst. Kjør analysen på nytt.</p></div>' + deps.renderAnalysisDebugPanel(payload);
         deps.setExportButtonsEnabled(false);
-        return;
+        return false;
       }
-      const researchBriefMarkup = buildSourceResearchBriefMarkup(payload, host.dataset.sourceText || "");
+      const researchBrief = payload?.canonicalAnalysis?.sourceResearchBrief;
+      const restoreNotice = !hasActiveEvidence && payload?.articleEvidenceDerived === true
+        && researchBrief?.status === "source_bound_review" && researchBrief?.verifiedInterpretation === false
+        ? '<section class="auto-output-group" data-group="source-research-brief-status"><h3>Kildegrunnlag ikke tilgjengelig her</h3><p>Send lenken på nytt for å se de bearbeidede kildepunktene.</p></section>'
+        : "";
+      const researchBriefMarkup = buildSourceResearchBriefMarkup(payload, reviewSource) || restoreNotice;
+      const sourceAdvice = blockedSourceAdvice(payload.analysisRuntime, activeRun);
       const bundleStatus = String(payload?.analysisBundleV2?.status || "");
       const bundleReasons = Array.isArray(payload?.analysisBundleV2?.quality?.reasons)
         ? payload.analysisBundleV2.quality.reasons.filter(Boolean)
@@ -554,7 +585,7 @@
         || bundleReasons.includes("core_analysis_readiness_blocked")
         || bundleReasons.includes("authoritative_semantic_synthesis_not_ready");
       if (bundleStatus && bundleStatus !== "ready" && coreAnalysisBlocked) {
-        const reasons = bundleReasons.length ? bundleReasons.join(", ") : "core_analysis_not_ready";
+        const reasons = sourceAdvice || (bundleReasons.length ? bundleReasons.join(", ") : "core_analysis_not_ready");
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Analysen er bundet til aktiv tekst, men bestod ikke alle kjerneportene.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>AHA-analysen er blokkert</h3>
@@ -579,7 +610,7 @@
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Kun kildeverifiserte analysefelt vises.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>Delvis analyse</h3>
-            <article class="auto-card auto-card-primary"><p>${safeMarkupText(withheldCount ? `${withheldCount} felt er holdt tilbake av kvalitetssperren.` : "Ufullstendige felt er holdt tilbake av kvalitetssperren.")}</p></article>
+            <article class="auto-card auto-card-primary"><p>${safeMarkupText(withheldCount ? `${withheldCount} felt er holdt tilbake av kvalitetssperren.` : "Ufullstendige felt er holdt tilbake av kvalitetssperren.")}</p>${sourceAdvice ? `<p>${safeMarkupText(sourceAdvice)}</p>` : ""}</article>
           </section>
           ${verifiedClaims.length ? `<section class="auto-output-group" data-group="verified-claims"><h3>Kildeverifiserte funn</h3><div class="auto-output-grid">${verifiedClaims.map(([label, value]) => `<article class="auto-card"><h4>${safeMarkupText(label)}</h4><p>${safeMarkupText(value)}</p></article>`).join("")}</div></section>` : `<section class="auto-output-group"><article class="auto-card"><p><strong>Ingen analysepåstander er kvalitetssikret ennå.</strong></p></article></section>`}
           ${researchBriefMarkup}
@@ -592,11 +623,11 @@
         host.innerHTML = `<div class="auto-output-head"><h2>AHA etterarbeid</h2><p>Automatisk analyse av siste melding og svar.</p></div>
           <section class="auto-output-group auto-output-primary" data-group="quality-gate">
             <h3>AHA trenger mer grunnlag</h3>
-            <article class="auto-card auto-card-primary"><p>${safeMarkupText(payload.qualityGate.message)}</p><p><strong>Ingen analysepåstander er lagret eller vist som kvalitetssikret.</strong></p></article>
+            <article class="auto-card auto-card-primary"><p>${safeMarkupText(sourceAdvice || payload.qualityGate.message)}</p><p><strong>Ingen analysepåstander er lagret eller vist som kvalitetssikret.</strong></p></article>
           </section>${researchBriefMarkup}${deps.renderAnalysisDebugPanel(payload)}`;
         deps.setExportButtonsEnabled(false);
         deps.refreshAhaExplorer();
-        return;
+        return false;
       }
       const supplementalResearchBrief = researchBriefMarkup;
       const safeSortItems = safeMarkupSortItems(payload.sortItems);
@@ -669,8 +700,12 @@
           if (statusEl) statusEl.textContent = "Kildetekst mangler. Analyser teksten på nytt for å kunne lagre etterarbeid.";
         }
         saveButton.addEventListener("click", () => {
-          const filteredPayload = filterCrossDomainAutoPayload(payload, host.dataset.sourceText || "");
-          const result = deps.saveAutoOutputAsAfterwork(filteredPayload, host.dataset.sourceText || "", { subjectMatches: payload?.subjectMatches });
+          const latest = deps.getActiveAnalysisRun();
+          if (host.querySelector("#btn-save-afterwork") !== saveButton
+              || String(host.dataset.sourceText || "").trim() !== sourceText
+              || !sourceText || !latest || !deps.artifactMatchesActiveRun(payload, latest)) return;
+          const filteredPayload = filterCrossDomainAutoPayload(payload, sourceText);
+          const result = deps.saveAutoOutputAsAfterwork(filteredPayload, sourceText, { subjectMatches: payload?.subjectMatches });
           if (result?.entry) deps.updateAnalysisRun({ afterwork: result.entry }, activeRun);
           if (result.reason === "missing_source_text") {
             deps.setStatusNote("Kan ikke lagre: kildetekst mangler. Send teksten på nytt.");
@@ -735,9 +770,18 @@
         }
         return;
       }
+      const linkInfo = deps.getUrlDominanceInfo(sourceText);
+      const article = linkInfo.isSourceAction ? options.articleAnalysis : null;
+      const articleAnalysis = article?.access_status === "full" ? article : null;
+      // A caller that bypasses Chat's retrieval gate must not generate an
+      // analysis bundle for a URL that never supplied a readable article.
+      if (linkInfo.isSourceAction && !articleAnalysis) {
+        deps.setExportButtonsEnabled(false);
+        return;
+      }
       let payload;
       try {
-        payload = deps.buildAutoOutputs(userText, ahaReply);
+        payload = deps.buildAutoOutputs(userText, ahaReply, { articleAnalysis });
       } catch (err) {
         global.console.warn("buildAutoOutputs feilet; bruker fallback-payload", {
           error: err?.message || String(err),
@@ -747,8 +791,6 @@
         });
         payload = deps.buildAutoOutputFallbackPayload(userText, ahaReply, options);
       }
-      const linkInfo = deps.getUrlDominanceInfo(sourceText);
-      const articleAnalysis = linkInfo.isSourceAction ? (payload.articleAnalysis || global.AHALinkReader?.getLatestArticleAnalysis?.()) : null;
       const effectiveSourceText = articleAnalysis ? deps.buildArticleSourceTextFromAnalysis(articleAnalysis) : sourceText;
       const domain = deps.detectAutoAnalysisDomain(effectiveSourceText, payload);
       const primarySubjectMatches = deps.normalizeSubjectMatches(Array.isArray(options.subjectMatches) ? options.subjectMatches : []);
@@ -807,6 +849,7 @@
         deps.bindAnalysisArtifact(payload.ahaSer, activeRun, "ahaSer", { producer: "current_analysis_run" });
       }
       payload = finalizeAnalysisQuality(payload, effectiveSourceText);
+      payload.articleEvidenceDerived = Boolean(articleAnalysis);
       payload.insightCandidatesV2 = Array.isArray(options.insightCandidatesV2)
         ? cloneSemanticGate(options.insightCandidatesV2) || []
         : [];
@@ -855,9 +898,9 @@
           payload,
           sourceText: effectiveSourceText,
           semanticDocument,
-          primarySourceKind: articleAnalysis ? "transient_article_full_text" : (linkInfo.isSourceAction ? "unavailable_full_text" : "pasted_text"),
-          acquisitionStatus: articleAnalysis ? "full_text_used" : (linkInfo.isSourceAction ? "reference" : "full_text_used"),
-          sourceReferences: articleAnalysis?.source ? [articleAnalysis.source] : []
+          primarySourceKind: articleAnalysis ? "transient_article_analysis" : "pasted_text",
+          acquisitionStatus: articleAnalysis ? "derived_source_used" : "full_text_used",
+          sourceReferences: articleAnalysis?.url ? [{ url: articleAnalysis.url, status: "derived_source_used" }] : []
         });
         if (payload.analysisBundleV2.validation?.valid !== true) {
           payload.qualityGate = Object.assign({}, payload.qualityGate, {
@@ -876,7 +919,7 @@
         subjectMatches: payload.subjectMatches || payload.subjectLinks,
         analysisBundleV2: payload.analysisBundleV2 || null
       }, activeRun);
-      if (options.persist !== false) {
+      if (options.persist !== false && (typeof options.mayPersist !== "function" || options.mayPersist() === true)) {
         deps.saveAutoOutputs({
           activeRun: activeRun || null,
           payload,
@@ -893,8 +936,12 @@
         host.dataset.sourceTextHash = deps.sourceHash(sourceText);
         host.dataset.sourceTextPreview = sourceText.replace(/\s+/g, " ").slice(0, 180);
       }
-      deps.renderAutoOutputPayload(payload);
-      deps.setExportButtonsEnabled(true);
+      const renderedRunId = runIdentity(activeRun);
+      if (articleAnalysis && renderedRunId && effectiveSourceText.trim()) {
+        transientArticleEvidence.set(payload, {submittedText:sourceText, runId:renderedRunId, text:effectiveSourceText});
+      }
+      const visible = deps.renderAutoOutputPayload(payload);
+      deps.setExportButtonsEnabled(visible !== false);
     }
 
     function focusAutoCard(action) {
@@ -1008,8 +1055,8 @@
         host.dataset.sourceTextHash = deps.sourceHash(sourceText);
         host.dataset.sourceTextPreview = sourceText.replace(/\s+/g, " ").slice(0, 180);
       }
-      deps.renderAutoOutputPayload(payload);
-      deps.setExportButtonsEnabled(true);
+      const visible = deps.renderAutoOutputPayload(payload);
+      deps.setExportButtonsEnabled(visible !== false);
     }
 
     return { renderAutoOutputs, focusAutoCard, restoreAutoOutputFromStorage };

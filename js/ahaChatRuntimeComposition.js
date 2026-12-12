@@ -53,7 +53,7 @@
       "handleUserMessageInsightCandidatesInBackground", "buildAIState", "askAhaAgent"
     ),
     memory: names(
-      "isAhaSavingEnabled", "isAhaMemoryUseEnabled", "buildAhaMemoryOffContext",
+      "isAhaSavingEnabled", "createAhaSavingGuard", "isAhaMemoryUseEnabled", "createAhaMemoryUseGuard", "buildAhaMemoryOffContext",
       "loadAhaMemoryControls", "saveAhaMemoryControls", "setAhaMemoryControl",
       "resetAhaMemoryControls", "loadAhaMemoryExclusions", "saveAhaMemoryExclusions",
       "getAhaMemoryInsightStableKey", "getAhaMemoryInsightKey", "isAhaMemoryInsightExcluded",
@@ -209,6 +209,7 @@
         getUrlDominanceInfo: b.getUrlDominanceInfo,
         isTransientAnalysisDocument: b.isTransientAnalysisDocument,
         isAhaSavingEnabled: b.isAhaSavingEnabled,
+        createAhaSavingGuard: b.createAhaSavingGuard,
         getThemeId: b.getThemeId,
         getFieldId: b.getFieldId,
         handleUserMessage: b.handleUserMessage,
@@ -223,6 +224,7 @@
         buildLearningContractReply: b.buildAhaLearningContractReply,
         updateMemoryStatus: b.updateAhaMemoryStatus,
         isMemoryUseEnabled: b.isAhaMemoryUseEnabled,
+        createMemoryUseGuard: b.createAhaMemoryUseGuard,
         buildMemoryContext: b.buildAhaMemoryContext,
         buildMemoryOffContext: b.buildAhaMemoryOffContext,
         filterMemoryContextForActiveSource: b.filterMemoryContextForActiveSource,

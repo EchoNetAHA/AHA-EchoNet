@@ -66,3 +66,76 @@ memoryControls.setAhaMemoryControl("saveNewInsights", true);
 assert.equal(notifications.length, 2, "empty binding must remove callbacks without hidden UI writes");
 
 console.log("aha-chat-personal-ui passed");
+
+const {test: evaluationTest} = require('node:test');
+const root=".", question="Syntetisk privat prøve: møtet med prøvekode Blåkaprifol.";
+const answer="Et nyttig svar i prøven. Neste steg er å sjekke Blåkaprifol uten å lagre.";
+const EVAL="aha_personal_answer_evaluations_v1";
+const evalNoop=()=>{};
+async function runAnswerEvaluationSavingCase(start, changes) {
+ const local=new Map(),writes=[],visible=[];
+ const ctx={console,document:{getElementById:()=>null},localStorage:{getItem:key=>local.get(key)??null,setItem(k,v){writes.push(k);local.set(k,v);}}};
+ ctx.window=ctx;vm.createContext(ctx);
+ for(const file of ["ahaChatPersistence","ahaChatMemoryControls","ahaChatPersonalUi","ahaPersonalAnswerEvaluation","ahaChatRunContext"]){
+   vm.runInContext(fs.readFileSync(root+"/js/"+file+".js","utf8"),ctx,{filename:file});
+ }
+ const controls=ctx.AHAChatMemoryControls.create();
+ controls.setAhaMemoryControl("saveNewInsights",start);
+ const review=ctx.AHAChatPersonalUi.create({getActiveAnalysisRun:()=>({}),bindAnalysisArtifact:v=>v});
+ let unlock; const wait=new Promise(resolve=>{unlock=resolve;});
+ const runtime=ctx.AHAChatRunContext.createSubmissionRuntime({
+  input:{getUrlDominanceInfo:()=>({isSourceAction:false}),isTransientAnalysisDocument:()=>false,isAhaSavingEnabled:controls.isAhaSavingEnabled,createAhaSavingGuard:controls.createAhaSavingGuard},
+  memory:{updateMemoryStatus:evalNoop},ui:{setProcessing:evalNoop,renderChatMemoryStatus:evalNoop,appendChat(role,text){visible.push([role,text]);return null;}},
+  analysis:{askAgent:async()=>{await wait;return {reply:answer};},isActiveAnalysisRun:()=>true,cleanArticleText:t=>t,
+    enrichSubjectMatchesForClimateConflict:(_a,b)=>b,enrichSubjectMatchesForPublicAdministration:(_a,b)=>b,detectAutoAnalysisDomain:()=>"",
+    forceLiteraryFagkoblingerInReply:t=>t,forceInstitutionalMediaHistoryFagkoblingerInReply:t=>t,normalizeVisibleReply:t=>t,
+    evaluateAnswerForChat:review.evaluateAhaAnswerForChat,maybeHandleMetaAiAgentReply:evalNoop,renderAutoOutputs:evalNoop,ensureAfterworkForLatestAnalysis:evalNoop}
+ });
+ const submission=runtime.prepareSubmission(question);
+ const run=runtime.executeAnalysis({...submission,analysisRun:{},analysisInputText:question,memoryContext:{},memoryUseEnabled:false});
+ for(const value of changes) controls.setAhaMemoryControl("saveNewInsights",value);
+ unlock();
+ const result=await run, evaluations=JSON.parse(local.get(EVAL)||"[]");
+ return {start,changes,type:result.type,saving:result.savingEnabled,answerShown:visible.some(([r,t])=>r==="aha"&&t===answer),evalWrites:writes.filter(k=>k===EVAL).length,copiesInput:evaluations.some(e=>e.trainingSuggestion?.draftExample?.input===question),copiesOutput:evaluations.some(e=>e.trainingSuggestion?.draftExample?.output===answer)};
+}
+
+evaluationTest("the Chat saving guard covers the real evaluation store even when a reply is delayed",async()=>{
+  for(const [start, changes, allowed] of [
+    [false, [], false], [true, [false], false], [true, [false,true], false],
+    [false, [true], false], [true, [], true],
+  ]){
+    const r=await runAnswerEvaluationSavingCase(start,changes);
+    assert.equal(r.type,"agent_reply",JSON.stringify(r));
+    assert.equal(r.answerShown,true,JSON.stringify(r));
+    assert.equal(r.saving,allowed,JSON.stringify(r));
+    assert.equal(r.evalWrites,Number(allowed),JSON.stringify(r));
+    assert.equal(r.copiesInput,allowed,JSON.stringify(r));
+    assert.equal(r.copiesOutput,allowed,JSON.stringify(r));
+  }
+});
+
+evaluationTest("an evaluation card cannot save a training example after its permission is revoked",()=>{
+  const memory=new Map(), examples=[];
+  let allowed=true, listener, markup="";
+  const button={addEventListener(_type,callback){listener=callback;}};
+  const card={set innerHTML(value){markup=value;},querySelector(){return markup.includes("data-save-training-example")?button:null;}};
+  const sandbox={console,document:{getElementById:()=>null,createElement:()=>card},
+    AHATrainingExamples:{addExample(event){examples.push(event);}},
+    AHAPersonalAnswerEvaluation:{evaluateAnswer(){return {score:88,trainingSuggestion:{shouldCreateExample:true,draftExample:{input:"synthetic",output:"test"}}};},saveEvaluation(v){memory.set("eval",v);return v;}}};
+  sandbox.window=sandbox;
+  vm.runInNewContext(source,sandbox);
+  const ui=sandbox.AHAChatPersonalUi.create({getActiveAnalysisRun:()=>null,bindAnalysisArtifact:artifact=>artifact});
+  const row={appendChild(){}};
+  ui.evaluateAhaAnswerForChat("synthetic","test",null,row,{mayPersist:()=>allowed});
+  assert.equal(typeof listener,"function");
+  assert.equal(memory.has("eval"),true);
+  listener();
+  assert.equal(examples.length,1);
+  allowed=false;
+  listener();
+  assert.equal(examples.length,1);
+  memory.clear();
+  ui.evaluateAhaAnswerForChat("synthetic","test",null,row,{mayPersist:()=>allowed});
+  assert.equal(memory.has("eval"),false);
+  assert.equal(markup.includes("data-save-training-example"),false);
+});
