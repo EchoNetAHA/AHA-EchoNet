@@ -459,3 +459,30 @@ test("period-first and directional descriptions use the same revised counts",asy
     uncertainty:"",evidence:pair.map(quote=>({quote,role:"supports"}))}]);
   assert.ok(result.validation_errors.includes("candidate:0:not_causal_contains_causal_language"));
 });
+
+test("a count reference needs an adjacent unambiguous anchor inside the quote",async()=>{
+  const a = "Havna registrerte 120 anløp i april.";
+  const lead = "Havna registrerte 100 anløp i mars.";
+  const next = "I mai var tallet 150.";
+  const b = lead+" "+next;
+  const explicit = "Havna registrerte 150 anløp i mai.";
+  const trend = "Havna registrerte flere anløp i mai enn i april.";
+  const summary = a+" "+next;
+  for (const [source,valid,quote=source] of [
+    [b,true],[explicit,true],[b.replace("tallet","antallet"),true],
+    [b.replace("150","90"),false],[explicit.replace("150","90"),false],
+    [b.replace("150","omtrent 150"),false],[b.replace("mai","juni"),false],
+    [b.replace("100 anløp","100 anløp og 40 avganger"),false],
+    [b.replace("Havna","Kaia"),false],[b.replace("anløp","avganger"),false],
+    [lead+" Rapporten ble publisert. "+next,false],[b,false,next],
+    [b+" Rettelse: "+explicit.replace("150","90"),false],
+    [b.replace("150","90")+" Rettelse: "+explicit,true]
+  ]) for (const insight of [trend,summary]) for (const reverse of [false,true]) {
+    const pair = reverse ? [source,a] : [a,source];
+    const evidence = (reverse ? [quote,a] : [a,quote]).map(quote=>({quote,role:"supports"}));
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({source,quote,insight,errors:result.validation_errors}));
+    if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),evidence.map(e=>e.quote));
+  }
+});

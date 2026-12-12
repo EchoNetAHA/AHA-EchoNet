@@ -549,14 +549,31 @@ function periodLast(text) {
     "$2 registrerte $3 i $1$4");
 }
 
+// Only an adjacent explicit record in this same text can establish the
+// subject of "tallet". Never carry context between quotes or sources.
+const countReference = /^i ([\p{L}]+(?: \d{4})?|\d{4}) var (?:tallet|antallet) (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9})$/u;
+
 function countReadings(text) {
   const readings = [];
+  let previous = null;
   for (const line of scopedSentences(text)) {
     const revision = premiseRevisionLabel.test(line);
-    const match = reportedCount.exec(periodLast(comparablePremise(line.replace(premiseRevisionLabel,""))));
-    if (!match) continue;
-    const [,actor,qualifier,value,measure,period] = match;
-    readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision});
+    const normalized = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const match = reportedCount.exec(periodLast(normalized));
+    if (match) {
+      const [,actor,qualifier,value,measure,period] = match;
+      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision};
+      readings.push(record);
+      previous = /\b(?:og|eller)\b/u.test(actor+" "+measure) ? null : {actor,measure,record};
+      continue;
+    }
+    const reference = countReference.exec(normalized);
+    if (previous && reference) {
+      const [,period,qualifier,value] = reference;
+      const {actor,measure,record} = previous;
+      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,anchor:record});
+    }
+    previous = null;
   }
   return readings;
 }
@@ -611,6 +628,7 @@ function unsupportedCountComparison(candidate,quotes,pair) {
 function unsupportedReportedCount(candidate, quotes, pair) {
   const claims = visibleAssertionFields.flatMap(field=>countReadings(String(candidate[field] ?? "")));
   if (!claims.length) return false;
+  const support = new Map(claims.map(claim=>[claim,new Set()]));
   for (const source of ["note","article"]) {
     const cited = quotes[source].flatMap(countReadings);
     const readings = countReadings(pair[source]);
@@ -622,7 +640,13 @@ function unsupportedReportedCount(candidate, quotes, pair) {
         (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
       if (!relevant.every(supports) ||
           !cited.some(item=>item.key === claim.key && supports(item))) return true;
+      support.get(claim).add(source);
     }
+  }
+  for (const claim of claims) {
+    if (!claim.anchor) continue;
+    const first = support.get(claim.anchor), second = support.get(claim);
+    if (!first.size || !second.size || new Set([...first,...second]).size !== 2) return true;
   }
   return false;
 }
