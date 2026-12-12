@@ -809,3 +809,55 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+
+## V79 – historisk måltidsspråk
+2026-12-12: 1137/1169 betydningsbelegg, 32 kandidater. Holdt non (sp-00400): Nynorskordboka dokumenterer halde non under non, og Bokmålsordboka gir måltidsbetydningen: https://ordbokene.no/bm,nn/non. NAOBs nonsmat (https://naob.no/ordbok/nonsmat) underbygger måltidssammenhengen. Originalformen beholdes; den eksakte fortidsformen er ikke direkte belagt. Ingen ny etymologi eller gruppe.
+
+### Etterkontroll uten statusendring
+- Tautonisk: eksakt form i https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/; NAOB https://naob.no/ordbok/teutonisk dokumenterer mulig nærform, ikke identitet. Kandidat.
+- Misantropologi: NAOB https://naob.no/ordbok/misantropi dokumenterer misantropi, ikke misantropologi. Easytrans gjengir en Wiki-forklaring uten faglig dokumentasjon (https://www.easytrans.org/se/?q=misantropi). Kandidat.
+- Være flaskefôr: NAOB https://naob.no/ordbok/f%C3%B4r_2 og Sjøfartsmuseet https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/ dokumenterer hylster/skrin, ikke helfrasen. Kandidat.
+- Dølamoral, rommelsk strategi, skal du synde skal det svi, sprekkåpent, stolpetufs, flettstaur, prenosjonelle, kaldvølne, emigrantus emeritus og taterbytte: målrettede søk ga ikke tilstrekkelig betydningsbelegg. Kandidater.
+
+### Restregister V79 – 32 kandidater
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)
+
+
+## V80 – redaksjonell restrevisjon
+2026-12-13: alle 32 restkandidater har en eksplisitt, maskinlesbar redaksjonell beslutning i `restreview.nb.json`. Dette er triage, ikke nye betydningsbelegg. mulig_nærform: 5; kontekst_mangler: 19; form_uten_betydning: 6; avgrenset_betydning: 2. Ingen endring i inntaksregister, ID-er, originalformer, betydningsgrupper eller publisert grensesnitt. Ved neste godkjenning oppdateres restregisteret samtidig med inntaket. Eksakte formtreff og nærformer er ikke tilstrekkelige alene. Full CI kreves.
+
+
+## V81 – profan auraopplevelse
+2026-12-13: 1138/1169 oppføringer med betydningsbelegg, 31 kandidater. Dorthe Jørgensen forklarer profan aura og bruker den tyske formen profane Auraerfahrung (PDF-s. 6–7, dansk original 2002): https://pure.au.dk/ws/files/10760372/Erfahrung_von_G_ttlichkeit_in_einer_modernen_Welt.pdf#page=7. En masteroppgave ved Aalborg Universitet siterer hennes danske profan auraerfaring (s. 41): https://projekter.aau.dk/projekter/files/76966599/2_Speciale.pdf#page=41. PDF-sidene er visuelt kontrollert. Norsk notatform beholdes og merkes uavklart_form. Begrepsbelegg, ikke direkte attestasjon av norsk helform. Rettelse: Svensk Tidskrifts belegg for rommelsk er fra 1953, ikke 1954. Restregisteret er oppdatert til 31 kandidater. Ingen nye etymologier, grupper eller brukseksempler.
