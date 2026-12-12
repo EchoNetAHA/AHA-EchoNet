@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "Paradispartiet/History-Go",
+    "commit": "d07e808687ae653bc698fba6576ba24b3a98daa1",
+    "previous_commit": "6901bbfe5d78a9f48fd0c8f20025b9f49dbe5a5b"
+  },
+  "files": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v7/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "c0fa96ff634bd0f77488ba7829451e56a1f9dfb6",
+      "bytes": 3416122
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-12-v7/docs/sprakleksikon/dikotomier-sosiologi-pulje-89.json",
+      "sha": "70c9c5a7fb08ddf5509a03c2481f8b007564e6bb",
+      "bytes": 24136
+    }
+  ]
+}
