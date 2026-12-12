@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V81-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V82-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -143,10 +143,11 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering.",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne.",
       "evidence_urls": [
         "https://naob.no/ordbok/kaldvoren",
-        "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K"
+        "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
+        "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment"
       ],
       "decision": "behold_kandidat"
     },
@@ -270,20 +271,6 @@
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
       ],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-00743",
-      "headword": "prenosjonelle",
-      "original_forms": [
-        "prenosjonelle"
-      ],
-      "batches": [
-        "lesenotater_3"
-      ],
-      "review_status": "mulig_nærform",
-      "reason": "Mulig skrive- eller transkripsjonsfeil. Finn originalen før forslag om fagterm.",
-      "evidence_urls": [],
       "decision": "behold_kandidat"
     },
     {

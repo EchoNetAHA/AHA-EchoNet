@@ -31320,18 +31320,46 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Som gjelder forhåndsforestillinger eller forestillinger dannet før systematisk undersøkelse. Den franske adjektivformen prénotionnel, prénotionnelle er dokumentert i Littrés Dictionnaire de la langue française. Mélanie Plouviez bruker adjektivet i en fagartikkel fra 2008 om Durkheims skille mellom alminnelige forhåndsforestillinger og vitenskapelig sosiologisk kunnskap. Dette er en mulig faglig tolkning av den norske notatformen prenosjonelle, som ikke er direkte belagt i disse kildene. Notatets tilsiktede betydning er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Émile Littré – Dictionnaire de la langue française, prénotionnel, elle (PDF-s. 44, tekstuttrekk)",
+          "url": "https://www.e-rara.ch/download/pdf/12984084.pdf#page=44",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Mélanie Plouviez – Reproductions et transformations sociales, Klesis, januar 2008, s. 23 (PDF-tekst)",
+          "url": "https://revue-klesis.org/pdf/Klesis-Plouviez-Rev.pdf#page=18",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Collins English Dictionary – prenotion (substantiv)",
+          "url": "https://www.collinsdictionary.com/dictionary/english/prenotion",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "filosofi_og_psykologi",
+          "fremmedspråklige",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
