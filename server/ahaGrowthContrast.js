@@ -68,3 +68,29 @@ export function pairedGrowthCandidate(pair) {
     evidence:quotes.map(quote=>({quote,role:"supports"}))
   };
 }
+
+// A model can still propose a strict winner when the automatic comparison
+// abstains. Cross-multiply integer counts so rounded rates never decide ties.
+export function unsupportedAnnualWinner(clauses, pair) {
+  const [a,b] = [pair.note, pair.article].map(text=>readAnnualRecord(text.trim()));
+  if (!a || !b || a.metric !== b.metric) return false;
+  for (const [record, other] of [[a,b],[b,a]]) {
+    const name = record.name.toLowerCase();
+    const gain = BigInt(record.end) - BigInt(record.start);
+    const rival = BigInt(other.end) - BigInt(other.start);
+    for (const clause of clauses) {
+      const text = clause.toLowerCase();
+      const start = text.lastIndexOf(name + " hadde størst ");
+      if (other.name.toLowerCase().endsWith(" " + name) && text.slice(0,start + name.length).endsWith(other.name.toLowerCase())) continue;
+      if (start < 0 || (start && /\p{L}/u.test(text[start-1]))) continue;
+      const comparison = text.slice(start + name.length);
+      const absolute = comparison.startsWith(" hadde størst økning i antall " + record.metric);
+      const relative = comparison.startsWith(" hadde størst prosentvis vekst");
+      if (!absolute && !relative) continue;
+      if (record.from !== other.from || record.to !== other.to || record.from >= record.to ||
+          name === other.name.toLowerCase() || gain <= 0n) return true;
+      if (absolute ? gain <= rival : gain * BigInt(other.start) <= rival * BigInt(record.start)) return true;
+    }
+  }
+  return false;
+}

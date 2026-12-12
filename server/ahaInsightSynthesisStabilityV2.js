@@ -1,3 +1,4 @@
+import { unsupportedAnnualWinner } from "./ahaGrowthContrast.js";
 // ahaInsightSynthesisStabilityV2.js
 // Shadow-only stability policy for Interpretation / Insight Synthesis V2.
 // Keeps synthesis fail-closed while reducing stochastic semantic drift.
@@ -839,6 +840,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
         }
       }
     }
+    if (unsupportedAnnualWinner(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_annual_winner_not_supported");
     if (schedulePremiseMissing(visibleAssertionClauses(candidate),sourcePair)) composedErrors.add("paired_schedule_premise_missing");
     for (const code of pairedConditionErrors(candidate, quotesBySource, sourcePair)) composedErrors.add(code);
     for (const code of daypart.errors) composedErrors.add(code);

@@ -324,3 +324,24 @@ test("the following year must align with the explicit interval", async()=>{
     assert.deepEqual((await evaluate(a,other)).synthesis.candidates,[]);
   }
 });
+
+test("model rankings require a strict annual lead on the claimed measure",async()=>{
+  const a = "Fjell registrerte 200 besøk i 2022 og 250 i 2023.";
+  for (const [end,claim,valid] of [
+    [100,"Dal hadde størst prosentvis vekst.",false],
+    [100,"Fjell hadde størst økning i antall besøk.",true],
+    [130,"Fjell hadde størst økning i antall besøk.",false],
+    [130,"Dal hadde størst prosentvis vekst.",true],
+    [70,"Fjell hadde størst økning i antall besøk, men Dal hadde størst prosentvis vekst.",false]
+  ]) {
+    const b = "Dal registrerte 80 besøk i 2022 og "+end+" i 2023.";
+    for (const [note,article] of [[a,b],[b,a]]) {
+      const candidate = {type:"pattern",confidence:"medium",causal_status:"not_causal",insight:"Fjell og Dal registrerte besøk i 2022 og 2023. "+claim,
+        abstraction:"Sammenlign tallene for Fjell og Dal.",why_it_matters:"Vurder endringen fra hvert utgangspunkt.",
+        uncertainty:"",evidence:[note,article].map(quote=>({quote,role:"supports"}))};
+      const result = await evaluate(note,article,[candidate]);
+      assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify(result.validation_errors));
+      if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_annual_winner_not_supported"));
+    }
+  }
+});
