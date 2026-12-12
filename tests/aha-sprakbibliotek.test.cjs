@@ -28,7 +28,8 @@ assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrol
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1170);
+assert.equal(entries.length,1169);
+assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
 assert.equal(api.search(entries,{query:"halsstarrig"})[0].id,"sp-00361");

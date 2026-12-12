@@ -291,7 +291,6 @@ Sju kandidater dokumentert 2026-12-10: apeloff, brillejesus, bøtteballetten, gu
 - stivsinnet blindhet: Sitater på sekundære sitatsider, original tale ikke kontrollert.
 - rote i spinatsuppen: Ingen presis kilde.
 - der ligger huneren begravet: Ingen sikker treff på originalformen.
-- jævla god seksti: Ingen relevant treff på hele formen.
 - holdt non: Ingen entydig form eller betydning.
 - dtille spørsmål rett på klingen: Ingen presis treff på originalform.
 - taterbytte: Ingen sikker kilde; sensitiv markering beholdt.
@@ -332,7 +331,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
 - sp-00372: hedensk lykke (talemater_1)
 - sp-00400: holdt non (ordliste_2)
-- sp-00467: jævla god seksti (talemater_1)
 - sp-00496: kladdkokt ris (talemater_1)
 - sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
 - sp-00697: overdimensjonale samtaler (talemater_1)
@@ -440,7 +438,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00372: hedensk lykke (talemater_1)
 - sp-00400: holdt non (ordliste_2)
 - sp-00458: jerry (lesenotater_3)
-- sp-00467: jævla god seksti (talemater_1)
 - sp-00472: kaldvølne (ordliste_2)
 - sp-00496: kladdkokt ris (talemater_1)
 - sp-01153: kromoforbi (notat_6)
@@ -478,7 +475,7 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - Autovogn: Kryssordboka har ordet under bil og kjøretøy; norsk forumordliste fra 2009 har formen uten definisjon. Dansk jernbanehistorisk treff gjelder transport av biler på tog. Ikke grunnlag for entydig historisk norsk betydning.
 - Hedensk lykke: søkeresultat fra essay om lykke som hedensk kategori, ikke attestasjon av hele notatformen.
 - Rommelsk strategi: svensk rommelsk belagt i Svensk Tidskrift 1953; norsk uttrykk ikke fastslått.
-- Forvisserlig, flettstaur, sprekkåpent, stolpetufs, tautonisk, kaldvølne, emigrantus emeritus, prenosjonelle, et perlekjede av latter, overdimensjonale samtaler, profan auraopplevelse, skal du synde skal det svi, rote i spinatsuppen, hasidisk mundur, sukkertøybryster, jævla god seksti, holdt non og der ligger huneren begravet: ingen tilstrekkelig presis ny kilde i målrettede søk. Ingen statusendring.
+- Forvisserlig, flettstaur, sprekkåpent, stolpetufs, tautonisk, kaldvølne, emigrantus emeritus, prenosjonelle, et perlekjede av latter, overdimensjonale samtaler, profan auraopplevelse, skal du synde skal det svi, rote i spinatsuppen, hasidisk mundur, sukkertøybryster, holdt non og der ligger huneren begravet: ingen tilstrekkelig presis ny kilde i målrettede søk. Ingen statusendring.
 
 ### Restregister V72 – 42 kandidater
 - sp-00043: autovogn (talemater_1)
@@ -497,7 +494,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00372: hedensk lykke (talemater_1)
 - sp-00400: holdt non (ordliste_2)
 - sp-00458: jerry (lesenotater_3)
-- sp-00467: jævla god seksti (talemater_1)
 - sp-00472: kaldvølne (ordliste_2)
 - sp-00496: kladdkokt ris (talemater_1)
 - sp-00567: lassiss (ordliste_2)
@@ -525,7 +521,7 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-01084: være flaskefôr (talemater_1)
 
 ## V73 – gamle kalosj og kontekstavgrenset kildebelegg
-2026-12-12: 1129/1170 registrerte kildekontrollerte betydninger, 41 kandidater. Gamle kalosj (sp-00303) har to tekstbelegg i søkeindekser: en gjengitt Briskeby-skildring av Jan Erik Vold i Kulturelle fotspor (https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12) og en registrert åpningsreplikk i Billy (https://www.comics.org/issue/1097741/?display=grid). De direkte sidene er ikke tilgjengelige; beleggene gjelder tiltaleformen, ikke en etablert ordbokdefinisjon. NAOBs grunnord kalosje (https://naob.no/ordbok/kalosje) dokumenterer den konkrete gjenstanden. Ingen ny etymologi, ingen nye ID-er, alle originalformer bevart. 645 etymologier, 214 grupper og 968 eksempler uendret. Full CI kreves.
+2026-12-12: 1129/1170 registrerte kildekontrollerte betydninger, 41 kandidater før brukerens sletting. Gamle kalosj (sp-00303) har to tekstbelegg i søkeindekser: en gjengitt Briskeby-skildring av Jan Erik Vold i Kulturelle fotspor (https://www.yumpu.com/no/document/view/17905240/kulturelle-fotspor-2011-biografier-oscar-lms/12) og en registrert åpningsreplikk i Billy (https://www.comics.org/issue/1097741/?display=grid). De direkte sidene er ikke tilgjengelige; beleggene gjelder tiltaleformen, ikke en etablert ordbokdefinisjon. NAOBs grunnord kalosje (https://naob.no/ordbok/kalosje) dokumenterer den konkrete gjenstanden. Ingen ny etymologi, ingen nye ID-er, alle originalformer bevart. 645 etymologier, 214 grupper og 968 eksempler uendret. Full CI kreves.
 
 ### Ny etterkontroll – fortsatt kandidat
 - Nei nå gir jeg meg over til kattemusikken: forum 23.–24.01.2009 dokumenterer hele uttrykket og en brukers erindring om bestemorens språk, samt parallellformen nå gir jeg meg levende over (https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/). Bokmålsordboka dokumenterer gi seg over (https://ordbokene.no/bm/inngi%7Cgi%7Cgje%7Cgjeva%7Cgjeve), men betydningen og opphavet til hele vendingen er ikke sikkert etablert.
@@ -534,9 +530,9 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - Egge seg ut: forumliste 2007 (https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/) har formen, men deltaker sier at betydningen i denne sammenhengen er ukjent.
 - Malisè: Bokmålsordboka og NAOB dokumenterer malise, ikke den eksakte aksentformen; beholdes som kandidat.
 - Rommelsk strategi: Svensk Tidskrift 1953 dokumenterer svensk rommelsk om Rommel (https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/), men ikke den norske notatvendingen.
-- Tanngard av perlemor, ruse sine krigsmaskiner, sprekkåpent og jævla god seksti: ingen presise nye belegg i målrettede søk.
+- Tanngard av perlemor, ruse sine krigsmaskiner, sprekkåpent: ingen presise nye belegg i målrettede søk.
 
-### Restregister V73 – 41 kandidater
+### Restregister V73 – 40 kandidater etter sletting
 - sp-00043: autovogn (talemater_1)
 - sp-00126: der ligger huneren begravet (talemater_1)
 - sp-00147: dtille spørsmål rett på klingen (talemater_1)
@@ -552,7 +548,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00372: hedensk lykke (talemater_1)
 - sp-00400: holdt non (ordliste_2)
 - sp-00458: jerry (lesenotater_3)
-- sp-00467: jævla god seksti (talemater_1)
 - sp-00472: kaldvølne (ordliste_2)
 - sp-00496: kladdkokt ris (talemater_1)
 - sp-00567: lassiss (ordliste_2)
@@ -578,3 +573,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+### Brukerbestilt sletting
+Én uavklart kandidat er fjernet fra det aktive registeret og alle restlister. Historiske totalsummer ovenfor gjelder før slettingen; de øvrige ID-ene og originalformene er uendret. Nytt målregister: 1169, hvorav 1129 kildekontrollerte og 40 kandidater. ID sp-00467 skal ikke gjenbrukes. Full CI kreves.

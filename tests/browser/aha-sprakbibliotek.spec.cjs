@@ -1,7 +1,7 @@
 const {test,expect}=require("@playwright/test");
 test("Språkbibliotek: navigasjon, alfabet, originalformer og kildekort",async({page})=>{
  await page.goto("/search.html");await page.locator('a[href="sprakbibliotek.html"]').click();
- await expect(page.locator("#sp-status")).toContainText("1170");
+ await expect(page.locator("#sp-status")).toContainText("1169");
  await expect(page.locator("#sp-results button")).toHaveCount(14);
  await page.locator("#sp-next").click();await expect(page.locator("#sp-page")).toContainText("Side 2");
  await page.locator("#sp-alphabet").getByRole("button",{name:"Ø",exact:true}).click();
@@ -23,7 +23,7 @@ test("Språkbibliotek: registerfeil vises og søk forblir av",async({page})=>{
 test("Språkbibliotek: fagområde, ordklasse og etymologi",async({page})=>{await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1129 kildekontrollerte");await page.locator("#sp-domain").selectOption("språk_og_litteratur");await page.locator("#sp-wordclass").selectOption("adverb");await page.locator("#sp-query").fill("malapropos");await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail")).toContainText("Etymologi");await expect(page.locator("#sp-detail")).toContainText("kildekontrollert");});
 
 test("Språkbibliotek: samlingene fra OneNote-inndelingen",async({page})=>{
- await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1170");
+ await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1169");
  await page.locator("#sp-collection").selectOption("farger");await page.locator("#sp-query").fill("korngul");
  await page.locator("#sp-results button").first().click();await expect(page.locator("#sp-detail h2")).toHaveText("korngul");
  await expect(page.locator("#sp-detail")).toContainText("Fargenyanser og fargematerialer");
