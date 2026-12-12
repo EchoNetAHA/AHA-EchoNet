@@ -671,3 +671,49 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 - sp-00964: tautonisk (lesenotater_3)
 - sp-01060: vedklemme (lesenotater_3)
 - sp-01084: være flaskefôr (talemater_1)
+
+## V76 – fri ordkombinasjon med dokumentert betydningsgrunnlag
+2026-12-12: 1134/1169 oppføringer med kildekontrollert betydningsgrunnlag, 35 kandidater. Hasidisk mundur: Bokmålsordboka (https://ordbokene.no/bm/39476) dokumenterer mundur som klesdrakt, og SNL (https://snl.no/ortodoks_j%C3%B8dedom) beskriver klestradisjoner. Dette er en redaksjonell forklaring av en fri ordkombinasjon, ikke direkte attestasjon av notatformen eller en identifikasjon av en bestemt drakt. Uavklart_form beholdes som kvalitetsforbehold. Ingen ny etymologi, gruppe eller eksempel. Alle 1169 gjenværende ID-er og originalformer beholdt.
+
+### Kildeetterkontroll uten statusendring
+- Autovogn: Kryssordboka fører formen under både bil og kjøretøy (https://kryssord.no/kryssordbok/bil og https://kryssord.no/kryssordbok/kj%C3%B8ret%C3%B8y). SNLs bilartikkel (https://snl.no/bil) dokumenterer automobil, ikke autovogn. Ingen historisk definisjon fastslått.
+- Linseprins: NRK Radioresepsjonen 9. desember 2010, bildetekst med tilnavn (https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/). Bekrefter bruk, ikke en generell orddefinisjon.
+- Nei nå gir jeg meg over til kattemusikken: forumtråd 23. januar 2009 (https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/) oppgir hele uttrykket sammen med nå gir jeg meg levende over; en annen deltaker kjenner ikke uttrykket. Ingen entydig betydning fastslått.
+- Emigrantus emeritus, et perlekjede av latter, overdimensjonale samtaler, skal du synde skal det svi, dtille spørsmål rett på klingen, dølamoral, flettstaur, stolpetufs, forvisserlig, tautonisk, kladdkokt ris, profan auraopplevelse og taterbytte: søk ga ikke tilstrekkelig direkte betydningsbelegg. Ingen statusendring.
+
+### Restregister V76 – 35 kandidater
+- sp-00043: autovogn (talemater_1)
+- sp-00147: dtille spørsmål rett på klingen (talemater_1)
+- sp-00159: dølamoral (lesenotater_3)
+- sp-00169: egge seg ut (ordliste_2)
+- sp-00181: emigrantus emeritus (lesenotater_3)
+- sp-00191: et perlekjede av latter (talemater_1)
+- sp-01125: flettstaur (notat_4)
+- sp-00266: forvisserlig (talemater_1)
+- sp-00364: han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er (talemater_1)
+- sp-00372: hedensk lykke (talemater_1)
+- sp-00400: holdt non (ordliste_2)
+- sp-00458: jerry (lesenotater_3)
+- sp-00472: kaldvølne (ordliste_2)
+- sp-00496: kladdkokt ris (talemater_1)
+- sp-00567: lassiss (ordliste_2)
+- sp-00581: linseprins (ordliste_2)
+- sp-00624: misantropologi (lesenotater_3)
+- sp-00646: mæland (talemater_1)
+- sp-00653: nei nå gir jeg meg over til kattemusikken (talemater_1)
+- sp-00697: overdimensjonale samtaler (talemater_1)
+- sp-00725: pistus (ordliste_2)
+- sp-00743: prenosjonelle (lesenotater_3)
+- sp-01162: profan auraopplevelse (notat_6)
+- sp-00784: rommelsk strategi (ordliste_2)
+- sp-00787: rote i spinatsuppen (talemater_1)
+- sp-00794: ruse sine krigsmaskiner (talemater_1)
+- sp-00830: skal du synde skal det svi (talemater_1)
+- sp-00904: sprekkåpent (lesenotater_3)
+- sp-00913: stolpetufs (ordliste_2)
+- sp-01121: sukkertøybryster (notat_4)
+- sp-00957: tanngard av perlemor (talemater_1)
+- sp-00962: taterbytte (lesenotater_3)
+- sp-00964: tautonisk (lesenotater_3)
+- sp-01060: vedklemme (lesenotater_3)
+- sp-01084: være flaskefôr (talemater_1)

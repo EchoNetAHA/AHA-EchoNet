@@ -15499,16 +15499,38 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
-      "review_flags": [],
-      "meaning": null,
-      "sources": [],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "uavklart_form"
+      ],
+      "meaning": "Klesdrakt knyttet til hasidisk jødisk tradisjon. Dette er en redaksjonell forklaring av en fri ordkombinasjon: Bokmålsordboka dokumenterer mundur i betydningen klesdrakt eller habitt, og Store norske leksikon beskriver historiske klestradisjoner blant hasider. Den samlede notatformen er ikke direkte belagt. Uttrykket betegner ikke en militær uniform eller én bestemt drakt som alle hasider bruker; den konkrete referenten i originalnotatet er ukjent.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – mundur, betydning klesdrakt",
+          "url": "https://ordbokene.no/bm/39476",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Store norske leksikon – ortodoks jødedom, avsnitt om klesdrakt",
+          "url": "https://snl.no/ortodoks_j%C3%B8dedom",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-12"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "klaer",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }

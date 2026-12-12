@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1133);
+assert.equal(api.stats(entries).checked,1134);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1133);
+assert.equal(api.stats(entries).checked,1134);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1544,3 +1544,10 @@ assert.ok(byWord("der ligger huneren begravet").review_flags.includes("uavklart_
 assert.equal(byWord("der ligger huneren begravet").sources[0].url,"https://ordbokene.no/bm/109290");
 assert.match(byWord("der ligger huneren begravet").meaning,/normalformen/);
 assert.notEqual(byWord("der ligger huneren begravet").id,byWord("der ligger hunden begravet").id);
+
+// V76 – fri ordkombinasjon med dokumentert betydningsgrunnlag
+assert.equal(byWord("hasidisk mundur").status,"kildekontrollert");
+assert.ok(byWord("hasidisk mundur").review_flags.includes("uavklart_form"));
+assert.equal(byWord("hasidisk mundur").sources[0].url,"https://ordbokene.no/bm/39476");
+assert.equal(byWord("hasidisk mundur").sources[1].url,"https://snl.no/ortodoks_j%C3%B8dedom");
+assert.match(byWord("hasidisk mundur").meaning,/ikke direkte belagt/);
