@@ -1,8 +1,41 @@
 function normalize(value){return String(value??"").normalize("NFC").toLocaleLowerCase("nb").trim().replace(/\s+/g," ");}
 
-export function searchAtlas(data,{view="articles",query="",subject="",itemId="",limit=30,page=0}={}){const words=normalize(query).split(/\s+/).filter(Boolean);const source=view==="candidates"?data.candidates:view==="multi"?data.multi:view==="patterns"?(data.patterns??[]):view==="research"?(data.research?.categories??[]).flatMap(c=>c.proposals.map(p=>({...p,category_id:c.id,category_label:c.label,subjects:[c.id]}))):data.articles;const matches=source.filter(item=>{if(itemId&&item.id!==itemId)return false;const subjects=item.subjects??item.source_refs?.map(ref=>ref.path.includes("/by_conflicts")?"by":ref.path.includes("/naeringsliv_conflicts")?"naeringsliv":"")??[];if(subject&&!subjects.includes(subject))return false;const str=normalize([...(item.poles??[]),...((item.wordings??[]).flatMap(w=>w.forms)),...(item.forms??[]),item.title,item.category_label,item.meaning,item.example,item.nuance,item.analysis_question,item.relation_type,item.kind].filter(Boolean).join(" "));return words.every(w=>str.includes(w));});const size=Math.max(1,Math.min(60,Math.floor(limit)||30));const pages=Math.max(1,Math.ceil(matches.length/size));const current=Math.min(pages-1,Math.max(0,Math.floor(page)||0));return {total:matches.length,pages,page:current,items:matches.slice(current*size,(current+1)*size)};}
+export function atlasSemanticIndex(data){
+ const articles=new Map(data.articles.map(a=>[a.id,a])),canonical=new Map(),groups=new Map();
+ for(const group of data.semantic_overlay?.groups??[]){
+  if(!articles.has(group.canonical_id)||!group.member_ids.includes(group.canonical_id)||group.member_ids.some(id=>!articles.has(id)||canonical.has(id)))throw Error("Ugyldig semantisk gruppe");
+  groups.set(group.canonical_id,group.member_ids.map(id=>articles.get(id)));
+  for(const id of group.member_ids)canonical.set(id,group.canonical_id);
+ }
+ return {canonical,groups};
+}
 
-export function relatedAtlasItems(data,item){const all=[...data.articles,...(data.patterns??[])];const direct=new Set(item.related_article_ids??[]);return all.filter(other=>other.id!==item.id&&(direct.has(other.id)||(other.related_article_ids??[]).includes(item.id)));}
+export function searchAtlas(data,{view="articles",query="",subject="",itemId="",limit=30,page=0}={}){
+ const words=normalize(query).split(/\s+/).filter(Boolean);
+ const source=view==="candidates"?data.candidates:view==="multi"?data.multi:view==="patterns"?(data.patterns??[]):view==="research"?(data.research?.categories??[]).flatMap(c=>c.proposals.map(p=>({...p,category_id:c.id,category_label:c.label,subjects:[c.id]}))):data.articles;
+ const {canonical,groups}=view==="articles"?atlasSemanticIndex(data):{canonical:new Map(),groups:new Map()};
+ const matchesItem=item=>{
+  const subjects=item.subjects??item.source_refs?.map(ref=>ref.path.includes("/by_conflicts")?"by":ref.path.includes("/naeringsliv_conflicts")?"naeringsliv":"")??[];
+  if(subject&&!subjects.includes(subject))return false;
+  const str=normalize([...(item.poles??[]),...((item.wordings??[]).flatMap(w=>w.forms)),...(item.forms??[]),item.title,item.category_label,item.meaning,item.example,item.second_example,item.nuance,item.analysis_question,item.relation_type,item.kind].filter(Boolean).join(" "));
+  return words.every(w=>str.includes(w));
+ };
+ const matches=source.filter(item=>{
+  if(itemId)return item.id===itemId&&matchesItem(item);
+  if(canonical.has(item.id)&&canonical.get(item.id)!==item.id)return false;
+  return (groups.get(item.id)??[item]).some(matchesItem);
+ });
+ const size=Math.max(1,Math.min(60,Math.floor(limit)||30)),pages=Math.max(1,Math.ceil(matches.length/size)),current=Math.min(pages-1,Math.max(0,Math.floor(page)||0));
+ return {total:matches.length,pages,page:current,items:matches.slice(current*size,(current+1)*size)};
+}
+
+export function relatedAtlasItems(data,item){
+ const all=[...data.articles,...(data.patterns??[])],direct=new Set(item.related_article_ids??[]);
+ const {canonical,groups}=atlasSemanticIndex(data);
+ for(const member of groups.get(canonical.get(item.id))??[])if(member.id!==item.id)direct.add(member.id);
+ for(const link of data.semantic_overlay?.related??[]){if(link.from===item.id)direct.add(link.to);if(link.to===item.id)direct.add(link.from);}
+ return all.filter(other=>other.id!==item.id&&(direct.has(other.id)||(other.related_article_ids??[]).includes(item.id)));
+}
 
 export function quizResult(questions,answers){return {answered:questions.filter((q,i)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<q.options.length).length,correct:questions.filter((q,i)=>answers[i]===q.correct_index).length,total:questions.length};}
 
@@ -10,7 +43,7 @@ async function init(){
  if(!document.getElementById("atlas"))return;
  const $=id=>document.getElementById(id);
  const status=$("status"),controls=$("controls"),list=$("results"),query=$("query"),view=$("view"),subject=$("subject"),previous=$("prev"),next=$("next"),pageLabel=$("pageLabel"),quiz=$("quiz"),clearSelection=$("clearSelection");
- let data;try{const response=await fetch(new URL("../knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",import.meta.url));if(!response.ok)throw Error("HTTP "+response.status);data=await response.json();if(data.schema!=="sprakleksikon_dikotomiatlas_v1"||!Array.isArray(data.articles)||!Array.isArray(data.candidates)||!Array.isArray(data.multi))throw Error("Ugyldig datasett");}catch(error){status.textContent="Dikotomiatlaset kunne ikke lastes. Last siden på nytt for å prøve igjen.";return;}
+ let data;try{const response=await fetch(new URL("../knowledge/dikotomiatlas/updates/2026-12-13-v18/data/leksikon/sprak/dikotomiatlas/preview.json",import.meta.url));if(!response.ok)throw Error("HTTP "+response.status);data=await response.json();if(data.schema!=="sprakleksikon_dikotomiatlas_v1"||!Array.isArray(data.articles)||!Array.isArray(data.candidates)||!Array.isArray(data.multi))throw Error("Ugyldig datasett");atlasSemanticIndex(data);}catch(error){status.textContent="Dikotomiatlaset kunne ikke lastes. Last siden på nytt for å prøve igjen.";return;}
  const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
  const field=(parent,label,value)=>{if(!value)return;const p=el("p");p.append(el("strong",label+": "),document.createTextNode(value));parent.append(p)};
  const types={kontraer:"Kontrær motsetning",alternativ:"Alternativ",kombinasjon:"Kombinasjon",dobbel_nektelse:"Dobbel nektelse",inkluderende_alternativ:"Inkluderende alternativ",utvidelse:"Utvidelse",korrigerende_kontrast:"Korrigerende kontrast",avveining:"Avveining",lojalitetspress:"Lojalitetspress",betinget_todeling:"Betinget todeling",antatt_avveining:"Antatt avveining",lukking_av_alternativer:"Lukking av alternativer",gradert_sammenheng:"Gradert sammenheng",gradert_antonymi:"Gradert antonymi",komplementaritet:"Komplementaritet",kontradiktorisk:"Kontradiktorisk motsetning",konvers:"Konvers relasjon",reversiv:"Reversiv relasjon",kontekstavhengig:"Kontekstavhengig motsetning",mulig_falsk_dikotomi:"Mulig falsk dikotomi",absoluttering:"Absoluttering",ambivalens:"Ambivalens",gruppeinndeling:"Gruppeinndeling",asymmetrisk_motsetning:"Asymmetrisk motsetning",filosofisk_problem:"Filosofisk problem",dialektisk_spenning:"Dialektisk spenning",analytisk_skille:"Analytisk skille",praktisk_konflikt:"Praktisk konflikt",institusjonell_spenning:"Institusjonell spenning",normativ_spenning:"Normativ spenning",relasjonell_spenning:"Relasjonell spenning",erkjennelsesskille:"Erkjennelsesskille",temporal_spenning:"Tidsmessig spenning",okonomisk_spenning:"Økonomisk spenning",funksjonell_spenning:"Funksjonell spenning",planleggingsspenning:"Planleggingsspenning",fordelingskonflikt:"Fordelingskonflikt",arealkonflikt:"Arealkonflikt",interessekonflikt:"Interessekonflikt",estetisk_spenning:"Estetisk spenning",temporal_interessekonflikt:"Tidsmessig interessekonflikt",arbeidsmiljokonflikt:"Arbeidsmiljøkonflikt"};
@@ -30,7 +63,7 @@ async function init(){
    const card=el("article",undefined,"entry");card.append(el("h2",item.title??(item.poles??item.forms??[]).join(" – ")));
    if(view.value==="articles"||view.value==="patterns"){
     card.append(el("p",item.kind==="meta"?"Meta-dikotomi · Redaksjonelt utkast":(types[item.relation_type]??item.relation_type??"Motsetningsforhold")+" · Redaksjonelt utkast","muted"));
-    field(card,"Betydning",item.meaning);field(card,"Konstruert språkeksempel",item.example);field(card,"Nyanser",item.nuance);field(card,"Analysespørsmål",item.analysis_question);
+    field(card,"Betydning",item.meaning);field(card,"Konstruert språkeksempel",item.example);field(card,"Ytterligere undervisningseksempel",item.second_example);field(card,"Nyanser",item.nuance);field(card,"Analysespørsmål",item.analysis_question);
     const detail=el("details");detail.append(el("summary","Proveniens"));
     if(item.source_refs?.length){for(const ref of item.source_refs)detail.append(el("p",ref.tier_label+" · "+ref.path+" · "+ref.field));}
     else if(item.kind==="meta")detail.append(el("p","Gjenfunnet meta-etikett fra tidligere samtalesammendrag. Original fulltekst er ikke verifisert."));
@@ -41,6 +74,8 @@ async function init(){
     field(card,"Fagområder",item.subjects?.map(s=>data.subject_labels[s]??s).join(", "));
     if(item.candidate_links?.length)field(detail,"Beslektet kandidat-ID",item.candidate_links.join(", "));
     field(detail,"Redaksjonell kilde",item.editorial_source);card.append(detail);
+    const index=atlasSemanticIndex(data),canonicalId=index.canonical.get(item.id);
+    if(canonicalId)field(card,"Semantisk samordning",canonicalId===item.id?"Hovedoppføring med bevarte historiske kontekster nedenfor.":"Historisk oppføring; hovedoppføringen er tilgjengelig nedenfor.");
     const related=relatedAtlasItems(data,item);
     if(related.length){
      const nav=el("div",undefined,"related-articles");nav.append(el("h3","Beslektede oppføringer"));
