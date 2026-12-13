@@ -601,3 +601,31 @@ test("two attributed judgments need independent evidence even without counts",as
     }
   }
 });
+
+test("indirect agreement requires two comparable current positions",async()=>{
+  const a = "Styret vurderer risikoen som lav.";
+  const b = "Ledelsen vurderer risikoen som høy.";
+  const low = b.replace("høy","lav");
+  const past = text=>text.replace("vurderer","vurderte");
+  for (const [first,second,expected,ending="er @ om risikoen.",source=second] of [
+    [a,b,"uenige"],[a,low,"enige"],[a,b,null,"er @ om kostnaden."],
+    [a,b.replace("risikoen","kostnaden"),null],[a,b.replace("høy","kanskje høy"),null],
+    [a,b.replace("høy","akseptabel"),null],[a,past(b),null],
+    [past(a),past(b),"uenige","var @."],[past(a),past(b),null],
+    [a,low,"enige","er @.",b+" Rettelse: "+low],
+    [a,b,null,"er @.",b+" Rettelse: "+low],
+    ["Styret vurderer planen som realistisk.","Ledelsen mener at planen er urealistisk.","uenige","er @."],
+    ["Styret vurderer kapasiteten som tilstrekkelig.","Ledelsen mener at kapasiteten er nok.","enige","er @."]
+  ]) for (const word of ["enige","uenige"]) for (const reverse of [false,true]) {
+    const pair = ["Referatet er klart. "+first,"Status etter møtet. "+source];
+    if (reverse) pair.reverse();
+    const evidence = pair.map(quote=>({quote,role:"supports"}));
+    for (const prefix of [first+" "+second,first.slice(0,-1)+", mens "+second]) {
+      const insight = prefix+" De "+ending.replace("@",word);
+      const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+        insight,abstraction:"Sammenlign vurderingene.",why_it_matters:"Avklar grunnlaget før møtet.",uncertainty:"",evidence}]);
+      assert.equal(result.synthesis.candidates.length,word===expected ? 1 : 0,JSON.stringify({insight,errors:result.validation_errors}));
+      if (word===expected) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    }
+  }
+});

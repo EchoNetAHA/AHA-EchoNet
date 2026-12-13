@@ -658,12 +658,33 @@ function assessments(text) {
     const time = past ? "var" : "er";
     const key = [speaker,time,subject,opinion?.[4] ?? time];
     const equivalent = match && (!opinion || opinion[4] === time);
+    const normalized = equivalent && (["nok","tilstrekkelig"].includes(match[2]) ? "nok" : "ikke nok");
     const meaning = equivalent
-      ? [match[1],["nok","tilstrekkelig"].includes(match[2]) ? "nok" : "ikke nok"].join("|")
+      ? [match[1],normalized].join("|")
       : [verb,judgment].join("|");
-    result.push({key:key.join("|"),judgment:meaning,revision:premiseRevisionLabel.test(line)});
+    const stance = equivalent && !match[1] ? normalized : judgment;
+    result.push({key:key.join("|"),judgment:meaning,revision:premiseRevisionLabel.test(line),
+      speaker,time,subject,stance,subjectTime:opinion?.[4] ?? time});
   }
   return result;
+}
+
+// Different words alone do not establish disagreement. Only compare
+// explicit positions on the same scale, in adjacent attributed clauses.
+const stancePairs = [["lav","høy"],["lavt","høyt"],["realistisk","urealistisk"],["nok","ikke nok"]];
+const agreementClaim = /^de (er|var) (enige|uenige)(?: om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?$/u;
+function unsupportedAgreement(text) {
+  const clauses = scopedSentences(text).flatMap(assessmentClauses).filter(line=>line.trim());
+  return clauses.some((line,index)=>{
+    const claim = agreementClaim.exec(comparablePremise(line));
+    if (!claim) return false;
+    const [a,b] = clauses.slice(Math.max(0,index-2),index).map(part=>assessments(part)[0]);
+    if (!a || !b || a.speaker === b.speaker || a.subject !== b.subject ||
+        (claim[3] && claim[3] !== a.subject) ||
+        [a,b].some(item=>item.time !== claim[1] || item.subjectTime !== claim[1])) return true;
+    const comparable = stancePairs.some(pair=>pair.includes(a.stance) && pair.includes(b.stance));
+    return !comparable || (a.stance === b.stance) !== (claim[2] === "enige");
+  });
 }
 
 function unsupportedMixedSummary(text,counts,support,opinions,quotes,pair) {
@@ -1037,6 +1058,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const summary = String(candidate.insight ?? "");
     const counts = countReadings(summary);
     const opinions = assessments(summary);
+    if (opinions.length && unsupportedAgreement(summary)) composedErrors.add("paired_agreement_not_supported");
     if (unsupportedReportedCount(candidate,quotesBySource,sourcePair,counts,opinions)) composedErrors.add("paired_count_not_confirmed");
     if (opinions.length && !counts.length &&
         unsupportedMixedSummary(summary,counts,new Map(),opinions,quotesBySource,sourcePair)) {
