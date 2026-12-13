@@ -28,6 +28,24 @@ const equivalenceForms=[
 const distinctionForm=new RegExp("^"+label+" og "+label+" betegner forskjellige begreper i denne vurderingen\\.$","u");
 const observationForm=new RegExp("^"+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u");
 const states={"oppfylt":true,"ikke oppfylt":false,"uavklart":null};
+// These labels describe the source's own epistemic stance, not an independent
+// verification of its methods, trustworthiness or truth.
+const epistemicForms=[
+  ["reported_measurement","Målingen dokumenterer at "],
+  ["professional_assessment","Fagvurderingen antar at "],
+  ["hypothesis","Hypotesen er at "],
+  ["unsupported_assertion","Den udokumenterte påstanden er at "]
+].map(([status,prefix])=>[status,new RegExp("^"+prefix+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u")]);
+function readEpistemicObservation(quote,evidence){
+  for(const [epistemic,pattern] of epistemicForms){
+    const m=pattern.exec(quote);
+    if(!m)continue;
+    const asserted=states[m[2]];
+    return {node:m[1],available:epistemic==="reported_measurement"?asserted:null,
+      asserted,epistemic,evidence};
+  }
+  return null;
+}
 // A later claim replaces an earlier one only through an explicit, scoped
 // revision reference. No chronological or source-quality preference is guessed.
 const observationId="(O-[0-9]{2,6})";
@@ -95,6 +113,8 @@ export function parseScopedPremises(text,source) {
       if(v){result.revisionHistory.push({id:v[1],node:v[2],available:states[v[3]],kind:"original",evidence});continue;}
       if(r){result.revisionHistory.push({id:r[1],replaces:r[2],node:r[3],available:states[r[4]],kind:"correction",evidence});continue;}
       if(w){result.revisionHistory.push({id:w[1],replaces:w[2],node:w[3],available:null,kind:"withdrawal",evidence});continue;}
+      const typed=readEpistemicObservation(span.quote,evidence);
+      if(typed){result.observations.push(typed);continue;}
       const m=observationForm.exec(span.quote);
       if(!m) return null;
       result.observations.push({node:m[1],available:states[m[2]],evidence});
@@ -160,6 +180,20 @@ export function reasonFromScopedText(pair) {
   const result=reasonFromPremises(rules,observations);
   if(!result) return null;
   const revisionHistory=docs.flatMap(x=>x.revisionHistory);
+  const qualified=observations.filter(o=>o.epistemic);
+  const assumptions=qualified.filter(o=>o.epistemic!=="reported_measurement");
+  // Re-evaluate a clearly separate hypothetical scenario. Do not use it to
+  // strengthen the main conclusion or to assign a numerical confidence score.
+  let epistemicReview=null;
+  if(qualified.length){
+    const scenario=reasonFromPremises(rules,observations.map(o=>({...o,
+      available:o.epistemic&&o.epistemic!=="reported_measurement"?o.asserted:o.available})));
+    if(!scenario)return null;
+    epistemicReview={reported:result.available,conditional:scenario.available,
+      changesConclusion:result.available!==scenario.available,
+      assumptions:assumptions.map(o=>({node:o.node,asserted:o.asserted,epistemic:o.epistemic,evidence:o.evidence})),
+      reportedTrace:result.trace,conditionalTrace:scenario.trace};
+  }
   let revision=null;
   if(revisionHistory.some(x=>x.replaces)){
     const initial=resolveScopedConcepts(originalRules,docs.flatMap(x=>x.initialObservations),equivalences,distinctions);
@@ -169,7 +203,7 @@ export function reasonFromScopedText(pair) {
       previousTrace:previous.trace,currentTrace:result.trace,
       superseded:revisionHistory.filter(x=>revisionHistory.some(y=>y.replaces===x.id)).map(x=>x.id)};
   }
-  return {...result,scope:docs[0].scope,rules,observations,concepts,equivalences,distinctions,revisionHistory,revision,scopeEvidence:docs.map(x=>x.scopeEvidence)};
+  return {...result,scope:docs[0].scope,rules,observations,concepts,equivalences,distinctions,revisionHistory,revision,epistemicReview,scopeEvidence:docs.map(x=>x.scopeEvidence)};
 }
 export function scopedPremiseCandidate(pair) {
   const r=reasonFromScopedText(pair);
@@ -179,11 +213,17 @@ export function scopedPremiseCandidate(pair) {
     r.available===false?"Ifølge modellen er «"+r.root+"» ikke oppfylt.":"Om «"+r.root+"» er oppfylt, er uavklart.";
   const stateText=v=>v===true?"oppfylt":v===false?"ikke oppfylt":"uavklart";
   const revisionText=r.revision?" Revisjonen endrer "+(r.revision.changed?"modellens konklusjon fra "+stateText(r.revision.previous)+" til "+stateText(r.revision.current):"ikke modellens konklusjon")+".":"";
-  const insight=[...quotes].sort().join(" ")+" "+conclusion+revisionText;
+  const review=r.epistemicReview;
+  const epistemicText=review?.assumptions.length
+    ? (review.changesConclusion
+      ? " Hvis de uttrykte antakelsene legges til grunn, blir modellens konklusjon "+stateText(review.conditional)+". Dette er en betinget slutning."
+      : " De uttrykte antakelsene endrer ikke modellens konklusjon.")
+    : "";
+  const insight=[...quotes].sort().join(" ")+" "+conclusion+revisionText+epistemicText;
   if(insight.length>600) return null;
   return {type:r.available===false?"tension":"pattern",confidence:"medium",causal_status:"not_causal",insight,
-    abstraction:r.revision?"En uttrykkelig rettelse eller tilbaketrekking erstatter sitt identifiserte premiss. Den tidligere slutningen og premisshistorikken beholdes.":r.equivalences.length?"Konklusjonen kombinerer eksplisitte vilkår, observasjoner og kildebelagte begrepskoblinger innenfor samme vurdering.":"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
+    abstraction:review?.assumptions.length?"Hypoteser, faglige antakelser og udokumenterte påstander behandles som uavklarte i hovedvurderingen. De kan undersøkes separat som betingede premisser.":r.revision?"En uttrykkelig rettelse eller tilbaketrekking erstatter sitt identifiserte premiss. Den tidligere slutningen og premisshistorikken beholdes.":r.equivalences.length?"Konklusjonen kombinerer eksplisitte vilkår, observasjoner og kildebelagte begrepskoblinger innenfor samme vurdering.":"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
     why_it_matters:r.unknown.length?"Kontroller uavklarte premisser dersom de kan endre konklusjonen.":"Kontroller at modellen gjelder i praksis og at resultatet er observert.",
-    uncertainty:r.revision?"Revisjonen følger kildens uttrykkelige rettelse, ikke en uavhengig rangering av kildenes pålitelighet. Modellens gyldighet og faktisk utfall er ikke verifisert.":"Modellens gyldighet og faktisk utfall er ikke verifisert. Et oppfylt nødvendig vilkår alene dokumenterer ikke resultatet.",
+    uncertainty:review?"Kildens egen angivelse av måling, fagvurdering eller hypotese er ikke uavhengig kvalitetskontroll. Antakelsene og modellens gyldighet er ikke verifisert.":r.revision?"Revisjonen følger kildens uttrykkelige rettelse, ikke en uavhengig rangering av kildenes pålitelighet. Modellens gyldighet og faktisk utfall er ikke verifisert.":"Modellens gyldighet og faktisk utfall er ikke verifisert. Et oppfylt nødvendig vilkår alene dokumenterer ikke resultatet.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))};
 }
