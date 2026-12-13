@@ -229,10 +229,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering.",
+      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering. V114: Forumtrådens presentasjon av Radioresepsjonen identifiserer uttrykkelig Linseprinsen som kallenavn for Tore Sagen, også i listen over programledernes kallenavn. Dette styrker tolkningen av NRK-treffet som navnebruk, men er sekundær dokumentasjon, ikke en allmenn orddefinisjon eller belegg for at ordlisten viser til samme person.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
-        "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
+        "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/",
+        "https://www.diskusjon.no/topic/606420-radioresepsjonen-diskut%C3%A9r-tidenes-lettbeinte-underholdningsprogram-her/?comment=24609011&do=findComment"
       ],
       "decision": "behold_kandidat"
     },
@@ -498,11 +499,13 @@
         "talemater_1"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr.",
+      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr. V114: Tidvis' historiske vareregister har varepostene 2735–2738 for flaskefor, tomme flaskefor og flaskefor med flasker eller tomme flasker. En artikkel om antikke karafler i Klikk bruker dessuten den aksentuerte formen flaskefôr om transportable skrin. Dette er supplerende substantivbelegg, ikke helfrasebelegg for være flaskefôr. Ingen sikker idiomatisk betydning.",
       "evidence_urls": [
         "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140",
         "https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/",
-        "https://naob.no/ordbok/f%C3%B4r_2"
+        "https://naob.no/ordbok/f%C3%B4r_2",
+        "https://databaser.tidvis.no/customs/GoodDescriptions.jsp",
+        "https://www.klikk.no/produkthjemmesider/hjemmet/vakre-antikke-karafler-3098656"
       ],
       "decision": "behold_kandidat"
     }
