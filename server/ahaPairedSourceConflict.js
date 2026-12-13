@@ -443,9 +443,89 @@ function dependencyChainCandidate(quotes) {
     evidence:quotes.map(quote=>({quote,role:"supports"}))};
 }
 
+// Explicit necessary AND sufficient model rules permit branching without
+// inferring that a necessary condition alone is sufficient. Unknown leaves
+// remain unknown; a cycle or conflicting observations invalidates the model.
+const networkRule = /^(?<node>[A-ZÆØÅ][a-zæøå-]+) er tilgjengelig i modellen hvis og bare hvis (?:(?<both>begge)|(?<either>minst én)) av (?<first>[a-zæøå-]+) og (?<second>[a-zæøå-]+) er tilgjengelig(?:e)?$/u;
+export function evaluateDependencyNetwork(rules, observations) {
+  if(!Array.isArray(rules)||!Array.isArray(observations)||rules.length<1||rules.length>5) return null;
+  const byNode=new Map(), facts=new Map(), referenced=new Set();
+  for(const r of rules) {
+    if(!r || !chainNodes.has(r.node)||!["all","any"].includes(r.mode)||!Array.isArray(r.inputs)||
+        r.inputs.length!==2||new Set(r.inputs).size!==2||r.inputs.some(n=>!chainNodes.has(n)||n===r.node)||byNode.has(r.node)) return null;
+    byNode.set(r.node,r);
+    r.inputs.forEach(n=>referenced.add(n));
+  }
+  const roots=[...byNode.keys()].filter(n=>!referenced.has(n));
+  if(roots.length!==1) return null;
+  for(const f of observations) {
+    if(!f || !referenced.has(f.node)||byNode.has(f.node)||typeof f.available!=="boolean"||facts.has(f.node)) return null;
+    facts.set(f.node,f.available);
+  }
+  const visiting=new Set(),memo=new Map(),visitedRules=new Set();
+  let invalid=false;
+  function evaluate(node) {
+    if(memo.has(node)) return memo.get(node);
+    if(visiting.has(node)){invalid=true;return null;}
+    const rule=byNode.get(node);
+    if(!rule) return facts.has(node)?facts.get(node):null;
+    visiting.add(node);visitedRules.add(node);
+    const values=rule.inputs.map(evaluate);
+    visiting.delete(node);
+    const value=rule.mode==="all"
+      ? values.includes(false)?false:values.every(v=>v===true)?true:null
+      : values.includes(true)?true:values.every(v=>v===false)?false:null;
+    memo.set(node,value);
+    return value;
+  }
+  const root=roots[0],available=evaluate(root);
+  if(invalid||visitedRules.size!==rules.length) return null;
+  return {root,available,unknown:[...referenced].filter(n=>!byNode.has(n)&&!facts.has(n)).sort(),
+    intermediate:[...memo].sort(([a],[b])=>a.localeCompare(b))};
+}
+function networkCandidate(quotes) {
+  for(const [first,second] of [quotes,[...quotes].reverse()]) {
+    if(!first.endsWith(".")||!second.endsWith(".")) continue;
+    const [header,...lines]=first.slice(0,-1).split(/\.\s+/u);
+    const [logHeader,...logLines]=second.slice(0,-1).split(/\.\s+/u);
+    const a=chainHeader.exec(header)?.groups,b=chainHeader.exec(logHeader)?.groups;
+    if(!a||!b||a.source!=="Driftsmodellen"||b.source!=="Driftsloggen"||
+        a.site!==b.site||a.period!==b.period||a.incident!==b.incident||
+        lines.length<1||lines.length>5||logLines.length<1||logLines.length>6) continue;
+    const rules=lines.map(line=>{
+      const r=networkRule.exec(line)?.groups;
+      return r?{node:r.node.toLowerCase(),mode:r.both?"all":"any",inputs:[r.first,r.second].sort()}:null;
+    });
+    const facts=logLines.map(line=>{
+      const f=chainState.exec(line)?.groups;
+      return f?{node:f.node.toLowerCase(),available:f.state==="tilgjengelig"}:null;
+    });
+    const result=evaluateDependencyNetwork(rules,facts);
+    if(!result) continue;
+    const relation=rules.sort((x,y)=>x.node.localeCompare(y.node)).map(r=>r.node+" krever "+(r.mode==="all"?"begge":"minst én")+" av "+r.inputs.join(" og ")).join("; ");
+    const observations=facts.sort((x,y)=>x.node.localeCompare(y.node)).map(f=>f.node+" var "+(f.available?"tilgjengelig":"utilgjengelig")).join("; ");
+    const conclusion=result.available===null
+      ? "Tilgjengeligheten til "+result.root+" er uavklart i modellen."
+      : result.available
+        ? result.root+" er tilgjengelig ifølge modellen, ikke dokumentert gjennomført."
+        : result.root+" er utilgjengelig ifølge modellen.";
+    const insight="Ved "+a.site+" i "+a.period+" oppgir modellen: "+relation+". Loggen oppgir: "+observations+". "+conclusion[0].toUpperCase()+conclusion.slice(1);
+    if(insight.length>600) continue;
+    return {type:result.available===false?"tension":"pattern",confidence:"medium",causal_status:"not_causal",insight,
+      abstraction:"Samtidige vilkår krever alle innganger, mens alternative vilkår krever minst én. Ukjente innganger regnes ikke som oppfylt eller avkreftet.",
+      why_it_matters:result.unknown.length?"Avklar "+result.unknown.join(" og ")+" dersom utfallet fortsatt er uavklart; kontroller også modellens gyldighet."
+        :"Kontroller modellens gyldighet og den faktiske gjennomføringen før et driftsutfall fastslås.",
+      uncertainty:"Dette er en logisk vurdering innenfor de oppgitte modellreglene, ikke et observert driftsutfall eller en dokumentert årsak.",
+      evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  }
+  return null;
+}
+
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const network = networkCandidate(quotes);
+  if (network) return network;
   const chain = dependencyChainCandidate(quotes);
   if (chain) return chain;
   const counterfactual = counterfactualCandidate(quotes);

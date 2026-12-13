@@ -2157,3 +2157,38 @@ test("multi-step necessary conditions require every edge in the same incident",a
   const reversed=header("Driftsmodellen")+"Autentisering forutsetter nettforbindelse. Selvbetjening forutsetter autentisering.";
   assert.equal(pairedSourceConflict({note:reversed,article:more}).insight,result.insight);
 });
+
+
+test("branching models preserve unknowns, distinguish AND/OR and require exact incident evidence",async()=>{
+  const h=(source)=>source+" for hendelse DR-2025-01 ved Dal museum i mai 2025. ";
+  const rule=(node,mode,a,b)=>node+" er tilgjengelig i modellen hvis og bare hvis "+mode+" av "+a+" og "+b+" er tilgjengelige.";
+  const fact=(node,state)=>node+" var "+state+" i det aktuelle driftsøyeblikket.";
+  const model=h("Driftsmodellen")+rule("Selvbetjening","begge","nettforbindelse","terminal")+" "+rule("Nettforbindelse","minst én","servertilgang","autentisering");
+  const log=(...facts)=>h("Driftsloggen")+facts.join(" ");
+  const a=fact("Servertilgang","utilgjengelig"), b=fact("Autentisering","tilgjengelig"), c=fact("Terminal","tilgjengelig");
+  await compareDocuments(model,log(a,b,c),"pattern","Selvbetjening er tilgjengelig ifølge modellen");
+  await compareDocuments(model,log(a,b),"pattern","uavklart i modellen");
+  await compareDocuments(model,log(a,b,c.replace("var tilgjengelig","var utilgjengelig")),"tension","Selvbetjening er utilgjengelig ifølge modellen");
+  await compareDocuments(model,log(a,b.replace("var tilgjengelig","var utilgjengelig"),c),"tension","Selvbetjening er utilgjengelig ifølge modellen");
+  for(const bad of [log(a,b,c).replace("DR-2025-01","DR-2025-02"),log(a,b,c).replace("mai 2025","juni 2025"),
+    log(a,b,c)+" Rettelse: Loggen er ugyldig.",log(a,b,c,c.replace("var tilgjengelig","var utilgjengelig")),
+    log(a,b,c.replace("Terminal","Nettforbindelse")),log(a,b,c.replace("Terminal","Kortleser")),
+    log(a,b,c.replace("var tilgjengelig","kan ha vært tilgjengelig"))]) await compareDocuments(model,bad,null);
+  for(const bad of [model.replace("hvis og bare hvis","bare hvis"),model.replace("servertilgang og autentisering","servertilgang og selvbetjening"),
+    model+" Rettelse: Modellen gjelder ikke.",model.replace("servertilgang og autentisering","servertilgang og servertilgang")]) await compareDocuments(bad,log(a,b,c),null);
+  const {evaluateDependencyNetwork}=await import("../server/ahaPairedSourceConflict.js");
+  const values=[true,false,null];
+  for(const rootMode of ["all","any"]) for(const subMode of ["all","any"]) for(const x of values) for(const y of values) for(const z of values){
+    const rules=[{node:"selvbetjening",mode:rootMode,inputs:["nettforbindelse","terminal"]},
+      {node:"nettforbindelse",mode:subMode,inputs:["servertilgang","autentisering"]}];
+    const facts=[{node:"servertilgang",available:x},{node:"autentisering",available:y},{node:"terminal",available:z}].filter(f=>f.available!==null);
+    const possible=v=>v===null?[false,true]:[v];
+    const truth=[];
+    for(const i of possible(x)) for(const j of possible(y)) for(const k of possible(z)){
+      const middle=subMode==="all"?i&&j:i||j;
+      truth.push(rootMode==="all"?middle&&k:middle||k);
+    }
+    const expected=truth.every(Boolean)?true:truth.every(v=>!v)?false:null;
+    assert.equal(evaluateDependencyNetwork(rules,facts).available,expected);
+  }
+});
