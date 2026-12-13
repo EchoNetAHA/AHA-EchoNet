@@ -78,3 +78,14 @@ test("multiple excerpt lookup rejects duplicates, cross-source IDs and excess en
   assert.throws(()=>parseHosted("aha_reasoning",answer.replace("QUOTE_A: A1","QUOTE_A: "+ids),excerpts),/hosted_(unknown_source_excerpt|excerpt_count_or_duplicate)/);
  }
 });
+
+test("hosted scope audit accepts corrected candidate after five requests, without legacy rerun",async()=>{
+ const bad=["VERDICT: accept","QUESTION_FIT: yes","SCOPE_SUPPORTED: no","CONSISTENT: no","EVIDENCE_SUFFICIENT: yes","USEFUL: yes","REASON: For vid påstand."].join("\n");
+ const good=bad.replace("SCOPE_SUPPORTED: no","SCOPE_SUPPORTED: yes").replace("CONSISTENT: no","CONSISTENT: yes").replace("For vid påstand.","Avgrenset påstand.");
+ const {fetcher,requests}=fake([chat("Baseline"),chat(answer),chat(bad),chat(answer),chat(good)]);
+ const r=await runHostedCase(input,{fetcher,scopeAudit:true});
+ assert.equal(r.status,"completed");assert.equal(r.variant,"scope-audit-v2");
+ assert.equal(r.result.status,"candidate");assert.equal(requests.length,5);
+ assert.ok(requests.every(req=>req.url.endsWith("/chat")));
+ assert.equal(r.result.research_trace.attempts.length,2);
+});
