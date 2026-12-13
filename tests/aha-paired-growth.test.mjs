@@ -1192,3 +1192,50 @@ test("equivalent orders, qualifiers and changed scope cannot manufacture disagre
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+import {wordRelations} from "../server/ahaInsightWordRelations.js";
+
+test("direct editorial contrasts and near synonyms qualify word choice only",async()=>{
+  for (const {words:[a,b],relation,nuance} of wordRelations) {
+    const first = "I essayet brukes «"+a+"» om hovedmotivet.";
+    const second = "I kronikken brukes «"+b+"» om hovedmotivet.";
+    for (const pair of [[first,second],[second,first]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.equal(c.type,"pattern");
+      assert.equal(c.causal_status,"not_causal");
+      assert.ok(c.insight.includes(relation));
+      assert.ok(c.abstraction.includes(nuance));
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("topic variants preserve quotes and cannot erase negation or infer shared meaning transitively",async()=>{
+  const essay = "I essayet bruker forfatteren «utopi» om NAV-reformen.";
+  const report = "I rapporten brukes «dystopi» om navreformen.";
+  const examples = [
+    [essay,report,"NAV-reformen"],
+    [essay,report.replace("navreformen","nav reformen"),"NAV-reformen"],
+    [essay.replace("NAV-reformen","arbeidsrettet oppfølging"),report.replace("navreformen","oppfølging mot arbeid"),"Arbeidsrettet oppfølging"],
+    [essay.replace("NAV-reformen","byråkrati og standardisering"),report.replace("navreformen","standardisering og byråkrati"),"Standardisering og byråkrati"],
+    [essay,report.replace("navreformen","NAV-kontor")],
+    [essay.replace("NAV-reformen","måloppnåelse"),report.replace("navreformen","manglende måloppnåelse")],
+    [essay,report.replace("dystopi","assimilasjon")],
+    [essay.replace("utopi","envis"),report.replace("dystopi","egensindig")],
+    [essay,report.replace("brukes","brukes ikke")],[essay,report.replace("rapporten","essayet")],
+    [essay,report+" Rettelse: Ordet er fjernet."],[essay,report.replace("dystopi","utopi")],
+    [essay.replace("NAV-reformen","ukjent"),report.replace("navreformen","ukjent")]
+  ];
+  for (const [one,two,label] of examples) for (const pair of [[one,two],[two,one]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,label ? 0 : 1,JSON.stringify(pair));
+    if (!label) { assert.deepEqual(result.synthesis.candidates,[]); continue; }
+    const [c] = result.synthesis.candidates;
+    assert.ok(c.insight.includes(label));
+    assert.match(c.insight,/kontrast/u);
+    assert.match(c.uncertainty,/ikke om tekstene/u);
+    assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+  }
+});
