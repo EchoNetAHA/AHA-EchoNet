@@ -112,7 +112,34 @@ function compareDatasetPartitions(a,b) {
     "Gjelder registrerte besøk, ikke nødvendigvis unike personer. Rådata og om resultatet allerede er publisert, er ikke kontrollert."];
 }
 
+const sharedVisits = new RegExp("^Hvert besøk er telt én gang\\. Nøyaktig (0|[1-9][0-9]{0,8}) av besøkene finnes også i datasett ("+datasetId+")\\.$","u");
+
+function readVisitIntersection(quote) {
+  const [statement,basis,...details] = quote.split(/\.\s+/u);
+  const record = datasetReport.exec(statement)?.groups;
+  const ids = readDatasetList(dataBasis.exec(basis+".")?.[1]);
+  const intersection = sharedVisits.exec(details.join(". "));
+  if (record?.metric!=="besøk" || record.qualifier || ids?.length!==1 || !intersection) return null;
+  return {...record,id:ids[0],other:intersection[2],shared:Number(intersection[1])};
+}
+
+function compareVisitIntersections(a,b) {
+  if (a.id===b.id || a.other!==b.id || b.other!==a.id) return null;
+  const limit = Math.min(Number(a.count),Number(b.count));
+  if (a.shared!==b.shared || a.shared>limit) return ["tension",
+    a.shared!==b.shared ? "Kildene oppgir ulike tall for overlapp." : "Overlappen overstiger det minste besøkstallet.",
+    "Antallet felles besøk må være det samme i begge retninger og kan høyst tilsvare det minste besøkstallet.",
+    "Kontroller hvordan kildene har identifisert samme besøk.",
+    "Opplysningene gir ikke et entydig samlet besøkstall."];
+  const union = Number(a.count)+Number(b.count)-a.shared;
+  return ["pattern","Til sammen dekker datasettene "+union+" forskjellige besøk.",
+    "Når besøkstallene legges sammen, telles hvert felles besøk to ganger. Trekk derfor fra overlappen én gang.",
+    "Bruk det samlede tallet for besøk som finnes i minst ett av datasettene.",
+    "Beregningen forutsetter korrekt kobling av besøk. Antallet forskjellige personer er ukjent."];
+}
+
 function readDocument(pattern,quote) {
+  if (pattern===sharedVisits) return readVisitIntersection(quote);
   if (pattern===partitionTotal) return readDatasetPartition(quote);
   if (pattern===datasetReport) return readDatasetReport(quote);
   if (pattern===retelling) {
@@ -291,7 +318,7 @@ export function pairedSourceConflict(pair) {
   if (competing) return competing;
   const prerequisiteResult = prerequisiteCandidate(quotes);
   if (prerequisiteResult) return prerequisiteResult;
-  for (const [pattern,compare] of [[partitionTotal,compareDatasetPartitions],[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
+  for (const [pattern,compare] of [[sharedVisits,compareVisitIntersections],[partitionTotal,compareDatasetPartitions],[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
     const records = quotes.map(q=>readDocument(pattern,q));
     if (records.some(r=>!r)) continue;
     const [a,b] = records;

@@ -2047,3 +2047,28 @@ test("compare competing hypotheses against explicitly cited necessary prediction
     theory.replace("nettfeil og strømbrudd","nettfeil og nettfeil"),theory+" Vilkårene er senere trukket tilbake."])
     await compareDocuments(wrong,l,null);
 });
+
+test("count distinct visits only with reciprocal exact intersections",async()=>{
+  const sample=(source,id,other,n,k)=>report(source,String(n))+
+    " Datagrunnlaget består av datasett DM-2025-"+id+". Hvert besøk er telt én gang. Nøyaktig "+k+
+    " av besøkene finnes også i datasett DM-2025-"+other+".";
+  const left=(n,k)=>sample("Lokalavisen","01","02",n,k);
+  const right=(n,k)=>sample("Fagbladet","02","01",n,k);
+  for(const [x,y,k] of [[120,90,30],[120,90,0],[120,90,90],[90,90,90],[0,0,0]])
+    await compareDocuments(left(x,k),right(y,k),"pattern",(x+y-k)+" forskjellige besøk");
+  // Compare against explicit visit sets, independently of the production arithmetic.
+  const visits=mask=>Array.from({length:6},(_,i)=>i).filter(i=>mask & (1<<i));
+  for(let i=0;i<64;i++) for(let j=0;j<64;j++) {
+    const x=visits(i),y=visits(j),k=x.filter(v=>y.includes(v)).length;
+    const result=pairedSourceConflict({note:left(x.length,k),article:right(y.length,k)});
+    assert.ok(result.insight.endsWith(" "+new Set([...x,...y]).size+" forskjellige besøk."));
+  }
+  const a=left(120,30),b=right(90,30);
+  await compareDocuments(a,right(90,31),"tension","ulike tall for overlapp");
+  await compareDocuments(left(120,91),right(90,91),"tension","overstiger");
+  for(const bad of [b.replace("Nøyaktig","Minst"),b.replace("én gang","flere ganger"),
+    b.replace("DM-2025-01","DM-2025-03"),b.replace("DM-2025-02","DM-2025-01"),
+    b.replace("i 2025","i 2024"),b.replace("Dal","Vest"),b.replace("90 besøk","90 utlån"),
+    b.replace("90 besøk","omtrent 90 besøk"),b+" Rettelse: Overlappen er ukjent.",b.split(" Hvert")[0]])
+    await compareDocuments(a,bad,null);
+});
