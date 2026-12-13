@@ -1556,7 +1556,8 @@ assert.equal(byWord("hasidisk mundur").sources[1].url,"https://snl.no/ortodoks_j
 assert.match(byWord("hasidisk mundur").meaning,/ikke direkte belagt/);
 
 // V77 – synonymbelegg med uttrykkelig avgrensning
-assert.ok(byWord("autovogn").review_flags.includes("uavklart_form"));
+// V111: exact form attested; historical use and note referent remain uncertain.
+assert.ok(!byWord("autovogn").review_flags.includes("uavklart_form"));
 assert.equal(byWord("autovogn").sources[0].url,"https://kryssord.no/kryssordbok/bil");
 assert.match(byWord("autovogn").meaning,/historisk bruk/);
 assert.equal(byWord("forvisserlig").status,"kandidat");
@@ -1871,6 +1872,85 @@ for(const [word,urls,limitation] of [
 for(const [word,urls,limitation] of [
  ['din sprett',['https://naob.no/ordbok/sprett_2'],/bredere enn fysisk litenhet/],
  ['holdt non',['https://naob.no/ordbok/nuns','https://www.ossogelag.no/2026/01/04/hus-og-heim/','https://norsktradisjonsmat.no/maltidene/','https://www.vtb.no/nyhende/mat-og-maltid-i-gamle-dagar/576298'],/ikke den eksakte fortidsformen/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,limitation);
+}
+
+// V108 – distinguish normal form, idiom variant and referent evidence.
+for(const [word,url,limitation] of [
+ ['kromoforbi','https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
+ ['sitter som skudd i ost','https://ordbokene.no/bm/skudd',/Helformen er fortsatt ikke belagt/],
+ ['blå som lapis','https://snl.no/edelstener',/ikke et selvstendig litterært formbelegg/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(row.sources.some(s=>s.url===url));
+ assert.match(row.meaning,limitation);
+}
+
+// V109 – place-name evidence and unverified index hits remain distinct.
+{
+ const non=byWord('holdt non');
+ assert.ok(non.sources.some(s=>s.url==='https://www.norskstadnamnleksikon.no/grunnord.aspx'));
+ assert.match(non.meaning,/Nonshaugen/);
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const ved=review.entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/originalinnlegget er ikke direkte verifisert/);
+ assert.ok(!ved.evidence_urls.some(url=>url.includes('fluefiskesiden.no')));
+ assert.equal(byWord('vedklemme').status,'kandidat');
+}
+
+// V110 – contextual references in the rest register are not approved definitions.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,urls] of [
+ ['sp-00191','et perlekjede av latter',['https://naob.no/ordbok/perle_2','https://naob.no/ordbok/perlekjede']],
+ ['sp-00496','kladdkokt ris',['https://naob.no/ordbok/kladd','https://naob.no/ordbok/kladas']],
+ ['sp-00159','dølamoral',['https://naob.no/ordbok/d%C3%B8l_1','https://naob.no/ordbok/moral']]
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+  assert.equal(row.decision,'behold_kandidat');
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+}
+
+// V111 – exact spelling does not imply historical provenance or normativity.
+{
+ const row=byWord('autovogn');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.match(row.meaning,/ikke historisk bruk, alder, normering/);
+ assert.ok(row.sources.some(s=>s.url==='https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/' && s.checked_on==='2026-12-13'));
+ const ved=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json')).entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/13\. februar 2009/);
+ assert.ok(!ved.evidence_urls.some(u=>u.includes('fluefiskesiden.no')));
+}
+
+// V112 – Nordic noun evidence and secondary historical context do not attest note forms.
+{
+ const pre=byWord('prenosjonelle');
+ assert.ok(pre.review_flags.includes('uavklart_form'));
+ assert.ok(['https://www.saob.se/artikel/?pz=5&unik=P_1633-0267.SiRC','https://kryssord.no/kryssordbok/forestilling','https://kryssord.no/kryssordbok/kunnskap'].every(url=>pre.sources.some(s=>s.url===url)));
+ assert.match(pre.meaning,/samme kilde/);
+ assert.match(pre.meaning,/bekrefter verken den norske adjektivformen/);
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Kjeldearkiv%3AFimbul_nr_22_-_2004'));
+ assert.match(non.meaning,/sekundær gjengivelse av Ryghs navneforklaring/);
+}
+
+// V113 – directly checked dialect evidence is not full-phrase attestation.
+for(const [word,urls,limitation] of [
+ ['holdt non',['https://sykkylven.sogenemnd.no/download/121/andre-publikasjonar/20538/ord-og-uttrykk-i-sykkylven.pdf#page=160','https://ryfylkemuseet.no/meir-om-mat-og-maltid/'],/Trykt side 160 er visuelt kontrollert/],
+ ['ha et geip rund kjeften',['https://ordbokene.no/nno/nn/geip'],/ikke den eksakte notatvendingen/]
 ]){
  const row=byWord(word);
  assert.equal(row.status,'kildekontrollert');

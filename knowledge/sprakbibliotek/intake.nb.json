@@ -1829,17 +1829,15 @@
         "talemater_1"
       ],
       "status": "kildekontrollert",
-      "review_flags": [
-        "uavklart_form"
-      ],
-      "meaning": "Bil eller motorkjøretøy, slik ordet er registrert i en norsk kryssordordliste. Kryssordboka fører autovogn under både bil og kjøretøy; en norsk forumliste fra 3. februar 2009 nevner dessuten ordet blant eldre ord og uttrykk uten definisjon. Betydningen er avgrenset til dette norske synonymbelegget; historisk bruk, alder og eventuell mer spesifikk referent er ikke fastslått. Dansk jernbanebruk er ikke lagt til grunn.",
+      "review_flags": [],
+      "meaning": "Bil eller motorkjøretøy, slik ordet er registrert i en norsk kryssordordliste. Kryssordboka fører autovogn under både bil og kjøretøy; en norsk forumliste fra 3. februar 2009 nevner dessuten ordet blant eldre ord og uttrykk uten definisjon. Betydningen er avgrenset til dette norske synonymbelegget; historisk bruk, alder og eventuell mer spesifikk referent er ikke fastslått. Dansk jernbanebruk er ikke lagt til grunn. V111: Den eksakte norske ordformen er direkte kontrollert på nytt i foruminnlegget datert 3. februar 2009 og Kryssordbokas synonymregister for bil. Dette avklarer at skrivemåten forekommer, men ikke historisk bruk, alder, normering eller den konkrete referenten i originalnotatet. Ingen ny betydning eller etymologi er godkjent.",
       "sources": [
         {
           "title": "Kryssordboka – bil, synonymoppføring autovogn",
           "url": "https://kryssord.no/kryssordbok/bil",
           "supports": "meaning",
           "verification": "verified",
-          "checked_on": "2026-12-12"
+          "checked_on": "2026-12-13"
         },
         {
           "title": "Kryssordboka – kjøretøy, synonymoppføring autovogn",
@@ -1853,7 +1851,7 @@
           "url": "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
           "supports": "meaning",
           "verification": "verified",
-          "checked_on": "2026-12-12"
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -3552,7 +3550,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Bildeskapende sammenligning: blå som lasurstein (lapis lazuli), vanligvis en klar eller dyp asurblå farge. Redaksjonell forklaring basert på dokumentert farge og litterære sammenligninger i NAOB; den nøyaktige notatformen er ikke direkte belagt.",
+      "meaning": "Bildeskapende sammenligning: blå som lasurstein (lapis lazuli), vanligvis en klar eller dyp asurblå farge. Redaksjonell forklaring basert på dokumentert farge og litterære sammenligninger i NAOB; den nøyaktige notatformen er ikke direkte belagt. Store norske leksikons edelstentabell angir blå som den ettertraktede fargen for lapis lazuli og knytter fargen til mineralet lasuritt. Dette er faglig støtte til fargereferansen, ikke et selvstendig litterært formbelegg for blå som lapis.",
       "sources": [
         {
           "title": "Store norske leksikon – lapis lazuli",
@@ -3567,6 +3565,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Store norske leksikon – edelstener, tabell over fargetoner",
+          "url": "https://snl.no/edelstener",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -14973,7 +14978,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Ha et surt, furent eller fortrukket uttrykk omkring munnen. Redaksjonell forklaring av den originale notatvendingen, basert på NAOBs betydning av geip og litterære eksempler på grimaser ved munnen. Formen rund er bevart, ikke normalisert til rundt. Hele notatvendingen er ikke direkte belagt.",
+      "meaning": "Ha et surt, furent eller fortrukket uttrykk omkring munnen. Redaksjonell forklaring av den originale notatvendingen, basert på NAOBs betydning av geip og litterære eksempler på grimaser ved munnen. Formen rund er bevart, ikke normalisert til rundt. Hele notatvendingen er ikke direkte belagt. Nynorskordboka dokumenterer geip som sur mine eller neddregen underleppe, og uttrykket hengje med geipen om å være sur eller nær gråt. Dette styrker grunnordets betydning, men ikke den eksakte notatvendingen med rund kjeften.",
       "sources": [
         {
           "title": "NAOB – geip, betydning 1 med litterære bruksbelegg",
@@ -14981,6 +14986,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Nynorskordboka – geip, betydning 1 og uttrykket hengje med geipen",
+          "url": "https://ordbokene.no/nno/nn/geip",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -16754,7 +16766,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non. NAOBs non dokumenterer den dialektale måltidsbetydningen og uttrykket spise (til) nons med litterære belegg hos Jørgen Moe, Andreas Haukland (1927) og Karl Ove Knausgård (2010). Os Sogelags lokalhistoriske framstilling angir nonstid mellom klokken fire og fem, mens Norsk Tradisjonsmat, basert på Norsk mat (1984), beskriver et måltid gjerne rundt fem. Vest-Telemark Blad beskriver dessuten lokal variasjon i måltidsnavn. Dette styrker dokumentasjonen av måltidstradisjonen, men ikke den eksakte fortidsformen holdt non.",
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non. NAOBs non dokumenterer den dialektale måltidsbetydningen og uttrykket spise (til) nons med litterære belegg hos Jørgen Moe, Andreas Haukland (1927) og Karl Ove Knausgård (2010). Os Sogelags lokalhistoriske framstilling angir nonstid mellom klokken fire og fem, mens Norsk Tradisjonsmat, basert på Norsk mat (1984), beskriver et måltid gjerne rundt fem. Vest-Telemark Blad beskriver dessuten lokal variasjon i måltidsnavn. Dette styrker dokumentasjonen av måltidstradisjonen, men ikke den eksakte fortidsformen holdt non. Norsk stadnamnleksikon (1997), grunnordet non, beskriver hvordan solens plassering over lokale fjell og høyder som Nonshaugen markerte måltidstid omkring klokken 15–16. Dette dokumenterer sammenhengen mellom stedsnavn og lokal tidsregning, ikke eksakt fortidsform. Aslaug Olsens artikkel Botnmark i Fimbul nr. 22 (2004) gjengir Oluf Ryghs forklaring av navnet Nonsåsen, der høyder brukes som solmerker for tidspunktet omkring klokken tre. Dette er en sekundær gjengivelse av Ryghs navneforklaring, ikke uavhengig attestasjon av uttrykket holdt non. Sykkylven-ordboka dokumenterer non(s) som ettermiddagsmåltid, med lokale brukseksempler på å komme heim til nons og å få nonsmat. Trykt side 160 er visuelt kontrollert. Ryfylkemuseet beskriver non mellom klokken tre og fire i en arbeidsdagsrytme med fem måltider under innhøstingen. Begge gir lokalt måltidsbelegg, ikke attestasjon av fortidsformen holdt non.",
       "sources": [
         {
           "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
@@ -16822,6 +16834,34 @@
         {
           "title": "Vest-Telemark Blad – Mat og måltid i gamle dagar",
           "url": "https://www.vtb.no/nyhende/mat-og-maltid-i-gamle-dagar/576298",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Norsk stadnamnleksikon (1997) – grunnord non, måltidstid og naturnavn",
+          "url": "https://www.norskstadnamnleksikon.no/grunnord.aspx",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Aslaug Olsen – Botnmark, Fimbul nr. 22 (2004), gjengivelse av Ryghs navneforklaring",
+          "url": "https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Kjeldearkiv%3AFimbul_nr_22_-_2004",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Jan Grebstad (red.) – Ord og uttrykk i Sykkylven, s. 160, sidebilde kontrollert",
+          "url": "https://sykkylven.sogenemnd.no/download/121/andre-publikasjonar/20538/ord-og-uttrykk-i-sykkylven.pdf#page=160",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Ryfylkemuseet – Mat og måltid, lokal måltidsrytme under onnene",
+          "url": "https://ryfylkemuseet.no/meir-om-mat-og-maltid/",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
@@ -22558,7 +22598,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Redsel for eller vegring mot farger, særlig i arkitektur og design. Skrivemåten kromoforbi forekommer i den tilgjengelige tekstuttrekkingen fra Egersunds fargeveileder fra 2018, side 7, der ordet forklares i parentes. Kunsthøgskolen i Oslo dokumenterer formen kromofobi i samme faglige betydning. Sidebildet i fargeveilederen lot seg ikke åpne til visuell kontroll; en mulig trykk- eller tekstuttrekkingsfeil kan derfor ikke utelukkes. Ikke brukt her som medisinsk diagnose.",
+      "meaning": "Redsel for eller vegring mot farger, særlig i arkitektur og design. Skrivemåten kromoforbi forekommer i den tilgjengelige tekstuttrekkingen fra Egersunds fargeveileder fra 2018, side 7, der ordet forklares i parentes. Kunsthøgskolen i Oslo dokumenterer formen kromofobi i samme faglige betydning. Sidebildet i fargeveilederen lot seg ikke åpne til visuell kontroll; en mulig trykk- eller tekstuttrekkingsfeil kan derfor ikke utelukkes. Ikke brukt her som medisinsk diagnose. Mette L’orange bruker normalformen kromofobi i en egen fagartikkel i Magasinet KOTE 15. april 2015, om fargevegring i moderne arkitektur og design. Dette er eldre, direkte faglig belegg for normalformen. Egersund-veilederen omtaler samme fagperson; kildene regnes ikke som uavhengige belegg for skrivemåten kromoforbi. Nytt forsøk på å hente sidebildet 13.12.2026 mislyktes.",
       "sources": [
         {
           "title": "Eigersund kommune – Okka farger, fargeveileder for Egersund sentrum (2018), trykt side 7 / PDF-side 9, tekstuttrekk",
@@ -22573,6 +22613,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Mette L’orange – Ny tilnærming til farger i arkitektur og design?, Magasinet KOTE (15.04.2015)",
+          "url": "https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -31482,7 +31529,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Som gjelder forhåndsforestillinger eller forestillinger dannet før systematisk undersøkelse. Den franske adjektivformen prénotionnel, prénotionnelle er dokumentert i Littrés Dictionnaire de la langue française. Mélanie Plouviez bruker adjektivet i en fagartikkel fra 2008 om Durkheims skille mellom alminnelige forhåndsforestillinger og vitenskapelig sosiologisk kunnskap. Dette er en mulig faglig tolkning av den norske notatformen prenosjonelle, som ikke er direkte belagt i disse kildene. Notatets tilsiktede betydning er ikke fastslått.",
+      "meaning": "Som gjelder forhåndsforestillinger eller forestillinger dannet før systematisk undersøkelse. Den franske adjektivformen prénotionnel, prénotionnelle er dokumentert i Littrés Dictionnaire de la langue française. Mélanie Plouviez bruker adjektivet i en fagartikkel fra 2008 om Durkheims skille mellom alminnelige forhåndsforestillinger og vitenskapelig sosiologisk kunnskap. Dette er en mulig faglig tolkning av den norske notatformen prenosjonelle, som ikke er direkte belagt i disse kildene. Notatets tilsiktede betydning er ikke fastslått. Svenska Akademiens ordbok (1954, band 20, spalt P 1727) dokumenterer det eldre svenske substantivet prenotioner om grunnbegreper og forkunnskaper, med historiske belegg omkring 1820 og fra 1877. Norsk Kryssordboka registrerer substantivformen prenosjon under både forestilling og kunnskap; disse to oppslagene tilhører samme kilde. Dette styrker nordisk substantivbelegg, men bekrefter verken den norske adjektivformen prenosjonelle eller en bestemt Durkheim-tolkning av notatet.",
       "sources": [
         {
           "title": "Émile Littré – Dictionnaire de la langue française, prénotionnel, elle (PDF-s. 44, tekstuttrekk)",
@@ -31501,6 +31548,27 @@
         {
           "title": "Collins English Dictionary – prenotion (substantiv)",
           "url": "https://www.collinsdictionary.com/dictionary/english/prenotion",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Svenska Akademiens ordbok – prenotioner (1954), spalt P 1727",
+          "url": "https://www.saob.se/artikel/?pz=5&unik=P_1633-0267.SiRC",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Kryssordboka – forestilling, synonymoppføring prenosjon",
+          "url": "https://kryssord.no/kryssordbok/forestilling",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Kryssordboka – kunnskap, synonymoppføring prenosjon (samme register)",
+          "url": "https://kryssord.no/kryssordbok/kunnskap",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
@@ -34725,7 +34793,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig spøkefull vending om noe som passer, treffer eller lykkes svært godt. NAOB dokumenterer sitte som et skudd med betydningen at noe passer eller er perfekt. En erindring fra 2016 dokumenterer nærformen gå som skudd i ost om et forslag som raskt fikk tilslutning. Hele originalformen sitter som skudd i ost er ikke direkte belagt; forklaringen er derfor en redaksjonell sammenstilling av nærformer, ikke en etablert ordbokbetydning. Originalformen beholdes uendret.",
+      "meaning": "Mulig spøkefull vending om noe som passer, treffer eller lykkes svært godt. NAOB dokumenterer sitte som et skudd med betydningen at noe passer eller er perfekt. En erindring fra 2016 dokumenterer nærformen gå som skudd i ost om et forslag som raskt fikk tilslutning. Hele originalformen sitter som skudd i ost er ikke direkte belagt; forklaringen er derfor en redaksjonell sammenstilling av nærformer, ikke en etablert ordbokbetydning. Originalformen beholdes uendret. Bokmålsordboka skiller mellom sitte som et skudd (passe perfekt eller lykkes svært godt) og som et skudd (svært raskt). Nærformen med gikk i erindringen fra 2016 gir derfor ikke alene grunnlag for å fastsette betydningen av notatets variant med sitter. Helformen er fortsatt ikke belagt.",
       "sources": [
         {
           "title": "NAOB – skudd, uttrykket sitte som et skudd",
@@ -34740,6 +34808,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Bokmålsordboka – skudd, faste uttrykk sitte som et skudd og som et skudd",
+          "url": "https://ordbokene.no/bm/skudd",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
