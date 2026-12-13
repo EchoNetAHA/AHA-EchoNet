@@ -1,6 +1,6 @@
 import {reasonFromPremises} from "./ahaReasoningCore.js";
 
-// Controlled language adapter: labels are explicit, not inferred synonyms.
+// Controlled language adapter: labels are explicit; equivalence requires a cited definition.
 // Preserve the complete document and every exact premise span.
 const scopeHeader=/^(Modell|Observasjoner) for vurdering ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
 const label="«([\\p{L}\\p{N}][\\p{L}\\p{N} -]{0,59})»";
@@ -21,6 +21,11 @@ const premiseForms=[
   [new RegExp("^For at "+label+" skal være oppfylt, må (.+) være oppfylt\\.$","u"),"necessary"],
   [new RegExp("^"+label+" er bare oppfylt dersom (.+) er oppfylt\\.$","u"),"necessary"]
 ];
+const equivalenceForms=[
+  new RegExp("^"+label+" og "+label+" betegner samme begrep i denne vurderingen\\.$","u"),
+  new RegExp("^Med "+label+" menes "+label+" i denne vurderingen\\.$","u")
+];
+const distinctionForm=new RegExp("^"+label+" og "+label+" betegner forskjellige begreper i denne vurderingen\\.$","u");
 const observationForm=new RegExp("^"+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u");
 const states={"oppfylt":true,"ikke oppfylt":false,"uavklart":null};
 function premiseSpans(text) {
@@ -42,9 +47,17 @@ export function parseScopedPremises(text,source) {
   if(!spans) return null;
   const [scope,...body]=spans,h=scopeHeader.exec(scope.quote);
   if(!h) return null;
-  const result={role:h[1],scope:h[2],scopeEvidence:{source,...scope},rules:[],observations:[]};
+  const result={role:h[1],scope:h[2],scopeEvidence:{source,...scope},rules:[],observations:[],equivalences:[],distinctions:[]};
   for(const span of body){
     const evidence={source,...span};
+    const eq=equivalenceForms.map(pattern=>pattern.exec(span.quote)).find(Boolean);
+    const distinct=distinctionForm.exec(span.quote);
+    if(eq||distinct){
+      const [,left,right]=eq??distinct;
+      if(left===right) return null;
+      result[eq?"equivalences":"distinctions"].push({left,right,evidence});
+      continue;
+    }
     if(result.role==="Modell"){
       let matched=false;
       for(const [pattern,kind] of premiseForms){
@@ -62,15 +75,60 @@ export function parseScopedPremises(text,source) {
       result.observations.push({node:m[1],available:states[m[2]],evidence});
     }
   }
+  if(result.role==="Modell"?!result.rules.length:!result.observations.length) return null;
   return result;
+}
+// Only explicit scoped identity licenses transitive equivalence. Prefer a
+// model label over an observation label, never a guessed linguistic synonym.
+export function resolveScopedConcepts(rules,observations,equivalences,distinctions){
+  const parent=new Map(),modelLabels=new Set(rules.flatMap(r=>[r.node,...r.inputs]));
+  const used=new Set([...modelLabels,...observations.map(f=>f.node)]);
+  const find=x=>{
+    if(!parent.has(x))parent.set(x,x);
+    let root=x;
+    while(parent.get(root)!==root)root=parent.get(root);
+    return root;
+  };
+  for(const {left,right} of equivalences){
+    const a=find(left),b=find(right);
+    if(a!==b)parent.set(b,a);
+  }
+  for(const {left,right} of distinctions)if(find(left)===find(right))return null;
+  // Reject unrelated equivalence groups and distinctions: each must concern
+  // a concept actually used in a premise or connected to one by definition.
+  const usedRoots=new Set([...used].map(find));
+  if([...equivalences,...distinctions].some(e=>!usedRoots.has(find(e.left))||!usedRoots.has(find(e.right))))return null;
+  const groups=new Map();
+  for(const name of new Set([...used,...parent.keys()])){
+    const key=find(name);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(name);
+  }
+  const canonical=new Map();
+  for(const names of groups.values()){
+    names.sort();
+    const preferred=names.filter(n=>modelLabels.has(n));
+    // Two distinct labels in the model must not be silently collapsed.
+    if(preferred.length>1)return null;
+    const id=preferred[0]??names[0];
+    for(const name of names)canonical.set(name,id);
+  }
+  const normalizedRules=rules.map(r=>({...r,node:canonical.get(r.node),inputs:r.inputs.map(n=>canonical.get(n)),originalNode:r.node,originalInputs:r.inputs}));
+  const normalizedObservations=observations.map(f=>({...f,node:canonical.get(f.node),originalNode:f.node}));
+  return {rules:normalizedRules,observations:normalizedObservations,
+    concepts:[...canonical].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([label,canonical])=>({label,canonical}))};
 }
 export function reasonFromScopedText(pair) {
   const docs=["note","article"].map(source=>parseScopedPremises(pair?.[source],source));
   if(docs.some(x=>!x)||docs[0].scope!==docs[1].scope||docs[0].role===docs[1].role) return null;
-  const rules=docs.flatMap(x=>x.rules),observations=docs.flatMap(x=>x.observations);
+  const originalRules=docs.flatMap(x=>x.rules),originalObservations=docs.flatMap(x=>x.observations);
+  const equivalences=docs.flatMap(x=>x.equivalences),distinctions=docs.flatMap(x=>x.distinctions);
+  const resolved=resolveScopedConcepts(originalRules,originalObservations,equivalences,distinctions);
+  if(!resolved)return null;
+  const {rules,observations,concepts}=resolved;
   const result=reasonFromPremises(rules,observations);
   if(!result) return null;
-  return {...result,scope:docs[0].scope,rules,observations,scopeEvidence:docs.map(x=>x.scopeEvidence)};
+  return {...result,scope:docs[0].scope,rules,observations,concepts,equivalences,distinctions,scopeEvidence:docs.map(x=>x.scopeEvidence)};
 }
 export function scopedPremiseCandidate(pair) {
   const r=reasonFromScopedText(pair);
@@ -81,7 +139,7 @@ export function scopedPremiseCandidate(pair) {
   const insight=[...quotes].sort().join(" ")+" "+conclusion;
   if(insight.length>600) return null;
   return {type:r.available===false?"tension":"pattern",confidence:"medium",causal_status:"not_causal",insight,
-    abstraction:"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
+    abstraction:r.equivalences.length?"Konklusjonen kombinerer eksplisitte vilkår, observasjoner og kildebelagte begrepskoblinger innenfor samme vurdering.":"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
     why_it_matters:r.unknown.length?"Kontroller uavklarte premisser dersom de kan endre konklusjonen.":"Kontroller at modellen gjelder i praksis og at resultatet er observert.",
     uncertainty:"Modellens gyldighet og faktisk utfall er ikke verifisert. Et oppfylt nødvendig vilkår alene dokumenterer ikke resultatet.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))};
