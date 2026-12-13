@@ -1839,3 +1839,17 @@ for(const [word,urls] of [["klondrian",["https://www.hifisentralen.no/forumet/th
  assert.match(non.meaning,/klokken tre i lokal tradisjon/);
  assert.match(non.meaning,/ikke attestasjon av holdt non/);
 }
+
+// V105 – homonym evidence and title-only attestation must not promote uncertain forms.
+{
+ const row=byWord('misantropologi');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(row.sources.some(s=>s.url==='https://myrlik666.bandcamp.com/music'));
+ assert.ok(row.sources.some(s=>s.url==='https://music.apple.com/us/artist/myrlik666/1750760312'));
+ assert.match(row.meaning,/tittelbelegg, ikke sikker attestasjon/);
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const egge=review.entries.find(e=>e.id==='sp-00169');
+ assert.ok(egge.evidence_urls.includes('https://naob.no/ordbok/egge_1'));
+ assert.equal(egge.decision,'behold_kandidat');
+ assert.equal(byWord('egge seg ut').status,'kandidat');
+}
