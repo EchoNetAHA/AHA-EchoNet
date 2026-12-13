@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V83-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V84-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -99,9 +99,11 @@
         "talemater_1"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg.",
+      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/"
+        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
+        "https://slaegtsbibliotek.dk/907626.pdf#page=85",
+        "https://www.ordnet.dk/ods/ordbog/visselig"
       ],
       "decision": "behold_kandidat"
     },
@@ -211,8 +213,10 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Eksakt form tidligere registrert som tittel; ikke faglig disiplinbelegg. Finn lesekontekst.",
-      "evidence_urls": [],
+      "reason": "Eksakt form tidligere registrert som tittel; ikke faglig disiplinbelegg. Finn lesekontekst. Annika Ekaas Sæters Episke toner, trykt s. 54, bruker formuleringen den skandinaviske misantropologi om Matias Faldbakkens litterære prosjekt. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Dette dokumenterer ordet utenfor musikktitler, men fastslår ikke en generell definisjon eller en etablert vitenskapelig disiplin.",
+      "evidence_urls": [
+        "https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55"
+      ],
       "decision": "behold_kandidat"
     },
     {
