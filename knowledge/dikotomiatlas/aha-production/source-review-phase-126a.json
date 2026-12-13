@@ -1,0 +1,255 @@
+{
+  "schema": "aha_atlas_source_review_v1",
+  "phase": "126A",
+  "baseline_commit": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+  "baseline_atlas_blob": "0f4db9c9d8f8537fc48b9eef5d0a19c3e6ec42e0",
+  "status": "editorial_source_candidates_not_activated",
+  "queue_total": 25,
+  "source_candidates": [
+    {
+      "article_id": "general:modell_virkelighet",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Models in Science",
+          "url": "https://plato.stanford.edu/entries/models-science/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Modeller representerer målfenomener; idealisering og datamodeller er distinkte modelltyper."
+        }
+      ],
+      "editorial_boundary": "Avgrens til representerende modeller; ikke alle modeller har samme representasjonsfunksjon."
+    },
+    {
+      "article_id": "general:objektivitet_situert_kunnskap",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Objektivitet drøftes i forhold til perspektiv, verdier, kritikk og situert kunnskap."
+        },
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Kritisk samhandling og vitenskapelige fellesskap inngår i kunnskapsproduksjon; perspektiver kan bidra til kritikk."
+        }
+      ],
+      "editorial_boundary": "Situert kunnskap er en bestemt epistemologisk posisjon, ikke synonymt med vilkårlig subjektivitet."
+    },
+    {
+      "article_id": "general:objektivitet_perspektiv",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Objektivitet drøftes i forhold til perspektiv, verdier, kritikk og situert kunnskap."
+        },
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Kritisk samhandling og vitenskapelige fellesskap inngår i kunnskapsproduksjon; perspektiver kan bidra til kritikk."
+        }
+      ],
+      "editorial_boundary": "Objektivitet er omstridt og kan forstås prosessuelt; flere perspektiver garanterer ikke objektivitet."
+    },
+    {
+      "article_id": "general:evidens_hypotese",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Confirmation",
+          "url": "https://plato.stanford.edu/entries/confirmation/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Evidens kan støtte eller svekke hypoteser uten å avgjøre dem med deduktiv sikkerhet."
+        }
+      ],
+      "editorial_boundary": "Alternative hypoteser og bakgrunnsantakelser må vurderes."
+    },
+    {
+      "article_id": "general:metodekritikk_vitenskapelig_autoritet",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Kritisk samhandling og vitenskapelige fellesskap inngår i kunnskapsproduksjon; perspektiver kan bidra til kritikk."
+        },
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Objektivitet drøftes i forhold til perspektiv, verdier, kritikk og situert kunnskap."
+        }
+      ],
+      "editorial_boundary": "Kritikk er en del av faglig kunnskapspraksis; ikke enhver innvending har lik metodisk tyngde."
+    },
+    {
+      "article_id": "general:konsensus_kontrovers",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "How Science Works – Reference Manual on Scientific Evidence",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK621586/?report=printable",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Avsnitt Achieving Scientific Consensus: bred faglig aksept og utfordringer ved å identifisere konsensus."
+        },
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Kritisk samhandling og vitenskapelige fellesskap inngår i kunnskapsproduksjon; perspektiver kan bidra til kritikk."
+        }
+      ],
+      "editorial_boundary": "Konsensus er ikke ufeilbarlighet; vurder evidensgrunnlaget fremfor å telle standpunkter."
+    },
+    {
+      "article_id": "general:finansiering_forskning",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "The Influence of Industry Sponsorship on the Research Agenda: A Scoping Review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6187765/",
+          "role": "empirical_review",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Undersøker sammenhenger mellom industrifinansiering og valg av forskningsspørsmål."
+        },
+        {
+          "title": "Industry sponsorship and research outcome",
+          "url": "https://www.cochrane.org/evidence/MR000033_industry-sponsorship-and-research-outcome",
+          "role": "systematic_review",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Undersøker finansieringskilde og rapporterte resultater i legemiddel- og utstyrsstudier."
+        }
+      ],
+      "editorial_boundary": "Ikke generaliser fra industriell finansiering til all forskning; finansiering alene falsifiserer ikke funn."
+    },
+    {
+      "article_id": "general:makt_sannhet",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Michel Foucault",
+          "url": "https://plato.stanford.edu/entries/foucault/index.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Gjennomgang av makt/kunnskap og institusjonelle sannhetspraksiser."
+        },
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Objektivitet drøftes i forhold til perspektiv, verdier, kritikk og situert kunnskap."
+        }
+      ],
+      "editorial_boundary": "Ikke tilskriv Foucault en enkel binær oppdeling mellom makt og sannhet; siste nyanse er redaksjonell epistemologisk avgrensning."
+    },
+    {
+      "article_id": "general:data_modell",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Models in Science",
+          "url": "https://plato.stanford.edu/entries/models-science/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Modeller representerer målfenomener; idealisering og datamodeller er distinkte modelltyper."
+        },
+        {
+          "title": "Models in Science – 2017 archive",
+          "url": "https://plato.stanford.edu/archives/spr2017/entries/models-science/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Avsnitt 1.2 forklarer modeller av data, bearbeiding av observasjoner og sammenligning mot teoretiske prediksjoner."
+        }
+      ],
+      "editorial_boundary": "Skille rådata, bearbeidede data og modeller; enkelte datasett er allerede modellmedierte."
+    },
+    {
+      "article_id": "general:ekspertmakt_offentlighet",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Mark B. Brown (2009), Science in Democracy: Expertise, Institutions, and Representation",
+          "url": "https://academic.oup.com/mit-press-scholarship-online/book/23465",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Boken undersøker vitenskapelig ekspertise, politisk representasjon og demokratisk deltakelse."
+        }
+      ],
+      "editorial_boundary": "Offentlighet er bredere enn demokratiske representasjonsordninger; kilden er faglig ramme, ikke ordrett definisjon."
+    },
+    {
+      "article_id": "general:institusjon_praksis",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Social Institutions",
+          "url": "https://plato.stanford.edu/entries/social-institutions/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Institusjoner omfatter blant annet regler, roller og sosiale praksiser."
+        },
+        {
+          "title": "Meyer & Rowan, Institutionalized Organizations: Formal Structure as Myth and Ceremony",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/9780691229270-004/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Gjenopptrykk beskriver frikobling mellom formell organisasjonsstruktur og faktisk arbeid."
+        }
+      ],
+      "editorial_boundary": "Ikke alle institusjoner eller praksiser er frikoblet; avvik må vurderes empirisk."
+    },
+    {
+      "article_id": "general:ansvar_innovasjon",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Stilgoe, Owen & Macnaghten (2013), Developing a framework for responsible innovation",
+          "url": "https://doi.org/10.1016/j.respol.2013.05.008",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_excerpt_or_abstract",
+          "support": "Fire integrerte dimensjoner: fremoverskuende vurdering, refleksivitet, inkludering og responsivitet."
+        }
+      ],
+      "editorial_boundary": "Ansvar og innovasjon er komplementære dimensjoner; ikke en nødvendig motsetning."
+    }
+  ],
+  "pending_article_ids": [
+    "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+    "general:tapere_vinnere",
+    "general:fremskritt_kostnader",
+    "general:digital_infrastruktur_fysisk_infrastruktur",
+    "general:globale_effekter_lokale_konsekvenser",
+    "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+    "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+    "general:distribuert_robusthet_sentralisert",
+    "general:overvaking_tillit",
+    "general:kunstig_lys_naturlig",
+    "general:offentlig_ansvar_privat_leveranse",
+    "general:beredskapsmargin_effektivisering",
+    "general:lov_sosial_toleranse"
+  ],
+  "counts": {
+    "matched": 12,
+    "pending": 13,
+    "fulltext_approved": 0
+  },
+  "policy": "Kilder vurdert på hentede utdrag og sammendrag; ingen fulltekstgodkjenning, ingen endringer i artikkel- eller quizregisteret. Bevar ID-er og kontroller påstandsnivå før aktivering."
+}
