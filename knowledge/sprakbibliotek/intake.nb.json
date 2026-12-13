@@ -16,7 +16,8 @@
     "ordskatt_04",
     "ordskatt_05",
     "ordskatt_06",
-    "ordskatt_07"
+    "ordskatt_07",
+    "ordskatt_08"
   ],
   "entries": [
     {
@@ -52953,6 +52954,953 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01299",
+      "headword": "veifar",
+      "original_forms": [
+        "veifar"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Smal trasé etter ferdsel, for eksempel en opptråkket eller oppmåkt vei. NAOB viser bruk i Sigrid Undsets Kransen (1920, s. 298).",
+      "sources": [
+        {
+          "title": "NAOB – veifar",
+          "url": "https://naob.no/ordbok/veifar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er far.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – veifar",
+            "url": "https://naob.no/ordbok/veifar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01300",
+      "headword": "veidemann",
+      "original_forms": [
+        "veidemann"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Jeger eller fangstmann, særlig i omtale av eldre tid. Belagt i Sigrid Undsets Kransen (1920, s. 4).",
+      "sources": [
+        {
+          "title": "NAOB – veidemann",
+          "url": "https://naob.no/ordbok/veidemann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "arkaiserende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er veide.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – veidemann",
+            "url": "https://naob.no/ordbok/veidemann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01301",
+      "headword": "ferdamann",
+      "original_forms": [
+        "ferdamann"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som er ute på reise; ferdesmann. Belagt hos Hans Børli i Smykket fra slagmarken (1992, s. 118).",
+      "sources": [
+        {
+          "title": "NAOB – ferdamann",
+          "url": "https://naob.no/ordbok/ferdamann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ferðamaðr, med førsteleddet ferda-.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ferdamann",
+            "url": "https://naob.no/ordbok/ferdamann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01302",
+      "headword": "skogsnar",
+      "original_forms": [
+        "skogsnar"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lite skogholt med kratt; dialektalt også en smal skogstripe. Belagt hos H. Schulze i Fra Lofoten og Solør (1865, s. 111).",
+      "sources": [
+        {
+          "title": "NAOB – skogsnar",
+          "url": "https://naob.no/ordbok/skogsnar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01303",
+      "headword": "villnis",
+      "original_forms": [
+        "villnis"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tett vegetasjon som er vanskelig å komme gjennom; billedlig også noe kaotisk og uoversiktlig. Belagt hos Gabriel Scott i Årringer (1945, s. 122).",
+      "sources": [
+        {
+          "title": "NAOB – villnis",
+          "url": "https://naob.no/ordbok/villnis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Wildnis eller middelnedertysk wiltnisse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – villnis",
+            "url": "https://naob.no/ordbok/villnis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01304",
+      "headword": "myrlende",
+      "original_forms": [
+        "myrlende"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Landskap med mye myr. Belagt hos Magnhild Haalke i Åkfestet (1936, s. 117).",
+      "sources": [
+        {
+          "title": "NAOB – myrlende",
+          "url": "https://naob.no/ordbok/myrlende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01305",
+      "headword": "fjellmo",
+      "original_forms": [
+        "fjellmo"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tørr, flat mark oppe på fjellet.",
+      "sources": [
+        {
+          "title": "NAOB – fjellmo",
+          "url": "https://naob.no/ordbok/fjellmo",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01306",
+      "headword": "knaus",
+      "original_forms": [
+        "knaus"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bergformasjon som rager opp over omgivelsene; også om berg som stikker opp fra sjøbunnen. Belagt hos Nicolai Ramm Østgaard i Fra Skov og Fjeld (1858, s. 33).",
+      "sources": [
+        {
+          "title": "NAOB – knaus",
+          "url": "https://naob.no/ordbok/knaus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt knauss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – knaus",
+            "url": "https://naob.no/ordbok/knaus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01307",
+      "headword": "gjuv",
+      "original_forms": [
+        "gjuv"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektalt ord for eim eller damp; ikke samme oppslagsord som juv i betydningen fjellkløft. Belagt hos André Bjerke i Et strå i vind (1974, s. 82).",
+      "sources": [
+        {
+          "title": "NAOB – gjuv",
+          "url": "https://naob.no/ordbok/gjuv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til dialektalt gjuve, beslektet med gyve.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjuv",
+            "url": "https://naob.no/ordbok/gjuv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01308",
+      "headword": "dalføre",
+      "original_forms": [
+        "dalføre"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En større sammenhengende dalstrekning.",
+      "sources": [
+        {
+          "title": "NAOB – dalføre",
+          "url": "https://naob.no/ordbok/dalf%C3%B8re",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er føre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dalføre",
+            "url": "https://naob.no/ordbok/dalf%C3%B8re",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01309",
+      "headword": "åmot",
+      "original_forms": [
+        "åmot"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted der to eller flere elver renner sammen. Belagt hos Nicolai Ramm Østgaard i Fra Skov og Fjeld (1858, s. 145).",
+      "sources": [
+        {
+          "title": "NAOB – åmot",
+          "url": "https://naob.no/ordbok/%C3%A5mot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ámót, med å og mot som ledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åmot",
+            "url": "https://naob.no/ordbok/%C3%A5mot",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01310",
+      "headword": "evje",
+      "original_forms": [
+        "evje"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grunn elvegren med svak strøm; også dialektalt om bakevje, myrlendt vik eller slam. Belagt i Henrik Ibsens Peer Gynt (1874, s. 21).",
+      "sources": [
+        {
+          "title": "NAOB – evje",
+          "url": "https://naob.no/ordbok/evje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt efja; beslektet med ebbe, trolig fra samme rot som ave.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – evje",
+            "url": "https://naob.no/ordbok/evje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01311",
+      "headword": "lon",
+      "original_forms": [
+        "lon"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyp og gjerne bred del av en elv eller bekk med rolig vannføring; dialektalt også lav, gressvokst mark ved vann. Varianten lone er dokumentert. Belagt hos Johannes Dahl i Drømmen om vidda (1953, s. 62).",
+      "sources": [
+        {
+          "title": "NAOB – lon",
+          "url": "https://naob.no/ordbok/lon",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt lón, beslektet med adjektivet lun.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lon",
+            "url": "https://naob.no/ordbok/lon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01312",
+      "headword": "høl",
+      "original_forms": [
+        "høl"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fordypning med dypt vann i elve- eller bekkebunnen.",
+      "sources": [
+        {
+          "title": "NAOB – høl",
+          "url": "https://naob.no/ordbok/h%C3%B8l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hylr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høl",
+            "url": "https://naob.no/ordbok/h%C3%B8l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01313",
+      "headword": "kulp",
+      "original_forms": [
+        "kulp"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyp vannfylt fordypning i elv, bekk eller ved sjø; også dyp vannpytt. Belagt hos Hanne Ørstavik i Kjærlighet (1997, s. 25).",
+      "sources": [
+        {
+          "title": "NAOB – kulp",
+          "url": "https://naob.no/ordbok/kulp",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig til kulpe, i betydningen skvulpe eller slurke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kulp",
+            "url": "https://naob.no/ordbok/kulp",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01314",
+      "headword": "fonn",
+      "original_forms": [
+        "fonn"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Opphopning av snø, ofte dannet av vind; også mindre snøbre og billedlig haug av annet materiale. Belagt hos Per Petterson i Til Sibir (1996).",
+      "sources": [
+        {
+          "title": "NAOB – fonn",
+          "url": "https://naob.no/ordbok/fonn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt fǫnn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fonn",
+            "url": "https://naob.no/ordbok/fonn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01315",
+      "headword": "rimfrost",
+      "original_forms": [
+        "rimfrost"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rim som legger seg på flater i kald luft. Belagt hos Otto Sverdrup i Nyt Land I (1903, s. 107).",
+      "sources": [
+        {
+          "title": "NAOB – rimfrost",
+          "url": "https://naob.no/ordbok/rimfrost",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er frost.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rimfrost",
+            "url": "https://naob.no/ordbok/rimfrost",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01316",
+      "headword": "issvull",
+      "original_forms": [
+        "issvull"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tykk, ujevn ismasse som dannes når vann fryser lag på lag. Belagt hos Hans E. Kinck i Sus (1896, s. 32).",
+      "sources": [
+        {
+          "title": "NAOB – issvull",
+          "url": "https://naob.no/ordbok/issvull",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01317",
+      "headword": "juv",
+      "original_forms": [
+        "juv"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyp og bratt kløft i fjellet; også billedlig om et stort skille. NAOB viser bruk i Bjørnstjerne Bjørnsons fortellinger (s. 77).",
+      "sources": [
+        {
+          "title": "NAOB – juv",
+          "url": "https://naob.no/ordbok/juv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gljúfr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – juv",
+            "url": "https://naob.no/ordbok/juv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01318",
+      "headword": "bergknaus",
+      "original_forms": [
+        "bergknaus"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppstikkende knaus av fast berg. Belagt hos Roy Jacobsen i Frost (2003, s. 194).",
+      "sources": [
+        {
+          "title": "NAOB – bergknaus",
+          "url": "https://naob.no/ordbok/bergknaus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01319",
+      "headword": "fossestryk",
+      "original_forms": [
+        "fossestryk"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stryk med fosselignende fall eller en liten foss. Belagt i Henrik Ibsens Rosmersholm (1886, s. 196).",
+      "sources": [
+        {
+          "title": "NAOB – fossestryk",
+          "url": "https://naob.no/ordbok/fossestryk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01320",
+      "headword": "rimrose",
+      "original_forms": [
+        "rimrose"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blomsterformet mønster av iskrystaller, som på et kaldt vindu. Belagt hos Hans E. Kinck i Emigranter (1904, s. 116).",
+      "sources": [
+        {
+          "title": "NAOB – rimrose",
+          "url": "https://naob.no/ordbok/rimrose",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av rim og rose.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rimrose",
+            "url": "https://naob.no/ordbok/rimrose",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01321",
+      "headword": "gjel",
+      "original_forms": [
+        "gjel"
+      ],
+      "batches": [
+        "ordskatt_08"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Smal, bratt fjellkløft. Belagt i Sigrid Undsets Husfrue (1921, s. 194).",
+      "sources": [
+        {
+          "title": "NAOB – gjel",
+          "url": "https://naob.no/ordbok/gjel_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gil, beslektet med geil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjel",
+            "url": "https://naob.no/ordbok/gjel_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -53001,7 +53949,8 @@
     "ordskatt_04": "Ordskatten – dagning, natur og sanser",
     "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag",
     "ordskatt_06": "Ordskatten – hav, vær og lys",
-    "ordskatt_07": "Ordskatten – tale, karakter og sinnelag"
+    "ordskatt_07": "Ordskatten – tale, karakter og sinnelag",
+    "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
