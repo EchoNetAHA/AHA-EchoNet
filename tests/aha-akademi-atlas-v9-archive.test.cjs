@@ -17,4 +17,4 @@ for(const path of expected.filter(p=>p.includes("/docs/"))){const pulse=read(pat
 assert.equal(seenA.size,72);assert.equal(seenQ.size,72);assert.equal(newA.size,72);assert.equal(newQ.size,72);
 console.log("Atlas V9 archive: 7 exact blobs, all prior records preserved, 72 exact articles and questions.");
 
-assert.ok(fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8").includes("knowledge/dikotomiatlas/updates/2026-12-13-v9/data/leksikon/sprak/dikotomiatlas/preview.json"),"V9 must be the active atlas on this candidate");
+

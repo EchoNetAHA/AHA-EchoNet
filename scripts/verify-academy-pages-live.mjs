@@ -9,7 +9,7 @@ export function timelinePath(js){
  return path;
 }
 export function atlasPath(js){
- const path=js.match(/\.\.\/(knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json)"/)?.[1];
+ const path=js.match(/\.\.\/(knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+(?:-final)?)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json)"/)?.[1];
  if(!path)throw Error("Missing versioned active atlas");
  return path;
 }

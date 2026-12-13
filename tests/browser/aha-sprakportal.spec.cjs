@@ -36,7 +36,7 @@ test("AHA: akademiet, bibliotekene og lokale snarveier",async({page})=>{
 });
 test("Dikotomiatlaset: lesefeil håndteres",async({page})=>{
  let intercepted=0;
- await page.route(url=>/\/knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json$/.test(url.pathname),async route=>{intercepted++;await route.abort();});
+ await page.route(url=>/\/knowledge\/dikotomiatlas\/updates\/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-v[0-9]+(?:-[a-z0-9]+)*)?\/data\/leksikon\/sprak\/dikotomiatlas\/preview\.json$/.test(url.pathname),async route=>{intercepted++;await route.abort();});
  await page.goto("/dikotomiatlas.html");
  await expect(page.locator("#status")).toContainText("kunne ikke lastes");
  expect(intercepted).toBe(1);
