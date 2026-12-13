@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1198);
+assert.equal(api.stats(entries).checked,1213);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,703);
+assert.equal(api.stats(entries).etymologies,716);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1227);
+assert.equal(entries.length,1242);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1198);
+assert.equal(api.stats(entries).checked,1213);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2008,4 +2008,16 @@ for(const [word,urls,limitation] of [
  assert.match(byWord("kveike").meaning,/ild/);
  assert.match(byWord("avglans").meaning,/minne/);
  assert.ok(api.search(entries,{batch:"ordskatt_03",query:"vederfarelse"}).some(e=>e.headword==="vederfarelse"));
+}
+
+// V120 – distinguish senses and do not assert unattested etymologies.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_04"));
+ assert.equal(added.length,15);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.deepEqual(Array.from(byWord("blåne").lexical.word_classes),["substantiv","verb"]);
+ assert.equal(byWord("blåne").sources.length,2);
+ assert.equal(byWord("solgang").lexical.etymology,null);
+ assert.equal(byWord("livslede").lexical.etymology,null);
+ assert.ok(api.search(entries,{batch:"ordskatt_04",wordClass:"verb",query:"blåne"}).some(e=>e.headword==="blåne"));
 }
