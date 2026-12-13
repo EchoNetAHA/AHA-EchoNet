@@ -17,7 +17,7 @@ for(const c of corpus) validateCase(c);
 const client=new OpenAI({maxRetries:0,timeout:60000});
 for(const c of corpus){
  try {
-  const result=await runComparison({client,model:process.env.AHA_RESEARCH_MODEL,input:c});
+  const result=await runComparison({client,model:process.env.AHA_RESEARCH_MODEL,input:c,includeResearchTrace:true});
   // Stdout is sensitive even for public source material. No automatic artifact upload.
   console.log(JSON.stringify({id:c.id,model:process.env.AHA_RESEARCH_MODEL,...result}));
  }catch {
