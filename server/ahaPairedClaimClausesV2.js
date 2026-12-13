@@ -21,3 +21,8 @@ export function normalizePairedDirective(line) {
   const passive = /^(?<target>[\p{L}\p{N}][\p{L}\p{N} -]{0,39}) bør brukes til (?<scope>.+)$/iu.exec(line);
   return passive ? `Bruk ${passive.groups.target} til ${passive.groups.scope}` : line;
 }
+
+export const scopedSentences = text => text.split(/(?<=[.!?])\s+|\r?\n/u);
+export const premiseRevisionLabel = /^\s*(?:rettelse|korrigering|oppdatert):\s*/iu;
+export const comparablePremise = text => text.trim().replace(/[.!]$/u, "").replace(/\s+/gu, " ").toLowerCase();
+export const visibleAssertionFields = ["insight", "abstraction", "why_it_matters", "uncertainty"];

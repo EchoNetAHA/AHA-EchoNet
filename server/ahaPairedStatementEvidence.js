@@ -1,0 +1,310 @@
+import { scopedSentences, premiseRevisionLabel, comparablePremise, visibleAssertionFields } from "./ahaPairedClaimClausesV2.js";
+import { reportedCountChange, comparisonClauses } from "./ahaInsightSynthesisContractV2.js";
+
+// A verbatim excerpt can predate a correction elsewhere in the same source.
+// Keep revisions local to one actor, measure and reporting period.
+const reportedCount = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9}) ([\p{L}-]+(?: [\p{L}-]+){0,3}) i ([\p{L}]+(?: \d{4})?|\d{4})$/u;
+
+// Normalize the period position for both source readings and claims.
+function periodLast(text) {
+  return text.replace(/^i ([\p{L}]+(?: \d{4})?|\d{4}) registrerte ([\p{L}-]+(?: [\p{L}-]+){0,5}?) ((?:flere |færre |like mange |(?:anslagsvis |omtrent |cirka |rundt |minst |høyst )?\d{1,9} )[\p{L}-]+(?: [\p{L}-]+){0,3}?)( (?:enn|som) .+)?$/u,
+    "$2 registrerte $3 i $1$4");
+}
+
+// Only an adjacent explicit record in this same text can establish the
+// subject of "tallet". Never carry context between quotes or sources.
+const countReference = /^i ([\p{L}]+(?: \d{4})?|\d{4}) var (?:tallet|antallet) (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9})$/u;
+
+function countReadings(text) {
+  const readings = [];
+  let previous = null;
+  for (const line of scopedSentences(text)) {
+    const revision = premiseRevisionLabel.test(line);
+    const normalized = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const match = reportedCount.exec(periodLast(normalized));
+    if (match) {
+      const [,actor,qualifier,value,measure,period] = match;
+      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision};
+      readings.push(record);
+      previous = /\b(?:og|eller)\b/u.test(actor+" "+measure) ? null : {actor,measure,record};
+      continue;
+    }
+    const reference = countReference.exec(normalized);
+    if (previous && reference) {
+      const [,period,qualifier,value] = reference;
+      const {actor,measure,record} = previous;
+      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,anchor:record});
+    }
+    previous = null;
+  }
+  return readings;
+}
+
+function currentScopedReadings(readings,key) {
+  const matching = readings.filter(item=>item.key === key);
+  return matching.slice(Math.max(0,matching.findLastIndex(item=>item.revision)));
+}
+
+const countComparison = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (flere|færre|like mange) ([\p{L}-]+(?: [\p{L}-]+){0,3}) i ([\p{L}]+(?: \d{4})?|\d{4}) (?:enn|som) (?:i )?([\p{L}]+(?: \d{4})?|\d{4})$/u;
+
+// A comparison needs two separately cited, current observations. A lower
+// or upper bound can establish a strict ordering, an estimate cannot.
+function countInterval(sources,key) {
+  let low = 0, high = Infinity;
+  const citedBy = new Set();
+  for (const {source,readings,cited} of sources) {
+    for (const item of currentScopedReadings(readings,key)) {
+      if (item.qualifier && !["minst","høyst"].includes(item.qualifier)) return null;
+      const value = Number(item.value);
+      if (item.qualifier !== "høyst") low = Math.max(low,value);
+      if (item.qualifier !== "minst") high = Math.min(high,value);
+      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier)) citedBy.add(source);
+      else return null;
+    }
+  }
+  return low <= high && citedBy.size ? {low,high,citedBy} : null;
+}
+
+function readComparison(line) {
+  const match = countComparison.exec(periodLast(comparablePremise(line)));
+  if (!match) return reportedCountChange(line);
+  const [,actor,direction,measure,left,right] = match;
+  return {actor,direction,measure,left,right};
+}
+
+// Limit segmentation to generated assertions containing a complete
+// comparison. Preserve the original source sentences and evidence quotes.
+function comparisonAssertions(field) {
+  return scopedSentences(String(field ?? "")).flatMap(line=>{
+    const parts = comparisonClauses(line);
+    return parts.length > 1 && parts.some(readComparison) ? parts : [line];
+  });
+}
+
+function unsupportedCountComparison(assertions,sourcesFor) {
+  const claims = assertions
+    .map(readComparison).filter(Boolean);
+  if (!claims.length) return false;
+  const sources = sourcesFor(countReadings);
+  return claims.some(({actor,direction,measure,left,right})=>{
+    const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
+    const a = interval(left), b = interval(right);
+    if (left === right || !a || !b || new Set([...a.citedBy,...b.citedBy]).size !== 2) return true;
+    if (direction === "flere") return a.low <= b.high;
+    if (direction === "færre") return a.high >= b.low;
+    return a.low !== a.high || b.low !== b.high || a.low !== b.low;
+  });
+}
+
+// Attributed assessments must retain the speaker, subject and judgment.
+// A correction only supersedes the same speaker's assessment of that subject.
+const assessmentPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (vurderer|vurderte) ([\p{L}-]+(?: [\p{L}-]+){0,5}) som (.+)$/u;
+const opinionPattern = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (mener|mente) at ([\p{L}-]+(?: [\p{L}-]+){0,5}?) (er|var) (.+)$/u;
+
+// Normalize only complete adequacy judgments. Keep modality, negation
+// and the time of both the attribution and the assessment explicit.
+const adequacy = /^(?:(kanskje|trolig|sannsynligvis) )?(nok|tilstrekkelig|ikke nok|ikke tilstrekkelig|utilstrekkelig)$/u;
+// Only split contrasts when each side names its own speaker and judgment.
+// Otherwise the trailing words may qualify the first assessment.
+function assessmentClauses(sentence) {
+  const parts = sentence.split(/,\s+(?:men|mens)\s+|;\s*/iu);
+  if (parts.length === 1) return parts;
+  return parts.every(part=>{
+    const statement = comparablePremise(part.replace(premiseRevisionLabel,""));
+    return assessmentPattern.test(statement) || opinionPattern.test(statement);
+  }) ? parts : [sentence];
+}
+
+function assessments(text) {
+  const result = [];
+  for (const line of scopedSentences(text).flatMap(assessmentClauses)) {
+    const statement = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const direct = assessmentPattern.exec(statement);
+    const opinion = direct ? null : opinionPattern.exec(statement);
+    if (!direct && !opinion) continue;
+    const [,speaker,verb,subject] = direct ?? opinion;
+    const judgment = direct ? direct[4] : opinion[5];
+    const match = adequacy.exec(judgment);
+    const past = verb === "vurderte" || verb === "mente";
+    const time = past ? "var" : "er";
+    const key = [speaker,time,subject,opinion?.[4] ?? time];
+    const equivalent = match && (!opinion || opinion[4] === time);
+    const normalized = equivalent && (["nok","tilstrekkelig"].includes(match[2]) ? "nok" : "ikke nok");
+    const meaning = equivalent
+      ? [match[1],normalized].join("|")
+      : [verb,judgment].join("|");
+    const stance = equivalent && !match[1] ? normalized : judgment;
+    result.push({key:key.join("|"),judgment:meaning,revision:premiseRevisionLabel.test(line),
+      speaker,time,subject,stance,subjectTime:opinion?.[4] ?? time});
+  }
+  return result;
+}
+
+// Different words alone do not establish disagreement. Only compare
+// explicit positions on the same scale, in adjacent attributed clauses.
+const stancePairs = [["lav","høy"],["lavt","høyt"],["realistisk","urealistisk"],["nok","ikke nok"]];
+const agreementClaim = /^(de|alle tre|de tre|[\p{L}-]+(?: [\p{L}-]+){0,5} og [\p{L}-]+(?: [\p{L}-]+){0,5}) (er|var) (enige|uenige)(?: om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?(?:, men (enige|uenige) om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?$/u;
+
+function supportsAgreement(readings,claim) {
+  const [,group,time,relation,topic,otherRelation,otherTopic] = claim;
+  const all = new Set(readings.map(item=>item.speaker));
+  const speakers = group.includes(" og ") ? new Set(group.split(" og ")) : all;
+  if ((group.includes(" og ") && speakers.size !== 2) || speakers.size < 2 || (group.endsWith(" tre") && speakers.size !== 3)) return false;
+  if (otherRelation && (!topic || topic === otherTopic)) return false;
+  const selected = readings.filter(item=>speakers.has(item.speaker));
+  const subjects = new Set(selected.map(item=>item.subject));
+  if (!topic && subjects.size !== 1) return false;
+
+  function supports(subject,expected) {
+    const positions = new Map();
+    for (const item of selected) {
+      if (subject && item.subject !== subject) continue;
+      if (item.time !== time || item.subjectTime !== time) return false;
+      if (positions.has(item.speaker) && positions.get(item.speaker) !== item.stance) return false;
+      positions.set(item.speaker,item.stance);
+    }
+    if (positions.size !== speakers.size) return false;
+    const values = new Set(positions.values());
+    if (!stancePairs.some(pair=>[...values].every(value=>pair.includes(value)))) return false;
+    // A split vote establishes lack of consensus, not pairwise disagreement.
+    if (expected === "enige") return values.size === 1;
+    return values.size > 1 && !group.endsWith(" tre");
+  }
+  return supports(topic,relation) && (!otherRelation || supports(otherTopic,otherRelation));
+}
+
+function unsupportedAgreement(text) {
+  let readings = [];
+  for (const line of scopedSentences(text).flatMap(assessmentClauses)) {
+    if (!line.trim()) continue;
+    const claim = agreementClaim.exec(comparablePremise(line));
+    if (claim) {
+      if (!supportsAgreement(readings,claim)) return true;
+      continue;
+    }
+    const [record] = assessments(line);
+    if (record) readings.push(record);
+    else readings = [];
+  }
+  return false;
+}
+
+function unsupportedMixedSummary(text,counts,support,opinions,quotes,sourcesFor) {
+  const independent = new Set();
+  for (const count of counts) {
+    const sources = support.get(count);
+    if (sources.size === 1) independent.add([...sources][0]);
+  }
+  const sources = ["note","article"];
+  for (const claim of opinions) {
+    const matches = [];
+    for (const {source,readings,cited} of sourcesFor(assessments)) {
+      const current = currentScopedReadings(readings,claim.key);
+      if (!current.length) continue;
+      if (current.some(item=>item.judgment !== claim.judgment)) return true;
+      if (cited.some(item=>
+        item.key === claim.key && item.judgment === claim.judgment)) matches.push(source);
+    }
+    if (!matches.length) return true;
+    if (matches.length === 1) independent.add(matches[0]);
+  }
+  if (counts.length + opinions.length < 2 || independent.size === 2) return false;
+
+  // A generic recommendation cannot replace missing evidence. Allow a
+  // separately quoted contextual sentence, excluding repeated count claims.
+  const cited = sources.map(source=>new Set(quotes[source].flatMap(scopedSentences).map(comparablePremise)));
+  for (const line of scopedSentences(text)) {
+    const statement = comparablePremise(line);
+    if (!statement || countReadings(line).length || countReference.test(statement) || assessments(line).length) continue;
+    for (const [index,source] of sources.entries()) {
+      if (cited[index].has(statement) && !cited[1-index].has(statement)) independent.add(source);
+    }
+  }
+  return independent.size !== 2;
+}
+
+// Keep the attribution attached to its proposition. A quote of the
+// embedded words alone cannot turn an assumption into a recorded fact.
+const attributedAction = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (vedtok|har vedtatt|besluttet|har besluttet|anbefaler|anbefalte|foreslår|foreslo) å (.+)$/u;
+const attributedAssumption = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (antar|antok|tror|trodde|anslår|anslo) at (.+)$/u;
+function statusStatements(text) {
+  return scopedSentences(text).map(line=>{
+    const statement = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const action = /^(?:jeg|vi) (?:anbefaler|foreslår) å /u.test(statement) ? null : attributedAction.exec(statement);
+    const assumption = attributedAssumption.exec(statement);
+    const key = action ? "action|"+action[1]+"|"+action[3] : "fact|"+(assumption?.[3] ?? statement);
+    return {statement,key,assumed:assumption?.[3],attributed:!!(action || assumption),
+      revision:premiseRevisionLabel.test(line)};
+  });
+}
+
+function unsupportedStatementStatus(assertions,sourcesFor) {
+  const claims = assertions.flatMap(statusStatements);
+  if (!claims.length) return false;
+  const sources = sourcesFor(statusStatements);
+  return claims.some(claim=>{
+    if (!claim.attributed && !sources.some(({readings})=>readings.some(r=>r.assumed === claim.statement))) return false;
+    return !sources.some(({readings,cited})=>
+      cited.some(item=>item.statement === claim.statement) &&
+      currentScopedReadings(readings,claim.key).some(item=>item.statement === claim.statement));
+  });
+}
+
+function unsupportedReportedCount(candidate, quotes, sourcesFor, insight, opinions) {
+  const claims = insight.concat(visibleAssertionFields.filter(field=>field !== "insight")
+    .flatMap(field=>countReadings(String(candidate[field] ?? ""))));
+  if (!claims.length) return false;
+  const support = new Map(claims.map(claim=>[claim,new Set()]));
+  for (const {source,cited,readings} of sourcesFor(countReadings)) {
+    for (const claim of claims) {
+      if (!cited.some(item=>item.key === claim.key)) continue;
+      const relevant = currentScopedReadings(readings,claim.key);
+      if (!relevant.length) continue;
+      const supports = item=>item.value === claim.value && (item.qualifier === claim.qualifier ||
+        (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
+      if (!relevant.every(supports) ||
+          !cited.some(item=>item.key === claim.key && supports(item))) return true;
+      support.get(claim).add(source);
+    }
+  }
+  // A missing actor/measure/period match is just as significant as a
+  // conflicting value. Topic overlap alone cannot substantiate a number.
+  if (claims.some(claim=>support.get(claim).size === 0)) return true;
+
+  if (insight.length && unsupportedMixedSummary(candidate.insight,insight,support,opinions,quotes,sourcesFor)) return true;
+  for (const claim of claims) {
+    if (!claim.anchor) continue;
+    const first = support.get(claim.anchor), second = support.get(claim);
+    if (!first.size || !second.size || new Set([...first,...second]).size !== 2) return true;
+  }
+  return false;
+}
+
+export function pairedStatementErrors(candidate, quotes, pair) {
+  // Keep readings local to this candidate. Parse each quote separately so
+  // adjacent excerpts cannot supply context for one another.
+  const cache = new Map();
+  function sourcesFor(read) {
+    if (!cache.has(read)) {
+      cache.set(read, ["note","article"].map(source=>({
+        source, readings:read(pair[source]), cited:quotes[source].flatMap(read)
+      })));
+    }
+    return cache.get(read);
+  }
+
+  const errors = [];
+  const assertions = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field]));
+  if (unsupportedCountComparison(assertions,sourcesFor)) errors.push("paired_count_comparison_not_supported");
+  const summary = String(candidate.insight ?? "");
+  const counts = countReadings(summary);
+  const opinions = assessments(summary);
+  if (opinions.length && unsupportedAgreement(summary)) errors.push("paired_agreement_not_supported");
+  if (unsupportedStatementStatus(assertions,sourcesFor)) errors.push("paired_statement_status_not_supported");
+  if (unsupportedReportedCount(candidate,quotes,sourcesFor,counts,opinions)) errors.push("paired_count_not_confirmed");
+  if (opinions.length && !counts.length &&
+      unsupportedMixedSummary(summary,counts,new Map(),opinions,quotes,sourcesFor)) {
+    errors.push("paired_assessment_not_confirmed");
+  }
+  return errors;
+}
