@@ -1,0 +1,7 @@
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const load=v=>JSON.parse(fs.readFileSync("knowledge/klisjebibliotek/timeline.paradisavisa.v"+v+".json","utf8"));
+const a=load(48),b=load(49),expected=new Map([[756,"Alle vet at"],[795,"Så enkelt er det."],[524,"gå på akkord med sine egne etiske prinsipper"],[370,"Ting tar tid"]]);
+assert.equal(b.entries.length,1000);assert.equal(b.entries.filter(e=>e.text_review).length,212);assert.equal(b.entries.filter(e=>e.text_review?.type==="originalspråk i digital utgave").length,204);assert.equal(b.entries.filter(e=>e.date_review).length,7);
+for(const k of ["journeys","families","periods","revision"])assert.deepEqual(b[k],a[k]);
+let changed=0;for(let i=0;i<a.entries.length;i++){const p=a.entries[i],q=b.entries[i],e=expected.get(Number(p.id.slice(5)));if(!e){assert.deepEqual(q,p);continue;}changed++;const {text_review,...rest}=q;assert.deepEqual(rest,p);assert.ok(!p.text_review);assert.equal(text_review.type,"originalspråk i digital utgave");assert.ok(text_review.evidence.includes(e));assert.equal(text_review.url,p.sources[0].url);assert.ok(text_review.location);}assert.equal(changed,4);
+const active=fs.readFileSync("js/ahaKlisjeverkstedPage.js","utf8").match(/load\("(knowledge\/klisjebibliotek\/timeline\.paradisavisa\.v\d+\.json)"\)/)?.[1];assert.ok(active);const m=new Map(JSON.parse(fs.readFileSync(active,"utf8")).entries.map(e=>[e.id,e]));assert.ok(b.entries.every(e=>m.has(e.id)&&(!e.text_review||m.get(e.id).text_review)));
