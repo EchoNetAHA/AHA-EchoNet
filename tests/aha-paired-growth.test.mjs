@@ -629,3 +629,41 @@ test("indirect agreement requires two comparable current positions",async()=>{
     }
   }
 });
+
+test("agreement follows the selected speakers and each named topic",async()=>{
+  const a="Styret vurderer risikoen som lav.";
+  const b="Ledelsen vurderer risikoen som lav.";
+  const c="Utvalget vurderer risikoen som høy.";
+  const p="Styret vurderer planen som realistisk.";
+  const q="Ledelsen vurderer planen som urealistisk.";
+  const group = a+" "+b, first = a+" "+p, second = b+" "+q;
+  for (const [left,right,conclusion,valid] of [
+    [group,c,"Alle tre er enige om risikoen.",false],
+    [group,c.replace("høy","lav"),"Alle tre er enige om risikoen.",true],
+    [group,c,"Styret og ledelsen er enige om risikoen.",true],
+    [group,c,"Styret og utvalget er enige om risikoen.",false],
+    [group,c,"Utvalget og styret er uenige om risikoen.",true],
+    [group,c,"Styret og rådet er enige om risikoen.",false],
+    [group,c,"De er enige.",false],
+    [group,c,"De er uenige om risikoen.",true],
+    [a,b,"Alle tre er enige om risikoen.",false],
+    [first,second,"De er enige om risikoen, men uenige om planen.",true],
+    [first,second,"De er uenige om risikoen, men enige om planen.",false],
+    [first,second,"De er enige om risikoen.",true],
+    [first,second,"De er enige.",false],
+    [first,second,"De er uenige om planen.",true],
+    [first,b,"De er enige om risikoen, men uenige om planen.",false],
+    [first,second,"De er enige om risikoen, men uenige om kostnaden.",false],
+    [first,second.replace("urealistisk","kanskje urealistisk"),"De er enige om risikoen, men uenige om planen.",false]
+  ]) for (const reverse of [false,true]) for (const order of [[left,right],[right,left]]) {
+    const pair = ["Referat. "+left,"Status. "+right];
+    if (reverse) pair.reverse();
+    const evidence = pair.map(quote=>({quote,role:"supports"}));
+    const insight = order.join(" ")+" "+conclusion;
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight,abstraction:"Sammenlign vurderingene.",why_it_matters:"Avklar grunnlaget før møtet.",uncertainty:"",evidence}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({insight,errors:result.validation_errors}));
+    if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    else assert.ok(result.validation_errors.includes("candidate:0:paired_agreement_not_supported"));
+  }
+});

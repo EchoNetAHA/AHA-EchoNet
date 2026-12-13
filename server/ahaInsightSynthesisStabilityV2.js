@@ -672,19 +672,50 @@ function assessments(text) {
 // Different words alone do not establish disagreement. Only compare
 // explicit positions on the same scale, in adjacent attributed clauses.
 const stancePairs = [["lav","høy"],["lavt","høyt"],["realistisk","urealistisk"],["nok","ikke nok"]];
-const agreementClaim = /^de (er|var) (enige|uenige)(?: om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?$/u;
+const agreementClaim = /^(de|alle tre|de tre|[\p{L}-]+(?: [\p{L}-]+){0,5} og [\p{L}-]+(?: [\p{L}-]+){0,5}) (er|var) (enige|uenige)(?: om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?(?:, men (enige|uenige) om ([\p{L}-]+(?: [\p{L}-]+){0,5}))?$/u;
+
+function supportsAgreement(records,claim) {
+  const [,group,time,relation,topic,otherRelation,otherTopic] = claim;
+  const all = new Set(records.map(item=>item.speaker));
+  const speakers = group.includes(" og ") ? new Set(group.split(" og ")) : all;
+  if ((group.includes(" og ") && speakers.size !== 2) || speakers.size < 2 || (group.endsWith(" tre") && speakers.size !== 3)) return false;
+  if (otherRelation && (!topic || topic === otherTopic)) return false;
+  const selected = records.filter(item=>speakers.has(item.speaker));
+  const subjects = new Set(selected.map(item=>item.subject));
+  if (!topic && subjects.size !== 1) return false;
+
+  function supports(subject,expected) {
+    const positions = new Map();
+    for (const item of selected) {
+      if (subject && item.subject !== subject) continue;
+      if (item.time !== time || item.subjectTime !== time) return false;
+      if (positions.has(item.speaker) && positions.get(item.speaker) !== item.stance) return false;
+      positions.set(item.speaker,item.stance);
+    }
+    if (positions.size !== speakers.size) return false;
+    const values = new Set(positions.values());
+    if (!stancePairs.some(pair=>[...values].every(value=>pair.includes(value)))) return false;
+    // A split vote establishes lack of consensus, not pairwise disagreement.
+    if (expected === "enige") return values.size === 1;
+    return values.size > 1 && !group.endsWith(" tre");
+  }
+  return supports(topic,relation) && (!otherRelation || supports(otherTopic,otherRelation));
+}
+
 function unsupportedAgreement(text) {
-  const clauses = scopedSentences(text).flatMap(assessmentClauses).filter(line=>line.trim());
-  return clauses.some((line,index)=>{
+  let records = [];
+  for (const line of scopedSentences(text).flatMap(assessmentClauses)) {
+    if (!line.trim()) continue;
     const claim = agreementClaim.exec(comparablePremise(line));
-    if (!claim) return false;
-    const [a,b] = clauses.slice(Math.max(0,index-2),index).map(part=>assessments(part)[0]);
-    if (!a || !b || a.speaker === b.speaker || a.subject !== b.subject ||
-        (claim[3] && claim[3] !== a.subject) ||
-        [a,b].some(item=>item.time !== claim[1] || item.subjectTime !== claim[1])) return true;
-    const comparable = stancePairs.some(pair=>pair.includes(a.stance) && pair.includes(b.stance));
-    return !comparable || (a.stance === b.stance) !== (claim[2] === "enige");
-  });
+    if (claim) {
+      if (!supportsAgreement(records,claim)) return true;
+      continue;
+    }
+    const [record] = assessments(line);
+    if (record) records.push(record);
+    else records = [];
+  }
+  return false;
 }
 
 function unsupportedMixedSummary(text,counts,support,opinions,quotes,pair) {
