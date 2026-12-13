@@ -1699,3 +1699,16 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V92 – fravær av direkte treff gir ikke betydningsgodkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const word of ["dølamoral","flettstaur","sprekkåpent","taterbytte","et perlekjede av latter","sukkertøybryster","kladdkokt ris","overdimensjonale samtaler","rote i spinatsuppen","ruse sine krigsmaskiner","han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er"]){
+  const row=review.entries.find(e=>e.headword===word);
+  assert.ok(row);
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.equal(row.evidence_urls.length,0);
+  assert.match(row.reason,/fravær av treff er ikke fraværsbevis/);
+ }
+}
