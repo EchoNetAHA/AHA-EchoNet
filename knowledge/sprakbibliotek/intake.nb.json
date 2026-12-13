@@ -12,7 +12,8 @@
     "notat_7",
     "ordskatt_01",
     "ordskatt_02",
-    "ordskatt_03"
+    "ordskatt_03",
+    "ordskatt_04"
   ],
   "entries": [
     {
@@ -49961,6 +49962,673 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01229",
+      "headword": "dagning",
+      "original_forms": [
+        "dagning"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overgangen fra natt til dag; i overført betydning en begynnende bedring.",
+      "sources": [
+        {
+          "title": "NAOB – dagning",
+          "url": "https://naob.no/ordbok/dagning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av dagne med -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dagning",
+            "url": "https://naob.no/ordbok/dagning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01230",
+      "headword": "demring",
+      "original_forms": [
+        "demring"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overgangslyset mellom natt og dag, særlig før solen står opp.",
+      "sources": [
+        {
+          "title": "NAOB – demring",
+          "url": "https://naob.no/ordbok/demringen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av demre med -ing etter tysk Dämmerung.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – demring",
+            "url": "https://naob.no/ordbok/demringen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01231",
+      "headword": "solsprett",
+      "original_forms": [
+        "solsprett"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Soloppgang eller de første strålene som treffer for eksempel fjelltoppene.",
+      "sources": [
+        {
+          "title": "NAOB – solsprett",
+          "url": "https://naob.no/ordbok/solsprett",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensetning med sprett som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – solsprett",
+            "url": "https://naob.no/ordbok/solsprett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01232",
+      "headword": "blåne",
+      "original_forms": [
+        "blåne"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som substantiv: fjernt landskap som får et blålig preg mot horisonten. Som verb: få eller gi et blålig fargeskjær.",
+      "sources": [
+        {
+          "title": "NAOB – blåne",
+          "url": "https://naob.no/ordbok/bl%C3%A5ne_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "NAOB – blåne",
+          "url": "https://naob.no/ordbok/bl%C3%A5ne_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv",
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbet er avledet av blå; substantivet er knyttet til verbet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blåne",
+            "url": "https://naob.no/ordbok/bl%C3%A5ne_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          },
+          {
+            "title": "NAOB – blåne",
+            "url": "https://naob.no/ordbok/bl%C3%A5ne_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01233",
+      "headword": "blåning",
+      "original_forms": [
+        "blåning"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Det å bli eller gjøre blå; poetisk også blålig luft eller en dyp tone i farge eller klang.",
+      "sources": [
+        {
+          "title": "NAOB – blåning",
+          "url": "https://naob.no/ordbok/bl%C3%A5ning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "farger_og_former"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av blåne med -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blåning",
+            "url": "https://naob.no/ordbok/bl%C3%A5ning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01234",
+      "headword": "skodde",
+      "original_forms": [
+        "skodde"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som substantiv: tåke, også billedlig om noe som tilslører. Som verb: dekke med tåke eller danne tåke.",
+      "sources": [
+        {
+          "title": "NAOB – skodde",
+          "url": "https://naob.no/ordbok/skodde_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "NAOB – skodde",
+          "url": "https://naob.no/ordbok/skodde_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv",
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Substantivet har nordiske paralleller og er trolig beslektet med engelsk shadow og tysk Schatten; verbet er avledet av substantivet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skodde",
+            "url": "https://naob.no/ordbok/skodde_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          },
+          {
+            "title": "NAOB – skodde",
+            "url": "https://naob.no/ordbok/skodde_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01235",
+      "headword": "solgang",
+      "original_forms": [
+        "solgang"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Solens tilsynelatende ferd over himmelen; sjeldnere brukt både om soloppgang og solnedgang.",
+      "sources": [
+        {
+          "title": "NAOB – solgang",
+          "url": "https://naob.no/ordbok/solgang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01236",
+      "headword": "svalhet",
+      "original_forms": [
+        "svalhet"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Poetisk ord for behagelig kjølig luft eller en følelse av kjølighet.",
+      "sources": [
+        {
+          "title": "NAOB – svalhet",
+          "url": "https://naob.no/ordbok/svalhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "poetisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av sval med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svalhet",
+            "url": "https://naob.no/ordbok/svalhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01237",
+      "headword": "fornemmelse",
+      "original_forms": [
+        "fornemmelse"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et sanseinntrykk eller en intuitiv følelse av noe, også uten sikker kunnskap.",
+      "sources": [
+        {
+          "title": "NAOB – fornemmelse",
+          "url": "https://naob.no/ordbok/fornemmelsen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av fornemme med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fornemmelse",
+            "url": "https://naob.no/ordbok/fornemmelsen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01238",
+      "headword": "åsyn",
+      "original_forms": [
+        "åsyn"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært ord for ansikt; eldre også om det å se på noe eller være i noens nærvær.",
+      "sources": [
+        {
+          "title": "NAOB – åsyn",
+          "url": "https://naob.no/ordbok/%C3%A5syn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ásýn og ásjón.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åsyn",
+            "url": "https://naob.no/ordbok/%C3%A5syn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01239",
+      "headword": "salighet",
+      "original_forms": [
+        "salighet"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En tilstand av fullkommen lykke; i religiøs språkbruk også frelse og del i evig liv.",
+      "sources": [
+        {
+          "title": "NAOB – salighet",
+          "url": "https://naob.no/ordbok/salighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av salig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – salighet",
+            "url": "https://naob.no/ordbok/salighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01240",
+      "headword": "livslede",
+      "original_forms": [
+        "livslede"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterær betegnelse på tretthet ved livet eller dyp mangel på livsglede.",
+      "sources": [
+        {
+          "title": "NAOB – livslede",
+          "url": "https://naob.no/ordbok/livslede",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01241",
+      "headword": "besindig",
+      "original_forms": [
+        "besindig"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rolig og behersket, særlig når man vurderer eller møter en vanskelig situasjon.",
+      "sources": [
+        {
+          "title": "NAOB – besindig",
+          "url": "https://naob.no/ordbok/besindig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av besinne med -ig; har en middelhøytysk parallell.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – besindig",
+            "url": "https://naob.no/ordbok/besindig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01242",
+      "headword": "avsindig",
+      "original_forms": [
+        "avsindig"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fra seg, desperat eller ekstrem; også forsterkende i muntlig språk. Eldre bruk om sinnssykdom er foreldet.",
+      "sources": [
+        {
+          "title": "NAOB – avsindig",
+          "url": "https://naob.no/ordbok/avsindige",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eldre dansk, via middelnedertysk afsinnich med påvirkning fra latin demens.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – avsindig",
+            "url": "https://naob.no/ordbok/avsindige",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01243",
+      "headword": "sindig",
+      "original_forms": [
+        "sindig"
+      ],
+      "batches": [
+        "ordskatt_04"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som handler rolig og veloverveid, uten å la seg rive med.",
+      "sources": [
+        {
+          "title": "NAOB – sindig",
+          "url": "https://naob.no/ordbok/sindig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig via dansk fra middelnedertysk sinnich.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sindig",
+            "url": "https://naob.no/ordbok/sindig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -50005,7 +50673,8 @@
     "notat_7": "Farger og former",
     "ordskatt_01": "Ordskatten – natur, følelser og karakter",
     "ordskatt_02": "Ordskatten – litterære ord og sinnelag",
-    "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag"
+    "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag",
+    "ordskatt_04": "Ordskatten – dagning, natur og sanser"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
