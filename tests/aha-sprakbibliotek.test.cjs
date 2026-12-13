@@ -1556,7 +1556,8 @@ assert.equal(byWord("hasidisk mundur").sources[1].url,"https://snl.no/ortodoks_j
 assert.match(byWord("hasidisk mundur").meaning,/ikke direkte belagt/);
 
 // V77 – synonymbelegg med uttrykkelig avgrensning
-assert.ok(byWord("autovogn").review_flags.includes("uavklart_form"));
+// V111: exact form attested; historical use and note referent remain uncertain.
+assert.ok(!byWord("autovogn").review_flags.includes("uavklart_form"));
 assert.equal(byWord("autovogn").sources[0].url,"https://kryssord.no/kryssordbok/bil");
 assert.match(byWord("autovogn").meaning,/historisk bruk/);
 assert.equal(byWord("forvisserlig").status,"kandidat");
@@ -1919,4 +1920,16 @@ for(const [word,url,limitation] of [
   assert.equal(byWord(word).status,'kandidat');
   assert.equal(byWord(word).meaning,null);
  }
+}
+
+// V111 – exact spelling does not imply historical provenance or normativity.
+{
+ const row=byWord('autovogn');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.match(row.meaning,/ikke historisk bruk, alder, normering/);
+ assert.ok(row.sources.some(s=>s.url==='https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/' && s.checked_on==='2026-12-13'));
+ const ved=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json')).entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/13\. februar 2009/);
+ assert.ok(!ved.evidence_urls.some(u=>u.includes('fluefiskesiden.no')));
 }
