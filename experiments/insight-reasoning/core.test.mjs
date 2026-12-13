@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {runComparison,validateCase,checkCandidate} from "./core.mjs";
+const input={question:"Hva betyr dette for levering?",sources:[{id:"A",text:"Leveransen er planlagt klokken 08:00."},{id:"B",text:"Porten åpner klokken 09:00."}]};
+const candidate={status:"insight",claim:"Planlagt levering ligger én time før portåpning.",epistemic:"inference",evidence:[{source_id:"A",quote:input.sources[0].text,premise:"Planlagt levering 08:00"},{source_id:"B",quote:input.sources[1].text,premise:"Porten åpner 09:00"}],rationale:"09:00 minus 08:00 er 60 minutter.",limitation:"Faktisk leveringstid er ukjent.",next_check:"Avklar mottak før portåpning."};
+const baseline={answer:"Leveringen er planlagt før porten åpner."};
+function fixture(...answers){const requests=[];return {requests,client:{responses:{create:async request=>{requests.push(request);return {status:"completed",output_text:JSON.stringify(answers.shift())};}}}};}
+test("model-first experiment, source-bound, same input in both arms",async()=>{
+ const {client,requests}=fixture(baseline,candidate,{verdict:"accept",reason:"Both sources support the planned gap."});
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"candidate");assert.equal(r.calls,3);assert.equal(requests.length,3);
+ assert.deepEqual(JSON.parse(requests[0].input[1].content),JSON.parse(requests[1].input[1].content));
+ assert.ok(requests.every(r=>r.store===false&&r.model==="test-model"));
+});
+test("fabricated or wrongly attributed quote cannot reach review",async()=>{
+ const invalid={...candidate,evidence:[{...candidate.evidence[0],source_id:"B"},candidate.evidence[1]]};
+ const {client,requests}=fixture(baseline,invalid);
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"blocked");assert.equal(r.reason,"invalid_quote");assert.equal(requests.length,2);
+});
+test("one source is insufficient",()=>{
+ assert.equal(checkCandidate({...candidate,evidence:[candidate.evidence[0],candidate.evidence[0]]},validateCase(input)),"missing_second_source");
+});
+test("review rejection never returns the rejected candidate",async()=>{
+ const {client}=fixture(baseline,candidate,{verdict:"reject",reason:"Unsupported assumption."});
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"blocked");assert.equal(r.candidate,undefined);
+});
+test("abstention is a successful research outcome",async()=>{
+ const {client,requests}=fixture(baseline,{status:"abstain",claim:"",epistemic:"none",evidence:[],rationale:"",limitation:"Ingen ny sammenheng.",next_check:""});
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"abstained");assert.equal(requests.length,2);
+});
+test("reject duplicate sources before any model call",async()=>{
+ const {client,requests}=fixture();
+ await assert.rejects(runComparison({client,model:"test-model",input:{...input,sources:[input.sources[0],{id:"B",text:input.sources[0].text}]}}),/invalid_case/);
+ assert.equal(requests.length,0);
+});
+test("provider failure is not a fabricated answer",async()=>{
+ const client={responses:{create:async()=>{throw new Error("provider unavailable");}}};
+ await assert.rejects(runComparison({client,model:"test-model",input}),/provider unavailable/);
+});
