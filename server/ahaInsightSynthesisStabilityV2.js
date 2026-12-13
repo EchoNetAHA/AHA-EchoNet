@@ -13,7 +13,7 @@ import { checkDescriptiveBusGap, checkSecondaryBusGap } from "./ahaPairedBusGapV
 import { reviewablePairedClause, splitPairedContrasts } from "./ahaPairedClaimClausesV2.js";
 import { overstatesRespondentPercentage, respondentRateEvidence, volunteerSampleErrors } from "./ahaPairedRespondentRateV2.js";
 import { hasPlannedWorkAssertedComplete, documentDeferralEvidence } from "./ahaPairedCompletionStatusV2.js";
-import { semanticContentTokens, reportedCountChange } from "./ahaInsightSynthesisContractV2.js";
+import { semanticContentTokens, reportedCountChange, comparisonClauses } from "./ahaInsightSynthesisContractV2.js";
 
 const MAX_VALIDATION_ATTEMPTS = 4;
 const SYNTHESIS_TEMPERATURE = 0.2;
@@ -603,14 +603,25 @@ function countInterval(sources,key) {
   return low <= high && citedBy.size ? {low,high,citedBy} : null;
 }
 
+function readComparison(line) {
+  const match = countComparison.exec(periodLast(comparablePremise(line)));
+  if (!match) return reportedCountChange(line);
+  const [,actor,direction,measure,left,right] = match;
+  return {actor,direction,measure,left,right};
+}
+
+// Limit segmentation to generated assertions containing a complete
+// comparison. Preserve the original source sentences and evidence quotes.
+function comparisonAssertions(field) {
+  return scopedSentences(String(field ?? "")).flatMap(line=>{
+    const parts = comparisonClauses(line);
+    return parts.length > 1 && parts.some(readComparison) ? parts : [line];
+  });
+}
+
 function unsupportedCountComparison(candidate,quotes,pair) {
-  const claims = visibleAssertionFields.flatMap(field=>scopedSentences(String(candidate[field] ?? "")))
-    .map(line=>{
-      const match = countComparison.exec(periodLast(comparablePremise(line)));
-      if (!match) return reportedCountChange(line);
-      const [,actor,direction,measure,left,right] = match;
-      return {actor,direction,measure,left,right};
-    }).filter(Boolean);
+  const claims = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field]))
+    .map(readComparison).filter(Boolean);
   if (!claims.length) return false;
   const sources = ["note","article"].map(source=>({
     source, readings:countReadings(pair[source]), cited:quotes[source].flatMap(countReadings)
@@ -768,7 +779,7 @@ function statusStatements(text) {
 }
 
 function unsupportedStatementStatus(candidate,quotes,pair) {
-  const claims = visibleAssertionFields.flatMap(field=>statusStatements(String(candidate[field] ?? "")));
+  const claims = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field])).flatMap(statusStatements);
   const sources = ["note","article"].map(source=>({
     records:statusStatements(pair[source]), cited:quotes[source].flatMap(statusStatements)
   }));

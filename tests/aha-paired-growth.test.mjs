@@ -701,3 +701,29 @@ test("paired summaries preserve decisions, advice and assumptions in every visib
     else assert.ok(result.validation_errors.includes("candidate:0:paired_statement_status_not_supported"));
   }
 });
+
+test("joined comparisons retain their evidence and the status of adjacent claims",async()=>{
+  const a="Lageret registrerte 40 leveranser i mars.";
+  const b="Lageret registrerte 55 leveranser i april.";
+  const decision="Styret vedtok å utvide lageret.";
+  const assumption="Ledelsen antar at lageret er fullt.";
+  const changed=b+" Rettelse: "+b.replace("55","30");
+  for (const trend of ["Lageret registrerte flere leveranser i april enn i mars",
+      "Antallet leveranser i lageret steg fra mars til april","Antallet leveranser i lageret økte fra mars til april"]) {
+    for (const [record,claim,valid] of [
+      [b+" "+decision,decision,true],[b+" "+decision.replace("vedtok","anbefaler"),decision,false],
+      [b+" "+assumption,assumption,true],[b+" "+assumption,"Lageret er fullt.",false],
+      [changed+" "+decision,decision,false],[b+" "+decision,"Det skyldes mer salg fordi prisene falt.",false]
+    ]) for (const reverse of [false,true]) for (const swapped of [false,true]) {
+      const pair = reverse ? [record,a] : [a,record];
+      const parts = [trend,claim.slice(0,-1)];
+      if (swapped) parts.reverse();
+      const insight = parts[0]+", og "+parts[1].toLowerCase()+".";
+      const evidence = pair.map(quote=>({quote,role:"supports"}));
+      const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+        insight,abstraction:"Sammenlign månedene.",why_it_matters:"Sjekk grunnlaget for planen.",uncertainty:"",evidence}]);
+      assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({insight,record,errors:result.validation_errors}));
+      if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    }
+  }
+});

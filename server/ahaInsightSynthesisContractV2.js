@@ -53,11 +53,16 @@ const openCheckExtraClause = /\b(?:og|eller|men|som|der|uten|selv)\b/iu;
 // sentence shape used by the paired count evidence check.
 export function reportedCountChange(sentence) {
   const text = sentence.trim().toLowerCase().replace(/\s+/gu," ");
-  const match = /^antall(?:et)? ([\p{L}-]+(?: [\p{L}-]+){0,3}) (?:ved|hos|på) ([\p{L}-]+(?: [\p{L}-]+){0,5}) (økte|steg|falt|sank|var uendret) fra ([\p{L}]+(?: \d{4})?|\d{4}) til ([\p{L}]+(?: \d{4})?|\d{4})[.!]?$/u.exec(text);
+  const match = /^antall(?:et)? ([\p{L}-]+(?: [\p{L}-]+){0,3}) (?:ved|hos|på|i) ([\p{L}-]+(?: [\p{L}-]+){0,5}) (økte|steg|falt|sank|var uendret) fra ([\p{L}]+(?: \d{4})?|\d{4}) til ([\p{L}]+(?: \d{4})?|\d{4})[.!]?$/u.exec(text);
   if (!match) return null;
   const [,measure,actor,verb,right,left] = match;
   const direction = {økte:"flere",steg:"flere",falt:"færre",sank:"færre","var uendret":"like mange"}[verb];
   return {actor,measure,direction,left,right};
+}
+
+// Do not split noun lists or discard the second clause during causal review.
+export function comparisonClauses(sentence) {
+  return sentence.split(/,\s+(?:og|men|mens)\s+/iu);
 }
 
 function causalLanguageInInsight(insight, paired) {
@@ -71,6 +76,10 @@ function causalLanguageInInsight(insight, paired) {
   // In this bounded form the measured quantity itself rises; there is no
   // causal subject. The paired evidence gate checks both cited records.
   return openChecksScreened.split(/(?<=[.!?])\s+|[\r\n]+/u)
+    .flatMap(line=>{
+      const parts = comparisonClauses(line);
+      return parts.some(reportedCountChange) ? parts : [line];
+    })
     .some(sentence=>{
       if (reportedCountChange(sentence)?.direction === "flere") {
         sentence = sentence.replace(/\s+økte\s+fra\s+/iu," steg fra ");
