@@ -1946,3 +1946,15 @@ for(const [word,url,limitation] of [
  assert.ok(non.sources.some(s=>s.url==='https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Kjeldearkiv%3AFimbul_nr_22_-_2004'));
  assert.match(non.meaning,/sekundær gjengivelse av Ryghs navneforklaring/);
 }
+
+// V113 – directly checked dialect evidence is not full-phrase attestation.
+for(const [word,urls,limitation] of [
+ ['holdt non',['https://sykkylven.sogenemnd.no/download/121/andre-publikasjonar/20538/ord-og-uttrykk-i-sykkylven.pdf#page=160','https://ryfylkemuseet.no/meir-om-mat-og-maltid/'],/Trykt side 160 er visuelt kontrollert/],
+ ['ha et geip rund kjeften',['https://ordbokene.no/nno/nn/geip'],/ikke den eksakte notatvendingen/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,limitation);
+}
