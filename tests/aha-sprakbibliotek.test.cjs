@@ -1853,3 +1853,16 @@ for(const [word,urls] of [["klondrian",["https://www.hifisentralen.no/forumet/th
  assert.equal(egge.decision,'behold_kandidat');
  assert.equal(byWord('egge seg ut').status,'kandidat');
 }
+
+// V106 – preserve source boundaries for literary, dialectal and title evidence.
+for(const [word,urls,limitation] of [
+ ['giacometti-tynn',['https://blogg.uit.no/llu001/bibliografi/217-2/'],/ikke attestasjon av sammensetningen/],
+ ['malisè',['https://ordbokene.no/nn/malise','https://ordoguttrykk.wordpress.com/2020/05/13/dagens-ord-ii/'],/ikke sikker betydning eller aksentbelegg/],
+ ['misantropologi',['https://myrlik666.bandcamp.com/album/misantropologi-2'],/3\. november 2025/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,limitation);
+}
