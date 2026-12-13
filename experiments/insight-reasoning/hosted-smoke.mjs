@@ -12,9 +12,9 @@ const shape={
 STATUS: insight eller abstain
 EPISTEMIC: inference, hypothesis eller none
 CLAIM: slutningen
-QUOTE_A: ordrett sitat fra A
+QUOTE_A: utdrags-ID fra A, eksempel A1; ikke skriv sitatet
 PREMISE_A: hva sitatet støtter
-QUOTE_B: ordrett sitat fra B
+QUOTE_B: utdrags-ID fra B, eksempel B1; ikke skriv sitatet
 PREMISE_B: hva sitatet støtter
 RATIONALE: kort etterprøvbar begrunnelse
 LIMITATION: konkret begrensning eller grunn til å avstå
@@ -32,18 +32,31 @@ function fields(raw,keys){
   return [key,lines[i].slice(key.length+1).trim()];
  }));
 }
-export function parseHosted(name,raw){
+// Source excerpts remain literal substrings. IDs, not model-transcribed quotations,
+ // are the bridge between semantic reasoning and deterministic evidence integrity.
+export function sourceExcerpts(sources){
+ const segmenter=new Intl.Segmenter("nb",{granularity:"sentence"});
+ return sources.flatMap(source=>Array.from(segmenter.segment(source.text),part=>part.segment.trim())
+  .filter(text=>text.length>=12&&text.length<=600)
+  .map((text,i)=>({id:source.id+(i+1),source_id:source.id,text})));
+}
+export function parseHosted(name,raw,excerpts=[]){
  if(typeof raw!=="string"||!raw.trim())throw Error("hosted_empty_answer");
  if(name==="aha_baseline")return {answer:raw.trim()};
  if(name==="aha_review"){const f=fields(raw,["VERDICT","REASON"]);return {verdict:f.VERDICT,reason:f.REASON};}
  if(name!=="aha_reasoning")throw Error("hosted_unknown_stage");
  const f=fields(raw,["STATUS","EPISTEMIC","CLAIM","QUOTE_A","PREMISE_A","QUOTE_B","PREMISE_B","RATIONALE","LIMITATION","NEXT_CHECK"]);
  const evidence=f.STATUS==="abstain"&&!f.QUOTE_A&&!f.PREMISE_A&&!f.QUOTE_B&&!f.PREMISE_B?[]:
- [{source_id:"A",quote:f.QUOTE_A,premise:f.PREMISE_A},{source_id:"B",quote:f.QUOTE_B,premise:f.PREMISE_B}];
+ ["A","B"].map(source_id=>{
+  const selected=excerpts.find(e=>e.id===f["QUOTE_"+source_id]&&e.source_id===source_id);
+  if(!selected)throw Error("hosted_unknown_source_excerpt");
+  return {source_id,quote:selected.text,premise:f["PREMISE_"+source_id]};
+ });
  return {status:f.STATUS,epistemic:f.EPISTEMIC,claim:f.CLAIM,evidence,rationale:f.RATIONALE,limitation:f.LIMITATION,next_check:f.NEXT_CHECK};
 }
 export async function runHostedCase(input,{fetcher=fetch}={}){
  const trace=[];
+ const excerpts=sourceExcerpts(input.sources);
  async function send(route,body){
   if(trace.length>=4)throw Error("hosted_request_limit");
   const row={route,status:"reserved"};trace.push(row);
@@ -58,10 +71,11 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
   const name=request.text.format.name;
   if(!["aha_baseline","aha_reasoning","aha_review"].includes(name))throw Error("hosted_unknown_stage");
   const payload=JSON.parse(request.input[1].content);
-  const response=await send("/chat",{message:request.input[0].content+"\n\n"+(shape[name]||"Svar i vanlig tekst.")+"\n\nKildedata:\n"+JSON.stringify(payload),ai_state:{},similar_insights:[],memory_context:null,profile:{}});
+  if(name==="aha_reasoning")payload.source_excerpts=excerpts;
+  const response=await send("/chat",{message:request.input[0].content+"\n\n"+(shape[name]||"Svar i vanlig tekst.")+(name==="aha_reasoning"?"\nBruk source_excerpts-IDer som sitatreferanser; programmet setter inn ordrett tekst.":"")+"\n\nKildedata:\n"+JSON.stringify(payload),ai_state:{},similar_insights:[],memory_context:null,profile:{}});
   const last=trace.at(-1);last.stage=name;last.model=response.model;last.reply=typeof response.reply==="string"?response.reply.slice(0,12000):null;
   if(response.model!==MODEL)throw Error("hosted_model_mismatch");
-  return {status:"completed",output_text:JSON.stringify(parseHosted(name,response.reply))};
+  return {status:"completed",output_text:JSON.stringify(parseHosted(name,response.reply,excerpts))};
  }}};
  let result;
  try{result=await runComparison({client,model:MODEL,input,includeResearchTrace:true});}
@@ -69,8 +83,12 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
  try{
   const body=v2Input(input);
   body.context.cost_control.synthesis_validation_attempt_limit=1;
+  // The deployed service rejected source_pair with invalid_text. Test its supported
+  // single-document route separately; this is NOT a paired V2 benchmark.
+  body.text=body.source_pair.note+"\n\n"+body.source_pair.article;
+  delete body.source_pair;
   const old=await send("/semantic-document",body);
-  const last=trace.at(-1);last.stage="deployed_synthesis";
+  const last=trace.at(-1);last.stage="deployed_single_document_synthesis";
   const calls=old.cost_control?.model_call_count;
   if(!Number.isInteger(calls)||calls<0||calls>1||old.policy?.persistent_write!==false||old.policy?.canonical_write!==false||
     !["passed","blocked"].includes(old.validation_status)||!Array.isArray(old.synthesis?.candidates))throw Error("hosted_v2_contract_or_budget");
@@ -81,7 +99,7 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
   last.same_model_confirmed=calls>0&&last.model===MODEL;
   last.validation_status=old.validation_status;
   last.candidates=old.synthesis.candidates;
-  return {id:input.id,status:"completed",result,deployed_v2:{validation_status:old.validation_status,candidates:old.synthesis.candidates,reported_calls:calls,same_model_confirmed:last.same_model_confirmed},trace};
+  return {id:input.id,status:"completed",result,deployed_v2:{mode:"single_document_not_paired",validation_status:old.validation_status,candidates:old.synthesis.candidates,reported_calls:calls,same_model_confirmed:last.same_model_confirmed},trace};
  }catch(error){return {id:input.id,status:"partial",result,error:String(error.message).slice(0,120),trace};}
 }
 export async function main(){
@@ -91,7 +109,9 @@ export async function main(){
  for(const c of cases){
   const outcome=await runHostedCase(c);
   console.log("AHA_HOSTED_RESEARCH_RESULT "+JSON.stringify(outcome));
-  if(outcome.status!=="completed"){process.exitCode=1;break;}
+  if(outcome.status!=="completed")process.exitCode=1;
+  // A legacy-arm failure must not suppress the second new-engine case.
+  if(outcome.status==="experiment_error")break;
  }
 }
 if(process.argv[1]&&import.meta.url===new URL("file://"+process.argv[1]).href)await main();
