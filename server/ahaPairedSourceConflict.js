@@ -1,3 +1,4 @@
+import {combineConditions,reasonFromPremises} from "./ahaReasoningCore.js";
 // Compare what each document states, without treating its name as proof
 // of accuracy or independence. Parse complete sources to preserve caveats.
 const site = String.raw`(?<site>\p{Lu}[\p{L}-]{1,35}(?: \p{Lu}[\p{L}-]{1,35})? (?:museum|bibliotek|kontor|skole|filial|verksted))`;
@@ -364,8 +365,8 @@ export function evaluateConditionScenario(conditions) {
       conditions.some(x=>typeof x?.working!=="boolean" || typeof x?.component!=="string") ||
       conditions[0].component===conditions[1].component) return null;
   const missing=conditions.filter(x=>!x.working);
-  return {feasible:missing.length===0, missing:missing.map(x=>x.component),
-    changes:missing.map(x=>({component:x.component,feasible:missing.length===1}))};
+  return {feasible:combineConditions(conditions.map(x=>x.working),"all"), missing:missing.map(x=>x.component),
+    changes:missing.map(x=>({component:x.component,feasible:combineConditions(conditions.map(c=>c===x?true:c.working),"all")}))};
 }
 function counterfactualCandidate(quotes) {
   for(const [first,second] of [quotes,[...quotes].reverse()]) {
@@ -455,6 +456,10 @@ function dependencyChainCandidate(quotes) {
   if(root.length!==1) return null;
   const fact=states[0],path=traceNecessaryChain(edges,root[0].from,fact.node);
   if(!path) return null;
+  // A chain of necessary rules can establish unavailability, but cannot
+  // establish availability merely from a positive observation at its end.
+  const logical=reasonFromPremises(path.map(e=>({node:e.from,inputs:[e.to],mode:"all",kind:"necessary"})),[fact]);
+  if(!logical||logical.available!==(fact.available?null:false)) return null;
   const chain=[path[0].from,...path.map(e=>e.to)];
   const insight="Ved "+a.site+" i "+a.period+" beskriver kildene en kjede av nødvendige vilkår: "+chain.join(" → ")+". Driftsloggen oppgir at "+fact.node+" var "+(fact.available?"tilgjengelig":"utilgjengelig")+". "+
     (fact.available
@@ -475,40 +480,15 @@ function dependencyChainCandidate(quotes) {
 // remain unknown; a cycle or conflicting observations invalidates the model.
 const networkRule = /^(?<node>[A-ZÆØÅ][a-zæøå-]+) er tilgjengelig i modellen hvis og bare hvis (?:(?<both>begge)|(?<either>minst én)) av (?<first>[a-zæøå-]+) og (?<second>[a-zæøå-]+) er tilgjengelig(?:e)?$/u;
 export function evaluateDependencyNetwork(rules, observations) {
-  if(!Array.isArray(rules)||!Array.isArray(observations)||rules.length<1||rules.length>5) return null;
-  const byNode=new Map(), facts=new Map(), referenced=new Set();
-  for(const r of rules) {
-    if(!r || !chainNodes.has(r.node)||!["all","any"].includes(r.mode)||!Array.isArray(r.inputs)||
-        r.inputs.length!==2||new Set(r.inputs).size!==2||r.inputs.some(n=>!chainNodes.has(n)||n===r.node)||byNode.has(r.node)) return null;
-    byNode.set(r.node,r);
-    r.inputs.forEach(n=>referenced.add(n));
-  }
-  const roots=[...byNode.keys()].filter(n=>!referenced.has(n));
-  if(roots.length!==1) return null;
-  for(const f of observations) {
-    if(!f || !referenced.has(f.node)||byNode.has(f.node)||typeof f.available!=="boolean"||facts.has(f.node)) return null;
-    facts.set(f.node,f.available);
-  }
-  const visiting=new Set(),memo=new Map(),visitedRules=new Set();
-  let invalid=false;
-  function evaluate(node) {
-    if(memo.has(node)) return memo.get(node);
-    if(visiting.has(node)){invalid=true;return null;}
-    const rule=byNode.get(node);
-    if(!rule) return facts.has(node)?facts.get(node):null;
-    visiting.add(node);visitedRules.add(node);
-    const values=rule.inputs.map(evaluate);
-    visiting.delete(node);
-    const value=rule.mode==="all"
-      ? values.includes(false)?false:values.every(v=>v===true)?true:null
-      : values.includes(true)?true:values.every(v=>v===false)?false:null;
-    memo.set(node,value);
-    return value;
-  }
-  const root=roots[0],available=evaluate(root);
-  if(invalid||visitedRules.size!==rules.length) return null;
-  return {root,available,unknown:[...referenced].filter(n=>!byNode.has(n)&&!facts.has(n)).sort(),
-    intermediate:[...memo].sort(([a],[b])=>a.localeCompare(b))};
+  // Preserve the existing source-adapter vocabulary and limits.
+  if(!Array.isArray(rules)||!Array.isArray(observations)||rules.length<1||rules.length>5||
+    rules.some(r=>!r||!chainNodes.has(r.node)||!Array.isArray(r.inputs)||r.inputs.length!==2||
+      r.inputs.some(n=>!chainNodes.has(n)))||
+    observations.some(f=>!f||typeof f.available!=="boolean")) return null;
+  const result=reasonFromPremises(rules.map(r=>({...r,kind:"equivalent"})),observations);
+  if(!result) return null;
+  const {root,available,unknown,intermediate}=result;
+  return {root,available,unknown,intermediate};
 }
 function networkCandidate(quotes) {
   for(const [first,second] of [quotes,[...quotes].reverse()]) {
