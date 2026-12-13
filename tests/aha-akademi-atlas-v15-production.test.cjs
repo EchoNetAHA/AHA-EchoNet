@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto");
+const {buildAtlas,serializeAtlas}=require("../scripts/build-aha-atlas-pulse.cjs");
+const base="knowledge/dikotomiatlas/updates/2026-12-13-v14/data/leksikon/sprak/dikotomiatlas/preview.json",pulse="knowledge/dikotomiatlas/aha-production/pulje-115.json",original="knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-115.json",out="knowledge/dikotomiatlas/updates/2026-12-13-v15/data/leksikon/sprak/dikotomiatlas/preview.json",read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
+const bytes=fs.readFileSync(original);assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+bytes.length+"\0")).update(bytes).digest("hex"),"f49c5f7de4bccd67075cd8dabdcb2c08f76348fa");
+const b=read(base),p=read(pulse),n=read(out);
+assert.deepEqual(p,read(original),"Initial AHA pulse preserves transferred original");
+assert.equal(p.articles.length,12);assert.equal(p.questions.length,12);
+assert.equal(n.articles.length,1410);assert.equal(n.quiz.questions.length,1275);
+assert.equal(fs.readFileSync(out,"utf8"),serializeAtlas(buildAtlas(b,p)));
+assert.deepEqual(n.articles.slice(0,b.articles.length),b.articles);assert.deepEqual(n.quiz.questions.slice(0,b.quiz.questions.length),b.quiz.questions);
+for(const k of ["candidates","multi","patterns","research","source_blobs","summary","subject_labels"])assert.deepEqual(n[k],b[k],k);
+assert.deepEqual(n.articles.slice(-12),p.articles);assert.deepEqual(n.quiz.questions.slice(-12),p.questions);
+assert.deepEqual([0,1,2].map(i=>p.questions.filter(q=>q.correct_index===i).length),[4,4,4]);
+assert.equal(b.articles.length+b.quiz.questions.length+b.candidates.length+b.multi.length+b.patterns.length,5979);
+assert.throws(()=>buildAtlas(b,{...p,questions:[...p.questions,p.questions[0]]}),/Duplicate ID/);
+assert.throws(()=>buildAtlas(b,{...p,articles:[{...p.articles[0],external_sources:[]}]}));
+assert.throws(()=>buildAtlas(b,{...p,questions:[{...p.questions[0],options:["a","a","b"]}]}));
+console.log("AHA pulse 115: deterministic build, 5979 previous objects preserved, 12+12 additions, rejection cases verified.");

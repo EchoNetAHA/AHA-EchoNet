@@ -44,11 +44,11 @@ test("Atlas: ferdiglastede filtre, quiz og lang tekst innenfor mobilbredden",asy
  await page.locator("#quiz input[type=radio]").first().check();await expect(page.locator("#quiz input[type=radio]").first()).toBeChecked();
 });
 
-test("Atlas V14: active source, 1398 articles, 1263 questions and psychology and sociology filters",async({page})=>{
+test("Atlas V15: active source, 1410 articles, 1275 questions and psychology and sociology filters",async({page})=>{
  await page.setViewportSize({width:834,height:1194});
- const loaded=page.waitForResponse(r=>r.url().endsWith("/knowledge/dikotomiatlas/updates/2026-12-13-v14/data/leksikon/sprak/dikotomiatlas/preview.json")&&r.ok());
+ const loaded=page.waitForResponse(r=>r.url().endsWith("/knowledge/dikotomiatlas/updates/2026-12-13-v15/data/leksikon/sprak/dikotomiatlas/preview.json")&&r.ok());
  await page.goto("/dikotomiatlas.html");await loaded;await expect(page.locator("#controls")).toBeVisible();
- await expect(page.locator("#status")).toHaveText(/1\s?398 treff/);await expect(page.locator("#quiz fieldset")).toHaveCount(1263);
+ await expect(page.locator("#status")).toHaveText(/1\s?410 treff/);await expect(page.locator("#quiz fieldset")).toHaveCount(1275);
  await page.locator("#subject").selectOption("psykologi");await expect(page.locator("#results .entry").first()).toBeVisible();
  await page.locator("#query").fill("følelsesopplevelse");await expect(page.locator("#results .entry").first()).toBeVisible();await expect(page.locator("#results")).toContainText(/følelsesopplevelse/i);
  await page.locator("#query").fill("");await page.locator("#subject").selectOption("sosiologi");await expect(page.locator("#results .entry").first()).toBeVisible();
