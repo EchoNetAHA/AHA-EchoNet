@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "Paradispartiet/History-Go",
+    "commit": "16719feb3ab825aa69eae2bdc90e62319b883627",
+    "previous_commit": "4c20bb26138b30e06d827a0cd73ea96dc2043211"
+  },
+  "files": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "be9e2ebe8d8445cbc1d919d3a0ab51b567ec4e19",
+      "bytes": 3702354
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-95.json",
+      "sha": "915562762a14c15e9d7fe12fcf207953ff3a8d56",
+      "bytes": 26015
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-96.json",
+      "sha": "7330b9626bff5338c74c5f4a63bbee2eb4dc3e8a",
+      "bytes": 27984
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-97.json",
+      "sha": "79774a94b1c7e3591919d32720b0e08582e8fcec",
+      "bytes": 26982
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-98.json",
+      "sha": "0bb08ec36f90e1fdf309f0d4e8996a4914454d87",
+      "bytes": 25200
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-99.json",
+      "sha": "3263840114249632e640aec2f2d6b6379e782748",
+      "bytes": 25046
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v9/docs/sprakleksikon/dikotomier-sosiologi-pulje-100.json",
+      "sha": "2cdb30555c5f41635082a35854d537cc6546c05e",
+      "bytes": 28500
+    }
+  ]
+}
