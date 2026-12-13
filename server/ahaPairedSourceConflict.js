@@ -3,9 +3,11 @@
 const site = String.raw`(?<site>\p{Lu}[\p{L}-]{1,35}(?: \p{Lu}[\p{L}-]{1,35})? (?:museum|bibliotek|kontor|skole|filial|verksted))`;
 const period = "(?<period>(?:(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember) )?20[0-9]{2})";
 const scope = " ved "+site+" i "+period+"\\.?$";
-const numerical = new RegExp("^(?<source>Årsrapporten|Protokollen|Registeret|Notatet|Månedsrapporten) oppgir "+
+const countPattern = sources => new RegExp("^(?<source>"+sources+") oppgir "+
   "(?:(?<qualifier>minst|høyst|omtrent|cirka|rundt|anslagsvis) )?(?<count>0|[1-9][0-9]{0,8}) "+
   "(?<metric>besøk|unike besøkende|passeringer|utlån|søknader|henvendelser|reparasjoner)"+scope,"u");
+const numerical = countPattern("Årsrapporten|Protokollen|Registeret|Notatet|Månedsrapporten");
+const retelling = countPattern("Lokalavisen|Fagbladet|Regionavisen|Nettavisen|Byavisen");
 const viewpoint = new RegExp("^(?<source>Elevene|Lærerne|De ansatte|Brukerne|Foreldrene) vurderte "+
   "(?<subject>tilgjengeligheten|informasjonen|oppfølgingen|bemanningen) som "+
   "(?<judgment>tilstrekkelig|utilstrekkelig|ikke tilstrekkelig)"+scope,"u");
@@ -19,6 +21,13 @@ function interval({qualifier,count}) {
 }
 
 function readDocument(pattern,quote) {
+  if (pattern===retelling) {
+    const [statement,origin,...extra] = quote.split(/\.\s+/u);
+    const r = retelling.exec(statement)?.groups;
+    if (!r || r.qualifier || extra.length) return null;
+    const reference = "årsrapporten til "+r.site+" for "+r.period.slice(-4)+".";
+    return ["Tallet er hentet fra ","Tallet kommer fra "].some(prefix=>origin===prefix+reference) ? r : null;
+  }
   if (pattern!==numerical) return pattern.exec(quote)?.groups;
   const [statement,basis,...extra] = quote.split(/\.\s+/u);
   const record = numerical.exec(statement)?.groups;
@@ -28,6 +37,20 @@ function readDocument(pattern,quote) {
   else if (basis==="Anslaget bygger på et utvalg." && !interval(record)) record.basis="sample";
   else return null;
   return record;
+}
+
+// Site and period already match. Both references name the same issuer and year.
+function compareRetellings(a,b) {
+  if (a.metric!==b.metric) return null;
+  return a.count===b.count
+    ? ["pattern","Begge viser til samme årsrapport.",
+      "To gjengivelser av ett tall dokumenterer bare én oppgitt kilde.",
+      "Se etter en uavhengig opptelling før tallet regnes som bekreftet.",
+      "Utdragene viser ikke om avisene kontrollerte tallet selv."]
+    : ["tension","Kildene gjengir ulike tall fra samme årsrapport.",
+      "Avviket gjelder gjengivelsene. Det er uklart hva som står i originalen.",
+      "Sjekk tabell, definisjon og versjon i årsrapporten.",
+      "Utdragene avgjør ikke hvilken gjengivelse som er riktig."];
 }
 
 function compareNumbers(a,b) {
@@ -80,7 +103,7 @@ function compareViews(a,b) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
-  for (const [pattern,compare] of [[numerical,compareNumbers],[viewpoint,compareViews]]) {
+  for (const [pattern,compare] of [[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
     const records = quotes.map(q=>readDocument(pattern,q));
     if (records.some(r=>!r)) continue;
     const [a,b] = records;

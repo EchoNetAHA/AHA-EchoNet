@@ -1885,3 +1885,29 @@ test("check all exact and bounded combinations against enumerated possible count
     assert.equal(c?.insight,pairedSourceConflict({note:article,article:note})?.insight);
   }
 });
+
+import {development as frames,holdout as extraFrames} from "./aha-scope-formulations.mjs";
+
+test("ordinary sample descriptions and exclusions constrain count comparisons",async()=>{
+  for (const [,actor,metric,x,y,left,right,valid,group] of [...frames,...extraFrames]) {
+    const a=actor+" registrerte "+x+" "+metric+" i 2025.";
+    const b=actor+" registrerte "+y+" "+metric+" i 2024.";
+    const claim=actor+" registrerte "+(x>y?"flere":x<y?"færre":"like mange")+" "+metric+" i 2025 "+(x===y?"som":"enn")+" i 2024";
+    const first=[a,left].filter(Boolean).join(" "), second=[b,right].filter(Boolean).join(" ");
+    await checkScope(first,second,claim+".",valid && !group,[a,b]);
+    if (group) await checkScope(first,second,claim+" (kun "+group+").",true);
+  }
+});
+
+test("shared annual report links retellings without resolving discrepancies",async()=>{
+  const a="Lokalavisen oppgir 120 besøk ved Dal museum i 2025. Tallet er hentet fra årsrapporten til Dal museum for 2025.";
+  const b=a.replace("Lokalavisen","Fagbladet");
+  await compareDocuments(a,b,"pattern","samme årsrapport");
+  await compareDocuments(a,b.replace("120","121"),"tension","ulike tall");
+  await evaluate(a,a,[],400);
+  await compareDocuments(a,b.replace("er hentet fra","kommer fra"),"pattern","samme årsrapport");
+  for (const other of [b.replace("120","minst 120"),b.replace("besøk","passeringer"),
+    b.replace("Dal","Vest"),b.replace("til Dal","til Vest"),b.replace("for 2025","for 2024"),
+    b.replace("i 2025","i 2024"),b.replace("er hentet","er ikke hentet"),b+" Rettelse: Tallet er 90.",
+    b.split(". ")[0]+"."]) await compareDocuments(a,other,null);
+});

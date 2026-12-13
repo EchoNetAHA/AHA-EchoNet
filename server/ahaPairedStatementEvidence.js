@@ -20,9 +20,14 @@ const countReference = /^i ([\p{L}]+(?: \d{4})?|\d{4}) var (?:tallet|antallet) (
 // A numerical quote can omit a restriction on either side. Look through
 // publication metadata, never through an intervening observation.
 const restriction = /^(?:tallet|tallene|antallet|opptellingen|statistikken) (?:(?:gjelder|omfatter|inkluderer|dekker) (?:bare|kun|utelukkende)|er begrenset til(?: bare)?) (.+)$/u;
+const frameScope = /^(?:utvalget besto(?:d)? av|i (?:tallene|opptellingen|statistikken) inngår (?:bare|kun|utelukkende)) (.+)$/u;
+const incompleteFrame = /^(?:[\p{L}-]+(?: [\p{L}-]+){0,5}) (?:var ikke med i (?:tallene|opptellingen|statistikken)|inngår ikke i (?:tallene|opptellingen|statistikken)|ble ikke regnet med)$/u;
+const unknownFrame = Symbol("unspecified population after exclusion");
 function sampleScope(text) {
   return restriction.exec(text)?.[1] ??
-    /^(?:bare|kun|utelukkende) (.+?) (?:ble telt|ble registrert|er med i tallene|inngår i tallene)$/u.exec(text)?.[1];
+    /^(?:bare|kun|utelukkende) (.+?) (?:ble telt|ble registrert|er med i tallene|inngår i tallene)$/u.exec(text)?.[1] ??
+    frameScope.exec(text)?.[1] ??
+    (incompleteFrame.test(text) ? unknownFrame : undefined);
 }
 
 // A plural qualification applies to the adjacent run of observations.
@@ -32,7 +37,7 @@ function applyScopes(lines) {
   for (let i=0;i<lines.length;i++) {
     const scope = sampleScope(lines[i]);
     if (!scope) continue;
-    const shared = /^(?:tallene|statistikken|opptellingen) /u.test(lines[i]);
+    const shared = /^(?:tallene|statistikken|opptellingen|utvalget|i tallene|i opptellingen|i statistikken) /u.test(lines[i]);
     for (const step of [-1,1]) {
       let found = false;
       for (let k=i+step;k>=0 && k<lines.length;k+=step) {
@@ -45,7 +50,7 @@ function applyScopes(lines) {
         if (!reportedCount.test(periodLast(text)) && !countReference.test(text)) break;
         if (found && !shared) break;
         const conflict = scopes.has(k) && scopes.get(k)!==scope;
-        scopes.set(k,conflict ? null : scope);
+        scopes.set(k,conflict || scope === unknownFrame ? null : scope);
         found = true;
       }
     }
