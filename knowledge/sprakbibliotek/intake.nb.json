@@ -11,7 +11,8 @@
     "notat_6",
     "notat_7",
     "ordskatt_01",
-    "ordskatt_02"
+    "ordskatt_02",
+    "ordskatt_03"
   ],
   "entries": [
     {
@@ -49057,6 +49058,909 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01208",
+      "headword": "miskunn",
+      "original_forms": [
+        "miskunn"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nåde og medfølelse overfor noen som trenger tilgivelse eller hjelp, særlig i religiøs sammenheng.",
+      "sources": [
+        {
+          "title": "NAOB – miskunn",
+          "url": "https://naob.no/ordbok/miskunn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt miskunn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – miskunn",
+            "url": "https://naob.no/ordbok/miskunn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01209",
+      "headword": "iherdig",
+      "original_forms": [
+        "iherdig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som arbeider eller holder på med noe med stor energi og utholdenhet.",
+      "sources": [
+        {
+          "title": "NAOB – iherdig",
+          "url": "https://naob.no/ordbok/iherdig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Lånt fra svensk ihärdig, knyttet til härda.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – iherdig",
+            "url": "https://naob.no/ordbok/iherdig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01210",
+      "headword": "karrig",
+      "original_forms": [
+        "karrig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lite villig til å gi eller dele; om noe som gir lite, også sparsomt eller knapt.",
+      "sources": [
+        {
+          "title": "NAOB – karrig",
+          "url": "https://naob.no/ordbok/karrig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk karch, karich.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – karrig",
+            "url": "https://naob.no/ordbok/karrig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01211",
+      "headword": "kveike",
+      "original_forms": [
+        "kveike"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gi noen nytt mot eller styrke; konkret også tenne eller nøre opp ild.",
+      "sources": [
+        {
+          "title": "NAOB – kveike",
+          "url": "https://naob.no/ordbok/kveike",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kveikja, beslektet med kvikr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kveike",
+            "url": "https://naob.no/ordbok/kveike",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01212",
+      "headword": "enfoldig",
+      "original_forms": [
+        "enfoldig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Uskyldig og troskyldig, eller i nedsettende bruk naiv og lite klok.",
+      "sources": [
+        {
+          "title": "NAOB – enfoldig",
+          "url": "https://naob.no/ordbok/enfoldig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av et eldre adjektiv enfold, med norrønt einfaldr som parallell; trolig påvirket av latin simplex.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – enfoldig",
+            "url": "https://naob.no/ordbok/enfoldig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01213",
+      "headword": "omskiftelig",
+      "original_forms": [
+        "omskiftelig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som stadig kan endre karakter eller tilstand, for eksempel været eller et humør.",
+      "sources": [
+        {
+          "title": "NAOB – omskiftelig",
+          "url": "https://naob.no/ordbok/omskiftelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt umskiptiligr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – omskiftelig",
+            "url": "https://naob.no/ordbok/omskiftelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01214",
+      "headword": "timelig",
+      "original_forms": [
+        "timelig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som hører til den jordiske, tidsbegrensede tilværelsen, i motsetning til det evige; eldre sjelden også om noe som gjentas hver time.",
+      "sources": [
+        {
+          "title": "NAOB – timelig",
+          "url": "https://naob.no/ordbok/timelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt tímaligr via gammelengelsk påvirkning fra middelalderlatin temporalis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – timelig",
+            "url": "https://naob.no/ordbok/timelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01215",
+      "headword": "uforferdet",
+      "original_forms": [
+        "uforferdet"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som møter noe skremmende uten å la seg kue av frykt.",
+      "sources": [
+        {
+          "title": "NAOB – uforferdet",
+          "url": "https://naob.no/ordbok/uforferdede",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet med u- av partisippet til forferde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – uforferdet",
+            "url": "https://naob.no/ordbok/uforferdede",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01216",
+      "headword": "uforsagt",
+      "original_forms": [
+        "uforsagt"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som går til en oppgave eller møter en motstand med mot og frimodighet.",
+      "sources": [
+        {
+          "title": "NAOB – uforsagt",
+          "url": "https://naob.no/ordbok/uforsagt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet med u- av forsagt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – uforsagt",
+            "url": "https://naob.no/ordbok/uforsagt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01217",
+      "headword": "avglans",
+      "original_forms": [
+        "avglans"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svakt lys reflektert fra en belyst flate; poetisk også et minne eller en svak gjenspeiling av noe.",
+      "sources": [
+        {
+          "title": "NAOB – avglans",
+          "url": "https://naob.no/ordbok/avglans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "farger_og_former"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Abglanz, et ord NAOB knytter til Goethe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – avglans",
+            "url": "https://naob.no/ordbok/avglans",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01218",
+      "headword": "avskygning",
+      "original_forms": [
+        "avskygning"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et svakt bilde av noe, eller en nyanse eller variant innenfor en større helhet.",
+      "sources": [
+        {
+          "title": "NAOB – avskygning",
+          "url": "https://naob.no/ordbok/avskygning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "farger_og_former"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av det foreldede verbet avskygge, etter tysk abschatten.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – avskygning",
+            "url": "https://naob.no/ordbok/avskygning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01219",
+      "headword": "ulastelig",
+      "original_forms": [
+        "ulastelig"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som ikke med rimelighet kan klandres, særlig moralsk.",
+      "sources": [
+        {
+          "title": "NAOB – ulastelig",
+          "url": "https://naob.no/ordbok/ulastelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av laste med nektende u-.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ulastelig",
+            "url": "https://naob.no/ordbok/ulastelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01220",
+      "headword": "blyg",
+      "original_forms": [
+        "blyg"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sjenert og tilbakeholdende i møte med andre.",
+      "sources": [
+        {
+          "title": "NAOB – blyg",
+          "url": "https://naob.no/ordbok/blyg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt bljúgr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blyg",
+            "url": "https://naob.no/ordbok/blyg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01221",
+      "headword": "unnseelse",
+      "original_forms": [
+        "unnseelse"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Følelsen av å være sjenert eller hemmet av blyghet.",
+      "sources": [
+        {
+          "title": "NAOB – unnseelse",
+          "url": "https://naob.no/ordbok/unnseelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til unnse med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – unnseelse",
+            "url": "https://naob.no/ordbok/unnseelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01222",
+      "headword": "solglytt",
+      "original_forms": [
+        "solglytt"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse på et gløtt av sol gjennom skydekket.",
+      "sources": [
+        {
+          "title": "NAOB – solglytt",
+          "url": "https://naob.no/ordbok/solglytt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensetning med glytt som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – solglytt",
+            "url": "https://naob.no/ordbok/solglytt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01223",
+      "headword": "vederfarelse",
+      "original_forms": [
+        "vederfarelse"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En hendelse eller opplevelse som noen har gjennomgått; sjeldent litterært ord.",
+      "sources": [
+        {
+          "title": "NAOB – vederfarelse",
+          "url": "https://naob.no/ordbok/vederfarelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til vederfare med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vederfarelse",
+            "url": "https://naob.no/ordbok/vederfarelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01224",
+      "headword": "ufortrøden",
+      "original_forms": [
+        "ufortrøden"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som fortsetter uten å la seg stanse av motstand eller avbrudd.",
+      "sources": [
+        {
+          "title": "NAOB – ufortrøden",
+          "url": "https://naob.no/ordbok/ufortr%C3%B8den",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk unvordroten; knyttet til fortryde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ufortrøden",
+            "url": "https://naob.no/ordbok/ufortr%C3%B8den",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01225",
+      "headword": "kveik",
+      "original_forms": [
+        "kveik"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ny energi, inspirasjon eller oppmuntring; ordet har også konkrete betydninger knyttet til ild og ølbrygging.",
+      "sources": [
+        {
+          "title": "NAOB – kveik",
+          "url": "https://naob.no/ordbok/kveik_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Knyttet til verbet kveike.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kveik",
+            "url": "https://naob.no/ordbok/kveik_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01226",
+      "headword": "morgengry",
+      "original_forms": [
+        "morgengry"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tiden da nattens mørke viker for dagens første lys; overført også om en begynnelse.",
+      "sources": [
+        {
+          "title": "NAOB – morgengry",
+          "url": "https://naob.no/ordbok/morgengry",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av morgen og gry.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – morgengry",
+            "url": "https://naob.no/ordbok/morgengry",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01227",
+      "headword": "etterglød",
+      "original_forms": [
+        "etterglød"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glød som varer etter at en ild er sluknet; også astronomisk lysskjær etter en eksplosjon og overført en positiv ettervirkning.",
+      "sources": [
+        {
+          "title": "NAOB – etterglød",
+          "url": "https://naob.no/ordbok/ettergl%C3%B8d",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jevnfør engelsk afterglow.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – etterglød",
+            "url": "https://naob.no/ordbok/ettergl%C3%B8d",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01228",
+      "headword": "sinnelag",
+      "original_forms": [
+        "sinnelag"
+      ],
+      "batches": [
+        "ordskatt_03"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En persons forholdsvis varige mentale innstilling eller gemytt.",
+      "sources": [
+        {
+          "title": "NAOB – sinnelag",
+          "url": "https://naob.no/ordbok/sinnelag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensetning med lag som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sinnelag",
+            "url": "https://naob.no/ordbok/sinnelag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -49100,7 +50004,8 @@
     "notat_6": "Begreper og fremmedord",
     "notat_7": "Farger og former",
     "ordskatt_01": "Ordskatten – natur, følelser og karakter",
-    "ordskatt_02": "Ordskatten – litterære ord og sinnelag"
+    "ordskatt_02": "Ordskatten – litterære ord og sinnelag",
+    "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
