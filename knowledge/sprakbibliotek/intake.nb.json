@@ -5830,7 +5830,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig spøkefull eller nedsettende tiltale til en liten eller spinkel person. Bokmålsordboka dokumenterer sprett i personbetydningen spirrevipp, og en ordsamling fra 2010 fører sprett blant skjellsord og kallenavn. Forklaringen av den fulle tiltalen er redaksjonell; den nøyaktige ordrekken er ikke direkte belagt.",
+      "meaning": "Mulig spøkefull eller nedsettende tiltale til en liten eller spinkel person. Bokmålsordboka dokumenterer sprett i personbetydningen spirrevipp, og en ordsamling fra 2010 fører sprett blant skjellsord og kallenavn. Forklaringen av den fulle tiltalen er redaksjonell; den nøyaktige ordrekken er ikke direkte belagt. NAOBs sprett_2, betydning 6, dokumenterer også personkarakteristikken spradebasse, laps eller spirrevipp, med litterære belegg hos Peter Egge (1920, s. 313), Hans Aanrud (1923, s. 5) og Johan Bojer (1929, s. 31). Personbetydningen er dermed bredere enn fysisk litenhet; den eksakte tiltalen og tonen i notatet er fortsatt uavklart.",
       "sources": [
         {
           "title": "Bokmålsordboka – sprett 1, betydning 4",
@@ -5845,6 +5845,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "NAOB – sprett_2, betydning 6, litterære personkarakteristikker 1920–1929",
+          "url": "https://naob.no/ordbok/sprett_2",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -13452,7 +13459,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Bildeskapende adjektiv: svært tynn, gjerne med langstrakte proporsjoner, som en figur i Alberto Giacomettis skulpturer. Redaksjonell forklaring basert på det dokumenterte kunstneriske formspråket. Ikke direkte belagt som etablert norsk ord; notatets konkrete kontekst er ukjent.",
+      "meaning": "Bildeskapende adjektiv: svært tynn, gjerne med langstrakte proporsjoner, som en figur i Alberto Giacomettis skulpturer. Redaksjonell forklaring basert på det dokumenterte kunstneriske formspråket. Ikke direkte belagt som etablert norsk ord; notatets konkrete kontekst er ukjent. Liv Lundbergs dikt (giacometti) i Iverksatt sammenligner det lyriske jegets tynne kropp med Giacomettis langstrakte skulpturer. Dette er et selvstendig norsk litterært kontekstbelegg for sammenligningen, ikke attestasjon av sammensetningen giacometti-tynn.",
       "sources": [
         {
           "title": "Store norske leksikon – Alberto Giacometti",
@@ -13460,6 +13467,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Liv Lundberg – Iverksatt, (giacometti), forfatterens UiT-nettside",
+          "url": "https://blogg.uit.no/llu001/bibliografi/217-2/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -16740,7 +16754,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non.",
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non. NAOBs non dokumenterer den dialektale måltidsbetydningen og uttrykket spise (til) nons med litterære belegg hos Jørgen Moe, Andreas Haukland (1927) og Karl Ove Knausgård (2010). Os Sogelags lokalhistoriske framstilling angir nonstid mellom klokken fire og fem, mens Norsk Tradisjonsmat, basert på Norsk mat (1984), beskriver et måltid gjerne rundt fem. Vest-Telemark Blad beskriver dessuten lokal variasjon i måltidsnavn. Dette styrker dokumentasjonen av måltidstradisjonen, men ikke den eksakte fortidsformen holdt non.",
       "sources": [
         {
           "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
@@ -16780,6 +16794,34 @@
         {
           "title": "Frogn Historielag – Middelaldermenneskets livsvilkår, kapittel 7 (publisert 06.07.2004)",
           "url": "https://www.frogn-historielag.org/id/1238701790/?visning=utskrift",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "NAOB – non, betydning 2 og uttrykket spise (til) nons",
+          "url": "https://naob.no/ordbok/nuns",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Os Sogelag – Hus og heim, lokal nonstid kl. 16–17",
+          "url": "https://www.ossogelag.no/2026/01/04/hus-og-heim/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Norsk Tradisjonsmat – Måltidstradisjoner, basert på Norsk mat (1984)",
+          "url": "https://norsktradisjonsmat.no/maltidene/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Vest-Telemark Blad – Mat og måltid i gamle dagar",
+          "url": "https://www.vtb.no/nyhende/mat-og-maltid-i-gamle-dagar/576298",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
@@ -25680,7 +25722,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Trolig notatform av malise, som betyr ondskapsfullhet eller skadefryd. NAOB og Bokmålsordboka dokumenterer normalformen malise, men ikke skrivemåten malisè. Betydningen gjelder derfor den sannsynlige normalformen, og aksenten i originalnotatet er ikke verifisert. Originalformen beholdes uendret.",
+      "meaning": "Trolig notatform av malise, som betyr ondskapsfullhet eller skadefryd. NAOB og Bokmålsordboka dokumenterer normalformen malise, men ikke skrivemåten malisè. Betydningen gjelder derfor den sannsynlige normalformen, og aksenten i originalnotatet er ikke verifisert. Originalformen beholdes uendret. Nynorskordboka bekrefter den samme normalformen og betydningen. Ordsamlingen Moro med ord og uttrykk, 28.04.2023, beskriver dialektale utvidelser av malise til blant annet påfunn og mistak. Dette er sekundærkontekst, ikke sikker betydning eller aksentbelegg for malisè.",
       "sources": [
         {
           "title": "NAOB – malise (normalform, betydning)",
@@ -25695,6 +25737,20 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Nynorskordboka – malise (normalform)",
+          "url": "https://ordbokene.no/nn/malise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Moro med ord og uttrykk – Dagens ord II, Malise(r), 28.04.2023 (dialektal sekundærkontekst)",
+          "url": "https://ordoguttrykk.wordpress.com/2020/05/13/dagens-ord-ii/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -26506,7 +26562,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått. Den eksakte skrivemåten Misantropologi er også dokumentert som albumtittel hos det norske bandet Myrlik666, med utgivelsesår 2025 i Apple Music. Dette er et tittelbelegg, ikke sikker attestasjon av et norsk fellesnavn eller en definisjon; ordformflagget beholdes inntil slik bruk er belagt.",
+      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått. Den eksakte skrivemåten Misantropologi er også dokumentert som albumtittel hos det norske bandet Myrlik666, med utgivelsesår 2025 i Apple Music. Dette er et tittelbelegg, ikke sikker attestasjon av et norsk fellesnavn eller en definisjon; ordformflagget beholdes inntil slik bruk er belagt. Bandets egen albumside daterer den digitale utgivelsen til 3. november 2025. Denne primærkilden presiserer V105s årstall, men er fortsatt bare tittelbelegg.",
       "sources": [
         {
           "title": "Gary Saul Morson – Introduction, Prosaics and Other Provocations (2013)",
@@ -26539,6 +26595,13 @@
         {
           "title": "Apple Music – Myrlik666, albumet Misantropologi (2025; tittelbelegg, ikke definisjon)",
           "url": "https://music.apple.com/us/artist/myrlik666/1750760312",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Myrlik666 – Misantropologi, direkte albumside, 03.11.2025",
+          "url": "https://myrlik666.bandcamp.com/album/misantropologi-2",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
