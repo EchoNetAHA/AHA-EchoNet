@@ -667,3 +667,37 @@ test("agreement follows the selected speakers and each named topic",async()=>{
     else assert.ok(result.validation_errors.includes("candidate:0:paired_agreement_not_supported"));
   }
 });
+
+test("paired summaries preserve decisions, advice and assumptions in every visible field",async()=>{
+  const a="Vest filial registrerte 120 besøk i mars.";
+  const b="Vest filial registrerte 150 besøk i april.";
+  const decision="Styret vedtok å utvide åpningstiden.";
+  const advice="Styret anbefaler å utvide åpningstiden.";
+  const fact="Kapasiteten er sprengt.";
+  const assumption="Ledelsen antar at kapasiteten er sprengt.";
+  for (const [record,claim,valid,excerpt=record] of [
+    [decision,decision,true],[advice,advice,true],[decision,advice,false],[advice,decision,false],
+    [fact,fact,true],[assumption,assumption,true],[assumption,fact,false],[fact,assumption,false],
+    [assumption,assumption.replace("Ledelsen","Styret"),false],
+    [decision,decision.replace("Styret","Ledelsen"),false],
+    [decision,decision.replace("utvide","forkorte"),false],
+    [decision+" Rettelse: "+advice,decision,false],
+    [advice+" Rettelse: "+decision,decision,true],
+    [assumption+" Rettelse: "+fact,fact,true],
+    [fact+" Rettelse: "+assumption,fact,false],
+    [decision,decision,false,""],[assumption,assumption,false,""],
+    [advice,"Jeg anbefaler å utvide åpningstiden.",true]
+  ]) for (const reverse of [false,true]) for (const field of ["insight","abstraction","why_it_matters","uncertainty"]) {
+    const pair = [a,b+" "+record];
+    const citations = [a,(b+" "+excerpt).trim()];
+    if (reverse) { pair.reverse(); citations.reverse(); }
+    const evidence = citations.map(quote=>({quote,role:"supports"}));
+    const candidate = {type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:a+" "+b,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",uncertainty:"",evidence};
+    candidate[field] = field==="insight" ? candidate.insight+" "+claim : claim;
+    const result = await evaluate(...pair,[candidate]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({record,claim,field,errors:result.validation_errors}));
+    if (valid) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),citations);
+    else assert.ok(result.validation_errors.includes("candidate:0:paired_statement_status_not_supported"));
+  }
+});

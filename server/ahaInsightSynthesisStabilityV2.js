@@ -752,6 +752,34 @@ function unsupportedMixedSummary(text,counts,support,opinions,quotes,pair) {
   return independent.size !== 2;
 }
 
+// Keep the attribution attached to its proposition. A quote of the
+// embedded words alone cannot turn an assumption into a recorded fact.
+const attributedAction = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (vedtok|har vedtatt|besluttet|har besluttet|anbefaler|anbefalte|foreslår|foreslo) å (.+)$/u;
+const attributedAssumption = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) (antar|antok|tror|trodde|anslår|anslo) at (.+)$/u;
+function statusStatements(text) {
+  return scopedSentences(text).map(line=>{
+    const statement = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const action = /^(?:jeg|vi) (?:anbefaler|foreslår) å /u.test(statement) ? null : attributedAction.exec(statement);
+    const assumption = attributedAssumption.exec(statement);
+    const key = action ? "action|"+action[1]+"|"+action[3] : "fact|"+(assumption?.[3] ?? statement);
+    return {statement,key,assumed:assumption?.[3],attributed:!!(action || assumption),
+      revision:premiseRevisionLabel.test(line)};
+  });
+}
+
+function unsupportedStatementStatus(candidate,quotes,pair) {
+  const claims = visibleAssertionFields.flatMap(field=>statusStatements(String(candidate[field] ?? "")));
+  const sources = ["note","article"].map(source=>({
+    records:statusStatements(pair[source]), cited:quotes[source].flatMap(statusStatements)
+  }));
+  return claims.some(claim=>{
+    if (!claim.attributed && !sources.some(({records})=>records.some(r=>r.assumed === claim.statement))) return false;
+    return !sources.some(({records,cited})=>
+      cited.some(item=>item.statement === claim.statement) &&
+      currentScopedReadings(records,claim.key).some(item=>item.statement === claim.statement));
+  });
+}
+
 function unsupportedReportedCount(candidate, quotes, pair, insight, opinions) {
   const claims = insight.concat(visibleAssertionFields.filter(field=>field !== "insight")
     .flatMap(field=>countReadings(String(candidate[field] ?? ""))));
@@ -1090,6 +1118,7 @@ function resolvePairedEvidence(synthesis, sourcePair) {
     const counts = countReadings(summary);
     const opinions = assessments(summary);
     if (opinions.length && unsupportedAgreement(summary)) composedErrors.add("paired_agreement_not_supported");
+    if (unsupportedStatementStatus(candidate,quotesBySource,sourcePair)) composedErrors.add("paired_statement_status_not_supported");
     if (unsupportedReportedCount(candidate,quotesBySource,sourcePair,counts,opinions)) composedErrors.add("paired_count_not_confirmed");
     if (opinions.length && !counts.length &&
         unsupportedMixedSummary(summary,counts,new Map(),opinions,quotesBySource,sourcePair)) {
