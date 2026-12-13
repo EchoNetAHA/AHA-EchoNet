@@ -1642,3 +1642,14 @@ assert.equal(byWord('misantropologi').status,'kildekontrollert');
 assert.ok(byWord('misantropologi').review_flags.includes('uavklart_form'));
 assert.match(byWord('misantropologi').meaning,/ikke belegg for en etablert vitenskapelig disiplin/);
 assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10'));
+
+// V87 – ledd- og handelstreff er ikke helfrasebelegg
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00653",["https://naob.no/ordbok/gi_1","https://naob.no/ordbok/kattemusikk"]],["sp-00169",["https://naob.no/ordbok/egge_2","https://ordbokene.no/nno/bm,nn/egse%7Cegge"]],["sp-01060",["https://fyndiq.no/hjemmet/bygg/verkty/tenger-og-avbitere/?page=119&q=&sort=no_shipping_time_max"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}

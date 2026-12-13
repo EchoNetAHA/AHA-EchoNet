@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V86-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V87-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -41,9 +41,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent.",
+      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent. NAOBs egge_2 dokumenterer både kvesse og oppildne/stimulere. Bokmålsordboka dokumenterer egge hverandre opp, og Nynorskordboka har egse seg opp og eggje opp folket. Ingen av disse belegger egge seg ut eller rettferdiggjør å bytte partikkelen ut med opp. Kandidatstatus beholdes.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://naob.no/ordbok/egge_2",
+        "https://ordbokene.no/nno/bm,nn/egse%7Cegge"
       ],
       "decision": "behold_kandidat"
     },
@@ -229,9 +231,11 @@
         "talemater_1"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Forum gir eksakt vending og alternativet nå gir jeg meg levende over, men ingen entydig betydningsforklaring.",
+      "reason": "Forum gir eksakt vending og alternativet nå gir jeg meg levende over, men ingen entydig betydningsforklaring. Ny direkte ordbokkontroll: NAOBs gi_1 forklarer gi seg over som å oppgi motstand og gi seg over til som å la noe ta overhånd. Kattemusikk er dokumentert som katters mjauing eller skingrende støy. Forumtråden 24.01.2009 inneholder også en rapport om at skribentens bestemor brukte helfrasen. Dette er rapportert familiebruk, ikke uavhengig bekreftet utbredelse eller sikker idiomatisk betydning. Leddbelegg, ikke godkjent helfrasetolkning.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/"
+        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
+        "https://naob.no/ordbok/gi_1",
+        "https://naob.no/ordbok/kattemusikk"
       ],
       "decision": "behold_kandidat"
     },
@@ -419,10 +423,11 @@
         "lesenotater_3"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent.",
+      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent. Et ytterligere handelstreff bruker vedklemme om peisredskap. Det kan være maskinoversatt produkttekst, og uavhengigheten av de tidligere handelsoppføringene er ikke etablert. Ingen historisk eller litterær betydning fastslått.",
       "evidence_urls": [
         "https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108",
-        "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/"
+        "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/",
+        "https://fyndiq.no/hjemmet/bygg/verkty/tenger-og-avbitere/?page=119&q=&sort=no_shipping_time_max"
       ],
       "decision": "behold_kandidat"
     },
