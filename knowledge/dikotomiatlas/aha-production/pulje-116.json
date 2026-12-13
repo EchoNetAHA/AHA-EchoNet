@@ -1,0 +1,520 @@
+{
+  "schema": "aha_atlas_production_pulse_v1",
+  "batch": 116,
+  "theme": "Nettverkssosiologi og sosial kapital",
+  "status": "editorial_draft",
+  "origin": "AHA-EchoNet",
+  "source_evidence": "retrieved_abstract",
+  "articles": [
+    {
+      "id": "general:sterke_svake_band_granovetter",
+      "kind": "general",
+      "poles": [
+        "Sterke sosiale bånd",
+        "Svake sosiale bånd"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Granovetter skiller nære relasjoner fra mindre intensive forbindelser. Svakere kontakter kan gi tilgang til andre sosiale miljøer.",
+      "example": "En nær venn kjenner de samme arbeidsgiverne som deg; en tidligere kursdeltaker tipser om en stilling i en annen bransje.",
+      "example_origin": "constructed",
+      "nuance": "Båndstyrke er gradert. Nære relasjoner kan også formidle ny informasjon, og svake bånd gir ingen garanti for hjelp.",
+      "analysis_question": "Hvilken kontakt kan i eksemplet gi tilgang til et nytt miljø?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Granovetter (1973), The Strength of Weak Ties",
+          "url": "https://sociology.stanford.edu/publications/strength-weak-ties",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        },
+        {
+          "title": "Kim og Fernandez (2023), What Makes Weak Ties Strong?",
+          "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-soc-030921-034152",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:bandstyrke_brofunksjon",
+      "kind": "general",
+      "poles": [
+        "Båndstyrke",
+        "Brofunksjon i nettverk"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Båndstyrke handler om relasjonens intensitet, mens brofunksjon beskriver dens plass i nettverkets forbindelser mellom miljøer.",
+      "example": "To søsken tilhører ulike yrkesmiljøer; en sporadisk bekjent kjenner derimot bare de samme personene som deg.",
+      "example_origin": "constructed",
+      "nuance": "Et sterkt bånd kan være en bro, og et svakt bånd kan mangle brofunksjon. Skillet må undersøkes empirisk.",
+      "analysis_question": "Hva må undersøkes for å avgjøre om et bånd forbinder ulike miljøer?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Granovetter (1973), The Strength of Weak Ties",
+          "url": "https://sociology.stanford.edu/publications/strength-weak-ties",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        },
+        {
+          "title": "Kim og Fernandez (2023), What Makes Weak Ties Strong?",
+          "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-soc-030921-034152",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:nettverksmessig_rekkevidde_faktisk_formidling",
+      "kind": "general",
+      "poles": [
+        "Nettverksmessig rekkevidde",
+        "Faktisk informasjonsformidling"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Rekkevidde betegner hvilke miljøer en kontakt kan gi adgang til; formidling handler om hvorvidt informasjon faktisk overføres.",
+      "example": "En bekjent arbeider i en annen sektor, men forteller aldri om mulighetene der; en kollega sender derimot et relevant tips.",
+      "example_origin": "constructed",
+      "nuance": "Tilgang til ulike miljøer er ikke det samme som aktiv bruk av forbindelsene. Kim og Fernandez fremhever denne begrensningen ved teorien om svake bånd.",
+      "analysis_question": "Hva mangler dersom en kontakt har god rekkevidde, men aldri deler informasjon?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Kim og Fernandez (2023), What Makes Weak Ties Strong?",
+          "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-soc-030921-034152",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:meglerposisjon_nettverkslukning_burt",
+      "kind": "general",
+      "poles": [
+        "Nettverksmegling (Burt)",
+        "Nettverkslukning (Burt)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Megling forbinder ellers lite sammenknyttede grupper. Lukning innebærer tettere koordinering og relasjoner innen en gruppe.",
+      "example": "En prosjektleder knytter sammen teknisk og kunstnerisk avdeling, mens hver avdeling etablerer pålitelige interne arbeidsrutiner.",
+      "example_origin": "constructed",
+      "nuance": "De to mekanismene kan utfylle hverandre: nye ideer kan oppstå på tvers og gjennomføres gjennom samordning.",
+      "analysis_question": "Hvilken mekanisme beskriver koblingen mellom avdelingene?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Burt (2005), Brokerage and Closure",
+          "url": "https://academic.oup.com/book/54778",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        },
+        {
+          "title": "Burt (2004), Structural Holes and Good Ideas",
+          "url": "https://www.journals.uchicago.edu/cgi-bin/resolve?id=doi%3A10.1086%2F421787",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:strukturelt_hull_meglerrolle",
+      "kind": "general",
+      "poles": [
+        "Strukturelt hull",
+        "Meglerrolle"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Et strukturelt hull betegner manglende direkte forbindelse mellom deler av et nettverk; meglerrollen betegner en aktørs virksomhet på tvers av dette skillet.",
+      "example": "To faggrupper utveksler sjelden erfaringer, men en medarbeider i begge miljøene bringer kunnskap mellom dem.",
+      "example_origin": "constructed",
+      "nuance": "Et hull er et strukturelt forhold, ikke en egenskap ved personen. Å befinne seg mellom grupper innebærer ikke automatisk aktiv megling.",
+      "analysis_question": "Hva betegner den svake forbindelsen mellom faggruppene?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Burt (2004), Structural Holes and Good Ideas",
+          "url": "https://www.journals.uchicago.edu/cgi-bin/resolve?id=doi%3A10.1086%2F421787",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        },
+        {
+          "title": "Burt (2005), Brokerage and Closure",
+          "url": "https://academic.oup.com/book/54778",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:informasjonsfordel_samordningsfordel",
+      "kind": "general",
+      "poles": [
+        "Informasjonsfordel gjennom megling",
+        "Samordningsfordel gjennom lukning"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Burt knytter forbindelser mellom miljøer til tilgang på ulike perspektiver, mens intern sammenknytning kan lette tillit og koordinering.",
+      "example": "En designer finner en ny materialløsning gjennom et annet fagmiljø; et etablert team samarbeider om å få løsningen i produksjon.",
+      "example_origin": "constructed",
+      "nuance": "Tilgang til ideer og evne til gjennomføring er analytisk ulike. Ingen av mekanismene er alltid best.",
+      "analysis_question": "Hvilken fordel er mest direkte knyttet til gjennomføringen i det etablerte teamet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Burt (2005), Brokerage and Closure",
+          "url": "https://academic.oup.com/book/54778",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        },
+        {
+          "title": "Burt (2004), Structural Holes and Good Ideas",
+          "url": "https://www.journals.uchicago.edu/cgi-bin/resolve?id=doi%3A10.1086%2F421787",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:homofili_heterofili_nettverk",
+      "kind": "general",
+      "poles": [
+        "Homofili i sosiale nettverk",
+        "Heterofili i sosiale nettverk"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Homofili er tendensen til forbindelser mellom personer som ligner på en relevant dimensjon. Heterofili viser til forbindelser på tvers av slike forskjeller.",
+      "example": "Studenter med samme fagretning danner en studiegruppe, mens en student knytter kontakt med et annet fagmiljø.",
+      "example_origin": "constructed",
+      "nuance": "Likhet må defineres konkret: personer kan ligne hverandre i utdanning, men være ulike i andre henseender.",
+      "analysis_question": "Hva viser en forbindelse mellom studenter med ulik fagretning på denne dimensjonen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "McPherson, Smith-Lovin og Cook (2001), Birds of a Feather",
+          "url": "https://scholars.duke.edu/publication/652661",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:likhet_kontaktmulighet_homofili",
+      "kind": "general",
+      "poles": [
+        "Likhet mellom kontakter",
+        "Mulighetsstruktur for kontakt"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Observerte likheter i nettverk kan være knyttet til hvem man møter gjennom bosted, familie og organisasjoner, ikke bare til hvilke personer man ønsker å bli kjent med.",
+      "example": "De fleste av en elevs venner går på samme skole fordi eleven møter dem hver dag.",
+      "example_origin": "constructed",
+      "nuance": "Likhet i et nettverk er ikke tilstrekkelig bevis for en personlig preferanse for likhet. Sammenlign kontaktmuligheter før du trekker en slik slutning.",
+      "analysis_question": "Hva må undersøkes før likheten forklares som et personlig valg?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "McPherson, Smith-Lovin og Cook (2001), Birds of a Feather",
+          "url": "https://scholars.duke.edu/publication/652661",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:relasjonsdannelse_relasjonsopplosning_homofili",
+      "kind": "general",
+      "poles": [
+        "Relasjonsdannelse",
+        "Relasjonsoppløsning"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Nettverk endres både ved at nye bånd oppstår, og ved at eksisterende bånd forsvinner. Homofili kan påvirkes av begge prosessene.",
+      "example": "Et blandet studentmiljø får stadig nye kontakter, men flere forbindelser mellom ulike fagmiljøer forsvinner etter endt studium.",
+      "example_origin": "constructed",
+      "nuance": "Et ensartet nettverk på ett tidspunkt viser ikke hvilken prosess som har skapt det. Longitudinelle observasjoner kan skille prosessene bedre.",
+      "analysis_question": "Hvilken prosess er det når de tidligere kontaktene forsvinner?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "McPherson, Smith-Lovin og Cook (2001), Birds of a Feather",
+          "url": "https://scholars.duke.edu/publication/652661",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:sosial_kapital_humankapital_coleman",
+      "kind": "general",
+      "poles": [
+        "Sosial kapital (Coleman)",
+        "Humankapital"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Coleman bruker sosial kapital om ressurser som er forankret i sosiale relasjoner. Humankapital viser til kunnskap og ferdigheter hos personen.",
+      "example": "En lærling kan et håndverk, men får også råd og tilgang til utstyr gjennom faglige kontakter.",
+      "example_origin": "constructed",
+      "nuance": "De to ressursene kan støtte hverandre. En persons kompetanse er ikke identisk med tilgangen til hjelp gjennom relasjoner.",
+      "analysis_question": "Hva betegner lærlingens innarbeidede håndverksferdigheter?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Coleman (1988), Social Capital in the Creation of Human Capital",
+          "url": "https://www.journals.uchicago.edu/doi/10.1086/228943",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:forpliktelser_informasjonskanaler_coleman",
+      "kind": "general",
+      "poles": [
+        "Forpliktelser og forventninger",
+        "Informasjonskanaler (Coleman)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Coleman skiller mellom relasjonsbaserte forventninger om gjengjeldelse og forbindelser som gjør informasjon tilgjengelig.",
+      "example": "En nabo forventer at en tidligere tjeneste gjengjeldes; en annen deler kunnskap om kommunale tilbud uten en avtale om gjengjeldelse.",
+      "example_origin": "constructed",
+      "nuance": "Samme relasjon kan gi både informasjon og forventninger om hjelp. Forpliktelser avhenger blant annet av tillit.",
+      "analysis_question": "Hvilken ressurs beskriver tipset om kommunale tilbud?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Coleman (1988), Social Capital in the Creation of Human Capital",
+          "url": "https://www.journals.uchicago.edu/doi/10.1086/228943",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    },
+    {
+      "id": "general:nettverkslukning_sosiale_normer_coleman",
+      "kind": "general",
+      "poles": [
+        "Nettverkslukning",
+        "Sosiale normer (Coleman)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Lukning beskriver hvordan kontakter er forbundet med hverandre, mens normer angir forventet oppførsel. Coleman drøfter hvordan lukning kan støtte normer og forpliktelser.",
+      "example": "I en tett sammenknyttet forening blir brudd på en felles avtale kjent for flere medlemmer.",
+      "example_origin": "constructed",
+      "nuance": "Tette forbindelser garanterer ikke gode normer. De kan også gjøre det lettere å opprettholde begrensende forventninger.",
+      "analysis_question": "Hva betegner selve forventningen om å følge avtalen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Coleman (1988), Social Capital in the Creation of Human Capital",
+          "url": "https://www.journals.uchicago.edu/doi/10.1086/228943",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_abstract"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-116.json"
+    }
+  ],
+  "questions": [
+    {
+      "id": "soc116-q01",
+      "prompt": "Sterke sosiale bånd – Svake sosiale bånd: Hvilken kontakt kan i eksemplet gi tilgang til et nytt miljø?",
+      "options": [
+        "Den tidligere kursdeltakeren",
+        "Den nære vennen per definisjon",
+        "Ingen kontakt kan gjøre det"
+      ],
+      "correct_index": 0,
+      "explanation": "Den tidligere kursdeltakeren. Båndstyrke er gradert. Nære relasjoner kan også formidle ny informasjon, og svake bånd gir ingen garanti for hjelp."
+    },
+    {
+      "id": "soc116-q02",
+      "prompt": "Båndstyrke – Brofunksjon i nettverk: Hva må undersøkes for å avgjøre om et bånd forbinder ulike miljøer?",
+      "options": [
+        "Bare hvor ofte personene møtes",
+        "Nettverkets forbindelser",
+        "Bare hvor lenge de har kjent hverandre"
+      ],
+      "correct_index": 1,
+      "explanation": "Nettverkets forbindelser. Et sterkt bånd kan være en bro, og et svakt bånd kan mangle brofunksjon. Skillet må undersøkes empirisk."
+    },
+    {
+      "id": "soc116-q03",
+      "prompt": "Nettverksmessig rekkevidde – Faktisk informasjonsformidling: Hva mangler dersom en kontakt har god rekkevidde, men aldri deler informasjon?",
+      "options": [
+        "Enhver nettverksforbindelse",
+        "Nødvendigvis en felles arbeidsplass",
+        "Faktisk informasjonsformidling"
+      ],
+      "correct_index": 2,
+      "explanation": "Faktisk informasjonsformidling. Tilgang til ulike miljøer er ikke det samme som aktiv bruk av forbindelsene. Kim og Fernandez fremhever denne begrensningen ved teorien om svake bånd."
+    },
+    {
+      "id": "soc116-q04",
+      "prompt": "Nettverksmegling (Burt) – Nettverkslukning (Burt): Hvilken mekanisme beskriver koblingen mellom avdelingene?",
+      "options": [
+        "Nettverksmegling",
+        "Nettverkslukning",
+        "Individuell yrkesutdanning"
+      ],
+      "correct_index": 0,
+      "explanation": "Nettverksmegling. De to mekanismene kan utfylle hverandre: nye ideer kan oppstå på tvers og gjennomføres gjennom samordning."
+    },
+    {
+      "id": "soc116-q05",
+      "prompt": "Strukturelt hull – Meglerrolle: Hva betegner den svake forbindelsen mellom faggruppene?",
+      "options": [
+        "En personlig yrkestittel",
+        "Et strukturelt hull",
+        "En felles gruppenorm"
+      ],
+      "correct_index": 1,
+      "explanation": "Et strukturelt hull. Et hull er et strukturelt forhold, ikke en egenskap ved personen. Å befinne seg mellom grupper innebærer ikke automatisk aktiv megling."
+    },
+    {
+      "id": "soc116-q06",
+      "prompt": "Informasjonsfordel gjennom megling – Samordningsfordel gjennom lukning: Hvilken fordel er mest direkte knyttet til gjennomføringen i det etablerte teamet?",
+      "options": [
+        "Informasjonsfordel ved kontakt med nytt miljø",
+        "Fravær av enhver relasjon",
+        "Samordningsfordel"
+      ],
+      "correct_index": 2,
+      "explanation": "Samordningsfordel. Tilgang til ideer og evne til gjennomføring er analytisk ulike. Ingen av mekanismene er alltid best."
+    },
+    {
+      "id": "soc116-q07",
+      "prompt": "Homofili i sosiale nettverk – Heterofili i sosiale nettverk: Hva viser en forbindelse mellom studenter med ulik fagretning på denne dimensjonen?",
+      "options": [
+        "Heterofili",
+        "Homofili i fagretning",
+        "Fravær av sosial kontakt"
+      ],
+      "correct_index": 0,
+      "explanation": "Heterofili. Likhet må defineres konkret: personer kan ligne hverandre i utdanning, men være ulike i andre henseender."
+    },
+    {
+      "id": "soc116-q08",
+      "prompt": "Likhet mellom kontakter – Mulighetsstruktur for kontakt: Hva må undersøkes før likheten forklares som et personlig valg?",
+      "options": [
+        "Bare vennenes antall",
+        "Hvilke personer eleven faktisk har mulighet til å møte",
+        "Bare elevens fødselsdato"
+      ],
+      "correct_index": 1,
+      "explanation": "Hvilke personer eleven faktisk har mulighet til å møte. Likhet i et nettverk er ikke tilstrekkelig bevis for en personlig preferanse for likhet. Sammenlign kontaktmuligheter før du trekker en slik slutning."
+    },
+    {
+      "id": "soc116-q09",
+      "prompt": "Relasjonsdannelse – Relasjonsoppløsning: Hvilken prosess er det når de tidligere kontaktene forsvinner?",
+      "options": [
+        "Relasjonsdannelse",
+        "Økning i antall nye bånd",
+        "Relasjonsoppløsning"
+      ],
+      "correct_index": 2,
+      "explanation": "Relasjonsoppløsning. Et ensartet nettverk på ett tidspunkt viser ikke hvilken prosess som har skapt det. Longitudinelle observasjoner kan skille prosessene bedre."
+    },
+    {
+      "id": "soc116-q10",
+      "prompt": "Sosial kapital (Coleman) – Humankapital: Hva betegner lærlingens innarbeidede håndverksferdigheter?",
+      "options": [
+        "Humankapital",
+        "Sosial kapital alene",
+        "Nettverkslukning"
+      ],
+      "correct_index": 0,
+      "explanation": "Humankapital. De to ressursene kan støtte hverandre. En persons kompetanse er ikke identisk med tilgangen til hjelp gjennom relasjoner."
+    },
+    {
+      "id": "soc116-q11",
+      "prompt": "Forpliktelser og forventninger – Informasjonskanaler (Coleman): Hvilken ressurs beskriver tipset om kommunale tilbud?",
+      "options": [
+        "En utestående forpliktelse per definisjon",
+        "En informasjonskanal",
+        "En formell sanksjon"
+      ],
+      "correct_index": 1,
+      "explanation": "En informasjonskanal. Samme relasjon kan gi både informasjon og forventninger om hjelp. Forpliktelser avhenger blant annet av tillit."
+    },
+    {
+      "id": "soc116-q12",
+      "prompt": "Nettverkslukning – Sosiale normer (Coleman): Hva betegner selve forventningen om å følge avtalen?",
+      "options": [
+        "En nettverksstruktur",
+        "En individuell ferdighet",
+        "En sosial norm"
+      ],
+      "correct_index": 2,
+      "explanation": "En sosial norm. Tette forbindelser garanterer ikke gode normer. De kan også gjøre det lettere å opprettholde begrensende forventninger."
+    }
+  ],
+  "checks": {
+    "constructed_examples": true,
+    "source_scope": "publisher and university abstracts",
+    "answer_distribution": [
+      4,
+      4,
+      4
+    ]
+  },
+  "limitations": "Redaksjonell fagkontroll mot tilgjengelige faglige sammendrag; ikke individuell fulltekstverifikasjon. Analytiske skiller, ikke absolutte motsetninger."
+}
