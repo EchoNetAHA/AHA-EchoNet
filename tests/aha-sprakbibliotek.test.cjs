@@ -1904,3 +1904,19 @@ for(const [word,url,limitation] of [
  assert.ok(!ved.evidence_urls.some(url=>url.includes('fluefiskesiden.no')));
  assert.equal(byWord('vedklemme').status,'kandidat');
 }
+
+// V110 – contextual references in the rest register are not approved definitions.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,urls] of [
+ ['sp-00191','et perlekjede av latter',['https://naob.no/ordbok/perle_2','https://naob.no/ordbok/perlekjede']],
+ ['sp-00496','kladdkokt ris',['https://naob.no/ordbok/kladd','https://naob.no/ordbok/kladas']],
+ ['sp-00159','dølamoral',['https://naob.no/ordbok/d%C3%B8l_1','https://naob.no/ordbok/moral']]
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+  assert.equal(row.decision,'behold_kandidat');
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+}
