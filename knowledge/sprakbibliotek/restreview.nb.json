@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V95-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V96-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -94,8 +94,13 @@
         "notat_4"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Uavklart sammensetning. Kontroller lesefunn og dialektordbok med kontekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Uavklart sammensetning. Kontroller lesefunn og dialektordbok med kontekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V96: NAOB dokumenterer staur som spisset stokk og dialektalt klossete person. Språkrådet dokumenterer produktiv bruk av staur i personbetegnelser som latstaur og kranglestaur. Skien kommunes omtale av NIKUs arkeologiske funn (26.05.2025, oppdatert 18.12.2025) beskriver et flettverksgjerde med greiner flettet mellom staur. Vallemålsordlista dokumenterer dessuten flett'e som partisipp i betydningen flådd, med annet kjønn og bøyningsformer. Dette viser at leddene ikke entydig avklarer sammensetningen. Ingen kilde bruker den eksakte formen flettstaur; kildene er ledd- og kontekstbelegg, ikke en definisjon. Kandidatstatus beholdes.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/staur",
+        "https://sprakradet.no/spraksporsmal-og-svar/bort-i-staur-og-vegger/",
+        "https://www.skien.kommune.no/by-og-naeringsutvikling/prosjekter-i-skien/prosjekter-i-skien-sentrum/kongensgate-torggata-telemarksgata-brekketrappa-og-raadhusplassen/video-bilder-og-illustrasjoner/arkeologiske-funn-i-kongens-gate/",
+        "https://vallemal.no/ord/5351"
+      ],
       "decision": "behold_kandidat"
     },
     {

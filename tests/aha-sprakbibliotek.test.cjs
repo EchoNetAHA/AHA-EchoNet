@@ -1744,3 +1744,13 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  assert.ok(["https://stadnamn.kartverket.no/fakta/489692","https://runeberg.org/ngardnavne/11/0541.html","https://www.norskstadnamnleksikon.no/grunnord.aspx","https://runeberg.org/ngardnavne/13/0282.html"].every(url=>row.evidence_urls.includes(url)));
  assert.match(row.reason,/ikke fastslått identitet/);
 }
+
+// V96 – flere mulige leddbetydninger er ikke belegg for sammensetningen
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-01125');
+ assert.equal(byWord('flettstaur').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://naob.no/ordbok/staur","https://sprakradet.no/spraksporsmal-og-svar/bort-i-staur-og-vegger/","https://www.skien.kommune.no/by-og-naeringsutvikling/prosjekter-i-skien/prosjekter-i-skien-sentrum/kongensgate-torggata-telemarksgata-brekketrappa-og-raadhusplassen/video-bilder-og-illustrasjoner/arkeologiske-funn-i-kongens-gate/","https://vallemal.no/ord/5351"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke en definisjon/);
+}
