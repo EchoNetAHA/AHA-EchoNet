@@ -20,13 +20,20 @@ function interval({qualifier,count}) {
   return null;
 }
 
+// Keep the complete attribution in evidence, but compare the named original.
+const attribution = /^Tallet (?:er hentet fra|kommer fra) (?:(?:kommunens pressemelding|nyhetsbyråets melding|fylkets pressemelding), som viser til )?(.+)\.$/u;
+const survey = new RegExp("^undersøkelsen [A-ZÆØÅ]{2,10}-20[0-9]{2}-[0-9]{2,6} fra "+site+"$","u");
+
 function readDocument(pattern,quote) {
   if (pattern===retelling) {
     const [statement,origin,...extra] = quote.split(/\.\s+/u);
     const r = retelling.exec(statement)?.groups;
     if (!r || r.qualifier || extra.length) return null;
-    const reference = "årsrapporten til "+r.site+" for "+r.period.slice(-4)+".";
-    return ["Tallet er hentet fra ","Tallet kommer fra "].some(prefix=>origin===prefix+reference) ? r : null;
+    const original = attribution.exec(origin)?.[1];
+    if (!original) return null;
+    const annual = original==="årsrapporten til "+r.site+" for "+r.period.slice(-4);
+    if (!annual && survey.exec(original)?.groups.site!==r.site) return null;
+    return {...r,original,document:annual ? "årsrapport" : "undersøkelse"};
   }
   if (pattern!==numerical) return pattern.exec(quote)?.groups;
   const [statement,basis,...extra] = quote.split(/\.\s+/u);
@@ -39,17 +46,17 @@ function readDocument(pattern,quote) {
   return record;
 }
 
-// Site and period already match. Both references name the same issuer and year.
+// A shared intermediary alone cannot establish a shared original.
 function compareRetellings(a,b) {
-  if (a.metric!==b.metric) return null;
+  if (a.metric!==b.metric || a.original!==b.original) return null;
   return a.count===b.count
-    ? ["pattern","Begge viser til samme årsrapport.",
+    ? ["pattern","Begge viser til samme "+a.document+".",
       "To gjengivelser av ett tall dokumenterer bare én oppgitt kilde.",
-      "Se etter en uavhengig opptelling før tallet regnes som bekreftet.",
+      "Se etter en uavhengig måling før tallet regnes som bekreftet.",
       "Utdragene viser ikke om avisene kontrollerte tallet selv."]
-    : ["tension","Kildene gjengir ulike tall fra samme årsrapport.",
+    : ["tension","Kildene gjengir ulike tall fra samme "+a.document+".",
       "Avviket gjelder gjengivelsene. Det er uklart hva som står i originalen.",
-      "Sjekk tabell, definisjon og versjon i årsrapporten.",
+      "Sjekk tabell, definisjon og versjon i originalen.",
       "Utdragene avgjør ikke hvilken gjengivelse som er riktig."];
 }
 

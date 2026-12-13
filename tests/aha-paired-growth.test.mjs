@@ -1911,3 +1911,25 @@ test("shared annual report links retellings without resolving discrepancies",asy
     b.replace("i 2025","i 2024"),b.replace("er hentet","er ikke hentet"),b+" Rettelse: Tallet er 90.",
     b.split(". ")[0]+"."]) await compareDocuments(a,other,null);
 });
+
+test("trace explicit intermediaries to the same survey identifier",async()=>{
+  const story=(source,via="",n=120)=>source+" oppgir "+n+" besøk ved Dal museum i 2025. Tallet kommer fra "+
+    (via ? via+", som viser til " : "")+"undersøkelsen DM-2025-04 fra Dal museum.";
+  const a=story("Lokalavisen","kommunens pressemelding");
+  const b=story("Fagbladet","nyhetsbyråets melding");
+  for (const via of ["nyhetsbyråets melding","kommunens pressemelding",""]) {
+    await compareDocuments(a,story("Fagbladet",via),"pattern","samme undersøkelse");
+    await compareDocuments(a,story("Fagbladet",via,130),"tension","ulike tall");
+  }
+  const annual=b.replace("undersøkelsen DM-2025-04 fra Dal museum","årsrapporten til Dal museum for 2025");
+  await compareDocuments(annual,annual.replace("Fagbladet","Byavisen").replace("nyhetsbyråets melding","fylkets pressemelding"),
+    "pattern","samme årsrapport");
+  await compareDocuments(a,story("Byavisen","kommunens pressemelding").replace("04","05"),null);
+  await compareDocuments(a,b.replace("kommer fra","er hentet fra"),"pattern","samme undersøkelse");
+  for (const other of [b.replace("04","05"),b.replace("DM-","AB-"),b.replace("fra Dal","fra Vest"),
+    b.replace("viser til","avviser"),b.replace("viser til","kan vise til"),b.replace("120","omtrent 120"),
+    b.replace("besøk","utlån"),b.replace("i 2025","i 2024"),b.replace("ved Dal","ved Vest"),
+    b.replace("DM-2025-04 ",""),b+" Tallet er senere rettet.",b.replace("Fagbladet","Lokalavisen"),
+    annual])
+    await compareDocuments(a,other,null);
+});
