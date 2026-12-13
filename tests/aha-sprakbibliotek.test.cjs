@@ -1878,3 +1878,16 @@ for(const [word,urls,limitation] of [
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,limitation);
 }
+
+// V108 – distinguish normal form, idiom variant and referent evidence.
+for(const [word,url,limitation] of [
+ ['kromoforbi','https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
+ ['sitter som skudd i ost','https://ordbokene.no/bm/skudd',/Helformen er fortsatt ikke belagt/],
+ ['blå som lapis','https://snl.no/edelstener',/ikke et selvstendig litterært formbelegg/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(row.sources.some(s=>s.url===url));
+ assert.match(row.meaning,limitation);
+}
