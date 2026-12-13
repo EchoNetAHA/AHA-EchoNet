@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V96-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V97-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -337,8 +337,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig metafor i militær eller politisk prosa. Finn originaltekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig metafor i militær eller politisk prosa. Finn originaltekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V97: NAOB dokumenterer ruse motoren om å la motoren gå med høyt turtall uten belastning, og krigsmaskin både konkret om maskiner brukt i krig og overført om krigsmakt. Litterære belegg for den overførte substantivbetydningen omfatter Lorentz Eckhoff (Adelsmannen, 1938, s. 41). Dette gir en mulig billedlig kontekst, men ingen attestasjon av helfrasen eller sikker tolkning av notatet.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/rouse%2Bto",
+        "https://naob.no/ordbok/krigsmaskin"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -368,8 +371,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig beskrivende sammensetning. Finn originalsetning for referent og betydning. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig beskrivende sammensetning. Finn originalsetning for referent og betydning. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V97: NAOB dokumenterer uttrykket på sprekk om en dør eller lignende som er litt åpen, med litterære belegg fra Barbra Ring (Kredsen, 1921, s. 255), Griniboken I (1946, s. 408) og Johan Borgen (Natt og dag, 1954, s. 211). På gløtt har samme avgrensede betydning. Dette gir en mulig kontekst for sprekkåpent, men ingen sikker attestasjon av den eksakte sammensetningen eller notatets betydning.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/sprekk",
+        "https://naob.no/ordbok/gl%C3%B8tt"
+      ],
       "decision": "behold_kandidat"
     },
     {

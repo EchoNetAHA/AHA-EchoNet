@@ -1754,3 +1754,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  assert.ok(["https://naob.no/ordbok/staur","https://sprakradet.no/spraksporsmal-og-svar/bort-i-staur-og-vegger/","https://www.skien.kommune.no/by-og-naeringsutvikling/prosjekter-i-skien/prosjekter-i-skien-sentrum/kongensgate-torggata-telemarksgata-brekketrappa-og-raadhusplassen/video-bilder-og-illustrasjoner/arkeologiske-funn-i-kongens-gate/","https://vallemal.no/ord/5351"].every(url=>row.evidence_urls.includes(url)));
  assert.match(row.reason,/ikke en definisjon/);
 }
+
+// V97 – litterære næruttrykk og leddbelegg gir ikke automatisk statusendring
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00904",["https://naob.no/ordbok/sprekk","https://naob.no/ordbok/gl%C3%B8tt"]],["sp-00794",["https://naob.no/ordbok/rouse%2Bto","https://naob.no/ordbok/krigsmaskin"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
