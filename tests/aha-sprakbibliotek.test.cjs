@@ -1501,7 +1501,8 @@ assert.ok(byWord("sigrumpa").review_flags.includes("normalisering_må_kontroller
 // V71 – sitatbelegg og grunnord, med tydelige forbehold
 assert.equal(byWord("stivsinnet blindhet").status,"kildekontrollert");
 assert.equal(byWord("stivsinnet blindhet").sources[0].url,"https://livet.se/ord/rubrik/livets_utmaningar/9812_f%C3%B6r%C3%A4ndring_och_utveckling");
-assert.ok(byWord("stivsinnet blindhet").review_flags.includes("uavklart_form"));
+// V104: exact Norwegian translation attested, but its provenance remains uncertain.
+assert.ok(!byWord("stivsinnet blindhet").review_flags.includes("uavklart_form"));
 assert.equal(byWord("din sprett").status,"kildekontrollert");
 assert.equal(byWord("din sprett").sources[0].url,"https://ordbokene.no/bm/56352");
 assert.ok(byWord("din sprett").review_flags.includes("uavklart_form"));
@@ -1823,4 +1824,18 @@ for(const [word,urls] of [["klondrian",["https://www.hifisentralen.no/forumet/th
  assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,/fortsatt uavklart/);
+}
+
+// V104 – translation provenance and geographically distinct meal contexts.
+{
+ const row=byWord('stivsinnet blindhet');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.match(row.meaning,/ikke et autorisert norsk sitat/);
+ assert.match(row.meaning,/Originalnotatets opphav er ikke avklart/);
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://www.frogn-historielag.org/id/1238701790/?visning=utskrift'));
+ assert.match(non.meaning,/klokken tre i lokal tradisjon/);
+ assert.match(non.meaning,/ikke attestasjon av holdt non/);
 }

@@ -16740,7 +16740,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt.",
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non.",
       "sources": [
         {
           "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
@@ -16773,6 +16773,13 @@
         {
           "title": "Tidsskrift for Den norske legeforening – Til hverdag og fest (2015), gjengivelse av 1933-artikkel",
           "url": "https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Frogn Historielag – Middelaldermenneskets livsvilkår, kapittel 7 (publisert 06.07.2004)",
+          "url": "https://www.frogn-historielag.org/id/1238701790/?visning=utskrift",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
@@ -38556,10 +38563,8 @@
         "notat_4"
       ],
       "status": "kildekontrollert",
-      "review_flags": [
-        "uavklart_form"
-      ],
-      "meaning": "Sta eller bevisst avvisning av å erkjenne vedvarende problemer. Uttrykket er dokumentert i en norsk gjengivelse av Barack Obamas pressekonferanse ved G20-møtet i Toronto 27. juni 2010. Den offisielle engelske utskriften bruker willful blindness; den norske oversettelsens opphav er ikke fastslått. Redaksjonell kontekstforklaring, ikke en etablert fagterm.",
+      "review_flags": [],
+      "meaning": "Sta eller bevisst avvisning av å erkjenne vedvarende problemer. Uttrykket er dokumentert i en norsk gjengivelse av Barack Obamas pressekonferanse ved G20-møtet i Toronto 27. juni 2010. Den offisielle engelske utskriften bruker willful blindness; den norske oversettelsens opphav er ikke fastslått. Redaksjonell kontekstforklaring, ikke en etablert fagterm. Den eksakte norske ordrekken er kontrollert på nytt i sitatsamlingen, som også gjengir samme sitat på svensk, dansk og engelsk. Det hvite hus bruker formuleringen willful blindness to consistent problems, i en kommentar til Kinas tilbakeholdenhet overfor Nord-Korea. Sitatnettstedets engelske gjengivelse avviker fra den offisielle utskriften. Formbelegget gjelder derfor den norske nettgjengivelsen, ikke et autorisert norsk sitat eller en fast fagterm. Originalnotatets opphav er ikke avklart.",
       "sources": [
         {
           "title": "Livet.se – norsk sitatgjengivelse under Förändring och utveckling",
