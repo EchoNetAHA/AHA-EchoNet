@@ -1891,3 +1891,16 @@ for(const [word,url,limitation] of [
  assert.ok(row.sources.some(s=>s.url===url));
  assert.match(row.meaning,limitation);
 }
+
+// V109 – place-name evidence and unverified index hits remain distinct.
+{
+ const non=byWord('holdt non');
+ assert.ok(non.sources.some(s=>s.url==='https://www.norskstadnamnleksikon.no/grunnord.aspx'));
+ assert.match(non.meaning,/Nonshaugen/);
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const ved=review.entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/originalinnlegget er ikke direkte verifisert/);
+ assert.ok(!ved.evidence_urls.some(url=>url.includes('fluefiskesiden.no')));
+ assert.equal(byWord('vedklemme').status,'kandidat');
+}
