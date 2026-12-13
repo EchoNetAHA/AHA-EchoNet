@@ -45,11 +45,12 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent. NAOBs egge_2 dokumenterer både kvesse og oppildne/stimulere. Bokmålsordboka dokumenterer egge hverandre opp, og Nynorskordboka har egse seg opp og eggje opp folket. Ingen av disse belegger egge seg ut eller rettferdiggjør å bytte partikkelen ut med opp. Kandidatstatus beholdes.",
+      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent. NAOBs egge_2 dokumenterer både kvesse og oppildne/stimulere. Bokmålsordboka dokumenterer egge hverandre opp, og Nynorskordboka har egse seg opp og eggje opp folket. Ingen av disse belegger egge seg ut eller rettferdiggjør å bytte partikkelen ut med opp. Kandidatstatus beholdes. V105: NAOBs homonyme egge_1 betyr muntlig å gjøre en tabbe eller dumme seg ut, avledet av egg i uttrykket legge et egg. Dette gir en ny, semantisk nær hypotese for den dokumenterte helformen, men ordboken fører ikke egge seg ut og forumforklaringen fra 14.11.2007 er uttrykkelig usikker. Ingen godkjent betydning.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://naob.no/ordbok/egge_2",
-        "https://ordbokene.no/nno/bm,nn/egse%7Cegge"
+        "https://ordbokene.no/nno/bm,nn/egse%7Cegge",
+        "https://naob.no/ordbok/egge_1"
       ],
       "decision": "behold_kandidat"
     },
