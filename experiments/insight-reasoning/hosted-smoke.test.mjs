@@ -55,3 +55,11 @@ test("source excerpts remain literal across multiple sentences",()=>{
  assert.deepEqual(excerpts.map(e=>e.id),["A1","A2","B1"]);
  assert.ok(excerpts.every(e=>sources.find(s=>s.id===e.source_id).text.includes(e.text)));
 });
+
+test("hosted grounded abstention is accepted only after critical review",async()=>{
+ const refusal=answer.replace("STATUS: insight","STATUS: abstain").replace("EPISTEMIC: inference","EPISTEMIC: none").replace(/CLAIM: [^\n]*/u,"CLAIM:").replace("RATIONALE: Forskjellen er 30 minutter.","RATIONALE: Tidene fastslår ikke faktisk reisetid.");
+ const {fetcher,requests}=fake([chat("Baseline"),chat(refusal),chat("VERDICT: accept\nREASON: Begrensningen er underbygget."),v2]);
+ const r=await runHostedCase(input,{fetcher});
+ assert.equal(r.status,"completed");assert.equal(r.result.status,"abstained");
+ assert.equal(r.result.refusal.evidence.length,2);assert.equal(requests.length,4);
+});
