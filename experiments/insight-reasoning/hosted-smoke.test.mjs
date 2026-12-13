@@ -63,3 +63,18 @@ test("hosted grounded abstention is accepted only after critical review",async()
  assert.equal(r.status,"completed");assert.equal(r.result.status,"abstained");
  assert.equal(r.result.refusal.evidence.length,2);assert.equal(requests.length,4);
 });
+
+test("multiple source excerpts support a composite premise without rewriting source text",()=>{
+ const sources=[{id:"A",text:"Bussen går klokken 08:00. Bussen har plass til tjue passasjerer."},input.sources[1]];
+ const excerpts=sourceExcerpts(sources);
+ const r=parseHosted("aha_reasoning",answer.replace("QUOTE_A: A1","QUOTE_A: A1, A2"),excerpts);
+ assert.equal(r.evidence.length,3);
+ assert.deepEqual(r.evidence.filter(e=>e.source_id==="A").map(e=>e.quote),excerpts.filter(e=>e.source_id==="A").map(e=>e.text));
+});
+test("multiple excerpt lookup rejects duplicates, cross-source IDs and excess entries",()=>{
+ const sources=[{id:"A",text:"Første setning er dokumentert. Andre setning er dokumentert. Tredje setning er dokumentert. Fjerde setning er dokumentert."},input.sources[1]];
+ const excerpts=sourceExcerpts(sources);
+ for(const ids of ["A1,A1","A1,B1","A1,A2,A3,A4","A1,A99"]){
+  assert.throws(()=>parseHosted("aha_reasoning",answer.replace("QUOTE_A: A1","QUOTE_A: "+ids),excerpts),/hosted_(unknown_source_excerpt|excerpt_count_or_duplicate)/);
+ }
+});
