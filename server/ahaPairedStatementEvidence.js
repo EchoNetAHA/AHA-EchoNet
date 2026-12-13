@@ -1,3 +1,4 @@
+import {isReportContext} from "./ahaReportContext.js";
 import { scopedSentences, premiseRevisionLabel, comparablePremise, visibleAssertionFields } from "./ahaPairedClaimClausesV2.js";
 import { reportedCountChange, comparisonClauses } from "./ahaInsightSynthesisContractV2.js";
 
@@ -15,16 +16,56 @@ function periodLast(text) {
 // subject of "tallet". Never carry context between quotes or sources.
 const countReference = /^i ([\p{L}]+(?: \d{4})?|\d{4}) var (?:tallet|antallet) (?:(anslagsvis|omtrent|cirka|rundt|minst|høyst) )?(\d{1,9})$/u;
 
+// A numerical quote can omit a restriction on either side. Look through
+// publication metadata, never through an intervening observation.
+const restriction = /^(?:tallet|tallene|antallet|opptellingen|statistikken) (?:(?:gjelder|omfatter|inkluderer|dekker) (?:bare|kun|utelukkende)|er begrenset til(?: bare)?) (.+)$/u;
+function sampleScope(text) {
+  return restriction.exec(text)?.[1] ??
+    /^(?:bare|kun|utelukkende) (.+?) (?:ble telt|ble registrert|er med i tallene|inngår i tallene)$/u.exec(text)?.[1];
+}
+
+// A plural qualification applies to the adjacent run of observations.
+// A singular one cannot establish a common scope for the whole run.
+function applyScopes(lines) {
+  const scopes = new Map();
+  for (let i=0;i<lines.length;i++) {
+    const scope = sampleScope(lines[i]);
+    if (!scope) continue;
+    const shared = /^(?:tallene|statistikken|opptellingen) /u.test(lines[i]);
+    for (const step of [-1,1]) {
+      let found = false;
+      for (let k=i+step;k>=0 && k<lines.length;k+=step) {
+        const text = lines[k];
+        if (isReportContext(text)) continue;
+        if (sampleScope(text)) {
+          if (found) break;
+          continue;
+        }
+        if (!reportedCount.test(periodLast(text)) && !countReference.test(text)) break;
+        if (found && !shared) break;
+        const conflict = scopes.has(k) && scopes.get(k)!==scope;
+        scopes.set(k,conflict ? null : scope);
+        found = true;
+      }
+    }
+  }
+  return scopes;
+}
+
 function countReadings(text) {
   const readings = [];
+  const lines = scopedSentences(text).filter(line=>line.trim());
+  const statements = lines.map(line=>comparablePremise(line.replace(premiseRevisionLabel,"")));
+  const scopes = applyScopes(statements);
   let previous = null;
-  for (const line of scopedSentences(text)) {
+  for (const [index,line] of lines.entries()) {
     const revision = premiseRevisionLabel.test(line);
-    const normalized = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const normalized = statements[index];
+    const scope = scopes.get(index);
     const match = reportedCount.exec(periodLast(normalized));
     if (match) {
       const [,actor,qualifier,value,measure,period] = match;
-      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision};
+      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision,scope};
       readings.push(record);
       previous = /\b(?:og|eller)\b/u.test(actor+" "+measure) ? null : {actor,measure,record};
       continue;
@@ -33,7 +74,8 @@ function countReadings(text) {
     if (previous && reference) {
       const [,period,qualifier,value] = reference;
       const {actor,measure,record} = previous;
-      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,anchor:record});
+      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,anchor:record,
+        scope:scope===undefined ? record.scope : scope});
     }
     previous = null;
   }
@@ -49,16 +91,17 @@ const countComparison = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (flere|fær
 
 // A comparison needs two separately cited, current observations. A lower
 // or upper bound can establish a strict ordering, an estimate cannot.
-function countInterval(sources,key) {
+function countInterval(sources,key,scope) {
   let low = 0, high = Infinity;
   const citedBy = new Set();
   for (const {source,readings,cited} of sources) {
     for (const item of currentScopedReadings(readings,key)) {
+      if (item.scope!==scope || (item.anchor && item.anchor.scope!==scope)) return null;
       if (item.qualifier && !["minst","høyst"].includes(item.qualifier)) return null;
       const value = Number(item.value);
       if (item.qualifier !== "høyst") low = Math.max(low,value);
       if (item.qualifier !== "minst") high = Math.min(high,value);
-      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier)) citedBy.add(source);
+      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier && q.scope===scope)) citedBy.add(source);
       else return null;
     }
   }
@@ -66,10 +109,12 @@ function countInterval(sources,key) {
 }
 
 function readComparison(line) {
-  const match = countComparison.exec(periodLast(comparablePremise(line)));
+  const text = comparablePremise(line);
+  const limited = /^(.+) \(kun ([\p{L} -]+)\)$/u.exec(text);
+  const match = countComparison.exec(periodLast(limited?.[1] ?? text));
   if (!match) return reportedCountChange(line);
   const [,actor,direction,measure,left,right] = match;
-  return {actor,direction,measure,left,right};
+  return {actor,direction,measure,left,right,scope:limited?.[2]};
 }
 
 // Limit segmentation to generated assertions containing a complete
@@ -81,8 +126,8 @@ function comparisonAssertions(field) {
   });
 }
 
-function provesComparison(sources,{actor,direction,measure,left,right},requireAllSources=true) {
-  const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
+function provesComparison(sources,{actor,direction,measure,left,right,scope},requireAllSources=true) {
+  const interval = period=>countInterval(sources,[actor,measure,period].join("|"),scope);
   const a = interval(left), b = interval(right);
   if (left === right || !a || !b) return false;
   if (requireAllSources && new Set([...a.citedBy,...b.citedBy]).size !== sources.length) return false;
@@ -297,7 +342,7 @@ function unsupportedReportedCount(candidate, quotes, sourcesFor, insight, opinio
       if (!cited.some(item=>item.key === claim.key)) continue;
       const relevant = currentScopedReadings(readings,claim.key);
       if (!relevant.length) continue;
-      const supports = item=>item.value === claim.value && (item.qualifier === claim.qualifier ||
+      const supports = item=>item.scope!==null && item.scope===claim.scope && item.value === claim.value && (item.qualifier === claim.qualifier ||
         (/^(anslagsvis|omtrent|cirka|rundt)$/u.test(item.qualifier) && /^(anslagsvis|omtrent|cirka|rundt)$/u.test(claim.qualifier)));
       if (!relevant.every(supports) ||
           !cited.some(item=>item.key === claim.key && supports(item))) return true;

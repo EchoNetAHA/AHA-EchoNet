@@ -1,3 +1,4 @@
+import {isReportContext} from "./ahaReportContext.js";
 // Bind the institution, time and subject before interpreting a paraphrase.
 // Never join arbitrary fragments across excerpts or skip a trailing correction.
 const name = String.raw`(?!(?:Ikke|Bare|Kun|Kanskje|Trolig|Ifølge|Også|Muligens|Verken|Både) )\p{Lu}[\p{L}-]{1,35}(?: \p{Lu}[\p{L}-]{1,35}){0,2}`;
@@ -119,7 +120,7 @@ function locate(text) {
     const end = separator.index;
     const sentence = text.slice(start,end).replace(/\s+/gu," ");
     const body = sentence.replace(/\.$/u,"");
-    const context = [publication,presentation,meeting,surveyDetail].some(re=>re.test(body));
+    const context = isReportContext(body) || [publication,presentation,meeting,surveyDetail].some(re=>re.test(body));
     if (context) {
       if (seen.has(body)) return null;
       seen.add(body);
@@ -145,7 +146,8 @@ function locate(text) {
 }
 
 export function longProsePremise(sources) {
-  if (sources.every(text=>text.length<=420)) return null;
+  if (sources.every(text=>text.length<=420) &&
+      !sources.some(text=>text.split(/(?<=\.)\s+/u).some(line=>isReportContext(line) && !presentation.test(line.replace(/\.$/u,""))))) return null;
   const [a,b] = sources.map(locate);
   if (!a || !b || a.quotes.length+b.quotes.length>3) return null;
   const result = prosePremise(a.normalized,b.normalized) ?? prosePremise(b.normalized,a.normalized);

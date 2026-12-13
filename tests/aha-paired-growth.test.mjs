@@ -1617,3 +1617,99 @@ test("retrieve across thousands of characters while retaining distant correction
     }
   }
 });
+
+const scopeCases = [
+  ["museum", "Midt museum", "besøk", 150, 120, "narrow", "Tallene gjelder bare skoleklasser.", "Tallene gjelder alle besøkende."],
+  ["library", "Vest bibliotek", "utlån", 136, 105, "narrow", null, "Tallene gjelder bare digitale utlån."],
+  ["walk", "Sør fellestur", "påmeldinger", 81, 73, "narrow", "Tallet gjelder kun voksne deltakere.", null],
+  ["bike", "Nord verksted", "reparasjoner", 91, 64, "narrow", "Tallet omfatter bare sykler med serviceavtale.", "Tallet omfatter alle reparasjoner."],
+  ["forest", "Dal naturgruppe", "funn", 51, 70, "narrow", null, "Tallene omfatter kun registreringer langs hovedstien."],
+  ["pool", "Øst bad", "besøk", 90, 90, "narrow", "Tallene gjelder utelukkende familier.", "Tallene gjelder alle besøkende."],
+  ["phone", "Midt kontor", "henvendelser", 240, 225, "keep", null, null],
+  ["concert", "Vest scene", "billetter", 219, 225, "keep", "Rapporten ble publisert på nett.", null],
+  ["ferry", "Vik kai", "avganger", 121, 120, "keep", null, "Resultatene ble lagt fram på møtet."],
+  ["delivery", "Dal lager", "pakker", 242, 242, "keep", null, null],
+  ["materials", "Nord verksted", "oppdrag", 140, 135, "keep", "Vedlegget gjelder bare byggearbeid.", "Rapporten ble sendt ut digitalt."],
+  ["lectures", "By forum", "møter", 44, 39, "keep", null, "Notatet gjelder bare styrets møteplan."],
+  ["school", "Sund skole", "innleveringer", 313, 275, "narrow", "Tallet gjelder utelukkende sjette trinn.", null],
+  ["clinic", "Vik kontor", "avtaler", 195, 208, "uncited", null, "Tallene gjelder bare formiddagsavtaler."],
+  ["bins", "Sør mottak", "leveranser", 88, 83, "narrow", "Tallene omfatter kun innbyggere fra kommunen.", "Tallet gjelder bare leveranser fra borettslag."],
+  ["choir", "Dal kor", "øvelser", 20, 19, "keep", "Øvelsene omfatter bare sang og stemmebruk.", "Opplysningene ble publisert på nett."],
+  ["harbor", "Vik havn", "anløp", 201, 192, "keep", "Tallene ble presentert i en tabell.", null],
+  ["courses", "Nord klubb", "kurs", 40, 39, "narrow", null, "Tallene gjelder kun interne kurs."]
+];
+
+async function checkScope(first,second,insight,valid,cites=[first,second]) {
+  for (const reverse of [false,true]) {
+    const pair=reverse ? [second,first] : [first,second];
+    const evidence=(reverse ? [...cites].reverse() : cites).map(quote=>({quote,role:"supports"}));
+    const r=await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",insight,
+      abstraction:"Sammenlign de to periodene.",why_it_matters:"Bruk det ved neste gjennomgang.",uncertainty:"",evidence}]);
+    assert.equal(r.synthesis.candidates.length,Number(valid),JSON.stringify({pair,insight,errors:r.validation_errors}));
+  }
+}
+
+test("population scope survives excerpts before and after a count",async()=>{
+  for (const [,actor,measure,a,b,kind,x,y] of scopeCases) {
+    const left=actor+" registrerte "+a+" "+measure+" i 2025.", right=actor+" registrerte "+b+" "+measure+" i 2024.";
+    const claim=actor+" registrerte "+(a>b?"flere":a<b?"færre":"like mange")+" "+measure+" i 2025 "+(a===b?"som":"enn")+" i 2024.";
+    for (const before of [false,true]) {
+      const source=(value,scope)=>[...(before?[scope,value]:[value,scope])].filter(Boolean).join(" ");
+      await checkScope(source(left,x),source(right,y),claim,kind==="keep",kind==="uncited"?[left,right]:undefined);
+    }
+  }
+});
+
+test("a restricted trend requires both identical groups, both citations and an explicit scope",async()=>{
+  const a="Midt museum registrerte 150 besøk i 2025.";
+  const b="Midt museum registrerte 120 besøk i 2024.";
+  const claim="Midt museum registrerte flere besøk i 2025 enn i 2024";
+  const scoped=claim+" (kun skoleklasser).";
+  const details=["Tallene gjelder bare skoleklasser.","Bare skoleklasser ble telt.",
+    "Tallet er begrenset til skoleklasser.","Kun skoleklasser inngår i tallene."];
+  for (const detail of details) {
+    const left=detail+" Etter møtet publiserte kommunen rapporten på nett. "+a;
+    const right=b+" Tabellen ble delt på intranettet samme dag. Tallene omfatter kun skoleklasser.";
+    await checkScope(left,right,scoped,true);
+    await checkScope(left,right,claim+".",false);
+    await checkScope(left,right,scoped,false,[a,right]);
+    await checkScope(left,right,scoped,false,[left,b]);
+    await checkScope(left,right.replace("skoleklasser","familier"),scoped,false);
+    await checkScope(left,right,scoped.replace("skoleklasser","voksne"),false);
+    await checkScope(left,b,scoped,false);
+  }
+});
+
+test("publication context accepts novel combinations without ignoring revisions or sample changes",async()=>{
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    for (const sentence of ["Etter møtet publiserte kommunen rapporten på nett.",
+      "Administrasjonen sendte ut vedlegget via e-post på fredag.",
+      "Sakslisten ble distribuert i møteportalen før møtet.",
+      "Uken etter ble presentasjonen gjort tilgjengelig som PDF."]) {
+      const source=[parts[0],sentence,parts[1],parts[2]].join("\n\n");
+      for (const suffix of [""," Rapporten ble trukket tilbake."," Tallene gjelder bare medlemmer.",
+        " Det ble senere funnet feil i tabellen."," Andre grupper deltok også."]) {
+        for (const pair of [[source+suffix,view],[view,source+suffix]]) {
+          const result=await evaluate(...pair);
+          assert.equal(result.cost_control.model_call_count,suffix?1:0,JSON.stringify(pair));
+          if (!suffix) assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+        }
+      }
+    }
+  }
+});
+
+test("a plural sample restriction covers earlier and later observations in the same run",async()=>{
+  const a="Midt museum registrerte 150 besøk i 2025.";
+  const b="Midt museum registrerte 120 besøk i 2024.";
+  const scope="Tallene gjelder bare skoleklasser.";
+  const claim="Midt museum registrerte flere besøk i 2025 enn i 2024";
+  for (const extra of ["Midt museum registrerte 110 besøk i 2023.","I 2023 var tallet 110."]) {
+    const source=[a,extra,scope].join(" ");
+    await checkScope(source,b,claim+".",false,[a,b]);
+    await checkScope(source,b+" "+scope,claim+" (kun skoleklasser).",true);
+  }
+  const source=scope+" Midt museum registrerte 110 besøk i 2023. "+a;
+  await checkScope(source,b,claim+".",false,[a,b]);
+  await checkScope(source,b+" "+scope,claim+" (kun skoleklasser).",true);
+});
