@@ -1,0 +1,617 @@
+{
+  "schema": "atlas_v17_source_review_candidates_v1",
+  "status": "editorial_draft",
+  "baseline": {
+    "commit": "72a5c2fbb26ca27d5f154949876053cc1daee7a6",
+    "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json"
+  },
+  "counts": {
+    "missing_explicit_source": 25,
+    "article_source_candidates": 25,
+    "article_source_links": 37,
+    "unique_source_urls": 25
+  },
+  "limitations": [
+    "Only retrieved web search passages checked, not individual full texts or every assertion. No claims of full source coverage. No runtime changes, no V18, no publication. Examples remain constructed. Source candidate notes are not approved article revisions."
+  ],
+  "entries": [
+    {
+      "id": "general:modell_virkelighet",
+      "original": {
+        "meaning": "Modeller representerer utvalgte trekk ved virkeligheten gjennom forenklinger.",
+        "nuance": "En forenkling kan være hensiktsmessig for ett formål og misvisende for et annet.",
+        "example": "Et klimamodellscenario utelater enkelte lokale prosesser.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Models in Science",
+          "url": "https://plato.stanford.edu/entries/models-science/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Modellrepresentasjon og idealisering; modeller kan avvike fra målfenomenet.",
+      "remaining_qualification": "Formålsavhengig egnethet er en redaksjonell slutning; klimaeksemplet er konstruert.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:objektivitet_situert_kunnskap",
+      "original": {
+        "meaning": "Objektivitet gjelder kunnskapens begrunnelse; situert kunnskap fremhever betingelsene for kunnskapsproduksjon.",
+        "nuance": "Å synliggjøre posisjon kan styrke kritisk etterprøving uten å gjøre alle påstander like gyldige.",
+        "example": "En feltforsker dokumenterer sin rolle i intervjusituasjonen.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Feminist Social Epistemology",
+          "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/index.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Haraways og Hardings ulike forslag til objektivitet tar forskerens ståsted alvorlig.",
+      "remaining_qualification": "Presiser at dette er bestemte vitenskapsfilosofiske posisjoner, ikke én allmenn definisjon av objektivitet.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:objektivitet_perspektiv",
+      "original": {
+        "meaning": "Perspektiv betegner et analytisk ståsted, mens objektivitet gjelder blant annet kontroll av skjevheter.",
+        "nuance": "Ulike perspektiver kan avdekke hverandres blindsoner.",
+        "example": "To forskere undersøker samme arbeidsplass med ulike faglige spørsmål.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Scientific Objectivity",
+          "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Feminist Social Epistemology",
+          "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/index.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Perspektivavhengig erfaring og kritisk refleksjon over ståsted kan være relevant for objektivitetsidealer.",
+      "remaining_qualification": "Flere perspektiver gir ikke automatisk bedre evidens; krever kritisk prøving.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:evidens_hypotese",
+      "original": {
+        "meaning": "En hypotese er en foreløpig antakelse; evidens er materiale som kan støtte eller svekke den.",
+        "nuance": "Evidens vurderes i lys av metode og alternative forklaringer.",
+        "example": "En studie sammenligner plantevekst under ulike lysforhold.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Evidence",
+          "url": "https://plato.stanford.edu/entries/evidence/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Scientific Method",
+          "url": "https://plato.stanford.edu/entries/scientific-method/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Evidens kan tale for eller mot hypoteser; relevans beror også på bakgrunnsantakelser.",
+      "remaining_qualification": "Ikke fremstill hypotesetesting som eneste vitenskapelige metode.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:metodekritikk_vitenskapelig_autoritet",
+      "original": {
+        "meaning": "Vitenskapelig autoritet bygger på faglig kompetanse og praksis; metodekritikk undersøker grunnlaget for konklusjoner.",
+        "nuance": "Begrunnet kritikk kan styrke autoritetens legitimitet.",
+        "example": "En fagfelle påpeker skjev utvelgelse i en studie.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Scientific Method",
+          "url": "https://plato.stanford.edu/entries/scientific-method/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Metodisk kvalitet og forholdet mellom ekspertise og autoritet er faglige vurderingstemaer.",
+      "remaining_qualification": "Påstanden om økt legitimitet er en mulig virkning, ikke et dokumentert kausalresultat her.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:konsensus_kontrovers",
+      "original": {
+        "meaning": "Konsensus er bred faglig tilslutning; kontrovers er vedvarende faglig uenighet.",
+        "nuance": "Konsensus kan være avgrenset og reviderbar; uenighet betyr ikke like sterk evidens på begge sider.",
+        "example": "Forskere er enige om et fenomen, men uenige om mekanismen.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Evidence",
+          "url": "https://plato.stanford.edu/entries/evidence/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Felles evidens kan fremme faglig konvergens; vitenskapelige kontroverser kan vedvare.",
+      "remaining_qualification": "Påstand om ulik evidensstyrke må undersøkes i konkrete saker.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:finansiering_forskning",
+      "original": {
+        "meaning": "Finansiering gir ressurser til forskning og kan påvirke hvilke spørsmål som prioriteres.",
+        "nuance": "Finansiering alene avgjør ikke resultatets gyldighet; interessekonflikter og uavhengighet må vurderes.",
+        "example": "En oppdragsgiver finansierer en evaluering med avtalt publiseringsfrihet.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Sponsor Influences on the Quality and Independence of Health Research",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK593745/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Scientific Method",
+          "url": "https://plato.stanford.edu/entries/scientific-method/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Finansieringskilder og mulig sponsorinnflytelse er tema for forskningsintegritet; finansieringspraksis kan prioritere bestemte metodetyper.",
+      "remaining_qualification": "Workshoprapporten er ikke i seg selv bevis for effekten av alle finansieringsformer. Vurder enkeltstudier separat.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:makt_sannhet",
+      "original": {
+        "meaning": "Makt kan påvirke hvilke utsagn som får autoritet; sannhet gjelder hvorvidt utsagn er sanne.",
+        "nuance": "Sosiale betingelser for kunnskap er ikke i seg selv bevis for at en påstand er falsk.",
+        "example": "En institusjon prioriterer bestemte forskningsspørsmål.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Social Epistemology (Spring 2024)",
+          "url": "https://plato.stanford.edu/archives/spr2024/entries/epistemology-social/index.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Sosial epistemologi undersøker sosiale maktforhold samtidig som flere tilnærminger beholder skillet mellom sannhet og feil.",
+      "remaining_qualification": "Skill Foucaults posisjon fra andre epistemologiske retninger.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:data_modell",
+      "original": {
+        "meaning": "Data er registrerte observasjoner eller målinger; modeller organiserer og representerer sammenhenger.",
+        "nuance": "Data kan være modellavhengige, og modeller kan prøves mot nye data.",
+        "example": "En regresjonsmodell tilpasses målinger av temperatur.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Models in Science (Spring 2026)",
+          "url": "https://plato.stanford.edu/archives/spr2026/entries/models-science/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Bearbeidede datamodeller kan være mellomledd mellom observasjoner og teoriprøving.",
+      "remaining_qualification": "Data er ikke begrenset til tallmålinger; presiser at definisjonen er avgrenset.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:ekspertmakt_offentlighet",
+      "original": {
+        "meaning": "Ekspertmakt bygger på spesialisert kunnskap og institusjonell innflytelse; offentligheten er arenaen for samfunnsmessig meningsutveksling.",
+        "nuance": "Faglig kompetanse og demokratisk deltakelse har ulike, forenlige funksjoner.",
+        "example": "Et fagutvalg forklarer usikkerhet i en offentlig høring.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Scientific Advice for Policy Making",
+          "url": "https://www.oecd.org/en/publications/scientific-advice-for-policy-making_5js33l1jcpwb-en.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "The Social Dimensions of Scientific Knowledge",
+          "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Vitenskapelig rådgivning knytter faglig ekspertise til politiske beslutninger og offentlig omstridte usikkerheter.",
+      "remaining_qualification": "Demokratisk legitimitet og kompetanse er ulike spørsmål; ingen påstand om automatisk forenlighet.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:institusjon_praksis",
+      "original": {
+        "meaning": "Institusjoner organiserer regler og forventninger; praksis er hvordan arbeidet faktisk utføres.",
+        "nuance": "Formelle regler og faktisk praksis kan avvike uten at alle avvik er uforsvarlige.",
+        "example": "Et laboratorium har en protokoll som forskerne tilpasser dokumentert.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Social Institutions",
+          "url": "https://plato.stanford.edu/entries/social-institutions/index.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Institusjoner kan analyseres som organiserte roller, regler og sosiale praksiser.",
+      "remaining_qualification": "Vurder avvik fra regler konkret; utdraget dokumenterer ikke laboratorieeksemplet.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:ansvar_innovasjon",
+      "original": {
+        "meaning": "Innovasjon innebærer utvikling eller innføring av nye løsninger; ansvar gjelder vurdering av konsekvenser og forpliktelser.",
+        "nuance": "Ansvarlig vurdering kan inngå i innovasjon fremfor å være dens motsetning.",
+        "example": "En ny målemetode testes for skjevheter før innføring.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Emerging technology governance: Towards an anticipatory framework",
+          "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2023_0b55736e-en/full-report/component-10.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Ansvarlig forskning og innovasjon innarbeider konsekvensvurdering og ansvarlighet i teknologiutvikling.",
+      "remaining_qualification": "Ingen påstand om at ansvarlighet alltid gir vellykket innovasjon.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "original": {
+        "meaning": "Teknologi kan utvide handlingsmuligheter eller brukes til å styre og overvåke handlinger.",
+        "nuance": "Virkninger avhenger av design, eierskap og styring.",
+        "example": "Et digitalt hjelpemiddel gir selvstendighet, men kan også registrere brukeraktivitet.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "AI-driven intrusive surveillance and loss of autonomy at work linked to psychosocial risks for employees",
+          "url": "https://www.ilo.org/resource/news/ai-driven-intrusive-surveillance-and-loss-autonomy-work-linked-psychosocial",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Emerging technology governance: Towards an anticipatory framework",
+          "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2023_0b55736e-en/full-report/component-10.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Digitale systemer kan forbedre arbeidsprosesser, men også begrense autonomi og medføre overvåking.",
+      "remaining_qualification": "Arbeidslivskilden dekker ikke alle teknologier; eierskapseffekten er ikke særskilt dokumentert.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:tapere_vinnere",
+      "original": {
+        "meaning": "Begrepene betegner relative ulemper og fordeler innenfor en bestemt endring eller konkurranse.",
+        "nuance": "Fordeler og ulemper kan fordeles ulikt og endres over tid.",
+        "example": "Automatisering reduserer enkelte oppgaver og skaper andre.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "The Green Book (2026)",
+          "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Fordelingsanalyse undersøker hvilke grupper som mottar fordeler, kostnader og risiko ved tiltak.",
+      "remaining_qualification": "Automatiseringseksemplet er hypotetisk, ingen konkrete arbeidsplassvirkninger belagt.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:fremskritt_kostnader",
+      "original": {
+        "meaning": "Fremskritt betegner forbedring etter bestemte kriterier; kostnader er ressursbruk og ulemper knyttet til endringen.",
+        "nuance": "Fremskritt kan være reelt selv om det har kostnader, og kriteriene kan være omstridte.",
+        "example": "En effektiv maskin sparer energi, men krever investering og opplæring.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "The Green Book (2026)",
+          "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Tiltak kan vurderes mot mål, nytte, kostnader og usikkerhet.",
+      "remaining_qualification": "Fremskritt er en normativ vurdering; ulike målestokker kan gi ulike konklusjoner.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "original": {
+        "meaning": "Digital infrastruktur omfatter systemer for databehandling og kommunikasjon; fysisk infrastruktur omfatter materielle anlegg.",
+        "nuance": "Digitale tjenester er avhengige av materielle ressurser.",
+        "example": "Et forskningsnettverk krever kabler, strøm og programvare.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Energy and AI – Executive summary",
+          "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Datasentre krever elektrisitet; digitale tjenester har materielle energiforutsetninger.",
+      "remaining_qualification": "Kilden dokumenterer energikoblingen, ikke en uttømmende definisjon av begge infrastrukturbegrepene.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:globale_effekter_lokale_konsekvenser",
+      "original": {
+        "meaning": "Globale effekter angår omfattende sammenhenger; lokale konsekvenser er virkninger på bestemte steder.",
+        "nuance": "Samme tiltak kan ha ulike virkninger på ulike skalaer.",
+        "example": "En utslippsreduksjon har global betydning, mens et nytt anlegg påvirker nabolaget.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "AR6 Synthesis Report – Longer Report",
+          "url": "https://www.ipcc.ch/report/ar6/syr/longer-report/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Klimatiltak kan medføre gevinster og avveininger for mennesker og økosystemer; lokal kontekst er relevant.",
+      "remaining_qualification": "Eksemplet angir ikke et faktisk anlegg eller dokumenterte lokale virkninger.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "original": {
+        "meaning": "Kunnskapsdrevet byutvikling vektlegger forskning og kompetanse; markedstyrt gentrifisering viser til endringer der investeringer og prispress kan fortrenge tidligere beboere.",
+        "nuance": "Kunnskapsinvesteringer kan bidra til prispress, men fortrengning må undersøkes konkret.",
+        "example": "Et nytt forskningsmiljø etableres i et område med stigende boligpriser.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "The Rise of Innovation Districts",
+          "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "How a neighborhood changes: A framework for measuring investment, equity, and risk",
+          "url": "https://www.brookings.edu/articles/measuring-neighborhood-change-investment-equity-risk/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Innovasjonsmiljøer kan forankres i universiteter; analyse av nabolagsinvesteringer må også følge boligstabilitet og fortrengningsrisiko.",
+      "remaining_qualification": "Sammenheng er ikke bevis for at kunnskapsinvesteringer alene forårsaker gentrifisering.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "original": {
+        "meaning": "Gamle kunnskapsakser beskriver historiske forbindelser mellom fagmiljøer; nye innovasjonskorridorer er nyere konsentrasjoner og forbindelser for utvikling.",
+        "nuance": "Nye nettverk kan bygge på eldre institusjoner fremfor å erstatte dem.",
+        "example": "Et eldre universitetsområde kobles til et nytt teknologimiljø.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "The Rise of Innovation Districts",
+          "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Innovasjonsdistrikter kan bygge på etablerte forskningsinstitusjoner og eksisterende forbindelser.",
+      "remaining_qualification": "Begge polene er redaksjonelle betegnelser, ikke dokumenterte etablerte fagtermer.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:distribuert_robusthet_sentralisert",
+      "original": {
+        "meaning": "Distribuert robusthet betegner motstandskraft gjennom flere delsystemer eller alternative forbindelser; sentralisering samler funksjoner eller styring i et felles knutepunkt.",
+        "nuance": "Sentraliserte systemer kan også være robuste, og distribusjon alene garanterer ikke robusthet.",
+        "example": "Et nettverk har flere reserveforbindelser fremfor én eneste forbindelse.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Governance challenges for critical infrastructure resilience",
+          "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Enhancing the resilience of communication networks",
+          "url": "https://www.oecd.org/en/publications/enhancing-the-resilience-of-communication-networks_d6920477-en.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Alternative forbindelser, reservefunksjoner og mangfold kan bidra til robusthet i nettverk.",
+      "remaining_qualification": "Ingen generell rangering av sentraliserte og distribuerte arkitekturer; avgrens de ulike dimensjonene.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:overvaking_tillit",
+      "original": {
+        "meaning": "Overvåking innebærer systematisk observasjon eller registrering; tillit innebærer forventning om pålitelig og forsvarlig handling fra andre.",
+        "nuance": "Overvåking kan både påvirke og begrunnes med tillit; virkningene må undersøkes og personvern ivaretas.",
+        "example": "En bygning innfører kameraer og informerer om formål og tilgang til opptak.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Kameraovervåking – når er det lov?",
+          "url": "https://www.datatilsynet.no/personvern-pa-ulike-omrader/overvaking-og-sporing/kameraovervaking/nar-er-kameraovervaking-lov/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "Kameraovervåking – informasjon og sletting",
+          "url": "https://www.datatilsynet.no/personvern-pa-ulike-omrader/overvaking-og-sporing/kameraovervaking/informasjon-og-sletting/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "AI-driven intrusive surveillance and loss of autonomy at work linked to psychosocial risks for employees",
+          "url": "https://www.ilo.org/resource/news/ai-driven-intrusive-surveillance-and-loss-autonomy-work-linked-psychosocial",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Overvåkingsformål og informasjon til registrerte er relevante personvernhensyn; overvåking kan begrense autonomi.",
+      "remaining_qualification": "Tillitens retning eller størrelse er ikke dokumentert av disse utdragene.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:kunstig_lys_naturlig",
+      "original": {
+        "meaning": "Kunstig lys kommer fra menneskeskapte lyskilder; naturlig lys kommer her fra dagslys og andre naturlige lyskilder.",
+        "nuance": "Lyskildene kan kombineres; kvalitet avhenger blant annet av lysfordeling, blending og tidspunkt.",
+        "example": "Et bibliotek bruker dagslys på dagtid og elektrisk belysning om kvelden.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Promote Health and Well-Being",
+          "url": "https://stg.wbdg.org/do/productive/promote-health",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Dagslys kan kombineres med elektrisk lys; lysfordeling og blending er relevante designhensyn.",
+      "remaining_qualification": "Tidspunktets virkning på døgnrytme er ikke særskilt belagt her.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:offentlig_ansvar_privat_leveranse",
+      "original": {
+        "meaning": "Offentlig ansvar gjelder myndigheters forpliktelser; privat leveranse betyr at en privat aktør utfører en tjeneste eller oppgave.",
+        "nuance": "Leveranseform og ansvar er ulike dimensjoner; privat utførelse fjerner ikke automatisk offentlig ansvar.",
+        "example": "Kommunen har ansvar for et tilbud som drives av en kontraktspartner.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Government operations: Restoring Public Finances, §11.3.4",
+          "url": "https://www.oecd.org/en/publications/restoring-public-finances_fbcf9161-en/full-report/government-operations_cfe3f4de.html?wcmmode=json",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Utsetting av tjenester kan innebære fortsatt offentlig styring og finansieringsansvar.",
+      "remaining_qualification": "Ikke generaliser til alle rettslige ansvarsformer; avtalens og sektorens regler må undersøkes.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:beredskapsmargin_effektivisering",
+      "original": {
+        "meaning": "Beredskapsmargin er kapasitet eller ressurser som kan tas i bruk ved avvik; effektivisering søker bedre resultater per ressursenhet.",
+        "nuance": "Reservekapasitet kan redusere sårbarhet og dermed også gi bedre langsiktig ressursutnyttelse.",
+        "example": "Et kollektivsystem beholder reservekjøretøy selv om de ikke trengs i normal drift.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Governance challenges for critical infrastructure resilience",
+          "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        },
+        {
+          "title": "The Green Book (2026)",
+          "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Reservefunksjoner kan begrense driftsavbrudd; kostnader og risiko bør vurderes over levetid.",
+      "remaining_qualification": "Effektiviseringsgevinst er mulig, ikke garantert; ingen tallfestet effekt.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    },
+    {
+      "id": "general:lov_sosial_toleranse",
+      "original": {
+        "meaning": "Lov er formelt vedtatte rettsregler; sosial toleranse gjelder hva mennesker i et miljø aksepterer av ulike handlinger og livsformer.",
+        "nuance": "Lovlighet og sosial aksept er ikke identiske; sosial toleranse kan heller ikke i seg selv oppheve lovkrav.",
+        "example": "En lovlig aktivitet kan møte sosial motstand i et nabolag.",
+        "example_origin": "constructed"
+      },
+      "sources": [
+        {
+          "title": "Social Norms",
+          "url": "https://plato.stanford.edu/entries/social-norms/",
+          "evidence": "retrieved_search_excerpt",
+          "checked": "2026-12-13"
+        }
+      ],
+      "supported_scope": "Sosiale forventninger og rettslige normer er analytisk ulike.",
+      "remaining_qualification": "Unngå uttømmende lovdefinisjon; konkrete lovlighetsvurderinger krever rettskilder.",
+      "editorial_status": "source_candidate_partial_claim_review",
+      "activation": "none"
+    }
+  ]
+}
