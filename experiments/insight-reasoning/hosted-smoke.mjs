@@ -40,11 +40,15 @@ export function sourceExcerpts(sources){
   .filter(text=>text.length>=12&&text.length<=600)
   .map((text,i)=>({id:source.id+(i+1),source_id:source.id,text})));
 }
+const auditFields=["QUESTION_FIT","SCOPE_SUPPORTED","CONSISTENT","EVIDENCE_SUFFICIENT","USEFUL"];
+shape.aha_repair=shape.aha_reasoning;
+shape.aha_scope_review=`Svar med nøyaktig syv linjer, vanlig tekst uten markdown.\nVERDICT: accept eller reject\nQUESTION_FIT: yes eller no\nSCOPE_SUPPORTED: yes eller no\nCONSISTENT: yes eller no\nEVIDENCE_SUFFICIENT: yes eller no\nUSEFUL: yes eller no\nREASON: konkret faglig begrunnelse`;
 export function parseHosted(name,raw,excerpts=[]){
  if(typeof raw!=="string"||!raw.trim())throw Error("hosted_empty_answer");
  if(name==="aha_baseline")return {answer:raw.trim()};
  if(name==="aha_review"){const f=fields(raw,["VERDICT","REASON"]);return {verdict:f.VERDICT,reason:f.REASON};}
- if(name!=="aha_reasoning")throw Error("hosted_unknown_stage");
+ if(name==="aha_scope_review"){const f=fields(raw,["VERDICT",...auditFields,"REASON"]);return Object.fromEntries(Object.entries(f).map(([k,v])=>[k.toLowerCase(),v]));}
+ if(!["aha_reasoning","aha_repair"].includes(name))throw Error("hosted_unknown_stage");
  const f=fields(raw,["STATUS","EPISTEMIC","CLAIM","QUOTE_A","PREMISE_A","QUOTE_B","PREMISE_B","RATIONALE","LIMITATION","NEXT_CHECK"]);
  const evidence=f.STATUS==="abstain"&&!f.QUOTE_A&&!f.PREMISE_A&&!f.QUOTE_B&&!f.PREMISE_B?[]:
  ["A","B"].flatMap(source_id=>{
@@ -58,11 +62,11 @@ export function parseHosted(name,raw,excerpts=[]){
  });
  return {status:f.STATUS,epistemic:f.EPISTEMIC,claim:f.CLAIM,evidence,rationale:f.RATIONALE,limitation:f.LIMITATION,next_check:f.NEXT_CHECK};
 }
-export async function runHostedCase(input,{fetcher=fetch}={}){
+export async function runHostedCase(input,{fetcher=fetch,scopeAudit=false}={}){
  const trace=[];
  const excerpts=sourceExcerpts(input.sources);
  async function send(route,body){
-  if(trace.length>=4)throw Error("hosted_request_limit");
+  if(trace.length>=(scopeAudit?5:4))throw Error("hosted_request_limit");
   const row={route,status:"reserved"};trace.push(row);
   const res=await fetcher(base+route,{method:"POST",headers,body:JSON.stringify(body),signal:AbortSignal.timeout(90000),redirect:"error"});
   row.http=res.status;
@@ -73,17 +77,18 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
  }
  const client={responses:{create:async request=>{
   const name=request.text.format.name;
-  if(!["aha_baseline","aha_reasoning","aha_review"].includes(name))throw Error("hosted_unknown_stage");
+  if(!["aha_baseline","aha_reasoning","aha_review","aha_repair","aha_scope_review"].includes(name))throw Error("hosted_unknown_stage");
   const payload=JSON.parse(request.input[1].content);
-  if(name==="aha_reasoning")payload.source_excerpts=excerpts;
-  const response=await send("/chat",{message:request.input[0].content+"\n\n"+(shape[name]||"Svar i vanlig tekst.")+(name==="aha_reasoning"?"\nBruk source_excerpts-IDer som sitatreferanser; programmet setter inn ordrett tekst.":"")+"\n\nKildedata:\n"+JSON.stringify(payload),ai_state:{},similar_insights:[],memory_context:null,profile:{}});
+  if(["aha_reasoning","aha_repair"].includes(name))payload.source_excerpts=excerpts;
+  const response=await send("/chat",{message:request.input[0].content+"\n\n"+(shape[name]||"Svar i vanlig tekst.")+(["aha_reasoning","aha_repair"].includes(name)?"\nBruk source_excerpts-IDer som sitatreferanser; programmet setter inn ordrett tekst.":"")+"\n\nKildedata:\n"+JSON.stringify(payload),ai_state:{},similar_insights:[],memory_context:null,profile:{}});
   const last=trace.at(-1);last.stage=name;last.model=response.model;last.reply=typeof response.reply==="string"?response.reply.slice(0,12000):null;
   if(response.model!==MODEL)throw Error("hosted_model_mismatch");
   return {status:"completed",output_text:JSON.stringify(parseHosted(name,response.reply,excerpts))};
  }}};
  let result;
- try{result=await runComparison({client,model:MODEL,input,includeResearchTrace:true});}
+ try{result=await runComparison({client,model:MODEL,input,includeResearchTrace:true,scopeAudit});}
  catch(error){return {id:input.id,status:"experiment_error",error:String(error.message).slice(0,120),trace};}
+ if(scopeAudit)return {id:input.id,status:"completed",variant:"scope-audit-v2",result,trace};
  try{
   const body=v2Input(input);
   body.context.cost_control.synthesis_validation_attempt_limit=1;
@@ -108,13 +113,14 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
 }
 export async function main(){
  if(process.env.AHA_HOSTED_RESEARCH_OPT_IN!=="yes")throw Error("explicit_opt_in_required");
- const ids=process.env.AHA_HOSTED_RESEARCH_BATCH==="remaining-ten"
+ const scopeAudit=process.env.AHA_HOSTED_RESEARCH_BATCH==="scope-audit-five";
+ const ids=scopeAudit?["P02","P04","P08","P10","P14"]:process.env.AHA_HOSTED_RESEARCH_BATCH==="remaining-ten"
   ?["P04","P06","P07","P08","P10","P11","P13","P14","P15","P16"]
   :["P01","P02","P03","P05","P09","P12"];
  const cases=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8")).filter(c=>ids.includes(c.id));
  if(cases.length!==ids.length||new Set(cases.map(c=>c.id)).size!==ids.length||cases.some(c=>c.public_sources!==true))throw Error("unexpected_corpus");
  for(const c of cases){
-  const outcome=await runHostedCase(c);
+  const outcome=await runHostedCase(c,{scopeAudit});
   console.log("AHA_HOSTED_RESEARCH_RESULT "+JSON.stringify(outcome));
   if(outcome.status!=="completed")process.exitCode=1;
   // A legacy-arm failure must not suppress the second new-engine case.
