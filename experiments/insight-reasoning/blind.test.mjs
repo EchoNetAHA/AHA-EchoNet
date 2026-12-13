@@ -46,3 +46,16 @@ test("three-arm review preserves rejected raw output separately and requires all
  assert.equal(score(p,ratings.slice(0,-1),labels).complete,false);
  assert.equal(score(p,ratings,labels).totals.pre_review.scored,2);
 });
+
+test("four-arm review requires a valid legacy result and every rating",()=>{
+ const trialRows=rows.map(r=>({...r,research_trace:{pre_review:{status:"abstain",limitation:"No relation"}},legacy_v2:{status:"abstained"}}));
+ const p=blindPack(trialRows,corpus,secret,{includePreReview:true,includeLegacy:true});
+ assert.equal(p.sheet[0].answers.length,4);
+ const ratings=p.key.flatMap(k=>["X","Y","Z","W"].map(l=>rating(k.id,l,false,k.id==="b")));
+ assert.equal(score(p,ratings,labels).complete,true);
+ assert.equal(score(p,ratings,labels).totals.legacy_v2.scored,2);
+ assert.equal(score(p,ratings.slice(0,-1),labels).complete,false);
+ const missing=blindPack(rows,corpus,secret,{includeLegacy:true});
+ assert.deepEqual(missing.errors,["a","b"]);
+ assert.equal(score(missing,[],labels).complete,false);
+});
