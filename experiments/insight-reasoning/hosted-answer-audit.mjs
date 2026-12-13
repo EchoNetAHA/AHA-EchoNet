@@ -3,6 +3,7 @@
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {auditExistingAnswer} from "./answer-audit.mjs";
+import {auditSegmentedAnswer} from "./segment-audit.mjs";
 const MODEL="gpt-4.1-mini-2025-04-14";
 const endpoint="https://aha-agent-7a3y.onrender.com/api/aha-agent/chat";
 const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url),"utf8"));
@@ -13,14 +14,14 @@ export function parseAuditReply(raw){
  const match=t.match(/^\x60\x60\x60(?:json)?\s*([\s\S]*?)\s*\x60\x60\x60$/u);
  return JSON.parse(match?match[1]:t);
 }
-export async function runFrozenAnswer({input,answer,fetcher=fetch}){
+export async function runFrozenAnswer({input,answer,fetcher=fetch,segmented=false}){
  const trace=[];
  const client={responses:{create:async request=>{
   if(trace.length)throw Error("audit_request_limit");
-  const row={stage:"answer_audit",status:"reserved"};trace.push(row);
+  const row={stage:segmented?"segment_audit":"answer_audit",status:"reserved"};trace.push(row);
   const format=request.text.format;
-  if(format.name!=="aha_answer_audit")throw Error("unexpected_audit_stage");
-  const message=request.input[0].content+"\n\nSvar bare med ett gyldig JSON-objekt etter denne strukturen. Ikke endre answer_span eller utdrags-IDene.\n"+JSON.stringify(format.schema)+"\n\nKildedata og svar:\n"+request.input[1].content;
+  if(format.name!==(segmented?"aha_segment_audit":"aha_answer_audit"))throw Error("unexpected_audit_stage");
+  const message=request.input[0].content+"\n\nSvar bare med ett gyldig JSON-objekt etter denne strukturen. "+(segmented?"Returner hver answer_id nøyaktig én gang. Bruk bare oppgitte utdrags-IDer. Begrunn hver enhet med én kort setning.":"Ikke endre answer_span eller utdrags-IDene.")+"\n"+JSON.stringify(format.schema)+"\n\nKildedata og svar:\n"+request.input[1].content;
   const res=await fetcher(endpoint,{method:"POST",headers:{"Content-Type":"application/json",Origin:"https://paradispartiet.github.io"},body:JSON.stringify({message,ai_state:{},similar_insights:[],memory_context:null,profile:{}}),signal:AbortSignal.timeout(90000),redirect:"error"});
   row.http=res.status;
   const data=await res.json();
@@ -30,12 +31,13 @@ export async function runFrozenAnswer({input,answer,fetcher=fetch}){
   return {status:"completed",output_text:JSON.stringify(parseAuditReply(data.reply))};
  }}};
  try{
-  const result=await auditExistingAnswer({client,model:MODEL,input,answer});
-  return {id:input.id,status:"completed",result,trace};
+  const result=await (segmented?auditSegmentedAnswer:auditExistingAnswer)({client,model:MODEL,input,answer});
+  return {id:input.id,status:"completed",variant:segmented?"segment-audit-v1":"answer-audit-v1",result,trace};
  }catch(e){return {id:input.id,status:"experiment_error",error:String(e.message).slice(0,160),trace};}
 }
 export async function main(){
  if(process.env.AHA_HOSTED_RESEARCH_OPT_IN!=="yes")throw Error("explicit_opt_in_required");
+ const segmented=process.env.AHA_HOSTED_RESEARCH_BATCH==="segment-audit-six";
  const corpus=await read("./calibration-public.json");
  const archives=await Promise.all([read("./results/hosted-calibration-six.json"),read("./results/hosted-calibration-remaining-ten.json")]);
  // Balanced diagnostic sample, including earlier missed synthesis, bad scope,
@@ -49,8 +51,8 @@ export async function main(){
   return {input,answer:row.result.baseline,source_run:archive.run_id};
  });
  for(const {input,answer,source_run} of work){
-  const outcome=await runFrozenAnswer({input,answer});
-  console.log("AHA_ANSWER_AUDIT_RESULT "+JSON.stringify({...outcome,source_run}));
+  const outcome=await runFrozenAnswer({input,answer,segmented});
+  console.log((segmented?"AHA_SEGMENT_AUDIT_RESULT ":"AHA_ANSWER_AUDIT_RESULT ")+JSON.stringify({...outcome,source_run}));
   if(outcome.status!=="completed")process.exitCode=1;
   // Stop on provider/configuration failures; format failures remain isolated.
   if(outcome.error&&/audit_(provider_failed|model_mismatch|request_limit)/u.test(outcome.error))break;
