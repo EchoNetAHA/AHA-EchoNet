@@ -1933,3 +1933,16 @@ for(const [word,url,limitation] of [
  assert.match(ved.reason,/13\. februar 2009/);
  assert.ok(!ved.evidence_urls.some(u=>u.includes('fluefiskesiden.no')));
 }
+
+// V112 – Nordic noun evidence and secondary historical context do not attest note forms.
+{
+ const pre=byWord('prenosjonelle');
+ assert.ok(pre.review_flags.includes('uavklart_form'));
+ assert.ok(['https://www.saob.se/artikel/?pz=5&unik=P_1633-0267.SiRC','https://kryssord.no/kryssordbok/forestilling','https://kryssord.no/kryssordbok/kunnskap'].every(url=>pre.sources.some(s=>s.url===url)));
+ assert.match(pre.meaning,/samme kilde/);
+ assert.match(pre.meaning,/bekrefter verken den norske adjektivformen/);
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Kjeldearkiv%3AFimbul_nr_22_-_2004'));
+ assert.match(non.meaning,/sekundær gjengivelse av Ryghs navneforklaring/);
+}
