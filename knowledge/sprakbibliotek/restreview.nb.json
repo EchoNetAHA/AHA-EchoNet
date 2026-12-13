@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V88-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V97-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -13,8 +13,12 @@
         "talemater_1"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Mulig tastefeil i første ord, men hele vendingen og klingen er uavklart. Finn originalsetning.",
-      "evidence_urls": [],
+      "reason": "Mulig tastefeil i første ord, men hele vendingen og klingen er uavklart. Finn originalsetning. V91: NAOBs substantivartikkel dokumenterer gå noen (hardt) på klingen i overført betydning, med litterære eksempler fra Tryggve Andersen, Stein Ståle (1943) og Bergljot Hobæk Haff (1999). Bokmålsordboka bekrefter uttrykket. Språkrådet dokumenterer stille spørsmål om. Mulig sammenblanding av uttrykk, men verken førsteordet Dtille eller helfrasen er sikkert identifisert; ingen automatisk retting.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/klinge_2",
+        "https://ordbokene.no/bm/klinge",
+        "https://sprakradet.no/spraksporsmal-og-svar/stille-sporsmalstegn-ved/"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -27,7 +31,7 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed.",
+      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -59,8 +63,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig lek med latin eller tittel. Finn originalsetning; ikke konstruer oversettelse.",
-      "evidence_urls": [],
+      "reason": "Mulig lek med latin eller tittel. Finn originalsetning; ikke konstruer oversettelse. V89: Lewis & Short, via Berlin-Brandenburgische Akademie der Wissenschaften og digitalutgaven Alatius, dokumenterer emigro (flytte bort, utvandre) og emeritus (bl.a. veteran med avsluttet tjeneste). Dette er ledd-/nærformbelegg; den eksakte formen emigrantus og hele uttrykket er ikke dokumentert av disse artiklene. Ingen sikker oversettelse.",
+      "evidence_urls": [
+        "https://cld.bbaw.de/lemma/lat/emigro",
+        "https://www.alatius.com/ls/index.php?l=emeritus"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -73,7 +80,7 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen.",
+      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -87,8 +94,13 @@
         "notat_4"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Uavklart sammensetning. Kontroller lesefunn og dialektordbok med kontekst.",
-      "evidence_urls": [],
+      "reason": "Uavklart sammensetning. Kontroller lesefunn og dialektordbok med kontekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V96: NAOB dokumenterer staur som spisset stokk og dialektalt klossete person. Språkrådet dokumenterer produktiv bruk av staur i personbetegnelser som latstaur og kranglestaur. Skien kommunes omtale av NIKUs arkeologiske funn (26.05.2025, oppdatert 18.12.2025) beskriver et flettverksgjerde med greiner flettet mellom staur. Vallemålsordlista dokumenterer dessuten flett'e som partisipp i betydningen flådd, med annet kjønn og bøyningsformer. Dette viser at leddene ikke entydig avklarer sammensetningen. Ingen kilde bruker den eksakte formen flettstaur; kildene er ledd- og kontekstbelegg, ikke en definisjon. Kandidatstatus beholdes.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/staur",
+        "https://sprakradet.no/spraksporsmal-og-svar/bort-i-staur-og-vegger/",
+        "https://www.skien.kommune.no/by-og-naeringsutvikling/prosjekter-i-skien/prosjekter-i-skien-sentrum/kongensgate-torggata-telemarksgata-brekketrappa-og-raadhusplassen/video-bilder-og-illustrasjoner/arkeologiske-funn-i-kongens-gate/",
+        "https://vallemal.no/ord/5351"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -101,11 +113,15 @@
         "talemater_1"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering.",
+      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering. V94: NAOBs visselig (litterært) og visseligen (foreldet) dokumenterer betydninger som i sannhet, helt sikkert og i innrømmende sammenheng jo/sannelig. Visseligen har litteraturbelegg fra Kiellands Skipper Worse (1882, s. 48). Svensk tekstuttrekk fra Ale nr. 1/2017, trykt s. 30, inneholder förvisserligen; PDF-sidebildet kunne ikke hentes, så mulig trykk- eller OCR-avvik er ikke avklart. Kungliga bibliotekets søketreff fra Stockholms dagblad 29.11.1896, del 1 s. 3, har samme bokstavfølge i OCR, men sammenhengen er bruddstykker og originalside ikke kontrollert. Ingen av treffene bekrefter den norske notatformen forvisserlig. Kandidat beholdes.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
         "https://slaegtsbibliotek.dk/907626.pdf#page=85",
-        "https://www.ordnet.dk/ods/ordbog/visselig"
+        "https://www.ordnet.dk/ods/ordbog/visselig",
+        "https://naob.no/ordbok/visselig",
+        "https://naob.no/ordbok/visseligen",
+        "https://tidskriftenale.se/wp-content/uploads/2024/02/NR_1_2017.pdf#page=32",
+        "https://tidningar.kb.se/search?from=1896-11-29&q=lagen+i&searchGranularity=part&to=1896-11-29"
       ],
       "decision": "behold_kandidat"
     },
@@ -119,7 +135,7 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Hel setning med mulig litterær karakteristikk. Finn opphav; ikke tilskriv forfatter på grunnlag av tematiske treff.",
+      "reason": "Hel setning med mulig litterær karakteristikk. Finn opphav; ikke tilskriv forfatter på grunnlag av tematiske treff. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -149,13 +165,16 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert.",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert. V93: Nansens Frilufts-liv. Blade av Dagboken (1916), trykt s. 73, Haraldset’n, har i Runebergs ukorrekturleste tekstuttrekk formuleringen kald-vøle arbei’ i en fortelling om å ligge ved en elv om vinteren. Utgaven er identifisert som originalutgaven, digitalisert av Nasjonalbiblioteket; sidebildet kunne ikke åpnes. Hallingminne (2016) gjengir samme avsnitt med linjedelt kald-vøle, ikke et uavhengig litterært belegg. Dialektordlisten Lydsmia har oppslagsformen kaldvåle og forklarer den som kaldvoren, kjølig. Dette gir tydeligere støtte til kuldebetydningen av nærformene, men ikke eksakt notatform kaldvølne eller dens bøyning. Kandidatstatus beholdes.",
       "evidence_urls": [
         "https://naob.no/ordbok/kaldvoren",
         "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
         "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment",
         "https://nesbyen.info/haraldsetn",
-        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n"
+        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n",
+        "https://runeberg.org/friluftliv/0079.html",
+        "https://hallingminne.no/2016/10/29/fridtjof-nansens-dagboker-fra-nes-september-1898/",
+        "https://sites.google.com/site/lydsmia/dialektordliste"
       ],
       "decision": "behold_kandidat"
     },
@@ -169,7 +188,7 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen.",
+      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -183,7 +202,7 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form i ordliste fra 2007 og ordsamling fra 2025; ingen definisjon. Mulig avhengighet mellom listene.",
+      "reason": "Eksakt form i ordliste fra 2007 og ordsamling fra 2025; ingen definisjon. Mulig avhengighet mellom listene. V90: Direkte sammenligning av forumlisten 11.11.2007 og Grubis 25.06.2025 viser samme sjeldne form mellom lasaron og last og brast, etterfulgt av lathans og latsabb. Felles ordrekkefølge støtter mulig felles kilde, men beviser ikke kopieringsretning. Foruminnlegget oppgir at listen er funnet på Facebook. Ingen uavhengig definisjon.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://grubstad.blogspot.com/2025/06/blog-post.html"
@@ -200,7 +219,7 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon.",
+      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
@@ -217,8 +236,13 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Kan være navn eller en annen ordform. Finn sammenhengen før eventuell identifikasjon.",
-      "evidence_urls": [],
+      "reason": "Kan være navn eller en annen ordform. Finn sammenhengen før eventuell identifikasjon. V95: Kartverkets Sentralt stadnamnregister dokumenterer Mæland som godkjent og prioritert skrivemåte for en gard i Tysnes (stadnummer 489692). Norske Gaardnavne, bind 11, s. 517, dokumenterer et gårdsnavn i Ævanger, med historiske former a Medallande og Mæland 1723, og forklarer det som Meðalland. Norsk stadnamnleksikons grunnordsliste (Norske Gaardnavne, innledningen, artikkelen mel) skiller mellom melr og meðal, og nevner Mæland under Meðalland. Bind 13, s. 264, diskuterer både melr og Meðalland for et annet Mæland. Runeberg-tekstuttrekkene er ukorrekturleste; sidebilder ikke kontrollert. Sikkert navnebelegg, ikke fastslått identitet eller generell etymologi for notatformen. Kandidatstatus beholdes.",
+      "evidence_urls": [
+        "https://stadnamn.kartverket.no/fakta/489692",
+        "https://runeberg.org/ngardnavne/11/0541.html",
+        "https://www.norskstadnamnleksikon.no/grunnord.aspx",
+        "https://runeberg.org/ngardnavne/13/0282.html"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -249,7 +273,7 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig fri metafor; originalsetning nødvendig.",
+      "reason": "Mulig fri metafor; originalsetning nødvendig. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -263,9 +287,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form i norsk ordliste. Utenlandske homografer er ikke norsk betydningsbelegg.",
+      "reason": "Eksakt form i norsk ordliste. Utenlandske homografer er ikke norsk betydningsbelegg. V90: Cassell's Latin Dictionary, digital gjengivelse, dokumenterer pistus som perfektum passivt partisipp av pinso (stampe, knuse). Dag Orseth, Om Aura, Patron, Revolution og tolkning av navn på travhester, Namn og Nemne 35 (2018), trykt s. 70, tabell 3 (visuelt kontrollert), knytter travhestnavnet Pistus til latin med omtrentlig betydning slått, dengt. Artikkelen understreker at navngiverens intensjon kan være ukjent. Eksakt latinsk form er belagt; ingen sikker kobling til den norske ordlisteformen. Behold kandidat.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://latindictionary.io/entry/pinso-pinsere-pinsi-pistus",
+        "https://ojs.novus.no/index.php/NON/article/download/1625/1609/2083#page=16"
       ],
       "decision": "behold_kandidat"
     },
@@ -279,9 +305,11 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng.",
+      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng. V90: Arne Stade, Försvar av kust – försvar vid kust?, Svensk Tidskrift 1953, trykt s. 479 og 485 (begge sidebilder kontrollert), bruker både rommelsk og rommelska försvarsprinciperna. Det styrker historisk svensk adjektivbelegg i faglig kontekst, men ikke den eksakte norske frasen eller en fast strategidefinisjon. PDF og HTML er samme kilde.",
       "evidence_urls": [
-        "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/"
+        "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/",
+        "https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=3",
+        "https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=9"
       ],
       "decision": "behold_kandidat"
     },
@@ -295,7 +323,7 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig fri vending eller litterær allusjon. Finn originalsetningen.",
+      "reason": "Mulig fri vending eller litterær allusjon. Finn originalsetningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -309,8 +337,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig metafor i militær eller politisk prosa. Finn originaltekst.",
-      "evidence_urls": [],
+      "reason": "Mulig metafor i militær eller politisk prosa. Finn originaltekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V97: NAOB dokumenterer ruse motoren om å la motoren gå med høyt turtall uten belastning, og krigsmaskin både konkret om maskiner brukt i krig og overført om krigsmakt. Litterære belegg for den overførte substantivbetydningen omfatter Lorentz Eckhoff (Adelsmannen, 1938, s. 41). Dette gir en mulig billedlig kontekst, men ingen attestasjon av helfrasen eller sikker tolkning av notatet.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/rouse%2Bto",
+        "https://naob.no/ordbok/krigsmaskin"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -323,8 +354,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig ordtakslignende formulering; ingen entydig opphavskilde påvist.",
-      "evidence_urls": [],
+      "reason": "Mulig ordtakslignende formulering; ingen entydig opphavskilde påvist. V89: NAOB dokumenterer synde i moralsk og religiøs betydning og få svi for som uttrykk for å unngjelde. Dette gir støtte til en mulig lesning av leddene, ikke til at notatets ordlyd er et etablert ordtak.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/svi",
+        "https://naob.no/ordbok/synde"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -337,8 +371,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig beskrivende sammensetning. Finn originalsetning for referent og betydning.",
-      "evidence_urls": [],
+      "reason": "Mulig beskrivende sammensetning. Finn originalsetning for referent og betydning. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V97: NAOB dokumenterer uttrykket på sprekk om en dør eller lignende som er litt åpen, med litterære belegg fra Barbra Ring (Kredsen, 1921, s. 255), Griniboken I (1946, s. 408) og Johan Borgen (Natt og dag, 1954, s. 211). På gløtt har samme avgrensede betydning. Dette gir en mulig kontekst for sprekkåpent, men ingen sikker attestasjon av den eksakte sammensetningen eller notatets betydning.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/sprekk",
+        "https://naob.no/ordbok/gl%C3%B8tt"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -351,8 +388,12 @@
         "ordliste_2"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig dialektord eller sammensetning. Ikke gjett betydning uten tekststed.",
-      "evidence_urls": [],
+      "reason": "Mulig dialektord eller sammensetning. Ikke gjett betydning uten tekststed. V91: Bokmålsordboka dokumenterer stolpe og flere betydninger av tufs, blant annet personkarakteristikk. SNL dokumenterer også et folketrovesen og overført personbetydning. Eksakt stolpetufs ble ikke funnet ved søk på forumlisten fra 2007 eller Grubis-listen fra 2025; ingen sikker betydning av sammensetningen. Leddbelegg, ikke formbelegg.",
+      "evidence_urls": [
+        "https://ordbokene.no/bm/stolpe",
+        "https://ordbokene.no/bm/tufs",
+        "https://snl.no/tufs"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -365,7 +406,7 @@
         "notat_4"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterær metafor. Finn lesekontekst; ingen generell ordbokbetydning fastslått.",
+      "reason": "Mulig litterær metafor. Finn lesekontekst; ingen generell ordbokbetydning fastslått. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },
@@ -379,8 +420,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterær metafor. Finn originalsetning; leddtreff alene er ikke helfrasebelegg.",
-      "evidence_urls": [],
+      "reason": "Mulig litterær metafor. Finn originalsetning; leddtreff alene er ikke helfrasebelegg. V89: NAOB dokumenterer tanngard som tannrekke og i overført bruk en lys, glinsende stripe, samt perlemor som glinsende materiale på innsiden av muslingskall. Jonas Lie, Lindelin (1897), s. 4, er sitert for en hvit tanngard. Ikke attestasjon av helfrasen eller av dens opphav.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/tanngard",
+        "https://naob.no/ordbok/perlemor"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -393,7 +437,7 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig historisk eller sensitiv betegnelse. Finn primærtekst og historisk kontekst.",
+      "reason": "Mulig historisk eller sensitiv betegnelse. Finn primærtekst og historisk kontekst. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     },

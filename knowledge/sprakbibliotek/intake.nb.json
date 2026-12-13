@@ -28158,9 +28158,7 @@
         "lesenotater_3"
       ],
       "status": "kildekontrollert",
-      "review_flags": [
-        "uavklart_form"
-      ],
+      "review_flags": [],
       "meaning": "Omhyggelig og presis i utførelsen; også om noe sirlig utformet.",
       "sources": [
         {
@@ -28169,6 +28167,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-08"
+        },
+        {
+          "title": "Bokmålsordboka – nitid II, adjektiv",
+          "url": "https://ordbokene.no/bm/40869",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],

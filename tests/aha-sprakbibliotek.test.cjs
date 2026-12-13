@@ -1664,3 +1664,131 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V89 – leddbelegg alene godkjenner ikke helfraser
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00181",["https://cld.bbaw.de/lemma/lat/emigro","https://www.alatius.com/ls/index.php?l=emeritus"]],["sp-00957",["https://naob.no/ordbok/tanngard","https://naob.no/ordbok/perlemor"]],["sp-00830",["https://naob.no/ordbok/svi","https://naob.no/ordbok/synde"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
+
+// V90 – kildeavhengighet, latinsk form og svensk nærfrase
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00725",["https://latindictionary.io/entry/pinso-pinsere-pinsi-pistus","https://ojs.novus.no/index.php/NON/article/download/1625/1609/2083#page=16"]],["sp-00567",[]],["sp-00581",[]],["sp-00784",["https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=3","https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=9"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+ assert.match(review.entries.find(e=>e.id==='sp-00567').reason,/mulig felles kilde/);
+ assert.match(review.entries.find(e=>e.id==='sp-00725').reason,/ingen sikker kobling/);
+}
+
+// V91 – mulig sammenblanding og sammensatte ord med uavklart betydning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00147",["https://naob.no/ordbok/klinge_2","https://ordbokene.no/bm/klinge","https://sprakradet.no/spraksporsmal-og-svar/stille-sporsmalstegn-ved/"]],["sp-00913",["https://ordbokene.no/bm/stolpe","https://ordbokene.no/bm/tufs","https://snl.no/tufs"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
+
+// V92 – fravær av direkte treff gir ikke betydningsgodkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const word of ["dølamoral","flettstaur","sprekkåpent","taterbytte","et perlekjede av latter","sukkertøybryster","kladdkokt ris","overdimensjonale samtaler","rote i spinatsuppen","ruse sine krigsmaskiner","han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er"]){
+  const row=review.entries.find(e=>e.headword===word);
+  assert.ok(row);
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  // V92 documented a historical search result, not a permanent ban on later evidence.
+  assert.ok(Array.isArray(row.evidence_urls));
+  assert.ok(row.evidence_urls.every(url=>api.safeSource(url)));
+  assert.match(row.reason,/V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg/);
+  assert.match(row.reason,/fravær av treff er ikke fraværsbevis/);
+ }
+}
+
+// V93 – historisk nærform og dialektordliste, uten godkjenning av notatformen
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(byWord('kaldvølne').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://runeberg.org/friluftliv/0079.html","https://hallingminne.no/2016/10/29/fridtjof-nansens-dagboker-fra-nes-september-1898/","https://sites.google.com/site/lydsmia/dialektordliste"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke et uavhengig litterært belegg/);
+ assert.match(row.reason,/sidebildet kunne ikke åpnes/);
+}
+
+// V94 – sikre ordboknærformer og usikre svenske tekstuttrekk
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00266');
+ assert.equal(byWord('forvisserlig').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://naob.no/ordbok/visselig","https://naob.no/ordbok/visseligen","https://tidskriftenale.se/wp-content/uploads/2024/02/NR_1_2017.pdf#page=32","https://tidningar.kb.se/search?from=1896-11-29&q=lagen+i&searchGranularity=part&to=1896-11-29"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/PDF-sidebildet kunne ikke hentes/);
+ assert.match(row.reason,/originalside ikke kontrollert/);
+}
+
+// V95 – navnebelegg er ikke identifikasjon av notatets referent
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00646');
+ assert.equal(byWord('mæland').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://stadnamn.kartverket.no/fakta/489692","https://runeberg.org/ngardnavne/11/0541.html","https://www.norskstadnamnleksikon.no/grunnord.aspx","https://runeberg.org/ngardnavne/13/0282.html"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke fastslått identitet/);
+}
+
+// V96 – flere mulige leddbetydninger er ikke belegg for sammensetningen
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-01125');
+ assert.equal(byWord('flettstaur').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://naob.no/ordbok/staur","https://sprakradet.no/spraksporsmal-og-svar/bort-i-staur-og-vegger/","https://www.skien.kommune.no/by-og-naeringsutvikling/prosjekter-i-skien/prosjekter-i-skien-sentrum/kongensgate-torggata-telemarksgata-brekketrappa-og-raadhusplassen/video-bilder-og-illustrasjoner/arkeologiske-funn-i-kongens-gate/","https://vallemal.no/ord/5351"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke en definisjon/);
+}
+
+// V97 – litterære næruttrykk og leddbelegg gir ikke automatisk statusendring
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00904",["https://naob.no/ordbok/sprekk","https://naob.no/ordbok/gl%C3%B8tt"]],["sp-00794",["https://naob.no/ordbok/rouse%2Bto","https://naob.no/ordbok/krigsmaskin"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
+
+// V98 – historisk revisjon: URL-er, status og uavklart form er forskjellige størrelser.
+// Øyeblikksbildet er historisk; ikke lås fremtidig godkjenningsstatus til disse tallene.
+{
+ const audit=JSON.parse(read('knowledge/sprakbibliotek/audit-v98.nb.json'));
+ const c=audit.counts;
+ assert.equal(c.checked+c.candidates,c.total);
+ assert.equal(c.checked_with_unresolved_form+c.checked_without_unresolved_form_flag,c.checked);
+ assert.equal(audit.checked_with_unresolved_form.length,c.checked_with_unresolved_form);
+ assert.equal(audit.candidates.length,c.candidates);
+ assert.equal(audit.candidates.filter(x=>x.evidence_url_count===0).length,c.candidates_without_evidence_urls);
+ assert.equal(audit.candidates.filter(x=>x.evidence_url_count>0).length,c.candidates_with_evidence_urls);
+ assert.equal(audit.candidates.reduce((n,x)=>n+x.evidence_url_count,0),c.candidate_url_occurrences);
+ const rows=[...audit.candidates,...audit.checked_with_unresolved_form];
+ assert.equal(new Set(rows.map(x=>x.id)).size,rows.length);
+ for(const row of rows) assert.ok(data.entries.some(e=>e.id===row.id));
+ for(const row of audit.candidates) assert.ok(row.next_action.trim().length>0);
+}
+
+// V99 – eksakt adjektivform bekreftet i to ordbøker.
+assert.equal(byWord('nitid').status,'kildekontrollert');
+assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
+assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
+assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
