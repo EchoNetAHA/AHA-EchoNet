@@ -1866,3 +1866,15 @@ for(const [word,urls,limitation] of [
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,limitation);
 }
+
+// V107 – contextual evidence does not establish the complete note phrase.
+for(const [word,urls,limitation] of [
+ ['din sprett',['https://naob.no/ordbok/sprett_2'],/bredere enn fysisk litenhet/],
+ ['holdt non',['https://naob.no/ordbok/nuns','https://www.ossogelag.no/2026/01/04/hus-og-heim/','https://norsktradisjonsmat.no/maltidene/','https://www.vtb.no/nyhende/mat-og-maltid-i-gamle-dagar/576298'],/ikke den eksakte fortidsformen/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,limitation);
+}
