@@ -7,7 +7,7 @@ permissions:
 jobs:
   hosted-smoke:
     if: >-
-      github.event.label.name == 'aha-hosted-scope-audit-five' &&
+      github.event.label.name == 'aha-hosted-transfer-six' &&
       github.event.pull_request.number == 1442 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
@@ -26,8 +26,8 @@ jobs:
           node-version: '22'
       - name: Run isolated tests before any model requests
         run: node --test experiments/insight-reasoning/*.test.mjs
-      - name: Evaluate five diagnostic cases with scope audit, at most 25 HTTP requests
+      - name: Evaluate six fresh transfer cases, at most 30 HTTP requests
         env:
           AHA_HOSTED_RESEARCH_OPT_IN: 'yes'
-          AHA_HOSTED_RESEARCH_BATCH: scope-audit-five
+          AHA_HOSTED_RESEARCH_BATCH: transfer-six
         run: node experiments/insight-reasoning/hosted-smoke.mjs
