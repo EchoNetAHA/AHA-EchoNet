@@ -18,7 +18,8 @@
     "ordskatt_06",
     "ordskatt_07",
     "ordskatt_08",
-    "ordskatt_09"
+    "ordskatt_09",
+    "ordskatt_10"
   ],
   "entries": [
     {
@@ -54784,6 +54785,840 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01343",
+      "headword": "hjemve",
+      "original_forms": [
+        "hjemve"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Smertefull lengsel etter hjemstedet eller hjemlandet. NAOB viser bruk hos Øvre Richter Frich i Slangeblomsten fra Magdala (1927), s. 216.",
+      "sources": [
+        {
+          "title": "NAOB – hjemve",
+          "url": "https://naob.no/ordbok/hjemve",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Heimweh, opprinnelig en sveitsisk psykologisk fagterm; jf. ve.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hjemve",
+            "url": "https://naob.no/ordbok/hjemve",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01344",
+      "headword": "utferdstrang",
+      "original_forms": [
+        "utferdstrang"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterkt ønske om å reise ut og oppleve fremmede steder. Belagt i Bjørnstjerne Bjørnsons fortællinger, s. VII–VIII.",
+      "sources": [
+        {
+          "title": "NAOB – utferdstrang",
+          "url": "https://naob.no/ordbok/utferdstrang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01345",
+      "headword": "vandrelyst",
+      "original_forms": [
+        "vandrelyst"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ønske om å vandre og utforske nye steder. Belagt hos Carl Schøyen i Tre stammers møte (1919), s. 184.",
+      "sources": [
+        {
+          "title": "NAOB – vandrelyst",
+          "url": "https://naob.no/ordbok/vandrelyst",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01346",
+      "headword": "higen",
+      "original_forms": [
+        "higen"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterk lengsel eller vedvarende streben etter noe. Belagt hos J.S. Welhaven i Samlede Digterverker II, s. 139.",
+      "sources": [
+        {
+          "title": "NAOB – higen",
+          "url": "https://naob.no/ordbok/higen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til hige.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – higen",
+            "url": "https://naob.no/ordbok/higen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01347",
+      "headword": "elskhug",
+      "original_forms": [
+        "elskhug"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterk kjærlighet til noen. Belagt hos Hans E. Kinck i Foraaret i Mikropolis (1926), s. 93.",
+      "sources": [
+        {
+          "title": "NAOB – elskhug",
+          "url": "https://naob.no/ordbok/elskhug",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er hug; jf. elskov.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – elskhug",
+            "url": "https://naob.no/ordbok/elskhug",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01348",
+      "headword": "motfallen",
+      "original_forms": [
+        "motfallen"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som har mistet motet og føler seg nedslått eller oppgitt. Belagt hos Jonas Lie i Rutland (1880), s. 218.",
+      "sources": [
+        {
+          "title": "NAOB – motfallen",
+          "url": "https://naob.no/ordbok/motfallen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd mot; sisteledd perfektum partisipp av falle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – motfallen",
+            "url": "https://naob.no/ordbok/motfallen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01349",
+      "headword": "mismodig",
+      "original_forms": [
+        "mismodig"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trist og nedslått, med lite håp eller mot. Belagt hos Peter Egge i Lænken (1908), s. 234.",
+      "sources": [
+        {
+          "title": "NAOB – mismodig",
+          "url": "https://naob.no/ordbok/mismodig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk mismodig, etter tysk missmutig; jf. mis- og -modig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mismodig",
+            "url": "https://naob.no/ordbok/mismodig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01350",
+      "headword": "livsmot",
+      "original_forms": [
+        "livsmot"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mot og lyst til å leve. Belagt hos Rudolf Muus i Olaf Trygvessøns Helteliv 2 (1899), s. 58.",
+      "sources": [
+        {
+          "title": "NAOB – livsmot",
+          "url": "https://naob.no/ordbok/livsmot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01351",
+      "headword": "hjertelag",
+      "original_forms": [
+        "hjertelag"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Medfølelse som viser seg i viljen til å hjelpe andre; sjelden også lyst til noe. NAOB viser bruk hos Henrik Ibsen i Vildanden (1884), s. 13.",
+      "sources": [
+        {
+          "title": "NAOB – hjertelag",
+          "url": "https://naob.no/ordbok/hjertelag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hjerte og lag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hjertelag",
+            "url": "https://naob.no/ordbok/hjertelag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01352",
+      "headword": "ømhjertet",
+      "original_forms": [
+        "ømhjertet"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjærlig eller følsom, også lett berørt. Belagt hos Sissel Lange-Nielsen i Laokoon (1987), s. 200.",
+      "sources": [
+        {
+          "title": "NAOB – ømhjertet",
+          "url": "https://naob.no/ordbok/%C3%B8mhjertet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er avledet av hjerte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ømhjertet",
+            "url": "https://naob.no/ordbok/%C3%B8mhjertet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01353",
+      "headword": "edelmod",
+      "original_forms": [
+        "edelmod"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et edelt og uselvisk sinnelag. Belagt hos Henrik Ibsen i Fru Inger til Østråt (1874), s. 60.",
+      "sources": [
+        {
+          "title": "NAOB – edelmod",
+          "url": "https://naob.no/ordbok/edelmod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Edelmut.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – edelmod",
+            "url": "https://naob.no/ordbok/edelmod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01354",
+      "headword": "høysinn",
+      "original_forms": [
+        "høysinn"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et edelt sinnelag. Belagt hos Tor Bomann-Larsen i Folket. Haakon & Maud II (2004).",
+      "sources": [
+        {
+          "title": "NAOB – høysinn",
+          "url": "https://naob.no/ordbok/h%C3%B8ysinn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er høy.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høysinn",
+            "url": "https://naob.no/ordbok/h%C3%B8ysinn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01355",
+      "headword": "storsinn",
+      "original_forms": [
+        "storsinn"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Raushet i vurderingen av andre, særlig vilje til å vise overbærenhet. Belagt hos Ola Bauer i Magenta (1997).",
+      "sources": [
+        {
+          "title": "NAOB – storsinn",
+          "url": "https://naob.no/ordbok/storsinn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01356",
+      "headword": "vennesæl",
+      "original_forms": [
+        "vennesæl"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omgjengelig og lett å bli venn med; også velvillig. Belagt hos Sigrid Undset i Kransen (1920), s. 125.",
+      "sources": [
+        {
+          "title": "NAOB – vennesæl",
+          "url": "https://naob.no/ordbok/vennes%C3%A6l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt vinsæll; jf. sæl.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vennesæl",
+            "url": "https://naob.no/ordbok/vennes%C3%A6l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01357",
+      "headword": "godhug",
+      "original_forms": [
+        "godhug"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Velvilje eller kjærlighet. Belagt hos Sigrid Undset i Olav Audunssøn i Hestviken I (1925), s. 256.",
+      "sources": [
+        {
+          "title": "NAOB – godhug",
+          "url": "https://naob.no/ordbok/godhug",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er hug.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – godhug",
+            "url": "https://naob.no/ordbok/godhug",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01358",
+      "headword": "godlune",
+      "original_forms": [
+        "godlune"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Godt humør. Belagt hos Hans Aanrud i Fortællinger for barn I (1917), s. 87.",
+      "sources": [
+        {
+          "title": "NAOB – godlune",
+          "url": "https://naob.no/ordbok/godlune",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01359",
+      "headword": "høymod",
+      "original_forms": [
+        "høymod"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et edelt sinnelag; høysinn. Belagt hos Henrik Ibsen i Fru Inger til Østråt (1874), s. 71.",
+      "sources": [
+        {
+          "title": "NAOB – høymod",
+          "url": "https://naob.no/ordbok/h%C3%B8ymod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd høy; sisteledd mod, eldre form av mot.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høymod",
+            "url": "https://naob.no/ordbok/h%C3%B8ymod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01360",
+      "headword": "vemodsfull",
+      "original_forms": [
+        "vemodsfull"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Preget av vemod. Belagt hos Lorentz Eckhoff i Paul Verlaine og symbolismen (1923), s. 24.",
+      "sources": [
+        {
+          "title": "NAOB – vemodsfull",
+          "url": "https://naob.no/ordbok/vemodsfull",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "poetisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01361",
+      "headword": "hugheil",
+      "original_forms": [
+        "hugheil"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trygg og rolig i sinnet, uten bekymring. Belagt hos Hans E. Kinck i Vaarnætter (1901), s. 233.",
+      "sources": [
+        {
+          "title": "NAOB – hugheil",
+          "url": "https://naob.no/ordbok/hugheil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hug og heil; jf. hel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hugheil",
+            "url": "https://naob.no/ordbok/hugheil",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01362",
+      "headword": "varhet",
+      "original_forms": [
+        "varhet"
+      ],
+      "batches": [
+        "ordskatt_10"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Årvåken oppmerksomhet, aktsomhet eller skånsomhet; også poetisk om skyhet. Belagt hos Sigrid Undset i Olav Audunssøn og hans børn II (1927), s. 107.",
+      "sources": [
+        {
+          "title": "NAOB – varhet",
+          "url": "https://naob.no/ordbok/varhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av var med suffikset -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – varhet",
+            "url": "https://naob.no/ordbok/varhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -54834,7 +55669,8 @@
     "ordskatt_06": "Ordskatten – hav, vær og lys",
     "ordskatt_07": "Ordskatten – tale, karakter og sinnelag",
     "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter",
-    "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger"
+    "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger",
+    "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
