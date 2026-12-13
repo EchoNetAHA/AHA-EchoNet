@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1140);
+assert.equal(api.stats(entries).checked,1160);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,645);
+assert.equal(api.stats(entries).etymologies,665);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1169);
+assert.equal(entries.length,1189);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1140);
+assert.equal(api.stats(entries).checked,1160);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1957,4 +1957,35 @@ for(const [word,urls,limitation] of [
  assert.ok(row.review_flags.includes('uavklart_form'));
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,limitation);
+}
+
+// V114–V116 – keep contextual evidence separate from approved meanings and exact forms.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [
+ ['sp-00581','linseprins','https://www.diskusjon.no/topic/606420-radioresepsjonen-diskut%C3%A9r-tidenes-lettbeinte-underholdningsprogram-her/?comment=24609011&do=findComment'],
+ ['sp-01084','være flaskefôr','https://databaser.tidvis.no/customs/GoodDescriptions.jsp'],
+ ['sp-00472','kaldvølne','https://no.wikisource.org/wiki/Side:Nansen,Fridtjof-Friluftsliv-1940.djvu/68']
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://www.visarkiv.no/wp-content/uploads/2022/10/dovre-gunnar-rudi.pdf#page=4'));
+ assert.match(non.meaning,/sidebildet var utilgjengelig/);
+ assert.match(non.meaning,/ikke direkte attestasjon av holdt non/);
+}
+
+// V117 – curated additions, not promotion of the old rest register.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_01"));
+ assert.equal(added.length,20);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.sources.some(s=>s.url.startsWith("https://naob.no/ordbok/"))&&e.lexical.etymology&&e.lexical.etymology_sources.length));
+ assert.ok(added.every(e=>entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(entries.filter(e=>e.status==="kandidat").length,29);
+ assert.ok(api.search(entries,{batch:"ordskatt_01",query:"hugnad"}).some(e=>e.headword==="hugnad"));
 }
