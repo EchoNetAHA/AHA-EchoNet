@@ -924,3 +924,6 @@ Redaksjonell prioritering, ikke kildebelegg. Hvert ID forekommer én gang. Origi
 
 ## V100 – reparasjon av historisk regresjonsforventning
 2026-12-13: Node CI 49108145082 feilet i aha-sprakbibliotek.test.cjs:1711 (4 !== 0), 542/543 testfiler bestod. V92-testen låste historisk URL-antall til null også etter nye kildefunn i V96 og V97. Testen kontrollerer nå bevart V92-vurdering, kandidatstatus, beslutning og gyldige kilde-URL-er, ikke et permanent nullkrav. Senere versjoners særskilte URL-kontroller beholdes uendret. 3 av de elleve historisk undersøkte kandidatene har fått senere henvisninger. Ingen endring i inntaksregisteret, restregisteret, audit, betydninger eller kildebelegg. Ny full CI kreves.
+
+## V101 – daterte formbelegg og dialektal nærform
+2026-12-13: Tre direkte leste foruminnlegg, to nettadresser, registrert i knowledge/sprakbibliotek/formbelegg-v101.nb.json. Klondrian er omtalt i Hifisentralen 22.05.2009 (#8) og Foreldreforum 27.03.2018 (#22); ingen ny betydningsdefinisjon eller sikker normalisering. Hifisentralen 22.05.2009 (#9) forklarer kælvøli som småkaldt/hufsete, og er lagt til som nærformbelegg for kaldvølne. Ingen statusendringer, inntaksregister uendret. Restregisteret har én ny URL-forekomst; historisk V98-audit er uendret. Full CI kreves ved integrasjon.

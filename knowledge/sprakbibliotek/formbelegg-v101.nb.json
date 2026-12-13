@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "V101",
+  "checked_on": "2026-12-13",
+  "scope": "Direkte leste forumomtaler av ordformer. Ikke nye ordbokdefinisjoner eller sikre normaliseringer. Ordlistetreff er ikke nødvendigvis bruksbelegg i løpende språk.",
+  "entries": [
+    {
+      "id": "sp-00502",
+      "headword": "klondrian",
+      "status": "kildekontrollert",
+      "form_status": "uavklart_form",
+      "evidence": [
+        {
+          "url": "https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/",
+          "date": "2009-05-22",
+          "locator": "innlegg 8",
+          "form": "Klondrian",
+          "kind": "ordomtale",
+          "note": "Nevnes som et gammelt uttrykk; ingen definisjon."
+        },
+        {
+          "url": "https://forum.klikk.no/foreldre/topic/144344715-er-ordet-%C2%ABhvilken%C2%BB-p%C3%A5-vei-ut-av-spr%C3%A5ket-v%C3%A5rt/",
+          "date": "2018-03-27",
+          "locator": "innlegg 22",
+          "form": "klondrian",
+          "kind": "ordomtale",
+          "note": "Skribent forteller at ordet fortsatt brukes; ikke konkret betydningskontekst."
+        }
+      ],
+      "decision": "Behold eksisterende betydning og flagg; ikke fastslå forholdet til klodrian."
+    },
+    {
+      "id": "sp-00472",
+      "headword": "kaldvølne",
+      "status": "kandidat",
+      "form_status": "mulig_nærform",
+      "evidence": [
+        {
+          "url": "https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/",
+          "date": "2009-05-22",
+          "locator": "innlegg 9",
+          "form": "Kælvøli",
+          "kind": "dialektal nærform med forklaring",
+          "note": "Forklart som småkaldt/hufsete. Ikke eksakt notatform."
+        }
+      ],
+      "decision": "Behold kandidat."
+    }
+  ]
+}
