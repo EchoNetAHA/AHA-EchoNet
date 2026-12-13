@@ -1708,7 +1708,10 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(row);
   assert.equal(byWord(word).status,'kandidat');
   assert.equal(row.decision,'behold_kandidat');
-  assert.equal(row.evidence_urls.length,0);
+  // V92 documented a historical search result, not a permanent ban on later evidence.
+  assert.ok(Array.isArray(row.evidence_urls));
+  assert.ok(row.evidence_urls.every(url=>api.safeSource(url)));
+  assert.match(row.reason,/V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg/);
   assert.match(row.reason,/fravær av treff er ikke fraværsbevis/);
  }
 }
