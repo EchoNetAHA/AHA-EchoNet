@@ -1,4 +1,4 @@
-import {prosePremise} from "./ahaPairedProsePremise.js";
+import {prosePremise,longProsePremise} from "./ahaPairedProsePremise.js";
 import {atlas,analyticPairs} from "./ahaInsightAtlas.js";
 
 // Whole statements only. The atlas classifies the relation, while the
@@ -97,8 +97,10 @@ function compare(first,second) {
 }
 
 export function pairedAtlas(pair) {
-  const quotes = [pair.note.trim(),pair.article.trim()];
-  const result = compare(...quotes) ?? compare(quotes[1],quotes[0]);
+  const sources = [pair.note.trim(),pair.article.trim()];
+  const long = longProsePremise(sources);
+  const quotes = long?.quotes ?? sources;
+  const result = long?.result ?? compare(...sources) ?? compare(sources[1],sources[0]);
   if (!result) return null;
   const [insight,abstraction,why_it_matters,uncertainty] = result;
   return {type:"pattern",confidence:"medium",causal_status:"not_causal",

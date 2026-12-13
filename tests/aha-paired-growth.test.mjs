@@ -14,7 +14,16 @@ async function evaluate(note, article, candidates = [], expectedStatus = 200) {
   });
   const body = {
     format, source_pair:{note, article},
-    semantic_context:{entities:[], concepts:[], relations:[], source_claims:[{text:note},{text:article}]},
+    semantic_context:{entities:[], concepts:[], relations:[], source_claims:[note,article].flatMap(source=>{
+      const claims = [];
+      for (let start=0; start<source.length;) {
+        const end = source.length-start<=800 ? source.length : source.lastIndexOf(". ",start+799)+1;
+        assert.ok(end>start);
+        claims.push({text:source.slice(start,end)});
+        start=end;
+      }
+      return claims;
+    })},
     context:{cost_control:{schema:"aha_insight_synthesis_cost_control_v1", mode:"live_smoke",
       budget_id:"aha-paired-pilot", synthesis_validation_attempt_limit:1}}
   };
@@ -1513,5 +1522,98 @@ test("a paragraph with an unresolved change of scope or a correction cannot supp
     const result = await evaluate(...pair);
     assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
     assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+const reportContext = [
+  "Rapporten ble publisert på nett.","Tallene ble presentert i en tabell.",
+  "Rapporten ble sendt ut digitalt.","Resultatene ble lagt fram på møtet.",
+  "Tabellen står på side 12 i rapporten.","Vedlegget inneholder en oversikt over kapitlene.",
+  "Rapporten finnes på bokmål og nynorsk.","Dokumentet kan lastes ned som PDF.",
+  "Møtet ble holdt digitalt.","Møtet var åpent for publikum.",
+  "Referatet ble publisert på kommunens nettsider.","Neste møte er planlagt til høsten.",
+  "Sakslisten ble sendt ut før møtet.","Presentasjonen ble gjort tilgjengelig i etterkant."
+];
+
+test("long sources cite original spans across distant paragraphs within the evidence budget",async()=>{
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    for (const gap of [" ","\n\n","\r\n\r\n"]) for (const cut of [1,2]) {
+      const context = reportContext.join(gap);
+      const left = parts.slice(0,cut).join(gap), right = parts.slice(cut).join(gap);
+      const observation = [left,context,right].join(gap);
+      const opinion = [context,view].join(gap);
+      assert.ok(context.length>420);
+      for (const reverse of [false,true]) {
+        const pair = reverse ? [opinion,observation] : [observation,opinion];
+        const result = await evaluate(...pair);
+        assert.equal(result.cost_control.model_call_count,0,JSON.stringify({cut,gap,reverse}));
+        const [c] = result.synthesis.candidates;
+        assert.deepEqual(c.evidence.map(e=>e.quote),reverse ? [view,left,right] : [left,right,view]);
+        assert.deepEqual(result.evidence_sources,[reverse ? ["note","article","article"] : ["note","note","article"]]);
+      }
+    }
+  }
+});
+
+test("long source selection rejects distant qualifications, duplicated leads and excessive spans",async()=>{
+  const context = reportContext.join(" ");
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    const whole = parts.join(" ");
+    const cases = [];
+    for (const warning of ["Rettelse: Opplysningene er feil.","Tallene ble senere trukket tilbake.",
+      "Dette var bare et eksempel.","Resultatene gjelder en annen periode.",
+      "Opplysningene er ikke bekreftet.","Rapporten ble ikke publisert på nett.",parts[0]]) {
+      cases.push([[warning,context,whole].join(" "),view],
+        [[whole,context,warning].join(" "),view],
+        [[parts[0],context,warning,...parts.slice(1)].join(" "),view],
+        [whole,[view,context,warning].join(" ")]);
+    }
+    const secondGap = Array.from({length:14},(_,i)=>"Tabellen står på side "+(100+i)+" i rapporten.").join(" ");
+    cases.push([parts.join(" "+context+" "),view],
+      [[parts[0],context,parts[1],secondGap,parts[2]].join(" "),view],
+      [[context,whole].join(" "),view.replace(". ",". Rapporten ble publisert på nett. ")],
+      [[context,whole].join(" "),view.replace(". ",". En annen sak ble diskutert. ")],
+      [[context,whole].join(" "),view+" "+whole],
+      [[context,whole].join(" "),view.replace("Dal","Vest")]);
+    for (const [one,two] of cases) for (const pair of [[one,two],[two,one]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+      assert.deepEqual(result.synthesis.candidates,[]);
+    }
+  }
+});
+
+test("long sources use one exact contiguous passage per source whenever possible",async()=>{
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    const passage = [parts[0],parts[1],"Rapporten ble sendt ut digitalt.",parts[2]].join("\n\n");
+    const context = reportContext.filter(line=>!line.includes("sendt ut digitalt")).join(" ");
+    for (const source of [context+" "+passage,passage+" "+context,
+      context.slice(0,context.indexOf("Tabellen"))+passage+" "+context.slice(context.indexOf("Tabellen"))]) {
+      for (const reverse of [false,true]) {
+        const result = await evaluate(...(reverse ? [view,source] : [source,view]));
+        assert.equal(result.cost_control.model_call_count,0);
+        assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),reverse ? [view,passage] : [passage,view]);
+      }
+    }
+  }
+});
+
+test("retrieve across thousands of characters while retaining distant corrections",async()=>{
+  const gap = Array.from({length:160},(_,i)=>"Tabellen står på side "+(i+1)+" i rapporten.").join(" ");
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    const lead = parts.slice(0,2).join(" ");
+    const source = [lead,gap,parts[2]].join("\n\n");
+    assert.ok(source.length>5000);
+    for (const reverse of [false,true]) {
+      const pair = reverse ? [view,source] : [source,view];
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0);
+      assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),
+        reverse ? [view,lead,parts[2]] : [lead,parts[2],view]);
+      const corrected = source+" Rettelse: Det opprinnelige grunnlaget var feil.";
+      const blocked = await evaluate(...(reverse ? [view,corrected] : [corrected,view]));
+      assert.equal(blocked.cost_control.model_call_count,1);
+      assert.deepEqual(blocked.synthesis.candidates,[]);
+    }
   }
 });

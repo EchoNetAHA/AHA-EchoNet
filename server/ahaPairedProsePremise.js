@@ -107,3 +107,48 @@ export function prosePremise(first,second) {
   const a = normalize(first), b = normalize(second);
   return volume(a,b) ?? population(a,b);
 }
+
+// Only omit complete administrative sentences. Everything else, including
+// revisions, must survive the same full-statement parser as short inputs.
+const publication = /^(?:Tabellen står på side [1-9]\d{0,3} i rapporten|Vedlegget inneholder en oversikt over kapitlene|Rapporten finnes på bokmål og nynorsk|Dokumentet kan lastes ned som PDF|Referatet ble publisert på kommunens nettsider|Neste møte er planlagt til (?:høsten|våren)|Sakslisten ble sendt ut før møtet|Presentasjonen ble gjort tilgjengelig i etterkant)$/u;
+
+function locate(text) {
+  const spans = [], seen = new Set();
+  let start = 0;
+  for (const separator of [...text.matchAll(/(?<=\.)\s+/gu),{index:text.length,0:""}]) {
+    const end = separator.index;
+    const sentence = text.slice(start,end).replace(/\s+/gu," ");
+    const body = sentence.replace(/\.$/u,"");
+    const context = [publication,presentation,meeting,surveyDetail].some(re=>re.test(body));
+    if (context) {
+      if (seen.has(body)) return null;
+      seen.add(body);
+      // A new referent between a speaker and "den" is ambiguous.
+      if (spans.length && !meeting.test(body) &&
+          (read(comment,spans[0].sentence) || read(surveyComment,spans[0].sentence))) return null;
+    } else {
+      if (end-start>420 || spans.length>=3) return null;
+      spans.push({start,end,sentence});
+    }
+    start = end+separator[0].length;
+  }
+  if (!spans.length) return null;
+  const excerpt = items=>text.slice(items[0].start,items.at(-1).end);
+  const options = [[excerpt(spans)]];
+  for (let i=1;i<spans.length;i++) {
+    options.push([excerpt(spans.slice(0,i)),excerpt(spans.slice(i))]);
+  }
+  const quotes = options.filter(parts=>parts.every(q=>q.length<=420))
+    .sort((a,b)=>a.length-b.length || a.join("").length-b.join("").length)[0];
+  if (!quotes) return null;
+  return {quotes,normalized:spans.map(s=>s.sentence).join(" ")};
+}
+
+export function longProsePremise(sources) {
+  if (sources.every(text=>text.length<=420)) return null;
+  const [a,b] = sources.map(locate);
+  if (!a || !b || a.quotes.length+b.quotes.length>3) return null;
+  const result = prosePremise(a.normalized,b.normalized) ?? prosePremise(b.normalized,a.normalized);
+  if (!result) return null;
+  return {result,quotes:[...a.quotes,...b.quotes]};
+}
