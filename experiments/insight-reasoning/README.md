@@ -62,3 +62,25 @@ for å skjule alle fire armer. Behold nøkkelen lokalt. Gjeldende kalibrering
 inneholder 16 parafraserte kildepar, ikke et urørt holdout. Ingen reelle modellsvar
 er målt. Testene for adapteren benytter simulert handler, og kan ikke bevise at
 den separate V2-checkouten fungerer med valgt modell eller leverandør.
+
+## Start første liveprøve fra GitHub på iPad
+Forsøksgrenen inneholder en separat pull_request-workflow som bare kjører når
+en person med skrivetilgang setter etiketten `aha-live-research-opt-in` på PR #1442.
+Etiketten kan opprettes under repository Issues > Labels om den ikke finnes.
+Kontroller før start at repository-secret OPENAI_API_KEY er tilgjengelig for
+Actions; ikke legg nøkkelen i kode, kommentarer eller Chat. Valgfri repository-
+variabel AHA_RESEARCH_MODEL velger modellen; standard er gpt-4.1-mini, som i
+server.js. Etiketten er eksplisitt godkjenning av en potensielt fakturerbar kjøring.
+Ikke sett etiketten automatisk. Fjern og legg til på nytt bare for en ny godkjent prøve.
+Kjøringen velger P01 og P05 (en positiv og en negativ kontroll), utfører offline
+tester, laster låst V2-checkout, og gjør høyst ti SDK-kall totalt, maksimalt fem
+per problemstilling. Ingen automatisk retry i SDK eller ny workflow-kjøring.
+V2 kan gjøre null, ett eller to kall, den nye kjernen ett eller to, og baseline ett.
+Modellens tilgjengelighet og Responses API-kompatibilitet må først verifiseres.
+Det offentlige repoets Actions-artefakter kan være tilgjengelige for andre;
+ingen private kilder eller brukerdata er tillatt. Råresultater/armnøkkel ligger
+separat fra vurderingsmateriale, men dette er ikke tilgangskontroll mot en
+vurderer som oppsøker nøkkelen. Artefakter slettes etter tre dager.
+En teknisk grønn prøve er ikke faglig merverdi. Manglende resultater eller
+providerfeil skal ikke tolkes som vellykket avståelse. Workflowen er ikke kjørt
+med ekte nøkkel ved implementering.
