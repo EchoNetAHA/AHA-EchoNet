@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1246);
+assert.equal(api.stats(entries).checked,1268);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,738);
+assert.equal(api.stats(entries).etymologies,760);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1275);
+assert.equal(entries.length,1297);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1246);
+assert.equal(api.stats(entries).checked,1268);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2045,4 +2045,16 @@ for(const [word,urls,limitation] of [
  assert.match(byWord("havgule").lexical.etymology,/hafgula/);
  assert.match(byWord("dønning").lexical.etymology,/nedertysk/);
  assert.ok(api.search(entries,{batch:"ordskatt_06",query:"båredrag"}).some(e=>e.headword==="båredrag"));
+}
+
+// V123 – literary vocabulary, distinct meanings and attested derivations.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_07"));
+ assert.equal(added.length,22);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.lexical.etymology&&e.lexical.etymology_sources.length&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.match(byWord("ordhag").lexical.etymology,/orðhagr/);
+ assert.match(byWord("høvisk").lexical.etymology,/courteis/);
+ assert.match(byWord("skjelmsk").meaning,/foreldet betydning/);
+ assert.ok(byWord("langmod").lexical.register.includes("foreldet"));
+ assert.ok(api.search(entries,{batch:"ordskatt_07",wordClass:"adjektiv",query:"ordhag"}).some(e=>e.headword==="ordhag"));
 }

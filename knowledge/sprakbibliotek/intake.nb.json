@@ -15,7 +15,8 @@
     "ordskatt_03",
     "ordskatt_04",
     "ordskatt_05",
-    "ordskatt_06"
+    "ordskatt_06",
+    "ordskatt_07"
   ],
   "entries": [
     {
@@ -51988,6 +51989,970 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-01277",
+      "headword": "ordhag",
+      "original_forms": [
+        "ordhag"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyktig til å formulere seg treffende, gjerne vittig og slagferdig. NAOB dokumenterer ordet hos Olaf Benneche, Den dyre muld (1926), s. 172.",
+      "sources": [
+        {
+          "title": "NAOB – ordhag",
+          "url": "https://naob.no/ordbok/ordhag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av eller etter norrønt orðhagr; sisteleddet er hag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ordhag",
+            "url": "https://naob.no/ordbok/ordhag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01278",
+      "headword": "ordgyteri",
+      "original_forms": [
+        "ordgyteri"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overdreven og unødvendig bruk av ord. NAOB dokumenterer ordet hos Hans E. Kinck, Storhetstid (1922), s. 84.",
+      "sources": [
+        {
+          "title": "NAOB – ordgyteri",
+          "url": "https://naob.no/ordbok/ordgyteri",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er avledet av gyte med suffikset -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ordgyteri",
+            "url": "https://naob.no/ordbok/ordgyteri",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01279",
+      "headword": "snakkesalig",
+      "original_forms": [
+        "snakkesalig"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glad i å snakke, eller svært pratsom. NAOB dokumenterer ordet hos Kristian Elster d.y., Av Skyggernes Slegt (1919), s. 37.",
+      "sources": [
+        {
+          "title": "NAOB – snakkesalig",
+          "url": "https://naob.no/ordbok/snakkesalig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er salig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – snakkesalig",
+            "url": "https://naob.no/ordbok/snakkesalig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01280",
+      "headword": "ordskvalder",
+      "original_forms": [
+        "ordskvalder"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tomt prat uten vesentlig innhold. NAOB dokumenterer ordet hos Henrik Ibsen, Kejser og Galilæer (1873), s. 223.",
+      "sources": [
+        {
+          "title": "NAOB – ordskvalder",
+          "url": "https://naob.no/ordbok/ordskvalder",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært",
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er skvalder.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ordskvalder",
+            "url": "https://naob.no/ordbok/ordskvalder",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01281",
+      "headword": "tålsom",
+      "original_forms": [
+        "tålsom"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tålmodig og besindig; også tolerant eller fordragelig. NAOB dokumenterer ordet hos Henrik Ibsen, Peer Gynt (1874), s. 106.",
+      "sources": [
+        {
+          "title": "NAOB – tålsom",
+          "url": "https://naob.no/ordbok/t%C3%A5lsom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av tåle med -som.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tålsom",
+            "url": "https://naob.no/ordbok/t%C3%A5lsom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01282",
+      "headword": "langmod",
+      "original_forms": [
+        "langmod"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utholdende tålmodighet og overbærenhet. NAOB dokumenterer ordet hos Henrik Ibsen, Kejser og Galilæer (1873), s. 316.",
+      "sources": [
+        {
+          "title": "NAOB – langmod",
+          "url": "https://naob.no/ordbok/langmod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "foreldet"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Langmut; jamfør norrønt móðr om sinn og sinnsbevegelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – langmod",
+            "url": "https://naob.no/ordbok/langmod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01283",
+      "headword": "langmodighet",
+      "original_forms": [
+        "langmodighet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Evne til å vise tålmodighet og overbærenhet over tid. NAOB dokumenterer ordet hos Sigrid Undset, Fortællinger om kong Artur og ridderne av det runde bord (1915), s. 149.",
+      "sources": [
+        {
+          "title": "NAOB – langmodighet",
+          "url": "https://naob.no/ordbok/langmodighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av langmodig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – langmodighet",
+            "url": "https://naob.no/ordbok/langmodighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01284",
+      "headword": "sindighet",
+      "original_forms": [
+        "sindighet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ro og selvbeherskelse i måten man opptrer på. NAOB dokumenterer ordet hos Henrik Ibsen, En folkefiende (1882), s. 142.",
+      "sources": [
+        {
+          "title": "NAOB – sindighet",
+          "url": "https://naob.no/ordbok/sindighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av sindig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sindighet",
+            "url": "https://naob.no/ordbok/sindighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01285",
+      "headword": "frimodig",
+      "original_forms": [
+        "frimodig"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trygg og ved godt mot; også åpen og uredd i sine ytringer. NAOB dokumenterer ordet hos Gabriel Scott, Kilden (1918), s. 211.",
+      "sources": [
+        {
+          "title": "NAOB – frimodig",
+          "url": "https://naob.no/ordbok/frimodig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk vrīmodich.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – frimodig",
+            "url": "https://naob.no/ordbok/frimodig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01286",
+      "headword": "høvisk",
+      "original_forms": [
+        "høvisk"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dannet, høflig og sømmelig i væremåte, særlig i skildringer av eldre tid. NAOB dokumenterer ordet hos Sigrid Undset, Kransen (1920), s. 127.",
+      "sources": [
+        {
+          "title": "NAOB – høvisk",
+          "url": "https://naob.no/ordbok/h%C3%B8visk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært",
+          "arkaiserende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hǿveskr eller hǿverskr, lånt fra middelnedertysk hovesch etter gammelfransk courteis; knyttet til hoff.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høvisk",
+            "url": "https://naob.no/ordbok/h%C3%B8visk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01287",
+      "headword": "skjelmsk",
+      "original_forms": [
+        "skjelmsk"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lekent ertende eller flørtende; i foreldet betydning skurkaktig.",
+      "sources": [
+        {
+          "title": "NAOB – skjelmsk",
+          "url": "https://naob.no/ordbok/skjelmsk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av skjelm med -sk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skjelmsk",
+            "url": "https://naob.no/ordbok/skjelmsk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01288",
+      "headword": "djerv",
+      "original_forms": [
+        "djerv"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Modig og uredd; også dristig eller vågal. NAOB dokumenterer ordet hos Henrik Ibsen, Hærmændene på Helgeland (1873), s. 23.",
+      "sources": [
+        {
+          "title": "NAOB – djerv",
+          "url": "https://naob.no/ordbok/djerv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt djarfr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – djerv",
+            "url": "https://naob.no/ordbok/djerv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01289",
+      "headword": "djervhet",
+      "original_forms": [
+        "djervhet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mot og dristighet i holdning eller handling. NAOB dokumenterer ordet hos Karsten Alnæs, Sabina (1994).",
+      "sources": [
+        {
+          "title": "NAOB – djervhet",
+          "url": "https://naob.no/ordbok/djervhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av djerv med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – djervhet",
+            "url": "https://naob.no/ordbok/djervhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01290",
+      "headword": "høviskhet",
+      "original_forms": [
+        "høviskhet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dannet og høflig opptreden eller karakter. NAOB dokumenterer ordet hos Sigrid Undset, Husfrue (1921), s. 157.",
+      "sources": [
+        {
+          "title": "NAOB – høviskhet",
+          "url": "https://naob.no/ordbok/h%C3%B8viskhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av høvisk med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høviskhet",
+            "url": "https://naob.no/ordbok/h%C3%B8viskhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01291",
+      "headword": "saktmodighet",
+      "original_forms": [
+        "saktmodighet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mildhet og fredelig sinnelag. NAOB dokumenterer ordet hos Sigrid Undset, Fru Marta Oulie (1907), s. 122.",
+      "sources": [
+        {
+          "title": "NAOB – saktmodighet",
+          "url": "https://naob.no/ordbok/saktmodighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av saktmodig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – saktmodighet",
+            "url": "https://naob.no/ordbok/saktmodighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01292",
+      "headword": "tålsomhet",
+      "original_forms": [
+        "tålsomhet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tålmodighet og ro; også overbærenhet overfor andre. NAOB dokumenterer ordet hos Sigrid Undset, Olav Audunssøn i Hestviken II (1925), s. 92.",
+      "sources": [
+        {
+          "title": "NAOB – tålsomhet",
+          "url": "https://naob.no/ordbok/t%C3%A5lsomhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av tålsom med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tålsomhet",
+            "url": "https://naob.no/ordbok/t%C3%A5lsomhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01293",
+      "headword": "sømmelig",
+      "original_forms": [
+        "sømmelig"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Passende og anstendig etter gjeldende skikk. NAOB dokumenterer ordet hos Henrik Ibsen, En folkefiende (1882), s. 57.",
+      "sources": [
+        {
+          "title": "NAOB – sømmelig",
+          "url": "https://naob.no/ordbok/s%C3%B8mmelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sǿmiligr; jamfør sømme og suffikset -lig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sømmelig",
+            "url": "https://naob.no/ordbok/s%C3%B8mmelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01294",
+      "headword": "lunhet",
+      "original_forms": [
+        "lunhet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Det å være lun, for eksempel i form av mild varme eller godmodig væremåte. NAOB dokumenterer ordet hos Jonas Lie, Rutland (1880), s. 9.",
+      "sources": [
+        {
+          "title": "NAOB – lunhet",
+          "url": "https://naob.no/ordbok/lunhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av lun med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lunhet",
+            "url": "https://naob.no/ordbok/lunhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01295",
+      "headword": "andektighet",
+      "original_forms": [
+        "andektighet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En alvorlig og ærbødig stemning eller holdning. NAOB dokumenterer ordet hos Jan Kjærstad, Oppdageren (1999), s. 425.",
+      "sources": [
+        {
+          "title": "NAOB – andektighet",
+          "url": "https://naob.no/ordbok/andektighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av andektig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – andektighet",
+            "url": "https://naob.no/ordbok/andektighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01296",
+      "headword": "frimodighet",
+      "original_forms": [
+        "frimodighet"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trygghet og mot til å uttrykke seg åpent. NAOB dokumenterer ordet hos Alexander L. Kielland, Skipper Worse (1882), s. 49.",
+      "sources": [
+        {
+          "title": "NAOB – frimodighet",
+          "url": "https://naob.no/ordbok/frimodighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av frimodig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – frimodighet",
+            "url": "https://naob.no/ordbok/frimodighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01297",
+      "headword": "måteholden",
+      "original_forms": [
+        "måteholden"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som viser moderasjon, særlig i nytelse av mat og drikke. NAOB dokumenterer ordet hos Henrik Ibsen, Kejser og Galilæer (1873), s. 78.",
+      "sources": [
+        {
+          "title": "NAOB – måteholden",
+          "url": "https://naob.no/ordbok/m%C3%A5teholden",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er måte; sisteleddet er et eldre perfektum partisipp av holde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – måteholden",
+            "url": "https://naob.no/ordbok/m%C3%A5teholden",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01298",
+      "headword": "ordflom",
+      "original_forms": [
+        "ordflom"
+      ],
+      "batches": [
+        "ordskatt_07"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En strøm av ord, ofte flere enn nødvendig. NAOB dokumenterer ordet hos Lars Saabye Christensen, Sluk (2012).",
+      "sources": [
+        {
+          "title": "NAOB – ordflom",
+          "url": "https://naob.no/ordbok/ordflom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "nedsettende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er flom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ordflom",
+            "url": "https://naob.no/ordbok/ordflom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -52035,7 +53000,8 @@
     "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag",
     "ordskatt_04": "Ordskatten – dagning, natur og sanser",
     "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag",
-    "ordskatt_06": "Ordskatten – hav, vær og lys"
+    "ordskatt_06": "Ordskatten – hav, vær og lys",
+    "ordskatt_07": "Ordskatten – tale, karakter og sinnelag"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
