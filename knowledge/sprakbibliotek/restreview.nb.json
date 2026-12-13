@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V94-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V95-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -231,8 +231,13 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Kan være navn eller en annen ordform. Finn sammenhengen før eventuell identifikasjon.",
-      "evidence_urls": [],
+      "reason": "Kan være navn eller en annen ordform. Finn sammenhengen før eventuell identifikasjon. V95: Kartverkets Sentralt stadnamnregister dokumenterer Mæland som godkjent og prioritert skrivemåte for en gard i Tysnes (stadnummer 489692). Norske Gaardnavne, bind 11, s. 517, dokumenterer et gårdsnavn i Ævanger, med historiske former a Medallande og Mæland 1723, og forklarer det som Meðalland. Norsk stadnamnleksikons grunnordsliste (Norske Gaardnavne, innledningen, artikkelen mel) skiller mellom melr og meðal, og nevner Mæland under Meðalland. Bind 13, s. 264, diskuterer både melr og Meðalland for et annet Mæland. Runeberg-tekstuttrekkene er ukorrekturleste; sidebilder ikke kontrollert. Sikkert navnebelegg, ikke fastslått identitet eller generell etymologi for notatformen. Kandidatstatus beholdes.",
+      "evidence_urls": [
+        "https://stadnamn.kartverket.no/fakta/489692",
+        "https://runeberg.org/ngardnavne/11/0541.html",
+        "https://www.norskstadnamnleksikon.no/grunnord.aspx",
+        "https://runeberg.org/ngardnavne/13/0282.html"
+      ],
       "decision": "behold_kandidat"
     },
     {

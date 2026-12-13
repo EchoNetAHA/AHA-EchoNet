@@ -1734,3 +1734,13 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  assert.match(row.reason,/PDF-sidebildet kunne ikke hentes/);
  assert.match(row.reason,/originalside ikke kontrollert/);
 }
+
+// V95 – navnebelegg er ikke identifikasjon av notatets referent
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00646');
+ assert.equal(byWord('mæland').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://stadnamn.kartverket.no/fakta/489692","https://runeberg.org/ngardnavne/11/0541.html","https://www.norskstadnamnleksikon.no/grunnord.aspx","https://runeberg.org/ngardnavne/13/0282.html"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke fastslått identitet/);
+}
