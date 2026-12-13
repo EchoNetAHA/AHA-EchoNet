@@ -1664,3 +1664,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V89 – leddbelegg alene godkjenner ikke helfraser
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00181",["https://cld.bbaw.de/lemma/lat/emigro","https://www.alatius.com/ls/index.php?l=emeritus"]],["sp-00957",["https://naob.no/ordbok/tanngard","https://naob.no/ordbok/perlemor"]],["sp-00830",["https://naob.no/ordbok/svi","https://naob.no/ordbok/synde"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V88-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V89-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -59,8 +59,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig lek med latin eller tittel. Finn originalsetning; ikke konstruer oversettelse.",
-      "evidence_urls": [],
+      "reason": "Mulig lek med latin eller tittel. Finn originalsetning; ikke konstruer oversettelse. V89: Lewis & Short, via Berlin-Brandenburgische Akademie der Wissenschaften og digitalutgaven Alatius, dokumenterer emigro (flytte bort, utvandre) og emeritus (bl.a. veteran med avsluttet tjeneste). Dette er ledd-/nærformbelegg; den eksakte formen emigrantus og hele uttrykket er ikke dokumentert av disse artiklene. Ingen sikker oversettelse.",
+      "evidence_urls": [
+        "https://cld.bbaw.de/lemma/lat/emigro",
+        "https://www.alatius.com/ls/index.php?l=emeritus"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -323,8 +326,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig ordtakslignende formulering; ingen entydig opphavskilde påvist.",
-      "evidence_urls": [],
+      "reason": "Mulig ordtakslignende formulering; ingen entydig opphavskilde påvist. V89: NAOB dokumenterer synde i moralsk og religiøs betydning og få svi for som uttrykk for å unngjelde. Dette gir støtte til en mulig lesning av leddene, ikke til at notatets ordlyd er et etablert ordtak.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/svi",
+        "https://naob.no/ordbok/synde"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -379,8 +385,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterær metafor. Finn originalsetning; leddtreff alene er ikke helfrasebelegg.",
-      "evidence_urls": [],
+      "reason": "Mulig litterær metafor. Finn originalsetning; leddtreff alene er ikke helfrasebelegg. V89: NAOB dokumenterer tanngard som tannrekke og i overført bruk en lys, glinsende stripe, samt perlemor som glinsende materiale på innsiden av muslingskall. Jonas Lie, Lindelin (1897), s. 4, er sitert for en hvit tanngard. Ikke attestasjon av helfrasen eller av dens opphav.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/tanngard",
+        "https://naob.no/ordbok/perlemor"
+      ],
       "decision": "behold_kandidat"
     },
     {
