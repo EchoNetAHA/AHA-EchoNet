@@ -17,7 +17,8 @@
     "ordskatt_05",
     "ordskatt_06",
     "ordskatt_07",
-    "ordskatt_08"
+    "ordskatt_08",
+    "ordskatt_09"
   ],
   "entries": [
     {
@@ -53901,6 +53902,888 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01322",
+      "headword": "ljom",
+      "original_forms": [
+        "ljom"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rungende lyd, ofte på avstand, eller gjenlyd. NAOB viser bruk hos Bernhard Herre i En Jægers Erindringer (1850), s. 35.",
+      "sources": [
+        {
+          "title": "NAOB – ljom",
+          "url": "https://naob.no/ordbok/ljom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hljómr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ljom",
+            "url": "https://naob.no/ordbok/ljom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01323",
+      "headword": "ljome",
+      "original_forms": [
+        "ljome"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Runge eller gi kraftig gjenlyd. Belagt hos P. Chr. Asbjørnsen i Norske Folke- og Huldre-Eventyr (1879), s. 311.",
+      "sources": [
+        {
+          "title": "NAOB – ljome",
+          "url": "https://naob.no/ordbok/ljome",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av ljom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ljome",
+            "url": "https://naob.no/ordbok/ljome",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01324",
+      "headword": "tystne",
+      "original_forms": [
+        "tystne"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bli taus; om lyder og sang, gradvis bli svakere og opphøre. Belagt hos Fridtjof Nansen i Fram over Polhavet I (1897), s. 303.",
+      "sources": [
+        {
+          "title": "NAOB – tystne",
+          "url": "https://naob.no/ordbok/tystne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Inkoativ avledning av tyst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tystne",
+            "url": "https://naob.no/ordbok/tystne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01325",
+      "headword": "dølgsmål",
+      "original_forms": [
+        "dølgsmål"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hemmelighold, særlig i uttrykket i dølgsmål. Belagt i Sandefjords Blad 29.09.1945, s. 4–5.",
+      "sources": [
+        {
+          "title": "NAOB – dølgsmål",
+          "url": "https://naob.no/ordbok/d%C3%B8lgsm%C3%A5l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig dansk dølgsmål, med dølg og mål i betydningen sak eller rettssak. Jf. nynorsk dulsmål og norrønt dul.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dølgsmål",
+            "url": "https://naob.no/ordbok/d%C3%B8lgsm%C3%A5l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01326",
+      "headword": "løyndom",
+      "original_forms": [
+        "løyndom"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hemmelighet; noe som holdes skjult. Belagt hos Lars Elling i Ved porten til stillhetens skog (2024), s. 112.",
+      "sources": [
+        {
+          "title": "NAOB – løyndom",
+          "url": "https://naob.no/ordbok/l%C3%B8yndom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til løyne og suffikset -dom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – løyndom",
+            "url": "https://naob.no/ordbok/l%C3%B8yndom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01327",
+      "headword": "lønnlig",
+      "original_forms": [
+        "lønnlig"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skjult eller hemmelig; også adverbielt om å gjøre noe i hemmelighet. Belagt hos Henrik Ibsen i Kejser og Galilæer (1873), s. 48.",
+      "sources": [
+        {
+          "title": "NAOB – lønnlig",
+          "url": "https://naob.no/ordbok/l%C3%B8nnlig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk lønlig, avledet av løn; jf. suffikset -lig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lønnlig",
+            "url": "https://naob.no/ordbok/l%C3%B8nnlig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01328",
+      "headword": "fredsæl",
+      "original_forms": [
+        "fredsæl"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som lever fredelig og bringer fred med seg; også om fredelige omgivelser. Belagt hos Henrik Ibsen i Fru Inger til Østråt (1874), s. 152.",
+      "sources": [
+        {
+          "title": "NAOB – fredsæl",
+          "url": "https://naob.no/ordbok/freds%C3%A6l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært",
+          "arkaiserende"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt friðsæll.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fredsæl",
+            "url": "https://naob.no/ordbok/freds%C3%A6l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01329",
+      "headword": "fredsommelig",
+      "original_forms": [
+        "fredsommelig"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Godmodig og innstilt på å leve uten strid; også om rolige forhold. Belagt hos Henrik Ibsen i En folkefiende (1882), s. 141.",
+      "sources": [
+        {
+          "title": "NAOB – fredsommelig",
+          "url": "https://naob.no/ordbok/fredsommelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til fredsom med det utvidede suffikset -sommelig; jf. norrønt friðsamligr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fredsommelig",
+            "url": "https://naob.no/ordbok/fredsommelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01330",
+      "headword": "stillferdighet",
+      "original_forms": [
+        "stillferdighet"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En rolig, lite påtrengende væremåte. Belagt hos Peter Egge i Inde i Fjordene (1920), s. 94.",
+      "sources": [
+        {
+          "title": "NAOB – stillferdighet",
+          "url": "https://naob.no/ordbok/stillferdighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av stillferdig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stillferdighet",
+            "url": "https://naob.no/ordbok/stillferdighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01331",
+      "headword": "gjalle",
+      "original_forms": [
+        "gjalle"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gi fra seg en kraftig lyd eller runge. Belagt i G. A. Gjessings oversettelse Den ældre Edda (1899), s. 65.",
+      "sources": [
+        {
+          "title": "NAOB – gjalle",
+          "url": "https://naob.no/ordbok/gjalle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Enten fra norrønt gjalla eller via dansk gjalde, tatt opp etter norrønt på 1700-tallet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjalle",
+            "url": "https://naob.no/ordbok/gjalle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01332",
+      "headword": "kviskre",
+      "original_forms": [
+        "kviskre"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Snakke med svært lav stemme; hviske. Belagt hos Johan Falkberget i Fimbulvinter (1919), s. 40.",
+      "sources": [
+        {
+          "title": "NAOB – kviskre",
+          "url": "https://naob.no/ordbok/kviskre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hvískra, kvískra, av en form som tilsvarer gammeldansk huiske.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kviskre",
+            "url": "https://naob.no/ordbok/kviskre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01333",
+      "headword": "klangbunn",
+      "original_forms": [
+        "klangbunn"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plate som forsterker lyden i et strengeinstrument; billedlig om et grunnlag som gir en påvirkning gjennomslag. Belagt hos Bokken Lasson i Østens smil og tårer (1931), s. 61.",
+      "sources": [
+        {
+          "title": "NAOB – klangbunn",
+          "url": "https://naob.no/ordbok/klangbunn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01334",
+      "headword": "samklang",
+      "original_forms": [
+        "samklang"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Harmonisk forbindelse mellom toner; billedlig om overensstemmelse. Belagt hos Henrik Ibsen i Catilina (1875), s. 45.",
+      "sources": [
+        {
+          "title": "NAOB – samklang",
+          "url": "https://naob.no/ordbok/samklang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er sam-.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – samklang",
+            "url": "https://naob.no/ordbok/samklang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01335",
+      "headword": "misklang",
+      "original_forms": [
+        "misklang"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Uønsket klang eller disharmoni, også billedlig. Belagt hos Dag Østerberg i Det moderne (1999), s. 293.",
+      "sources": [
+        {
+          "title": "NAOB – misklang",
+          "url": "https://naob.no/ordbok/misklang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av klang med prefikset mis-.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – misklang",
+            "url": "https://naob.no/ordbok/misklang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01336",
+      "headword": "lydhør",
+      "original_forms": [
+        "lydhør"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppmerksom og mottakelig for det andre sier. Eldre betydning: som hører skarpt. Sistnevnte belagt hos Bjørnstjerne Bjørnson i På Guds veje (1889), s. 5.",
+      "sources": [
+        {
+          "title": "NAOB – lydhør",
+          "url": "https://naob.no/ordbok/lydh%C3%B8r",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er det foreldede adjektivet lyd med betydningen hørlig; andreleddet er knyttet til høre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lydhør",
+            "url": "https://naob.no/ordbok/lydh%C3%B8r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01337",
+      "headword": "svalne",
+      "original_forms": [
+        "svalne"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bli kjøligere; også gjøre kjøligere eller dempe. Billedlig om avtagende spenning hos Nini Roll Anker i Prisopgaven (1928), s. 16.",
+      "sources": [
+        {
+          "title": "NAOB – svalne",
+          "url": "https://naob.no/ordbok/svalne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av sval; jf. svale.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svalne",
+            "url": "https://naob.no/ordbok/svalne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01338",
+      "headword": "sjelefred",
+      "original_forms": [
+        "sjelefred"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Indre ro og fred i sinnet. Belagt hos Alexander L. Kielland i Garman og Worse (1899-utgaven), s. 205.",
+      "sources": [
+        {
+          "title": "NAOB – sjelefred",
+          "url": "https://naob.no/ordbok/sjelefred",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01339",
+      "headword": "vindpust",
+      "original_forms": [
+        "vindpust"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et lite eller svakt drag av vind. Belagt hos Henrik Ibsen i Kongs-Emnerne (1872), s. 47.",
+      "sources": [
+        {
+          "title": "NAOB – vindpust",
+          "url": "https://naob.no/ordbok/vindpust",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01340",
+      "headword": "fredfull",
+      "original_forms": [
+        "fredfull"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Preget av fred og ro. Belagt hos Hans E. Kinck i Foraaret i Mikropolis (1926), s. 325.",
+      "sources": [
+        {
+          "title": "NAOB – fredfull",
+          "url": "https://naob.no/ordbok/fredfull",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01341",
+      "headword": "tyst",
+      "original_forms": [
+        "tyst"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stille, uten støy; også dempet eller taus. Belagt hos Henrik Ibsen i Catilina (1875), s. 99.",
+      "sources": [
+        {
+          "title": "NAOB – tyst",
+          "url": "https://naob.no/ordbok/tyst",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse; mulige forbindelser til norrønt tvistr, tystr eller den rekonstruerte formen *þystr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tyst",
+            "url": "https://naob.no/ordbok/tyst",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01342",
+      "headword": "sildre",
+      "original_forms": [
+        "sildre"
+      ],
+      "batches": [
+        "ordskatt_09"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Renne i en tynn strøm med svak lyd; også om fin klang, lys som siver eller en følelse som langsomt brer seg. Belagt hos Gabriel Scott i Kilden (1918), s. 172.",
+      "sources": [
+        {
+          "title": "NAOB – sildre",
+          "url": "https://naob.no/ordbok/sildre_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til dialektalt sille, om å renne eller dryppe tett; jf. sile.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sildre",
+            "url": "https://naob.no/ordbok/sildre_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -53950,7 +54833,8 @@
     "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag",
     "ordskatt_06": "Ordskatten – hav, vær og lys",
     "ordskatt_07": "Ordskatten – tale, karakter og sinnelag",
-    "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter"
+    "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter",
+    "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger"
   },
   "collections": {
     "status": "redaksjonelt_utkast",

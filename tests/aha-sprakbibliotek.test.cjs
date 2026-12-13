@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1291);
+assert.equal(api.stats(entries).checked,1312);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,777);
+assert.equal(api.stats(entries).etymologies,794);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1320);
+assert.equal(entries.length,1341);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1291);
+assert.equal(api.stats(entries).checked,1312);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2072,4 +2072,19 @@ for(const [word,urls,limitation] of [
  assert.match(byWord("juv").meaning,/kløft/);
  assert.ok(byWord("gjel").sources.some(s=>s.url==="https://naob.no/ordbok/gjel_2"));
  assert.ok(api.search(entries,{batch:"ordskatt_08",query:"rimrose"}).some(e=>e.headword==="rimrose"));
+}
+
+// V125 – sounds, silence and moods: preserve uncertain and undocumented origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_09"));
+ assert.equal(added.length,21);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,17);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.match(byWord("tyst").lexical.etymology,/Uviss/);
+ assert.match(byWord("ljom").lexical.etymology,/hljómr/);
+ assert.equal(byWord("klangbunn").lexical.etymology,null);
+ assert.equal(byWord("sjelefred").lexical.etymology,null);
+ assert.ok(byWord("sildre").sources.some(s=>s.url==="https://naob.no/ordbok/sildre_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_09",query:"fredsæl"}).some(e=>e.headword==="fredsæl"));
 }
