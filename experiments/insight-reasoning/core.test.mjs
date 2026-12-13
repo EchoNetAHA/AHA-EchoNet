@@ -61,3 +61,42 @@ test("review can reject an unjustified refusal",async()=>{
  const r=await runComparison({client,model:"test-model",input});
  assert.equal(r.status,"blocked");assert.equal(r.refusal,undefined);
 });
+
+const audit={verdict:"accept",reason:"All checks satisfied.",question_fit:"yes",scope_supported:"yes",consistent:"yes",evidence_sufficient:"yes",useful:"yes"};
+test("scope audit accepts only when each criterion passes",async()=>{
+ const {client,requests}=fixture(baseline,candidate,audit);
+ const r=await runComparison({client,model:"test-model",input,scopeAudit:true});
+ assert.equal(r.status,"candidate");assert.equal(requests.length,3);
+});
+test("scope audit rejects inconsistent verdict and reviews one independent revision",async()=>{
+ const rejected={...audit,scope_supported:"no",reason:"Claim exceeds the studied scope."};
+ const revised={...candidate,claim:"Planlagt levering, ikke observert levering, ligger én time før portåpning."};
+ const {client,requests}=fixture(baseline,candidate,rejected,revised,audit);
+ const r=await runComparison({client,model:"test-model",input,scopeAudit:true,includeResearchTrace:true});
+ assert.equal(r.status,"candidate");assert.deepEqual(r.candidate,revised);
+ assert.equal(requests.length,5);assert.equal(r.calls,5);
+ assert.equal(r.research_trace.attempts.length,2);
+ assert.equal(JSON.parse(requests[3].input[1].content).feedback.scope_supported,"no");
+ assert.equal(requests[4].text.format.name,"aha_scope_review");
+});
+test("scope audit never publishes a twice rejected candidate",async()=>{
+ const rejected={...audit,question_fit:"no"};
+ const {client,requests}=fixture(baseline,candidate,rejected,candidate,rejected);
+ const r=await runComparison({client,model:"test-model",input,scopeAudit:true});
+ assert.equal(r.status,"blocked");assert.equal(r.candidate,undefined);assert.equal(requests.length,5);
+});
+test("scope revision must still pass exact evidence validation",async()=>{
+ const {client,requests}=fixture(baseline,candidate,{...audit,consistent:"no"},{...candidate,evidence:[{...candidate.evidence[0],quote:"Fabricated evidence"},candidate.evidence[1]]});
+ const r=await runComparison({client,model:"test-model",input,scopeAudit:true});
+ assert.equal(r.status,"blocked");assert.equal(r.reason,"invalid_quote");assert.equal(requests.length,4);
+});
+test("scope audit checks even a minimal refusal for missed valid synthesis",async()=>{
+ const refusal={status:"abstain",epistemic:"none",claim:"",evidence:[],rationale:"",limitation:"Ingen sammenheng.",next_check:""};
+ const {client,requests}=fixture(baseline,refusal,{...audit,useful:"no"},candidate,audit);
+ const r=await runComparison({client,model:"test-model",input,scopeAudit:true});
+ assert.equal(r.status,"candidate");assert.equal(requests.length,5);
+});
+test("missing scope criterion cannot be accepted",async()=>{
+ const {client}=fixture(baseline,candidate,{verdict:"accept",reason:"Looks fine"});
+ await assert.rejects(runComparison({client,model:"test-model",input,scopeAudit:true}),/invalid_scope_review/);
+});
