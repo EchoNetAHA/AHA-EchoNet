@@ -4,7 +4,8 @@ import {readFile} from "node:fs/promises";
 import {runComparison} from "./core.mjs";
 import {v2Input} from "./legacy-v2.mjs";
 const base="https://aha-agent-7a3y.onrender.com/api/aha-agent";
-const MODEL="gpt-4.1-mini";
+// Actual model ID observed in the first live response, not the configured alias.
+const MODEL="gpt-4.1-mini-2025-04-14";
 const headers={"Content-Type":"application/json",Origin:"https://paradispartiet.github.io"};
 const shape={
  aha_reasoning:`Svar med nøyaktig disse ti linjene, som vanlig tekst, ikke JSON, ikke markdown.
@@ -76,9 +77,11 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
   last.reported_calls=calls;
   last.runtime=old.runtime??null;
   last.model=old.model??null;
+  // Only claim same-model comparison when the deployed endpoint confirms the ID.
+  last.same_model_confirmed=calls>0&&last.model===MODEL;
   last.validation_status=old.validation_status;
   last.candidates=old.synthesis.candidates;
-  return {id:input.id,status:"completed",result,deployed_v2:{validation_status:old.validation_status,candidates:old.synthesis.candidates,reported_calls:calls},trace};
+  return {id:input.id,status:"completed",result,deployed_v2:{validation_status:old.validation_status,candidates:old.synthesis.candidates,reported_calls:calls,same_model_confirmed:last.same_model_confirmed},trace};
  }catch(error){return {id:input.id,status:"partial",result,error:String(error.message).slice(0,120),trace};}
 }
 export async function main(){
