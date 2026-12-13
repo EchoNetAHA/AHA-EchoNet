@@ -7,7 +7,7 @@ function candidateText(row){
   if(!c||!nonempty(c.claim)||!Array.isArray(c.evidence)) throw new Error("invalid_candidate");
   return [c.claim,c.rationale,c.limitation,c.next_check,...c.evidence.map(e=>e.premise+" ("+e.source_id+": "+e.quote+")")].join("\n\n");
  }
- return row.status==="abstained"?"Ingen nyttig sammenheng funnet."+ (nonempty(row.reason)?" "+row.reason:""):"Ingen konklusjon kan godkjennes.";
+ return row.status==="abstained"?["Ingen nyttig sammenheng funnet.",row.reason,...(row.refusal?.evidence??[]).map(e=>e.premise+" ("+e.source_id+": "+e.quote+")")].filter(Boolean).join("\n\n"):"Ingen konklusjon kan godkjennes.";
 }
 // Labels removed, not guaranteed indistinguishable writing style. Key held by coordinator.
 export function blindPack(rows,corpus,secret,{includePreReview=false,includeLegacy=false}={}){
@@ -39,7 +39,7 @@ export function blindPack(rows,corpus,secret,{includePreReview=false,includeLega
    if(a==="reasoning")return candidateText(row);
    if(a==="legacy_v2")return row.legacy_v2.status==="candidate"?row.legacy_v2.text:row.legacy_v2.status==="abstained"?"Ingen nyttig sammenheng funnet.":"Ingen konklusjon kan godkjennes.";
    const raw=row.research_trace.pre_review;
-   if(raw.status==="abstain")return "Ingen nyttig sammenheng funnet. "+String(raw.limitation??"");
+   if(raw.status==="abstain")return ["Ingen nyttig sammenheng funnet.",raw.rationale,raw.limitation,raw.next_check,...(Array.isArray(raw.evidence)?raw.evidence.map(e=>String(e?.premise??"")+" ("+String(e?.source_id??"")+": "+String(e?.quote??"")+")"):[])].filter(Boolean).join("\n\n");
    if(raw.status!=="insight")return "Ugyldig modellrespons.";
    // Show even rejected content to research reviewers, not production users.
    return [raw.claim,raw.rationale,raw.limitation,raw.next_check,...(Array.isArray(raw.evidence)?raw.evidence.map(e=>String(e?.premise??"")+" ("+String(e?.source_id??"")+": "+String(e?.quote??"")+")"):[])].map(x=>String(x??"")).join("\n\n");
