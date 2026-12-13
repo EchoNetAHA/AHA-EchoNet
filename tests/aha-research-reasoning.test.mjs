@@ -5,3 +5,4 @@ import "../experiments/insight-reasoning/legacy-v2.test.mjs";
 import "../experiments/insight-reasoning/hosted-smoke.test.mjs";
 import "../experiments/insight-reasoning/archive-review.test.mjs";
 import "../experiments/insight-reasoning/answer-audit.test.mjs";
+import "../experiments/insight-reasoning/hosted-answer-audit.test.mjs";
