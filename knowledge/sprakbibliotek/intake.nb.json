@@ -1829,17 +1829,15 @@
         "talemater_1"
       ],
       "status": "kildekontrollert",
-      "review_flags": [
-        "uavklart_form"
-      ],
-      "meaning": "Bil eller motorkjøretøy, slik ordet er registrert i en norsk kryssordordliste. Kryssordboka fører autovogn under både bil og kjøretøy; en norsk forumliste fra 3. februar 2009 nevner dessuten ordet blant eldre ord og uttrykk uten definisjon. Betydningen er avgrenset til dette norske synonymbelegget; historisk bruk, alder og eventuell mer spesifikk referent er ikke fastslått. Dansk jernbanebruk er ikke lagt til grunn.",
+      "review_flags": [],
+      "meaning": "Bil eller motorkjøretøy, slik ordet er registrert i en norsk kryssordordliste. Kryssordboka fører autovogn under både bil og kjøretøy; en norsk forumliste fra 3. februar 2009 nevner dessuten ordet blant eldre ord og uttrykk uten definisjon. Betydningen er avgrenset til dette norske synonymbelegget; historisk bruk, alder og eventuell mer spesifikk referent er ikke fastslått. Dansk jernbanebruk er ikke lagt til grunn. V111: Den eksakte norske ordformen er direkte kontrollert på nytt i foruminnlegget datert 3. februar 2009 og Kryssordbokas synonymregister for bil. Dette avklarer at skrivemåten forekommer, men ikke historisk bruk, alder, normering eller den konkrete referenten i originalnotatet. Ingen ny betydning eller etymologi er godkjent.",
       "sources": [
         {
           "title": "Kryssordboka – bil, synonymoppføring autovogn",
           "url": "https://kryssord.no/kryssordbok/bil",
           "supports": "meaning",
           "verification": "verified",
-          "checked_on": "2026-12-12"
+          "checked_on": "2026-12-13"
         },
         {
           "title": "Kryssordboka – kjøretøy, synonymoppføring autovogn",
@@ -1853,7 +1851,7 @@
           "url": "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
           "supports": "meaning",
           "verification": "verified",
-          "checked_on": "2026-12-12"
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
