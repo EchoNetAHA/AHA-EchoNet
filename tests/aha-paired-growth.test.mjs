@@ -480,6 +480,31 @@ test("a standalone comparison needs both sources to establish the conclusion",as
   }
 });
 
+test("a compound trend needs both sources overall and evidence for each leg",async()=>{
+  const april = "Terminalen registrerte 120 leveranser i april.";
+  const may = "Terminalen registrerte 160 leveranser i mai.";
+  const june = "Terminalen registrerte 140 leveranser i juni.";
+  const repeat = "I mai registrerte terminalen 160 leveranser.";
+  const rise = "Terminalen registrerte flere leveranser i mai enn i april";
+  const fall = "Terminalen registrerte færre leveranser i juni enn i mai.";
+  for (const insight of [rise+". "+fall,rise+", mens "+fall]) {
+    for (const [first,second,error] of [
+      [april+" "+may,june],
+      [april+" "+june,may],
+      [april+" "+may+" "+june,repeat,"redundant_source"],
+      [april+" "+may,repeat,"not_supported"],
+      [april+" "+may,june.replace("140","170"),"not_supported"]
+    ]) for (const pair of [[first,second],[second,first]]) {
+      const evidence = pair.map(quote=>({quote,role:"supports"}));
+      const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+        insight,abstraction:"Sammenlign månedene.",why_it_matters:"Kontroller tallene før planlegging.",uncertainty:"",evidence}]);
+      assert.equal(result.synthesis.candidates.length,error ? 0 : 1,JSON.stringify({pair,insight,errors:result.validation_errors}));
+      if (error) assert.ok(result.validation_errors.includes("candidate:0:paired_count_comparison_"+error));
+      else assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
 test("a count reference needs an adjacent unambiguous anchor inside the quote",async()=>{
   const a = "Havna registrerte 120 anløp i april.";
   const lead = "Havna registrerte 100 anløp i mars.";

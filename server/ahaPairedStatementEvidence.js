@@ -81,26 +81,34 @@ function comparisonAssertions(field) {
   });
 }
 
-function provesComparison(sources,{actor,direction,measure,left,right}) {
+function provesComparison(sources,{actor,direction,measure,left,right},requireAllSources=true) {
   const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
   const a = interval(left), b = interval(right);
   if (left === right || !a || !b) return false;
-  if (new Set([...a.citedBy,...b.citedBy]).size !== sources.length) return false;
+  if (requireAllSources && new Set([...a.citedBy,...b.citedBy]).size !== sources.length) return false;
   if (direction === "flere") return a.low > b.high;
   if (direction === "færre") return a.high < b.low;
   return a.low === a.high && b.low === b.high && a.low === b.low;
 }
 
-function comparisonError(assertions,summary,sourcesFor) {
-  const claims = assertions.map(readComparison).filter(Boolean);
-  if (!claims.length) return;
+function comparisonError(candidate,sourcesFor) {
+  const parts = comparisonAssertions(candidate.insight).filter(line=>line.trim());
+  const comparisons = parts.map(readComparison);
+  const complete = comparisons.length > 0 && comparisons.every(Boolean);
+  const other = visibleAssertionFields.filter(field=>field !== "insight")
+    .flatMap(field=>comparisonAssertions(candidate[field])).map(readComparison).filter(Boolean);
+  const claims = comparisons.filter(Boolean);
+  if (!claims.length && !other.length) return;
   const sources = sourcesFor(countReadings);
-  if (claims.some(claim=>!provesComparison(sources,claim))) return "paired_count_comparison_not_supported";
 
-  // Only apply the removal test when this comparison is the entire insight.
-  // A second source can be essential by tightening an inconclusive bound.
-  const soleClaim = readComparison(summary);
-  if (soleClaim && sources.some(source=>provesComparison([source],soleClaim))) {
+  // A source may establish one leg of a trend by itself. Keep separate
+  // checks for other fields and for summaries containing different claims.
+  const compound = complete && comparisons.length > 1;
+  if (other.some(claim=>!provesComparison(sources,claim)) ||
+      claims.some(claim=>!provesComparison(sources,claim,!compound))) {
+    return "paired_count_comparison_not_supported";
+  }
+  if (complete && sources.some(source=>comparisons.every(claim=>provesComparison([source],claim)))) {
     return "paired_count_comparison_redundant_source";
   }
 }
@@ -305,7 +313,7 @@ export function pairedStatementErrors(candidate, quotes, pair) {
   const errors = [];
   const assertions = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field]));
   const summary = String(candidate.insight ?? "");
-  const error = comparisonError(assertions,summary,sourcesFor);
+  const error = comparisonError(candidate,sourcesFor);
   if (error) errors.push(error);
   const counts = countReadings(summary);
   const opinions = assessments(summary);
