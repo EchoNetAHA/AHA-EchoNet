@@ -38,3 +38,20 @@ test("one model audit uses fixed answer units, no model transcription needed",as
  assert.equal(r.status,"candidate");assert.equal(requests.length,1);assert.equal(requests[0].store,false);
  assert.deepEqual(JSON.parse(requests[0].input[1].content).answer_segments,segmentAnswer(answer));
 });
+
+test("archived P13 dimensional error remains visible in complete coverage",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url),"utf8"));
+ const corpus=await read("./calibration-public.json");
+ const archive=await read("./results/hosted-calibration-remaining-ten.json");
+ const input=corpus.find(c=>c.id==="P13");
+ const answer=archive.rows.find(r=>r.id==="P13").result.baseline;
+ const segments=segmentAnswer(answer);
+ const wrong=segments.find(s=>s.text.includes("mindre enn en direkte 1:1"));
+ assert.ok(wrong,"Original material error must remain in the segmented answer");
+ const mapped=segments.map(s=>({answer_id:s.id,kind:"inference",verdict:s.id===wrong.id?"unsupported":"supported",excerpt_ids:["A2","B1"],reason:"Synthetic regression fixture, not a real semantic verdict."}));
+ const rejected=checkSegmentAudit({input,answer,audit:{...audit,segments:mapped}});
+ assert.equal(rejected.reason,"semantic_segment_rejection");
+ assert.equal(rejected.segments.find(r=>r.answer_id===wrong.id).segment.text,wrong.text);
+ assert.equal(checkSegmentAudit({input,answer,audit:{...audit,segments:mapped.filter(r=>r.answer_id!==wrong.id)}}).reason,"incomplete_segment_coverage");
+});
