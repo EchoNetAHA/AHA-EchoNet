@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V93-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V94-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -108,11 +108,15 @@
         "talemater_1"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering.",
+      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering. V94: NAOBs visselig (litterært) og visseligen (foreldet) dokumenterer betydninger som i sannhet, helt sikkert og i innrømmende sammenheng jo/sannelig. Visseligen har litteraturbelegg fra Kiellands Skipper Worse (1882, s. 48). Svensk tekstuttrekk fra Ale nr. 1/2017, trykt s. 30, inneholder förvisserligen; PDF-sidebildet kunne ikke hentes, så mulig trykk- eller OCR-avvik er ikke avklart. Kungliga bibliotekets søketreff fra Stockholms dagblad 29.11.1896, del 1 s. 3, har samme bokstavfølge i OCR, men sammenhengen er bruddstykker og originalside ikke kontrollert. Ingen av treffene bekrefter den norske notatformen forvisserlig. Kandidat beholdes.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
         "https://slaegtsbibliotek.dk/907626.pdf#page=85",
-        "https://www.ordnet.dk/ods/ordbog/visselig"
+        "https://www.ordnet.dk/ods/ordbog/visselig",
+        "https://naob.no/ordbok/visselig",
+        "https://naob.no/ordbok/visseligen",
+        "https://tidskriftenale.se/wp-content/uploads/2024/02/NR_1_2017.pdf#page=32",
+        "https://tidningar.kb.se/search?from=1896-11-29&q=lagen+i&searchGranularity=part&to=1896-11-29"
       ],
       "decision": "behold_kandidat"
     },

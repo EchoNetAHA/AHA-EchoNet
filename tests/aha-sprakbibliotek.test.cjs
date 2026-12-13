@@ -1723,3 +1723,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  assert.match(row.reason,/ikke et uavhengig litterært belegg/);
  assert.match(row.reason,/sidebildet kunne ikke åpnes/);
 }
+
+// V94 – sikre ordboknærformer og usikre svenske tekstuttrekk
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00266');
+ assert.equal(byWord('forvisserlig').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://naob.no/ordbok/visselig","https://naob.no/ordbok/visseligen","https://tidskriftenale.se/wp-content/uploads/2024/02/NR_1_2017.pdf#page=32","https://tidningar.kb.se/search?from=1896-11-29&q=lagen+i&searchGranularity=part&to=1896-11-29"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/PDF-sidebildet kunne ikke hentes/);
+ assert.match(row.reason,/originalside ikke kontrollert/);
+}
