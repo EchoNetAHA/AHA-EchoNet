@@ -16740,7 +16740,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene.",
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non.",
       "sources": [
         {
           "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
@@ -16755,6 +16755,34 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Ivar Aasen – Ordbog over det norske Folkesprog (1850), halda, transkripsjon",
+          "url": "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Ivar Aasen – Norsk Ordbog (1873), elektronisk utgåve 1997, halda, PDF-s. 398",
+          "url": "https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Tidsskrift for Den norske legeforening – Til hverdag og fest (2015), gjengivelse av 1933-artikkel",
+          "url": "https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Frogn Historielag – Middelaldermenneskets livsvilkår, kapittel 7 (publisert 06.07.2004)",
+          "url": "https://www.frogn-historielag.org/id/1238701790/?visning=utskrift",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -20976,9 +21004,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form"
+        "normalisering_må_kontrolleres"
       ],
-      "meaning": "Muntlig, spøkefullt eller nedsettende personord, brukt om en som virker vimsete eller klossete. Betydningen er en konteksttolkning av daterte norske nettinnlegg fra 2011–2012. NAOB dokumenterer nærformen klodrian om en klossete person; det historiske forholdet mellom formene er ikke fastslått.",
+      "meaning": "Muntlig, spøkefullt eller nedsettende personord, brukt om en som virker vimsete eller klossete. Betydningen er en konteksttolkning av daterte norske nettinnlegg fra 2011–2012. NAOB dokumenterer nærformen klodrian om en klossete person; det historiske forholdet mellom formene er ikke fastslått. Den eksakte formen er dessuten dokumentert i daterte nettinnlegg 22.05.2009 og 27.03.2018; sistnevnte omtaler ordet som en del av skribentens eget ordforråd. Dette styrker formbelegget, ikke en normativ ordbokdefinisjon. Normalisering og historisk forhold til klodrian er fortsatt uavklart.",
       "sources": [
         {
           "title": "Kvinneguiden – Morsomme og gamle banneord, 01.07.2011",
@@ -21007,6 +21035,20 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Hifisentralen – Go'e gamle ord og uttrykk, 22.05.2009",
+          "url": "https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Foreldreforum – Er ordet hvilke(n) på vei ut av språket vårt?, 27.03.2018",
+          "url": "https://forum.klikk.no/foreldre/topic/144344715-er-ordet-%C2%ABhvilken%C2%BB-p%C3%A5-vei-ut-av-spr%C3%A5ket-v%C3%A5rt/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -23530,10 +23572,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form",
         "normalisering_må_kontrolleres"
       ],
-      "meaning": "Bedrag der noen opptrer under falsk identitet, særlig ved å utgi seg for å ha myndighet. Ordbokens oppslagsform er køpenickiade.",
+      "meaning": "Bedrag der noen opptrer under falsk identitet, særlig ved å utgi seg for å ha myndighet. Ordbokens oppslagsform er køpenickiade. Formen køpenickade er direkte belagt i John Giævers tekst Amerika oppdager Andresen, gjengitt i Isflaket nr. 3 (2022), s. 41, om en forveksling av personer og en uriktig militær grad. Sidebildet er kontrollert. Dette dokumenterer en faktisk trykt variant, ikke en normert skrivemåte; originalpubliseringens dato og notatets opphav er ikke fastslått.",
       "sources": [
         {
           "title": "NAOB – Det Norske Akademis ordbok",
@@ -23541,6 +23582,13 @@
           "supports": "meaning, word_class",
           "verification": "verified",
           "checked_on": "2026-12-08"
+        },
+        {
+          "title": "John Giæver – Amerika oppdager Andresen, Isflaket nr. 3 (2022), s. 41, arkivgjengivelse",
+          "url": "https://www.ishavsmuseet.no/wp-content/uploads/2023/02/isflaket-3-2022-.pdf#page=41",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -26458,7 +26506,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått.",
+      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått. Den eksakte skrivemåten Misantropologi er også dokumentert som albumtittel hos det norske bandet Myrlik666, med utgivelsesår 2025 i Apple Music. Dette er et tittelbelegg, ikke sikker attestasjon av et norsk fellesnavn eller en definisjon; ordformflagget beholdes inntil slik bruk er belagt.",
       "sources": [
         {
           "title": "Gary Saul Morson – Introduction, Prosaics and Other Provocations (2013)",
@@ -26477,6 +26525,20 @@
         {
           "title": "Kunsthal NORD – Misanthropologi, Asbjørn Skou (2015), PDF-s. 10, kunstnerens egen forklaring",
           "url": "https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Myrlik666 – egen diskografi på Bandcamp (tittelbelegg, ikke definisjon)",
+          "url": "https://myrlik666.bandcamp.com/music",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Apple Music – Myrlik666, albumet Misantropologi (2025; tittelbelegg, ikke definisjon)",
+          "url": "https://music.apple.com/us/artist/myrlik666/1750760312",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
@@ -34493,9 +34555,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form"
+        "normalisering_må_kontrolleres"
       ],
-      "meaning": "Muntlig adjektivform som i dokumenterte sammenhenger beskriver et tungt eller klossete utseende, eller gammeldags og lite fornyende holdning. En fysisk beskrivelse er belagt 11.08.2001; en overført bruk finnes i en forumgjengivelse av en TV-anmeldelse 15.03.2025. NAOB dokumenterer nærformen sidrumpet med konkret og overført betydning. Forholdet mellom stavemåtene er ikke endelig avklart.",
+      "meaning": "Muntlig adjektivform som i dokumenterte sammenhenger beskriver et tungt eller klossete utseende, eller gammeldags og lite fornyende holdning. En fysisk beskrivelse er belagt 11.08.2001; en overført bruk finnes i en forumgjengivelse av en TV-anmeldelse 15.03.2025. NAOB dokumenterer nærformen sidrumpet med konkret og overført betydning. Forholdet mellom stavemåtene er ikke endelig avklart. Den eksakte formen forekommer også i en norsk ordliste i en forumtråd fra 2007. Brukseksemplet fra 11.08.2001 er kontrollert på nytt og dokumenterer faktisk adjektivisk bruk. Forumlisten tilfører formbelegg, ikke en selvstendig definisjon. Normalisering til sidrumpet og historisk opphav er fortsatt uavklart.",
       "sources": [
         {
           "title": "Flightsim.no – C5 Galaxy eller C17 på Gardermoen, 11.08.2001",
@@ -34517,6 +34579,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Diskusjon.no – Glemte ord og uttrykk, side 11 (2007)",
+          "url": "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -38508,10 +38577,8 @@
         "notat_4"
       ],
       "status": "kildekontrollert",
-      "review_flags": [
-        "uavklart_form"
-      ],
-      "meaning": "Sta eller bevisst avvisning av å erkjenne vedvarende problemer. Uttrykket er dokumentert i en norsk gjengivelse av Barack Obamas pressekonferanse ved G20-møtet i Toronto 27. juni 2010. Den offisielle engelske utskriften bruker willful blindness; den norske oversettelsens opphav er ikke fastslått. Redaksjonell kontekstforklaring, ikke en etablert fagterm.",
+      "review_flags": [],
+      "meaning": "Sta eller bevisst avvisning av å erkjenne vedvarende problemer. Uttrykket er dokumentert i en norsk gjengivelse av Barack Obamas pressekonferanse ved G20-møtet i Toronto 27. juni 2010. Den offisielle engelske utskriften bruker willful blindness; den norske oversettelsens opphav er ikke fastslått. Redaksjonell kontekstforklaring, ikke en etablert fagterm. Den eksakte norske ordrekken er kontrollert på nytt i sitatsamlingen, som også gjengir samme sitat på svensk, dansk og engelsk. Det hvite hus bruker formuleringen willful blindness to consistent problems, i en kommentar til Kinas tilbakeholdenhet overfor Nord-Korea. Sitatnettstedets engelske gjengivelse avviker fra den offisielle utskriften. Formbelegget gjelder derfor den norske nettgjengivelsen, ikke et autorisert norsk sitat eller en fast fagterm. Originalnotatets opphav er ikke avklart.",
       "sources": [
         {
           "title": "Livet.se – norsk sitatgjengivelse under Förändring och utveckling",

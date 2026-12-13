@@ -1491,15 +1491,18 @@ assert.equal(byWord("tanngard av perlemor").status,"kandidat");
 // V70 – direkte bruksbelegg med usikker nærform
 assert.equal(byWord("klondrian").status,"kildekontrollert");
 assert.equal(byWord("klondrian").sources[0].url,"https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/");
-assert.ok(byWord("klondrian").review_flags.includes("uavklart_form"));
+// V103: exact spelling attested; normalisation remains uncertain.
+assert.ok(byWord("klondrian").review_flags.includes("normalisering_må_kontrolleres"));
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
 assert.equal(byWord("sigrumpa").sources[0].url,"https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/");
-assert.ok(byWord("sigrumpa").review_flags.includes("uavklart_form"));
+// V103: exact spelling attested; normalisation remains uncertain.
+assert.ok(byWord("sigrumpa").review_flags.includes("normalisering_må_kontrolleres"));
 
 // V71 – sitatbelegg og grunnord, med tydelige forbehold
 assert.equal(byWord("stivsinnet blindhet").status,"kildekontrollert");
 assert.equal(byWord("stivsinnet blindhet").sources[0].url,"https://livet.se/ord/rubrik/livets_utmaningar/9812_f%C3%B6r%C3%A4ndring_och_utveckling");
-assert.ok(byWord("stivsinnet blindhet").review_flags.includes("uavklart_form"));
+// V104: exact Norwegian translation attested, but its provenance remains uncertain.
+assert.ok(!byWord("stivsinnet blindhet").review_flags.includes("uavklart_form"));
 assert.equal(byWord("din sprett").status,"kildekontrollert");
 assert.equal(byWord("din sprett").sources[0].url,"https://ordbokene.no/bm/56352");
 assert.ok(byWord("din sprett").review_flags.includes("uavklart_form"));
@@ -1791,4 +1794,62 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
 assert.equal(byWord('nitid').status,'kildekontrollert');
 assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
 assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
-assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
+// V99 rejected two OCR hits; V102 subsequently documents a genuine printed variant.
+assert.ok(byWord('køpenickade').review_flags.includes('normalisering_må_kontrolleres'));
+
+// V101 – historisk uttrykksbelegg uten godkjenning av eksakt notatform.
+{
+ const row=byWord('holdt non');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,/ikke en universell definisjon/);
+}
+
+// V102 – actual printed variant, not normative spelling.
+{
+ const row=byWord('køpenickade');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
+ assert.ok(row.sources.some(s=>s.url==='https://www.ishavsmuseet.no/wp-content/uploads/2023/02/isflaket-3-2022-.pdf#page=41'));
+ assert.match(row.meaning,/ikke en normert skrivemåte/);
+}
+
+// V103 – documented informal spellings, not normative or etymological conclusions.
+for(const [word,urls] of [["klondrian",["https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/","https://forum.klikk.no/foreldre/topic/144344715-er-ordet-%C2%ABhvilken%C2%BB-p%C3%A5-vei-ut-av-spr%C3%A5ket-v%C3%A5rt/"]],["sigrumpa",["https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"]]]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,/fortsatt uavklart/);
+}
+
+// V104 – translation provenance and geographically distinct meal contexts.
+{
+ const row=byWord('stivsinnet blindhet');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.match(row.meaning,/ikke et autorisert norsk sitat/);
+ assert.match(row.meaning,/Originalnotatets opphav er ikke avklart/);
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://www.frogn-historielag.org/id/1238701790/?visning=utskrift'));
+ assert.match(non.meaning,/klokken tre i lokal tradisjon/);
+ assert.match(non.meaning,/ikke attestasjon av holdt non/);
+}
+
+// V105 – homonym evidence and title-only attestation must not promote uncertain forms.
+{
+ const row=byWord('misantropologi');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(row.sources.some(s=>s.url==='https://myrlik666.bandcamp.com/music'));
+ assert.ok(row.sources.some(s=>s.url==='https://music.apple.com/us/artist/myrlik666/1750760312'));
+ assert.match(row.meaning,/tittelbelegg, ikke sikker attestasjon/);
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const egge=review.entries.find(e=>e.id==='sp-00169');
+ assert.ok(egge.evidence_urls.includes('https://naob.no/ordbok/egge_1'));
+ assert.equal(egge.decision,'behold_kandidat');
+ assert.equal(byWord('egge seg ut').status,'kandidat');
+}
