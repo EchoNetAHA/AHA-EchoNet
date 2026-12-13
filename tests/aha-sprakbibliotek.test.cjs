@@ -1958,3 +1958,24 @@ for(const [word,urls,limitation] of [
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,limitation);
 }
+
+// V114–V116 – keep contextual evidence separate from approved meanings and exact forms.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [
+ ['sp-00581','linseprins','https://www.diskusjon.no/topic/606420-radioresepsjonen-diskut%C3%A9r-tidenes-lettbeinte-underholdningsprogram-her/?comment=24609011&do=findComment'],
+ ['sp-01084','være flaskefôr','https://databaser.tidvis.no/customs/GoodDescriptions.jsp'],
+ ['sp-00472','kaldvølne','https://no.wikisource.org/wiki/Side:Nansen,Fridtjof-Friluftsliv-1940.djvu/68']
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://www.visarkiv.no/wp-content/uploads/2022/10/dovre-gunnar-rudi.pdf#page=4'));
+ assert.match(non.meaning,/sidebildet var utilgjengelig/);
+ assert.match(non.meaning,/ikke direkte attestasjon av holdt non/);
+}
