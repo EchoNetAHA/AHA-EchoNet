@@ -1604,3 +1604,35 @@ assert.equal(byWord("prenosjonelle").status,"kildekontrollert");
 assert.ok(byWord("prenosjonelle").review_flags.includes("uavklart_form"));
 assert.match(byWord("prenosjonelle").meaning,/ikke er direkte belagt/);
 assert.equal(byWord("kaldvølne").status,"kandidat");
+
+// V83 – dokumentert dialektal nærform uten automatisk godkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const k=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(byWord('kaldvølne').status,'kandidat');
+ assert.equal(k.decision,'behold_kandidat');
+ assert.ok(k.evidence_urls.includes('https://nesbyen.info/haraldsetn'));
+ assert.match(k.reason,/ikke eksakt notatform/);
+}
+
+// V84 – nye formbelegg gir ikke automatisk godkjent betydning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [word,url] of [['forvisserlig','https://slaegtsbibliotek.dk/907626.pdf#page=85'],['misantropologi','https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55']]){
+  assert.equal(byWord(word).status,'kandidat');
+  const row=review.entries.find(e=>e.headword===word);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+ }
+}
+
+// V85 – kontekst- og leddbelegg gir ikke automatisk godkjent helfrase
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [["sp-00372","hedensk lykke","https://pederanker.com/wp-content/uploads/2012/03/anker-arne-nc3a6ss-sett-utenfra-2002.pdf#page=78"],["sp-01084","være flaskefôr","https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+ }
+}
