@@ -1031,3 +1031,81 @@ test("keep a reported exception distinct from an attributed exception",async()=>
     assert.deepEqual(result.evidence_sources,[["note","article"]]);
   }
 });
+
+const resourcePairs = [
+  ["Alle arbeidstimene var satt av til veiledning","Noen av arbeidstimene ble brukt til arkivering","fordelingen"],
+  ["Alle møterommene var opptatt hele måneden","En gruppe trengte et ledig møterom","ledig"],
+  ["Planen prioriterte veiledning foran arkivering","I praksis ble arkivering prioritert foran veiledning","rekkefølgen"],
+  ["Styret mener at forsinkelsen skyldes lav bemanning","Ledelsen mener at forsinkelsen ikke skyldes lav bemanning","uenige"],
+  ["Styret mener at forsinkelsen utelukkende skyldes lav bemanning","Ledelsen mener at forsinkelsen utelukkende skyldes tekniske feil","uenige"]
+];
+
+function scopedResource(text,scope="Dal kontor i april") {
+  return "Ved "+scope+": "+text+".";
+}
+
+test("resource conflicts retain scope, source roles and limits",async()=>{
+  for (const [a,b,word] of resourcePairs) for (const scope of ["Dal kontor i april","Nord filial i juni 2025"]) {
+    for (const pair of [[a,b],[b,a]].map(row=>row.map(t=>scopedResource(t,scope)))) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.equal(c.type,"tension");
+      assert.equal(c.causal_status,"not_causal");
+      assert.ok(c.insight.toLowerCase().includes(word) && c.insight.includes(scope),c.insight);
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+      if (word==="uenige") {
+        assert.match(c.insight,/Styret/u);
+        assert.match(c.insight,/Ledelsen/u);
+        assert.match(c.uncertainty,/ikke avgjøre/u);
+      }
+    }
+  }
+});
+
+test("abstain on mismatched scope, revisions, compatible causes and unrelated priorities",async()=>{
+  const cases = [];
+  for (const [a,b] of resourcePairs) {
+    const first = scopedResource(a), second = scopedResource(b);
+    for (const other of [second.replace("Dal","Vest"),second.replace("april","mai"),
+      second.replace("april","april 2025"),second+" Rettelse: Opplysningen er trukket tilbake.",
+      second.replace(": ",": Trolig "),first+" "+second]) cases.push([first,other]);
+  }
+  const [[hours,used],[rooms,need],[plan,actual],[cause,denial],[only,alternative]] = resourcePairs;
+  for (const [a,b] of [
+    [hours,used.replace("arkivering","veiledning")],[hours.replace("Alle","Flere"),used],
+    [rooms.replace("hele måneden","på mandag"),need],[rooms.replace("Alle","Noen"),need],
+    [plan,actual.replace("arkivering","opplæring")],[plan,actual.replace("veiledning","vedlikehold")],
+    [plan,"I praksis ble veiledning prioritert foran arkivering"],
+    [cause,denial.replace("lav bemanning","tekniske feil")],
+    [cause,denial.replace("ikke skyldes lav bemanning","skyldes tekniske feil")],
+    [cause,denial.replace("Ledelsen","Styret")],[cause,denial.replace("forsinkelsen","avlysningen")],
+    [cause,denial.replace("ikke ","kanskje ")],[only,alternative.replace("tekniske feil","lav bemanning")],
+    [only,alternative.replace("tekniske feil","sykefravær")],
+    [only.replace("lav bemanning","strømbrudd"),alternative],
+    [cause,denial.replace("mener","antar")],[cause,denial.replace("ikke skyldes","ikke bare skyldes")]
+  ]) cases.push([scopedResource(a),scopedResource(b)]);
+  for (const [a,b] of cases) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+test("an explicit denial is scoped to the same event and cause regardless of source order",async()=>{
+  for (const event of ["forsinkelsen","avlysningen"]) for (const cause of ["lav bemanning","tekniske feil","strømbrudd","sykefravær"]) {
+    const a = scopedResource("Faggruppen mener at "+event+" skyldes "+cause);
+    const b = scopedResource("Revisoren mener at "+event+" ikke skyldes "+cause);
+    let previous;
+    for (const pair of [[a,b],[b,a]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0);
+      const [c] = result.synthesis.candidates;
+      assert.ok(c.insight.includes("ikke skyldes "+cause));
+      assert.ok(c.insight.includes("uenige om årsaken til "+event));
+      if (previous) assert.equal(c.insight,previous);
+      previous = c.insight;
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
