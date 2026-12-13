@@ -1,0 +1,96 @@
+// Compare what each document states, without treating its name as proof
+// of accuracy or independence. Parse complete sources to preserve caveats.
+const site = String.raw`(?<site>\p{Lu}[\p{L}-]{1,35}(?: \p{Lu}[\p{L}-]{1,35})? (?:museum|bibliotek|kontor|skole|filial|verksted))`;
+const period = "(?<period>(?:(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember) )?20[0-9]{2})";
+const scope = " ved "+site+" i "+period+"\\.?$";
+const numerical = new RegExp("^(?<source>Årsrapporten|Protokollen|Registeret|Notatet|Månedsrapporten) oppgir "+
+  "(?:(?<qualifier>minst|høyst|omtrent|cirka|rundt|anslagsvis) )?(?<count>0|[1-9][0-9]{0,8}) "+
+  "(?<metric>besøk|unike besøkende|passeringer|utlån|søknader|henvendelser|reparasjoner)"+scope,"u");
+const viewpoint = new RegExp("^(?<source>Elevene|Lærerne|De ansatte|Brukerne|Foreldrene) vurderte "+
+  "(?<subject>tilgjengeligheten|informasjonen|oppfølgingen|bemanningen) som "+
+  "(?<judgment>tilstrekkelig|utilstrekkelig|ikke tilstrekkelig)"+scope,"u");
+
+function interval({qualifier,count}) {
+  const value = Number(count);
+  if (!qualifier) return [value,value];
+  if (qualifier==="minst") return [value,Infinity];
+  if (qualifier==="høyst") return [0,value];
+  return null;
+}
+
+function readDocument(pattern,quote) {
+  if (pattern!==numerical) return pattern.exec(quote)?.groups;
+  const [statement,basis,...extra] = quote.split(/\.\s+/u);
+  const record = numerical.exec(statement)?.groups;
+  if (!record || extra.length) return null;
+  if (!basis) return record;
+  if (basis==="Tallet bygger på en fullstendig opptelling." && !record.qualifier) record.basis="count";
+  else if (basis==="Anslaget bygger på et utvalg." && !interval(record)) record.basis="sample";
+  else return null;
+  return record;
+}
+
+function compareNumbers(a,b) {
+  if (a.basis || b.basis) {
+    if (!a.basis || !b.basis || a.basis===b.basis || a.metric!==b.metric) return null;
+    const [count,sample] = a.basis==="count" ? [a,b] : [b,a];
+    return ["pattern",count.source+" beskriver en opptelling av hele gruppen. "+sample.source+" oppgir et utvalgsanslag.",
+      "Opptellingen dekker ifølge kilden hele gruppen. Anslaget avhenger av hvordan utvalget representerer gruppen.",
+      "Kontroller hvem som ble telt, hvordan utvalget ble trukket og hvor stor feilmarginen er.",
+      "Utdragene dokumenterer verken at opptellingen er feilfri eller hvor presist anslaget er."];
+  }
+  const x = interval(a), y = interval(b);
+  if (a.metric!==b.metric) {
+    const units = ["unike besøkende","passeringer"];
+    if (![a,b].every(r=>units.includes(r.metric))) return null;
+    return ["pattern","Tallene gjelder ulike telleenheter.",
+      "Én person kan stå for flere passeringer.",
+      "Be om samme telleenhet fra begge kilder.",
+      "Forskjellen alene viser ingen uenighet om antall personer."];
+  }
+  if (!x || !y) {
+    if (!x && !y && a.count===b.count) return null;
+    return ["pattern",!x && !y ? "Begge tallene er anslag." : "Ett av tallene er et anslag.",
+      "Et anslag uten oppgitt feilmargin har ingen kjent nedre eller øvre grense.",
+      "Undersøk beregningsgrunnlaget og hvor usikkert anslaget er.",
+      "Ordlyden alene avgjør ikke om tallene er i konflikt."];
+  }
+  if (x[0]===y[0] && x[1]===y[1]) return null;
+  const low = Math.max(x[0],y[0]), high = Math.min(x[1],y[1]);
+  if (low>high) return ["tension","Tallene er uforenlige dersom kildene teller det samme.",
+    "Det finnes ingen verdi som oppfyller begge opplysningene.",
+    "Kontroller definisjon, utvalg og eventuelle rettelser i originalmaterialet.",
+    "Utdragene avgjør ikke hvilket tall som er riktig eller om tellemetodene er like."];
+  const common = low===high ? "Felles verdi er "+low+"." :
+    high===Infinity ? "Begge opplysninger tillater minst "+low+"." : "Felles intervall er "+low+"–"+high+".";
+  return ["pattern","Opplysningene er forenlige. "+common,
+    "En tallgrense kan være riktig sammen med et mer presist tall.",
+    "Skill mellom en oppgitt grense og en nøyaktig opptelling.",
+    "Det er uavklart om kildene bruker samme definisjon."];
+}
+
+function compareViews(a,b) {
+  if (a.subject!==b.subject || (a.judgment==="tilstrekkelig")===(b.judgment==="tilstrekkelig")) return null;
+  return ["tension","Gruppene vurderer "+a.subject+" ulikt.",
+    "To grupper kan ha ulike behov og erfaringer med samme tilbud.",
+    "Undersøk hvilke krav hver gruppe la til grunn.",
+    "Utdragene avgjør ikke om gruppene brukte samme målestokk."];
+}
+
+export function pairedSourceConflict(pair) {
+  const quotes = [pair.note.trim(),pair.article.trim()];
+  if (quotes.some(q=>q.length>420)) return null;
+  for (const [pattern,compare] of [[numerical,compareNumbers],[viewpoint,compareViews]]) {
+    const records = quotes.map(q=>readDocument(pattern,q));
+    if (records.some(r=>!r)) continue;
+    const [a,b] = records;
+    if (a.site!==b.site || a.period!==b.period || a.source===b.source) return null;
+    const result = compare(a,b);
+    if (!result) return null;
+    const [type,conclusion,abstraction,why_it_matters,uncertainty] = result;
+    const statements = [...quotes].sort().map(q=>q.replace(/\.$/u,"")+".");
+    return {type,abstraction,why_it_matters,uncertainty,confidence:"medium",causal_status:"not_causal",
+      insight:[...statements,conclusion].join(" "),evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  }
+  return null;
+}

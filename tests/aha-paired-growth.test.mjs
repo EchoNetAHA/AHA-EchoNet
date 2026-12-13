@@ -1800,3 +1800,88 @@ test("a later dated change leaves earlier records intact and breaks comparisons 
     }
   }
 });
+
+function report(source,amount,metric="besøk",period="2025",site="Dal museum") {
+  return source+" oppgir "+amount+" "+metric+" ved "+site+" i "+period+".";
+}
+async function compareDocuments(a,b,kind,phrase) {
+  let prior;
+  for (const pair of [[a,b],[b,a]]) {
+    const r = await evaluate(...pair);
+    assert.equal(r.cost_control.model_call_count,kind ? 0 : 1,JSON.stringify(pair));
+    if (!kind) { assert.deepEqual(r.synthesis.candidates,[]); continue; }
+    const [c] = r.synthesis.candidates;
+    assert.equal(c.type,kind);
+    assert.equal(c.causal_status,"not_causal");
+    assert.ok(c.insight.includes(phrase),c.insight);
+    assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    if (prior) assert.equal(c.insight,prior);
+    prior=c.insight;
+  }
+}
+
+test("source conflicts require disjoint bounds for a common quantity",async()=>{
+  for (const [metric,site] of [["besøk","Dal museum"],["utlån","Vest bibliotek"],["søknader","Nord kontor"]]) {
+    for (const [x,y,kind,phrase] of [
+      ["120","150","tension","uforenlige"],["minst 121","høyst 120","tension","uforenlige"],
+      ["120","minst 121","tension","uforenlige"],["høyst 119","120","tension","uforenlige"],
+      ["minst 120","høyst 120","pattern","120"],["minst 110","høyst 150","pattern","110–150"],
+      ["120","minst 100","pattern","forenlige"],["høyst 150","120","pattern","forenlige"],
+      ["omtrent 120","150","pattern","anslag"],["cirka 120","rundt 150","pattern","anslag"],
+      ["120","120",null],["minst 120","minst 120",null]
+    ]) await compareDocuments(report("Årsrapporten",x,metric,"2025",site),report("Protokollen",y,metric,"2025",site),kind,phrase);
+  }
+});
+
+test("scope, unit, attribution and later corrections take precedence over apparent disagreement",async()=>{
+  const a = report("Årsrapporten","120"), b = report("Protokollen","150");
+  for (const other of [b.replace("Dal","Vest"),b.replace("2025","2024"),b.replace("2025","mars 2025"),
+    b.replace("besøk","utlån"),b.replace("oppgir","oppgir ikke"),b.replace("oppgir","kan ha registrert"),
+    b.replace("Protokollen","Årsrapporten"),b+" Rettelse: Det riktige tallet var 120.",
+    b+" Tallene gjelder bare skoleklasser.",b+" Tellemetoden ble endret.",
+    b.replace("150","mellom 120 og 150"),b.replace("150","-150")]) await compareDocuments(a,other,null);
+  for (const period of ["2025","mai 2025"]) for (const value of ["90","120","150"]) {
+    const people=report("Registeret","120","unike besøkende",period);
+    await compareDocuments(people,report("Notatet",value,"passeringer",period),"pattern","ulike telleenheter");
+  }
+});
+
+test("opposing evaluations retain their perspectives and cannot establish objective failure",async()=>{
+  for (const subject of ["informasjonen","tilgjengeligheten","oppfølgingen","bemanningen"]) {
+    const a="Elevene vurderte "+subject+" som tilstrekkelig ved Dal skole i mai 2025.";
+    const b=a.replace("Elevene","Lærerne").replace("som tilstrekkelig","som utilstrekkelig");
+    for (const other of [b,b.replace("utilstrekkelig","ikke tilstrekkelig")]) {
+      await compareDocuments(a,other,"tension","Gruppene vurderer "+subject+" ulikt.");
+    }
+    for (const other of [b.replace("mai","juni"),b.replace("Dal","Vest"),b.replace("Lærerne","Elevene"),
+      b.replace("utilstrekkelig","tilstrekkelig"),b.replace("utilstrekkelig","trolig utilstrekkelig"),
+      b.replace(subject,"ventetiden"),b+" Rettelse: Utsagnet ble trukket tilbake."]) await compareDocuments(a,other,null);
+  }
+});
+
+test("report the evidence basis without ranking the publisher",async()=>{
+  for (const source of ["Notatet","Registeret","Årsrapporten"]) for (const amount of ["100","120","150"]) {
+    const count=report(source,"120")+" Tallet bygger på en fullstendig opptelling.";
+    const estimate=report("Protokollen","omtrent "+amount)+" Anslaget bygger på et utvalg.";
+    await compareDocuments(count,estimate,"pattern","utvalgsanslag");
+    await compareDocuments(count,estimate.replace("omtrent ",""),null);
+    await compareDocuments(count,estimate+" Utvalget var skjevt.",null);
+  }
+});
+
+import {pairedSourceConflict} from "../server/ahaPairedSourceConflict.js";
+
+test("check all exact and bounded combinations against enumerated possible counts",()=>{
+  const values=Array.from({length:22},(_,i)=>i);
+  const claims=values.slice(0,-1).flatMap(n=>[
+    [String(n),[n]],["minst "+n,values.filter(i=>i>=n)],["høyst "+n,values.filter(i=>i<=n)]
+  ]);
+  for (const [x,left] of claims) for (const [y,right] of claims) {
+    const note=report("Registeret",x), article=report("Protokollen",y);
+    const c=pairedSourceConflict({note,article});
+    const common=left.filter(i=>right.includes(i));
+    const identical=left.length===right.length && common.length===left.length;
+    assert.equal(c?.type,identical ? undefined : common.length ? "pattern" : "tension",x+" vs "+y);
+    assert.equal(c?.insight,pairedSourceConflict({note:article,article:note})?.insight);
+  }
+});
