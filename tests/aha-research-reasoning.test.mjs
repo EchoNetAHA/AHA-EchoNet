@@ -7,3 +7,4 @@ import "../experiments/insight-reasoning/archive-review.test.mjs";
 import "../experiments/insight-reasoning/answer-audit.test.mjs";
 import "../experiments/insight-reasoning/hosted-answer-audit.test.mjs";
 import "../experiments/insight-reasoning/segment-audit.test.mjs";
+import "../experiments/insight-reasoning/audit-diagnostics.test.mjs";
