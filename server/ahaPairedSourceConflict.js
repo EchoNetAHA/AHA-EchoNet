@@ -1,3 +1,4 @@
+import {scopedPremiseCandidate} from "./ahaScopedPremises.js";
 import {combineConditions,reasonFromPremises} from "./ahaReasoningCore.js";
 // Compare what each document states, without treating its name as proof
 // of accuracy or independence. Parse complete sources to preserve caveats.
@@ -531,6 +532,8 @@ function networkCandidate(quotes) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const scoped = scopedPremiseCandidate(pair);
+  if (scoped) return scoped;
   const network = networkCandidate(quotes);
   if (network) return network;
   const chain = dependencyChainCandidate(quotes);
