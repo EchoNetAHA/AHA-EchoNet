@@ -1,0 +1,90 @@
+name: AHA live reasoning research smoke (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  live-research-smoke:
+    if: >-
+      github.event.label.name == 'aha-live-research-opt-in' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: aha-live-research-smoke-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check explicit research configuration
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AHA_RESEARCH_MODEL: ${{ vars.AHA_RESEARCH_MODEL || 'gpt-4.1-mini' }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY is not configured for GitHub Actions."
+            exit 1
+          fi
+      - name: Prepare isolated checkouts and run offline tests
+        env:
+          V2_PATH: ${{ runner.temp }}/aha-v2
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test experiments/insight-reasoning/*.test.mjs
+          git fetch --no-tags origin a2c7fd5f325d06b07d08d054c852b5a65191da9b
+          git worktree add --detach "$V2_PATH" a2c7fd5f325d06b07d08d054c852b5a65191da9b
+          npm --prefix "$V2_PATH" ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare two public cases only
+        run: |
+          mkdir -p "$RUNNER_TEMP/aha-research"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const cases=JSON.parse(fs.readFileSync("experiments/insight-reasoning/calibration-public.json","utf8")).filter(c=>["P01","P05"].includes(c.id));
+            if(cases.length!==2 || new Set(cases.map(c=>c.id)).size!==2 || !cases.every(c=>c.public_sources===true)) process.exit(1);
+            fs.writeFileSync(process.env.RUNNER_TEMP+"/aha-research/corpus.json",JSON.stringify(cases));
+          '
+      - name: Run bounded live comparison
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AHA_RESEARCH_MODEL: ${{ vars.AHA_RESEARCH_MODEL || 'gpt-4.1-mini' }}
+          AHA_PUBLIC_RESEARCH_OPT_IN: 'yes'
+          AHA_V2_WORKTREE: ${{ runner.temp }}/aha-v2
+        run: |
+          node experiments/insight-reasoning/run.mjs "$RUNNER_TEMP/aha-research/corpus.json" > "$RUNNER_TEMP/aha-research/results.jsonl"
+      - name: Package blinded outputs even if provider fails
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/aha-research"
+          if [ ! -s "$dir/results.jsonl" ]; then
+            echo "No results recorded."
+            exit 0
+          fi
+          node experiments/insight-reasoning/review.mjs pack-four "$dir/results.jsonl" "$dir/corpus.json" "$dir/reviewer.json" "$dir/arm-key.json"
+      - name: Upload reviewer material (public-source experiment only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aha-research-reviewer
+          path: |
+            ${{ runner.temp }}/aha-research/reviewer.json
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Upload coordinator material separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aha-research-coordinator
+          path: |
+            ${{ runner.temp }}/aha-research/arm-key.json
+            ${{ runner.temp }}/aha-research/results.jsonl
+          if-no-files-found: ignore
+          retention-days: 3
