@@ -1,0 +1,428 @@
+{
+  "schema": "aha_atlas_claim_review_v1",
+  "phase": "126C-2",
+  "baseline_commit": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+  "baseline_atlas_blob": "0f4db9c9d8f8537fc48b9eef5d0a19c3e6ec42e0",
+  "previous_claim_review_blob": "6ca60f9218e038df24089083335fd350c6fdc8c4",
+  "status": "review_proposals_not_activated",
+  "counts": {
+    "candidate_matches": 25,
+    "passage_reviewed_this_phase": 15,
+    "passage_reviewed_total": 25,
+    "pending": 0,
+    "fulltext_approved": 0,
+    "activated": 0,
+    "pole_change_proposals": 3
+  },
+  "articles": [
+    {
+      "article_id": "general:konsensus_kontrovers",
+      "original": {
+        "poles": [
+          "Konsensus",
+          "Kontrovers"
+        ],
+        "meaning": "Konsensus er bred faglig tilslutning; kontrovers er vedvarende faglig uenighet.",
+        "nuance": "Konsensus kan være avgrenset og reviderbar; uenighet betyr ikke like sterk evidens på begge sider.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK621586/?report=printable",
+        "locator": "Achieving Scientific Consensus",
+        "support": "Bred faglig aksept er en indikator på pålitelighet; det finnes ikke en entydig metode for å fastslå når konsensus er nådd.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Faglig konsensus betegner bred tilslutning til et kunnskapskrav i et fagmiljø. En vitenskapelig kontrovers innebærer faglig uenighet om eksempelvis evidens eller forklaringer.",
+        "nuance": "Tilslutning er ikke bevis for ufeilbarlighet. Skill omstridte spørsmål fra godt dokumenterte resultater.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:ekspertmakt_offentlighet",
+      "original": {
+        "poles": [
+          "Ekspertmakt",
+          "Offentlighet"
+        ],
+        "meaning": "Ekspertmakt bygger på spesialisert kunnskap og institusjonell innflytelse; offentligheten er arenaen for samfunnsmessig meningsutveksling.",
+        "nuance": "Faglig kompetanse og demokratisk deltakelse har ulike, forenlige funksjoner.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://academic.oup.com/mit-press-scholarship-online/book/23465",
+        "locator": "Book abstract; DOI 10.7551/mitpress/9780262013246.001.0001",
+        "support": "Brown analyserer vitenskapelig ekspertise i forhold til demokratisk representasjon.",
+        "evidence": "abstract",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Ekspertmakt betegner innflytelse som kan følge av spesialisert kompetanse og institusjonelle roller. Offentligheten omfatter arenaer for samfunnsmessig meningsutveksling.",
+        "nuance": "Browns bok gir et demokratiteoretisk rammeverk, ikke en ordrett definisjon av offentlighet; de to dimensjonene kan være forenlige.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "original": {
+        "poles": [
+          "Teknologi som frigjøring",
+          "teknologi som kontroll"
+        ],
+        "meaning": "Teknologi kan utvide handlingsmuligheter eller brukes til å styre og overvåke handlinger.",
+        "nuance": "Virkninger avhenger av design, eierskap og styring.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.amacad.org/publication/daedalus/artifacts-politics",
+        "locator": "Opening and editorial introduction",
+        "support": "Winner undersøker hvordan teknologiske systemer gjennom utforming eller bruk kan legemliggjøre maktforhold.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Teknologi kan utvide handlingsmuligheter og samtidig strukturere, begrense eller kontrollere handlinger.",
+        "nuance": "Undersøk utforming, anvendelse og institusjonelle maktforhold. Ikke en nødvendig todeling.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:tapere_vinnere",
+      "original": {
+        "poles": [
+          "Tapere",
+          "vinnere"
+        ],
+        "meaning": "Begrepene betegner relative ulemper og fordeler innenfor en bestemt endring eller konkurranse.",
+        "nuance": "Fordeler og ulemper kan fordeles ulikt og endres over tid.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+        "locator": "The uneven distribution of transitionary costs and benefits",
+        "support": "Kostnader og fordeler ved klimaomstilling fordeles ulikt mellom grupper og land.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Vinnere og tapere betegner aktører som får relative fordeler eller ulemper ved en bestemt endring, vurdert mot et angitt utgangspunkt.",
+        "nuance": "Angi mål, gruppe og tidshorisont. Klimaomstilling illustrerer mekanismen, ikke alle konkurranseforhold.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:fremskritt_kostnader",
+      "original": {
+        "poles": [
+          "Fremskritt",
+          "kostnader"
+        ],
+        "meaning": "Fremskritt betegner forbedring etter bestemte kriterier; kostnader er ressursbruk og ulemper knyttet til endringen.",
+        "nuance": "Fremskritt kan være reelt selv om det har kostnader, og kriteriene kan være omstridte.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+        "locator": "The uneven distribution of transitionary costs and benefits",
+        "support": "Omstilling kan gi gevinster samtidig som kostnader rammer ulike grupper.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Fremskritt er forbedring etter angitte kriterier. Kostnader omfatter ressursbruk og andre ulemper knyttet til endring.",
+        "nuance": "Definisjonene er redaksjonelle. Vurder gevinster og kostnader fordelt på grupper og over tid.",
+        "relation_type": "avveining"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "original": {
+        "poles": [
+          "Digital infrastruktur",
+          "fysisk infrastruktur"
+        ],
+        "meaning": "Digital infrastruktur omfatter systemer for databehandling og kommunikasjon; fysisk infrastruktur omfatter materielle anlegg.",
+        "nuance": "Digitale tjenester er avhengige av materielle ressurser.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+        "locator": "Executive summary; data centre electricity demand",
+        "support": "Datasentre er avhengige av strøm og energiinfrastruktur.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Digital infrastruktur muliggjør databehandling og kommunikasjon; den omfatter både programvare og fysiske komponenter. Materiell infrastruktur omfatter blant annet bygninger, strømnett og kabler.",
+        "nuance": "Digitale og fysiske infrastrukturer overlapper. Skillet beskriver funksjon og materiell forankring, ikke to atskilte mengder.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:globale_effekter_lokale_konsekvenser",
+      "original": {
+        "poles": [
+          "Globale effekter",
+          "lokale konsekvenser"
+        ],
+        "meaning": "Globale effekter angår omfattende sammenhenger; lokale konsekvenser er virkninger på bestemte steder.",
+        "nuance": "Samme tiltak kan ha ulike virkninger på ulike skalaer.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers/",
+        "locator": "B.2",
+        "support": "Klimasårbarhet varierer betydelig mellom og innad i regioner.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Globale effekter beskriver virkninger på tvers av store geografiske sammenhenger. Lokale konsekvenser beskriver hvordan virkninger kommer til uttrykk på bestemte steder.",
+        "nuance": "Skalaene henger sammen. IPCC dokumenterer et klimaeksempel, ikke en universell lov om alle tiltak.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "original": {
+        "poles": [
+          "Kunnskapsdrevet byutvikling",
+          "markedstyrt gentrifisering"
+        ],
+        "meaning": "Kunnskapsdrevet byutvikling vektlegger forskning og kompetanse; markedstyrt gentrifisering viser til endringer der investeringer og prispress kan fortrenge tidligere beboere.",
+        "nuance": "Kunnskapsinvesteringer kan bidra til prispress, men fortrengning må undersøkes konkret.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/02723638.2022.2073150",
+        "locator": "Abstract; campus-led neighborhood change",
+        "support": "Studien undersøker sammenhenger mellom campusutvikling, studentifisering, gentrifisering og fortrengning i Parc-Extension.",
+        "evidence": "abstract",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Kunnskapsdrevet byutvikling tar utgangspunkt i forskning, kompetansemiljøer og innovasjon. Gentrifisering betegner sosioøkonomisk omforming av et område gjennom investeringer og endret beboer- eller brukerprofil, med mulig fortrengning.",
+        "nuance": "Prosessene kan overlappe. En lokal casestudie kan ikke etablere at all universitetsutvikling forårsaker fortrengning.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "original": {
+        "poles": [
+          "Gamle kunnskapsakser",
+          "nye innovasjonskorridorer"
+        ],
+        "meaning": "Gamle kunnskapsakser beskriver historiske forbindelser mellom fagmiljøer; nye innovasjonskorridorer er nyere konsentrasjoner og forbindelser for utvikling.",
+        "nuance": "Nye nettverk kan bygge på eldre institusjoner fremfor å erstatte dem.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+        "locator": "Introduction; Where They Are, anchor plus model",
+        "support": "Rapporten beskriver innovasjonsdistrikter rundt etablerte universiteter og forskningsinstitusjoner og omforming av tidligere industriområder.",
+        "evidence": "passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Eldre kunnskapsakser betegner etablerte romlige forbindelser mellom fagmiljøer. Nye innovasjonskorridorer betegner nyere forbindelser og konsentrasjoner av innovasjonsaktivitet.",
+        "nuance": "Redaksjonelle begreper, ikke en standardisert dikotomi fra Katz og Wagner. Lokale historiske påstander krever egne kilder.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:distribuert_robusthet_sentralisert",
+      "original": {
+        "poles": [
+          "Distribuert robusthet",
+          "sentralisert"
+        ],
+        "meaning": "Distribuert robusthet betegner motstandskraft gjennom flere delsystemer eller alternative forbindelser; sentralisering samler funksjoner eller styring i et felles knutepunkt.",
+        "nuance": "Sentraliserte systemer kan også være robuste, og distribusjon alene garanterer ikke robusthet.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://iopscience.iop.org/article/10.1088/2634-4505/ac0a4f",
+        "locator": "Abstract and network-governance framing",
+        "support": "Sentraliserte, desentraliserte og distribuerte konfigurasjoner kan alle støtte resiliens avhengig av kontekst.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "poles": [
+          "Distribuert organisering",
+          "Sentralisert organisering"
+        ],
+        "meaning": "Sentralisert organisering samler funksjoner eller beslutningsmyndighet, mens distribuert organisering fordeler dem mellom flere enheter. Robusthet er en egen vurderingsdimensjon.",
+        "nuance": "Resiliens er bredere enn robusthet. Verken distribusjon eller sentralisering garanterer robusthet.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:overvaking_tillit",
+      "original": {
+        "poles": [
+          "Overvåking",
+          "tillit"
+        ],
+        "meaning": "Overvåking innebærer systematisk observasjon eller registrering; tillit innebærer forventning om pålitelig og forsvarlig handling fra andre.",
+        "nuance": "Overvåking kan både påvirke og begrunnes med tillit; virkningene må undersøkes og personvern ivaretas.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/1748-8583.12462",
+        "locator": "Abstract; trust mechanism",
+        "support": "Studien undersøker hvordan elektronisk overvåking kan forstyrre tillitsmekanismer knyttet til etisk ledelse.",
+        "evidence": "abstract",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Overvåking innebærer systematisk observasjon eller registrering. Tillit betegner en forventning om andres pålitelighet i situasjoner der man er avhengig av dem.",
+        "nuance": "Overvåking og tillit kan eksistere samtidig. Effekter avhenger av kontekst og tillitsmål; annen sektorstudie ble bare kontrollert gjennom utdrag og kan ikke brukes til entydig kausal konklusjon.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:kunstig_lys_naturlig",
+      "original": {
+        "poles": [
+          "Kunstig lys",
+          "naturlig"
+        ],
+        "meaning": "Kunstig lys kommer fra menneskeskapte lyskilder; naturlig lys kommer her fra dagslys og andre naturlige lyskilder.",
+        "nuance": "Lyskildene kan kombineres; kvalitet avhenger blant annet av lysfordeling, blending og tidspunkt.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.cie.co.at/publications/cie-position-statement-integrative-lighting-recommending-proper-light-proper-time-3rd",
+        "locator": "Position statement recommendations",
+        "support": "Lyskvalitet krever blant annet vurdering av blending, energibruk og tidspunkt.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "poles": [
+          "Kunstig lys",
+          "Naturlig lys"
+        ],
+        "meaning": "Kunstig lys kommer fra menneskeskapte lyskilder. Naturlig lys kommer fra naturlige kilder, i bygninger særlig dagslys.",
+        "nuance": "Lyskildene kan kombineres. Integrativ lysdesign må ta hensyn til lysnivå, tidspunkt og blending.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:offentlig_ansvar_privat_leveranse",
+      "original": {
+        "poles": [
+          "Offentlig ansvar",
+          "privat leveranse"
+        ],
+        "meaning": "Offentlig ansvar gjelder myndigheters forpliktelser; privat leveranse betyr at en privat aktør utfører en tjeneste eller oppgave.",
+        "nuance": "Leveranseform og ansvar er ulike dimensjoner; privat utførelse fjerner ikke automatisk offentlig ansvar.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.oecd.org/en/publications/restoring-public-finances_fbcf9161-en/full-report/government-operations_cfe3f4de.html",
+        "locator": "Outsourcing discussion",
+        "support": "Utkontraktering innebærer at eksterne leverandører utfører oppgaver mens myndighetene beholder overordnet styring og finansieringsansvar i den beskrevne modellen.",
+        "evidence": "excerpt",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Offentlig ansvar gjelder myndigheters forpliktelser. Privat leveranse gjelder hvem som utfører tjenesten.",
+        "nuance": "Ansvar og leveranseform er forskjellige dimensjoner. Kilden gir en forvaltningsmodell, ikke en rettslig vurdering av enkeltsektorer.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:beredskapsmargin_effektivisering",
+      "original": {
+        "poles": [
+          "Beredskapsmargin",
+          "effektivisering"
+        ],
+        "meaning": "Beredskapsmargin er kapasitet eller ressurser som kan tas i bruk ved avvik; effektivisering søker bedre resultater per ressursenhet.",
+        "nuance": "Reservekapasitet kan redusere sårbarhet og dermed også gi bedre langsiktig ressursutnyttelse.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+        "locator": "Governance challenges for critical infrastructure resilience; redundancy",
+        "support": "Kapitlet behandler redundans og resiliens som styringsutfordringer med kostnader og avveininger.",
+        "evidence": "passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Beredskapsmargin er tilgjengelig reservekapasitet for å håndtere avvik. Effektivisering søker bedre forhold mellom resultater og ressursinnsats.",
+        "nuance": "Reservekapasitet kan ha både kostnader og risikoreduserende verdi. Langsiktig nettogevinst må undersøkes konkret.",
+        "relation_type": "avveining"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    },
+    {
+      "article_id": "general:lov_sosial_toleranse",
+      "original": {
+        "poles": [
+          "Lov",
+          "sosial toleranse"
+        ],
+        "meaning": "Lov er formelt vedtatte rettsregler; sosial toleranse gjelder hva mennesker i et miljø aksepterer av ulike handlinger og livsformer.",
+        "nuance": "Lovlighet og sosial aksept er ikke identiske; sosial toleranse kan heller ikke i seg selv oppheve lovkrav.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/social-norms/",
+        "locator": "Introduction; §1 General Issues",
+        "support": "Sosiale normer uttrykker delte forventninger og må skilles fra rettslige regler.",
+        "evidence": "passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "poles": [
+          "Rettslig regulering",
+          "Sosial aksept"
+        ],
+        "meaning": "Rettslig regulering betegner regler med status i en rettsorden. Sosial aksept betegner hva aktører eller grupper anser som akseptabelt.",
+        "nuance": "Sosial aksept er ikke nødvendigvis en sosial norm. Rettslig tillatelse og sosial aksept kan variere uavhengig.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar ID; kontroller spørsmålsordlyd og alternativene før aktivering."
+    }
+  ],
+  "pending_article_ids": [],
+  "limitations": [
+    "Relevant nettutdrag, avsnitt eller sammendrag kontrollert; ingen fulltekstgodkjenning.",
+    "Noen publisistsider er utilgjengelige ved full åpning, særlig overvåkingsstudien; ingen entydig kausal slutning.",
+    "Forslag om endrede poler krever separat semantisk og pedagogisk kontroll; historiske ID-er skal bevares.",
+    "Ingen endring av V18 eller quiz."
+  ]
+}
