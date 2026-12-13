@@ -91,6 +91,23 @@ function provesComparison(sources,{actor,direction,measure,left,right},requireAl
   return a.low === a.high && b.low === b.high && a.low === b.low;
 }
 
+// A mixed summary is fully reviewable only if every clause is recognized.
+function mixedComparisonSummary(parts) {
+  return parts.some(readComparison) && parts.some(line=>assessments(line).length === 1) &&
+    parts.every(line=>readComparison(line) || assessments(line).length === 1);
+}
+
+function assessmentSources(claim,sources) {
+  const matches = new Set();
+  for (const {source,readings,cited} of sources) {
+    const current = currentScopedReadings(readings,claim.key);
+    if (!current.length) continue;
+    if (current.some(item=>item.judgment !== claim.judgment)) return null;
+    if (cited.some(item=>item.key === claim.key && item.judgment === claim.judgment)) matches.add(source);
+  }
+  return matches;
+}
+
 function comparisonError(candidate,sourcesFor) {
   const parts = comparisonAssertions(candidate.insight).filter(line=>line.trim());
   const comparisons = parts.map(readComparison);
@@ -103,10 +120,20 @@ function comparisonError(candidate,sourcesFor) {
 
   // A source may establish one leg of a trend by itself. Keep separate
   // checks for other fields and for summaries containing different claims.
-  const compound = complete && comparisons.length > 1;
+  const mixed = mixedComparisonSummary(parts);
+  const compound = (complete && comparisons.length > 1) || mixed;
   if (other.some(claim=>!provesComparison(sources,claim)) ||
       claims.some(claim=>!provesComparison(sources,claim,!compound))) {
     return "paired_count_comparison_not_supported";
+  }
+  if (mixed) {
+    const opinions = parts.filter(line=>!readComparison(line)).flatMap(assessments);
+    const support = opinions.map(claim=>assessmentSources(claim,sourcesFor(assessments)));
+    if (support.some(matches=>!matches?.size)) return "paired_assessment_not_confirmed";
+    if (sources.some(source=>claims.every(claim=>provesComparison([source],claim)) &&
+        support.every(matches=>matches.has(source.source)))) {
+      return "paired_count_comparison_redundant_source";
+    }
   }
   if (complete && sources.some(source=>comparisons.every(claim=>provesComparison([source],claim)))) {
     return "paired_count_comparison_redundant_source";
@@ -214,16 +241,9 @@ function unsupportedMixedSummary(text,counts,support,opinions,quotes,sourcesFor)
   }
   const sources = ["note","article"];
   for (const claim of opinions) {
-    const matches = [];
-    for (const {source,readings,cited} of sourcesFor(assessments)) {
-      const current = currentScopedReadings(readings,claim.key);
-      if (!current.length) continue;
-      if (current.some(item=>item.judgment !== claim.judgment)) return true;
-      if (cited.some(item=>
-        item.key === claim.key && item.judgment === claim.judgment)) matches.push(source);
-    }
-    if (!matches.length) return true;
-    if (matches.length === 1) independent.add(matches[0]);
+    const matches = assessmentSources(claim,sourcesFor(assessments));
+    if (!matches?.size) return true;
+    if (matches.size === 1) independent.add([...matches][0]);
   }
   if (counts.length + opinions.length < 2 || independent.size === 2) return false;
 
@@ -316,11 +336,20 @@ export function pairedStatementErrors(candidate, quotes, pair) {
   const error = comparisonError(candidate,sourcesFor);
   if (error) errors.push(error);
   const counts = countReadings(summary);
-  const opinions = assessments(summary);
+  const parts = comparisonAssertions(summary).filter(line=>line.trim());
+  const mixed = mixedComparisonSummary(parts);
+  const opinions = mixed ? parts.filter(line=>!readComparison(line)).flatMap(assessments) : assessments(summary);
+  // Secondary fields may explain a conclusion, but cannot introduce a new
+  // attributed judgment without current, separately quoted evidence.
+  const secondary = visibleAssertionFields.filter(field=>field !== "insight")
+    .flatMap(field=>comparisonAssertions(candidate[field])).flatMap(assessments);
+  if (secondary.some(claim=>!assessmentSources(claim,sourcesFor(assessments))?.size)) {
+    errors.push("paired_assessment_not_confirmed");
+  }
   if (opinions.length && unsupportedAgreement(summary)) errors.push("paired_agreement_not_supported");
   if (unsupportedStatementStatus(assertions,sourcesFor)) errors.push("paired_statement_status_not_supported");
   if (unsupportedReportedCount(candidate,quotes,sourcesFor,counts,opinions)) errors.push("paired_count_not_confirmed");
-  if (opinions.length && !counts.length &&
+  if (!mixed && opinions.length && !counts.length &&
       unsupportedMixedSummary(summary,counts,new Map(),opinions,quotes,sourcesFor)) {
     errors.push("paired_assessment_not_confirmed");
   }

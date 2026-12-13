@@ -806,3 +806,60 @@ test("pass rates, check-in deadlines and usable tables retain both source quotes
     assert.deepEqual((await evaluate(...pair)).synthesis.candidates,[]);
   }
 });
+
+
+test("mixed comparison and attributed assessment need both sources overall",async()=>{
+  const a = "Vest filial registrerte 100 besøk i mars.";
+  const b = "Vest filial registrerte 130 besøk i april.";
+  const assessment = "Styret vurderer kapasiteten som tilstrekkelig.";
+  const opposite = assessment.replace("tilstrekkelig","utilstrekkelig");
+  const comparison = "Vest filial registrerte flere besøk i april enn i mars.";
+  const paraphrase = "Styret mener at kapasiteten er nok.";
+  const rows = [
+    [a+" "+b,assessment,assessment,true],
+    [a,b+" "+assessment,assessment,true],
+    [a+" "+b,assessment,paraphrase,true],
+    [a+" "+b+" "+assessment,assessment,assessment,false],
+    [a+" "+b,opposite,assessment,false],
+    [a+" "+b,assessment+" Rettelse: "+opposite,assessment,false],
+    [a+" "+b,opposite+" Rettelse: "+assessment,assessment,true],
+    [a+" "+b,assessment,assessment.replace("Styret","Ledelsen"),false],
+    [a+" "+b,assessment,assessment.replace("vurderer","vurderte"),false],
+    [a+" "+b,assessment,assessment.replace("kapasiteten","bemanningen"),false],
+    [a+" "+b.replace("130","90"),assessment,assessment,false],
+    [a+" "+b,assessment+" "+a,assessment,false,a]
+  ];
+  for (const [first,second,judgment,valid,quote=second] of rows) {
+    for (const insight of [comparison+" "+judgment,comparison.slice(0,-1)+", mens "+judgment[0].toLowerCase()+judgment.slice(1)]) {
+      for (const reverse of [false,true]) {
+        const pair = reverse ? [second,first] : [first,second];
+        const evidence = (reverse ? [quote,first] : [first,quote]).map(quote=>({quote,role:"supports"}));
+        const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+          insight,abstraction:"Sammenlign besøkstallene og vurderingen.",why_it_matters:"Kontroller grunnlaget før planlegging.",uncertainty:"",evidence}]);
+        assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({pair,insight,errors:result.validation_errors}));
+      }
+    }
+  }
+});
+
+test("visible explanations cannot invent or strengthen an attributed assessment",async()=>{
+  const a = "Vest filial registrerte 100 besøk i mars.";
+  const b = "Vest filial registrerte 130 besøk i april.";
+  const assessment = "Styret vurderer kapasiteten som tilstrekkelig.";
+  const opposite = assessment.replace("tilstrekkelig","utilstrekkelig");
+  const tentative = assessment.replace("tilstrekkelig","trolig tilstrekkelig");
+  for (const [source,claim,valid,quote=source] of [
+    [assessment,assessment,true],[assessment,"Styret mener at kapasiteten er nok.",true],
+    [opposite,assessment,false],[tentative,assessment,false],[assessment,assessment.replace("Styret","Ledelsen"),false],
+    [assessment+" Rettelse: "+opposite,assessment,false],[opposite+" Rettelse: "+assessment,assessment,true],
+    [assessment,assessment,false,""]
+  ]) for (const field of ["abstraction","why_it_matters","uncertainty"]) for (const reverse of [false,true]) {
+    const second = b+" "+source;
+    const pair = reverse ? [second,a] : [a,second];
+    const evidence = (reverse ? [b+" "+quote,a] : [a,b+" "+quote]).map(quote=>({quote:quote.trim(),role:"supports"}));
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:a+" "+b,abstraction:"Sammenlign besøkstallene.",why_it_matters:"Kontroller grunnlaget før planlegging.",uncertainty:"",evidence,[field]:claim}]);
+    assert.equal(result.synthesis.candidates.length,valid ? 1 : 0,JSON.stringify({pair,field,claim,errors:result.validation_errors}));
+    if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_assessment_not_confirmed"));
+  }
+});
