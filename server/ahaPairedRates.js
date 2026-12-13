@@ -11,6 +11,13 @@ const monthly = "i (?<label>"+month+")";
 const library = "(?<scope>[a-zæøå-]+ bibliotek)";
 const measures = [
   {
+    kind:"pass", share:true, scale:100, basis:"deltakere", quantity:"deltakere", unit:"%",
+    subject:"Antallet som besto", average:"Andelen som besto",
+    patterns:[
+      record(`i (?<label>vår|høst|sommer|vinter) besto ${total} av ${base} deltakere (?<scope>kurset|prøven|eksamen)(?:[.] kursleder ønsker flere (?:øvinger|oppgaver|samlinger))?`)
+    ]
+  },
+  {
     unit:"kWh per kvadratmeter", basis:"kvadratmeter", scale:1, subject:"Strømforbruket", quantity:"kWh",
     patterns:[
       record(`i (?<scope>${month}) brukte (?<label>hus [a-zæøå]|bygg [a-zæøå]) ${total} kWh på ${base} (?:kvadratmeter|m²)`),
@@ -65,14 +72,17 @@ export function pairedRateCandidate(pair) {
   }
   const {more,less,first,second,direction} = comparison;
   const {measure,scope} = more;
-  const average = measure.share ? "Returandelen" : "Gjennomsnittet";
+  const average = measure.average ?? (measure.share ? "Returandelen" : "Gjennomsnittet");
   const subject = measure.subject + (scope ? " ("+scope+")" : "");
   const totals = measure.kind && !measure.share
     ? `${more.label} ${measure.kind} ${more.count} ${measure.quantity} mot ${less.count} for ${less.label}.`
     : `${subject} var størst totalt for ${more.label} (${more.count} mot ${less.count} ${measure.quantity} for ${less.label}).`;
   return {
     type:"pattern", confidence:"medium", causal_status:"not_causal",
-    insight:`${totals} ${average} var ${direction} for ${more.label} (${first} mot ${second} ${measure.unit}).`,
+    insight:measure.kind === "pass"
+      ? `I ${more.label} besto ${more.count} deltakere ${scope}, mot ${less.count} i ${less.label}. ` +
+        `${average} var ${direction} i ${more.label} (${first} % mot ${second} %).`
+      : `${totals} ${average} var ${direction} for ${more.label} (${first} mot ${second} ${measure.unit}).`,
     abstraction:"Totalen og forholdstallet svarer på ulike spørsmål.",
     why_it_matters:`Grunnlaget for sammenligningen er ${more.denominator} ${measure.basis} for ${more.label} og ${less.denominator} for ${less.label}.`,
     uncertainty:"Beregningen gjelder de to oppgitte observasjonene.",

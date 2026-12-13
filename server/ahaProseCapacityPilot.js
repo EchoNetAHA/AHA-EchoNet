@@ -601,9 +601,28 @@ function chairCapacity(demand,supply) {
   };
 }
 
+const tableNeed = rx(`^(utstillingen|messen|kurset|seminaret) trenger ${seats} bord[.] hvert bord må være helt[.]$`);
+const tableStock = rx(`^(lageret|salen|lokalet) har ${seats} bord[.] ${seats} av bordene er (?:ødelagt|ubrukelige)[.]$`);
+function tableCapacity(demand,supply) {
+  const need = tableNeed.exec(demand.toLowerCase());
+  const stock = tableStock.exec(supply.toLowerCase());
+  if (!need || !stock) return null;
+  const needed = parseCardinal(need[2]);
+  const total = parseCardinal(stock[2]);
+  const broken = parseCardinal(stock[3]);
+  if (!needed || !total || broken === undefined || broken > total) return null;
+  const available = total-broken;
+  return {
+    needed,available,singular:"bord",plural:"bord",
+    detail:`Av ${total} bord er ${broken} ubrukelige. Det gjenstår ${available} hele bord.`,
+    condition:`Hvis ${need[1]} skal bruke ${needed} bord fra ${stock[1]}`,
+    planning:`Sjekk at de resterende bordene er tilgjengelige for ${need[1]}.`
+  };
+}
+
 function resolveCapacity(quotes) {
   for (const [need,stock] of [quotes,[quotes[1],quotes[0]]]) {
-    const facts = capacityFacts(need,stock) ?? chairCapacity(need,stock) ?? matchedCapacity(need,stock);
+    const facts = capacityFacts(need,stock) ?? chairCapacity(need,stock) ?? tableCapacity(need,stock) ?? matchedCapacity(need,stock);
     if (facts) return facts;
   }
   return null;

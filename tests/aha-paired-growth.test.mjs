@@ -727,3 +727,37 @@ test("joined comparisons retain their evidence and the status of adjacent claims
     }
   }
 });
+
+test("pass rates, check-in deadlines and usable tables retain both source quotes",async()=>{
+  const spring = "I vår besto 24 av 40 deltakere prøven.";
+  const fall = "I høst besto 30 av 60 deltakere prøven. Kursleder ønsker flere oppgaver.";
+  const deadline = "Innsjekk til reisen stenger klokken 18.10. Fra stasjonen tar det minst tolv minutter å gå.";
+  const train = "Toget kommer til stasjonen klokken 17.59. Gruppen reiser med bagasje.";
+  const need = "Messen trenger tolv bord. Hvert bord må være helt.";
+  const stock = "Salen har 15 bord. Fire av bordene er ødelagt.";
+  for (const [a,b,expected] of [
+    [spring,fall,/lavere i høst \(50 % mot 60 %/],
+    [spring,fall.replace("60","40"),/høyere i høst \(75 % mot 60 %/],
+    [deadline,train,/18.11, 1 minutt etter/],
+    [deadline,train.replace("17.59","17.58"),/18.10, akkurat når/],
+    [deadline.replace("tolv","12"),train.replace("17.59","17.45"),/17.57, i beste fall 13 minutter før/],
+    [need,stock,/mangler det 1 bord/],
+    [need,stock.replace("Fire","Tre"),/akkurat nok/],
+    [need,stock.replace("Fire","2"),/1 bord til overs/]
+  ]) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0);
+    assert.match(result.synthesis.candidates[0].insight,expected);
+    assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+  }
+  for (const [a,b] of [
+    [spring,fall.replace("60","0")],[spring,fall.replace("60","20")],
+    [spring,fall.replace("prøven","kurset")],[spring,fall.replace("høst","vår")],
+    [spring,fall+" Rettelse: Bare 15 besto."],[deadline,train.replace("stasjonen","kaia")],
+    [deadline,train.replace("17.59","23.55")],[deadline,train+" Toget er forsinket."],
+    [need,stock.replace("Fire","Seksten")],[need,stock.replace("bordene","stolene")],
+    [need,stock+" Fem bord er reservert."],[need,stock.replace("Fire","Omtrent fire")]
+  ]) for (const pair of [[a,b],[b,a]]) {
+    assert.deepEqual((await evaluate(...pair)).synthesis.candidates,[]);
+  }
+});

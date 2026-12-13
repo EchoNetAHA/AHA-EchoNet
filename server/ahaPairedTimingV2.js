@@ -653,9 +653,32 @@ function coverage(demand, groups) {
   };
 }
 
+const checkInLimit = exactSchedule(`innsjekk til (?:turen|reisen|arrangementet) stenger ${atTime}[.] fra (?<stop>holdeplassen|stasjonen|kaia) tar det minst (?<duration>[a-zæøåé0-9 ]{1,45}) å gå`);
+const checkInArrival = exactSchedule(`(?<vehicle>bussen|toget|fergen) kommer til (?<stop>holdeplassen|stasjonen|kaia) ${atTime}(?:[.] gruppen reiser (?:uten|med) bagasje)?`);
+
+function checkInMargin(note,article) {
+  const limit = checkInLimit.exec(note.toLowerCase())?.groups;
+  const arrival = checkInArrival.exec(article.toLowerCase())?.groups;
+  if (!limit || !arrival || limit.stop !== arrival.stop) return null;
+  const minutes = /^([a-zæøåé]+) minutter?$/u.exec(limit.duration);
+  const walk = minutes ? parseCardinal(minutes[1]) : gapMinutes(limit.duration);
+  const earliest = clockMinutes(arrival.time)+walk;
+  if (!walk || earliest >= 1440) return null;
+  const margin = clockMinutes(limit.time)-earliest;
+  const amount = Math.abs(margin) === 1 ? "1 minutt" : Math.abs(margin)+" minutter";
+  const timing = margin < 0 ? amount+" etter at innsjekk stenger" :
+    margin > 0 ? "i beste fall "+amount+" før innsjekk stenger" : "akkurat når innsjekk stenger";
+  const time = Math.floor(earliest/60)+"."+String(earliest%60).padStart(2,"0");
+  return {
+    insight:`Fra ${arrival.stop} er gruppen tidligst ved innsjekk klokken ${time}, ${timing}.`,
+    why_it_matters:`Regn med minst ${limit.duration} til fots etter at ${arrival.vehicle} kommer.`,
+    uncertainty:"Beregningen forutsetter samme dag og direkte gange. Turen kan ta lengre tid."
+  };
+}
+
 export function pairedScheduleCandidate({note,article}) {
   const quotes = [note.trim(),article.trim()];
-  for (const compare of [travelMargin,shiftCoverage]) {
+  for (const compare of [travelMargin,checkInMargin,shiftCoverage]) {
     const result = compare(...quotes) ?? compare(quotes[1],quotes[0]);
     if (result) return {
       ...result, type:"pattern", confidence:"medium", causal_status:"not_causal",
