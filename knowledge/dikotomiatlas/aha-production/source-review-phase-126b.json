@@ -1,0 +1,258 @@
+{
+  "schema": "aha_atlas_source_review_v1",
+  "phase": "126B",
+  "baseline_commit": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+  "baseline_atlas_blob": "0f4db9c9d8f8537fc48b9eef5d0a19c3e6ec42e0",
+  "previous_review_blob": "06d0088da1ad968f8ffdbcbe2423c594c3ea66f7",
+  "status": "editorial_source_candidates_not_activated",
+  "queue_total": 25,
+  "source_candidates": [
+    {
+      "article_id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Winner (1980), Do Artifacts Have Politics?",
+          "url": "https://www.amacad.org/publication/daedalus/artifacts-politics",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Teknologiske gjenstander kan gjennom design og bruk inngå i bestemte maktforhold."
+        }
+      ],
+      "editorial_boundary": "Frigjøring og kontroll kan forekomme samtidig; ikke tilskriv teknologien én nødvendig politisk virkning."
+    },
+    {
+      "article_id": "general:tapere_vinnere",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "OECD (2024), Lessons from OECD countries on just climate transitions",
+          "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Omstilling gir ulikt fordelte fordeler, ulemper og kostnader mellom grupper; rapporten drøfter fordeling og kompensasjon."
+        },
+        {
+          "title": "OECD (2025), Ensuring a just transition to net-zero emissions",
+          "url": "https://www.oecd.org/en/publications/ensuring-a-just-transition-to-net-zero-emissions_a3da7080-en.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Omstillingskostnader kan ramme bestemte arbeidere, sektorer og sosioøkonomiske grupper uforholdsmessig."
+        }
+      ],
+      "editorial_boundary": "Konkretiser gruppe, sammenligningsgrunnlag og tidshorisont; kildene gjelder klimaomstilling, ikke alle typer konkurranse."
+    },
+    {
+      "article_id": "general:fremskritt_kostnader",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "OECD (2024), Lessons from OECD countries on just climate transitions",
+          "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Omstilling gir ulikt fordelte fordeler, ulemper og kostnader mellom grupper; rapporten drøfter fordeling og kompensasjon."
+        }
+      ],
+      "editorial_boundary": "Forbedringsmål og kostnadsbegrep er redaksjonelle definisjoner. Klimaomstilling illustrerer, men beviser ikke, en universell avveining."
+    },
+    {
+      "article_id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "IEA (2025), Energy and AI",
+          "url": "https://www.iea.org/reports/energy-and-ai",
+          "role": "research_report",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Datasentre og AI er avhengige av strømforsyning; rapporten analyserer etterspørsel og energisystemer."
+        }
+      ],
+      "editorial_boundary": "Digital infrastruktur kan selv være fysisk. Skill funksjonelt lag fra materielt fundament fremfor gjensidig utelukkende kategorier."
+    },
+    {
+      "article_id": "general:globale_effekter_lokale_konsekvenser",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "IPCC (2022), AR6 WGII Summary for Policymakers",
+          "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers/",
+          "role": "scientific_assessment",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Avsnitt B.2 og figur SPM.2 viser geografisk ulik sårbarhet og regionale/lokale virkninger av globale klimaendringer."
+        }
+      ],
+      "editorial_boundary": "Klimaforskningen eksemplifiserer skalaforskjell; ikke utled en generell kausal lov for alle tiltak."
+    },
+    {
+      "article_id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Katz & Wagner (2014), The Rise of Innovation Districts",
+          "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+          "role": "research_report",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Innovasjonsdistrikter samler og forbinder etablerte forskningsinstitusjoner, bedrifter og nye foretak; Kendall Square er eksempel."
+        },
+        {
+          "title": "Before displacement: studentification, campus-led gentrification and rental market transformation in a multiethnic neighborhood (Parc-Extension, Montréal)",
+          "url": "https://doi.org/10.1080/02723638.2022.2073150",
+          "role": "empirical_case_study",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Undersøker campusdrevet nabolagsendring, studentifisering og fortrengning."
+        },
+        {
+          "title": "Commuting to the urban tech campus: Tech companies’ and their elite workers’ co-production of South Lake Union, Seattle",
+          "url": "https://doi.org/10.1177/00420980241230883",
+          "role": "empirical_case_study",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Kvalitativ studie av teknologidrevet gentrifisering og bruk av offentlig rom."
+        }
+      ],
+      "editorial_boundary": "Prosessene kan overlappe; ikke klassifiser alle kunnskapsinvesteringer som gentrifisering. Fortrengning må dokumenteres lokalt."
+    },
+    {
+      "article_id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Katz & Wagner (2014), The Rise of Innovation Districts",
+          "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+          "role": "research_report",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Innovasjonsdistrikter samler og forbinder etablerte forskningsinstitusjoner, bedrifter og nye foretak; Kendall Square er eksempel."
+        },
+        {
+          "title": "One year after: Observations on the rise of innovation districts",
+          "url": "https://www.brookings.edu/articles/one-year-after-observations-on-the-rise-of-innovation-districts/",
+          "role": "research_report",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Beskriver eksisterende ankerinstitusjoner og nye romlige nettverk i innovasjonsdistrikter."
+        }
+      ],
+      "editorial_boundary": "Begrepsparet er en redaksjonell romhistorisk sammenstilling, ikke etablert teori eller påvist historisk utviklingslov. Krever lokale historiske kilder ved konkrete eksempler."
+    },
+    {
+      "article_id": "general:distribuert_robusthet_sentralisert",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Centralization and decentralization for resilient infrastructure and complexity",
+          "url": "https://doi.org/10.1088/2634-4505/ac0a4f",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Drøfter desentralisering, redundans, modularitet og skifte mellom styringsformer."
+        },
+        {
+          "title": "OECD (2019), Governance challenges for critical infrastructure resilience",
+          "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Redundans gjør det mulig å opprettholde funksjon ved svikt; kostnadsfordeling og akseptabel nedetid inngår i styringen."
+        }
+      ],
+      "editorial_boundary": "Robusthet er en systemegenskap, sentralisering et organisasjonsprinsipp. Distribusjon og robusthet er ikke synonymer. Foreslå presisering til sentralisert versus distribuert organisering, med robusthet som vurderingsdimensjon."
+    },
+    {
+      "article_id": "general:overvaking_tillit",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "The (electronic) walls between us: How employee monitoring undermines ethical leadership",
+          "url": "https://doi.org/10.1111/1748-8583.12462",
+          "role": "empirical_research",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Drøfter hvordan elektronisk overvåking kan svekke tillitsmekanismer i arbeidslivet."
+        },
+        {
+          "title": "Electronic monitoring, trust, and turnover intention in the public and private sector",
+          "url": "https://doi.org/10.1080/14719037.2025.2608281",
+          "role": "empirical_research",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Rapporterer at opplevelsen av ledelsens tillit var robust overfor de undersøkte overvåkingsformene."
+        }
+      ],
+      "editorial_boundary": "Ulike tillitsmål, sektorer og overvåkingsformer må holdes fra hverandre. Ikke generaliser til all offentlig overvåking eller påstå entydig årsakseffekt."
+    },
+    {
+      "article_id": "general:kunstig_lys_naturlig",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "CIE Position Statement on Integrative Lighting: Recommending Proper Light at the Proper Time, 3rd Edition",
+          "url": "https://www.cie.co.at/publications/cie-position-statement-integrative-lighting-recommending-proper-light-proper-time-3rd",
+          "role": "technical_guidance",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Drøfter lysnivå gjennom døgnet, blending og energibruk."
+        }
+      ],
+      "editorial_boundary": "Normaliser andre pol til naturlig lys. Kilden er teknisk veiledning, ikke en uttømmende definisjon av lyskilder."
+    },
+    {
+      "article_id": "general:offentlig_ansvar_privat_leveranse",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "OECD, Restoring Public Finances: Government operations",
+          "url": "https://www.oecd.org/en/publications/restoring-public-finances_fbcf9161-en/full-report/government-operations_cfe3f4de.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Beskriver utkontraktering som ekstern tjenesteleveranse med fortsatt overordnet offentlig styrings- og finansieringsansvar."
+        }
+      ],
+      "editorial_boundary": "Ansvar og leveranseform er ulike dimensjoner. Ikke bruk som rettslig konklusjon om bestemte norske tjenester."
+    },
+    {
+      "article_id": "general:beredskapsmargin_effektivisering",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "OECD (2019), Governance challenges for critical infrastructure resilience",
+          "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+          "role": "policy_synthesis",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Redundans gjør det mulig å opprettholde funksjon ved svikt; kostnadsfordeling og akseptabel nedetid inngår i styringen."
+        },
+        {
+          "title": "The relationship between slack resources and organizational resilience: The moderating role of dual learning",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36915551/",
+          "role": "empirical_research",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Studerer reserveressurser og organisatorisk motstandskraft blant børsnoterte kinesiske selskaper."
+        }
+      ],
+      "editorial_boundary": "Beredskapsmargin og effektivitet kan være komplementære; langsiktig ressursgevinst må undersøkes, ikke antas. Empirisk studie har avgrenset populasjon."
+    },
+    {
+      "article_id": "general:lov_sosial_toleranse",
+      "status": "source_candidate_matched_pending_fulltext_review",
+      "sources": [
+        {
+          "title": "Social Norms, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/social-norms/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Skiller uformelle sosiale normer fra rettsregler og analyserer forventninger og sosial aksept."
+        },
+        {
+          "title": "Carbonara (2017), Law and Social Norms",
+          "url": "https://doi.org/10.1093/oxfordhb/9780199684267.013.032",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt",
+          "support": "Drøfter hvordan rettsregler kan forsterke eller motvirke eksisterende normer."
+        }
+      ],
+      "editorial_boundary": "Sosial toleranse er ikke nødvendigvis en norm. Lov er bredere enn vedtatte lover; vurder presisering til rettslig regulering versus sosial aksept."
+    }
+  ],
+  "pending_article_ids": [],
+  "counts": {
+    "matched_this_phase": 13,
+    "matched_total": 25,
+    "pending": 0,
+    "fulltext_approved": 0,
+    "unique_source_urls_total": 31
+  },
+  "policy": "Kandidater basert på hentede nettutdrag; kildenes fulltekst, påstandsstøtte, terminologi og kildeart må kontrolleres før aktivering. Ingen runtime- eller quizendring."
+}
