@@ -1,10 +1,13 @@
 // Scoped, explicit universal inheritance. Category membership is directional:
 // a subclass inherits a stated universal property, never the converse.
-// No defaults, typical properties, or real-world ontology are assumed.
+// Non-universal claims are retained, never projected onto an individual.
 const label="«([\\p{L}\\p{N}][\\p{L}\\p{N} -]{0,59})»";
 const header=/^(Begrepsmodell|Tilfeller) for vurdering ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
 const subclass=new RegExp("^"+label+" er en underkategori av "+label+"\\.$","u");
 const property=new RegExp("^Alle tilfeller av "+label+" har (ikke )?egenskapen "+label+"\\.$","u");
+const quantifiedProperty=new RegExp("^(De fleste|Noen|Ingen) tilfeller av "+label+" har egenskapen "+label+"\\.$","u");
+const conditionalProperty=new RegExp("^Alle tilfeller av "+label+" har (ikke )?egenskapen "+label+" (dersom de har egenskapen|med unntak av tilfeller med egenskapen) "+label+"\\.$","u");
+const observedProperty=new RegExp("^"+label+" har (ikke )?egenskapen "+label+"\\.$","u");
 const member=new RegExp("^"+label+" er et tilfelle av "+label+"\\.$","u");
 const query=new RegExp("^Vurder om "+label+" har egenskapen "+label+"\\.$","u");
 function spans(text){
@@ -21,16 +24,22 @@ function spans(text){
 function read(text,source){
   const list=spans(text);if(!list)return null;
   const [h,...body]=list,m=header.exec(h.quote);if(!m)return null;
-  const doc={role:m[1],scope:m[2],scopeEvidence:{source,...h},edges:[],properties:[],members:[],queries:[]};
+  const doc={role:m[1],scope:m[2],scopeEvidence:{source,...h},edges:[],properties:[],members:[],queries:[],facts:[]};
   for(const span of body){
     const evidence={source,...span};let match;
     if(doc.role==="Begrepsmodell"){
       if((match=subclass.exec(span.quote)))doc.edges.push({child:match[1],parent:match[2],evidence});
-      else if((match=property.exec(span.quote)))doc.properties.push({category:match[1],property:match[3],value:!match[2],evidence});
+      else if((match=property.exec(span.quote)))doc.properties.push({category:match[1],property:match[3],value:!match[2],quantifier:"all",evidence});
+      else if((match=quantifiedProperty.exec(span.quote)))doc.properties.push({category:match[2],property:match[3],value:match[1]!=="Ingen",quantifier:match[1]==="Ingen"?"all":match[1]==="Noen"?"some":"most",evidence});
+      else if((match=conditionalProperty.exec(span.quote))){
+        if(match[3]===match[5])return null;
+        doc.properties.push({category:match[1],property:match[3],value:!match[2],quantifier:"all",condition:{property:match[5],value:match[4]==="dersom de har egenskapen"},evidence});
+      }
       else return null;
     }else{
       if((match=member.exec(span.quote)))doc.members.push({instance:match[1],category:match[2],evidence});
       else if((match=query.exec(span.quote)))doc.queries.push({instance:match[1],property:match[2],evidence});
+      else if((match=observedProperty.exec(span.quote)))doc.facts.push({instance:match[1],property:match[3],value:!match[2],evidence});
       else return null;
     }
   }
@@ -42,9 +51,9 @@ export function reasonFromHierarchy(pair){
   const model=docs.find(d=>d.role==="Begrepsmodell"),cases=docs.find(d=>d.role==="Tilfeller");
   if(!model.edges.length||!model.properties.length||cases.queries.length!==1||!cases.members.length)return null;
   const q=cases.queries[0];
-  if(cases.members.some(m=>m.instance!==q.instance))return null;
+  if([...cases.members,...cases.facts].some(m=>m.instance!==q.instance))return null;
   const categories=new Set([...model.edges.flatMap(e=>[e.child,e.parent]),...model.properties.map(p=>p.category),...cases.members.map(m=>m.category)]);
-  const properties=new Set([...model.properties.map(p=>p.property),q.property]);
+  const properties=new Set([...model.properties.flatMap(p=>[p.property,...(p.condition?[p.condition.property]:[])]),...cases.facts.map(f=>f.property),q.property]);
   // Strict typing: instances, class labels and property labels stay separate.
   if(categories.has(q.instance)||properties.has(q.instance)||[...properties].some(x=>categories.has(x)))return null;
   const parents=new Map(),seenEdges=new Set(),seenMembers=new Set(),seenProperties=new Set();
@@ -55,7 +64,7 @@ export function reasonFromHierarchy(pair){
   }
   for(const m of cases.members){if(seenMembers.has(m.category))return null;seenMembers.add(m.category);}
   for(const p of model.properties){
-    const key=JSON.stringify([p.category,p.property]);
+    const key=JSON.stringify([p.category,p.property,p.quantifier,p.condition??null]);
     if(seenProperties.has(key))return null;seenProperties.add(key);
   }
   const active=new Set(),done=new Set();
@@ -75,10 +84,36 @@ export function reasonFromHierarchy(pair){
     const next=[...(parents.get(item.category)??[])].sort((a,b)=>a.parent<b.parent?-1:a.parent>b.parent?1:0);
     for(const e of next)queue.push({category:e.parent,path:[...item.path,e]});
   }
-  const supports=model.properties.filter(p=>p.property===q.property&&reachable.has(p.category)).map(p=>({value:p.value,path:[...reachable.get(p.category),p]}));
+  const applicable=model.properties.filter(p=>reachable.has(p.category));
+  const relevant=applicable.filter(p=>p.property===q.property);
+  const conditionNames=new Set(relevant.flatMap(p=>p.condition?[p.condition.property]:[]));
+  const facts=new Map();
+  for(const f of cases.facts){
+    if(!conditionNames.has(f.property)||facts.has(f.property))return null;
+    // Reject a directly observed condition that contradicts a universal
+    // statement already applicable to this instance.
+    if(applicable.some(p=>p.property===f.property&&p.quantifier==="all"&&!p.condition&&p.value!==f.value))return null;
+    facts.set(f.property,f);
+  }
+  const supports=[],limited=[],blocked=[];
+  for(const p of relevant){
+    const path=[...reachable.get(p.category),p];
+    if(p.quantifier!=="all"){limited.push({quantifier:p.quantifier,path});continue;}
+    if(p.condition){
+      const fact=facts.get(p.condition.property);
+      if(!fact||fact.value!==p.condition.value){
+        blocked.push({reason:fact?"condition_not_met":"condition_unknown",path,...(fact?{fact}:{})});
+        continue;
+      }
+      path.push(fact);
+    }
+    supports.push({value:p.value,path});
+  }
   if(supports.some(x=>x.value)&&supports.some(x=>!x.value))return null;
+  // An exception removes the rule's applicability; it does not imply the
+  // opposite property. Missing condition evidence stays unknown.
   return {scope:model.scope,instance:q.instance,property:q.property,value:supports.length?supports[0].value:null,
-    categories:[...reachable.keys()].sort(),supports,query:q,scopeEvidence:docs.map(d=>d.scopeEvidence)};
+    categories:[...reachable.keys()].sort(),supports,limited,blocked,query:q,scopeEvidence:docs.map(d=>d.scopeEvidence)};
 }
 export function scopedHierarchyCandidate(pair){
   const r=reasonFromHierarchy(pair);if(!r)return null;
@@ -88,8 +123,8 @@ export function scopedHierarchyCandidate(pair){
   const insight=[...quotes].sort().join(" ")+" "+conclusion;
   if(insight.length>600)return null;
   return {type:"pattern",confidence:"medium",causal_status:"not_causal",insight,
-    abstraction:"En uttrykkelig universell egenskap kan overføres fra en kategori til dokumenterte enkelttilfeller via underkategorier. Kategoritilhørighet er ikke begrepsidentitet.",
-    why_it_matters:r.value===null?"Undersøk om en universell egenskap er dokumentert for en kategori tilfellet faktisk tilhører.":"Kontroller kategoriens avgrensning og om den universelle regelen har unntak.",
+    abstraction:r.limited.length||r.blocked.length||r.supports.some(x=>x.path.some(p=>p.condition))?"En ikke-universell generalisering fastslår ikke egenskapen til et enkelttilfelle. En betinget regel krever dokumentasjon på at vilkåret er oppfylt; et unntak fastslår ikke motsatt egenskap.":"En uttrykkelig universell egenskap kan overføres fra en kategori til dokumenterte enkelttilfeller via underkategorier. Kategoritilhørighet er ikke begrepsidentitet.",
+    why_it_matters:r.value===null?"Undersøk egenskapen direkte, eller dokumenter et anvendelig universelt vilkår. Ikke bruk en generell tendens som bevis for enkelttilfellet.":"Kontroller kategoriens avgrensning og om den universelle regelen har unntak.",
     uncertainty:"Slutningen gjelder den oppgitte begrepsmodellen. Kildenes klassifisering og universelle egenskaper er ikke kontrollert mot uavhengige observasjoner.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))};
 }
