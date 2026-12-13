@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {createSemanticModelHandler} from "../server/ahaSemanticModelEndpoint.js";
 
 const format = "aha_insight_synthesis_output_v2";
-async function evaluate(note, article, candidates = []) {
+async function evaluate(note, article, candidates = [], expectedStatus = 200) {
   let calls = 0;
   const handler = createSemanticModelHandler({
     model:"fixture", hasOpenAIKey:true,
@@ -19,7 +19,8 @@ async function evaluate(note, article, candidates = []) {
       budget_id:"aha-paired-pilot", synthesis_validation_attempt_limit:1}}
   };
   let result;
-  await handler({body}, {status(code){assert.equal(code,200); return this;}, json(value){result=value;}});
+  await handler({body}, {status(code){assert.equal(code,expectedStatus); return this;}, json(value){result=value;}});
+  if (expectedStatus === 400) { assert.equal(calls,0); return result; }
   assert.equal(result.cost_control.model_call_count, calls);
   assert.equal(result.policy.persistent_write, false);
   return result;
@@ -894,5 +895,77 @@ test("derived comparisons separate cited explanations from hypotheses and bare c
       uncertainty:"Tallene alene avklarer ikke årsaken.",evidence:cited.map(quote=>({quote,role:"supports"})),
       [field]:field==="uncertainty" ? claim+" Tallene alene avklarer ikke årsaken." : claim}]);
     assert.equal(result.synthesis.candidates.length,Number(valid),JSON.stringify({source,claim,field,status,errors:result.validation_errors}));
+  }
+});
+
+test("combine annual totals and days to derive a reversal and a break-even count",async()=>{
+  for (const metric of ["besøk","utlån","bestillinger"]) {
+    for (const [a,b,x,y,expected,threshold] of [
+      [100,120,10,15,"falt fra 10 til 8",150],
+      [120,100,15,10,"steg fra 8 til 10",80],
+      [100,110,9,12,"falt fra 11,11 til 9,17",134],
+      [100,100,10,20,"falt fra 10 til 5",200]
+    ]) for (const split of ["year","measure"]) for (const reverse of [false,true]) {
+      const pair = split==="measure" ? [
+        `Dal bibliotek registrerte ${a} ${metric} i 2024 og ${b} i 2025.`,
+        `Dal bibliotek hadde ${x} åpningsdager i 2024 og ${y} i 2025.`
+      ] : [
+        `Dal bibliotek registrerte ${a} ${metric} på ${x} åpningsdager i 2024.`,
+        `Dal bibliotek registrerte ${b} ${metric} på ${y} åpningsdager i 2025.`
+      ];
+      if (reverse) pair.reverse();
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify({pair,errors:result.validation_errors}));
+      const [c] = result.synthesis.candidates;
+      assert.ok(c.insight.includes(expected+" "+metric+" per åpningsdag"),c.insight);
+      assert.ok(c.why_it_matters.includes("minst "+threshold+" "+metric),c.why_it_matters);
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+      assert.equal(c.causal_status,"not_causal");
+    }
+  }
+});
+
+test("annual rates require two independent records for the same site and years",async()=>{
+  const totals = "Dal bibliotek registrerte 100 besøk i 2024 og 120 i 2025.";
+  const days = "Dal bibliotek hadde 10 åpningsdager i 2024 og 15 i 2025.";
+  const a = "Dal bibliotek registrerte 100 besøk på 10 åpningsdager i 2024.";
+  const b = "Dal bibliotek registrerte 120 besøk på 15 åpningsdager i 2025.";
+  for (const [one,two] of [
+    [totals,days.replace("Dal","Fjell")],[totals,days.replace("2025","2026")],
+    [totals,days.replace("2024","2023")],[totals,days.replace("10 ","0 ")],
+    [totals,days.replace("15 ","366 ")],[totals,days.replace("10 ","367 ")],
+    [totals,days.replace("15 ","12 ")],[totals,days.replace("15 ","11 ")],
+    [totals,days+" Rettelse: Det var 18 åpningsdager."],
+    [totals+" "+days,days],
+    [a,b.replace("besøk","utlån")],[a,b.replace("Dal","Fjell")],
+    [a,b.replace("2025","2024")],[a,b.replace("120","omtrent 120")],
+    ["Ifølge "+a,"Ifølge "+b],[a,b+" Snittet falt."],
+    [a.replace("100 ","1 ").replace("10 åpnings","300 åpnings"),
+     b.replace("120 ","1 ").replace("15 åpnings","301 åpnings")],
+    [a.replace("100 ","1000 ").replace("10 åpnings","300 åpnings"),
+     b.replace("120 ","1003 ").replace("15 åpnings","301 åpnings")]
+  ]) for (const pair of [[one,two],[two,one]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+test("annual rate threshold uses exact counts before rounding across leap years",async()=>{
+  const result = await evaluate("Dal museum registrerte 500 besøk i 2023 og 501 besøk i 2024.",
+    "Dal museum hadde 365 åpningsdager i 2023 og 366 åpningsdager i 2024.");
+  // Both averages round to 1.37, so no visible contrast is warranted.
+  assert.equal(result.cost_control.model_call_count,1);
+  const visible = await evaluate("Dal museum registrerte 1000 besøk i 2023 og 1001 besøk i 2024.",
+    "Dal museum hadde 365 åpningsdager i 2023 og 366 åpningsdager i 2024.");
+  assert.match(visible.synthesis.candidates[0].why_it_matters,/minst 1003 besøk/u);
+});
+
+test("duplicate annual evidence fails before inference",async()=>{
+  for (const text of ["Dal bibliotek registrerte 100 besøk i 2024 og 120 i 2025.",
+    "Dal bibliotek hadde 10 åpningsdager i 2024 og 15 i 2025.",
+    "Dal bibliotek registrerte 100 besøk på 10 åpningsdager i 2024."]) {
+    const result = await evaluate(text,text,[],400);
+    assert.equal(result.error,"duplicate_insight_synthesis_sources");
   }
 });
