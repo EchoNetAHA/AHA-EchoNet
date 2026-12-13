@@ -44,3 +44,21 @@ og kjør node experiments/insight-reasoning/run.mjs <corpus.json>.
 Format: array av {id, public_sources:true, question, sources:[{id:"A",text,url},{id:"B",text,url}]}.
 Utdata går til stdout for separat blind vurdering; ikke publiser rålogger.
 Ingen modellkall eller faglig benchmark utført ved opprettelse.
+
+## Fire sammenligningsarmer
+Vanlig faglig KI-instruksjon, rå modellstyrt kandidat, kontrollert kandidat og
+den faktiske eldre V2-handleren (PR #1183, låst til a2c7fd5f325d06b07d08d054c852b5a65191da9b).
+Opprett separat ren checkout med `git worktree add --detach <v2-sti> a2c7fd5f325d06b07d08d054c852b5a65191da9b`
+(etter å ha hentet den revisjonen). Sett AHA_V2_WORKTREE til denne stien før
+run.mjs. Installer eventuelle avhengigheter i den separate checkouten.
+V2 får samme modell, kilder og spørsmål (spørsmålet i context); den opprinnelige
+V2-prompten trenger ikke vektlegge spørsmålet likt. Semantisk kontekst består av
+ordrette utdrag, ikke en full Chat-analyse. V2s eksisterende deterministiske
+snarveier beholdes. V2 får maksimalt to ekstra modellkall; hele forsøket maksimalt
+fem per sak, uten automatisk SDK-retry. Manglende V2-resultat regnes som ufullstendig,
+ikke avståelse. Dette er en sammenligning av syntesehandlerne, ikke hele AHA-produktet.
+Kjør review.mjs pack-four results.jsonl corpus.json reviewer.json private-key.json
+for å skjule alle fire armer. Behold nøkkelen lokalt. Gjeldende kalibrering
+inneholder 16 parafraserte kildepar, ikke et urørt holdout. Ingen reelle modellsvar
+er målt. Testene for adapteren benytter simulert handler, og kan ikke bevise at
+den separate V2-checkouten fungerer med valgt modell eller leverandør.
