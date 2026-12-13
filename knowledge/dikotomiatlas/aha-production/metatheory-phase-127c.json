@@ -1,0 +1,154 @@
+{
+  "schema": "aha_atlas_metatheory_scope_refinement_v1",
+  "phase": "127C",
+  "status": "editorial_method_extension_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "framework_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "application_blob": "15070f78a134ed2bf1d2c000b75f06b413c47033",
+  "independent_checks": {
+    "coverage": true,
+    "values": true,
+    "framework": true,
+    "revision": true,
+    "baseline": true
+  },
+  "scope_revision": {
+    "legacy_field": "scope",
+    "problem": "Samme referent eller undersøkelsesdomene er ikke det samme som én felles klassifikasjonsdimensjon.",
+    "proposed_fields": [
+      {
+        "id": "domain_scope",
+        "values": [
+          "shared_domain",
+          "same_domain_if_fixed",
+          "different_domains",
+          "unknown"
+        ]
+      },
+      {
+        "id": "dimension_alignment",
+        "values": [
+          "same_dimension",
+          "same_dimension_if_fixed",
+          "different_dimensions",
+          "different_dimensions_possible",
+          "unknown"
+        ]
+      },
+      {
+        "id": "unit_of_analysis",
+        "type": "editorial_text"
+      }
+    ],
+    "rule": "Vurder logisk utelukkelse og uttømming bare etter eksplisitt avgrensning av både domene og dimensjon. Behold eldre scope-verdier som historikk; ikke migrer automatisk."
+  },
+  "counts": {
+    "independently_validated_assessments": 33,
+    "validated_dimension_values": 264,
+    "refined_priority_records": 8,
+    "strict_dichotomy_approved": 0
+  },
+  "refinements": [
+    {
+      "article_id": "general:tapere_vinnere",
+      "domain_scope": "same_domain_if_fixed",
+      "dimension_alignment": "same_dimension_if_fixed",
+      "unit_of_analysis": "Aktører i én omstilling; fastsett nettoendring, referanse og tid.",
+      "pole_a": "positiv nettoendring",
+      "pole_b": "negativ nettoendring",
+      "boundary_case": "null nettoendring",
+      "proposed_structure": "contrary_under_specified_conditions",
+      "reason": "Ved ett nettomål er gevinst og tap gjensidig utelukkende, men nullutfall faller utenfor. Ulike mål kan gi begge vurderinger.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:kunstig_lys_naturlig",
+      "domain_scope": "same_domain_if_fixed",
+      "dimension_alignment": "same_dimension_if_fixed",
+      "unit_of_analysis": "Enkeltkildens opphav versus en sammensatt belysningssituasjon.",
+      "pole_a": "menneskeskapt kilde",
+      "pole_b": "naturlig kilde",
+      "boundary_case": "blandet belysning eller uavklart kildeopphav",
+      "proposed_structure": "domain_dependent_partition_candidate",
+      "reason": "Skill kildetype fra situasjon. En binær kildeklassifikasjon forutsetter en eksplisitt konvensjon for grensetilfeller.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:konsensus_kontrovers",
+      "domain_scope": "same_domain_if_fixed",
+      "dimension_alignment": "same_dimension_if_fixed",
+      "unit_of_analysis": "Ett påstandsinnhold, ett fagfellesskap, tidspunkt og terskler for tilslutning og kontrovers.",
+      "pole_a": "bred tilslutning",
+      "pole_b": "vedvarende faglig uenighet",
+      "boundary_case": "begrenset kunnskapsgrunnlag eller uavklart tilslutning",
+      "proposed_structure": "threshold_dependent",
+      "reason": "Et felt kan ha konsensus om en observasjon og kontrovers om en forklaring; relasjonen på samme påstand krever terskler.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:distribuert_robusthet_sentralisert",
+      "domain_scope": "same_domain_if_fixed",
+      "dimension_alignment": "different_dimensions_possible",
+      "unit_of_analysis": "En bestemt styrings- eller driftsfunksjon på ett organisasjonsnivå.",
+      "pole_a": "fordelt styringsfunksjon",
+      "pole_b": "samlet styringsfunksjon",
+      "boundary_case": "hybrid styring",
+      "proposed_structure": "degree_or_hybrid",
+      "reason": "Et system kan ha sentral økonomistyring og distribuert teknisk drift. Robusthet må vurderes separat.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "meta:kvalitet_vs_tempo",
+      "domain_scope": "shared_domain",
+      "dimension_alignment": "different_dimensions",
+      "unit_of_analysis": "Samme arbeidsprosess, kvalitetsegenskap og målt gjennomføringstid.",
+      "pole_a": "høy resultatkvalitet",
+      "pole_b": "høy gjennomføringshastighet",
+      "boundary_case": "begge eller ingen",
+      "proposed_structure": "practical_tension_not_necessary",
+      "reason": "Bedre arbeidsflyt kan gi høyere kvalitet og kortere tid. Kanonisk partner konflikt: tempo–kvalitet beholdes.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "domain_scope": "shared_domain",
+      "dimension_alignment": "different_dimensions",
+      "unit_of_analysis": "Infrastruktur klassifisert etter funksjon og materiell forankring.",
+      "pole_a": "digital funksjon",
+      "pole_b": "materiell komponent",
+      "boundary_case": "en server har begge egenskaper",
+      "proposed_structure": "overlap",
+      "reason": "Digital funksjon og fysisk forankring er kryssende klassifikasjoner.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:lov_sosial_toleranse",
+      "domain_scope": "shared_domain",
+      "dimension_alignment": "different_dimensions",
+      "unit_of_analysis": "Samme aktivitet, jurisdiksjon, tidspunkt og sosialt miljø.",
+      "pole_a": "rettslig tillatelse",
+      "pole_b": "sosial aksept",
+      "boundary_case": "lovlig men sosialt omstridt, eller omvendt",
+      "proposed_structure": "cross_classification",
+      "reason": "Rettslig status og sosial aksept må undersøkes i en todimensjonal matrise.",
+      "status": "editorial_refinement_not_activated"
+    },
+    {
+      "article_id": "general:offentlig_ansvar_privat_leveranse",
+      "domain_scope": "shared_domain",
+      "dimension_alignment": "different_dimensions",
+      "unit_of_analysis": "Samme tjeneste, rettslig ansvar og utførende aktør.",
+      "pole_a": "offentlig ansvar",
+      "pole_b": "privat utførelse",
+      "boundary_case": "offentlig ansvar med privat utførelse",
+      "proposed_structure": "cross_classification",
+      "reason": "Ansvar og utførelse utgjør forskjellige dimensjoner; rettslige plikter må undersøkes konkret.",
+      "status": "editorial_refinement_not_activated"
+    }
+  ],
+  "limitations": [
+    "Redaksjonelle metodepresiseringer, ingen ny ekstern kildekontroll.",
+    "Ingen ny semantisk godkjenning av 33 poster; kun kontroll av de lagrede vurderingene og åtte presiseringsforslag.",
+    "V19 og historiske artikkel-ID-er uendret."
+  ]
+}
