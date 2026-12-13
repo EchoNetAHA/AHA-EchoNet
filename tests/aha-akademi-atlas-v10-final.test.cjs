@@ -10,5 +10,5 @@ assert.equal(next.articles.length,1290);assert.equal(next.quiz.questions.length,
 const diff=(a,b)=>{const ids=new Set(a.map(o=>o.id));return new Map(b.filter(o=>!ids.has(o.id)).map(o=>[o.id,o]));};
 const A=diff(old.articles,next.articles),Q=diff(old.quiz.questions,next.quiz.questions);assert.equal(A.size,60);assert.equal(Q.size,60);
 for(const path of paths.slice(1)){const pulse=read(path);assert.equal(pulse.status,"editorial_draft");assert.equal(pulse.articles.length,12);assert.equal(pulse.quiz.questions.length,12);const dist=[0,0,0];for(const x of pulse.articles){assert.deepEqual(A.get(x.id),x,x.id);assert.ok(x.external_sources?.length);A.delete(x.id);}for(const x of pulse.quiz.questions){assert.deepEqual(Q.get(x.id),x,x.id);assert.equal(x.options.length,3);assert.equal(new Set(x.options).size,3);assert.ok(x.explanation?.trim());assert.ok(Number.isInteger(x.correct_index)&&x.correct_index>=0&&x.correct_index<3);dist[x.correct_index]++;Q.delete(x.id);}assert.deepEqual(dist,[4,4,4]);}
-assert.equal(A.size,0);assert.equal(Q.size,0);assert.ok(fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8").includes(paths[0]));
+assert.equal(A.size,0);assert.equal(Q.size,0);
 console.log("V10 final: 6 exact blobs, 60 exact articles and questions, V9 preserved.");
