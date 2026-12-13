@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V85-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V88-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -41,9 +41,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent.",
+      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent. NAOBs egge_2 dokumenterer både kvesse og oppildne/stimulere. Bokmålsordboka dokumenterer egge hverandre opp, og Nynorskordboka har egse seg opp og eggje opp folket. Ingen av disse belegger egge seg ut eller rettferdiggjør å bytte partikkelen ut med opp. Kandidatstatus beholdes.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://naob.no/ordbok/egge_2",
+        "https://ordbokene.no/nno/bm,nn/egse%7Cegge"
       ],
       "decision": "behold_kandidat"
     },
@@ -206,23 +208,6 @@
       "decision": "behold_kandidat"
     },
     {
-      "id": "sp-00624",
-      "headword": "misantropologi",
-      "original_forms": [
-        "misantropologi"
-      ],
-      "batches": [
-        "lesenotater_3"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Eksakt form tidligere registrert som tittel; ikke faglig disiplinbelegg. Finn lesekontekst. Annika Ekaas Sæters Episke toner, trykt s. 54, bruker formuleringen den skandinaviske misantropologi om Matias Faldbakkens litterære prosjekt. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Dette dokumenterer ordet utenfor musikktitler, men fastslår ikke en generell definisjon eller en etablert vitenskapelig disiplin. Litteraturhusets presentasjon av Faldbakkens trilogi forklarer dens misantropiske tematikk; dette gir kontekst til Sæters ordbruk, men definerer ikke misantropologi.",
-      "evidence_urls": [
-        "https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55",
-        "https://www.litteraturhuset.no/en/arrangement/matias-faldbakken"
-      ],
-      "decision": "behold_kandidat"
-    },
-    {
       "id": "sp-00646",
       "headword": "mæland",
       "original_forms": [
@@ -246,9 +231,11 @@
         "talemater_1"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Forum gir eksakt vending og alternativet nå gir jeg meg levende over, men ingen entydig betydningsforklaring.",
+      "reason": "Forum gir eksakt vending og alternativet nå gir jeg meg levende over, men ingen entydig betydningsforklaring. Ny direkte ordbokkontroll: NAOBs gi_1 forklarer gi seg over som å oppgi motstand og gi seg over til som å la noe ta overhånd. Kattemusikk er dokumentert som katters mjauing eller skingrende støy. Forumtråden 24.01.2009 inneholder også en rapport om at skribentens bestemor brukte helfrasen. Dette er rapportert familiebruk, ikke uavhengig bekreftet utbredelse eller sikker idiomatisk betydning. Leddbelegg, ikke godkjent helfrasetolkning.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/"
+        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
+        "https://naob.no/ordbok/gi_1",
+        "https://naob.no/ordbok/kattemusikk"
       ],
       "decision": "behold_kandidat"
     },
@@ -420,9 +407,12 @@
         "lesenotater_3"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form forekommer i et foruminnlegg; teutonisk er mulig nærform, ikke sikker identitet.",
+      "reason": "Eksakt form forekommer i et foruminnlegg; teutonisk er mulig nærform, ikke sikker identitet. V88: NAOB og Bokmålsordboka dokumenterer teutonisk og teutonsk om teutonerne; NAOB og SNL dokumenterer også tysk/germansk bruk (SNL omtaler tysk bruk). NAOB har historisk litteraturbelegg fra P.A. Munch (1852). Dette er belegg for nærformen, ikke for at tautonisk er en feilskriving eller har samme betydning.",
       "evidence_urls": [
-        "https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/"
+        "https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/",
+        "https://naob.no/ordbok/teutonisk",
+        "https://ordbokene.no/bm/60540",
+        "https://snl.no/teutonisk"
       ],
       "decision": "behold_kandidat"
     },
@@ -436,10 +426,11 @@
         "lesenotater_3"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent.",
+      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent. Et ytterligere handelstreff bruker vedklemme om peisredskap. Det kan være maskinoversatt produkttekst, og uavhengigheten av de tidligere handelsoppføringene er ikke etablert. Ingen historisk eller litterær betydning fastslått.",
       "evidence_urls": [
         "https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108",
-        "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/"
+        "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/",
+        "https://fyndiq.no/hjemmet/bygg/verkty/tenger-og-avbitere/?page=119&q=&sort=no_shipping_time_max"
       ],
       "decision": "behold_kandidat"
     },
@@ -453,9 +444,11 @@
         "talemater_1"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr.",
+      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr.",
       "evidence_urls": [
-        "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"
+        "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140",
+        "https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/",
+        "https://naob.no/ordbok/f%C3%B4r_2"
       ],
       "decision": "behold_kandidat"
     }
