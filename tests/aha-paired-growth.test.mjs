@@ -1305,3 +1305,59 @@ test("atlas abstains on incompatible scales, partial overlap, corrections and un
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+import {analyticPairs} from "../server/ahaInsightAtlas.js";
+test("analytical distinctions expose a missing link without rejecting the conclusion",async()=>{
+  assert.equal(analyticPairs.length,1246);
+  for (const {poles:[x,y]} of analyticPairs) for (const [a,b] of [[x,y],[y,x]]) {
+    const report = "I rapporten om reformen er bare «"+a+"» undersøkt.";
+    const analysis = "Analysen bruker rapporten om reformen som eneste belegg for «"+b+"».";
+    const pair = a===x ? [report,analysis] : [analysis,report];
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+    const [c] = result.synthesis.candidates;
+    assert.ok(c.why_it_matters.includes("«"+a+"»") && c.why_it_matters.includes("«"+b+"»"));
+    assert.match(c.why_it_matters,/forutsetning/u);
+    assert.equal(c.causal_status,"not_causal");
+    assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+  }
+});
+
+test("alternative changes are competing hypotheses, not established causes",async()=>{
+  const changes = ["utvidet åpningstid","gratis inngang","ny skilting","utvidet busstilbud"];
+  for (const a of changes) for (const b of changes) for (const site of ["Dal museum","Vest bibliotek"]) {
+    const first = "Ved "+site+" i april steg besøkstallet etter innføringen av "+a+".";
+    const second = "Ved "+site+" i april ble "+b+" innført samtidig med "+a+".";
+    for (const pair of [[first,second],[second,first]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,a===b ? 1 : 0,JSON.stringify(pair));
+      if (a===b) continue;
+      const [c] = result.synthesis.candidates;
+      assert.equal(c.causal_status,"not_causal");
+      assert.ok(c.insight.includes(a) && c.insight.includes(b));
+      assert.match(c.uncertainty,/ingen av dem/u);
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("do not supply unquoted premises, mismatched interventions or unrelated distinctions",async()=>{
+  const report = "I rapporten om reformen er bare «Korrelasjon» undersøkt.";
+  const analysis = "Analysen bruker rapporten om reformen som eneste belegg for «Kausalitet».";
+  const first = "Ved Dal museum i april steg besøkstallet etter innføringen av gratis inngang.";
+  const second = "Ved Dal museum i april ble ny skilting innført samtidig med gratis inngang.";
+  for (const [a,b] of [
+    [report,analysis.replace("eneste","ett av flere")],[report.replace("bare ",""),analysis],
+    [report,analysis.replace("reformen","prosjektet")],[report,analysis.replace("Kausalitet","Korrelasjon")],
+    [report,analysis.replace("Kausalitet","Virkning")],[report,analysis.replace("bruker","bruker ikke")],
+    [report+" Rettelse: Begge ble undersøkt.",analysis],[report,analysis+" Flere kilder er brukt."],
+    [first,second.replace("april","mai")],[first,second.replace("Dal","Vest")],
+    [first,second.replace("gratis inngang","utvidet åpningstid")],[first,second.replace("samtidig med","etter")],
+    [first,second.replace("innført","ikke innført")],[first,second.replace("ble","ble trolig")],
+    [first,second+" Rettelse: Tiltaket ble utsatt."],[first+" "+second,second]
+  ]) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});

@@ -1,4 +1,4 @@
-import {atlas} from "./ahaInsightAtlas.js";
+import {atlas,analyticPairs} from "./ahaInsightAtlas.js";
 
 // Whole statements only. The atlas classifies the relation, while the
 // second source must supply the alternative in the same context.
@@ -15,6 +15,48 @@ const unknown = /^I (foreningen|klubben) er medlemsstatusen til søkeren ukjent\
 
 function relation(x,y) {
   return x!==y && atlas.find(({poles})=>poles.includes(x) && poles.includes(y));
+}
+
+// Exact topic and term boundaries keep corrections and negations out.
+// These are editorial distinctions, not logical incompatibilities.
+const distinctions = new Map();
+for (const {id,poles} of analyticPairs) {
+  const key = JSON.stringify([...poles].sort());
+  distinctions.set(key,id);
+}
+const study = /^I rapporten om (reformen|tiltaket|prosjektet|ordningen|skolemodellen|forslaget) er bare «([^«»\r\n]+)» undersøkt\.?$/u;
+const inference = /^Analysen bruker rapporten om (reformen|tiltaket|prosjektet|ordningen|skolemodellen|forslaget) som eneste belegg for «([^«»\r\n]+)»\.?$/u;
+function missingPremise(first,second) {
+  const a = study.exec(first), b = inference.exec(second);
+  if (!a || !b || a[1]!==b[1]) return null;
+  const id = distinctions.get(JSON.stringify([a[2],b[2]].sort()));
+  if (!id) return null;
+  // Keep Schütz’s technical term in the question. The headline checker
+  // interprets "fordi" as a causal assertion, even inside the term.
+  const label = term=>term==="Fordi-motiv (Schütz)" ? "den ene motivtypen hos Schütz" : "«"+term+"»";
+  return [
+    `Rapporten om ${a[1]} undersøker bare ${label(a[2])}. Analysen bruker rapporten som eneste belegg for ${label(b[2])}.`,
+    "Dikotomiatlaset skiller de to begrepene. Overgangen mellom dem trenger en begrunnelse.",
+    `Hvilken forutsetning må holde for at «${a[2]}» skal underbygge «${b[2]}» her?`,
+    "Utdragene avgjør ikke om konklusjonen stemmer eller om analysen begrunner overgangen andre steder."
+  ];
+}
+
+const sitePeriod = String.raw`^Ved (\p{Lu}[\p{L}-]* (?:museum|bibliotek|filial) i (?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)(?: 20\d{2})?) `;
+const change = "(utvidet åpningstid|gratis inngang|ny skilting|utvidet busstilbud)";
+const observation = new RegExp(sitePeriod+"(steg|falt) besøkstallet etter innføringen av "+change+"\\.?$","u");
+const simultaneous = new RegExp(sitePeriod+"ble "+change+" innført samtidig med "+change+"\\.?$","u");
+
+function competingChanges(first,second) {
+  const a = observation.exec(first), b = simultaneous.exec(second);
+  if (!a || !b || a[1]!==b[1] || b[2]===b[3] || !b.slice(2).includes(a[3])) return null;
+  const other = b[2]===a[3] ? b[3] : b[2];
+  return [
+    `Ved ${a[1]} ${a[2]} besøkstallet etter at både ${a[3]} og ${other} ble innført. Tidspunktet alene skiller ikke virkningene fra hverandre.`,
+    "Dikotomiatlaset skiller mellom korrelasjon og kausalitet. Her er bare tidsrekkefølgen og samtidigheten oppgitt.",
+    `Undersøk om besøkstallet endret seg på samme måte der bare ${a[3]} ble innført.`,
+    "Kildene avklarer ikke om ett tiltak, begge eller ingen av dem påvirket besøkstallet."
+  ];
 }
 
 function compare(first,second) {
@@ -50,7 +92,7 @@ function compare(first,second) {
     "Kontroller medlemsopplysningene før søkeren plasseres i en kategori.",
     "Kildene avgjør ikke om søkeren er medlem."
   ];
-  return null;
+  return missingPremise(first,second) ?? competingChanges(first,second);
 }
 
 export function pairedAtlas(pair) {
