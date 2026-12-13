@@ -7,12 +7,12 @@ permissions:
 jobs:
   hosted-smoke:
     if: >-
-      github.event.label.name == 'aha-hosted-research-remaining-ten' &&
+      github.event.label.name == 'aha-hosted-scope-audit-five' &&
       github.event.pull_request.number == 1442 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     concurrency:
       group: aha-hosted-research-smoke-1442
       cancel-in-progress: false
@@ -26,8 +26,8 @@ jobs:
           node-version: '22'
       - name: Run isolated tests before any model requests
         run: node --test experiments/insight-reasoning/*.test.mjs
-      - name: Evaluate remaining ten fixed public cases, at most 40 HTTP requests
+      - name: Evaluate five diagnostic cases with scope audit, at most 25 HTTP requests
         env:
           AHA_HOSTED_RESEARCH_OPT_IN: 'yes'
-          AHA_HOSTED_RESEARCH_BATCH: remaining-ten
+          AHA_HOSTED_RESEARCH_BATCH: scope-audit-five
         run: node experiments/insight-reasoning/hosted-smoke.mjs
