@@ -1448,3 +1448,70 @@ test("invitation and response are different limits even with irregular source sp
     }
   }
 });
+
+const surveyParts = ["Dal skole gjennomførte en undersøkelse i mai.","Temaet var skolematen.","Bare elever på siste trinn svarte."];
+const countParts = ["Dal bibliotek sammenlignet april med mars.","Det var flere utlån i april enn i mars.","Samme person kunne telles flere ganger."];
+const surveyView = "Rektor ved Dal skole kommenterte undersøkelsen i mai. Ifølge rektor viser den hva alle elevene mener om skolematen.";
+const countView = "Styret ved Dal bibliotek kommenterte veksten i utlån fra mars til april. Styret tolker den som et tegn på flere lånere.";
+
+test("bind separated observations and limitations to the correct paragraph and speaker",async()=>{
+  for (const [parts,view,detail,expected] of [
+    [surveyParts,surveyView,"Skjemaet ble sendt ut digitalt.","Bare elever på siste trinn svarte."],
+    [countParts,countView,"Tallene ble presentert i en tabell.","Samme person kunne telles flere ganger."]
+  ]) for (const order of [[0,1,2],[0,2,1]]) for (const gap of [" ","\n","\n\n"]) {
+    const [head,a,b] = order.map(i=>parts[i]);
+    const observation = [head,a,detail,"Rapporten ble publisert på nett.",b].join(gap);
+    for (const comment of [view,view.replace(". ",". Møtet ble holdt digitalt. ")]) {
+      for (const pair of [[observation,comment],[comment,observation]]) {
+        const result = await evaluate(...pair);
+        assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+        const [c] = result.synthesis.candidates;
+        assert.ok(c.insight.includes(expected));
+        assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+        assert.deepEqual(result.evidence_sources,[["note","article"]]);
+      }
+    }
+  }
+});
+
+test("preserve qualifiers in longer familiar statements without inventing a new context",async()=>{
+  for (const [lead,end,view] of [
+    ["Dal skole undersøkte synet på skolematen i mai.",surveyParts[2],surveyView],
+    ["I april registrerte Dal bibliotek flere utlån enn i mars.",countParts[2],countView]
+  ]) for (const detail of ["Rapporten ble publisert på nett.","Resultatene ble lagt fram på møtet."]) {
+    const text = [lead,detail,end].join("\n\n");
+    for (const pair of [[text,view],[view,text]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0);
+      assert.deepEqual(result.synthesis.candidates[0].evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("a paragraph with an unresolved change of scope or a correction cannot support a join",async()=>{
+  const cases = [];
+  for (const [parts,view] of [[surveyParts,surveyView],[countParts,countView]]) {
+    const source = parts.join(" ");
+    for (const line of ["Rettelse: Tallene var feil.","Dette gjelder ikke lenger.",
+      "Undersøkelsen ble trukket tilbake.","Vest skole gjennomførte en undersøkelse i mai.",
+      "Tallene gjelder i stedet juni.","En annen rapport kom senere.",parts[0],parts[1],parts[2]]) {
+      cases.push([[parts[0],line,...parts.slice(1)].join(" "),view],[source+" "+line,view],[source,view+" "+line]);
+    }
+    cases.push([parts.slice(0,2).join(" "),view],[parts.slice(1).join(" "),view],
+      [source,view.replace("Dal","Vest")],[source,view.replace(". ",". Rapporten ble publisert på nett. ")],
+      [source,view.replace(". ",". Dette ble senere korrigert. ")],
+      [source+" Rapporten ble publisert på nett.".repeat(15),view]);
+  }
+  const sample = surveyParts.join(" "), counts = countParts.join(" ");
+  cases.push([sample,surveyView.replace("Ifølge rektor","Ifølge elevrådet")],
+    [sample,surveyView.replace("skolematen","skoleveien")],
+    [sample,surveyView.replace("mai","juni")],[sample.replace("Bare","Også"),surveyView],
+    [counts,countView.replace("Styret tolker","Ledelsen tolker")],
+    [counts,countView.replace("utlån","besøk")],[counts.replace("april med mars","mars med april"),countView],
+    [counts.replace("kunne","kunne ikke"),countView]);
+  for (const [source,view] of cases) for (const pair of [[source,view],[view,source]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
