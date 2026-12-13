@@ -1,0 +1,35 @@
+{
+  "status": "candidate_integrity_verified_not_editorial_approval",
+  "tests": {
+    "deterministic": true,
+    "negative_cases": [
+      "stale original",
+      "duplicate edit",
+      "invalid source",
+      "protected quiz",
+      "dangling link",
+      "answer position",
+      "forbidden field"
+    ],
+    "changed_articles": 36,
+    "changed_questions": 3,
+    "preserved_article_ids": 1434,
+    "preserved_question_ids": 1299,
+    "preserved_candidates": 3302,
+    "answer_distribution": [
+      433,
+      433,
+      433
+    ],
+    "source_missing_in_candidate": 0,
+    "metadata_missing_in_candidate": 0
+  },
+  "limitations": [
+    "All source passages require final independent claim-level signoff",
+    "IPCC, US DOE, UK contract guidance: excerpt-only evidence",
+    "OECD scientific advice: abstract only",
+    "Berger/Luckmann quiz: fuller source check",
+    "No live activation; preserve V17 snapshot and source originals"
+  ],
+  "execution": "Pure JS applyCandidate executed in tool runtime, not repository Node/CI."
+}
