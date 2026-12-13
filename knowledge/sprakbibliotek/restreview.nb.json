@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V87-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V88-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -407,9 +407,12 @@
         "lesenotater_3"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form forekommer i et foruminnlegg; teutonisk er mulig nærform, ikke sikker identitet.",
+      "reason": "Eksakt form forekommer i et foruminnlegg; teutonisk er mulig nærform, ikke sikker identitet. V88: NAOB og Bokmålsordboka dokumenterer teutonisk og teutonsk om teutonerne; NAOB og SNL dokumenterer også tysk/germansk bruk (SNL omtaler tysk bruk). NAOB har historisk litteraturbelegg fra P.A. Munch (1852). Dette er belegg for nærformen, ikke for at tautonisk er en feilskriving eller har samme betydning.",
       "evidence_urls": [
-        "https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/"
+        "https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/",
+        "https://naob.no/ordbok/teutonisk",
+        "https://ordbokene.no/bm/60540",
+        "https://snl.no/teutonisk"
       ],
       "decision": "behold_kandidat"
     },
@@ -441,9 +444,11 @@
         "talemater_1"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr.",
+      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr.",
       "evidence_urls": [
-        "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"
+        "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140",
+        "https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/",
+        "https://naob.no/ordbok/f%C3%B4r_2"
       ],
       "decision": "behold_kandidat"
     }

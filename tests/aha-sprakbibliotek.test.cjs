@@ -1653,3 +1653,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V88 – museumsgjenstand og ordboknærform er ikke helfrase- eller formgodkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-01084",["https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/","https://naob.no/ordbok/f%C3%B4r_2"]],["sp-00964",["https://naob.no/ordbok/teutonisk","https://ordbokene.no/bm/60540","https://snl.no/teutonisk"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
