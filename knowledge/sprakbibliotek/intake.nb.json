@@ -13452,7 +13452,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Bildeskapende adjektiv: svært tynn, gjerne med langstrakte proporsjoner, som en figur i Alberto Giacomettis skulpturer. Redaksjonell forklaring basert på det dokumenterte kunstneriske formspråket. Ikke direkte belagt som etablert norsk ord; notatets konkrete kontekst er ukjent.",
+      "meaning": "Bildeskapende adjektiv: svært tynn, gjerne med langstrakte proporsjoner, som en figur i Alberto Giacomettis skulpturer. Redaksjonell forklaring basert på det dokumenterte kunstneriske formspråket. Ikke direkte belagt som etablert norsk ord; notatets konkrete kontekst er ukjent. Liv Lundbergs dikt (giacometti) i Iverksatt sammenligner det lyriske jegets tynne kropp med Giacomettis langstrakte skulpturer. Dette er et selvstendig norsk litterært kontekstbelegg for sammenligningen, ikke attestasjon av sammensetningen giacometti-tynn.",
       "sources": [
         {
           "title": "Store norske leksikon – Alberto Giacometti",
@@ -13460,6 +13460,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Liv Lundberg – Iverksatt, (giacometti), forfatterens UiT-nettside",
+          "url": "https://blogg.uit.no/llu001/bibliografi/217-2/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -25680,7 +25687,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Trolig notatform av malise, som betyr ondskapsfullhet eller skadefryd. NAOB og Bokmålsordboka dokumenterer normalformen malise, men ikke skrivemåten malisè. Betydningen gjelder derfor den sannsynlige normalformen, og aksenten i originalnotatet er ikke verifisert. Originalformen beholdes uendret.",
+      "meaning": "Trolig notatform av malise, som betyr ondskapsfullhet eller skadefryd. NAOB og Bokmålsordboka dokumenterer normalformen malise, men ikke skrivemåten malisè. Betydningen gjelder derfor den sannsynlige normalformen, og aksenten i originalnotatet er ikke verifisert. Originalformen beholdes uendret. Nynorskordboka bekrefter den samme normalformen og betydningen. Ordsamlingen Moro med ord og uttrykk, 28.04.2023, beskriver dialektale utvidelser av malise til blant annet påfunn og mistak. Dette er sekundærkontekst, ikke sikker betydning eller aksentbelegg for malisè.",
       "sources": [
         {
           "title": "NAOB – malise (normalform, betydning)",
@@ -25695,6 +25702,20 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Nynorskordboka – malise (normalform)",
+          "url": "https://ordbokene.no/nn/malise",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Moro med ord og uttrykk – Dagens ord II, Malise(r), 28.04.2023 (dialektal sekundærkontekst)",
+          "url": "https://ordoguttrykk.wordpress.com/2020/05/13/dagens-ord-ii/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -26506,7 +26527,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått. Den eksakte skrivemåten Misantropologi er også dokumentert som albumtittel hos det norske bandet Myrlik666, med utgivelsesår 2025 i Apple Music. Dette er et tittelbelegg, ikke sikker attestasjon av et norsk fellesnavn eller en definisjon; ordformflagget beholdes inntil slik bruk er belagt.",
+      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått. Den eksakte skrivemåten Misantropologi er også dokumentert som albumtittel hos det norske bandet Myrlik666, med utgivelsesår 2025 i Apple Music. Dette er et tittelbelegg, ikke sikker attestasjon av et norsk fellesnavn eller en definisjon; ordformflagget beholdes inntil slik bruk er belagt. Bandets egen albumside daterer den digitale utgivelsen til 3. november 2025. Denne primærkilden presiserer V105s årstall, men er fortsatt bare tittelbelegg.",
       "sources": [
         {
           "title": "Gary Saul Morson – Introduction, Prosaics and Other Provocations (2013)",
@@ -26539,6 +26560,13 @@
         {
           "title": "Apple Music – Myrlik666, albumet Misantropologi (2025; tittelbelegg, ikke definisjon)",
           "url": "https://music.apple.com/us/artist/myrlik666/1750760312",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Myrlik666 – Misantropologi, direkte albumside, 03.11.2025",
+          "url": "https://myrlik666.bandcamp.com/album/misantropologi-2",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
