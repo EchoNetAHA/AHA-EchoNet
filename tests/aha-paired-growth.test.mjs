@@ -1239,3 +1239,69 @@ test("topic variants preserve quotes and cannot erase negation or infer shared m
     assert.deepEqual(c.evidence.map(e=>e.quote),pair);
   }
 });
+
+const atlasCases = [
+  ["suppen","varm","kald","lunken"],
+  ["reisen","lang","kort","middels lang"],
+  ["sekken","lett","tung","middels tung"],
+  ["leveringen","rask","langsom","middels rask"]
+];
+const combinedPairs = [["frihet","ansvar"],["frihet","likhet"],["kontroll","omsorg"],
+  ["stat","marked"],["individ","miljø"],["biologi","kontekst"]];
+
+test("atlas keeps middle positions, combinations and unknown status distinct",async()=>{
+  const cases = [];
+  for (const [subject,a,b,middle] of atlasCases) for (const [x,y] of [[a,b],[b,a]]) {
+    cases.push(["Rapporten beskriver "+subject+" som enten "+x+" eller "+y+".",
+      "Notatet beskriver "+subject+" som "+middle+".","mellomposisjon"]);
+  }
+  for (const [a,b] of combinedPairs) for (const [x,y] of [[a,b],[b,a]]) for (const scope of ["skolemodellen","reformen"]) {
+    cases.push(["I rapporten om "+scope+" står valget mellom "+x+" og "+y+".",
+      "I analysen av "+scope+" kombineres "+y+" og "+x+".","kombinasjon"]);
+  }
+  cases.push(["Registeret skiller mellom medlem og ikke-medlem i foreningen.",
+    "I foreningen er medlemsstatusen til søkeren ukjent.","kunnskap"]);
+  for (const [a,b,kind] of cases) {
+    let prior;
+    for (const pair of [[a,b],[b,a]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.equal(c.causal_status,"not_causal");
+      assert.ok(c.insight.toLowerCase().includes(kind),c.insight);
+      assert.ok(c.abstraction.includes("Dikotomiatlaset"));
+      if (prior) assert.equal(c.insight,prior);
+      prior=c.insight;
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("atlas abstains on incompatible scales, partial overlap, corrections and unknown alternatives",async()=>{
+  const cases = [];
+  for (const [subject,a,b,mid] of atlasCases) {
+    const first = "Rapporten beskriver "+subject+" som enten "+a+" eller "+b+".";
+    const second = "Notatet beskriver "+subject+" som "+mid+".";
+    for (const other of [second.replace(mid,a),second.replace(mid,"ikke "+a),
+      second.replace(mid,"kanskje "+mid),second.replace(subject,subject==="suppen"?"reisen":"suppen"),
+      second+" Rettelse: Beskrivelsen er trukket tilbake."]) cases.push([first,other]);
+    cases.push([first.replace(a+" eller",b+" eller"),second]);
+  }
+  for (const [a,b] of combinedPairs) {
+    const first = "I rapporten om reformen står valget mellom "+a+" og "+b+".";
+    const second = "I analysen av reformen kombineres "+a+" og "+b+".";
+    for (const other of [second.replace("reformen","forslaget"),second.replace("kombineres","kombineres ikke"),
+      second.replace(" og "+b," og "+a),second.replace(" og "+b," og tillit"),
+      second.replace("kombineres","nevnes"),second+" Rettelse: Analysen er utdatert."]) cases.push([first,other]);
+  }
+  const register = "Registeret skiller mellom medlem og ikke-medlem i klubben.";
+  const status = "I klubben er medlemsstatusen til søkeren ukjent.";
+  cases.push([register,status.replace("klubben","foreningen")],[register,status.replace("ukjent","avklart")],
+    [register,status.replace("ukjent","ikke ukjent")],[register+" "+status,status],
+    ["I rapporten om reformen står valget mellom pris og kvalitet.","I analysen av reformen kombineres pris og kvalitet."]);
+  for (const [a,b] of cases) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
