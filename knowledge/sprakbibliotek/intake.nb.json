@@ -14,7 +14,8 @@
     "ordskatt_02",
     "ordskatt_03",
     "ordskatt_04",
-    "ordskatt_05"
+    "ordskatt_05",
+    "ordskatt_06"
   ],
   "entries": [
     {
@@ -51410,6 +51411,583 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01262",
+      "headword": "måneskinn",
+      "original_forms": [
+        "måneskinn"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lys som kommer fra månen.",
+      "sources": [
+        {
+          "title": "NAOB – måneskinn",
+          "url": "https://naob.no/ordbok/m%C3%A5neskinn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01263",
+      "headword": "duggfall",
+      "original_forms": [
+        "duggfall"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dannelse og avsetning av dugg.",
+      "sources": [
+        {
+          "title": "NAOB – duggfall",
+          "url": "https://naob.no/ordbok/duggfall",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01264",
+      "headword": "sjørokk",
+      "original_forms": [
+        "sjørokk"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sjøvann som virvles opp i storm; sjødrev.",
+      "sources": [
+        {
+          "title": "NAOB – sjørokk",
+          "url": "https://naob.no/ordbok/sj%C3%B8rokk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01265",
+      "headword": "havgule",
+      "original_forms": [
+        "havgule"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vind inn mot land fra havet.",
+      "sources": [
+        {
+          "title": "NAOB – havgule",
+          "url": "https://naob.no/ordbok/havgule",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hafgula eller hafgola, sammensatt av hav og substantivet gule.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – havgule",
+            "url": "https://naob.no/ordbok/havgule",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01266",
+      "headword": "solgløtt",
+      "original_forms": [
+        "solgløtt"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kort glimt av sol, særlig gjennom et skydekke; også brukt billedlig.",
+      "sources": [
+        {
+          "title": "NAOB – solgløtt",
+          "url": "https://naob.no/ordbok/solgl%C3%B8tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01267",
+      "headword": "daggry",
+      "original_forms": [
+        "daggry"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tiden om morgenen da dagslyset bryter frem.",
+      "sources": [
+        {
+          "title": "NAOB – daggry",
+          "url": "https://naob.no/ordbok/daggry",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteledd er gry.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – daggry",
+            "url": "https://naob.no/ordbok/daggry",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01268",
+      "headword": "sjødrev",
+      "original_forms": [
+        "sjødrev"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vann og skum som driver fra opprørt sjø.",
+      "sources": [
+        {
+          "title": "NAOB – sjødrev",
+          "url": "https://naob.no/ordbok/sj%C3%B8drev",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01269",
+      "headword": "sjøføyke",
+      "original_forms": [
+        "sjøføyke"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppvirvlet sjøsprøyt; sjørokk eller sjødrev.",
+      "sources": [
+        {
+          "title": "NAOB – sjøføyke",
+          "url": "https://naob.no/ordbok/sj%C3%B8f%C3%B8yke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteledd er føyke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjøføyke",
+            "url": "https://naob.no/ordbok/sj%C3%B8f%C3%B8yke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01270",
+      "headword": "landgul",
+      "original_forms": [
+        "landgul"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vind fra land, i motsetning til havgule.",
+      "sources": [
+        {
+          "title": "NAOB – landgul",
+          "url": "https://naob.no/ordbok/landgul",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteledd er substantivet gul.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landgul",
+            "url": "https://naob.no/ordbok/landgul",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01271",
+      "headword": "dønning",
+      "original_forms": [
+        "dønning"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lange, rolige havbølger eller en enkelt slik bølge.",
+      "sources": [
+        {
+          "title": "NAOB – dønning",
+          "url": "https://naob.no/ordbok/d%C3%B8nning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk düning, av (sik) dünen, å svulme eller strekke seg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dønning",
+            "url": "https://naob.no/ordbok/d%C3%B8nning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01272",
+      "headword": "båredrag",
+      "original_forms": [
+        "båredrag"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bevegelsen eller draget fra bølgene.",
+      "sources": [
+        {
+          "title": "NAOB – båredrag",
+          "url": "https://naob.no/ordbok/b%C3%A5redrag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd er båre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – båredrag",
+            "url": "https://naob.no/ordbok/b%C3%A5redrag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01273",
+      "headword": "svaberg",
+      "original_forms": [
+        "svaberg"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nakent, glatt berg med skrånende flate.",
+      "sources": [
+        {
+          "title": "NAOB – svaberg",
+          "url": "https://naob.no/ordbok/svaberg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01274",
+      "headword": "havbrus",
+      "original_forms": [
+        "havbrus"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lyd fra havet, særlig når bølger brytes mot land.",
+      "sources": [
+        {
+          "title": "NAOB – havbrus",
+          "url": "https://naob.no/ordbok/havbrus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01275",
+      "headword": "havdis",
+      "original_forms": [
+        "havdis"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lett tåke som oppstår når varm luft møter kjølig havvann.",
+      "sources": [
+        {
+          "title": "NAOB – havdis",
+          "url": "https://naob.no/ordbok/havdis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01276",
+      "headword": "tåkedis",
+      "original_forms": [
+        "tåkedis"
+      ],
+      "batches": [
+        "ordskatt_06"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svært lett tåke.",
+      "sources": [
+        {
+          "title": "NAOB – tåkedis",
+          "url": "https://naob.no/ordbok/t%C3%A5kedis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -51456,7 +52034,8 @@
     "ordskatt_02": "Ordskatten – litterære ord og sinnelag",
     "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag",
     "ordskatt_04": "Ordskatten – dagning, natur og sanser",
-    "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag"
+    "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag",
+    "ordskatt_06": "Ordskatten – hav, vær og lys"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
