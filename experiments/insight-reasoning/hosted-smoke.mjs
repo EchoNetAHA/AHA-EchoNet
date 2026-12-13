@@ -19,7 +19,7 @@ PREMISE_B: hva sitatet støtter
 RATIONALE: kort etterprøvbar begrunnelse
 LIMITATION: konkret begrensning eller grunn til å avstå
 NEXT_CHECK: neste undersøkelse
-Ved abstain: behold etikettene, la alle felt unntatt STATUS, EPISTEMIC og LIMITATION være tomme.`,
+Ved abstain: EPISTEMIC skal være none og CLAIM skal være tomt. Angi begrunnelse i RATIONALE og LIMITATION, velg ett utdrag fra hver kilde hvis de forklarer hvorfor konklusjonen ikke holder. NEXT_CHECK kan være tomt. Hvis du ikke velger utdrag, skal QUOTE_A, PREMISE_A, QUOTE_B, PREMISE_B, RATIONALE og NEXT_CHECK være tomme.`,
  aha_review:`Svar med nøyaktig to linjer, vanlig tekst uten markdown.
 VERDICT: accept eller reject
 REASON: faglig begrunnelse`
@@ -104,8 +104,8 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
 }
 export async function main(){
  if(process.env.AHA_HOSTED_RESEARCH_OPT_IN!=="yes")throw Error("explicit_opt_in_required");
- const cases=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8")).filter(c=>["P01","P05"].includes(c.id));
- if(cases.length!==2||new Set(cases.map(c=>c.id)).size!==2||cases.some(c=>c.public_sources!==true))throw Error("unexpected_corpus");
+ const cases=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8")).filter(c=>["P01","P02","P03","P05","P09","P12"].includes(c.id));
+ if(cases.length!==6||new Set(cases.map(c=>c.id)).size!==6||cases.some(c=>c.public_sources!==true))throw Error("unexpected_corpus");
  for(const c of cases){
   const outcome=await runHostedCase(c);
   console.log("AHA_HOSTED_RESEARCH_RESULT "+JSON.stringify(outcome));
