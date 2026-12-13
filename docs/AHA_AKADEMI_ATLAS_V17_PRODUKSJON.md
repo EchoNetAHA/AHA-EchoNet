@@ -1,0 +1,7 @@
+# V17 – avstemming av parallell pulje 116
+
+V13 er merget i 64d4d3ed96fffcb2648bfef34bda34b7b4d5e445 etter 5/5 CI. History Go-grenen fikk en parallell pulje 116 i 9583ac89d54aeb92614add2e7eb28c0393941782, med 12 artikler om moralsosiologi og 12 spørsmål med samme ID-er som AHAs egen pulje 116 (nettverkssosiologi). Originalen er bevart byteidentisk i knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-116.json, blob b0a07c8ce95df97d7faec6e46bd1333de0ab4144. AHA-pulje 116 beholdes uendret. Restmaterialet får puljenummer 117, beholder artikkel-ID-ene, og får spørsmåls-ID soc117-q01–q12 med eksplisitt 1:1-migreringstabell. Ingen innholdsoverskriving. V17: 1434 artikler, 1299 spørsmål, 6027 tidligere objekter bevart. Redaksjonell utkaststatus og kildenes opprinnelige evidensnivå beholdes. Ingen ny fulltekstverifikasjon påstått.
+
+Ordinær importgrense forblir 113. Dette er en særskilt konfliktavstemming, ikke gjenåpning av migreringen. Videre nye fagpuljer skal bare skrives i AHA. History Go-grenen beholdes og formelt kildeeierskap avventer produksjonsbevis og avklaring av parallelle arbeidsløp. Alle 25 parallelle main-filer bevart uendret.
+
+V13-publisering og separat live-verifikasjon er nå bestått: https://github.com/EchoNetAHA/AHA-EchoNet/actions/runs/49108020751 og https://github.com/EchoNetAHA/AHA-EchoNet/actions/runs/49108097276. De tre restoriginalene 114–116 er kontrollert på GitHub. Se oppdatert overleveringsdokument for gjenstående V17-gates.

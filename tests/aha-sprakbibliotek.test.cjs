@@ -1791,7 +1791,8 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
 assert.equal(byWord('nitid').status,'kildekontrollert');
 assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
 assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
-assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
+// V99 rejected two OCR hits; V102 subsequently documents a genuine printed variant.
+assert.ok(byWord('køpenickade').review_flags.includes('normalisering_må_kontrolleres'));
 
 // V101 – historisk uttrykksbelegg uten godkjenning av eksakt notatform.
 {
@@ -1800,4 +1801,14 @@ assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
  assert.ok(row.review_flags.includes('uavklart_form'));
  assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,/ikke en universell definisjon/);
+}
+
+// V102 – actual printed variant, not normative spelling.
+{
+ const row=byWord('køpenickade');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
+ assert.ok(row.sources.some(s=>s.url==='https://www.ishavsmuseet.no/wp-content/uploads/2023/02/isflaket-3-2022-.pdf#page=41'));
+ assert.match(row.meaning,/ikke en normert skrivemåte/);
 }

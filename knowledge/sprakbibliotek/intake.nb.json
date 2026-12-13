@@ -23551,10 +23551,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form",
         "normalisering_må_kontrolleres"
       ],
-      "meaning": "Bedrag der noen opptrer under falsk identitet, særlig ved å utgi seg for å ha myndighet. Ordbokens oppslagsform er køpenickiade.",
+      "meaning": "Bedrag der noen opptrer under falsk identitet, særlig ved å utgi seg for å ha myndighet. Ordbokens oppslagsform er køpenickiade. Formen køpenickade er direkte belagt i John Giævers tekst Amerika oppdager Andresen, gjengitt i Isflaket nr. 3 (2022), s. 41, om en forveksling av personer og en uriktig militær grad. Sidebildet er kontrollert. Dette dokumenterer en faktisk trykt variant, ikke en normert skrivemåte; originalpubliseringens dato og notatets opphav er ikke fastslått.",
       "sources": [
         {
           "title": "NAOB – Det Norske Akademis ordbok",
@@ -23562,6 +23561,13 @@
           "supports": "meaning, word_class",
           "verification": "verified",
           "checked_on": "2026-12-08"
+        },
+        {
+          "title": "John Giæver – Amerika oppdager Andresen, Isflaket nr. 3 (2022), s. 41, arkivgjengivelse",
+          "url": "https://www.ishavsmuseet.no/wp-content/uploads/2023/02/isflaket-3-2022-.pdf#page=41",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
