@@ -2192,3 +2192,25 @@ test("branching models preserve unknowns, distinguish AND/OR and require exact i
     assert.equal(evaluateDependencyNetwork(rules,facts).available,expected);
   }
 });
+
+test("visit targets hold for all, none or some feasible totals",async()=>{
+  const left=report("Lokalavisen","120")+" Datagrunnlaget består av datasett DM-2025-01. Hvert besøk er telt én gang. Minst 20 av besøkene finnes også i datasett DM-2025-02.";
+  const right=report("Fagbladet","90")+" Datagrunnlaget består av datasett DM-2025-02. Hvert besøk er telt én gang. Høyst 30 av besøkene finnes også i datasett DM-2025-01.";
+  const goal=(op,n)=>" Det samlede målet er "+op+" "+n+" forskjellige besøk.";
+  const yes="Målet er nådd.", no="Målet er ikke nådd.", maybe="Det er uavklart om målet er nådd.";
+  const checks={"minst":(x,n)=>x>=n,"over":(x,n)=>x>n,"høyst":(x,n)=>x<=n,"under":(x,n)=>x<n,"nøyaktig":(x,n)=>x===n};
+  for(const [op,check] of Object.entries(checks)) {
+    for(const n of [179,180,185,190,191]) {
+      const outcomes=Array.from({length:11},(_,i)=>check(180+i,n));
+      const verdict=outcomes.every(Boolean)?yes:outcomes.some(Boolean)?maybe:no;
+      await compareDocuments(left+goal(op,n),right,"pattern","180–190 forskjellige besøk. "+verdict);
+    }
+  }
+  const target=goal("nøyaktig",180);
+  await compareDocuments(left.replace("Minst 20","Minst 30")+target,right+target,"pattern","180 forskjellige besøk. "+yes);
+  await compareDocuments(left+target,right+goal("minst",180),null);
+  await compareDocuments(left+target,right+goal("nøyaktig",181),null);
+  await compareDocuments(left.replace("Minst 20","Minst 31")+target,right,"tension","ikke kan forenes");
+  for(const bad of [target.replace("besøk","personer"),target+" Målet ble endret.",goal("rundt",180)])
+    await compareDocuments(left+bad,right,null);
+});

@@ -117,17 +117,41 @@ const sharedVisits = new RegExp("^Hvert besøk er telt én gang\\. "+
   "(?:(Nøyaktig|Minst|Høyst) ("+visitNumber+")|Mellom ("+visitNumber+") og ("+visitNumber+"))"+
   " av besøkene finnes også i datasett ("+datasetId+")\\.$","u");
 
+const visitGoal = new RegExp("^Det samlede målet er (minst|over|høyst|under|nøyaktig) ("+visitNumber+") forskjellige besøk\\.$","u");
+
+function assessVisitGoal(goal,min,max) {
+  const [,op,value] = goal;
+  const n = Number(value);
+  // Each integer in the union interval is attainable. Equality can hold
+  // strictly inside it even if neither endpoint meets the target.
+  const [from,to] = {
+    minst:[n,Infinity],over:[n+1,Infinity],høyst:[0,n],under:[0,n-1],nøyaktig:[n,n]
+  }[op];
+  const [verdict,reason] = min>=from && max<=to
+    ? ["Målet er nådd.","Alle mulige besøkstall oppfyller kravet."]
+    : max<from || min>to
+      ? ["Målet er ikke nådd.","Ingen mulige besøkstall oppfyller kravet."]
+      : ["Det er uavklart om målet er nådd.","Bare noen av de mulige besøkstallene oppfyller kravet. Avklar overlappen før du konkluderer."];
+  const total = min===max ? min : min+"–"+max;
+  return ["pattern","Til sammen dekker datasettene "+total+" forskjellige besøk. "+verdict,
+    "Trekk de felles besøkene fra summen én gang. Størst overlapp gir det laveste samlede besøkstallet.",
+    reason,
+    "Vurderingen forutsetter at kildene har identifisert felles besøk korrekt."];
+}
+
 function readVisitIntersection(quote) {
   const [statement,basis,...details] = quote.split(/\.\s+/u);
   const record = datasetReport.exec(statement)?.groups;
   const ids = readDatasetList(dataBasis.exec(basis+".")?.[1]);
-  const intersection = sharedVisits.exec(details.join(". "));
+  const goal = visitGoal.exec(details.at(-1));
+  const description = goal ? details.slice(0,-1).join(". ")+"." : details.join(". ");
+  const intersection = sharedVisits.exec(description);
   if (record?.metric!=="besøk" || record.qualifier || ids?.length!==1 || !intersection) return null;
   const [,word,count,start,end,other] = intersection;
   const [low,high] = word
     ? interval({qualifier:word==="Nøyaktig" ? undefined : word.toLowerCase(),count})
     : [Number(start),Number(end)];
-  return low<=high ? {...record,id:ids[0],other,low,high} : null;
+  return low<=high ? {...record,id:ids[0],other,low,high,goal} : null;
 }
 
 function compareVisitIntersections(a,b) {
@@ -141,6 +165,9 @@ function compareVisitIntersections(a,b) {
     "Kontroller hvordan kildene har identifisert samme besøk.",
     "Opplysningene gir ikke et entydig samlet besøkstall."];
   const sum = Number(a.count)+Number(b.count);
+  if (a.goal && b.goal && a.goal[0]!==b.goal[0]) return null;
+  const goal = a.goal ?? b.goal;
+  if (goal) return assessVisitGoal(goal,sum-high,sum-low);
   // More shared visits mean fewer distinct visits, reversing the endpoints.
   if (low<high) return ["pattern","Til sammen dekker datasettene "+(sum-high)+"–"+(sum-low)+" forskjellige besøk.",
     "Størst mulig overlapp gir færrest forskjellige besøk. Overlappen kan ikke overstige det minste besøkstallet.",
