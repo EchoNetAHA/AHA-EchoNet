@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V89-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V90-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -186,7 +186,7 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form i ordliste fra 2007 og ordsamling fra 2025; ingen definisjon. Mulig avhengighet mellom listene.",
+      "reason": "Eksakt form i ordliste fra 2007 og ordsamling fra 2025; ingen definisjon. Mulig avhengighet mellom listene. V90: Direkte sammenligning av forumlisten 11.11.2007 og Grubis 25.06.2025 viser samme sjeldne form mellom lasaron og last og brast, etterfulgt av lathans og latsabb. Felles ordrekkefølge støtter mulig felles kilde, men beviser ikke kopieringsretning. Foruminnlegget oppgir at listen er funnet på Facebook. Ingen uavhengig definisjon.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://grubstad.blogspot.com/2025/06/blog-post.html"
@@ -203,7 +203,7 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon.",
+      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
@@ -266,9 +266,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Eksakt form i norsk ordliste. Utenlandske homografer er ikke norsk betydningsbelegg.",
+      "reason": "Eksakt form i norsk ordliste. Utenlandske homografer er ikke norsk betydningsbelegg. V90: Cassell's Latin Dictionary, digital gjengivelse, dokumenterer pistus som perfektum passivt partisipp av pinso (stampe, knuse). Dag Orseth, Om Aura, Patron, Revolution og tolkning av navn på travhester, Namn og Nemne 35 (2018), trykt s. 70, tabell 3 (visuelt kontrollert), knytter travhestnavnet Pistus til latin med omtrentlig betydning slått, dengt. Artikkelen understreker at navngiverens intensjon kan være ukjent. Eksakt latinsk form er belagt; ingen sikker kobling til den norske ordlisteformen. Behold kandidat.",
       "evidence_urls": [
-        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://latindictionary.io/entry/pinso-pinsere-pinsi-pistus",
+        "https://ojs.novus.no/index.php/NON/article/download/1625/1609/2083#page=16"
       ],
       "decision": "behold_kandidat"
     },
@@ -282,9 +284,11 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng.",
+      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng. V90: Arne Stade, Försvar av kust – försvar vid kust?, Svensk Tidskrift 1953, trykt s. 479 og 485 (begge sidebilder kontrollert), bruker både rommelsk og rommelska försvarsprinciperna. Det styrker historisk svensk adjektivbelegg i faglig kontekst, men ikke den eksakte norske frasen eller en fast strategidefinisjon. PDF og HTML er samme kilde.",
       "evidence_urls": [
-        "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/"
+        "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/",
+        "https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=3",
+        "https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=9"
       ],
       "decision": "behold_kandidat"
     },

@@ -1675,3 +1675,16 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V90 – kildeavhengighet, latinsk form og svensk nærfrase
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00725",["https://latindictionary.io/entry/pinso-pinsere-pinsi-pistus","https://ojs.novus.no/index.php/NON/article/download/1625/1609/2083#page=16"]],["sp-00567",[]],["sp-00581",[]],["sp-00784",["https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=3","https://www.svensktidskrift.se/arkiv100/1953/57%20F%C3%B6rsvar%20av%20kust%20-%20f%C3%B6rsvar%20vid%20kust.pdf#page=9"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+ assert.match(review.entries.find(e=>e.id==='sp-00567').reason,/mulig felles kilde/);
+ assert.match(review.entries.find(e=>e.id==='sp-00725').reason,/ingen sikker kobling/);
+}
