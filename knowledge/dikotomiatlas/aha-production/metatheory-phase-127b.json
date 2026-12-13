@@ -1,0 +1,797 @@
+{
+  "schema": "aha_atlas_metatheory_assessment_v1",
+  "phase": "127B",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "framework_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "revision_manifest_blob": "0524b822c60c5a5bfc1fa2426ea5cef772f43e0b",
+  "counts": {
+    "assessed_records": 33,
+    "meta_records": 8,
+    "revised_records": 25,
+    "distinct_axes_within_selection": 33,
+    "strict_dichotomies_established": 0,
+    "relation_distribution": {
+      "practical_tension": 8,
+      "analytic_distinction": 23,
+      "other": 2
+    },
+    "validated_dimension_values": 264
+  },
+  "assessments": [
+    {
+      "article_id": "meta:ideal_vs_drift",
+      "poles": [
+        "Ideal",
+        "Drift"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et ideal kan realiseres gjennom velfungerende drift; spenning oppstår ved ressurskonflikt.",
+      "editorial_reason": "Driftskrav må ikke uten videre forstås som avvik fra idealet.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:faglig_integritet_vs_systempress",
+      "poles": [
+        "Faglig integritet",
+        "Systempress"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Institusjonelle krav kan beskytte faglig forsvarlighet, ikke bare true den.",
+      "editorial_reason": "Undersøk kravets innhold og faktisk handlingsrom.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:kvalitet_vs_tempo",
+      "poles": [
+        "Kvalitet",
+        "Tempo"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Bedre arbeidsflyt kan gi både høyere kvalitet og raskere utførelse.",
+      "editorial_reason": "Behold egen proveniens, men tell aksen sammen med conflict:tempo_vs_kvalitet.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review",
+      "canonical_axis_id": "conflict:tempo_vs_kvalitet"
+    },
+    {
+      "article_id": "meta:synlighet_vs_substans",
+      "poles": [
+        "Synlighet",
+        "Substans"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et faglig solid arbeid kan også være synlig.",
+      "editorial_reason": "Synlighet er ikke et mål på substans alene.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:autonomi_vs_lojalitet",
+      "poles": [
+        "Autonomi",
+        "Lojalitet"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Selvstendig kritikk kan være lojal mot et felles formål.",
+      "editorial_reason": "Det konstruerte enten–eller-utsagnet er en mulig falsk motsetning, ikke dokumentasjon på faktisk argumentasjon.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:menneske_vs_organisasjon",
+      "poles": [
+        "Menneske",
+        "Organisasjon"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Organisasjoner kan utformes for å ivareta enkeltpersoner.",
+      "editorial_reason": "Ikke behandle person og organisasjon som uttømmende alternativer.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:mening_vs_reproduksjon",
+      "poles": [
+        "Mening",
+        "Reproduksjon"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Gjentatt praksis kan skape og vedlikeholde mening.",
+      "editorial_reason": "Skille erfaring av mening fra reproduksjon av praksis.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "meta:utvikling_vs_stabilitet",
+      "poles": [
+        "Utvikling",
+        "Stabilitet"
+      ],
+      "legacy_relation_type": null,
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Stabile institusjoner kan muliggjøre fornyelse.",
+      "editorial_reason": "Angi nivå og tidsrom; konstruert enten–eller er ikke empirisk belegg.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:modell_virkelighet",
+      "poles": [
+        "Modell",
+        "Virkelighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En modell er selv et objekt eller en praksis i virkeligheten, samtidig som den representerer et målfenomen.",
+      "editorial_reason": "Skille representasjon fra det representerte; ikke to uttømmende ontologiske klasser.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:objektivitet_situert_kunnskap",
+      "poles": [
+        "Objektivitet",
+        "Situert kunnskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Posisjonsbevisst forskning kan samtidig følge krav om kritisk etterprøving.",
+      "editorial_reason": "Ikke behandle situert kunnskap som negasjon av objektivitet.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:objektivitet_perspektiv",
+      "poles": [
+        "Objektivitet",
+        "Perspektiv"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Flere perspektiver kan bidra til å avdekke skjevheter.",
+      "editorial_reason": "Ikke enhver perspektivmangfoldig prosess er objektiv.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:evidens_hypotese",
+      "poles": [
+        "Evidens",
+        "Hypotese"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "categorical",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En observasjon kan støtte en hypotese; samme utsagn kan i en annen undersøkelse fungere som hypotese eller evidens.",
+      "editorial_reason": "Klassifiser epistemisk rolle i en bestemt slutning.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:metodekritikk_vitenskapelig_autoritet",
+      "poles": [
+        "Metodekritikk",
+        "Vitenskapelig autoritet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En faglig autoritet kan selv utføre og imøtekomme metodekritikk.",
+      "editorial_reason": "Kritikk er ikke i seg selv en avvisning av ekspertise.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:konsensus_kontrovers",
+      "poles": [
+        "Konsensus",
+        "Kontrovers"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et felt kan ha bred enighet om ett funn og strid om forklaringene.",
+      "editorial_reason": "Angi påstand, fagfellesskap og tidspunkt; konsensus utelukker ikke all dissens.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:finansiering_forskning",
+      "poles": [
+        "Finansiering",
+        "Forskning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Finansiering muliggjør forskning, men kan påvirke prioriteringene.",
+      "editorial_reason": "En betingelse eller påvirkningsfaktor er ikke det motsatte av aktiviteten.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:makt_sannhet",
+      "poles": [
+        "Makt",
+        "Sannhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et autorisert utsagn kan være sant eller falskt.",
+      "editorial_reason": "Skille sosial autorisering fra epistemisk eller semantisk vurdering.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:data_modell",
+      "poles": [
+        "Data",
+        "Modell"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Modellbearbeidet informasjon kan være data i en ny analyse.",
+      "editorial_reason": "Epistemiske roller kan overlappe.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:ekspertmakt_offentlighet",
+      "poles": [
+        "Ekspertmakt",
+        "Offentlighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Eksperter kan delta i åpne offentlige diskusjoner.",
+      "editorial_reason": "Innflytelse og meningsarena er ikke symmetriske kategorier.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:institusjon_praksis",
+      "poles": [
+        "Institusjon",
+        "Praksis"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Institusjonelle regler kan realiseres gjennom sosial praksis.",
+      "editorial_reason": "Praksis kan være konstituerende, ikke bare avvikende.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:ansvar_innovasjon",
+      "poles": [
+        "Ansvar",
+        "Innovasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Ansvarlig innovasjon kan omfatte risikovurdering under utviklingen.",
+      "editorial_reason": "Funksjonell integrasjon kan forekomme; ansvar er bredere enn innovasjonspraksis.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "poles": [
+        "Teknologi som frigjøring",
+        "teknologi som kontroll"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Samme teknologi kan gi noen handlingsrom og andre kontrollmuligheter.",
+      "editorial_reason": "Angi aktør, funksjon og styringsforhold.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:tapere_vinnere",
+      "poles": [
+        "Tapere",
+        "vinnere"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Ved én fast resultatindikator kan positive og negative endringer utelukke hverandre; uendret resultat er et tredje tilfelle.",
+      "editorial_reason": "Klassifiser som kontrær bare under en eksplisitt fast indikator, referanse og periode.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:fremskritt_kostnader",
+      "poles": [
+        "Fremskritt",
+        "kostnader"
+      ],
+      "legacy_relation_type": "avveining",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En forbedring kan kreve investeringer.",
+      "editorial_reason": "Avveining er mulig, ikke en nødvendig negativ sammenheng.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "poles": [
+        "Digital infrastruktur",
+        "fysisk infrastruktur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et datasenter er både materiell og digital infrastruktur.",
+      "editorial_reason": "Funksjonell og materiell kategori kan overlappe.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:globale_effekter_lokale_konsekvenser",
+      "poles": [
+        "Globale effekter",
+        "lokale konsekvenser"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En global prosess kan ha lokale virkninger.",
+      "editorial_reason": "Skalanivåer kan være nestede; de er ikke motsatte egenskaper.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "poles": [
+        "Kunnskapsdrevet byutvikling",
+        "markedstyrt gentrifisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Campusutvikling kan sammenfalle med endringer i boligmarkedet.",
+      "editorial_reason": "Skille utviklingsstrategi fra sosioøkonomisk prosess; empirisk årsaksforhold må undersøkes.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "poles": [
+        "Gamle kunnskapsakser",
+        "nye innovasjonskorridorer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Nye forbindelser kan bygge på eldre institusjoner.",
+      "editorial_reason": "Alder og type romlig forbindelse er ulike dimensjoner.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:distribuert_robusthet_sentralisert",
+      "poles": [
+        "Distribuert organisering",
+        "Sentralisert organisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Et nettverk kan ha distribuert drift og sentral koordinering.",
+      "editorial_reason": "Angi hvilken funksjon som fordeles, og skill robusthet fra organisering.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:overvaking_tillit",
+      "poles": [
+        "Overvåking",
+        "tillit"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Overvåking kan forekomme i en organisasjon med høy tillit.",
+      "editorial_reason": "Ingen generell kausal retning kan utledes av begrepsparet.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:kunstig_lys_naturlig",
+      "poles": [
+        "Kunstig lys",
+        "Naturlig lys"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En bygning kan belyses med begge kilder; mørke gir et tilfelle uten noen av dem.",
+      "editorial_reason": "På kildenivå kan kategoriene avgrenses taksonomisk; blandingslys og referenten må avklares.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:offentlig_ansvar_privat_leveranse",
+      "poles": [
+        "Offentlig ansvar",
+        "privat leveranse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Kommunalt ansvar kan kombineres med kontraktsbasert privat drift.",
+      "editorial_reason": "Styringsansvar og leverandørtype er uavhengige dimensjoner.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:beredskapsmargin_effektivisering",
+      "poles": [
+        "Beredskapsmargin",
+        "effektivisering"
+      ],
+      "legacy_relation_type": "avveining",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "practical_tension",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "Reservekapasitet kan redusere forventede tap og samtidig koste ressurser.",
+      "editorial_reason": "Vurder tidshorisont og risiko; ingen automatisk avveining.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    },
+    {
+      "article_id": "general:lov_sosial_toleranse",
+      "poles": [
+        "Rettslig regulering",
+        "Sosial aksept"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "counterexample_or_boundary": "En rettslig tillatt handling kan være sosialt omstridt.",
+      "editorial_reason": "Vurder lovlighet og aksept som separate dimensjoner; ikke anta at polene er negasjoner.",
+      "strict_dichotomy": "not_established",
+      "status": "editorial_assessment_pending_semantic_review",
+      "source_review_status": "prior_partial_source_review_not_classification_proof"
+    }
+  ],
+  "checks": {
+    "all_target_ids_present": true,
+    "unique_assessment_ids": true,
+    "dimension_values_valid": true,
+    "existing_semantic_group_preserved": true,
+    "no_runtime_change": true
+  },
+  "limitations": [
+    "Vurderinger er redaksjonelle og bygger på eksisterende artikkeltekst og konstruerte moteksempler, ikke ny empirisk dokumentasjon.",
+    "Scope=different brukes her om ulike analytiske dimensjoner, ikke en påstand om at referentene nødvendigvis er ulike; rammeverket bør presisere dette i neste fase.",
+    "Uttømming vurderes ikke for par som ikke er etablert som inndelinger av ett domene.",
+    "33 poster i utvalget; kvalitet–tempo har en kanonisk partner utenfor utvalget og gir derfor ingen ny akse i hovedregisteret.",
+    "Ingen faglig omklassifisering, kildegodkjenning eller aktivering av V19."
+  ]
+}
