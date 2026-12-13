@@ -1,0 +1,9 @@
+# V66 – eldre tekststeder etter V65-integreringen
+
+Tre nye originalspråklige tekststeder; kontroll av digital ordlyd, ikke fysisk kollasjon.
+
+- time-226: Alanus ab Insulis (Alain de Lille), Liber Parabolarum, bok V, vers 483–484 i Wikisource-nummereringen. Tekststed: Mille viae ducunt homines per saecula Romam. Latinsk formulering om dem som søker Gud av hele sitt hjerte, ikke identisk med moderne norsk ordtak. Digital transkripsjon, ikke håndskriftkollasjon. 1175 er omtrentlig sorteringsår. Ingen påstand om førstebruk. https://la.wikisource.org/wiki/Parabolae
+- time-043: P. Chr. Asbjørnsen, Norske Folke-Eventyr, Ny Samling (Christiania 1871), nr. 61, trykt s. 4. Tekststed: Det er godt baade i Øst og i Vest, men endda er hjemme bedst. Øst–vest-variant i eventyret om dyrene som bygger hus. Tittelbladets år 1871 og tekststed kontrollert i PDF-tekstuttrekk; sidebildet lot seg ikke hente. Ingen påstand om førstebruk. https://deriv.nls.uk/dcn23/8083/80831271.23.pdf
+- time-364: P. Chr. Asbjørnsen, Norske Folke-Eventyr, Ny Samling (Christiania 1871), nr. 95, trykt s. 171. Tekststed: Alle gode Ting er tre. Mannen bruker ordtaket for å be om en tredje dommer. Tittelblad og tekstuttrekk kontrollert; forsøk på visuell sidekontroll mislyktes. Ingen påstand om førstebruk. https://deriv.nls.uk/dcn23/8083/80831271.23.pdf
+
+Ikke telt: time-365 (tematisk parallell, ikke ordlyd); time-003 (Grubb 1665, SAOB-sitat, original ikke åpnet); time-702 (Syv-lenke utilgjengelig); time-704 (Aasen-lenke omdirigert til personvernerklæring, transkripsjon ufullstendig); time-126 (NAOB-sitat fra Collett); time-046 (NAOB-sitat fra Garborg); time-237 (NAOB-sitat, svensk Runeberg-utgave er oversettelse); time-955 (NAOB-sitat, tekststed ikke funnet i tilgjengelig PDF-uttrekk). Sidebildeforespørsler returnerte feil. Ingen ny originaltelleverdi for disse.
