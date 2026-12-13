@@ -1604,3 +1604,13 @@ assert.equal(byWord("prenosjonelle").status,"kildekontrollert");
 assert.ok(byWord("prenosjonelle").review_flags.includes("uavklart_form"));
 assert.match(byWord("prenosjonelle").meaning,/ikke er direkte belagt/);
 assert.equal(byWord("kaldvølne").status,"kandidat");
+
+// V83 – dokumentert dialektal nærform uten automatisk godkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const k=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(byWord('kaldvølne').status,'kandidat');
+ assert.equal(k.decision,'behold_kandidat');
+ assert.ok(k.evidence_urls.includes('https://nesbyen.info/haraldsetn'));
+ assert.match(k.reason,/ikke eksakt notatform/);
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V82-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V83-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -143,11 +143,13 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne.",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert.",
       "evidence_urls": [
         "https://naob.no/ordbok/kaldvoren",
         "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
-        "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment"
+        "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment",
+        "https://nesbyen.info/haraldsetn",
+        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n"
       ],
       "decision": "behold_kandidat"
     },
