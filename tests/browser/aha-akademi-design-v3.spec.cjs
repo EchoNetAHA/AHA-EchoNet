@@ -44,15 +44,28 @@ test("Atlas: ferdiglastede filtre, quiz og lang tekst innenfor mobilbredden",asy
  await page.locator("#quiz input[type=radio]").first().check();await expect(page.locator("#quiz input[type=radio]").first()).toBeChecked();
 });
 
-test("Atlas V17: active source, 1434 articles, 1299 questions and psychology and sociology filters",async({page})=>{
+test("Atlas V18: active source, 1512 axes, 1379 questions and psychology and sociology filters",async({page})=>{
  await page.setViewportSize({width:834,height:1194});
- const loaded=page.waitForResponse(r=>r.url().endsWith("/knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json")&&r.ok());
+ const loaded=page.waitForResponse(r=>r.url().endsWith("/knowledge/dikotomiatlas/updates/2026-12-13-v18/data/leksikon/sprak/dikotomiatlas/preview.json")&&r.ok());
  await page.goto("/dikotomiatlas.html");await loaded;await expect(page.locator("#controls")).toBeVisible();
- await expect(page.locator("#status")).toHaveText(/1\s?434 treff/);await expect(page.locator("#quiz fieldset")).toHaveCount(1299);
+ await expect(page.locator("#status")).toHaveText(/1\s?512 treff/);await expect(page.locator("#quiz fieldset")).toHaveCount(1379);
  await page.locator("#subject").selectOption("psykologi");await expect(page.locator("#results .entry").first()).toBeVisible();
  await page.locator("#query").fill("følelsesopplevelse");await expect(page.locator("#results .entry").first()).toBeVisible();await expect(page.locator("#results")).toContainText(/følelsesopplevelse/i);
  await page.locator("#query").fill("");await page.locator("#subject").selectOption("sosiologi");await expect(page.locator("#results .entry").first()).toBeVisible();
  await page.locator("#query").fill("Polanyi");await expect(page.locator("#results")).toContainText(/Formell økonomiforståelse/);await expect(page.locator("#results")).toContainText(/Substansiell økonomiforståelse/);
  await page.locator("#query").fill("internasjonal migrasjon");await expect(page.locator("#results")).toContainText(/Innenlands migrasjon/);
  await page.locator("#query").fill("partikulært ideologibegrep");await expect(page.locator("#results")).toContainText(/Totalt ideologibegrep/);
+});
+
+
+test("Atlas V18: grouped axes and preserved historical contexts",async({page})=>{
+ await page.setViewportSize({width:834,height:1194});await page.goto("/dikotomiatlas.html");await expect(page.locator("#controls")).toBeVisible();
+ await page.locator("#query").fill("førsteordenskonstruksjon");
+ await expect(page.locator("#status")).toHaveText("1 treff");
+ await expect(page.locator("#results .entry")).toHaveCount(1);
+ await page.getByRole("button",{name:"Førsteordenskonstruksjon (Schütz) – Andreordenskonstruksjon (Schütz)",exact:true}).click();
+ await expect(page.locator("#results")).toContainText("Historisk oppføring");
+ await page.locator("#clearSelection").click();
+ await page.locator("#query").fill("gjensidig typifisering");await expect(page.locator("#results")).toContainText("Vanedannelse (Berger og Luckmann)");
+ await page.locator("#query").fill("indikator som styringsmål");await expect(page.locator("#results")).toContainText("Ytterligere undervisningseksempel");
 });
