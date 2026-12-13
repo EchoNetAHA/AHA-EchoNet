@@ -1,3 +1,4 @@
+import {scopedHierarchyCandidate} from "./ahaScopedHierarchy.js";
 import {scopedPremiseCandidate} from "./ahaScopedPremises.js";
 import {combineConditions,reasonFromPremises} from "./ahaReasoningCore.js";
 // Compare what each document states, without treating its name as proof
@@ -532,6 +533,8 @@ function networkCandidate(quotes) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const hierarchy = scopedHierarchyCandidate(pair);
+  if (hierarchy) return hierarchy;
   const scoped = scopedPremiseCandidate(pair);
   if (scoped) return scoped;
   const network = networkCandidate(quotes);
