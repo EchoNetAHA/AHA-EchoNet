@@ -12,14 +12,14 @@ const shape={
 STATUS: insight eller abstain
 EPISTEMIC: inference, hypothesis eller none
 CLAIM: slutningen
-QUOTE_A: utdrags-ID fra A, eksempel A1; ikke skriv sitatet
-PREMISE_A: hva sitatet støtter
-QUOTE_B: utdrags-ID fra B, eksempel B1; ikke skriv sitatet
-PREMISE_B: hva sitatet støtter
+QUOTE_A: én til tre utdrags-IDer fra A, eksempel A1, A2; ikke skriv sitatet
+PREMISE_A: hva de valgte utdragene samlet støtter
+QUOTE_B: én til tre utdrags-IDer fra B, eksempel B1, B2; ikke skriv sitatet
+PREMISE_B: hva de valgte utdragene samlet støtter
 RATIONALE: kort etterprøvbar begrunnelse
 LIMITATION: konkret begrensning eller grunn til å avstå
 NEXT_CHECK: neste undersøkelse
-Ved abstain: EPISTEMIC skal være none og CLAIM skal være tomt. Angi begrunnelse i RATIONALE og LIMITATION, velg ett utdrag fra hver kilde hvis de forklarer hvorfor konklusjonen ikke holder. NEXT_CHECK kan være tomt. Hvis du ikke velger utdrag, skal QUOTE_A, PREMISE_A, QUOTE_B, PREMISE_B, RATIONALE og NEXT_CHECK være tomme.`,
+Ved abstain: EPISTEMIC skal være none og CLAIM skal være tomt. Angi begrunnelse i RATIONALE og LIMITATION, velg relevante utdrag fra begge kilder hvis de forklarer hvorfor konklusjonen ikke holder. NEXT_CHECK kan være tomt. Hvis du ikke velger utdrag, skal QUOTE_A, PREMISE_A, QUOTE_B, PREMISE_B, RATIONALE og NEXT_CHECK være tomme.`,
  aha_review:`Svar med nøyaktig to linjer, vanlig tekst uten markdown.
 VERDICT: accept eller reject
 REASON: faglig begrunnelse`
@@ -47,10 +47,14 @@ export function parseHosted(name,raw,excerpts=[]){
  if(name!=="aha_reasoning")throw Error("hosted_unknown_stage");
  const f=fields(raw,["STATUS","EPISTEMIC","CLAIM","QUOTE_A","PREMISE_A","QUOTE_B","PREMISE_B","RATIONALE","LIMITATION","NEXT_CHECK"]);
  const evidence=f.STATUS==="abstain"&&!f.QUOTE_A&&!f.PREMISE_A&&!f.QUOTE_B&&!f.PREMISE_B?[]:
- ["A","B"].map(source_id=>{
-  const selected=excerpts.find(e=>e.id===f["QUOTE_"+source_id]&&e.source_id===source_id);
-  if(!selected)throw Error("hosted_unknown_source_excerpt");
-  return {source_id,quote:selected.text,premise:f["PREMISE_"+source_id]};
+ ["A","B"].flatMap(source_id=>{
+  const ids=f["QUOTE_"+source_id].split(",").map(x=>x.trim());
+  if(ids.length>3||new Set(ids).size!==ids.length)throw Error("hosted_excerpt_count_or_duplicate");
+  return ids.map(id=>{
+   const selected=excerpts.find(e=>e.id===id&&e.source_id===source_id);
+   if(!selected)throw Error("hosted_unknown_source_excerpt");
+   return {source_id,quote:selected.text,premise:f["PREMISE_"+source_id]};
+  });
  });
  return {status:f.STATUS,epistemic:f.EPISTEMIC,claim:f.CLAIM,evidence,rationale:f.RATIONALE,limitation:f.LIMITATION,next_check:f.NEXT_CHECK};
 }
@@ -114,7 +118,7 @@ export async function main(){
   console.log("AHA_HOSTED_RESEARCH_RESULT "+JSON.stringify(outcome));
   if(outcome.status!=="completed")process.exitCode=1;
   // A legacy-arm failure must not suppress the second new-engine case.
-  if(outcome.status==="experiment_error")break;
+  if(outcome.status==="experiment_error"&&!/^hosted_(format_|unknown_source_excerpt|excerpt_count_or_duplicate|empty_answer)/u.test(outcome.error))break;
  }
 }
 if(process.argv[1]&&import.meta.url===new URL("file://"+process.argv[1]).href)await main();
