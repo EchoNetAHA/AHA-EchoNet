@@ -528,9 +528,12 @@ test("Språkbibliotek: V76 fri ordkombinasjon med kildebegrensning",async({page}
 });
 
 
-test("Språkbibliotek: V77 autovogn med avgrenset synonymbelegg",async({page})=>{
+test("Språkbibliotek: autovogn med dokumentert ordform og avgrenset synonymbelegg (V111)",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("1140 kildekontrollerte");
  await page.locator("#sp-query").fill("autovogn");await page.locator("#sp-results button[data-entry-id='sp-00043']").click();
- await expect(page.locator("#sp-detail")).toContainText("Usikker ordform");
+ await expect(page.locator("#sp-detail")).toContainText("Kildekontrollert");
+ await expect(page.locator("#sp-detail")).not.toContainText("Usikker ordform");
+ await expect(page.locator("#sp-detail")).toContainText("ikke historisk bruk, alder, normering");
  await expect(page.locator("#sp-detail a[href='https://kryssord.no/kryssordbok/bil']").first()).toBeVisible();
+ await expect(page.locator("#sp-detail a[href='https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/']").first()).toBeVisible();
 });
