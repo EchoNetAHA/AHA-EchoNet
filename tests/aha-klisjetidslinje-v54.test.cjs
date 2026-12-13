@@ -1,0 +1,8 @@
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const load=v=>JSON.parse(fs.readFileSync("knowledge/klisjebibliotek/timeline.paradisavisa.v"+v+".json","utf8"));
+const a=load(53),b=load(54),expected={"time-646":"fremskrittets pris","time-523":"gå på akkord med sine prinsipper","time-348":"Sammen er vi sterke","time-777":"ha fokus på kvalitet","time-466":"så må noen ta regningen","time-480":"vi skal ha tillit til den prosessen","time-539":"vokser og skaper arbeidsplasser og skatteinntekter","time-923":"Barns trygghet må komme først"};
+assert.equal(b.entries.length,1000);assert.equal(b.entries.filter(e=>e.text_review).length,259);assert.equal(b.entries.filter(e=>e.text_review?.type==="originalspråk i digital utgave").length,250);
+for(const k of ["journeys","families","periods","revision","schema_version"])assert.deepEqual(a[k],b[k]);
+let added=0;for(let i=0;i<a.entries.length;i++){const p=a.entries[i],q=b.entries[i];if(Object.hasOwn(expected,p.id)){const {text_review,...rest}=q;assert.deepEqual(p,rest);assert.ok(!p.text_review);assert.equal(text_review.type,"originalspråk i digital utgave");assert.equal(text_review.url,p.sources[0].url);assert.ok(text_review.evidence.includes(expected[p.id]));added++;}else assert.deepEqual(p,q);}assert.equal(added,8);
+for(const id of ["time-466","time-480","time-539"])assert.match(b.entries.find(e=>e.id===id).text_review.evidence,/ikke korrekturlest/);
+const active=fs.readFileSync("js/ahaKlisjeverkstedPage.js","utf8").match(/load\("(knowledge\/klisjebibliotek\/timeline\.paradisavisa\.v\d+\.json)"\)/)?.[1];assert.ok(active);const m=new Map(JSON.parse(fs.readFileSync(active,"utf8")).entries.map(e=>[e.id,e]));assert.ok(b.entries.every(e=>m.has(e.id)&&(!e.text_review||m.get(e.id).text_review)));
