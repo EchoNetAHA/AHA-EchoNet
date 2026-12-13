@@ -104,8 +104,11 @@ export async function runHostedCase(input,{fetcher=fetch}={}){
 }
 export async function main(){
  if(process.env.AHA_HOSTED_RESEARCH_OPT_IN!=="yes")throw Error("explicit_opt_in_required");
- const cases=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8")).filter(c=>["P01","P02","P03","P05","P09","P12"].includes(c.id));
- if(cases.length!==6||new Set(cases.map(c=>c.id)).size!==6||cases.some(c=>c.public_sources!==true))throw Error("unexpected_corpus");
+ const ids=process.env.AHA_HOSTED_RESEARCH_BATCH==="remaining-ten"
+  ?["P04","P06","P07","P08","P10","P11","P13","P14","P15","P16"]
+  :["P01","P02","P03","P05","P09","P12"];
+ const cases=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8")).filter(c=>ids.includes(c.id));
+ if(cases.length!==ids.length||new Set(cases.map(c=>c.id)).size!==ids.length||cases.some(c=>c.public_sources!==true))throw Error("unexpected_corpus");
  for(const c of cases){
   const outcome=await runHostedCase(c);
   console.log("AHA_HOSTED_RESEARCH_RESULT "+JSON.stringify(outcome));
