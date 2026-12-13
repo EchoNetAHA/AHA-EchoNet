@@ -9,7 +9,7 @@ function fake(replies){
  const fetcher=async(url,options)=>{requests.push({url,body:JSON.parse(options.body)});const data=replies.shift();return {ok:data.ok===true,status:data.ok===true?200:503,json:async()=>data};};
  return {fetcher,requests};
 }
-const chat=reply=>({ok:true,model:"gpt-4.1-mini",reply});
+const chat=reply=>({ok:true,model:"gpt-4.1-mini-2025-04-14",reply});
 test("hosted textual format retains verbatim quotes",()=>{
  const r=parseHosted("aha_reasoning",answer);
  assert.equal(r.evidence[0].quote,input.sources[0].text);
@@ -32,4 +32,10 @@ test("unconfirmed deployed budget does not become a completed comparison",async(
  const {fetcher,requests}=fake([chat("Baseline"),chat(answer),chat("VERDICT: accept\nREASON: Kildene støtter slutningen."),{...v2,cost_control:{}}]);
  const r=await runHostedCase(input,{fetcher});
  assert.equal(r.status,"partial");assert.equal(requests.length,4);
+});
+
+test("unexpected provider version still fails closed",async()=>{
+ const {fetcher,requests}=fake([{ok:true,model:"gpt-4.1-mini",reply:"Baseline"}]);
+ const r=await runHostedCase(input,{fetcher});
+ assert.equal(r.status,"experiment_error");assert.equal(r.error,"hosted_model_mismatch");assert.equal(requests.length,1);
 });
