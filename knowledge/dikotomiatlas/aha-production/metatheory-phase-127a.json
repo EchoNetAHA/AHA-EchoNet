@@ -1,0 +1,670 @@
+{
+  "schema": "aha_atlas_metatheory_framework_v1",
+  "phase": "127A",
+  "status": "methodology_candidate_not_activated",
+  "baseline_commit": "f410a71be9da75a193d7a5c14d121a09ffa901f3",
+  "baseline_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "policy": "Metodebegreper og læringsoppgaver føres separat fra leksikonaksene; ingen automatisk semantisk omklassifisering. Klassifiser utsagn i kontekst, ikke ord isolert.",
+  "counts": {
+    "article_records": 1514,
+    "legacy_type_values": 31,
+    "missing_type_records": 8,
+    "analytic_distinction_records": 1324,
+    "routing_coverage": 1514,
+    "dimensions": 8,
+    "method_notes": 12,
+    "quiz_candidates": 12
+  },
+  "legacy_type_routing": [
+    {
+      "legacy_type": "gradert_antonymi",
+      "count": 6,
+      "review_route": "leksikalsk_relasjon",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "komplementaritet",
+      "count": 1,
+      "review_route": "leksikalsk_relasjon",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "kontradiktorisk",
+      "count": 3,
+      "review_route": "logisk_form",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "konvers",
+      "count": 3,
+      "review_route": "leksikalsk_relasjon",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "reversiv",
+      "count": 2,
+      "review_route": "leksikalsk_relasjon",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "kontekstavhengig",
+      "count": 8,
+      "review_route": "kontekst_og_retorikk",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "mulig_falsk_dikotomi",
+      "count": 6,
+      "review_route": "kontekst_og_retorikk",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "absoluttering",
+      "count": 1,
+      "review_route": "kontekst_og_retorikk",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "ambivalens",
+      "count": 1,
+      "review_route": "kontekst_og_retorikk",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "gruppeinndeling",
+      "count": 1,
+      "review_route": "analytisk_skille",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "asymmetrisk_motsetning",
+      "count": 5,
+      "review_route": "kontekst_og_retorikk",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "filosofisk_problem",
+      "count": 36,
+      "review_route": "filosofisk_problem",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "dialektisk_spenning",
+      "count": 12,
+      "review_route": "filosofisk_problem",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "analytisk_skille",
+      "count": 1324,
+      "review_route": "analytisk_skille",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "normativ_spenning",
+      "count": 16,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "praktisk_konflikt",
+      "count": 14,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "institusjonell_spenning",
+      "count": 12,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "relasjonell_spenning",
+      "count": 17,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "erkjennelsesskille",
+      "count": 16,
+      "review_route": "analytisk_skille",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "okonomisk_spenning",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "funksjonell_spenning",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "temporal_spenning",
+      "count": 4,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "planleggingsspenning",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "fordelingskonflikt",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "arealkonflikt",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "interessekonflikt",
+      "count": 4,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "estetisk_spenning",
+      "count": 2,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "temporal_interessekonflikt",
+      "count": 3,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "arbeidsmiljokonflikt",
+      "count": 1,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": null,
+      "count": 8,
+      "review_route": "meta_pending",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "kontraer",
+      "count": 1,
+      "review_route": "logisk_form",
+      "status": "routing_only_not_semantic_approval"
+    },
+    {
+      "legacy_type": "avveining",
+      "count": 2,
+      "review_route": "praktisk_spenning",
+      "status": "routing_only_not_semantic_approval"
+    }
+  ],
+  "meta_pending_ids": [
+    "meta:ideal_vs_drift",
+    "meta:faglig_integritet_vs_systempress",
+    "meta:kvalitet_vs_tempo",
+    "meta:synlighet_vs_substans",
+    "meta:autonomi_vs_lojalitet",
+    "meta:menneske_vs_organisasjon",
+    "meta:mening_vs_reproduksjon",
+    "meta:utvikling_vs_stabilitet"
+  ],
+  "dimensions": [
+    {
+      "id": "scope",
+      "question": "Gjelder begge poler samme domene, tid, referent og betydning?",
+      "values": [
+        "same",
+        "different",
+        "unknown"
+      ]
+    },
+    {
+      "id": "mutual_exclusion",
+      "question": "Kan begge være sanne om samme tilfelle?",
+      "values": [
+        "excluded",
+        "possible",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    {
+      "id": "exhaustiveness",
+      "question": "Kan et tilfelle falle utenfor begge kategorier?",
+      "values": [
+        "exhaustive",
+        "non_exhaustive",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    {
+      "id": "scale",
+      "question": "Er polene endepunkter på en gradert skala?",
+      "values": [
+        "graded",
+        "categorical",
+        "multidimensional",
+        "unknown"
+      ]
+    },
+    {
+      "id": "relational_structure",
+      "question": "Hvilken relasjon er dokumentert?",
+      "values": [
+        "propositional_negation",
+        "contrary",
+        "lexical_complement",
+        "gradable_antonym",
+        "converse",
+        "reversive",
+        "taxonomic_sisters",
+        "analytic_distinction",
+        "functional_complement",
+        "dialectical_process",
+        "practical_tension",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "contextual_dependency",
+      "question": "Avhenger relasjonen av ressurser, institusjoner eller situasjon?",
+      "values": [
+        "documented",
+        "possible",
+        "not_established",
+        "not_applicable"
+      ]
+    },
+    {
+      "id": "argumentative_status",
+      "question": "Hevder en faktisk argumentasjon at mulighetene er uttømt uten grunnlag?",
+      "values": [
+        "false_dilemma_supported",
+        "not_demonstrated",
+        "not_applicable"
+      ]
+    },
+    {
+      "id": "evidence_status",
+      "question": "Hvilken dokumentasjon foreligger for klassifikasjonen?",
+      "values": [
+        "unreviewed",
+        "editorial_example",
+        "source_candidate",
+        "passage_reviewed",
+        "fulltext_reviewed"
+      ]
+    }
+  ],
+  "method_notes": [
+    {
+      "id": "method127:strict_partition",
+      "title": "Streng dikotomi",
+      "definition": "To kategorier er en streng todeling når de ikke overlapper og samlet dekker et presist avgrenset domene.",
+      "example": "En binær variabel med bare gyldige verdier 0 og 1.",
+      "example_origin": "constructed",
+      "diagnostic": "Kontroller domene, gjensidig utelukkelse og uttømming.",
+      "source_refs": [
+        {
+          "url": "https://plato.stanford.edu/entries/square/",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:contrary",
+      "title": "Kontrær motsetning",
+      "definition": "To utsagn kan ikke begge være sanne, men kan begge være falske.",
+      "example": "En bestemt temperatur er over 30 °C eller under 10 °C.",
+      "example_origin": "constructed",
+      "diagnostic": "Undersøk mellomtilfeller.",
+      "source_refs": [
+        {
+          "url": "https://plato.stanford.edu/entries/square/",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:subcontrary",
+      "title": "Subkontrær relasjon",
+      "definition": "To utsagn kan begge være sanne, men ikke begge falske under angitte forutsetninger.",
+      "example": "Noen av de tre lampene er tent; noen av de tre lampene er ikke tent.",
+      "example_origin": "constructed",
+      "diagnostic": "Angi ikke-tomt domene og tolkningen av kvantorer.",
+      "source_refs": [
+        {
+          "url": "https://plato.stanford.edu/entries/square/",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:graded",
+      "title": "Gradert antonymi",
+      "definition": "Polene angir motstående retninger på en skala; kontekst bestemmer terskler.",
+      "example": "En kopp kan være lunken snarere enn varm eller kald.",
+      "example_origin": "constructed",
+      "diagnostic": "Prøv gradbøying og mellomtilfeller.",
+      "source_refs": [
+        {
+          "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/Analyzing_Meaning_-_An_Introduction_to_Semantics_and_Pragmatics_%28Kroeger%29/06%3A_Lexical_sense_relations/6.02%3A_Identifying_Sense_Relations",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:lexical_complement",
+      "title": "Leksikalsk komplementaritet",
+      "definition": "I en avgrenset betydning innebærer negasjon av den ene polen den andre, men språkbruk kan være kontekstavhengig.",
+      "example": "Bestått eller ikke bestått blant ferdig vurderte eksamener.",
+      "example_origin": "constructed",
+      "diagnostic": "Skille betydning fra manglende informasjon.",
+      "source_refs": [
+        {
+          "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/Analyzing_Meaning_-_An_Introduction_to_Semantics_and_Pragmatics_%28Kroeger%29/06%3A_Lexical_sense_relations/6.02%3A_Identifying_Sense_Relations",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:converse",
+      "title": "Konvers relasjon",
+      "definition": "Samme relasjon beskrives fra omvendt deltakerperspektiv.",
+      "example": "A er over B, B er under A.",
+      "example_origin": "constructed",
+      "diagnostic": "Bytt om argumentenes posisjon.",
+      "source_refs": [
+        {
+          "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/Analyzing_Meaning_-_An_Introduction_to_Semantics_and_Pragmatics_%28Kroeger%29/06%3A_Lexical_sense_relations/6.02%3A_Identifying_Sense_Relations",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:reversive",
+      "title": "Reversiv relasjon",
+      "definition": "Handlinger betegner motsatt endringsretning snarere enn logisk negasjon.",
+      "example": "Å pakke inn og pakke ut en gjenstand.",
+      "example_origin": "constructed",
+      "diagnostic": "Undersøk overgang mellom tilstander.",
+      "source_refs": [
+        {
+          "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/Analyzing_Meaning_-_An_Introduction_to_Semantics_and_Pragmatics_%28Kroeger%29/06%3A_Lexical_sense_relations/6.02%3A_Identifying_Sense_Relations",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:taxonomic",
+      "title": "Taksonomiske søsterbegreper",
+      "definition": "Begrepene tilhører samme overkategori uten nødvendigvis å uttømme den.",
+      "example": "Fiolin og cello er strykeinstrumenter; bratsj er en tredje mulighet.",
+      "example_origin": "constructed",
+      "diagnostic": "Kontroller nivå og øvrige kategorier.",
+      "source_refs": [
+        {
+          "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/Analyzing_Meaning_-_An_Introduction_to_Semantics_and_Pragmatics_%28Kroeger%29/06%3A_Lexical_sense_relations/6.02%3A_Identifying_Sense_Relations",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:analytic",
+      "title": "Analytisk skille",
+      "definition": "Begrepene belyser ulike sider ved et fenomen uten å måtte utelukke hverandre.",
+      "example": "Institusjonelle regler og faktisk praksis.",
+      "example_origin": "constructed",
+      "diagnostic": "Test om samme tilfelle kan beskrives langs begge dimensjoner.",
+      "source_refs": [],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:functional",
+      "title": "Funksjonell komplementaritet",
+      "definition": "Ulike funksjoner kan bidra til samme formål; dette er ikke synonymt med leksikalsk komplementaritet.",
+      "example": "En sikkerhetskopi og et gjenopprettingsverktøy.",
+      "example_origin": "constructed",
+      "diagnostic": "Dokumenter hvordan funksjonene samvirker.",
+      "source_refs": [],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:dialectical",
+      "title": "Dialektisk spenning",
+      "definition": "En motsetning inngår i en teoretisk prosess der begreper eller forhold utvikles eller omformes.",
+      "example": "Hegels metode undersøker hvordan begrensninger i en bestemmelse leder videre.",
+      "example_origin": "editorial_paraphrase",
+      "diagnostic": "Ikke reduser enhver konflikt til hegeliansk dialektikk.",
+      "source_refs": [
+        {
+          "url": "https://plato.stanford.edu/entries/hegel-dialectics/",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    },
+    {
+      "id": "method127:false_dilemma",
+      "title": "Falskt dilemma",
+      "definition": "En argumentasjon begrenser alternativene ubegrunnet og krever valg mellom dem.",
+      "example": "En skole må enten prioritere læring eller trivsel, uten å vurdere kombinasjoner.",
+      "example_origin": "constructed",
+      "diagnostic": "Vis hvilke relevante alternativer som er utelatt.",
+      "source_refs": [
+        {
+          "url": "https://iep.utm.edu/fallacy/",
+          "scope": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "status": "editorial_method_note_not_new_axis"
+    }
+  ],
+  "quiz_candidates": [
+    {
+      "id": "method127-q01",
+      "lesson_id": "method127:strict_partition",
+      "prompt": "En registrert variabel tillater bare 0 eller 1. Hva må være avklart for at dette er en streng todeling?",
+      "options": [
+        "At ingen gyldig registrering er begge deler eller utenfor begge",
+        "At begge verdiene opptrer like ofte",
+        "At 1 betyr noe positivt"
+      ],
+      "correct_index": 0,
+      "explanation": "Kontroller domene, gjensidig utelukkelse og uttømming.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q02",
+      "lesson_id": "method127:contrary",
+      "prompt": "Et rom kan være varmere enn 30 °C eller kaldere enn 10 °C. Hva kan sies om disse utsagnene?",
+      "options": [
+        "De dekker alle temperaturer",
+        "Begge kan være falske ved 20 °C",
+        "Begge er sanne ved 20 °C"
+      ],
+      "correct_index": 1,
+      "explanation": "Undersøk mellomtilfeller.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q03",
+      "lesson_id": "method127:subcontrary",
+      "prompt": "Tre lamper finnes. Utsagnene er «minst én er tent» og «minst én er slukket». Hva gjelder?",
+      "options": [
+        "De kan begge være falske",
+        "De er nødvendigvis begge sanne",
+        "De kan begge være sanne, men ikke begge falske"
+      ],
+      "correct_index": 2,
+      "explanation": "Angi ikke-tomt domene og tolkningen av kvantorer.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q04",
+      "lesson_id": "method127:graded",
+      "prompt": "En drikk beskrives som lunken. Hva viser dette om varm og kald?",
+      "options": [
+        "Det finnes mellomtilfeller på en gradert skala",
+        "Alle temperaturord er synonymer",
+        "Varm og kald er en uttømmende todeling"
+      ],
+      "correct_index": 0,
+      "explanation": "Prøv gradbøying og mellomtilfeller.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q05",
+      "lesson_id": "method127:lexical_complement",
+      "prompt": "Blant ferdig vurderte eksamener finnes bare bestått og ikke bestått. Hvorfor må uvurderte eksamener holdes utenfor?",
+      "options": [
+        "Fordi alle uvurderte eksamener er bestått",
+        "Fordi domenet ellers ikke nødvendigvis er uttømt",
+        "Fordi komplementære uttrykk alltid er graderte"
+      ],
+      "correct_index": 1,
+      "explanation": "Skille betydning fra manglende informasjon.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q06",
+      "lesson_id": "method127:converse",
+      "prompt": "Kari står over Ola på ranglisten. Hvilken formulering beskriver samme forhold omvendt?",
+      "options": [
+        "Kari står under Ola",
+        "Ola står på samme plass som Kari",
+        "Ola står under Kari"
+      ],
+      "correct_index": 2,
+      "explanation": "Bytt om argumentenes posisjon.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q07",
+      "lesson_id": "method127:reversive",
+      "prompt": "En gjenstand pakkes inn og senere pakkes ut. Hva er relasjonen?",
+      "options": [
+        "Motsatte endringsretninger",
+        "Samme handling fra to deltakerperspektiver",
+        "To logisk uttømmende utsagn om alle handlinger"
+      ],
+      "correct_index": 0,
+      "explanation": "Undersøk overgang mellom tilstander.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q08",
+      "lesson_id": "method127:taxonomic",
+      "prompt": "Fiolin og cello nevnes som de eneste strykeinstrumentene. Hva er det relevante problemet?",
+      "options": [
+        "Instrumentene har identisk funksjon",
+        "Andre søsterkategorier finnes, blant annet bratsj",
+        "Fiolin er en negasjon av cello"
+      ],
+      "correct_index": 1,
+      "explanation": "Kontroller nivå og øvrige kategorier.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q09",
+      "lesson_id": "method127:analytic",
+      "prompt": "En forsker beskriver både en institusjons regler og hvordan ansatte faktisk arbeider. Hva viser dette?",
+      "options": [
+        "Reglene må være falske",
+        "Praksis er alltid identisk med reglene",
+        "Begrepene kan brukes samtidig som analytiske dimensjoner"
+      ],
+      "correct_index": 2,
+      "explanation": "Test om samme tilfelle kan beskrives langs begge dimensjoner.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q10",
+      "lesson_id": "method127:functional",
+      "prompt": "Sikkerhetskopiering og gjenoppretting understøtter samme beredskapsmål. Hva slags forhold er dette?",
+      "options": [
+        "Funksjonell komplementaritet",
+        "Logisk kontradiksjon",
+        "Konvers relasjon"
+      ],
+      "correct_index": 0,
+      "explanation": "Dokumenter hvordan funksjonene samvirker.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q11",
+      "lesson_id": "method127:dialectical",
+      "prompt": "En arbeidskonflikt oppstår. Hva kreves for å beskrive den som en dialektisk prosess i faglig forstand?",
+      "options": [
+        "Bare at to personer er uenige",
+        "Et begrunnet rammeverk som viser hvordan spenningen inngår i utvikling eller omforming",
+        "At konflikten har nøyaktig to parter"
+      ],
+      "correct_index": 1,
+      "explanation": "Ikke reduser enhver konflikt til hegeliansk dialektikk.",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "id": "method127-q12",
+      "lesson_id": "method127:false_dilemma",
+      "prompt": "En leder sier at virksomheten enten må velge kvalitet eller tempo, uten å vurdere bedre arbeidsflyt. Hva bør undersøkes?",
+      "options": [
+        "Om tempo er et synonym for kvalitet",
+        "Om det alltid er nødvendig å velge langsommere arbeid",
+        "Om relevante kombinasjoner er utelatt fra argumentet"
+      ],
+      "correct_index": 2,
+      "explanation": "Vis hvilke relevante alternativer som er utelatt.",
+      "status": "candidate_not_integrated"
+    }
+  ],
+  "checks": {
+    "routing_complete": true,
+    "existing_article_ids_unchanged": true,
+    "existing_quiz_id_collisions": 0,
+    "exact_prompt_collisions": 0,
+    "candidate_answer_distribution": [
+      4,
+      4,
+      4
+    ],
+    "full_semantic_review": false
+  },
+  "limitations": [
+    "Ruting av historiske typer er ikke en ny faglig klassifikasjon.",
+    "Kildestøtte gjelder tilgjengelige utdrag, ikke fulltekstkontroll.",
+    "Analytisk skille og funksjonell komplementaritet er redaksjonelle arbeidsdefinisjoner i denne pakken.",
+    "Ingen endring i V19, runtime eller hovedregister."
+  ]
+}
