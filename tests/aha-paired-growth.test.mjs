@@ -1109,3 +1109,86 @@ test("an explicit denial is scoped to the same event and cause regardless of sou
     }
   }
 });
+
+test("priority direction survives changes of syntax, terminology and domain",async()=>{
+  for (const [site,x,alias,y] of [
+    ["Dal bibliotek","arkivering","arkivarbeid","veiledning"],
+    ["Nord skole","opplæring","opplæring","planlegging"],
+    ["Vest verksted","vedlikehold","vedlikeholdsarbeid","reparasjoner"],
+    ["Fjord kommune","snørydding","snøryddingsarbeid","renhold"]
+  ]) for (const plan of [
+    "Planen prioriterte "+x+" foran "+y,
+    "I planen hadde "+x+" høyere prioritet enn "+y,
+    "Ifølge planen hadde "+y+" lavere prioritet enn "+x
+  ]) for (const actual of [
+    "I praksis ble "+y+" prioritert foran "+alias,
+    "I praksis hadde "+alias+" lavere prioritet enn "+y,
+    "I praksis fikk "+y+" høyere prioritet enn "+alias
+  ]) {
+    const a = scopedResource(plan,site+" i mai 2025");
+    const b = "I mai 2025 ved "+site+": "+actual+".";
+    for (const pair of [[a,b],[b,a]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.match(c.insight,/motsatt av planen/u);
+      assert.ok(c.abstraction.includes(x) && c.abstraction.includes(y));
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("preserve the speaker and polarity across causal paraphrases",async()=>{
+  for (const cause of ["strømbrudd","tekniske feil","sykefravær"]) for (const first of [
+    "Styret mener at forsinkelsen skyldes "+cause,
+    "Ifølge styret skyldes forsinkelsen "+cause,
+    "Styret peker på "+cause+" som årsak til forsinkelsen"
+  ]) for (const second of [
+    "Ledelsen avviser "+cause+" som årsak til forsinkelsen",
+    "Ifølge ledelsen skyldes forsinkelsen ikke "+cause
+  ]) for (const pair of [[first,second],[second,first]]) {
+    const quotes = pair.map(t=>scopedResource(t));
+    const result = await evaluate(...quotes);
+    assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+    const [c] = result.synthesis.candidates;
+    assert.match(c.insight,/Styret og Ledelsen er uenige/u);
+    assert.ok(c.insight.includes(first) && c.insight.includes(second));
+    assert.deepEqual(c.evidence.map(e=>e.quote),quotes);
+  }
+});
+
+test("equivalent orders, qualifiers and changed scope cannot manufacture disagreement",async()=>{
+  const plan = "Ifølge planen hadde veiledning lavere prioritet enn arkivering";
+  const cause = "Ifølge styret skyldes forsinkelsen tekniske feil";
+  const actual = "I praksis fikk veiledning høyere prioritet enn arkivarbeid";
+  const denial = "Ledelsen avviser tekniske feil som årsak til forsinkelsen";
+  const cases = [
+    [plan,actual.replace("høyere","lavere")],
+    [plan,"I praksis ble arkivarbeid prioritert foran veiledning"],
+    [plan,actual.replace("høyere","ikke høyere")],
+    [plan,actual.replace("fikk","fikk trolig")],
+    [plan,actual.replace("arkivarbeid","opplæring")],
+    [plan,actual.replace("I praksis","I planen")],
+    [plan,actual.replace("høyere","samme")],
+    ["Planen prioriterte arkivarbeid foran arkivering","I praksis ble arkivering prioritert foran arkivarbeid"],
+    ["Alle arbeidstimene var satt av til vedlikeholdsarbeid","Noen av arbeidstimene ble brukt til vedlikehold"],
+    [cause,denial.replace("Ledelsen","Styret")],
+    [cause,denial.replace("avviser","peker på")],
+    [cause,denial.replace("avviser","avviser ikke")],
+    [cause,denial.replace("tekniske feil","lav bemanning")],
+    [cause,denial.replace("forsinkelsen","avlysningen")],
+    [cause.replace("skyldes","skyldes kanskje"),denial],
+    [cause,"Ifølge ledelsen skyldes forsinkelsen ikke bare tekniske feil"],
+    [cause,denial+". Rettelse: Vurderingen ble trukket tilbake"]
+  ].map(row=>row.map(t=>scopedResource(t)));
+  for (const [a,b] of [[plan,actual],[cause,denial]]) {
+    for (const prefix of ["I mai ved Dal kontor","I april 2025 ved Dal kontor","I april ved Dal skole","I april ved Vest kontor"]) {
+      cases.push([scopedResource(a),prefix+": "+b+"."]);
+    }
+  }
+  for (const [a,b] of cases) for (const pair of [[a,b],[b,a]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
