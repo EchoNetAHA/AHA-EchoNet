@@ -13,7 +13,7 @@ assert.deepEqual(result.articles.map(a=>a.id),base.articles.map(a=>a.id));assert
 assert.deepEqual(result.candidates,base.candidates);assert.equal(result.candidates.length,3302);
 for(const k of Object.keys(base))if(k!=="articles"&&k!=="quiz")assert.deepEqual(result[k],base[k],k);
 const articleEdits=new Map(patch.article_edits.map(e=>[e.id,e]));const quizEdits=new Map(patch.quiz_edits.map(e=>[e.id,e]));
-assert.equal(articleEdits.size,36);assert.equal(quizEdits.size,3);
+assert.equal(articleEdits.size,37);assert.equal(quizEdits.size,3);
 for(let i=0;i<base.articles.length;i++){const orig=base.articles[i],expected={...orig,...articleEdits.get(orig.id)?.after};assert.deepEqual(result.articles[i],expected,orig.id);}
 for(let i=0;i<base.quiz.questions.length;i++){const orig=base.quiz.questions[i];assert.deepEqual(result.quiz.questions[i],quizEdits.get(orig.id)?.after??orig,orig.id);}
 assert.deepEqual(result.quiz.questions.find(q=>q.id==="soc117-q07"),base.quiz.questions.find(q=>q.id==="soc117-q07"));
@@ -45,4 +45,4 @@ try{
 const runtime=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
 assert.ok(runtime.includes(`new URL("../${patch.baseline.path}",import.meta.url)`),"V17 remains active");
 assert.ok(!runtime.includes("editorial-candidate-patch"),"draft must not enter runtime");
-console.log("V17 editorial candidate: 36 article edits, 3 quiz edits, all IDs preserved, 7 malformed patches and 3 unsafe CLI operations rejected; V17 remains active.");
+console.log("V17 editorial candidate: 37 article edits, 3 quiz edits, all IDs preserved, 7 malformed patches and 3 unsafe CLI operations rejected; V17 remains active.");

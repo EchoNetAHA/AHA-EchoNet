@@ -331,11 +331,11 @@
         "nuance": "Vitenskapelige råd er innspill til politiske valg. Usikkerhet, kommunikasjon og andre interesser må synliggjøres.",
         "external_sources": [
           {
-            "url": "https://www.oecd.org/en/publications/scientific-advice-for-policy-making_5js33l1jcpwb-en.html",
-            "section": "Abstract (kun sammendrag)",
-            "evidence": "abstract",
+            "title": "OECD (2015), Scientific Advice for Policy Making",
+            "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/04/scientific-advice-for-policy-making_g17a262a/5js33l1jcpwb-en.pdf",
+            "section": "printed pp. 5, 20; advisory roles and managing uncertainties (page images checked)",
+            "evidence": "retrieved_page_passage",
             "accessed": "2026-12-13",
-            "title": "Scientific Advice for Policy Making – OECD",
             "role": "conceptual_framework"
           },
           {
@@ -553,13 +553,13 @@
       },
       "after": {
         "meaning": "Globale effekter og lokale konsekvenser beskriver virkninger på forskjellige geografiske nivåer.",
-        "nuance": "IPCC beskriver at utslippsreduserende tiltak kan ha både utviklingsgevinster og avveininger. Vurder global klimagassvirkning og stedsspesifikke konsekvenser hver for seg; eksemplet er hypotetisk.",
+        "nuance": "IPCC beskriver at klimatiltak kan bidra til andre utviklingsmål, men også gi avveininger som avhenger av kontekst og gjennomføringsskala. Vurder global klimagassvirkning og stedsspesifikke konsekvenser hver for seg; eksemplet er hypotetisk.",
         "external_sources": [
           {
-            "title": "IPCC, AR6 Synthesis Report",
-            "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
-            "section": "B.6.4, synergies and trade-offs",
-            "evidence": "retrieved_search_excerpt",
+            "title": "IPCC AR6 SYR, Adopted Longer Report (2023)",
+            "url": "https://digitallibrary.un.org/record/4008074/files/IPCC_AR6_SYR_LongerReport.pdf#page=76",
+            "section": "§4.6, printed pp. 75–76; adopted text subject to copyedit; text retrieved, screenshot unavailable",
+            "evidence": "retrieved_page_passage",
             "accessed": "2026-12-13",
             "role": "conceptual_framework"
           }
@@ -729,8 +729,8 @@
           {
             "title": "US Department of Energy, Lighting & Daylighting",
             "url": "https://www.energy.gov/cmei/buildings/zeb-technologies-lighting-daylighting",
-            "section": "daylighting design and glare",
-            "evidence": "retrieved_search_excerpt",
+            "section": "2022 HTML, paragraphs on integrated daylighting and glare/heat",
+            "evidence": "retrieved_page_passage",
             "accessed": "2026-12-13",
             "role": "conceptual_framework"
           }
@@ -755,13 +755,13 @@
       },
       "after": {
         "meaning": "Offentlig ansvar og privat tjenesteleveranse er forskjellige dimensjoner. En leverandør kan utføre oppgaver på vegne av en offentlig oppdragsgiver.",
-        "nuance": "Britisk kontraktsveiledning viser at offentlig ansvar kan bestå selv når risiko og oppgaver fordeles i en kontrakt. OECD påpeker at resultatene av utsetting varierer. Norsk rettslig ansvar må vurderes etter sektor og regelverk.",
+        "nuance": "Britisk kontraktsveiledning skiller mellom overføring av kontraktsrisiko og myndighetenes ansvarliggjøring i offentligheten ved tjenestesvikt. Dette er ikke det samme som en rettslig ansvarsregel. Norsk ansvar må vurderes etter sektor og regelverk.",
         "external_sources": [
           {
             "title": "UK Cabinet Office, Risk Allocation and Pricing Approaches",
             "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/risk-allocation-and-pricing-approaches-guidance-note-html",
-            "section": "public-facing services and retained responsibility",
-            "evidence": "retrieved_search_excerpt",
+            "section": "§4.1.7–8, retained risk and reputational accountability",
+            "evidence": "retrieved_page_passage",
             "accessed": "2026-12-13",
             "role": "conceptual_framework"
           },
@@ -1010,6 +1010,40 @@
           "general:foersteordens_andreordens_konstruksjoner_schutz"
         ]
       }
+    },
+    {
+      "id": "general:vanedannelse_typifisering",
+      "before": {
+        "external_sources": {
+          "present": true,
+          "value": [
+            {
+              "title": "Reconstructing the Social Construction of Reality",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+              "role": "conceptual_framework",
+              "evidence": "retrieved_search_excerpt"
+            }
+          ]
+        }
+      },
+      "after": {
+        "external_sources": [
+          {
+            "title": "Reconstructing the Social Construction of Reality",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_search_excerpt"
+          },
+          {
+            "title": "Peter L. Berger og Thomas Luckmann (1966), The Social Construction of Reality",
+            "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+            "section": "University of Minnesota Duluth excerpt, pp. 51–55, 59–61, Origins of Institutionalization",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13",
+            "role": "conceptual_framework"
+          }
+        ]
+      }
     }
   ],
   "quiz_edits": [
@@ -1086,15 +1120,24 @@
         ],
         "correct_index": 0,
         "explanation": "Vanedannelse gjelder hvordan gjentatt handling blir rutine. Typifisering gjelder kategorisering av erfaring og handling."
-      }
+      },
+      "review_evidence": [
+        {
+          "title": "Peter L. Berger og Thomas Luckmann (1966), The Social Construction of Reality",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "section": "University of Minnesota Duluth excerpt, pp. 51–55, 59–61, Origins of Institutionalization",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-13",
+          "role": "conceptual_framework"
+        }
+      ]
     }
   ],
   "hold_for_review": [
-    "All source passages require final independent claim-level signoff",
-    "IPCC, US DOE, UK contract guidance: excerpt-only evidence",
-    "OECD scientific advice: abstract only",
-    "Berger/Luckmann quiz: fuller source check",
-    "No live activation; preserve V17 snapshot and source originals"
+    "Independent claim-level signoff across all revised articles and questions remains pending.",
+    "IPCC adopted report text read directly from UN archive; page-image retrieval failed, not visually verified.",
+    "Original secondary evidence labels on other entries remain as recorded; no blanket full-text verification.",
+    "No live activation; preserve V17 snapshot and source originals."
   ],
   "protected_quiz_id": "soc117-q07"
 }

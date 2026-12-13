@@ -1,5 +1,5 @@
 {
-  "status": "candidate_integrity_verified_not_editorial_approval",
+  "status": "candidate_updated_awaiting_new_CI",
   "tests": {
     "deterministic": true,
     "negative_cases": [
@@ -11,7 +11,7 @@
       "answer position",
       "forbidden field"
     ],
-    "changed_articles": 36,
+    "changed_articles": 37,
     "changed_questions": 3,
     "preserved_article_ids": 1434,
     "preserved_question_ids": 1299,
@@ -25,11 +25,10 @@
     "metadata_missing_in_candidate": 0
   },
   "limitations": [
-    "All source passages require final independent claim-level signoff",
-    "IPCC, US DOE, UK contract guidance: excerpt-only evidence",
-    "OECD scientific advice: abstract only",
-    "Berger/Luckmann quiz: fuller source check",
-    "No live activation; preserve V17 snapshot and source originals"
+    "Independent claim-level signoff across all revised articles and questions remains pending.",
+    "IPCC adopted report text read directly from UN archive; page-image retrieval failed, not visually verified.",
+    "Original secondary evidence labels on other entries remain as recorded; no blanket full-text verification.",
+    "No live activation; preserve V17 snapshot and source originals."
   ],
-  "execution": "Pure JS applyCandidate executed in tool runtime, not repository Node/CI."
+  "execution": "Prior exact head 70a68f8 passed all 5 CI; current revision checked for exact baseline, before-field parity, 37 unique article edits, 3 protected quiz edits and stable ID order in JS. Full regression/negative suite pending new CI."
 }
