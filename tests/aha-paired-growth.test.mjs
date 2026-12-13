@@ -1361,3 +1361,90 @@ test("do not supply unquoted premises, mismatched interventions or unrelated dis
     assert.deepEqual(result.synthesis.candidates,[]);
   }
 });
+
+test("plain prose distinguishes activity volume from distinct users",async()=>{
+  for (const [site,activity,people] of [["Dal bibliotek","utlån","lånere"],["Øvre Dal museum","besøk","besøkende"],["Vest butikk","kjøp","kunder"]]) {
+    for (const observation of [
+      `I april registrerte ${site} flere ${activity} enn i mars. Samme person kunne telles flere ganger.`,
+      `${site} registrerte flere ${activity} i april enn i mars. Hver person kunne bli telt flere ganger.`
+    ]) for (const actor of ["Ledelsen","Styret"]) for (const conclusion of [
+      `${actor} ved ${site} tolker veksten i ${activity} fra mars til april som et tegn på flere ${people}.`,
+      `${actor} ved ${site} mener at flere ${activity} i april enn i mars viser at det var flere ${people}.`
+    ]) for (const pair of [[observation,conclusion],[conclusion,observation]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.ok(c.insight.includes(actor) && c.insight.includes(activity) && c.insight.includes(people));
+      assert.match(c.why_it_matters,/ulike personer/u);
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+    }
+  }
+});
+
+test("plain prose identifies the population assumption behind a restricted survey",async()=>{
+  for (const [school,topic] of [["Dal skole","skolematen"],["Øvre Vest skole","skoleveien"],["Fjord skole","leksehjelpen"]]) {
+    for (const sample of [
+      `I mai spurte ${school} bare elever på siste trinn om ${topic}.`,
+      `${school} undersøkte synet på ${topic} i mai. Bare elever på siste trinn svarte.`,
+      `I mai undersøkte ${school} synet på ${topic}. Svarene kom utelukkende fra elever på siste trinn.`
+    ]) for (const speaker of ["Rektor","Elevrådet"]) {
+      const view = `${speaker} ved ${school} mener at undersøkelsen i mai viser hva alle elevene mener om ${topic}.`;
+      for (const pair of [[sample,view],[view,sample]]) {
+        const result = await evaluate(...pair);
+        assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+        const [c] = result.synthesis.candidates;
+        assert.ok(c.insight.includes(speaker) && c.insight.includes(topic));
+        assert.match(c.why_it_matters,/andre trinn/u);
+        assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+      }
+    }
+  }
+});
+
+test("prose joins reject mismatched scopes and preserve uncertainty and corrections",async()=>{
+  const a = "I april registrerte Dal bibliotek flere utlån enn i mars. Samme person kunne telles flere ganger.";
+  const b = "Ledelsen ved Dal bibliotek tolker veksten i utlån fra mars til april som et tegn på flere lånere.";
+  const s = "I mai spurte Dal skole bare elever på siste trinn om skolematen.";
+  const v = "Rektor ved Dal skole mener at undersøkelsen i mai viser hva alle elevene mener om skolematen.";
+  const cases = [
+    [a,b.replace("utlån","kjøp")],[a,b.replace("lånere","kunder")],
+    [a,b.replace("mars til april","april til mars")],[a,b.replace("mars","mars 2025")],
+    [a,b.replace("april","juni")],[a,b.replace("Dal","Vest")],
+    [a.replace("flere utlån","færre utlån"),b],
+    [a.replace("kunne","kunne ikke"),b],[a.split(". ")[0]+".",b],
+    [a,b.replace("tolker","tolker ikke")],[a,b.replace("tolker","tolker kanskje")],
+    [a.replace("mars","april"),b.replace("mars","april")],
+    [a.replace("Dal","Ikke Dal"),b.replace("Dal","Ikke Dal")],
+    [s,v.replace("mai","juni")],[s,v.replace("skolematen","skolemiljøet")],
+    [s,v.replace("Dal","Vest")],[s,v.replace("alle elevene","avgangselevene")],
+    [s,v.replace("mener","tror kanskje")],[s.replace("bare ",""),v],
+    [s.replace("bare","også"),v],[s.replace("bare","ikke bare"),v]
+  ];
+  for (const [x,y] of [[a,b],[s,v]]) {
+    cases.push([x+" Rettelse: Utvalget var bredere.",y],[x,y+" Vurderingen er trukket tilbake."],[x+" "+y,y]);
+  }
+  for (const [x,y] of cases) for (const pair of [[x,y],[y,x]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+test("invitation and response are different limits even with irregular source spacing",async()=>{
+  for (const group of ["elever i elevrådet","elever på første trinn"]) {
+    for (const [text,verb] of [
+      ["I mars 2025 spurte Ås skole kun "+group+" om skolemiljøet.","ble spurt"],
+      ["Ås skole undersøkte synet på skolemiljøet i mars 2025.\nBare "+group+" svarte.","svarte"]
+    ]) {
+      const view = "Ledelsen ved Ås skole mener at undersøkelsen i mars 2025 viser hva alle elevene mener om skolemiljøet.";
+      for (const pair of [[text,view],[view,text]]) {
+        const result = await evaluate(...pair);
+        assert.equal(result.cost_control.model_call_count,0);
+        const [c] = result.synthesis.candidates;
+        assert.ok(c.insight.includes(group+" "+verb),c.insight);
+        assert.equal(c.why_it_matters.includes("utenfor elevrådet"),group.endsWith("elevrådet"));
+        assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+      }
+    }
+  }
+});

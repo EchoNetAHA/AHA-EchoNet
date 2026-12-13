@@ -1,3 +1,4 @@
+import {prosePremise} from "./ahaPairedProsePremise.js";
 import {atlas,analyticPairs} from "./ahaInsightAtlas.js";
 
 // Whole statements only. The atlas classifies the relation, while the
@@ -92,7 +93,7 @@ function compare(first,second) {
     "Kontroller medlemsopplysningene før søkeren plasseres i en kategori.",
     "Kildene avgjør ikke om søkeren er medlem."
   ];
-  return missingPremise(first,second) ?? competingChanges(first,second);
+  return missingPremise(first,second) ?? competingChanges(first,second) ?? prosePremise(first,second);
 }
 
 export function pairedAtlas(pair) {
