@@ -31,3 +31,18 @@ test("duplicate ratings or result IDs fail",()=>{
  const r=rating("a","X",true);
  assert.throws(()=>score(p,[r,r],labels),/invalid_rating/);
 });
+
+test("three-arm review preserves rejected raw output separately and requires all ratings",()=>{
+ const trialRows=[{...rows[0],status:"blocked",research_trace:{pre_review:{status:"insight",claim:"Raw unsupported claim",evidence:[]}}},{...rows[1],research_trace:{pre_review:{status:"abstain",limitation:"No relation"}}}];
+ const p=blindPack(trialRows,corpus,secret,{includePreReview:true});
+ assert.equal(p.sheet[0].answers.length,3);
+ const k=p.key[0];
+ const rawLabel=["X","Y","Z"].find(l=>k[l]==="pre_review");
+ const filteredLabel=["X","Y","Z"].find(l=>k[l]==="reasoning");
+ assert.match(p.sheet[0].answers.find(a=>a.label===rawLabel).text,/Raw unsupported claim/);
+ assert.doesNotMatch(p.sheet[0].answers.find(a=>a.label===filteredLabel).text,/Raw unsupported claim/);
+ const ratings=p.key.flatMap(k=>["X","Y","Z"].map(l=>rating(k.id,l,false,k.id==="b")));
+ assert.equal(score(p,ratings,labels).complete,true);
+ assert.equal(score(p,ratings.slice(0,-1),labels).complete,false);
+ assert.equal(score(p,ratings,labels).totals.pre_review.scored,2);
+});
