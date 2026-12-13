@@ -1,0 +1,3 @@
+# V13 – avstemming av puljer 111–113
+
+History Go 56a13ca1df644b4326198127769affe7f638cd25, etter db12a06081efbc94f1ef413e29d7b25965bd8aa4. Fire byteidentiske kildeblobber; 5883 tidligere objekter bevart, 36 nye artikler og 36 nye spørsmål. Totalt 1386 artikler og 1251 spørsmål. Redaksjonell utkaststatus bevart. Eksakt kilde-CI må kontrolleres før aktivering. V12 kilde-CI ble delvis avbrutt; V13 er kumulativ. To rapportformater støttes uten endring av kildeblobber. History Go PR #7801 informert om at nye generelle puljer bør produseres i AHA fra 114. Ingen sletting eller endelig eierskapsaktivering før produksjonsbevis og siste kildeavstemming.

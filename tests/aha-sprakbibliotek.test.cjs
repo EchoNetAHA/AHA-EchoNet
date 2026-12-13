@@ -1783,3 +1783,9 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  for(const row of rows) assert.ok(data.entries.some(e=>e.id===row.id));
  for(const row of audit.candidates) assert.ok(row.next_action.trim().length>0);
 }
+
+// V99 – eksakt adjektivform bekreftet i to ordbøker.
+assert.equal(byWord('nitid').status,'kildekontrollert');
+assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
+assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
+assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
