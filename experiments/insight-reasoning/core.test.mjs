@@ -40,3 +40,24 @@ test("provider failure is not a fabricated answer",async()=>{
  const client={responses:{create:async()=>{throw new Error("provider unavailable");}}};
  await assert.rejects(runComparison({client,model:"test-model",input}),/provider unavailable/);
 });
+
+test("grounded refusal is reviewed and cannot be returned as an insight",async()=>{
+ const refusal={...candidate,status:"abstain",epistemic:"none",claim:"",rationale:"Materialet angir tider, ikke faktisk levering.",limitation:"Ingen observasjon av faktisk levering."};
+ const {client,requests}=fixture(baseline,refusal,{verdict:"accept",reason:"Correct limitation."});
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"abstained");assert.equal(r.candidate,undefined);
+ assert.equal(r.refusal.evidence.length,2);assert.match(r.reason,/Materialet/);
+ assert.equal(requests.length,3);
+});
+test("grounded refusal cannot use invented or one-sided evidence",()=>{
+ const refusal={...candidate,status:"abstain",epistemic:"none",claim:""};
+ assert.equal(checkCandidate({...refusal,evidence:[{...candidate.evidence[0],quote:"Invented sentence"},candidate.evidence[1]]},validateCase(input)),"invalid_quote");
+ assert.equal(checkCandidate({...refusal,evidence:[candidate.evidence[0],candidate.evidence[0]]},validateCase(input)),"missing_second_source");
+ assert.equal(checkCandidate({...refusal,claim:"Unsupported conclusion"},validateCase(input)),"invalid_abstention");
+});
+test("review can reject an unjustified refusal",async()=>{
+ const refusal={...candidate,status:"abstain",epistemic:"none",claim:""};
+ const {client}=fixture(baseline,refusal,{verdict:"reject",reason:"A useful relation was missed."});
+ const r=await runComparison({client,model:"test-model",input});
+ assert.equal(r.status,"blocked");assert.equal(r.refusal,undefined);
+});
