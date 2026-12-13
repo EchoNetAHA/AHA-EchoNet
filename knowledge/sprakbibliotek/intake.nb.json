@@ -13,7 +13,8 @@
     "ordskatt_01",
     "ordskatt_02",
     "ordskatt_03",
-    "ordskatt_04"
+    "ordskatt_04",
+    "ordskatt_05"
   ],
   "entries": [
     {
@@ -50629,6 +50630,786 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01244",
+      "headword": "fortrøstning",
+      "original_forms": [
+        "fortrøstning"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trøst som gir ro i en vanskelig situasjon; også tillit til at noe vil bære eller lykkes.",
+      "sources": [
+        {
+          "title": "NAOB – fortrøstning",
+          "url": "https://naob.no/ordbok/fortr%C3%B8stning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av fortrøste med -ning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fortrøstning",
+            "url": "https://naob.no/ordbok/fortr%C3%B8stning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01245",
+      "headword": "enfold",
+      "original_forms": [
+        "enfold"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Uskyldig troskyldighet eller naivitet.",
+      "sources": [
+        {
+          "title": "NAOB – enfold",
+          "url": "https://naob.no/ordbok/enfold",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Tilbakedannet av enfoldig og enfoldighet, delvis etter tysk Einfalt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – enfold",
+            "url": "https://naob.no/ordbok/enfold",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01246",
+      "headword": "blygsom",
+      "original_forms": [
+        "blygsom"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som holder seg tilbake av sjenanse eller beskjedenhet.",
+      "sources": [
+        {
+          "title": "NAOB – blygsom",
+          "url": "https://naob.no/ordbok/blygsom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av blyg med -som.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blygsom",
+            "url": "https://naob.no/ordbok/blygsom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01247",
+      "headword": "sjelekval",
+      "original_forms": [
+        "sjelekval"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Smertefull indre uro, blant annet den som skyldes dårlig samvittighet.",
+      "sources": [
+        {
+          "title": "NAOB – sjelekval",
+          "url": "https://naob.no/ordbok/sjelekval",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med kval som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjelekval",
+            "url": "https://naob.no/ordbok/sjelekval",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01248",
+      "headword": "forgjengelighet",
+      "original_forms": [
+        "forgjengelighet"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Det at noe ikke varer evig, men med tiden forsvinner eller går til grunne.",
+      "sources": [
+        {
+          "title": "NAOB – forgjengelighet",
+          "url": "https://naob.no/ordbok/forgjengelighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av forgjengelig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forgjengelighet",
+            "url": "https://naob.no/ordbok/forgjengelighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01249",
+      "headword": "sjeleve",
+      "original_forms": [
+        "sjeleve"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sjelens smerte eller dyp indre kval. NAOB dokumenterer ordet hos Henrik Ibsen i Fru Inger til Østråt (1874, s. 86).",
+      "sources": [
+        {
+          "title": "NAOB – sjeleve",
+          "url": "https://naob.no/ordbok/sjeleve",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "sjelden"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med ve som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjeleve",
+            "url": "https://naob.no/ordbok/sjeleve",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01250",
+      "headword": "sjelevånde",
+      "original_forms": [
+        "sjelevånde"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterk indre lidelse; et litterært ord for sjelekval. Dokumentert blant annet i Sigrid Undsets Husfrue (1921, s. 108).",
+      "sources": [
+        {
+          "title": "NAOB – sjelevånde",
+          "url": "https://naob.no/ordbok/sjelev%C3%A5nde",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med vånde som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjelevånde",
+            "url": "https://naob.no/ordbok/sjelev%C3%A5nde",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01251",
+      "headword": "vemodstung",
+      "original_forms": [
+        "vemodstung"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Preget av en tung, stille sorg eller melankolsk lengsel. Poetisk bruk dokumentert hos Nils Collett Vogt i Ned fra bjerget (1924, s. 19).",
+      "sources": [
+        {
+          "title": "NAOB – vemodstung",
+          "url": "https://naob.no/ordbok/vemodstung",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "poetisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med tung som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vemodstung",
+            "url": "https://naob.no/ordbok/vemodstung",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01252",
+      "headword": "sorgtrett",
+      "original_forms": [
+        "sorgtrett"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utmattet av langvarig eller sterk sorg. Varianten sorgtrøtt er også dokumentert.",
+      "sources": [
+        {
+          "title": "NAOB – sorgtrett",
+          "url": "https://naob.no/ordbok/sorgtrett",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "poetisk"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01253",
+      "headword": "inderlighet",
+      "original_forms": [
+        "inderlighet"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppriktig og dyptfølt varme eller hengivenhet.",
+      "sources": [
+        {
+          "title": "NAOB – inderlighet",
+          "url": "https://naob.no/ordbok/inderlighet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av inderlig med -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – inderlighet",
+            "url": "https://naob.no/ordbok/inderlighet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01254",
+      "headword": "beånde",
+      "original_forms": [
+        "beånde"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gi åndelig eller kunstnerisk inspirasjon; eldre poetisk også puste på noe.",
+      "sources": [
+        {
+          "title": "NAOB – beånde",
+          "url": "https://naob.no/ordbok/be%C3%A5ndet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av be- og ånde; jamfør tysk behauchen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – beånde",
+            "url": "https://naob.no/ordbok/be%C3%A5ndet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01255",
+      "headword": "skjødesløs",
+      "original_forms": [
+        "skjødesløs"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som viser for lite omhu; om arbeid eller påkledning også uordentlig eller slurvete.",
+      "sources": [
+        {
+          "title": "NAOB – skjødesløs",
+          "url": "https://naob.no/ordbok/skj%C3%B8desl%C3%B8s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk skødesløs, med skøde i betydningen omhu som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skjødesløs",
+            "url": "https://naob.no/ordbok/skj%C3%B8desl%C3%B8s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01256",
+      "headword": "gagnlig",
+      "original_forms": [
+        "gagnlig"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som er til hjelp eller nytte; i dialektal forsterkende bruk også grundig.",
+      "sources": [
+        {
+          "title": "NAOB – gagnlig",
+          "url": "https://naob.no/ordbok/gagnlig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av gagn eller gagne med -lig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gagnlig",
+            "url": "https://naob.no/ordbok/gagnlig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01257",
+      "headword": "ordknapp",
+      "original_forms": [
+        "ordknapp"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Om en person som sier lite, eller en fremstilling som bruker få ord.",
+      "sources": [
+        {
+          "title": "NAOB – ordknapp",
+          "url": "https://naob.no/ordbok/ordknapp",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med knapp som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ordknapp",
+            "url": "https://naob.no/ordbok/ordknapp",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01258",
+      "headword": "taletrengt",
+      "original_forms": [
+        "taletrengt"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som har mye på hjertet og er ivrig etter å snakke.",
+      "sources": [
+        {
+          "title": "NAOB – taletrengt",
+          "url": "https://naob.no/ordbok/taletrengt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteledd er perfektum partisipp av trenge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – taletrengt",
+            "url": "https://naob.no/ordbok/taletrengt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01259",
+      "headword": "hjertevarme",
+      "original_forms": [
+        "hjertevarme"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyp, ekte medfølelse og vennlighet overfor andre.",
+      "sources": [
+        {
+          "title": "NAOB – hjertevarme",
+          "url": "https://naob.no/ordbok/hjertevarme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01260",
+      "headword": "tankeflukt",
+      "original_forms": [
+        "tankeflukt"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En strøm av assosiasjoner og fantasier; i psykiatrisk bruk også hurtige tankesprang uten tydelig sammenheng.",
+      "sources": [
+        {
+          "title": "NAOB – tankeflukt",
+          "url": "https://naob.no/ordbok/tankeflukt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med flukt som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tankeflukt",
+            "url": "https://naob.no/ordbok/tankeflukt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01261",
+      "headword": "sorgtung",
+      "original_forms": [
+        "sorgtung"
+      ],
+      "batches": [
+        "ordskatt_05"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterkt preget av sorg, om en person eller stemning.",
+      "sources": [
+        {
+          "title": "NAOB – sorgtung",
+          "url": "https://naob.no/ordbok/sorgtung",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt med tung som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sorgtung",
+            "url": "https://naob.no/ordbok/sorgtung",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -50674,7 +51455,8 @@
     "ordskatt_01": "Ordskatten – natur, følelser og karakter",
     "ordskatt_02": "Ordskatten – litterære ord og sinnelag",
     "ordskatt_03": "Ordskatten – lys, livsmot og sinnelag",
-    "ordskatt_04": "Ordskatten – dagning, natur og sanser"
+    "ordskatt_04": "Ordskatten – dagning, natur og sanser",
+    "ordskatt_05": "Ordskatten – sjel, tanke og sinnelag"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
