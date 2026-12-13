@@ -1,0 +1,35 @@
+{
+  "status": "archived_pending_editorial_reconciliation",
+  "base_v17": "4e031c90ecbf785716018a58fbd308940189e05b",
+  "records": [
+    {
+      "batch": 118,
+      "theme": "Tidssosiologi",
+      "articles": 12,
+      "questions": 12,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "293d949fd103f0e58339e38dd0fed2e15b822aaa",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+        "blob": "4d65ba85e7f208c79c6cefe4c93672855274f630"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-118.json",
+      "activation": "none"
+    },
+    {
+      "batch": 119,
+      "theme": "Rom- og stedssosiologi",
+      "articles": 12,
+      "questions": 12,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "293d949fd103f0e58339e38dd0fed2e15b822aaa",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+        "blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-119.json",
+      "activation": "none"
+    }
+  ],
+  "note": "Preserve original blobs only. No active import, no V18, no changes to V17; editorial and ID reconciliation pending."
+}
