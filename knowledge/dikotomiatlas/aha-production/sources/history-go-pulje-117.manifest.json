@@ -1,0 +1,84 @@
+{
+  "status": "archived_pending_editorial_reconciliation",
+  "source": {
+    "repository": "Paradispartiet/History-Go",
+    "commit": "3ea16d0d0d28ff695fda1dd3425b78172cc772ab",
+    "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+    "blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225"
+  },
+  "base": {
+    "commit": "4e031c90ecbf785716018a58fbd308940189e05b",
+    "articles": 1434,
+    "questions": 1299
+  },
+  "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-117.json",
+  "theme": "Kunnskapssosiologi",
+  "articles": 12,
+  "questions": 12,
+  "question_id_conflicts": [
+    "soc117-q01",
+    "soc117-q02",
+    "soc117-q03",
+    "soc117-q04",
+    "soc117-q05",
+    "soc117-q06",
+    "soc117-q07",
+    "soc117-q08",
+    "soc117-q09",
+    "soc117-q10",
+    "soc117-q11",
+    "soc117-q12"
+  ],
+  "proposed_question_id_mapping": [
+    {
+      "source_id": "soc117-q01",
+      "proposed_id": "soc118-q01"
+    },
+    {
+      "source_id": "soc117-q02",
+      "proposed_id": "soc118-q02"
+    },
+    {
+      "source_id": "soc117-q03",
+      "proposed_id": "soc118-q03"
+    },
+    {
+      "source_id": "soc117-q04",
+      "proposed_id": "soc118-q04"
+    },
+    {
+      "source_id": "soc117-q05",
+      "proposed_id": "soc118-q05"
+    },
+    {
+      "source_id": "soc117-q06",
+      "proposed_id": "soc118-q06"
+    },
+    {
+      "source_id": "soc117-q07",
+      "proposed_id": "soc118-q07"
+    },
+    {
+      "source_id": "soc117-q08",
+      "proposed_id": "soc118-q08"
+    },
+    {
+      "source_id": "soc117-q09",
+      "proposed_id": "soc118-q09"
+    },
+    {
+      "source_id": "soc117-q10",
+      "proposed_id": "soc118-q10"
+    },
+    {
+      "source_id": "soc117-q11",
+      "proposed_id": "soc118-q11"
+    },
+    {
+      "source_id": "soc117-q12",
+      "proposed_id": "soc118-q12"
+    }
+  ],
+  "activation": "none",
+  "note": "Original archived without modifying V17. Mapping is proposed only; verify availability and source contents before editorial reconciliation. Do not continue ordinary History Go imports."
+}
