@@ -1992,3 +1992,28 @@ test("derive a new quantity from a complete total and exhaustive subgroup in the
     assert.ok(x.uncertainty.includes("ikke nødvendigvis unike personer"));
   }
 });
+
+
+test("necessary conditions are not sufficient conditions or established causal explanations",async()=>{
+  const rule=(operation,condition,site="Dal museum",period="mai 2025")=>"Driftsveiledningen oppgir at "+operation+" ved "+site+" i "+period+" forutsetter "+condition+".";
+  const observation=(component,state,site="Dal museum",period="mai 2025")=>"Driftsloggen dokumenterer at "+component+" ved "+site+" i "+period+" "+state+".";
+  const mappings=[["selvbetjening","fungerende kortleser","kortleseren"],["selvbetjening","aktiv nettforbindelse","nettforbindelsen"],
+    ["digital registrering","aktiv nettforbindelse","nettforbindelsen"],["digital registrering","fungerende terminal","terminalen"],
+    ["kortbetaling","fungerende terminal","terminalen"],["kortbetaling","aktiv nettforbindelse","nettforbindelsen"]];
+  for(const [op,condition,component] of mappings){
+    const a=rule(op,condition),b=observation(component,"var ute av drift"),c=observation(component,"fungerte");
+    await compareDocuments(a,b,"tension","nødvendige vilkåret");
+    await compareDocuments(a,c,"pattern","dokumenterer ikke gjennomført");
+    for(const wrong of [b.replace("Dal museum","Vest museum"),b.replace("mai 2025","juni 2025"),
+      b.replace("var ute av drift","kan ha vært ute av drift"),b+" Rettelse: Utstyret fungerte.",b.replace("dokumenterer","antar"),
+      b.replace(component,component==="terminalen"?"kortleseren":"terminalen")]) await compareDocuments(a,wrong,null);
+    for(const wrong of [a.replace("forutsetter","kan ha nytte av"),a.replace("forutsetter","forutsetter ikke"),a+" Regelen ble opphevet."])
+      await compareDocuments(wrong,b,null);
+    for(const fact of [b,c]){
+      const x=pairedSourceConflict({note:a,article:fact});
+      assert.equal(x.causal_status,"not_causal");
+      assert.ok(x.uncertainty.includes("årsaken"));
+      assert.deepEqual(x.evidence.map(e=>e.quote),[a,fact]);
+    }
+  }
+});

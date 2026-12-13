@@ -197,9 +197,47 @@ function compareViews(a,b) {
     "Utdragene avgjør ikke om gruppene brukte samme målestokk."];
 }
 
+// Necessary conditions are directional: absence excludes the stated
+// possibility under the rule, but presence does not establish an outcome.
+const prerequisite = new RegExp("^Driftsveiledningen oppgir at (?<operation>selvbetjening|digital registrering|kortbetaling) ved "+site+" i "+period+" forutsetter (?<condition>fungerende kortleser|aktiv nettforbindelse|fungerende terminal)\\.$","u");
+const conditionState = new RegExp("^Driftsloggen dokumenterer at (?<component>kortleseren|nettforbindelsen|terminalen) ved "+site+" i "+period+" (?<state>fungerte|var ute av drift)\\.$","u");
+const conditionComponent = new Map([
+  ["fungerende kortleser","kortleseren"],["aktiv nettforbindelse","nettforbindelsen"],["fungerende terminal","terminalen"]
+]);
+const supportedConditions = new Map([
+  ["selvbetjening",new Set(["fungerende kortleser","aktiv nettforbindelse"])],
+  ["digital registrering",new Set(["aktiv nettforbindelse","fungerende terminal"])],
+  ["kortbetaling",new Set(["fungerende terminal","aktiv nettforbindelse"])]
+]);
+function prerequisiteCandidate(quotes) {
+  for (const [first,second] of [quotes,[...quotes].reverse()]) {
+    const rule = prerequisite.exec(first)?.groups, fact = conditionState.exec(second)?.groups;
+    if (!rule || !fact || rule.site!==fact.site || rule.period!==fact.period ||
+        conditionComponent.get(rule.condition)!==fact.component ||
+        !supportedConditions.get(rule.operation)?.has(rule.condition)) continue;
+    const missing = fact.state==="var ute av drift";
+    const relation = missing
+      ? "Det oppgitte nødvendige vilkåret for "+rule.operation+" var ikke oppfylt."
+      : "Det oppgitte nødvendige vilkåret for "+rule.operation+" var oppfylt, men dette dokumenterer ikke gjennomført "+rule.operation+".";
+    return {type:missing?"tension":"pattern",confidence:"medium",causal_status:"not_causal",
+      insight:"Ved "+rule.site+" i "+rule.period+" forutsetter "+rule.operation+" ifølge driftsveiledningen "+rule.condition+". Driftsloggen dokumenterer at "+fact.component+" "+fact.state+". "+relation,
+      abstraction:missing
+        ? "Driftsveiledningens nødvendige vilkår og driftsloggens tilstand er uforenlige med ordinær bruk under den oppgitte regelen."
+        : "Et nødvendig vilkår er ikke nødvendigvis tilstrekkelig for et faktisk resultat.",
+      why_it_matters:missing
+        ? "Undersøk om driftsavviket traff de aktuelle forsøkene på "+rule.operation+", og om en alternativ løsning fantes."
+        : "Kontroller registrerte gjennomføringer og eventuelle øvrige vilkår før tjenestens tilgjengelighet vurderes.",
+      uncertainty:"Utdragene viser ikke varighet, konkrete gjennomføringer, alternative løsninger eller årsaken til eventuelle driftsproblemer.",
+      evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  }
+  return null;
+}
+
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const prerequisiteResult = prerequisiteCandidate(quotes);
+  if (prerequisiteResult) return prerequisiteResult;
   for (const [pattern,compare] of [[partitionTotal,compareDatasetPartitions],[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
     const records = quotes.map(q=>readDocument(pattern,q));
     if (records.some(r=>!r)) continue;
