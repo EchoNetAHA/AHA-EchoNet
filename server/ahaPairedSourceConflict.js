@@ -371,9 +371,83 @@ function counterfactualCandidate(quotes) {
   return null;
 }
 
+// A dependency graph encodes necessary conditions, not causal effects.
+// Every edge must be stated explicitly, within the same named incident.
+const chainHeader = new RegExp("^(?<source>Driftsmodellen|Driftsloggen) for hendelse (?<incident>DR-20[0-9]{2}-[0-9]{2,6}) ved "+site+" i "+period+"$","u");
+const chainNodes = new Set(["selvbetjening","kortbetaling","registrering","nettforbindelse","strømforsyning","terminal","kortleser","servertilgang","autentisering"]);
+const chainEdge = /^(?<from>[A-ZÆØÅ][a-zæøå-]+) forutsetter (?<to>[a-zæøå-]+)$/u;
+const chainState = /^(?<node>[A-ZÆØÅ][a-zæøå-]+) var (?<state>tilgjengelig|utilgjengelig) i det aktuelle driftsøyeblikket$/u;
+function readChainDocument(text) {
+  if(!text.endsWith(".")) return null;
+  const [header,...lines]=text.slice(0,-1).split(/\.\s+/u);
+  const record=chainHeader.exec(header)?.groups;
+  if(!record || lines.length<1 || lines.length>4) return null;
+  const edges=[],states=[];
+  for(const line of lines) {
+    const edge=chainEdge.exec(line)?.groups, fact=chainState.exec(line)?.groups;
+    if(edge) {
+      const from=edge.from.toLowerCase(),to=edge.to;
+      if(!chainNodes.has(from)||!chainNodes.has(to)||from===to) return null;
+      edges.push({from,to,source:record.source});
+    } else if(fact && record.source==="Driftsloggen" && chainNodes.has(fact.node.toLowerCase())) {
+      states.push({node:fact.node.toLowerCase(),available:fact.state==="tilgjengelig"});
+    } else return null;
+  }
+  return {...record,edges,states};
+}
+export function traceNecessaryChain(edges,start,end) {
+  if(!Array.isArray(edges)||edges.length<2||edges.length>6||start===end) return null;
+  const next=new Map(),incoming=new Set();
+  // Initially accept only a single unbranched chain.
+  for(const e of edges) {
+    if(!e || !chainNodes.has(e.from)||!chainNodes.has(e.to)||e.from===e.to||
+        next.has(e.from)||incoming.has(e.to)) return null;
+    next.set(e.from,e);
+    incoming.add(e.to);
+  }
+  if(incoming.has(start)||next.has(end)) return null;
+  const path=[],seen=new Set();
+  let current=start;
+  while(next.has(current)) {
+    if(seen.has(current)) return null;
+    seen.add(current);
+    const edge=next.get(current);
+    path.push(edge);
+    current=edge.to;
+  }
+  return current===end && path.length===edges.length ? path : null;
+}
+function dependencyChainCandidate(quotes) {
+  const records=quotes.map(readChainDocument);
+  if(records.some(r=>!r)) return null;
+  const [a,b]=records;
+  if(a.source===b.source||a.site!==b.site||a.period!==b.period||a.incident!==b.incident) return null;
+  const edges=records.flatMap(r=>r.edges),states=records.flatMap(r=>r.states);
+  if(states.length!==1||edges.length<2||edges.length>4||records.some(r=>!r.edges.length)) return null;
+  const root=edges.filter(e=>!edges.some(other=>other.to===e.from));
+  if(root.length!==1) return null;
+  const fact=states[0],path=traceNecessaryChain(edges,root[0].from,fact.node);
+  if(!path) return null;
+  const chain=[path[0].from,...path.map(e=>e.to)];
+  const insight="Ved "+a.site+" i "+a.period+" beskriver kildene en kjede av nødvendige vilkår: "+chain.join(" → ")+". Driftsloggen oppgir at "+fact.node+" var "+(fact.available?"tilgjengelig":"utilgjengelig")+". "+
+    (fact.available
+      ? "Det siste vilkåret var oppfylt, men det dokumenterer ikke gjennomført "+chain[0]+"."
+      : "Et indirekte nødvendig vilkår for "+chain[0]+" var ikke oppfylt i den oppgitte modellen.");
+  if(insight.length>600) return null;
+  return {type:fact.available?"pattern":"tension",confidence:"medium",causal_status:"not_causal",insight,
+    abstraction:"Et nødvendig vilkår for et mellomledd er også et indirekte nødvendig vilkår for det første leddet, innenfor samme modell og hendelse.",
+    why_it_matters:fact.available
+      ? "Kontroller de øvrige vilkårene og den faktiske gjennomføringen."
+      : "Kontroller hvert mellomledd, loggens dekning og mulige alternative løsninger før årsaken til avviket fastslås.",
+    uncertainty:"Kjeden beskriver oppgitte nødvendige vilkår, ikke en dokumentert årsak eller faktisk gjennomføring. Alternative løsninger og modellens gyldighet er ikke verifisert.",
+    evidence:quotes.map(quote=>({quote,role:"supports"}))};
+}
+
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const chain = dependencyChainCandidate(quotes);
+  if (chain) return chain;
   const counterfactual = counterfactualCandidate(quotes);
   if (counterfactual) return counterfactual;
   const competing = competingExplanationCandidate(quotes);

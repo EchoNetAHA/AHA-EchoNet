@@ -2134,3 +2134,26 @@ test("reciprocal overlap bounds reverse when converted to distinct visit totals"
     }
   }
 });
+
+
+test("multi-step necessary conditions require every edge in the same incident",async()=>{
+  const header=(source,site="Dal museum",period="mai 2025",id="DR-2025-01")=>source+" for hendelse "+id+" ved "+site+" i "+period+". ";
+  const a=header("Driftsmodellen")+"Selvbetjening forutsetter nettforbindelse.";
+  const b=header("Driftsloggen")+"Nettforbindelse forutsetter strømforsyning. Strømforsyning var utilgjengelig i det aktuelle driftsøyeblikket.";
+  await compareDocuments(a,b,"tension","indirekte nødvendig vilkår");
+  await compareDocuments(a,b.replace("utilgjengelig","tilgjengelig"),"pattern","dokumenterer ikke gjennomført");
+  const long=header("Driftsmodellen")+"Selvbetjening forutsetter autentisering. Autentisering forutsetter nettforbindelse.";
+  const more=header("Driftsloggen")+"Nettforbindelse forutsetter servertilgang. Servertilgang forutsetter strømforsyning. Strømforsyning var utilgjengelig i det aktuelle driftsøyeblikket.";
+  await compareDocuments(long,more,"tension","selvbetjening → autentisering → nettforbindelse → servertilgang → strømforsyning");
+  const result=pairedSourceConflict({note:long,article:more});
+  assert.ok(result.uncertainty.includes("ikke en dokumentert årsak"));
+  for(const wrong of [b.replace("DR-2025-01","DR-2025-02"),b.replace("Dal museum","Vest museum"),b.replace("mai 2025","juni 2025"),
+    b.replace("Nettforbindelse forutsetter","Terminal forutsetter"),b.replace("forutsetter","kan kreve"),
+    b.replace("Strømforsyning var","Terminal var"),b.replace("var utilgjengelig","kan ha vært utilgjengelig"),
+    b.replace("det aktuelle driftsøyeblikket","et annet driftsøyeblikk"),b+" Rettelse: Loggen ble trukket tilbake.",
+    b.replace("Nettforbindelse forutsetter strømforsyning. ",""),
+    b.replace("strømforsyning.","selvbetjening."),b.replace("Driftsloggen","Driftsmodellen"),
+    b.replace("Strømforsyning var","Nettforbindelse forutsetter terminal. Strømforsyning var")]) await compareDocuments(a,wrong,null);
+  const reversed=header("Driftsmodellen")+"Autentisering forutsetter nettforbindelse. Selvbetjening forutsetter autentisering.";
+  assert.equal(pairedSourceConflict({note:reversed,article:more}).insight,result.insight);
+});
