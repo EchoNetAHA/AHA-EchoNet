@@ -23,3 +23,18 @@ test("bad model or malformed audit is not a valid candidate",async()=>{
  const b=await runFrozenAnswer({input,answer,fetcher:async()=>({ok:true,status:200,json:async()=>({ok:true,model:"different",reply:JSON.stringify(audit)})})});
  assert.equal(b.error,"audit_model_mismatch");assert.equal(b.trace.length,1);
 });
+
+test("hosted segment audit checks every fixed answer unit with one request",async()=>{
+ const requests=[];
+ const segmentedAudit={verdict:"accept",question_fit:"yes",scope_supported:"yes",consistent:"yes",material_claims_covered:"yes",useful:"yes",reason:"Begge kilder er nødvendige.",segments:[{answer_id:"S1",kind:"inference",verdict:"supported",excerpt_ids:["A1","B1"],reason:"Tidsforskjell."}]};
+ const r=await runFrozenAnswer({input,answer,segmented:true,fetcher:async(url,opts)=>{requests.push(JSON.parse(opts.body));return response(JSON.stringify(segmentedAudit));}});
+ assert.equal(r.status,"completed");assert.equal(r.variant,"segment-audit-v1");assert.equal(r.result.status,"candidate");assert.equal(r.result.answer,answer);
+ assert.deepEqual(r.result.coverage,{reviewed:1,total:1});
+ assert.equal(requests.length,1);assert.match(requests[0].message,/answer_segments/);assert.match(requests[0].message,/S1/);
+ assert.equal(r.trace[0].stage,"segment_audit");
+});
+test("hosted segment audit cannot approve omitted answer units",async()=>{
+ const segmentedAudit={verdict:"accept",question_fit:"yes",scope_supported:"yes",consistent:"yes",material_claims_covered:"yes",useful:"yes",reason:"Alt kontrollert.",segments:[]};
+ const r=await runFrozenAnswer({input,answer,segmented:true,fetcher:async()=>response(JSON.stringify(segmentedAudit))});
+ assert.equal(r.status,"completed");assert.equal(r.result.reason,"incomplete_segment_coverage");assert.equal(r.trace.length,1);
+});
