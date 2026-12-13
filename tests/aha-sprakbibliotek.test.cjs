@@ -1792,3 +1792,12 @@ assert.equal(byWord('nitid').status,'kildekontrollert');
 assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
 assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
 assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
+
+// V101 – historisk uttrykksbelegg uten godkjenning av eksakt notatform.
+{
+ const row=byWord('holdt non');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,/ikke en universell definisjon/);
+}
