@@ -1,3 +1,4 @@
+import {blockMethods,countMethod} from "./ahaCountMethods.js";
 import {isReportContext} from "./ahaReportContext.js";
 import { scopedSentences, premiseRevisionLabel, comparablePremise, visibleAssertionFields } from "./ahaPairedClaimClausesV2.js";
 import { reportedCountChange, comparisonClauses } from "./ahaInsightSynthesisContractV2.js";
@@ -36,7 +37,7 @@ function applyScopes(lines) {
       let found = false;
       for (let k=i+step;k>=0 && k<lines.length;k+=step) {
         const text = lines[k];
-        if (isReportContext(text)) continue;
+        if (isReportContext(text) || countMethod(text)) continue;
         if (sampleScope(text)) {
           if (found) break;
           continue;
@@ -57,15 +58,19 @@ function countReadings(text) {
   const lines = scopedSentences(text).filter(line=>line.trim());
   const statements = lines.map(line=>comparablePremise(line.replace(premiseRevisionLabel,"")));
   const scopes = applyScopes(statements);
+  const methods = blockMethods(statements,
+    line=>reportedCount.test(periodLast(line)) || countReference.test(line),
+    line=>isReportContext(line) || sampleScope(line));
   let previous = null;
   for (const [index,line] of lines.entries()) {
     const revision = premiseRevisionLabel.test(line);
     const normalized = statements[index];
     const scope = scopes.get(index);
+    const method = methods.get(index);
     const match = reportedCount.exec(periodLast(normalized));
     if (match) {
       const [,actor,qualifier,value,measure,period] = match;
-      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision,scope};
+      const record = {key:[actor,measure,period].join("|"),qualifier,value,revision,scope,method};
       readings.push(record);
       previous = /\b(?:og|eller)\b/u.test(actor+" "+measure) ? null : {actor,measure,record};
       continue;
@@ -74,7 +79,7 @@ function countReadings(text) {
     if (previous && reference) {
       const [,period,qualifier,value] = reference;
       const {actor,measure,record} = previous;
-      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,anchor:record,
+      readings.push({key:[actor,measure,period].join("|"),qualifier,value,revision,method,anchor:record,
         scope:scope===undefined ? record.scope : scope});
     }
     previous = null;
@@ -91,21 +96,26 @@ const countComparison = /^([\p{L}-]+(?: [\p{L}-]+){0,5}) registrerte (flere|fær
 
 // A comparison needs two separately cited, current observations. A lower
 // or upper bound can establish a strict ordering, an estimate cannot.
-function countInterval(sources,key,scope) {
-  let low = 0, high = Infinity;
+function countInterval(sources,key,scope,lastYear) {
+  let low = 0, high = Infinity, method;
   const citedBy = new Set();
   for (const {source,readings,cited} of sources) {
     for (const item of currentScopedReadings(readings,key)) {
+      // A change mentioned next to the older number may apply to the newer one.
+      const {signature,firstBreak} = item.method;
+      if (firstBreak!==Infinity && firstBreak<=lastYear) return null;
+      if (signature===null || (method!==undefined && method!==signature)) return null;
+      method = signature;
       if (item.scope!==scope || (item.anchor && item.anchor.scope!==scope)) return null;
       if (item.qualifier && !["minst","høyst"].includes(item.qualifier)) return null;
       const value = Number(item.value);
       if (item.qualifier !== "høyst") low = Math.max(low,value);
       if (item.qualifier !== "minst") high = Math.min(high,value);
-      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier && q.scope===scope)) citedBy.add(source);
+      if (cited.some(q=>q.key === key && q.value === item.value && q.qualifier === item.qualifier && q.scope===scope && q.method.signature===method)) citedBy.add(source);
       else return null;
     }
   }
-  return low <= high && citedBy.size ? {low,high,citedBy} : null;
+  return low <= high && citedBy.size ? {low,high,citedBy,method} : null;
 }
 
 function readComparison(line) {
@@ -127,9 +137,11 @@ function comparisonAssertions(field) {
 }
 
 function provesComparison(sources,{actor,direction,measure,left,right,scope},requireAllSources=true) {
-  const interval = period=>countInterval(sources,[actor,measure,period].join("|"),scope);
+  const year = period=>Number(/(20\d{2})$/u.exec(period)?.[1] ?? Infinity);
+  const lastYear = Math.max(year(left),year(right));
+  const interval = period=>countInterval(sources,[actor,measure,period].join("|"),scope,lastYear);
   const a = interval(left), b = interval(right);
-  if (left === right || !a || !b) return false;
+  if (left === right || !a || !b || a.method!==b.method) return false;
   if (requireAllSources && new Set([...a.citedBy,...b.citedBy]).size !== sources.length) return false;
   if (direction === "flere") return a.low > b.high;
   if (direction === "færre") return a.high < b.low;

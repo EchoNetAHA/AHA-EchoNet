@@ -24,6 +24,7 @@ import { pairedDeadlineTension } from "./ahaPairedDeadlineTension.js";
 import { pairedResourceTension } from "./ahaPairedResourceTension.js";
 import { pairedWordChoice } from "./ahaPairedWordChoice.js";
 import { pairedAtlas } from "./ahaPairedAtlas.js";
+import { visitUnitContrast } from "./ahaCountMethods.js";
 import { pairedScheduleCandidate, separateReceivingAdvice } from "./ahaPairedTimingV2.js";
 import { repairDirectionalBusGap } from "./ahaPairedBusGapV2.js";
 import { buildRuntimeManifest } from "./ahaRuntimeManifest.js";
@@ -178,7 +179,7 @@ function createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey } = {}) {
     const derived = paired && (pairedGrowthCandidate(sourcePair) ?? pairedRateCandidate(sourcePair)
       ?? pairedCapacityCandidate(sourcePair) ?? pairedScheduleCandidate(sourcePair)
       ?? pairedDeadlineTension(sourcePair) ?? pairedResourceTension(sourcePair)
-      ?? pairedWordChoice(sourcePair) ?? pairedAtlas(sourcePair));
+      ?? pairedWordChoice(sourcePair) ?? pairedAtlas(sourcePair) ?? visitUnitContrast(sourcePair));
     // Attempt zero uses the two records directly and consumes no provider budget.
     const firstAttempt = derived ? 0 : 1;
     for (let attempt = firstAttempt; attempt <= validationAttemptLimit; attempt += 1) {

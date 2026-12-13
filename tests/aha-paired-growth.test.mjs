@@ -1713,3 +1713,90 @@ test("a plural sample restriction covers earlier and later observations in the s
   await checkScope(source,b,claim+".",false,[a,b]);
   await checkScope(source,b+" "+scope,claim+" (kun skoleklasser).",true);
 });
+
+const annualVisit = ["Midt museum registrerte 150 besøk i 2025.","Midt museum registrerte 120 besøk i 2024."];
+const visitTrend = "Midt museum registrerte flere besøk i 2025 enn i 2024.";
+const recordingMethods = [
+  ["Hver person ble telt én gang.","Hver person ble bare telt én gang.","Hver inngang ble telt."],
+  ["Besøkene ble telt manuelt.","Tellingen var manuell.","Tellingen var automatisk."],
+  ["Gjenbesøk ble tatt med.","Gjenbesøk var inkludert.","Gjenbesøk ble utelatt."],
+  ["Tallene gjelder unike besøkende.","Kun unike personer ble talt med.","Tallene gjelder alle passeringer."],
+  ["Avbestillinger ble inkludert.","Avbestillinger ble tatt med.","Avbestillinger ble holdt utenfor."]
+];
+
+test("count trends require compatible and cited measurement rules",async()=>{
+  for (const [method,equivalent,different] of recordingMethods) for (const before of [true,false]) {
+    const attach=(n,m)=>before ? m+" Kommunen publiserte rapporten på nett. "+n : n+" Rapporten ble delt digitalt. "+m;
+    const measure = method.startsWith("Avbestillinger") ? "bestillinger" : "besøk";
+    const [a,b] = annualVisit.map(t=>t.replace("besøk",measure));
+    const trend = visitTrend.replace("besøk",measure);
+    const left=attach(a,method), right=attach(b,equivalent);
+    await checkScope(left,right,trend,true);
+    await checkScope(left,right,trend,false,[a,right]);
+    await checkScope(left,b,trend,false);
+    await checkScope(left,attach(b,different),trend,false);
+    await checkScope(left,attach(b,different),trend,false,[a,b]);
+  }
+});
+
+test("a method break blocks an unqualified trend even outside the chosen quote",async()=>{
+  const [a,b] = annualVisit;
+  for (const change of ["Tellemetoden ble endret.","Definisjonen av besøk ble endret.",
+    "Registreringspraksisen ble lagt om.","Fra 2025 ble også gjenbesøk telt.",
+    "Tallene er ikke direkte sammenlignbare.","I 2025 gikk vi over til automatisk telling."]) {
+    await checkScope(a+" "+change,b,visitTrend,false,[a,b]);
+    await checkScope(change+" "+a,b,visitTrend,false,[a,b]);
+  }
+});
+
+test("derive the visit unit contrast independently of the sign of the numerical change",async()=>{
+  for (const n of [90,120,150]) for (const persons of ["Hver person ble telt én gang.","Tallene gjelder unike besøkende."])
+    for (const events of ["Hver passering ble telt.","Tallene gjelder alle passeringer."]) {
+      const a="Midt museum registrerte "+n+" besøk i 2025.";
+      const b=annualVisit[1];
+      for (const [one,two] of [[persons+" "+a,b+" "+events],[a+" "+persons,events+" "+b]]) {
+        for (const pair of [[one,two],[two,one]]) {
+          const result=await evaluate(...pair);
+          assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+          const [c] = result.synthesis.candidates;
+          assert.ok(c.insight.includes("2025 unike personer ("+n+")"));
+          assert.ok(c.insight.includes("2024 gjelder passeringer (120)"));
+          assert.match(c.uncertainty,/ikke hvordan/u);
+          assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+        }
+      }
+    }
+});
+
+test("a second measurement dimension or revision cannot be omitted from comparisons",async()=>{
+  const [a,b]=annualVisit;
+  const left=a+" Tellingen var manuell. Gjenbesøk ble inkludert.";
+  const right=b+" Tellingen var manuell. Gjenbesøk ble inkludert.";
+  await checkScope(left,right,visitTrend,true);
+  for (const other of [right.replace("inkludert","utelatt"),right.replace("manuell","automatisk"),
+    right+" Rettelse: Gjenbesøk ble utelatt.",right+" Tellemetoden ble endret."]) {
+    await checkScope(left,other,visitTrend,false);
+    await checkScope(left,other,visitTrend,false,[a,b]);
+  }
+  const people=a+" Hver person ble telt én gang.";
+  const entries=b+" Hver passering ble telt.";
+  for (const other of [entries.replace("Midt","Sør"),entries.replace("2024","2025"),
+    entries+" Rettelse: Tallet er feil.",entries.replace("ble","ble ikke")]) {
+    for (const pair of [[people,other],[other,people]]) {
+      const result=await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,1);
+      assert.deepEqual(result.synthesis.candidates,[]);
+    }
+  }
+});
+
+test("a later dated change leaves earlier records intact and breaks comparisons across the change",async()=>{
+  const [a,b]=annualVisit;
+  for (const year of [2023,2024,2025,2026]) {
+    for (const line of ["I "+year+" ble tellemetoden endret.","Fra og med "+year+" ble også gjenbesøk registrert."]) {
+      await checkScope(a+" "+line,b,visitTrend,year>2025,[a,b]);
+      await checkScope(a,b+" "+line,visitTrend,year>2025,[a,b]);
+      await checkScope(line+" "+a,b,"Antall besøk ved Midt museum steg fra 2024 til 2025.",year>2025,[a,b]);
+    }
+  }
+});
