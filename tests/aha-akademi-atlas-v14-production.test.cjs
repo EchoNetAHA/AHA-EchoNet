@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto");
+const {buildAtlas,serializeAtlas}=require("../scripts/build-aha-atlas-pulse.cjs");
+const base="knowledge/dikotomiatlas/updates/2026-12-13-v13/data/leksikon/sprak/dikotomiatlas/preview.json",pulse="knowledge/dikotomiatlas/aha-production/pulje-114.json",original="knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-114.json",out="knowledge/dikotomiatlas/updates/2026-12-13-v14/data/leksikon/sprak/dikotomiatlas/preview.json",read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
+const bytes=fs.readFileSync(original);assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+bytes.length+"\0")).update(bytes).digest("hex"),"6031d230b9a2eda27035104b9f8daa965294ed35");
+const b=read(base),p=read(pulse),n=read(out);
+assert.deepEqual(p,read(original),"Initial AHA pulse preserves transferred original");
+assert.equal(p.articles.length,12);assert.equal(p.questions.length,12);
+assert.equal(n.articles.length,1398);assert.equal(n.quiz.questions.length,1263);
+assert.equal(fs.readFileSync(out,"utf8"),serializeAtlas(buildAtlas(b,p)));
+assert.deepEqual(n.articles.slice(0,b.articles.length),b.articles);assert.deepEqual(n.quiz.questions.slice(0,b.quiz.questions.length),b.quiz.questions);
+for(const k of ["candidates","multi","patterns","research","source_blobs","summary","subject_labels"])assert.deepEqual(n[k],b[k],k);
+assert.deepEqual(n.articles.slice(-12),p.articles);assert.deepEqual(n.quiz.questions.slice(-12),p.questions);
+assert.deepEqual([0,1,2].map(i=>p.questions.filter(q=>q.correct_index===i).length),[4,4,4]);
+assert.throws(()=>buildAtlas(b,{...p,articles:[...p.articles,p.articles[0]]}),/Duplicate ID/);
+assert.throws(()=>buildAtlas(b,{...p,articles:[{...p.articles[0],id:b.articles[0].id}]}),/Duplicate ID/);
+assert.throws(()=>buildAtlas(b,{...p,questions:[{...p.questions[0],correct_index:3}]}));
+assert.throws(()=>buildAtlas(b,{...p,status:"published"}));
+console.log("AHA pulse 114: deterministic build, 5955 previous objects preserved, 12+12 additions, rejection cases verified.");
