@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V90-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V91-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -13,8 +13,12 @@
         "talemater_1"
       ],
       "review_status": "mulig_nærform",
-      "reason": "Mulig tastefeil i første ord, men hele vendingen og klingen er uavklart. Finn originalsetning.",
-      "evidence_urls": [],
+      "reason": "Mulig tastefeil i første ord, men hele vendingen og klingen er uavklart. Finn originalsetning. V91: NAOBs substantivartikkel dokumenterer gå noen (hardt) på klingen i overført betydning, med litterære eksempler fra Tryggve Andersen, Stein Ståle (1943) og Bergljot Hobæk Haff (1999). Bokmålsordboka bekrefter uttrykket. Språkrådet dokumenterer stille spørsmål om. Mulig sammenblanding av uttrykk, men verken førsteordet Dtille eller helfrasen er sikkert identifisert; ingen automatisk retting.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/klinge_2",
+        "https://ordbokene.no/bm/klinge",
+        "https://sprakradet.no/spraksporsmal-og-svar/stille-sporsmalstegn-ved/"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -361,8 +365,12 @@
         "ordliste_2"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig dialektord eller sammensetning. Ikke gjett betydning uten tekststed.",
-      "evidence_urls": [],
+      "reason": "Mulig dialektord eller sammensetning. Ikke gjett betydning uten tekststed. V91: Bokmålsordboka dokumenterer stolpe og flere betydninger av tufs, blant annet personkarakteristikk. SNL dokumenterer også et folketrovesen og overført personbetydning. Eksakt stolpetufs ble ikke funnet ved søk på forumlisten fra 2007 eller Grubis-listen fra 2025; ingen sikker betydning av sammensetningen. Leddbelegg, ikke formbelegg.",
+      "evidence_urls": [
+        "https://ordbokene.no/bm/stolpe",
+        "https://ordbokene.no/bm/tufs",
+        "https://snl.no/tufs"
+      ],
       "decision": "behold_kandidat"
     },
     {

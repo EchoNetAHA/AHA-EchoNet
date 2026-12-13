@@ -1688,3 +1688,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
  assert.match(review.entries.find(e=>e.id==='sp-00567').reason,/mulig felles kilde/);
  assert.match(review.entries.find(e=>e.id==='sp-00725').reason,/ingen sikker kobling/);
 }
+
+// V91 – mulig sammenblanding og sammensatte ord med uavklart betydning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,urls] of [["sp-00147",["https://naob.no/ordbok/klinge_2","https://ordbokene.no/bm/klinge","https://sprakradet.no/spraksporsmal-og-svar/stille-sporsmalstegn-ved/"]],["sp-00913",["https://ordbokene.no/bm/stolpe","https://ordbokene.no/bm/tufs","https://snl.no/tufs"]]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(row.headword).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+ }
+}
