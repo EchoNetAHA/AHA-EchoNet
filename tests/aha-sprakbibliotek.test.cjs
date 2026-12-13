@@ -1625,3 +1625,14 @@ assert.equal(byWord("kaldvølne").status,"kandidat");
   assert.ok(row.evidence_urls.includes(url));
  }
 }
+
+// V85 – kontekst- og leddbelegg gir ikke automatisk godkjent helfrase
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [["sp-00372","hedensk lykke","https://pederanker.com/wp-content/uploads/2012/03/anker-arne-nc3a6ss-sett-utenfra-2002.pdf#page=78"],["sp-01084","være flaskefôr","https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+ }
+}
