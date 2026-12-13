@@ -1,0 +1,304 @@
+{
+  "schema": "aha_atlas_claim_review_v1",
+  "phase": "126C-1",
+  "baseline_commit": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+  "baseline_atlas_blob": "0f4db9c9d8f8537fc48b9eef5d0a19c3e6ec42e0",
+  "source_review_blobs": [
+    "06d0088da1ad968f8ffdbcbe2423c594c3ea66f7",
+    "4a400631909f6966d47dd0cd99e97ace1f5c4fa6"
+  ],
+  "status": "review_proposals_not_activated",
+  "counts": {
+    "candidate_matches": 25,
+    "passage_reviewed": 10,
+    "pending": 15,
+    "fulltext_approved": 0,
+    "activated": 0
+  },
+  "articles": [
+    {
+      "article_id": "general:modell_virkelighet",
+      "original": {
+        "poles": [
+          "Modell",
+          "Virkelighet"
+        ],
+        "meaning": "Modeller representerer utvalgte trekk ved virkeligheten gjennom forenklinger.",
+        "nuance": "En forenkling kan være hensiktsmessig for ett formål og misvisende for et annet.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/models-science/",
+        "locator": "§1, representational models and idealized models",
+        "support": "Representerende modeller beskriver utvalgte sider ved et målsystem; idealiseringer forenkler eller endrer bestemte egenskaper.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Mange vitenskapelige modeller representerer utvalgte trekk ved et fenomen. Idealiseringer kan gjøre fenomenet lettere å undersøke.",
+        "nuance": "Kildens skille gjelder representerende og idealiserte modeller, ikke alle modeller.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:objektivitet_situert_kunnskap",
+      "original": {
+        "poles": [
+          "Objektivitet",
+          "Situert kunnskap"
+        ],
+        "meaning": "Objektivitet gjelder kunnskapens begrunnelse; situert kunnskap fremhever betingelsene for kunnskapsproduksjon.",
+        "nuance": "Å synliggjøre posisjon kan styrke kritisk etterprøving uten å gjøre alle påstander like gyldige.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+        "locator": "§5.2 Feminist and Standpoint Epistemology",
+        "support": "Situert kunnskap knytter kunnskapsstandpunkt til sosial posisjon og kritiserer et perspektivløst ideal.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Vitenskapelig objektivitet er et omdiskutert kunnskapsideal. Teorier om situert kunnskap fremhever hvordan kunnskapsproduksjon formes av forskerens posisjon.",
+        "nuance": "Synliggjøring av posisjon kan bidra til kritikk, men garanterer ikke objektivitet.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:objektivitet_perspektiv",
+      "original": {
+        "poles": [
+          "Objektivitet",
+          "Perspektiv"
+        ],
+        "meaning": "Perspektiv betegner et analytisk ståsted, mens objektivitet gjelder blant annet kontroll av skjevheter.",
+        "nuance": "Ulike perspektiver kan avdekke hverandres blindsoner.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+        "locator": "§5, Longino's critical contextual empiricism",
+        "support": "Kritisk samhandling mellom perspektiver under bestemte normer kan motvirke vilkårlig dominans.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Perspektiv betegner et analytisk ståsted. Objektivitet kan blant annet søkes gjennom kritisk samhandling, åpne standarder og respons på kritikk.",
+        "nuance": "Longinos teori er én forståelse av objektivitet, ikke en allment vedtatt definisjon.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:evidens_hypotese",
+      "original": {
+        "poles": [
+          "Evidens",
+          "Hypotese"
+        ],
+        "meaning": "En hypotese er en foreløpig antakelse; evidens er materiale som kan støtte eller svekke den.",
+        "nuance": "Evidens vurderes i lys av metode og alternative forklaringer.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/confirmation/",
+        "locator": "Introduction; §2.3 underdetermination",
+        "support": "Evidens kan endre hypotesers troverdighet; flere hypoteser kan passe samme informasjon.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "En hypotese er en antakelse som kan undersøkes. Evidens er informasjon som kan styrke eller svekke hypotesens troverdighet.",
+        "nuance": "Støtte er ikke det samme som logisk bevis; bakgrunnsantakelser og alternative forklaringer må vurderes.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:metodekritikk_vitenskapelig_autoritet",
+      "original": {
+        "poles": [
+          "Metodekritikk",
+          "Vitenskapelig autoritet"
+        ],
+        "meaning": "Vitenskapelig autoritet bygger på faglig kompetanse og praksis; metodekritikk undersøker grunnlaget for konklusjoner.",
+        "nuance": "Begrunnet kritikk kan styrke autoritetens legitimitet.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+        "locator": "§1 Historical Background; §5 Longino",
+        "support": "Åpen kritisk interaksjon er sentral i flere teorier om faglig begrunnelse.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Vitenskapelig autoritet kan bygge på faglig kompetanse og institusjonelle praksiser. Metodekritikk undersøker hvordan kunnskapskrav er begrunnet.",
+        "nuance": "Kritikkens kvalitet og fagfellesskapets respons er viktigere enn uenighet alene.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:finansiering_forskning",
+      "original": {
+        "poles": [
+          "Finansiering",
+          "Forskning"
+        ],
+        "meaning": "Finansiering gir ressurser til forskning og kan påvirke hvilke spørsmål som prioriteres.",
+        "nuance": "Finansiering alene avgjør ikke resultatets gyldighet; interessekonflikter og uavhengighet må vurderes.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6187765/",
+        "locator": "Fabbri et al. 2018, Abstract: Main Results; 36 included articles; Results",
+        "support": "Oversikten finner at industrifinansiering kan påvirke forskningsprioriteringer; studiene omfatter ulike design.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Finansiering muliggjør forskning og kan påvirke valg av forskningsspørsmål. Studier av industrifinansiering viser blant annet prioritering av kommersielt relevante temaer.",
+        "nuance": "Funn om industrifinansiering kan ikke overføres ukritisk til alle finansieringsformer. Finansieringskilden alene avgjør ikke gyldigheten.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:makt_sannhet",
+      "original": {
+        "poles": [
+          "Makt",
+          "Sannhet"
+        ],
+        "meaning": "Makt kan påvirke hvilke utsagn som får autoritet; sannhet gjelder hvorvidt utsagn er sanne.",
+        "nuance": "Sosiale betingelser for kunnskap er ikke i seg selv bevis for at en påstand er falsk.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/foucault/index.html",
+        "locator": "§3.4 Discipline and Punish, passage on examination and power/knowledge",
+        "support": "Undersøkelsespraksiser produserer kunnskap og inngår i maktutøvelse i Foucaults analyse.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Makt kan forme institusjonelle praksiser for kunnskapsproduksjon og autorisering av utsagn. Spørsmålet om et utsagn er sant må skilles analytisk fra hvem som har makt til å fremme det.",
+        "nuance": "Dette er en redaksjonell sammenstilling; ikke en påstand om at Foucault forsvarer et enkelt skille mellom makt og sannhet.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:data_modell",
+      "original": {
+        "poles": [
+          "Data",
+          "Modell"
+        ],
+        "meaning": "Data er registrerte observasjoner eller målinger; modeller organiserer og representerer sammenhenger.",
+        "nuance": "Data kan være modellavhengige, og modeller kan prøves mot nye data.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/models-science/",
+        "locator": "§1 Models of data",
+        "support": "Observasjonsdata bearbeides og representeres i datamodeller som kan brukes til å prøve teorier.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Data kan bestå av registrerte observasjoner, målinger eller annet evidensmateriale. Modeller kan organisere data eller representere forhold ved fenomenet.",
+        "nuance": "Bearbeidede data kan allerede være modellmedierte; data og modeller er ikke alltid gjensidig utelukkende.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:institusjon_praksis",
+      "original": {
+        "poles": [
+          "Institusjon",
+          "Praksis"
+        ],
+        "meaning": "Institusjoner organiserer regler og forventninger; praksis er hvordan arbeidet faktisk utføres.",
+        "nuance": "Formelle regler og faktisk praksis kan avvike uten at alle avvik er uforsvarlige.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://plato.stanford.edu/entries/social-institutions/",
+        "locator": "Introduction, Turner and Harré definitions",
+        "support": "Institusjoner omfatter roller, normer og relativt stabile praksiser.",
+        "evidence": "retrieved_relevant_passage",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Institusjoner organiserer relativt stabile roller, normer og forventninger; praksis betegner hvordan aktiviteter faktisk utføres.",
+        "nuance": "Praksis er ofte konstituerende for institusjoner. Påstanden om frikobling mellom formelle strukturer og arbeid trenger særskilt kildekontroll.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    },
+    {
+      "article_id": "general:ansvar_innovasjon",
+      "original": {
+        "poles": [
+          "Ansvar",
+          "Innovasjon"
+        ],
+        "meaning": "Innovasjon innebærer utvikling eller innføring av nye løsninger; ansvar gjelder vurdering av konsekvenser og forpliktelser.",
+        "nuance": "Ansvarlig vurdering kan inngå i innovasjon fremfor å være dens motsetning.",
+        "relation_type": "analytisk_skille"
+      },
+      "passage_check": {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0048733313000930",
+        "locator": "Stilgoe, Owen & Macnaghten 2013, abstract and highlights",
+        "support": "Rammeverket integrerer fremoverskuende vurdering, refleksivitet, inkludering og responsivitet i ansvarlig innovasjon.",
+        "evidence": "publisher_abstract",
+        "review_scope": "partial_not_fulltext"
+      },
+      "proposed": {
+        "meaning": "Innovasjon omfatter utvikling eller innføring av nye løsninger. Ansvarlig innovasjon integrerer vurdering av konsekvenser, refleksjon, deltakelse og respons på ny kunnskap.",
+        "nuance": "Rammeverket er utviklet med utgangspunkt i et britisk geoengineering-prosjekt; ikke bevis for alle innovasjoners faktiske konsekvenser.",
+        "relation_type": "analytisk_skille"
+      },
+      "status": "passage_reviewed_editorial_proposal_not_activated",
+      "quiz_policy": "Bevar eksisterende spørsmål; kontroller samsvar før aktivering."
+    }
+  ],
+  "pending_article_ids": [
+    "general:konsensus_kontrovers",
+    "general:ekspertmakt_offentlighet",
+    "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+    "general:tapere_vinnere",
+    "general:fremskritt_kostnader",
+    "general:digital_infrastruktur_fysisk_infrastruktur",
+    "general:globale_effekter_lokale_konsekvenser",
+    "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+    "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+    "general:distribuert_robusthet_sentralisert",
+    "general:overvaking_tillit",
+    "general:kunstig_lys_naturlig",
+    "general:offentlig_ansvar_privat_leveranse",
+    "general:beredskapsmargin_effektivisering",
+    "general:lov_sosial_toleranse"
+  ],
+  "limitations": [
+    "Kildekontroll gjelder konkrete avsnitt eller sammendrag, ikke fullstendig gjennomlesing.",
+    "NCBI-konsensusreferanse ga nettleserkontroll; behold i kø.",
+    "Ansvarlig innovasjon: DOI-oppslag utilgjengelig, alternativ publisistside med sammendrag funnet.",
+    "Cochrane 2017 sammendrag kontrollert som tillegg for finansieringsartikkelen; ikke fulltekst.",
+    "Ingen endring i V18 eller quiz. Fase 126C fortsetter."
+  ]
+}
