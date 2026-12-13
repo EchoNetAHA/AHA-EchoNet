@@ -317,6 +317,42 @@ function unsupportedReportedCount(candidate, quotes, sourcesFor, insight, opinio
   return false;
 }
 
+// A reported explanation belongs to its speaker. A derived comparison
+// cannot turn that explanation into a finding of its own.
+function explanationReadings(text) {
+  const readings = [];
+  for (const line of scopedSentences(text)) {
+    const judgment = comparablePremise(line.replace(premiseRevisionLabel,""));
+    const match = /^([\p{L}-]+(?: [\p{L}-]+){0,4}) (?:mener|vurderer|fastslår|konkluderer med) at (.+?) (?:kan |trolig |ikke |kan ikke )?skyldes .+$/u.exec(judgment);
+    if (match) readings.push({key:match[1]+"|"+match[2],judgment,revision:premiseRevisionLabel.test(line)});
+  }
+  return readings;
+}
+
+function supportedExplanation(line,candidate,sourcesFor,comparisons,quotes) {
+  const text = comparablePremise(line);
+  if (!/\bskyldes\b/u.test(text)) return true;
+  const direction = /(?:^| )økningen /u.test(text) ? "flere" :
+    /(?:^| )nedgangen /u.test(text) ? "færre" : null;
+  if (direction && comparisons.some(item=>item.direction !== direction)) return false;
+  const [report] = explanationReadings(line);
+  if (report) return Boolean(assessmentSources(report,sourcesFor(explanationReadings))?.size);
+
+  // A hypothesis needs a separately cited factual premise. The stability
+  // gate additionally checks withdrawals and scope in the full source.
+  const hypothesis = /^(?:økningen|nedgangen) kan skyldes at ([^.!?;]+)$/u.exec(text);
+  if (!hypothesis || candidate.causal_status !== "interpretive" ||
+      !/(?:ikke|ukjent|uavklart|usikker|uviss)/iu.test(candidate.uncertainty)) return false;
+  const premise = hypothesis[1];
+  // An unqualified "økningen" needs a single referent.
+  if (comparisons.length !== 1) return false;
+  const {actor,left} = comparisons[0];
+  if (!premise.startsWith(actor+" ") || !premise.endsWith(" i "+left)) return false;
+  return !/\b(?:skyldes|kanskje|muligens|trolig|kan|kunne)\b/u.test(premise) &&
+    [...quotes.note,...quotes.article].flatMap(scopedSentences).some(sentence=>
+      comparablePremise(sentence.replace(premiseRevisionLabel,"")) === premise);
+}
+
 export function pairedStatementErrors(candidate, quotes, pair) {
   // Keep readings local to this candidate. Parse each quote separately so
   // adjacent excerpts cannot supply context for one another.
@@ -333,6 +369,10 @@ export function pairedStatementErrors(candidate, quotes, pair) {
   const errors = [];
   const assertions = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field]));
   const summary = String(candidate.insight ?? "");
+  const comparisons = assertions.map(readComparison).filter(Boolean);
+  if (comparisons.length && assertions.some(line=>!supportedExplanation(line,candidate,sourcesFor,comparisons,quotes))) {
+    errors.push("paired_explanation_not_supported");
+  }
   const error = comparisonError(candidate,sourcesFor);
   if (error) errors.push(error);
   const counts = countReadings(summary);

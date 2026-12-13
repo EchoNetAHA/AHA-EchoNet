@@ -863,3 +863,36 @@ test("visible explanations cannot invent or strengthen an attributed assessment"
     if (!valid) assert.ok(result.validation_errors.includes("candidate:0:paired_assessment_not_confirmed"));
   }
 });
+
+test("derived comparisons separate cited explanations from hypotheses and bare causes",async()=>{
+  const a = "Vest filial registrerte 100 besøk i mars.";
+  const b = "Vest filial registrerte 130 besøk i april.";
+  const premise = "Vest filial fikk lengre åpningstid i april.";
+  const cause = "økningen skyldes lengre åpningstid";
+  const view = "Styret mener at "+cause+".";
+  const finding = "Rapporten fastslår at "+cause+".";
+  const hypothesis = "Økningen kan skyldes at vest filial fikk lengre åpningstid i april.";
+  const correction = " Rettelse: Styret mener at økningen skyldes bedre skilting.";
+  for (const [source,claim,valid,status="not_causal",quote=source] of [
+    [view,view,true],[finding,finding,true],[view,finding,false],[finding,view,false],
+    [view,view.replace("Styret","Ledelsen"),false],[view,view,false,"not_causal",""],
+    [view+correction,view,false],[view.replace("skyldes","kan skyldes"),view,false],
+    [view,"Økningen skyldes lengre åpningstid.",false],
+    [premise.replace("Vest","Øst"),hypothesis.replace("vest","øst"),false,"interpretive"],
+    [premise.replace("april","mai"),hypothesis.replace("april","mai"),false,"interpretive"],
+    [premise,hypothesis,false,"interpretive",""],
+    [premise,hypothesis.replace("Økningen","Nedgangen"),false,"interpretive"],
+    [premise,hypothesis,true,"interpretive"],[premise,hypothesis,false],
+    [premise,hypothesis.replace("kan ",""),false,"interpretive"],
+    [premise,hypothesis.replace("lengre","kortere"),false,"interpretive"]
+  ]) for (const field of ["abstraction","why_it_matters","uncertainty"]) for (const reverse of [false,true]) {
+    const pair = [a,b+" "+source], cited = [a,(b+" "+quote).trim()];
+    if (reverse) { pair.reverse(); cited.reverse(); }
+    const result = await evaluate(...pair,[{type:"pattern",confidence:"medium",causal_status:status,
+      insight:"Vest filial registrerte flere besøk i april enn i mars.",
+      abstraction:"Sammenlign besøkstallene.",why_it_matters:"Kontroller grunnlaget før planlegging.",
+      uncertainty:"Tallene alene avklarer ikke årsaken.",evidence:cited.map(quote=>({quote,role:"supports"})),
+      [field]:field==="uncertainty" ? claim+" Tallene alene avklarer ikke årsaken." : claim}]);
+    assert.equal(result.synthesis.candidates.length,Number(valid),JSON.stringify({source,claim,field,status,errors:result.validation_errors}));
+  }
+});
