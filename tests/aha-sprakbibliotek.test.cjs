@@ -1765,3 +1765,21 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
  }
 }
+
+// V98 – historisk revisjon: URL-er, status og uavklart form er forskjellige størrelser.
+// Øyeblikksbildet er historisk; ikke lås fremtidig godkjenningsstatus til disse tallene.
+{
+ const audit=JSON.parse(read('knowledge/sprakbibliotek/audit-v98.nb.json'));
+ const c=audit.counts;
+ assert.equal(c.checked+c.candidates,c.total);
+ assert.equal(c.checked_with_unresolved_form+c.checked_without_unresolved_form_flag,c.checked);
+ assert.equal(audit.checked_with_unresolved_form.length,c.checked_with_unresolved_form);
+ assert.equal(audit.candidates.length,c.candidates);
+ assert.equal(audit.candidates.filter(x=>x.evidence_url_count===0).length,c.candidates_without_evidence_urls);
+ assert.equal(audit.candidates.filter(x=>x.evidence_url_count>0).length,c.candidates_with_evidence_urls);
+ assert.equal(audit.candidates.reduce((n,x)=>n+x.evidence_url_count,0),c.candidate_url_occurrences);
+ const rows=[...audit.candidates,...audit.checked_with_unresolved_form];
+ assert.equal(new Set(rows.map(x=>x.id)).size,rows.length);
+ for(const row of rows) assert.ok(data.entries.some(e=>e.id===row.id));
+ for(const row of audit.candidates) assert.ok(row.next_action.trim().length>0);
+}

@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "version": "V98",
+  "date": "2026-12-13",
+  "snapshot_commit": "e01573bef356dcaa0195bcf11be6189bc09e6bbb",
+  "scope": "Historisk kvalitetsrevisjon. Registerstatus og flagg er ikke ny individuell kildeverifisering. Fravær av uavklart_form er ikke bevis for eksakt formattestasjon.",
+  "counts": {
+    "total": 1169,
+    "checked": 1140,
+    "checked_with_unresolved_form": 21,
+    "checked_without_unresolved_form_flag": 1119,
+    "candidates": 29,
+    "candidates_with_evidence_urls": 21,
+    "candidates_without_evidence_urls": 8,
+    "candidate_url_occurrences": 66
+  },
+  "checked_with_unresolved_form": [
+    {
+      "id": "sp-00043",
+      "headword": "autovogn"
+    },
+    {
+      "id": "sp-01168",
+      "headword": "blå som lapis"
+    },
+    {
+      "id": "sp-00126",
+      "headword": "der ligger huneren begravet"
+    },
+    {
+      "id": "sp-00137",
+      "headword": "din sprett"
+    },
+    {
+      "id": "sp-01123",
+      "headword": "giacometti-tynn"
+    },
+    {
+      "id": "sp-00356",
+      "headword": "ha et geip rund kjeften"
+    },
+    {
+      "id": "sp-00370",
+      "headword": "hasidisk mundur"
+    },
+    {
+      "id": "sp-00400",
+      "headword": "holdt non"
+    },
+    {
+      "id": "sp-00458",
+      "headword": "jerry"
+    },
+    {
+      "id": "sp-00502",
+      "headword": "klondrian"
+    },
+    {
+      "id": "sp-01153",
+      "headword": "kromoforbi"
+    },
+    {
+      "id": "sp-00559",
+      "headword": "køpenickade"
+    },
+    {
+      "id": "sp-00605",
+      "headword": "malisè"
+    },
+    {
+      "id": "sp-00624",
+      "headword": "misantropologi"
+    },
+    {
+      "id": "sp-00665",
+      "headword": "nitid"
+    },
+    {
+      "id": "sp-00743",
+      "headword": "prenosjonelle"
+    },
+    {
+      "id": "sp-01162",
+      "headword": "profan auraopplevelse"
+    },
+    {
+      "id": "sp-00817",
+      "headword": "sigrumpa"
+    },
+    {
+      "id": "sp-00819",
+      "headword": "sitter som skudd i ost"
+    },
+    {
+      "id": "sp-01122",
+      "headword": "stivsinnet blindhet"
+    },
+    {
+      "id": "sp-00965",
+      "headword": "teglsteinspatio"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "sp-00147",
+      "headword": "dtille spørsmål rett på klingen",
+      "review_status": "mulig_nærform",
+      "evidence_url_count": 3,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Avklar eksakt form mot originaltekst"
+    },
+    {
+      "id": "sp-00159",
+      "headword": "dølamoral",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00169",
+      "headword": "egge seg ut",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 3,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00181",
+      "headword": "emigrantus emeritus",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 2,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00191",
+      "headword": "et perlekjede av latter",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-01125",
+      "headword": "flettstaur",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 4,
+      "batches": [
+        "notat_4"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00266",
+      "headword": "forvisserlig",
+      "review_status": "mulig_nærform",
+      "evidence_url_count": 7,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Avklar eksakt form mot originaltekst"
+    },
+    {
+      "id": "sp-00364",
+      "headword": "han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00372",
+      "headword": "hedensk lykke",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 1,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00472",
+      "headword": "kaldvølne",
+      "review_status": "mulig_nærform",
+      "evidence_url_count": 8,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Avklar eksakt form mot originaltekst"
+    },
+    {
+      "id": "sp-00496",
+      "headword": "kladdkokt ris",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00567",
+      "headword": "lassiss",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 2,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00581",
+      "headword": "linseprins",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 2,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00646",
+      "headword": "mæland",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 4,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00653",
+      "headword": "nei nå gir jeg meg over til kattemusikken",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 3,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00697",
+      "headword": "overdimensjonale samtaler",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00725",
+      "headword": "pistus",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 3,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00784",
+      "headword": "rommelsk strategi",
+      "review_status": "mulig_nærform",
+      "evidence_url_count": 3,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Avklar eksakt form mot originaltekst"
+    },
+    {
+      "id": "sp-00787",
+      "headword": "rote i spinatsuppen",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00794",
+      "headword": "ruse sine krigsmaskiner",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 2,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00830",
+      "headword": "skal du synde skal det svi",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 2,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00904",
+      "headword": "sprekkåpent",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 2,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00913",
+      "headword": "stolpetufs",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 3,
+      "batches": [
+        "ordliste_2"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-01121",
+      "headword": "sukkertøybryster",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "notat_4"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00957",
+      "headword": "tanngard av perlemor",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 2,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-00962",
+      "headword": "taterbytte",
+      "review_status": "kontekst_mangler",
+      "evidence_url_count": 0,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Finn originalnotat eller direkte formbelegg"
+    },
+    {
+      "id": "sp-00964",
+      "headword": "tautonisk",
+      "review_status": "form_uten_betydning",
+      "evidence_url_count": 4,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Finn kontekst som knytter dokumentert form eller ledd til notatets betydning"
+    },
+    {
+      "id": "sp-01060",
+      "headword": "vedklemme",
+      "review_status": "avgrenset_betydning",
+      "evidence_url_count": 3,
+      "batches": [
+        "lesenotater_3"
+      ],
+      "next_action": "Avklar om dokumentert betydning gjelder originalnotatet"
+    },
+    {
+      "id": "sp-01084",
+      "headword": "være flaskefôr",
+      "review_status": "avgrenset_betydning",
+      "evidence_url_count": 3,
+      "batches": [
+        "talemater_1"
+      ],
+      "next_action": "Avklar om dokumentert betydning gjelder originalnotatet"
+    }
+  ]
+}
