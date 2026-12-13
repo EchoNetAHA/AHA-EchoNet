@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1139);
+assert.equal(api.stats(entries).checked,1140);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1139);
+assert.equal(api.stats(entries).checked,1140);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1485,7 +1485,7 @@ assert.ok(byWord("giacometti-tynn").review_flags.includes("uavklart_form"));
 assert.equal(byWord("teglsteinspatio").status,"kildekontrollert");
 assert.equal(byWord("teglsteinspatio").sources[0].url,"https://naob.no/ordbok/patio");
 assert.ok(byWord("teglsteinspatio").review_flags.includes("uavklart_form"));
-assert.equal(byWord("misantropologi").status,"kandidat");
+assert.equal(byWord("misantropologi").status,"kildekontrollert");
 assert.equal(byWord("tanngard av perlemor").status,"kandidat");
 
 // V70 – direkte bruksbelegg med usikker nærform
@@ -1514,7 +1514,7 @@ assert.equal(byWord("kromoforbi").sources[0].url,"https://img1.custompublish.com
 assert.equal(byWord("kromoforbi").sources[1].url,"https://khio.no/en/events/703");
 assert.ok(byWord("kromoforbi").review_flags.includes("uavklart_form"));
 assert.equal(byWord("kromoforbi").lexical.domains.includes("medisin"),false);
-assert.equal(byWord("misantropologi").status,"kandidat");
+assert.equal(byWord("misantropologi").status,"kildekontrollert");
 
 // V73 – kontekstavgrenset tiltaleform, ikke generell ordbokbetydning
 assert.equal(byWord("gamle kalosj").status,"kildekontrollert");
@@ -1563,7 +1563,7 @@ assert.equal(byWord("jerry").status,"kildekontrollert");
 assert.ok(byWord("jerry").review_flags.includes("uavklart_form"));
 assert.ok(byWord("jerry").review_flags.includes("historisk_eller_sensitiv_bruk"));
 assert.match(byWord("jerry").meaning,/ikke belegg for et selvstendig norsk oppslagsord/);
-assert.equal(byWord("misantropologi").status,"kandidat");
+assert.equal(byWord("misantropologi").status,"kildekontrollert");
 
 // V79 – holde non, dokumentert grunnform og bevart notatform
 assert.equal(byWord("holdt non").status,"kildekontrollert");
@@ -1618,7 +1618,7 @@ assert.equal(byWord("kaldvølne").status,"kandidat");
 // V84 – nye formbelegg gir ikke automatisk godkjent betydning
 {
  const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
- for(const [word,url] of [['forvisserlig','https://slaegtsbibliotek.dk/907626.pdf#page=85'],['misantropologi','https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55']]){
+ for(const [word,url] of [['forvisserlig','https://slaegtsbibliotek.dk/907626.pdf#page=85']]){
   assert.equal(byWord(word).status,'kandidat');
   const row=review.entries.find(e=>e.headword===word);
   assert.equal(row.decision,'behold_kandidat');
@@ -1636,3 +1636,9 @@ assert.equal(byWord("kaldvølne").status,"kandidat");
   assert.ok(row.evidence_urls.includes(url));
  }
 }
+
+// V86 – faglige nyord med avgrenset fremmedspråklig belegg
+assert.equal(byWord('misantropologi').status,'kildekontrollert');
+assert.ok(byWord('misantropologi').review_flags.includes('uavklart_form'));
+assert.match(byWord('misantropologi').meaning,/ikke belegg for en etablert vitenskapelig disiplin/);
+assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10'));
