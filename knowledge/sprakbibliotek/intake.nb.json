@@ -20997,9 +20997,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form"
+        "normalisering_må_kontrolleres"
       ],
-      "meaning": "Muntlig, spøkefullt eller nedsettende personord, brukt om en som virker vimsete eller klossete. Betydningen er en konteksttolkning av daterte norske nettinnlegg fra 2011–2012. NAOB dokumenterer nærformen klodrian om en klossete person; det historiske forholdet mellom formene er ikke fastslått.",
+      "meaning": "Muntlig, spøkefullt eller nedsettende personord, brukt om en som virker vimsete eller klossete. Betydningen er en konteksttolkning av daterte norske nettinnlegg fra 2011–2012. NAOB dokumenterer nærformen klodrian om en klossete person; det historiske forholdet mellom formene er ikke fastslått. Den eksakte formen er dessuten dokumentert i daterte nettinnlegg 22.05.2009 og 27.03.2018; sistnevnte omtaler ordet som en del av skribentens eget ordforråd. Dette styrker formbelegget, ikke en normativ ordbokdefinisjon. Normalisering og historisk forhold til klodrian er fortsatt uavklart.",
       "sources": [
         {
           "title": "Kvinneguiden – Morsomme og gamle banneord, 01.07.2011",
@@ -21028,6 +21028,20 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Hifisentralen – Go'e gamle ord og uttrykk, 22.05.2009",
+          "url": "https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Foreldreforum – Er ordet hvilke(n) på vei ut av språket vårt?, 27.03.2018",
+          "url": "https://forum.klikk.no/foreldre/topic/144344715-er-ordet-%C2%ABhvilken%C2%BB-p%C3%A5-vei-ut-av-spr%C3%A5ket-v%C3%A5rt/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -34520,9 +34534,9 @@
       ],
       "status": "kildekontrollert",
       "review_flags": [
-        "uavklart_form"
+        "normalisering_må_kontrolleres"
       ],
-      "meaning": "Muntlig adjektivform som i dokumenterte sammenhenger beskriver et tungt eller klossete utseende, eller gammeldags og lite fornyende holdning. En fysisk beskrivelse er belagt 11.08.2001; en overført bruk finnes i en forumgjengivelse av en TV-anmeldelse 15.03.2025. NAOB dokumenterer nærformen sidrumpet med konkret og overført betydning. Forholdet mellom stavemåtene er ikke endelig avklart.",
+      "meaning": "Muntlig adjektivform som i dokumenterte sammenhenger beskriver et tungt eller klossete utseende, eller gammeldags og lite fornyende holdning. En fysisk beskrivelse er belagt 11.08.2001; en overført bruk finnes i en forumgjengivelse av en TV-anmeldelse 15.03.2025. NAOB dokumenterer nærformen sidrumpet med konkret og overført betydning. Forholdet mellom stavemåtene er ikke endelig avklart. Den eksakte formen forekommer også i en norsk ordliste i en forumtråd fra 2007. Brukseksemplet fra 11.08.2001 er kontrollert på nytt og dokumenterer faktisk adjektivisk bruk. Forumlisten tilfører formbelegg, ikke en selvstendig definisjon. Normalisering til sidrumpet og historisk opphav er fortsatt uavklart.",
       "sources": [
         {
           "title": "Flightsim.no – C5 Galaxy eller C17 på Gardermoen, 11.08.2001",
@@ -34544,6 +34558,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Diskusjon.no – Glemte ord og uttrykk, side 11 (2007)",
+          "url": "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],

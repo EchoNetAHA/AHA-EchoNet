@@ -1491,10 +1491,12 @@ assert.equal(byWord("tanngard av perlemor").status,"kandidat");
 // V70 – direkte bruksbelegg med usikker nærform
 assert.equal(byWord("klondrian").status,"kildekontrollert");
 assert.equal(byWord("klondrian").sources[0].url,"https://forum.kvinneguiden.no/topic/571757-morsomme-og-gamle-banneord/");
-assert.ok(byWord("klondrian").review_flags.includes("uavklart_form"));
+// V103: exact spelling attested; normalisation remains uncertain.
+assert.ok(byWord("klondrian").review_flags.includes("normalisering_må_kontrolleres"));
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
 assert.equal(byWord("sigrumpa").sources[0].url,"https://flightsim.no/topic/4340-c5-galaxy-eller-c17-p%C3%A5-gardermoen/");
-assert.ok(byWord("sigrumpa").review_flags.includes("uavklart_form"));
+// V103: exact spelling attested; normalisation remains uncertain.
+assert.ok(byWord("sigrumpa").review_flags.includes("normalisering_må_kontrolleres"));
 
 // V71 – sitatbelegg og grunnord, med tydelige forbehold
 assert.equal(byWord("stivsinnet blindhet").status,"kildekontrollert");
@@ -1811,4 +1813,14 @@ assert.ok(byWord('køpenickade').review_flags.includes('normalisering_må_kontro
  assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
  assert.ok(row.sources.some(s=>s.url==='https://www.ishavsmuseet.no/wp-content/uploads/2023/02/isflaket-3-2022-.pdf#page=41'));
  assert.match(row.meaning,/ikke en normert skrivemåte/);
+}
+
+// V103 – documented informal spellings, not normative or etymological conclusions.
+for(const [word,urls] of [["klondrian",["https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/","https://forum.klikk.no/foreldre/topic/144344715-er-ordet-%C2%ABhvilken%C2%BB-p%C3%A5-vei-ut-av-spr%C3%A5ket-v%C3%A5rt/"]],["sigrumpa",["https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"]]]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.ok(row.review_flags.includes('normalisering_må_kontrolleres'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,/fortsatt uavklart/);
 }
