@@ -2066,7 +2066,7 @@ test("count distinct visits only with reciprocal exact intersections",async()=>{
   const a=left(120,30),b=right(90,30);
   await compareDocuments(a,right(90,31),"tension","ulike tall for overlapp");
   await compareDocuments(left(120,91),right(90,91),"tension","overstiger");
-  for(const bad of [b.replace("Nøyaktig","Minst"),b.replace("én gang","flere ganger"),
+  for(const bad of [b.replace("Nøyaktig","Omtrent"),b.replace("én gang","flere ganger"),
     b.replace("DM-2025-01","DM-2025-03"),b.replace("DM-2025-02","DM-2025-01"),
     b.replace("i 2025","i 2024"),b.replace("Dal","Vest"),b.replace("90 besøk","90 utlån"),
     b.replace("90 besøk","omtrent 90 besøk"),b+" Rettelse: Overlappen er ukjent.",b.split(" Hvert")[0]])
@@ -2100,5 +2100,37 @@ test("counterfactual feasibility holds the other model input fixed and never cla
       l.replace(y,x),l+" Rettelse: Loggen er trukket tilbake.",l.split(" Opplysningene")[0]]) await compareDocuments(r,bad,null);
     for(const bad of [r.replace("samlet tilstrekkelige","nødvendige, men ikke tilstrekkelige"),r.replace("øvrige forhold uendret","andre forhold endret"),
       r.replace(b,a),r+" Modellen ble senere forkastet.",r.replace("krever både","anbefaler både")]) await compareDocuments(bad,l,null);
+  }
+});
+
+test("reciprocal overlap bounds reverse when converted to distinct visit totals",async()=>{
+  const sample=(left,n,bound)=>report(left?"Lokalavisen":"Fagbladet",String(n))+
+    " Datagrunnlaget består av datasett DM-2025-"+(left?"01":"02")+". Hvert besøk er telt én gang. "+
+    bound+" av besøkene finnes også i datasett DM-2025-"+(left?"02":"01")+".";
+  for(const [x,y,phrase] of [
+    ["Minst 20","Høyst 30","180–190"],["Minst 20","Minst 30","120–180"],
+    ["Høyst 20","Høyst 30","190–210"],["Minst 20","Høyst 300","120–190"],
+    ["Minst 30","Høyst 30","180"],["Nøyaktig 30","Minst 20","180"],
+    ["Høyst 0","Minst 0","210"],["Minst 90","Høyst 95","120"],
+    ["Mellom 10 og 30","Mellom 20 og 40","180–190"]
+  ]) await compareDocuments(sample(true,120,x),sample(false,90,y),"pattern"," "+phrase+" forskjellige besøk.");
+  for(const [x,y] of [["Minst 31","Høyst 30"],["Nøyaktig 20","Minst 21"],["Minst 91","Høyst 95"]])
+    await compareDocuments(sample(true,120,x),sample(false,90,y),"tension","overlapp");
+  for(const bad of ["Mellom 30 og 20","Minst -1","Høyst 0,5","Omtrent 20","Trolig minst 10"])
+    await compareDocuments(sample(true,120,bad),sample(false,90,"Høyst 30"),null);
+
+  // Enumerate all feasible intersections as an independent oracle.
+  const bounds=["Nøyaktig","Minst","Høyst"].flatMap(word=>Array.from({length:5},(_,n)=>({
+    label:word+" "+n,allows:k=>word==="Minst"?k>=n:word==="Høyst"?k<=n:k===n
+  })));
+  for(let a=0;a<=4;a++) for(let b=0;b<=4;b++) for(const x of bounds) for(const y of bounds) {
+    const totals=[];
+    for(let k=0;k<=a && k<=b;k++) if(x.allows(k)&&y.allows(k)) totals.push(a+b-k);
+    const c=pairedSourceConflict({note:sample(true,a,x.label),article:sample(false,b,y.label)});
+    assert.equal(c.type,totals.length?"pattern":"tension");
+    if(totals.length) {
+      const expected=totals.length===1?totals[0]:totals.at(-1)+"–"+totals[0];
+      assert.ok(c.insight.endsWith(" "+expected+" forskjellige besøk."));
+    }
   }
 });

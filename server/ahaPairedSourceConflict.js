@@ -112,7 +112,10 @@ function compareDatasetPartitions(a,b) {
     "Gjelder registrerte besøk, ikke nødvendigvis unike personer. Rådata og om resultatet allerede er publisert, er ikke kontrollert."];
 }
 
-const sharedVisits = new RegExp("^Hvert besøk er telt én gang\\. Nøyaktig (0|[1-9][0-9]{0,8}) av besøkene finnes også i datasett ("+datasetId+")\\.$","u");
+const visitNumber = "(?:0|[1-9][0-9]{0,8})";
+const sharedVisits = new RegExp("^Hvert besøk er telt én gang\\. "+
+  "(?:(Nøyaktig|Minst|Høyst) ("+visitNumber+")|Mellom ("+visitNumber+") og ("+visitNumber+"))"+
+  " av besøkene finnes også i datasett ("+datasetId+")\\.$","u");
 
 function readVisitIntersection(quote) {
   const [statement,basis,...details] = quote.split(/\.\s+/u);
@@ -120,18 +123,30 @@ function readVisitIntersection(quote) {
   const ids = readDatasetList(dataBasis.exec(basis+".")?.[1]);
   const intersection = sharedVisits.exec(details.join(". "));
   if (record?.metric!=="besøk" || record.qualifier || ids?.length!==1 || !intersection) return null;
-  return {...record,id:ids[0],other:intersection[2],shared:Number(intersection[1])};
+  const [,word,count,start,end,other] = intersection;
+  const [low,high] = word
+    ? interval({qualifier:word==="Nøyaktig" ? undefined : word.toLowerCase(),count})
+    : [Number(start),Number(end)];
+  return low<=high ? {...record,id:ids[0],other,low,high} : null;
 }
 
 function compareVisitIntersections(a,b) {
   if (a.id===b.id || a.other!==b.id || b.other!==a.id) return null;
   const limit = Math.min(Number(a.count),Number(b.count));
-  if (a.shared!==b.shared || a.shared>limit) return ["tension",
-    a.shared!==b.shared ? "Kildene oppgir ulike tall for overlapp." : "Overlappen overstiger det minste besøkstallet.",
+  const low = Math.max(a.low,b.low);
+  const high = Math.min(a.high,b.high,limit);
+  if (low>high) return ["tension",
+    low>limit ? "Minste mulige overlapp overstiger det minste besøkstallet." : "Kildene oppgir ulike tall for overlapp som ikke kan forenes.",
     "Antallet felles besøk må være det samme i begge retninger og kan høyst tilsvare det minste besøkstallet.",
     "Kontroller hvordan kildene har identifisert samme besøk.",
     "Opplysningene gir ikke et entydig samlet besøkstall."];
-  const union = Number(a.count)+Number(b.count)-a.shared;
+  const sum = Number(a.count)+Number(b.count);
+  // More shared visits mean fewer distinct visits, reversing the endpoints.
+  if (low<high) return ["pattern","Til sammen dekker datasettene "+(sum-high)+"–"+(sum-low)+" forskjellige besøk.",
+    "Størst mulig overlapp gir færrest forskjellige besøk. Overlappen kan ikke overstige det minste besøkstallet.",
+    "Trekk henholdsvis største og minste mulige overlapp fra summen av besøkstallene.",
+    "Det nøyaktige antallet besøk er ukjent. Intervallet gjelder besøk, ikke personer."];
+  const union = sum-low;
   return ["pattern","Til sammen dekker datasettene "+union+" forskjellige besøk.",
     "Når besøkstallene legges sammen, telles hvert felles besøk to ganger. Trekk derfor fra overlappen én gang.",
     "Bruk det samlede tallet for besøk som finnes i minst ett av datasettene.",
