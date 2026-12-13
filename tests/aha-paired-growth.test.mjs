@@ -969,3 +969,65 @@ test("duplicate annual evidence fails before inference",async()=>{
     assert.equal(result.error,"duplicate_insight_synthesis_sources");
   }
 });
+
+test("derive a scoped exception to a universal goal or assessment without deciding disputed facts",async()=>{
+  for (const [noun,verb] of [["søknader","behandlet"],["henvendelser","besvart"],["oppdrag","fullført"]]) {
+    const scope = noun+" ved Dal kontor i april";
+    const goal = "Målet var at alle "+scope+" skulle bli "+verb+" innen fristen.";
+    const view = "Faggruppen mener at alle "+scope+" ble "+verb+" innen fristen.";
+    const exception = "Enkelte "+scope+" ble "+verb+" etter fristen.";
+    const dissent = "Ledelsen mener at "+exception.replace("Enkelte","enkelte");
+    for (const [first,second,expected] of [
+      [goal,exception,"målet"],[view,exception,"Faggruppen"],[view,dissent,"Ledelsen"],[goal,dissent,"Ledelsen"]
+    ]) for (const pair of [[first,second],[second,first]]) {
+      const result = await evaluate(...pair);
+      assert.equal(result.cost_control.model_call_count,0,JSON.stringify(pair));
+      const [c] = result.synthesis.candidates;
+      assert.equal(c.type,"tension");
+      assert.equal(c.causal_status,"not_causal");
+      assert.ok(c.insight.includes(scope) && c.insight.includes(expected),c.insight);
+      assert.deepEqual(c.evidence.map(e=>e.quote),pair);
+      if (second===dissent) assert.match(c.uncertainty,/ikke avgjøre/u);
+      if (first===view) assert.match(c.insight,/Faggruppen/u);
+    }
+  }
+});
+
+test("do not infer a deadline conflict from uncertain, revised or nonmatching evidence",async()=>{
+  const goal = "Målet var at alle søknader ved Dal kontor i april skulle bli behandlet innen fristen.";
+  const late = "Enkelte søknader ved Dal kontor i april ble behandlet etter fristen.";
+  const view = "Styret mener at alle søknader ved Dal kontor i april ble behandlet innen fristen.";
+  const dissent = "Styret mener at enkelte søknader ved Dal kontor i april ble behandlet etter fristen.";
+  for (const [one,two] of [
+    [goal,late.replace("Dal","Fjell")],[goal,late.replace("kontor","filial")],
+    [goal,late.replace("april","mai")],[goal,late.replace("april","april 2025")],
+    [goal,late.replace("søknader","oppdrag").replace("behandlet","fullført")],
+    [goal,late.replace("behandlet","besvart")],[goal,late.replace("etter","innen")],
+    [goal,late.replace("ble","ble kanskje")],[goal,late.replace("ble","ble ikke")],
+    [goal,late.replace("ble","skulle bli")],[goal,late.replace("Enkelte","Ingen")],
+    [goal,late+" Rettelse: Alle ble behandlet innen fristen."],
+    [goal.replace("alle","de fleste"),late],[goal.replace("alle","enkelte"),late],
+    [goal.replace("Målet","Håpet"),late],[goal+" "+late,late],[view,dissent],
+    [view,goal],[goal,dissent.replace("mener","antar")],
+    [view.replace("april","april 2024"),late.replace("april","april 2025")]
+  ]) for (const pair of [[one,two],[two,one]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,1,JSON.stringify(pair));
+    assert.deepEqual(result.synthesis.candidates,[]);
+  }
+});
+
+test("keep a reported exception distinct from an attributed exception",async()=>{
+  const goal = "Målet var at alle henvendelser ved Nord Sør bibliotek i mars 2025 skulle bli besvart innen fristen.";
+  const fact = "Noen henvendelser ved Nord Sør bibliotek i mars 2025 ble besvart etter fristen.";
+  const assessment = "Revisoren mener at noen henvendelser ved Nord Sør bibliotek i mars 2025 ble besvart etter fristen.";
+  for (const other of [fact,assessment]) for (const pair of [[goal,other],[other,goal]]) {
+    const result = await evaluate(...pair);
+    assert.equal(result.cost_control.model_call_count,0);
+    const [c] = result.synthesis.candidates;
+    assert.equal(c.insight.includes("Hvis vurderingen stemmer"),other===assessment);
+    assert.equal(c.insight.includes("Dermed ble ikke målet nådd fullt ut"),other===fact);
+    assert.equal(c.insight.includes("Revisoren"),other===assessment);
+    assert.deepEqual(result.evidence_sources,[["note","article"]]);
+  }
+});
