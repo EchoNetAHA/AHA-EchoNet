@@ -1,0 +1,63 @@
+{
+  "status": "archived_pending_editorial_reconciliation",
+  "base_v17": "e2f16e8df96d267b545307d7520db4fba168c6ab",
+  "records": [
+    {
+      "batch": 120,
+      "theme": "Profesjonssosiologi",
+      "articles": 12,
+      "questions": 12,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "1eef1835975c2852ad2fba39f505403dae64a9d7",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+        "blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-120.json",
+      "activation": "none"
+    },
+    {
+      "batch": 121,
+      "theme": "Risikososiologi",
+      "articles": 12,
+      "questions": 12,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "1eef1835975c2852ad2fba39f505403dae64a9d7",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+        "blob": "63524567cdd9511ae8a222fd4a26697127bff15c"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-121.json",
+      "activation": "none"
+    },
+    {
+      "batch": 122,
+      "theme": "Kunnskapssosiologi",
+      "articles": 12,
+      "questions": 12,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "1eef1835975c2852ad2fba39f505403dae64a9d7",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+        "blob": "48821d703f10c905c91bab5035e0372abb6d53c5"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-122.json",
+      "activation": "none"
+    },
+    {
+      "batch": 123,
+      "theme": "Motsetningenes sosiologi",
+      "articles": 6,
+      "questions": 6,
+      "source": {
+        "repository": "Paradispartiet/History-Go",
+        "commit": "1eef1835975c2852ad2fba39f505403dae64a9d7",
+        "path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+        "blob": "245d555266fcb315658dd70a6167ff1d20a35054"
+      },
+      "archive": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-123.json",
+      "activation": "none"
+    }
+  ],
+  "note": "Original preservation only. No activation, no V18 or renewed ordinary import."
+}
