@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-13",
+  "scope": "Redaksjonell triage av V85-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "entries": [
+    {
+      "id": "sp-00147",
+      "headword": "dtille spørsmål rett på klingen",
+      "original_forms": [
+        "Dtille spørsmål rett på klingen"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "mulig_nærform",
+      "reason": "Mulig tastefeil i første ord, men hele vendingen og klingen er uavklart. Finn originalsetning.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00159",
+      "headword": "dølamoral",
+      "original_forms": [
+        "dølamoral"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00169",
+      "headword": "egge seg ut",
+      "original_forms": [
+        "Egge seg ut"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Forumlisten fra 2007 oppgir eksplisitt at betydningen er ukjent.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00181",
+      "headword": "emigrantus emeritus",
+      "original_forms": [
+        "emigrantus emeritus"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig lek med latin eller tittel. Finn originalsetning; ikke konstruer oversettelse.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00191",
+      "headword": "et perlekjede av latter",
+      "original_forms": [
+        "Et perlekjede av latter"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-01125",
+      "headword": "flettstaur",
+      "original_forms": [
+        "flettstaur"
+      ],
+      "batches": [
+        "notat_4"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Uavklart sammensetning. Kontroller lesefunn og dialektordbok med kontekst.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00266",
+      "headword": "forvisserlig",
+      "original_forms": [
+        "Forvisserlig"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "mulig_nærform",
+      "reason": "Forum dokumenterer forvisselig, ikke forvisserlig. Ikke normaliser uten originalbelegg. Historisk trykt gjengivelse av en erklæring datert 23. mai 1663 i teksten Gregers Knudsen Krag, trykt s. 84, har formuleringen forvisselig forhaabe. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Ordbog over det danske Sprog dokumenterer visselig og r-innskutte varianter, men ikke den eksakte notatformen forvisserlig. Nærformbelegg, ikke sikker normalisering.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/",
+        "https://slaegtsbibliotek.dk/907626.pdf#page=85",
+        "https://www.ordnet.dk/ods/ordbog/visselig"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00364",
+      "headword": "han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er",
+      "original_forms": [
+        "Han har nok et hjerte et sted, men veldig ofte glemmer han hvor det er"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Hel setning med mulig litterær karakteristikk. Finn opphav; ikke tilskriv forfatter på grunnlag av tematiske treff.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00372",
+      "headword": "hedensk lykke",
+      "original_forms": [
+        "Hedensk lykke"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Religiøs eller filosofisk ordforbindelse; ingen entydig betydning i notatets sammenheng. Samtiden 4/2002, trykt s. 78, avsnittet En hedensk kategori, beskriver lykke som en hedensk kategori og drøfter den i forhold til lystprinsippet. PDF-siden er visuelt kontrollert. Filosofisk kontekstbelegg, ikke direkte attestasjon av uttrykket hedensk lykke eller dokumentasjon av notatets opphav.",
+      "evidence_urls": [
+        "https://pederanker.com/wp-content/uploads/2012/03/anker-arne-nc3a6ss-sett-utenfra-2002.pdf#page=78"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00472",
+      "headword": "kaldvølne",
+      "original_forms": [
+        "kaldvølne"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "mulig_nærform",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/kaldvoren",
+        "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
+        "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment",
+        "https://nesbyen.info/haraldsetn",
+        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00496",
+      "headword": "kladdkokt ris",
+      "original_forms": [
+        "Kladdkokt ris"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00567",
+      "headword": "lassiss",
+      "original_forms": [
+        "Lassiss"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Eksakt form i ordliste fra 2007 og ordsamling fra 2025; ingen definisjon. Mulig avhengighet mellom listene.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://grubstad.blogspot.com/2025/06/blog-post.html"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00581",
+      "headword": "linseprins",
+      "original_forms": [
+        "Linseprins"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
+        "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00624",
+      "headword": "misantropologi",
+      "original_forms": [
+        "misantropologi"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Eksakt form tidligere registrert som tittel; ikke faglig disiplinbelegg. Finn lesekontekst. Annika Ekaas Sæters Episke toner, trykt s. 54, bruker formuleringen den skandinaviske misantropologi om Matias Faldbakkens litterære prosjekt. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Dette dokumenterer ordet utenfor musikktitler, men fastslår ikke en generell definisjon eller en etablert vitenskapelig disiplin. Litteraturhusets presentasjon av Faldbakkens trilogi forklarer dens misantropiske tematikk; dette gir kontekst til Sæters ordbruk, men definerer ikke misantropologi.",
+      "evidence_urls": [
+        "https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55",
+        "https://www.litteraturhuset.no/en/arrangement/matias-faldbakken"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00646",
+      "headword": "mæland",
+      "original_forms": [
+        "Mæland"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Kan være navn eller en annen ordform. Finn sammenhengen før eventuell identifikasjon.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00653",
+      "headword": "nei nå gir jeg meg over til kattemusikken",
+      "original_forms": [
+        "Nei nå gir jeg meg over til kattemusikken"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Forum gir eksakt vending og alternativet nå gir jeg meg levende over, men ingen entydig betydningsforklaring.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00697",
+      "headword": "overdimensjonale samtaler",
+      "original_forms": [
+        "Overdimensjonale samtaler"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig fri metafor; originalsetning nødvendig.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00725",
+      "headword": "pistus",
+      "original_forms": [
+        "Pistus"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Eksakt form i norsk ordliste. Utenlandske homografer er ikke norsk betydningsbelegg.",
+      "evidence_urls": [
+        "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00784",
+      "headword": "rommelsk strategi",
+      "original_forms": [
+        "Rommelsk strategi"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "mulig_nærform",
+      "reason": "Svensk Tidskrift 1953 bruker adjektivet rommelsk om Rommel, men ikke den norske helfrasen. Finn original norsk sammenheng.",
+      "evidence_urls": [
+        "https://www.svensktidskrift.se/forsvar-av-kust-forsvar-vid-kust/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00787",
+      "headword": "rote i spinatsuppen",
+      "original_forms": [
+        "Rote i spinatsuppen"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig fri vending eller litterær allusjon. Finn originalsetningen.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00794",
+      "headword": "ruse sine krigsmaskiner",
+      "original_forms": [
+        "Ruse sine krigsmaskiner"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig metafor i militær eller politisk prosa. Finn originaltekst.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00830",
+      "headword": "skal du synde skal det svi",
+      "original_forms": [
+        "Skal du synde skal det svi"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig ordtakslignende formulering; ingen entydig opphavskilde påvist.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00904",
+      "headword": "sprekkåpent",
+      "original_forms": [
+        "sprekkåpent"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig beskrivende sammensetning. Finn originalsetning for referent og betydning.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00913",
+      "headword": "stolpetufs",
+      "original_forms": [
+        "Stolpetufs"
+      ],
+      "batches": [
+        "ordliste_2"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig dialektord eller sammensetning. Ikke gjett betydning uten tekststed.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-01121",
+      "headword": "sukkertøybryster",
+      "original_forms": [
+        "sukkertøybryster"
+      ],
+      "batches": [
+        "notat_4"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig litterær metafor. Finn lesekontekst; ingen generell ordbokbetydning fastslått.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00957",
+      "headword": "tanngard av perlemor",
+      "original_forms": [
+        "Tanngard av perlemor"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig litterær metafor. Finn originalsetning; leddtreff alene er ikke helfrasebelegg.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00962",
+      "headword": "taterbytte",
+      "original_forms": [
+        "taterbytte"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "kontekst_mangler",
+      "reason": "Mulig historisk eller sensitiv betegnelse. Finn primærtekst og historisk kontekst.",
+      "evidence_urls": [],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-00964",
+      "headword": "tautonisk",
+      "original_forms": [
+        "tautonisk"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "form_uten_betydning",
+      "reason": "Eksakt form forekommer i et foruminnlegg; teutonisk er mulig nærform, ikke sikker identitet.",
+      "evidence_urls": [
+        "https://www.kammeret.no/topic/32703-din-perfekte-jaktv%C3%A5pengarderobe/page/2/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-01060",
+      "headword": "vedklemme",
+      "original_forms": [
+        "vedklemme"
+      ],
+      "batches": [
+        "lesenotater_3"
+      ],
+      "review_status": "avgrenset_betydning",
+      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent.",
+      "evidence_urls": [
+        "https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108",
+        "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/"
+      ],
+      "decision": "behold_kandidat"
+    },
+    {
+      "id": "sp-01084",
+      "headword": "være flaskefôr",
+      "original_forms": [
+        "Være flaskefôr"
+      ],
+      "batches": [
+        "talemater_1"
+      ],
+      "review_status": "avgrenset_betydning",
+      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr.",
+      "evidence_urls": [
+        "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"
+      ],
+      "decision": "behold_kandidat"
+    }
+  ]
+}

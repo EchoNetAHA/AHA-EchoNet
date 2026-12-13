@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1136);
+assert.equal(api.stats(entries).checked,1139);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,645);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1136);
+assert.equal(api.stats(entries).checked,1139);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1564,3 +1564,75 @@ assert.ok(byWord("jerry").review_flags.includes("uavklart_form"));
 assert.ok(byWord("jerry").review_flags.includes("historisk_eller_sensitiv_bruk"));
 assert.match(byWord("jerry").meaning,/ikke belegg for et selvstendig norsk oppslagsord/);
 assert.equal(byWord("misantropologi").status,"kandidat");
+
+// V79 – holde non, dokumentert grunnform og bevart notatform
+assert.equal(byWord("holdt non").status,"kildekontrollert");
+assert.ok(byWord("holdt non").review_flags.includes("uavklart_form"));
+assert.equal(byWord("holdt non").sources[0].url,"https://ordbokene.no/bm,nn/non");
+assert.match(byWord("holdt non").meaning,/halde non/);
+assert.equal(byWord("tautonisk").status,"kandidat");
+
+// V80: restrevisjonen skal følge kandidatregisteret uten å telle som betydningsbelegg.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const remaining=data.entries.filter(e=>e.status==='kandidat');
+ assert.equal(review.schema_version,1);
+ assert.equal(new Set(review.entries.map(e=>e.id)).size,review.entries.length);
+ assert.deepEqual(review.entries.map(e=>e.id).sort(),remaining.map(e=>e.id).sort());
+ const allowed=new Set(['mulig_nærform','form_uten_betydning','kontekst_mangler','avgrenset_betydning']);
+ for(const row of review.entries){
+  const entry=remaining.find(e=>e.id===row.id);
+  assert.equal(row.headword,entry.headword);
+  assert.deepEqual(row.original_forms,entry.original_forms);
+  assert.deepEqual(row.batches,entry.batches);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(allowed.has(row.review_status));
+  assert.ok(row.reason.trim().length>10);
+  assert.ok(row.evidence_urls.every(url=>api.safeSource(url)));
+ }
+}
+
+// V81 – faglig begrepsbelegg, ikke direkte norsk formattestasjon
+assert.equal(byWord("profan auraopplevelse").status,"kildekontrollert");
+assert.ok(byWord("profan auraopplevelse").review_flags.includes("uavklart_form"));
+assert.match(byWord("profan auraopplevelse").meaning,/Dorthe Jørgensen/);
+assert.match(byWord("profan auraopplevelse").meaning,/ikke direkte belagt/);
+assert.equal(byWord("rommelsk strategi").status,"kandidat");
+
+// V82 – dokumentert fransk adjektiv, norsk notatform uavklart
+assert.equal(byWord("prenosjonelle").status,"kildekontrollert");
+assert.ok(byWord("prenosjonelle").review_flags.includes("uavklart_form"));
+assert.match(byWord("prenosjonelle").meaning,/ikke er direkte belagt/);
+assert.equal(byWord("kaldvølne").status,"kandidat");
+
+// V83 – dokumentert dialektal nærform uten automatisk godkjenning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const k=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(byWord('kaldvølne').status,'kandidat');
+ assert.equal(k.decision,'behold_kandidat');
+ assert.ok(k.evidence_urls.includes('https://nesbyen.info/haraldsetn'));
+ assert.match(k.reason,/ikke eksakt notatform/);
+}
+
+// V84 – nye formbelegg gir ikke automatisk godkjent betydning
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [word,url] of [['forvisserlig','https://slaegtsbibliotek.dk/907626.pdf#page=85'],['misantropologi','https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55']]){
+  assert.equal(byWord(word).status,'kandidat');
+  const row=review.entries.find(e=>e.headword===word);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+ }
+}
+
+// V85 – kontekst- og leddbelegg gir ikke automatisk godkjent helfrase
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [["sp-00372","hedensk lykke","https://pederanker.com/wp-content/uploads/2012/03/anker-arne-nc3a6ss-sett-utenfra-2002.pdf#page=78"],["sp-01084","være flaskefôr","https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140"]]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+ }
+}
