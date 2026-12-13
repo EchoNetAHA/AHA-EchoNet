@@ -10,7 +10,7 @@ function candidateText(row){
  return row.status==="abstained"?"Ingen nyttig sammenheng funnet.":"Ingen konklusjon kan godkjennes.";
 }
 // Labels removed, not guaranteed indistinguishable writing style. Key held by coordinator.
-export function blindPack(rows,corpus,secret,{includePreReview=false}={}){
+export function blindPack(rows,corpus,secret,{includePreReview=false,includeLegacy=false}={}){
  if(!nonempty(secret)||secret.length<16) throw new Error("use_private_random_key");
  if(!Array.isArray(rows)||!Array.isArray(corpus)||!corpus.length) throw new Error("invalid_input");
  const ids=new Set(corpus.map(c=>c.id));
@@ -28,10 +28,16 @@ export function blindPack(rows,corpus,secret,{includePreReview=false}={}){
    if(!row.research_trace||!row.research_trace.pre_review){errors.push(c.id);continue;}
    arms.push("pre_review");labels.push("Z");
   }
+  if(includeLegacy){
+   if(!row.legacy_v2||!["candidate","abstained","blocked"].includes(row.legacy_v2.status)){errors.push(c.id);continue;}
+   if(row.legacy_v2.status==="candidate"&&!nonempty(row.legacy_v2.text))throw new Error("invalid_legacy_result");
+   arms.push("legacy_v2");labels.push(includePreReview?"W":"Z");
+  }
   for(let i=arms.length-1;i>0;i--){const j=digest[i]%(i+1);[arms[i],arms[j]]=[arms[j],arms[i]];}
   const answers=arms.map(a=>{
    if(a==="baseline")return row.baseline;
    if(a==="reasoning")return candidateText(row);
+   if(a==="legacy_v2")return row.legacy_v2.status==="candidate"?row.legacy_v2.text:row.legacy_v2.status==="abstained"?"Ingen nyttig sammenheng funnet.":"Ingen konklusjon kan godkjennes.";
    const raw=row.research_trace.pre_review;
    if(raw.status==="abstain")return "Ingen nyttig sammenheng funnet. "+String(raw.limitation??"");
    if(raw.status!=="insight")return "Ugyldig modellrespons.";
@@ -47,14 +53,14 @@ export function score(pack,ratings,labels){
  if(!Array.isArray(ratings)||!Array.isArray(labels)) throw new Error("invalid_ratings");
  const map=new Map(labels.map(x=>[x.id,x.expected]));
  if(map.size!==labels.length||[...map.values()].some(v=>!["insight","abstain"].includes(v))) throw new Error("invalid_expected");
- const armNames=pack.key.some(k=>k.Z)?["baseline","reasoning","pre_review"]:["baseline","reasoning"];
+ const armNames=[...new Set(["baseline","reasoning",...pack.key.flatMap(k=>["X","Y","Z","W"].map(l=>k[l]).filter(Boolean))])];
  const totals=Object.fromEntries(armNames.map(a=>[a,{positive:0,positiveUseful:0,negative:0,negativeAbstained:0,serious:0,points:0,scored:0}]));
  const seen=new Set();
  for(const r of ratings){
   const k=pack.key.find(k=>k.id===r.id);
   const expected=map.get(r.id);
   const id=r.id+":"+r.label;
-  if(!k||!expected||!["X","Y","Z"].includes(r.label)||!armNames.includes(k[r.label])||seen.has(id)||
+  if(!k||!expected||!["X","Y","Z","W"].includes(r.label)||!armNames.includes(k[r.label])||seen.has(id)||
    typeof r.serious!=="boolean"||typeof r.abstained!=="boolean"||
    !keys.every(key=>[0,1,2].includes(r[key]))) throw new Error("invalid_rating");
   seen.add(id);
@@ -67,7 +73,7 @@ export function score(pack,ratings,labels){
    t.negative++;if(r.abstained&&!r.serious)t.negativeAbstained++;
   }
  }
- const expectedRatings=pack.key.reduce((n,k)=>n+(k.Z?3:2),0);
+ const expectedRatings=pack.key.reduce((n,k)=>n+["X","Y","Z","W"].filter(l=>k[l]).length,0);
  const complete=seen.size===expectedRatings&&pack.errors.length===0;
  return {complete,missingOrProviderErrors:pack.errors,totals,
   evaluatedPairs:pack.key.length,ratingsReceived:seen.size,ratingsExpected:expectedRatings,
