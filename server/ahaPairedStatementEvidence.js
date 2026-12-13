@@ -81,19 +81,28 @@ function comparisonAssertions(field) {
   });
 }
 
-function unsupportedCountComparison(assertions,sourcesFor) {
-  const claims = assertions
-    .map(readComparison).filter(Boolean);
-  if (!claims.length) return false;
+function provesComparison(sources,{actor,direction,measure,left,right}) {
+  const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
+  const a = interval(left), b = interval(right);
+  if (left === right || !a || !b) return false;
+  if (new Set([...a.citedBy,...b.citedBy]).size !== sources.length) return false;
+  if (direction === "flere") return a.low > b.high;
+  if (direction === "færre") return a.high < b.low;
+  return a.low === a.high && b.low === b.high && a.low === b.low;
+}
+
+function comparisonError(assertions,summary,sourcesFor) {
+  const claims = assertions.map(readComparison).filter(Boolean);
+  if (!claims.length) return;
   const sources = sourcesFor(countReadings);
-  return claims.some(({actor,direction,measure,left,right})=>{
-    const interval = period=>countInterval(sources,[actor,measure,period].join("|"));
-    const a = interval(left), b = interval(right);
-    if (left === right || !a || !b || new Set([...a.citedBy,...b.citedBy]).size !== 2) return true;
-    if (direction === "flere") return a.low <= b.high;
-    if (direction === "færre") return a.high >= b.low;
-    return a.low !== a.high || b.low !== b.high || a.low !== b.low;
-  });
+  if (claims.some(claim=>!provesComparison(sources,claim))) return "paired_count_comparison_not_supported";
+
+  // Only apply the removal test when this comparison is the entire insight.
+  // A second source can be essential by tightening an inconclusive bound.
+  const soleClaim = readComparison(summary);
+  if (soleClaim && sources.some(source=>provesComparison([source],soleClaim))) {
+    return "paired_count_comparison_redundant_source";
+  }
 }
 
 // Attributed assessments must retain the speaker, subject and judgment.
@@ -295,8 +304,9 @@ export function pairedStatementErrors(candidate, quotes, pair) {
 
   const errors = [];
   const assertions = visibleAssertionFields.flatMap(field=>comparisonAssertions(candidate[field]));
-  if (unsupportedCountComparison(assertions,sourcesFor)) errors.push("paired_count_comparison_not_supported");
   const summary = String(candidate.insight ?? "");
+  const error = comparisonError(assertions,summary,sourcesFor);
+  if (error) errors.push(error);
   const counts = countReadings(summary);
   const opinions = assessments(summary);
   if (opinions.length && unsupportedAgreement(summary)) errors.push("paired_agreement_not_supported");
