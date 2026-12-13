@@ -31,8 +31,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOB dokumenterer døl som innbygger i et dalføre og moral blant annet som normsett eller leveregler. Artiklene dokumenterer flere andre betydninger av begge ord; leddbeleggene identifiserer derfor ikke dølamoral som et etablert begrep eller en bestemt gruppes normer. Ingen slik generalisering eller påstand om litterært opphav er godkjent.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/d%C3%B8l_1",
+        "https://naob.no/ordbok/moral"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -81,8 +84,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOBs perle_2, betydning 3, dokumenterer litterær bruk om myk, trillende lyd, med uttrykket perlende latter og sitat fra Dag Solstads Professor Andersens natt (1996). NAOBs perlekjede har også et billedlig eksempel om landsbyer som ligger i en rekke (Elsbeth Wessel, Wien, 1999, s. 214). Sammen gir disse to artiklene kontekst for en mulig metafor om en rekke lyse latterlyder. Ikke direkte attestasjon av helfrasen eller identifikasjon av opphav.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/perle_2",
+        "https://naob.no/ordbok/perlekjede"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -189,8 +195,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOBs kladd, betydning 1, dokumenterer muntlig bruk om klatt eller klump, blant annet i en litterær matbeskrivelse hos Kjell Ola Dahl (En liten gyllen ring, 2000). NAOBs kladas beskriver også en fuktig eller klebrig klump, med matrelatert sitat hos Elin Brodin (Madonna med barn, 1996, s. 157). Dette gir kontekst for en hypotese om klumpete konsistens, men ikke belegg for sammensetningen kladdkokt eller helfrasen kladdkokt ris. Ingen normering eller godkjenning.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/kladd",
+        "https://naob.no/ordbok/kladas"
+      ],
       "decision": "behold_kandidat"
     },
     {
