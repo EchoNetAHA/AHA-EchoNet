@@ -27,7 +27,7 @@ for(const m of pulse.source_provenance.question_id_migration){assert.ok(q.has(m.
 assert.deepEqual([0,1,2].map(i=>next.quiz.questions.filter(q=>q.correct_index===i).length),[460,460,459]);
 assert.equal(serializeAtlas(next),serializeAtlas(buildAtlas(base,pulse)));
 assert.throws(()=>buildAtlas(next,pulse),/Duplicate ID/);
-assert.ok(fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8").includes(pulse.base_path),"Keep V17 active pending activation");
-console.log("125D: 1514 records, 1379 questions, 1512 provisional axes; originals and current runtime preserved.");
+assert.equal(pulse.base_path,"knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json");
+console.log("125D: 1514 records, 1379 questions, 1512 provisional axes; original candidate and historical V17 preserved.");
 
 assert.equal(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-13-v18-candidate/data/leksikon/sprak/dikotomiatlas/preview.json","utf8"),serializeAtlas(next),"Materialized candidate must equal deterministic builder output");
