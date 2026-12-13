@@ -1792,3 +1792,21 @@ assert.equal(byWord('nitid').status,'kildekontrollert');
 assert.ok(!byWord('nitid').review_flags.includes('uavklart_form'));
 assert.ok(byWord('nitid').sources.some(s=>s.url==='https://ordbokene.no/bm/40869'));
 assert.ok(byWord('køpenickade').review_flags.includes('uavklart_form'));
+
+// V101 – datert formomtale og nærform skal ikke forveksles med sikker normalisering.
+{
+ const form=JSON.parse(read('knowledge/sprakbibliotek/formbelegg-v101.nb.json'));
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ assert.equal(form.entries.length,2);
+ assert.equal(form.entries.flatMap(e=>e.evidence).length,3);
+ assert.equal(new Set(form.entries.flatMap(e=>e.evidence.map(s=>s.url))).size,2);
+ for(const entry of form.entries){
+  assert.equal(byWord(entry.headword).status,entry.status);
+  assert.ok(entry.evidence.every(s=>api.safeSource(s.url)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(s.date)));
+ }
+ assert.ok(byWord('klondrian').review_flags.includes('uavklart_form'));
+ const row=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(row.evidence_urls.includes('https://www.hifisentralen.no/forumet/threads/goe-gamle-ord-og-uttrykk.31353/'));
+ assert.match(row.reason,/eksakt kaldvølne og bøyningsforhold er fortsatt uavklart/);
+}
