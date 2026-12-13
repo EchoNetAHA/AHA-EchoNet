@@ -1712,3 +1712,14 @@ assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthal
   assert.match(row.reason,/fravær av treff er ikke fraværsbevis/);
  }
 }
+
+// V93 – historisk nærform og dialektordliste, uten godkjenning av notatformen
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const row=review.entries.find(e=>e.id==='sp-00472');
+ assert.equal(byWord('kaldvølne').status,'kandidat');
+ assert.equal(row.decision,'behold_kandidat');
+ assert.ok(["https://runeberg.org/friluftliv/0079.html","https://hallingminne.no/2016/10/29/fridtjof-nansens-dagboker-fra-nes-september-1898/","https://sites.google.com/site/lydsmia/dialektordliste"].every(url=>row.evidence_urls.includes(url)));
+ assert.match(row.reason,/ikke et uavhengig litterært belegg/);
+ assert.match(row.reason,/sidebildet kunne ikke åpnes/);
+}

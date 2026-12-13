@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V92-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V93-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -156,13 +156,16 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert.",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert. V93: Nansens Frilufts-liv. Blade av Dagboken (1916), trykt s. 73, Haraldset’n, har i Runebergs ukorrekturleste tekstuttrekk formuleringen kald-vøle arbei’ i en fortelling om å ligge ved en elv om vinteren. Utgaven er identifisert som originalutgaven, digitalisert av Nasjonalbiblioteket; sidebildet kunne ikke åpnes. Hallingminne (2016) gjengir samme avsnitt med linjedelt kald-vøle, ikke et uavhengig litterært belegg. Dialektordlisten Lydsmia har oppslagsformen kaldvåle og forklarer den som kaldvoren, kjølig. Dette gir tydeligere støtte til kuldebetydningen av nærformene, men ikke eksakt notatform kaldvølne eller dens bøyning. Kandidatstatus beholdes.",
       "evidence_urls": [
         "https://naob.no/ordbok/kaldvoren",
         "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
         "https://hundesonen.no/topic/50123-dialekter/?comment=883927&do=findComment",
         "https://nesbyen.info/haraldsetn",
-        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n"
+        "https://www.lawinsider.com/nb/contracts/9G72piQOo4n",
+        "https://runeberg.org/friluftliv/0079.html",
+        "https://hallingminne.no/2016/10/29/fridtjof-nansens-dagboker-fra-nes-september-1898/",
+        "https://sites.google.com/site/lydsmia/dialektordliste"
       ],
       "decision": "behold_kandidat"
     },
