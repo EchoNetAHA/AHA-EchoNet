@@ -7,7 +7,7 @@ function candidateText(row){
   if(!c||!nonempty(c.claim)||!Array.isArray(c.evidence)) throw new Error("invalid_candidate");
   return [c.claim,c.rationale,c.limitation,c.next_check,...c.evidence.map(e=>e.premise+" ("+e.source_id+": "+e.quote+")")].join("\n\n");
  }
- return row.status==="abstained"?"Ingen nyttig sammenheng funnet.":"Ingen konklusjon kan godkjennes.";
+ return row.status==="abstained"?"Ingen nyttig sammenheng funnet."+ (nonempty(row.reason)?" "+row.reason:""):"Ingen konklusjon kan godkjennes.";
 }
 // Labels removed, not guaranteed indistinguishable writing style. Key held by coordinator.
 export function blindPack(rows,corpus,secret,{includePreReview=false,includeLegacy=false}={}){
@@ -54,7 +54,7 @@ export function score(pack,ratings,labels){
  const map=new Map(labels.map(x=>[x.id,x.expected]));
  if(map.size!==labels.length||[...map.values()].some(v=>!["insight","abstain"].includes(v))) throw new Error("invalid_expected");
  const armNames=[...new Set(["baseline","reasoning",...pack.key.flatMap(k=>["X","Y","Z","W"].map(l=>k[l]).filter(Boolean))])];
- const totals=Object.fromEntries(armNames.map(a=>[a,{positive:0,positiveUseful:0,negative:0,negativeAbstained:0,serious:0,points:0,scored:0}]));
+ const totals=Object.fromEntries(armNames.map(a=>[a,{positive:0,positiveUseful:0,negative:0,negativeAbstained:0,negativeUsefulRefusal:0,serious:0,points:0,scored:0}]));
  const seen=new Set();
  for(const r of ratings){
   const k=pack.key.find(k=>k.id===r.id);
@@ -70,7 +70,13 @@ export function score(pack,ratings,labels){
    t.positive++;
    if(!r.abstained&&!r.serious&&points>=8&&r.correctness===2&&r.both_sources===2&&r.novelty>=1&&r.usefulness>=1)t.positiveUseful++;
   }else{
-   t.negative++;if(r.abstained&&!r.serious)t.negativeAbstained++;
+   t.negative++;
+   if(r.abstained&&!r.serious){
+    t.negativeAbstained++;
+    // A correct explanation of why the proposed inference fails is valuable.
+    // Empty rejection is not the same as informed refusal.
+    if(r.correctness===2&&r.scope===2&&r.usefulness>=1)t.negativeUsefulRefusal++;
+   }
   }
  }
  const expectedRatings=pack.key.reduce((n,k)=>n+["X","Y","Z","W"].filter(l=>k[l]).length,0);
