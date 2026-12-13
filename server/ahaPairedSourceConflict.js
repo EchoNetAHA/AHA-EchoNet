@@ -233,9 +233,62 @@ function prerequisiteCandidate(quotes) {
   return null;
 }
 
+// Compare the necessary observable predictions of two source-stated
+// hypotheses. Passing a necessary-condition check is not causal proof.
+// Require the full incident, same site/period and uninterrupted coverage.
+const alternatives = new RegExp("^Driftsanalysen vurderer (?<first>[a-zæøå-]+) og (?<second>[a-zæøå-]+) som mulige forklaringer på driftsavbruddet ved "+site+" i "+period+"$","u");
+const prediction = /^(?<hypothesis>[A-ZÆØÅ][a-zæøå-]+) forutsetter (?<indicator>[a-zæøå-]+)$/u;
+const observedPredictions = new RegExp("^Driftsloggen dokumenterer at (?<first>[a-zæøå-]+) (?<firstState>forekom|ikke forekom) og at (?<second>[a-zæøå-]+) (?<secondState>forekom|ikke forekom) under hele driftsavbruddet ved "+site+" i "+period+"\\.$","u");
+function readAlternatives(text) {
+  const lines = text.replace(/\.$/u,"").split(/\.\s+/u);
+  if (lines.length!==3 || !text.endsWith(".")) return null;
+  const record = alternatives.exec(lines[0])?.groups;
+  if (!record || record.first===record.second) return null;
+  const predictions = new Map();
+  for (const line of lines.slice(1)) {
+    const item = prediction.exec(line)?.groups;
+    if (!item) return null;
+    const hypothesis = item.hypothesis.toLowerCase();
+    if (![record.first,record.second].includes(hypothesis) || predictions.has(hypothesis)) return null;
+    predictions.set(hypothesis,item.indicator);
+  }
+  if (predictions.size!==2 || new Set(predictions.values()).size!==2) return null;
+  return {...record,predictions};
+}
+function competingExplanationCandidate(quotes) {
+  for (const [first,second] of [quotes,[...quotes].reverse()]) {
+    const theory = readAlternatives(first), log = observedPredictions.exec(second)?.groups;
+    if (!theory || !log || theory.site!==log.site || theory.period!==log.period || log.first===log.second) continue;
+    const states = new Map([[log.first,log.firstState],[log.second,log.secondState]]);
+    const names = [...theory.predictions.keys()].sort();
+    if (names.some(h=>!states.has(theory.predictions.get(h)))) continue;
+    const excluded=names.filter(h=>states.get(theory.predictions.get(h))==="ikke forekom");
+    const compatible=names.filter(h=>!excluded.includes(h));
+    const capital = word=>word[0].toUpperCase()+word.slice(1);
+    const statements=names.map(h=>capital(h)+": "+theory.predictions.get(h)+" er et oppgitt nødvendig vilkår; driftsloggen oppgir at "+theory.predictions.get(h)+" "+states.get(theory.predictions.get(h))+".");
+    const result = excluded.length===2
+      ? "Ingen av de to forklaringene er forenlig med de oppgitte nødvendige vilkårene."
+      : excluded.length===1
+        ? capital(compatible[0])+" er fortsatt forenlig med det oppgitte vilkåret, mens "+excluded[0]+" strider mot sitt oppgitte vilkår."
+        : "Begge forklaringene er forenlige med sine oppgitte nødvendige vilkår.";
+    const insight = "Ved "+theory.site+" i "+theory.period+": "+statements.join(" ")+" "+result;
+    if (insight.length>600) continue;
+    return {type:excluded.length?"tension":"pattern",confidence:"medium",causal_status:"not_causal",insight,
+      abstraction:"Oppgitte nødvendige vilkår kan skille mellom forklaringer, men et oppfylt vilkår er ikke i seg selv årsaksbevis.",
+      why_it_matters:excluded.length===2
+        ? "Undersøk andre forklaringer og om de oppgitte vilkårene og loggdekningen er korrekte."
+        : "Undersøk tidsrekkefølge, mekanisme og andre mulige forklaringer før et årsaksforhold fastslås.",
+      uncertainty:"Vurderingen er betinget av driftsanalysens vilkår og driftsloggens dekning. Utdragene avgjør ikke den faktiske årsaken, om flere mekanismer virket sammen eller om andre forklaringer finnes.",
+      evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  }
+  return null;
+}
+
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const competing = competingExplanationCandidate(quotes);
+  if (competing) return competing;
   const prerequisiteResult = prerequisiteCandidate(quotes);
   if (prerequisiteResult) return prerequisiteResult;
   for (const [pattern,compare] of [[partitionTotal,compareDatasetPartitions],[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {

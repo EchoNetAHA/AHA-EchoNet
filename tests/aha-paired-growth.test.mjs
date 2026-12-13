@@ -2017,3 +2017,33 @@ test("necessary conditions are not sufficient conditions or established causal e
     }
   }
 });
+
+
+test("compare competing hypotheses against explicitly cited necessary predictions",async()=>{
+  const theory="Driftsanalysen vurderer nettfeil og strømbrudd som mulige forklaringer på driftsavbruddet ved Dal museum i mai 2025. Nettfeil forutsetter nettbrudd. Strømbrudd forutsetter strømstans.";
+  const log=(a,b)=>"Driftsloggen dokumenterer at nettbrudd "+a+" og at strømstans "+b+" under hele driftsavbruddet ved Dal museum i mai 2025.";
+  for(const [a,b,type,phrase] of [
+    ["forekom","ikke forekom","tension","Nettfeil er fortsatt forenlig"],
+    ["ikke forekom","forekom","tension","Strømbrudd er fortsatt forenlig"],
+    ["forekom","forekom","pattern","Begge forklaringene er forenlige"],
+    ["ikke forekom","ikke forekom","tension","Ingen av de to forklaringene"]
+  ]){
+    const l=log(a,b);
+    await compareDocuments(theory,l,type,phrase);
+    const x=pairedSourceConflict({note:theory,article:l});
+    assert.ok(x.uncertainty.includes("ikke den faktiske årsaken"));
+    assert.equal(x.causal_status,"not_causal");
+    const reverseTheory=theory.replace("nettfeil og strømbrudd","strømbrudd og nettfeil").replace("Nettfeil forutsetter nettbrudd. Strømbrudd forutsetter strømstans.","Strømbrudd forutsetter strømstans. Nettfeil forutsetter nettbrudd.");
+    const reverseLog=l.replace("nettbrudd "+a+" og at strømstans "+b,"strømstans "+b+" og at nettbrudd "+a);
+    assert.equal(pairedSourceConflict({note:reverseTheory,article:reverseLog}).insight,x.insight);
+  }
+  const l=log("forekom","ikke forekom");
+  for(const wrong of [l.replace("Dal museum","Vest museum"),l.replace("mai 2025","juni 2025"),
+    l.replace("under hele","under deler av"),l.replace("ikke forekom","muligens ikke forekom"),
+    l.replace("strømstans","nettbrudd"),l.replace("strømstans","papirmangel"),l+" Rettelse: Strømstans forekom."])
+    await compareDocuments(theory,wrong,null);
+  for(const wrong of [theory.replace("Strømbrudd forutsetter","Strømbrudd kan ha sammenheng med"),
+    theory.replace("strømstans.","nettbrudd."),theory.replace("Strømbrudd forutsetter strømstans.","Nettfeil forutsetter strømstans."),
+    theory.replace("nettfeil og strømbrudd","nettfeil og nettfeil"),theory+" Vilkårene er senere trukket tilbake."])
+    await compareDocuments(wrong,l,null);
+});
