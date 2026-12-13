@@ -1,0 +1,297 @@
+{
+  "schema": "atlas_v17_editorial_review_04",
+  "status": "draft_not_activated",
+  "baseline": {
+    "commit": "72a5c2fbb26ca27d5f154949876053cc1daee7a6",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+  },
+  "decisions": [
+    {
+      "ids": [
+        "conflict:tempo_vs_kvalitet",
+        "meta:kvalitet_vs_tempo"
+      ],
+      "decision": "shared_axis_distinct_contexts",
+      "proposal": "Behold begge ID-er og opprinnelser. Knytt dem sammen med gjensidig related_article_ids; ikke slå sammen poster eller påstå at originalkildene er identiske. Praktisk avveining i arbeid versus kriteriene organisasjonen vurderer arbeid etter.",
+      "basis": "Identisk normalisert polpar; ulike kildetyper og eksempler. Meta-original fulltekst ikke verifisert.",
+      "present": [
+        true,
+        true
+      ]
+    },
+    {
+      "ids": [
+        "general:foersteordens_andreordens_konstruksjoner_schutz",
+        "general:forsteordens_andreordens_konstruksjon"
+      ],
+      "decision": "same_distinction_preferred_reference",
+      "preferred_id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "proposal": "Behold begge ID-er, knytt dem sammen, og bruk førstnevnte som foretrukket redaksjonell referanse. Ingen runtime-alias eller skjuling før egen konsumenttest.",
+      "source": {
+        "title": "Lester Embree, Alfred Schutz, Internet Encyclopedia of Philosophy",
+        "url": "https://iep.utm.edu/schutz/",
+        "section": "2. Phenomenological Philosophy of the Social Sciences, paragraphs on subjective meaning, adequacy and second-level constructs",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13"
+      },
+      "basis": "Begge poster beskriver aktørenes fortolkning kontra forskerens modell av den samme meningsverdenen.",
+      "present": [
+        true,
+        true
+      ]
+    },
+    {
+      "ids": [
+        "general:vanedannelse_typifisering",
+        "general:berger_luckmann_vanedannelse_typifisering"
+      ],
+      "decision": "not_applicable_as_pair_in_V17",
+      "proposal": "Behold den publiserte posten. Den andre finnes ikke i V17; ikke importer eller opprett hengende referanse.",
+      "present": [
+        true,
+        false
+      ]
+    }
+  ],
+  "original_articles": [
+    {
+      "id": "conflict:tempo_vs_kvalitet",
+      "kind": "conflict",
+      "poles": [
+        "Tempo",
+        "Kvalitet"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Arbeidshastighet og resultatets egenskaper kan påvirke hverandre under bestemte arbeidsvilkår.",
+      "example": "Gjør det fort, ikke perfekt.",
+      "example_origin": "constructed",
+      "nuance": "Bedre arbeidsflyt kan øke både hastighet og kvalitet; tidspress kan også redusere kvaliteten.",
+      "analysis_question": "Ved hvilket arbeid og hvilke betingelser oppstår avveiningen?",
+      "status": "editorial_draft",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Arbeider",
+          "index": 0,
+          "field": "primary"
+        }
+      ],
+      "editorial_source": "docs/sprakleksikon/dikotomier-klassifisering-pilot-01.json"
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "kind": "meta",
+      "poles": [
+        "Kvalitet",
+        "Tempo"
+      ],
+      "meaning": "Arbeidets egenskaper vurderes mot hastigheten det utføres med.",
+      "example": "Her teller antallet mer enn kvaliteten.",
+      "example_origin": "constructed",
+      "nuance": "God organisering kan øke begge; kobling til den bevarte aksen tempo_vs_kvalitet er kandidat, ikke automatisk identitet.",
+      "status": "editorial_draft",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "editorial_source": "docs/sprakleksikon/dikotomier-klassifisering-pilot-02.json"
+    },
+    {
+      "id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "kind": "general",
+      "poles": [
+        "Førsteordenskonstruksjoner",
+        "Andreordenskonstruksjoner"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Hos Schütz er førsteordenskonstruksjoner aktørenes hverdagslige fortolkninger, mens andreordenskonstruksjoner er forskerens begreper om disse fortolkningene.",
+      "example": "Beboere omtaler et område som trygt; en forsker analyserer hvordan denne oppfatningen oppstår.",
+      "example_origin": "constructed",
+      "nuance": "Forskerens begreper må ikke ukritisk likestilles med aktørenes egne.",
+      "analysis_question": "Hva er forskerens analytiske konstruksjon?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-108.json"
+    },
+    {
+      "id": "general:forsteordens_andreordens_konstruksjon",
+      "kind": "general",
+      "poles": [
+        "Førsteordenskonstruksjon (Schütz)",
+        "Andreordenskonstruksjon (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "filosofi"
+      ],
+      "meaning": "Første orden betegner aktørenes egne hverdagsfortolkninger. Andre orden betegner forskerens analytiske konstruksjoner av denne meningsverdenen.",
+      "example": "En deltaker beskriver et møte som en vennskapelig samtale; forskeren analyserer det ved hjelp av en modell for sosial interaksjon.",
+      "example_origin": "constructed",
+      "nuance": "En vitenskapelig modell må ta aktørenes meningsdannelse på alvor uten å gjenta den ukritisk.",
+      "analysis_question": "Hva betegner forskerens analytiske modell?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "The Methodological Concept of Adequacy from a Historical Perspective",
+          "url": "https://link.springer.com/article/10.1007/s10746-025-09804-2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-113.json"
+    },
+    {
+      "id": "general:vanedannelse_typifisering",
+      "kind": "general",
+      "poles": [
+        "Vanedannelse",
+        "Typifisering"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Vanedannelse gjør gjentatte handlinger rutinemessige; typifisering ordner handlinger og aktører i gjenkjennelige kategorier.",
+      "example": "En ekspeditør gjentar en arbeidsrutine og gjenkjenner samtidig ulike typer kundesituasjoner.",
+      "example_origin": "constructed",
+      "nuance": "Prosessene kan understøtte hverandre, men er ikke identiske.",
+      "analysis_question": "Hva beskriver at handlingen blir en rutine gjennom gjentakelse?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-108.json"
+    }
+  ],
+  "quiz": {
+    "structural_audit": {
+      "questions": 1299,
+      "unique_ids": 1299,
+      "invalid_structure_ids": [],
+      "duplicate_normalized_prompts": [],
+      "answer_distribution": [
+        433,
+        433,
+        433
+      ]
+    },
+    "targeted_revisions": [
+      {
+        "original": {
+          "id": "soc108-q5",
+          "prompt": "Førsteordenskonstruksjoner – Andreordenskonstruksjoner: Hva er forskerens analytiske konstruksjon?",
+          "options": [
+            "En førsteordenskonstruksjon",
+            "En andreordenskonstruksjon",
+            "En formell aldersgrense"
+          ],
+          "correct_index": 1,
+          "explanation": "En andreordenskonstruksjon. Forskerens begreper må ikke ukritisk likestilles med aktørenes egne."
+        },
+        "candidate": {
+          "id": "soc108-q5",
+          "prompt": "En beboer omtaler nabolaget som trygt. Hva er beboerens egen fortolkning i Schütz' begrepsapparat?",
+          "options": [
+            "En andreordenskonstruksjon",
+            "En førsteordenskonstruksjon",
+            "En forskers metodiske vurdering"
+          ],
+          "correct_index": 1,
+          "explanation": "Første orden gjelder aktørens egen meningsdannelse. Andre orden gjelder forskerens analytiske konstruksjon av denne meningsverdenen."
+        },
+        "review_note": "Schütz distinction checked against IEP section 2."
+      },
+      {
+        "original": {
+          "id": "soc113-q08",
+          "prompt": "Førsteordenskonstruksjon (Schütz) – Andreordenskonstruksjon (Schütz): Hva betegner forskerens analytiske modell?",
+          "options": [
+            "Førsteordenskonstruksjon",
+            "Andreordenskonstruksjon",
+            "En biologisk refleks"
+          ],
+          "correct_index": 1,
+          "explanation": "Andreordenskonstruksjon. En vitenskapelig modell må ta aktørenes meningsdannelse på alvor uten å gjenta den ukritisk."
+        },
+        "candidate": {
+          "id": "soc113-q08",
+          "prompt": "En forsker undersøker hvordan beboere utvikler forestillinger om trygghet og lager en analytisk modell av deres fortolkninger. Hva er forskerens modell?",
+          "options": [
+            "Beboernes felles hverdagsfortolkning",
+            "En andreordenskonstruksjon",
+            "En ufortolket registrering av fysisk miljø"
+          ],
+          "correct_index": 1,
+          "explanation": "Modellen er en vitenskapelig konstruksjon av aktørenes fortolkninger. Den er ikke identisk med deres egne oppfatninger."
+        },
+        "review_note": "Schütz distinction checked against IEP section 2."
+      },
+      {
+        "original": {
+          "id": "soc108-q10",
+          "prompt": "Vanedannelse – Typifisering: Hva beskriver at handlingen blir en rutine gjennom gjentakelse?",
+          "options": [
+            "Vanedannelse",
+            "Typifisering av kunden",
+            "Ideologikritikk"
+          ],
+          "correct_index": 0,
+          "explanation": "Vanedannelse. Prosessene kan understøtte hverandre, men er ikke identiske."
+        },
+        "candidate": {
+          "id": "soc108-q10",
+          "prompt": "En ekspeditør gjentar en bestemt arbeidsrekkefølge til den blir rutine. Hva beskriver først og fremst denne prosessen?",
+          "options": [
+            "Vanedannelse",
+            "Typifisering av kundesituasjoner",
+            "Gjensidig forventning om arbeidsdeling"
+          ],
+          "correct_index": 0,
+          "explanation": "Vanedannelse gjelder hvordan gjentatt handling blir rutine. Typifisering gjelder kategorisering av erfaring og handling."
+        },
+        "review_note": "Language and pedagogical clarification only; fuller Berger/Luckmann source check pending."
+      }
+    ],
+    "protected_collision": {
+      "id": "soc117-q07",
+      "original": {
+        "id": "soc117-q07",
+        "prompt": "Prøving innenfor en verdsettingsorden – Kompromiss mellom verdsettingsordener: Hva betegner en løsning som forener ulike vurderingshensyn uten å redusere dem til én målestokk?",
+        "options": [
+          "Kompromiss mellom verdsettingsordener",
+          "Prøving innenfor én orden",
+          "Fravær av samordning"
+        ],
+        "correct_index": 0,
+        "explanation": "Kompromiss mellom verdsettingsordener. Kompromisser kan være ustabile, og prøving forutsetter at kriteriene har en viss felles legitimitet."
+      },
+      "rule": "Do not modify based on History Go phase 125. AHA question concerns orders of worth, not Berger/Luckmann."
+    }
+  },
+  "limitations": [
+    "Structural audit is not a semantic review of all 1299 questions.",
+    "No article deletion, alias activation, quiz replacement, publication or runtime change. Three targeted question revisions only. Source provenance preserved."
+  ]
+}
