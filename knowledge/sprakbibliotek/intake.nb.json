@@ -10,7 +10,8 @@
     "notat_5",
     "notat_6",
     "notat_7",
-    "ordskatt_01"
+    "ordskatt_01",
+    "ordskatt_02"
   ],
   "entries": [
     {
@@ -48325,6 +48326,737 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01191",
+      "headword": "dvele",
+      "original_forms": [
+        "dvele"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bli værende ved noe, fysisk eller i tankene; i eldre litterær bruk også drøye med en handling.",
+      "sources": [
+        {
+          "title": "NAOB – dvele",
+          "url": "https://naob.no/ordbok/dvele",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt dvelja, som blant annet betydde å oppholde seg eller forsinke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dvele",
+            "url": "https://naob.no/ordbok/dvele",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01192",
+      "headword": "henfalle",
+      "original_forms": [
+        "henfalle"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fortape seg i en stemning eller tankegang, eller utvikle en skadelig vane; eldre også om å gå til grunne.",
+      "sources": [
+        {
+          "title": "NAOB – henfalle",
+          "url": "https://naob.no/ordbok/henfalle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hen og falle, opprinnelig om bevegelse bort eller ned.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – henfalle",
+            "url": "https://naob.no/ordbok/henfalle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01193",
+      "headword": "vemod",
+      "original_forms": [
+        "vemod"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En lavmælt sorg eller lengsel, gjerne knyttet til avskjed eller minner.",
+      "sources": [
+        {
+          "title": "NAOB – vemod",
+          "url": "https://naob.no/ordbok/vemod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk wemot; beslektet med tysk Wehmut.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vemod",
+            "url": "https://naob.no/ordbok/vemod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01194",
+      "headword": "vorde",
+      "original_forms": [
+        "vorde"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre eller høytidelig verb for å bli til, oppstå eller utvikle seg til noe.",
+      "sources": [
+        {
+          "title": "NAOB – vorde",
+          "url": "https://naob.no/ordbok/vorde",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk vorde, tilsvarende norrønt verða.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vorde",
+            "url": "https://naob.no/ordbok/vorde",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01195",
+      "headword": "dunkelhet",
+      "original_forms": [
+        "dunkelhet"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svakt eller mangelfullt lys; i litterært språk skyggefullt halvmørke.",
+      "sources": [
+        {
+          "title": "NAOB – dunkelhet",
+          "url": "https://naob.no/ordbok/dunkelhet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av dunkel med endelsen -het.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dunkelhet",
+            "url": "https://naob.no/ordbok/dunkelhet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01196",
+      "headword": "fjåg",
+      "original_forms": [
+        "fjåg"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektalt om å være blid og i godt humør.",
+      "sources": [
+        {
+          "title": "NAOB – fjåg",
+          "url": "https://naob.no/ordbok/fj%C3%A5g",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med fjelg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fjåg",
+            "url": "https://naob.no/ordbok/fj%C3%A5g",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01197",
+      "headword": "fjelg",
+      "original_forms": [
+        "fjelg"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Om noe lunt og varmt, eller rent, velstelt og pent.",
+      "sources": [
+        {
+          "title": "NAOB – fjelg",
+          "url": "https://naob.no/ordbok/fjelg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jamfør norrønt fjalgleikr, hygge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fjelg",
+            "url": "https://naob.no/ordbok/fjelg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01198",
+      "headword": "fjelge",
+      "original_forms": [
+        "fjelge"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjøre noe varmt, stelle eller rydde det; fjelge seg betyr å pynte seg.",
+      "sources": [
+        {
+          "title": "NAOB – fjelge",
+          "url": "https://naob.no/ordbok/fjelge",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av fjelg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fjelge",
+            "url": "https://naob.no/ordbok/fjelge",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01199",
+      "headword": "fagning",
+      "original_forms": [
+        "fagning"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gammeldags betegnelse på en velvillig mottakelse, anerkjennelse eller hyllest.",
+      "sources": [
+        {
+          "title": "NAOB – fagning",
+          "url": "https://naob.no/ordbok/fagning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv av fagne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fagning",
+            "url": "https://naob.no/ordbok/fagning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01200",
+      "headword": "ynde",
+      "original_forms": [
+        "ynde"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En tiltalende sjarm i fremtoning eller væremåte; også om naturens milde skjønnhet.",
+      "sources": [
+        {
+          "title": "NAOB – ynde",
+          "url": "https://naob.no/ordbok/ynde_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt yndi, som uttrykte glede og tilfredshet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ynde",
+            "url": "https://naob.no/ordbok/ynde_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01201",
+      "headword": "ildhu",
+      "original_forms": [
+        "ildhu"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Poetisk betegnelse på brennende engasjement og begeistring. Formen ildhug er også dokumentert i litteraturen.",
+      "sources": [
+        {
+          "title": "NAOB – ildhu",
+          "url": "https://naob.no/ordbok/ildhu",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av ild og hu.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ildhu",
+            "url": "https://naob.no/ordbok/ildhu",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01202",
+      "headword": "yndest",
+      "original_forms": [
+        "yndest"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Velvilje, gunst eller hengivenhet som en annen viser en.",
+      "sources": [
+        {
+          "title": "NAOB – yndest",
+          "url": "https://naob.no/ordbok/yndest",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med norrønt unna, elske; jamfør dansk yndest og svensk ynnest.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – yndest",
+            "url": "https://naob.no/ordbok/yndest",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01203",
+      "headword": "stillferdig",
+      "original_forms": [
+        "stillferdig"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rolig og lite påtrengende; om en person gjerne tilbakeholden og fåmælt, om en handling uten oppstyr.",
+      "sources": [
+        {
+          "title": "NAOB – stillferdig",
+          "url": "https://naob.no/ordbok/stillferdig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av stille og -ferdig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stillferdig",
+            "url": "https://naob.no/ordbok/stillferdig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01204",
+      "headword": "skjønnsom",
+      "original_forms": [
+        "skjønnsom"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som vurderer noe med forstand og godt omdømme.",
+      "sources": [
+        {
+          "title": "NAOB – skjønnsom",
+          "url": "https://naob.no/ordbok/skj%C3%B8nnsom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av skjønn med endelsen -som; jamfør norrønt skynsamr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skjønnsom",
+            "url": "https://naob.no/ordbok/skj%C3%B8nnsom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01205",
+      "headword": "ærbødig",
+      "original_forms": [
+        "ærbødig"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som uttrykker dyp respekt for noen eller noe.",
+      "sources": [
+        {
+          "title": "NAOB – ærbødig",
+          "url": "https://naob.no/ordbok/%C3%A6rb%C3%B8dig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk ehrbietig, med eldre nedertysk bakgrunn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ærbødig",
+            "url": "https://naob.no/ordbok/%C3%A6rb%C3%B8dig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01206",
+      "headword": "andakt",
+      "original_forms": [
+        "andakt"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Alvorlig, hengiven fordypelse, særlig religiøs; også betegnelse på en kort gudstjeneste.",
+      "sources": [
+        {
+          "title": "NAOB – andakt",
+          "url": "https://naob.no/ordbok/andakt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Andacht, knyttet til det å rette tankene mot noe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – andakt",
+            "url": "https://naob.no/ordbok/andakt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01207",
+      "headword": "vemodig",
+      "original_forms": [
+        "vemodig"
+      ],
+      "batches": [
+        "ordskatt_02"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Preget av eller egnet til å vekke en stille sorg eller lengsel.",
+      "sources": [
+        {
+          "title": "NAOB – vemodig",
+          "url": "https://naob.no/ordbok/vemodig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk wemodich; jamfør vemod.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vemodig",
+            "url": "https://naob.no/ordbok/vemodig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -48367,7 +49099,8 @@
     "notat_5": "Arkitektur og bygg",
     "notat_6": "Begreper og fremmedord",
     "notat_7": "Farger og former",
-    "ordskatt_01": "Ordskatten – natur, følelser og karakter"
+    "ordskatt_01": "Ordskatten – natur, følelser og karakter",
+    "ordskatt_02": "Ordskatten – litterære ord og sinnelag"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
