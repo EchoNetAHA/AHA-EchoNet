@@ -1933,3 +1933,33 @@ test("trace explicit intermediaries to the same survey identifier",async()=>{
     annual])
     await compareDocuments(a,other,null);
 });
+
+test("dataset lineage distinguishes repetition, overlap and reported separate collection",async()=>{
+  const A="DM-2025-01",B="DM-2025-02",C="DM-2025-03";
+  const data=(source,ids,count=120,other=[])=>report(source,String(count))+
+    " Datagrunnlaget består av datasett "+ids.join(" og ")+"."+
+    (other.length ? " Datainnsamlingen er uavhengig av datasett "+other.join(" og ")+" og deler ingen observasjoner med disse." : "");
+  const a=data("Lokalavisen",[A]);
+  await compareDocuments(a,data("Fagbladet",[A]),"pattern","samme datagrunnlag");
+  await compareDocuments(a,data("Fagbladet",[A],121),"tension","ulike tall fra samme datagrunnlag");
+  await compareDocuments(a,data("Fagbladet",[A,B]),"pattern","overlapper");
+  await compareDocuments(data("Lokalavisen",[A,B]),data("Fagbladet",[B,C]),"pattern","overlapper");
+  await compareDocuments(data("Lokalavisen",[A,B]),data("Fagbladet",[B,A]),"pattern","samme datagrunnlag");
+  await compareDocuments(a,data("Fagbladet",[B]),"pattern","uavklart");
+  await compareDocuments(a,data("Fagbladet",[B],120,[A]),"pattern","uavklart");
+  const left=data("Lokalavisen",[A],120,[B]);
+  const right=data("Fagbladet",[B],120,[A]);
+  await compareDocuments(left,right,"pattern","separat innsamlede data");
+  await compareDocuments(left,data("Fagbladet",[B],121,[A]),"tension","separat innsamlede data");
+  await compareDocuments(left,data("Fagbladet",[B],120,[C]),"pattern","uavklart");
+  for(const other of [
+    right.replace("Dal museum","Vest museum"),right.replace("i 2025","i 2024"),
+    right.replace("besøk","utlån"),right.replace("oppgir 120","oppgir omtrent 120"),
+    right.replace("deler ingen","kan dele"),right+" Rettelse: Datagrunnlaget er endret.",
+    data("Fagbladet",[A,A]),data("Fagbladet",[B],120,[B]),
+    right.replace("Fagbladet","Lokalavisen")
+  ]) await compareDocuments(left,other,null);
+  const overlap=pairedSourceConflict({note:a,article:data("Fagbladet",[A,B])});
+  assert.ok(overlap.uncertainty.includes("Omfanget"));
+  assert.ok(pairedSourceConflict({note:left,article:right}).uncertainty.includes("ikke verifisert"));
+});

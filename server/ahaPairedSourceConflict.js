@@ -24,7 +24,61 @@ function interval({qualifier,count}) {
 const attribution = /^Tallet (?:er hentet fra|kommer fra) (?:(?:kommunens pressemelding|nyhetsbyråets melding|fylkets pressemelding), som viser til )?(.+)\.$/u;
 const survey = new RegExp("^undersøkelsen [A-ZÆØÅ]{2,10}-20[0-9]{2}-[0-9]{2,6} fra "+site+"$","u");
 
+// Explicit dataset lists distinguish shared data from independent collection.
+// Different identifiers alone do not establish independent observations.
+const datasetReport = countPattern("Årsrapporten|Protokollen|Registeret|Notatet|Månedsrapporten|Lokalavisen|Fagbladet|Regionavisen|Nettavisen|Byavisen");
+const datasetId = "[A-ZÆØÅ]{2,10}-20[0-9]{2}-[0-9]{2,6}";
+const datasetList = datasetId+"(?:, "+datasetId+"){0,3}(?: og "+datasetId+")?";
+const dataBasis = new RegExp("^Datagrunnlaget består av datasett ("+datasetList+")\\.$","u");
+const separateBasis = new RegExp("^Datainnsamlingen er uavhengig av datasett ("+datasetList+") og deler ingen observasjoner med disse\\.$","u");
+function readDatasetList(value) {
+  const ids = value?.split(/, | og /u);
+  return ids && new Set(ids).size===ids.length ? ids.sort() : null;
+}
+function sameDatasets(a,b) {
+  return a.length===b.length && a.every((id,i)=>id===b[i]);
+}
+function readDatasetReport(quote) {
+  const [statement,basis,separation,...extra] = quote.split(/\.\s+/u);
+  const record = datasetReport.exec(statement)?.groups;
+  if (!record || record.qualifier || !basis || extra.length) return null;
+  // Splitting removes the final punctuation from non-final sentences.
+  const ids = readDatasetList(dataBasis.exec(basis.replace(/\.?$/u,"."))?.[1]);
+  if (!ids) return null;
+  const independentOf = separation ? readDatasetList(separateBasis.exec(separation)?.[1]) : [];
+  if (!independentOf || independentOf.some(id=>ids.includes(id))) return null;
+  return {...record,ids,independentOf};
+}
+function compareDatasetReports(a,b) {
+  if (a.metric!==b.metric) return null;
+  const common = a.ids.filter(id=>b.ids.includes(id));
+  const same = sameDatasets(a.ids,b.ids);
+  const separate = !common.length && sameDatasets(a.independentOf,b.ids) && sameDatasets(b.independentOf,a.ids);
+  const agrees = a.count===b.count;
+  // An explicit claim of separation from a shared dataset is inconsistent.
+  if (common.some(id=>a.independentOf.includes(id)||b.independentOf.includes(id))) return null;
+  if (same) return [agrees ? "pattern" : "tension",
+    agrees ? "Kildene oppgir samme tall fra samme datagrunnlag." : "Kildene oppgir ulike tall fra samme datagrunnlag.",
+    "Gjenbruk av data er ikke en ny empirisk bekreftelse. En ny analyse kan likevel tilføre faglig innsikt.",
+    agrees ? "Finn en separat datainnsamling før tallet regnes som uavhengig bekreftet." : "Kontroller utvalg, definisjon og analyse i begge gjengivelser.",
+    "Utdragene dokumenterer ikke om analysene er like eller hvilken som er riktig."];
+  if (common.length) return ["pattern","Datagrunnlagene overlapper.",
+    "Kildene oppgir minst ett felles datasett, men ikke identiske sett av datasett.",
+    "Skill felles observasjoner fra eventuelt nye observasjoner før resultatene sammenstilles.",
+    "Omfanget av overlapp og bidraget fra de øvrige datasettene er ukjent."];
+  if (separate) return [agrees ? "pattern" : "tension",
+    agrees ? "Kildene oppgir samme tall fra separat innsamlede data." : "Kildene oppgir ulike tall fra separat innsamlede data.",
+    "Begge kilder oppgir at datainnsamlingen er uavhengig av den andre og uten felles observasjoner.",
+    agrees ? "Kontroller metode og definisjon før resultatet tolkes som uavhengig bekreftelse." : "Undersøk om ulikheten skyldes målemetode, utvalg eller reelle forskjeller.",
+    "Uavhengighet er oppgitt av kildene, ikke verifisert mot rådata; metodiske feilkilder kan være felles."];
+  return ["pattern","Datagrunnlagets uavhengighet er uavklart.",
+    "Forskjellige datasett-ID-er dokumenterer ikke i seg selv forskjellige observasjoner.",
+    "Kontroller om datasettene bygger på samme innsamling eller deler observasjoner.",
+    "Utdragene gir ikke tilstrekkelig belegg for uavhengighet."];
+}
+
 function readDocument(pattern,quote) {
+  if (pattern===datasetReport) return readDatasetReport(quote);
   if (pattern===retelling) {
     const [statement,origin,...extra] = quote.split(/\.\s+/u);
     const r = retelling.exec(statement)?.groups;
@@ -110,7 +164,7 @@ function compareViews(a,b) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
-  for (const [pattern,compare] of [[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
+  for (const [pattern,compare] of [[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
     const records = quotes.map(q=>readDocument(pattern,q));
     if (records.some(r=>!r)) continue;
     const [a,b] = records;
@@ -119,8 +173,10 @@ export function pairedSourceConflict(pair) {
     if (!result) return null;
     const [type,conclusion,abstraction,why_it_matters,uncertainty] = result;
     const statements = [...quotes].sort().map(q=>q.replace(/\.$/u,"")+".");
+    const insight = [...statements,conclusion].join(" ");
+    if (insight.length>600) return null;
     return {type,abstraction,why_it_matters,uncertainty,confidence:"medium",causal_status:"not_causal",
-      insight:[...statements,conclusion].join(" "),evidence:quotes.map(quote=>({quote,role:"supports"}))};
+      insight,evidence:quotes.map(quote=>({quote,role:"supports"}))};
   }
   return null;
 }
