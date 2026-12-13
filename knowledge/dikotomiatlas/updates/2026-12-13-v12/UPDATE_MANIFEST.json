@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "Paradispartiet/History-Go",
+    "commit": "db12a06081efbc94f1ef413e29d7b25965bd8aa4",
+    "previous_commit": "516f094a7e8c69fe5d2f59603a5d08b0df7fe91e"
+  },
+  "files": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v12/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "sha": "2e762e5d769376b47ecd2b7660e8fed834326fdb",
+      "bytes": 2834064
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v12/docs/sprakleksikon/dikotomier-sosiologi-pulje-109.json",
+      "sha": "be86e2d320ecb9ddab8b0fce745fdeb197cc180a",
+      "bytes": 23175
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v12/docs/sprakleksikon/dikotomier-sosiologi-pulje-110.json",
+      "sha": "84a85d3d9687296049595a785ba59348ffbe13a8",
+      "bytes": 23088
+    }
+  ]
+}
