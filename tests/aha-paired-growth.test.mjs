@@ -1963,3 +1963,32 @@ test("dataset lineage distinguishes repetition, overlap and reported separate co
   assert.ok(overlap.uncertainty.includes("Omfanget"));
   assert.ok(pairedSourceConflict({note:left,article:right}).uncertainty.includes("ikke verifisert"));
 });
+
+
+test("derive a new quantity from a complete total and exhaustive subgroup in the same dataset",async()=>{
+  const total=(n)=>report("Årsrapporten",String(n))+" Datagrunnlaget består av datasett DM-2025-01. Alle registrerte besøk i datasettet er med.";
+  const part=(n,group="besøk fra skoleklasser")=>report("Fagbladet",String(n))+" Datagrunnlaget består av datasett DM-2025-01. Alle og bare "+group+" i datasettet er med.";
+  for(const group of ["besøk fra skoleklasser","besøk fra organiserte grupper","besøk med forhåndsbestilling"]){
+    for(const [n,k] of [[120,45],[120,0],[120,120],[0,0],[999999999,123456789]]){
+      await compareDocuments(total(n),part(k,group),"pattern","Differansen er "+(n-k)+" besøk");
+    }
+    await compareDocuments(total(120),part(121,group),"tension","Delmengden er større enn totalen");
+  }
+  const a=total(120), b=part(45);
+  for(const other of [
+    b.replace("DM-2025-01","DM-2025-02"),b.replace("DM-2025-01","DM-2025-01 og DM-2025-02"),
+    b.replace("Dal museum","Vest museum"),b.replace("i 2025","i 2024"),
+    b.replace("45 besøk","45 unike besøkende"),b.replace("45 besøk","omtrent 45 besøk"),
+    b.replace("Alle og bare","Noen"),b.replace("Alle og bare","Bare"),
+    b.replace("er med","kan være med"),b+" Rettelse: Skolebesøkene ble talt dobbelt.",
+    b.replace("Fagbladet","Årsrapporten"),b.replace("Alle og bare besøk fra skoleklasser i datasettet er med.","Alle registrerte besøk i datasettet er med.")
+  ]) await compareDocuments(a,other,null);
+  await compareDocuments(part(45),part(60,"besøk fra organiserte grupper").replace("Fagbladet","Notatet"),null);
+  await compareDocuments(a.replace("Alle registrerte","Noen registrerte"),b,null);
+  for(let n=0;n<=20;n++) for(let k=0;k<=n;k++){
+    const x=pairedSourceConflict({note:total(n),article:part(k)});
+    assert.equal(x.type,"pattern");
+    assert.ok(x.insight.includes("Differansen er "+(n-k)+" besøk"));
+    assert.ok(x.uncertainty.includes("ikke nødvendigvis unike personer"));
+  }
+});

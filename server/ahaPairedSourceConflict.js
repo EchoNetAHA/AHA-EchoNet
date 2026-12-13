@@ -77,7 +77,43 @@ function compareDatasetReports(a,b) {
     "Utdragene gir ikke tilstrekkelig belegg for uavhengighet."];
 }
 
+// A total and an exhaustive subgroup from the same dataset can support
+// an arithmetic conclusion not stated in either source. This is synthesis,
+// not additional empirical evidence or proof of historical novelty.
+const partitionGroups = new Map([
+  ["Alle og bare besøk fra skoleklasser i datasettet er med.","besøk fra skoleklasser"],
+  ["Alle og bare besøk fra organiserte grupper i datasettet er med.","besøk fra organiserte grupper"],
+  ["Alle og bare besøk med forhåndsbestilling i datasettet er med.","besøk med forhåndsbestilling"]
+]);
+const partitionTotal = "Alle registrerte besøk i datasettet er med.";
+function readDatasetPartition(quote) {
+  const [statement,basis,coverage,...extra] = quote.split(/\.\s+/u);
+  const record = datasetReport.exec(statement)?.groups;
+  if (!record || record.qualifier || record.metric!=="besøk" || !basis || !coverage || extra.length) return null;
+  const ids = readDatasetList(dataBasis.exec(basis.replace(/\.?$/u,"."))?.[1]);
+  if (!ids || ids.length!==1) return null;
+  const group = coverage===partitionTotal ? "all" : partitionGroups.get(coverage);
+  return group ? {...record,ids,group} : null;
+}
+function compareDatasetPartitions(a,b) {
+  if (!sameDatasets(a.ids,b.ids)) return null;
+  // Identical subgroup names do not imply a partition, and two distinct
+  // subgroups may overlap. Only total minus a proven exhaustive subset works.
+  if ((a.group==="all")===(b.group==="all")) return null;
+  const [total,part] = a.group==="all" ? [a,b] : [b,a];
+  const n=Number(total.count), k=Number(part.count);
+  if (k>n) return ["tension","Delmengden er større enn totalen.",
+    "Begge kilder oppgir samme datasett og periode. Et uttømmende utvalg av en delmengde kan ikke overstige hele mengden.",
+    "Kontroller avgrensning, telleenhet og tall i originaldata før en differanse beregnes.",
+    "Utdragene avgjør ikke hvilken opplysning som er feil."];
+  return ["pattern","Differansen er "+(n-k)+" besøk utenfor gruppen («"+part.group+"»).",
+    "En ny analytisk opplysning følger av totalen minus den uttømmende delmengden i samme datasett.",
+    "Bruk differansen for å skille gruppen fra de øvrige registrerte besøkene, uten å telle kildene som uavhengige bekreftelser.",
+    "Gjelder registrerte besøk, ikke nødvendigvis unike personer. Rådata og om resultatet allerede er publisert, er ikke kontrollert."];
+}
+
 function readDocument(pattern,quote) {
+  if (pattern===partitionTotal) return readDatasetPartition(quote);
   if (pattern===datasetReport) return readDatasetReport(quote);
   if (pattern===retelling) {
     const [statement,origin,...extra] = quote.split(/\.\s+/u);
@@ -164,7 +200,7 @@ function compareViews(a,b) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
-  for (const [pattern,compare] of [[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
+  for (const [pattern,compare] of [[partitionTotal,compareDatasetPartitions],[datasetReport,compareDatasetReports],[retelling,compareRetellings],[numerical,compareNumbers],[viewpoint,compareViews]]) {
     const records = quotes.map(q=>readDocument(pattern,q));
     if (records.some(r=>!r)) continue;
     const [a,b] = records;
