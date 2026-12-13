@@ -2072,3 +2072,33 @@ test("count distinct visits only with reciprocal exact intersections",async()=>{
     b.replace("90 besøk","omtrent 90 besøk"),b+" Rettelse: Overlappen er ukjent.",b.split(" Hvert")[0]])
     await compareDocuments(a,bad,null);
 });
+
+
+test("counterfactual feasibility holds the other model input fixed and never claims execution",async()=>{
+  const rule=(a,b,op="selvbetjening",site="Dal museum",period="mai 2025")=>"Driftsmodellen for "+op+" ved "+site+" i "+period+" krever både "+a+" og "+b+". Med øvrige forhold uendret er begge vilkårene samlet tilstrekkelige i modellen.";
+  const log=(a,as,b,bs,site="Dal museum",period="mai 2025")=>"Driftsloggen for "+site+" i "+period+" oppgir at "+a+" "+as+" og at "+b+" "+bs+". Opplysningene gjelder samme driftsøyeblikk.";
+  for(const [op,a,b,x,y] of [
+    ["selvbetjening","fungerende kortleser","aktiv nettforbindelse","kortleseren","nettforbindelsen"],
+    ["digital registrering","fungerende terminal","aktiv nettforbindelse","terminalen","nettforbindelsen"],
+    ["kortbetaling","fungerende terminal","aktiv nettforbindelse","terminalen","nettforbindelsen"]]){
+    const r=rule(a,b,op);
+    for(const [xs,ys,type,phrase] of [
+      ["fungerte","fungerte","pattern","Begge modellvilkår var oppfylt"],
+      ["var ute av drift","fungerte","consequence","Med "+x+" i drift"],
+      ["fungerte","var ute av drift","consequence","Med "+y+" i drift"],
+      ["var ute av drift","var ute av drift","consequence","bare én komponent er ikke tilstrekkelig"]
+    ]){
+      const l=log(x,xs,y,ys);
+      await compareDocuments(r,l,type,phrase);
+      const c=pairedSourceConflict({note:r,article:l});
+      assert.ok(c.uncertainty.includes("ikke hva som faktisk ville skjedd"));
+      assert.equal(c.insight,pairedSourceConflict({note:rule(b,a,op),article:log(y,ys,x,xs)}).insight);
+    }
+    const l=log(x,"var ute av drift",y,"fungerte");
+    for(const bad of [l.replace("Dal museum","Vest museum"),l.replace("mai 2025","juni 2025"),
+      l.replace("samme driftsøyeblikk","ulike driftsøyeblikk"),l.replace("var ute av drift","kan ha vært ute av drift"),
+      l.replace(y,x),l+" Rettelse: Loggen er trukket tilbake.",l.split(" Opplysningene")[0]]) await compareDocuments(r,bad,null);
+    for(const bad of [r.replace("samlet tilstrekkelige","nødvendige, men ikke tilstrekkelige"),r.replace("øvrige forhold uendret","andre forhold endret"),
+      r.replace(b,a),r+" Modellen ble senere forkastet.",r.replace("krever både","anbefaler både")]) await compareDocuments(bad,l,null);
+  }
+});

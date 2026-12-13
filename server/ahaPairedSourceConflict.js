@@ -311,9 +311,56 @@ function competingExplanationCandidate(quotes) {
   return null;
 }
 
+// Counterfactual feasibility under a source-stated two-condition model.
+// The model is a premise, not a measured causal effect or actual outcome.
+const scenarioRule = new RegExp("^Driftsmodellen for (?<operation>selvbetjening|digital registrering|kortbetaling) ved "+site+" i "+period+" krever både (?<first>fungerende kortleser|aktiv nettforbindelse|fungerende terminal) og (?<second>fungerende kortleser|aktiv nettforbindelse|fungerende terminal)\\. Med øvrige forhold uendret er begge vilkårene samlet tilstrekkelige i modellen\\.$","u");
+const scenarioState = new RegExp("^Driftsloggen for "+site+" i "+period+" oppgir at (?<first>kortleseren|nettforbindelsen|terminalen) (?<firstState>fungerte|var ute av drift) og at (?<second>kortleseren|nettforbindelsen|terminalen) (?<secondState>fungerte|var ute av drift)\\. Opplysningene gjelder samme driftsøyeblikk\\.$","u");
+export function evaluateConditionScenario(conditions) {
+  // Each result describes an intervention on just one input to the model.
+  // The other input remains fixed. Do not infer that an operation occurred.
+  if (!Array.isArray(conditions) || conditions.length!==2 ||
+      conditions.some(x=>typeof x?.working!=="boolean" || typeof x?.component!=="string") ||
+      conditions[0].component===conditions[1].component) return null;
+  const missing=conditions.filter(x=>!x.working);
+  return {feasible:missing.length===0, missing:missing.map(x=>x.component),
+    changes:missing.map(x=>({component:x.component,feasible:missing.length===1}))};
+}
+function counterfactualCandidate(quotes) {
+  for(const [first,second] of [quotes,[...quotes].reverse()]) {
+    const rule=scenarioRule.exec(first)?.groups, log=scenarioState.exec(second)?.groups;
+    if(!rule || !log || rule.site!==log.site || rule.period!==log.period ||
+        rule.first===rule.second || log.first===log.second ||
+        ![rule.first,rule.second].every(c=>supportedConditions.get(rule.operation)?.has(c))) continue;
+    const states=new Map([[log.first,log.firstState],[log.second,log.secondState]]);
+    const components=[rule.first,rule.second].map(c=>conditionComponent.get(c)).sort();
+    if(components.some(c=>!states.has(c))) continue;
+    const result=evaluateConditionScenario(components.map(component=>({component,working:states.get(component)==="fungerte"})));
+    if(!result) continue;
+    const status=components.map(c=>c+" "+states.get(c)).join(", og ");
+    const base="Ved "+rule.site+" i "+rule.period+" oppgir modellen to vilkår for "+rule.operation+": "+[rule.first,rule.second].sort().join(" og ")+". Loggen oppgir at "+status+". ";
+    const conclusion=result.feasible
+      ? "Begge modellvilkår var oppfylt. Det er ikke dokumentasjon på at handlingen ble gjennomført."
+      : result.missing.length===1
+        ? "Med "+result.missing[0]+" i drift og øvrige forhold uendret ville begge modellvilkår vært oppfylt."
+        : "En hypotetisk reparasjon av bare én komponent er ikke tilstrekkelig i modellen; begge manglende vilkår må oppfylles.";
+    const insight=base+conclusion;
+    if(insight.length>600) continue;
+    return {type:result.feasible?"pattern":"consequence",confidence:"medium",causal_status:"not_causal",insight,
+      abstraction:"Vurderingen gjelder en betinget mulighet i den oppgitte modellen, ikke en observert effekt.",
+      why_it_matters:result.feasible
+        ? "Kontroller gjennomføringsloggen og eventuelle andre hindringer."
+        : "Undersøk "+result.missing.join(" og ")+" og test den aktuelle handlingen etter utbedring, uten å behandle den hypotetiske situasjonen som et faktisk resultat.",
+      uncertainty:"Kildene dokumenterer ikke hva som faktisk ville skjedd etter en endring. Modellens gyldighet, andre driftsvilkår og gjennomføring er ikke verifisert.",
+      evidence:quotes.map(quote=>({quote,role:"supports"}))};
+  }
+  return null;
+}
+
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const counterfactual = counterfactualCandidate(quotes);
+  if (counterfactual) return counterfactual;
   const competing = competingExplanationCandidate(quotes);
   if (competing) return competing;
   const prerequisiteResult = prerequisiteCandidate(quotes);
