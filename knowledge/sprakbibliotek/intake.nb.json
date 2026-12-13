@@ -19,7 +19,8 @@
     "ordskatt_07",
     "ordskatt_08",
     "ordskatt_09",
-    "ordskatt_10"
+    "ordskatt_10",
+    "ordskatt_11"
   ],
   "entries": [
     {
@@ -55619,6 +55620,909 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01363",
+      "headword": "snartenkt",
+      "original_forms": [
+        "snartenkt"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som oppfatter og tenker raskt, eller finner en utvei med én gang. Belagt hos Johan Borgen i Lillelord (1955), s. 114.",
+      "sources": [
+        {
+          "title": "NAOB – snartenkt",
+          "url": "https://naob.no/ordbok/snartenkt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd snar; sisteledd perfektum partisipp av tenke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – snartenkt",
+            "url": "https://naob.no/ordbok/snartenkt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01364",
+      "headword": "åndrik",
+      "original_forms": [
+        "åndrik"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som uttrykker interessante tanker på en treffende og gjerne vittig måte; også om selve fremstillingen. Belagt hos Arne Garborg i Trætte Mænd (1891), s. 51.",
+      "sources": [
+        {
+          "title": "NAOB – åndrik",
+          "url": "https://naob.no/ordbok/%C3%A5ndrik",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk geistreich.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åndrik",
+            "url": "https://naob.no/ordbok/%C3%A5ndrik",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01365",
+      "headword": "underfundig",
+      "original_forms": [
+        "underfundig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Listig eller utspekulert; også om et uttrykk med skjulte antydninger, overraskende poenger eller fin humor. Belagt hos Sigrid Undset i Vaaren (1914), s. 87.",
+      "sources": [
+        {
+          "title": "NAOB – underfundig",
+          "url": "https://naob.no/ordbok/underfundig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk underfundig; fundig går tilbake til middelnedertysk vundich, av vunt (funn eller list).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – underfundig",
+            "url": "https://naob.no/ordbok/underfundig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01366",
+      "headword": "forslagen",
+      "original_forms": [
+        "forslagen"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Slu og utspekulert. Belagt i Henrik Ibsens Peer Gynt (1874-utgaven), s. 172.",
+      "sources": [
+        {
+          "title": "NAOB – forslagen",
+          "url": "https://naob.no/ordbok/forslagen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "sjelden"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk vorslagen, partisipp av vorslān; betydningen stammer trolig fra refleksiv bruk om å skjule seg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forslagen",
+            "url": "https://naob.no/ordbok/forslagen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01367",
+      "headword": "forfaren",
+      "original_forms": [
+        "forfaren"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Erfaren og dyktig, også om erotisk erfaring. Belagt hos Andreas Munch i Barndoms- og Ungdoms-Minder (1874), s. 99.",
+      "sources": [
+        {
+          "title": "NAOB – forfaren",
+          "url": "https://naob.no/ordbok/forfaren",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "sjelden"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk vorvaren, perfektum partisipp av verbet med samme form.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forfaren",
+            "url": "https://naob.no/ordbok/forfaren",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01368",
+      "headword": "tvilrådig",
+      "original_forms": [
+        "tvilrådig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Usikker på hva man bør gjøre, uten å kunne bestemme seg. Belagt hos Bjørnstjerne Bjørnson i Samlede digter-verker VII, s. 17.",
+      "sources": [
+        {
+          "title": "NAOB – tvilrådig",
+          "url": "https://naob.no/ordbok/tvilr%C3%A5dig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd tvil; sisteledd avledet av råde eller råd med -ig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tvilrådig",
+            "url": "https://naob.no/ordbok/tvilr%C3%A5dig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01369",
+      "headword": "samdrektig",
+      "original_forms": [
+        "samdrektig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som handler i fellesskap og med gjensidig forståelse. Belagt i Henrik Ibsens Rosmersholm (1886), s. 21.",
+      "sources": [
+        {
+          "title": "NAOB – samdrektig",
+          "url": "https://naob.no/ordbok/samdrektig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er knyttet til drektig; opprinnelig forestilling om å bære noe sammen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – samdrektig",
+            "url": "https://naob.no/ordbok/samdrektig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01370",
+      "headword": "vranten",
+      "original_forms": [
+        "vranten"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gretten og vanskelig å ha med å gjøre; også om en mine eller tone som uttrykker motvilje. Belagt hos Camilla Collett i Amtmandens Døttre II (1855), s. 73.",
+      "sources": [
+        {
+          "title": "NAOB – vranten",
+          "url": "https://naob.no/ordbok/vranten",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært",
+          "foreldet"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk vranten, av eldre dansk vrante (være gnien); jf. middelnedertysk wranten.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vranten",
+            "url": "https://naob.no/ordbok/vranten",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01371",
+      "headword": "stridbar",
+      "original_forms": [
+        "stridbar"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som gjerne går inn i kamp eller konflikt. Belagt i Henrik Ibsens En folkefiende (1882), s. 72.",
+      "sources": [
+        {
+          "title": "NAOB – stridbar",
+          "url": "https://naob.no/ordbok/stridbar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av strid med -bar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stridbar",
+            "url": "https://naob.no/ordbok/stridbar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01372",
+      "headword": "rapptunget",
+      "original_forms": [
+        "rapptunget"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som raskt finner ord og svarer med letthet. Belagt hos Jonas Lie i Den Fremsynte (1873), s. 64.",
+      "sources": [
+        {
+          "title": "NAOB – rapptunget",
+          "url": "https://naob.no/ordbok/rapptunget",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "litterært",
+          "sjelden"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteledd rapp; sisteledd avledet av tunge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rapptunget",
+            "url": "https://naob.no/ordbok/rapptunget",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01373",
+      "headword": "rettsindig",
+      "original_forms": [
+        "rettsindig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som søker å tenke og handle ærlig og rettferdig. Belagt i Henrik Ibsens Kejser og Galilæer (1873), s. 326.",
+      "sources": [
+        {
+          "title": "NAOB – rettsindig",
+          "url": "https://naob.no/ordbok/rettsindig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk rechtsinnich; jf. sindig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rettsindig",
+            "url": "https://naob.no/ordbok/rettsindig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01374",
+      "headword": "trohjertig",
+      "original_forms": [
+        "trohjertig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre ord for en oppriktig eller troskyldig væremåte. Belagt hos Jonas Lie i Kommandørens døttre (1886), s. 83.",
+      "sources": [
+        {
+          "title": "NAOB – trohjertig",
+          "url": "https://naob.no/ordbok/trohjertig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [
+          "foreldet"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet etter mønster av barmhjertig, med tro, hjerte og -ig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trohjertig",
+            "url": "https://naob.no/ordbok/trohjertig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01375",
+      "headword": "ubendig",
+      "original_forms": [
+        "ubendig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Voldsom eller vanskelig å tøyle, særlig om følelser og lidenskap. Belagt hos Sigrid Undset i Kransen (1920), s. 357.",
+      "sources": [
+        {
+          "title": "NAOB – ubendig",
+          "url": "https://naob.no/ordbok/ubendig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk unbändig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ubendig",
+            "url": "https://naob.no/ordbok/ubendig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01376",
+      "headword": "fordragelig",
+      "original_forms": [
+        "fordragelig"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omgjengelig; også om en mild, fredelig eller forsonlig tone. Belagt hos Ketil Bjørnstad i Drift (1996), s. 403.",
+      "sources": [
+        {
+          "title": "NAOB – fordragelig",
+          "url": "https://naob.no/ordbok/fordragelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av fordrage, eldre form av fordra, med -lig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fordragelig",
+            "url": "https://naob.no/ordbok/fordragelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01377",
+      "headword": "rådvill",
+      "original_forms": [
+        "rådvill"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som ikke finner ut hva man skal gjøre. Belagt i Henrik Ibsens Et dukkehjem (1879), s. 164.",
+      "sources": [
+        {
+          "title": "NAOB – rådvill",
+          "url": "https://naob.no/ordbok/r%C3%A5dvill",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er vill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rådvill",
+            "url": "https://naob.no/ordbok/r%C3%A5dvill",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01378",
+      "headword": "vankelmod",
+      "original_forms": [
+        "vankelmod"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ustadighet i vilje og sinnelag; stadig skiftende beslutninger. Belagt hos Nils Kjær i Samlede Skrifter V, s. 49.",
+      "sources": [
+        {
+          "title": "NAOB – vankelmod",
+          "url": "https://naob.no/ordbok/vankelmod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Wankelmut, tilsvarende middelnedertysk wankelmōt; leddene viser til vakling og mot.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vankelmod",
+            "url": "https://naob.no/ordbok/vankelmod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01379",
+      "headword": "påholden",
+      "original_forms": [
+        "påholden"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overdrevent sparsom; også i uttrykket med påholden penn, om å skrive med en annens hånd som støtte. Belagt hos Pål Gerhard Olsen i Manndomsprøven (1997).",
+      "sources": [
+        {
+          "title": "NAOB – påholden",
+          "url": "https://naob.no/ordbok/p%C3%A5holden",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Perfektum partisipp av holde på og eldre påholde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – påholden",
+            "url": "https://naob.no/ordbok/p%C3%A5holden",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01380",
+      "headword": "åndfull",
+      "original_forms": [
+        "åndfull"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som forener betydelig innhold med elegant form, om personer eller fremstillinger. Belagt hos Minda Ramm i Valgaar (1909), s. 112.",
+      "sources": [
+        {
+          "title": "NAOB – åndfull",
+          "url": "https://naob.no/ordbok/%C3%A5ndfull",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk geistvoll; jf. fransk plein d'esprit.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åndfull",
+            "url": "https://naob.no/ordbok/%C3%A5ndfull",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01381",
+      "headword": "klarsyn",
+      "original_forms": [
+        "klarsyn"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Evne til å forstå noe klart og intuitivt; i religionshistorisk språk også betegnelse for påstått sansning utenfor vanlige sanser. Belagt i Henrik Ibsens Brand (1885-utgaven), s. 112.",
+      "sources": [
+        {
+          "title": "NAOB – klarsyn",
+          "url": "https://naob.no/ordbok/klarsyn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01382",
+      "headword": "vidsyn",
+      "original_forms": [
+        "vidsyn"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpenhet for ulike perspektiver og bredde i forståelse og erfaring. Belagt hos C.J. Hambro i Taler (1931), s. 64.",
+      "sources": [
+        {
+          "title": "NAOB – vidsyn",
+          "url": "https://naob.no/ordbok/vidsyn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av vid og syn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vidsyn",
+            "url": "https://naob.no/ordbok/vidsyn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01383",
+      "headword": "munnrapp",
+      "original_forms": [
+        "munnrapp"
+      ],
+      "batches": [
+        "ordskatt_11"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som snakker lett og svarer raskt. Belagt hos Gerd Brantenberg i Augusta og Bjørnstjerne (1997), s. 205.",
+      "sources": [
+        {
+          "title": "NAOB – munnrapp",
+          "url": "https://naob.no/ordbok/munnrapp",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -55670,7 +56574,8 @@
     "ordskatt_07": "Ordskatten – tale, karakter og sinnelag",
     "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter",
     "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger",
-    "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag"
+    "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag",
+    "ordskatt_11": "Ordskatten – karakter og væremåte"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
