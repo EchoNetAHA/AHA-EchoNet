@@ -28,6 +28,27 @@ const equivalenceForms=[
 const distinctionForm=new RegExp("^"+label+" og "+label+" betegner forskjellige begreper i denne vurderingen\\.$","u");
 const observationForm=new RegExp("^"+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u");
 const states={"oppfylt":true,"ikke oppfylt":false,"uavklart":null};
+// A later claim replaces an earlier one only through an explicit, scoped
+// revision reference. No chronological or source-quality preference is guessed.
+const observationId="(O-[0-9]{2,6})";
+const versionedObservation=new RegExp("^Observasjon "+observationId+": "+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u");
+const correction=new RegExp("^Rettelse "+observationId+" erstatter "+observationId+": "+label+" er (oppfylt|ikke oppfylt|uavklart)\\.$","u");
+const withdrawal=new RegExp("^Tilbaketrekking "+observationId+" erstatter "+observationId+": "+label+" er trukket tilbake\\.$","u");
+function readObservationVersions(history){
+  const byId=new Map(),active=new Map(),initial=new Map();
+  for(const item of history){
+    if(byId.has(item.id))return null;
+    if(item.replaces){
+      const prior=byId.get(item.replaces);
+      if(!prior||prior.node!==item.node||active.get(item.node)?.id!==prior.id)return null;
+    }else{
+      if(active.has(item.node))return null;
+      initial.set(item.node,item);
+    }
+    byId.set(item.id,item);active.set(item.node,item);
+  }
+  return {active:[...active.values()],initial:[...initial.values()]};
+}
 function premiseSpans(text) {
   if(typeof text!=="string"||text.length>420||!text.trimEnd().endsWith(".")) return null;
   const spans=[]; let start=0;
@@ -47,7 +68,7 @@ export function parseScopedPremises(text,source) {
   if(!spans) return null;
   const [scope,...body]=spans,h=scopeHeader.exec(scope.quote);
   if(!h) return null;
-  const result={role:h[1],scope:h[2],scopeEvidence:{source,...scope},rules:[],observations:[],equivalences:[],distinctions:[]};
+  const result={role:h[1],scope:h[2],scopeEvidence:{source,...scope},rules:[],observations:[],equivalences:[],distinctions:[],revisionHistory:[],initialObservations:[]};
   for(const span of body){
     const evidence={source,...span};
     const eq=equivalenceForms.map(pattern=>pattern.exec(span.quote)).find(Boolean);
@@ -70,10 +91,20 @@ export function parseScopedPremises(text,source) {
       }
       if(!matched) return null;
     }else{
+      const v=versionedObservation.exec(span.quote),r=correction.exec(span.quote),w=withdrawal.exec(span.quote);
+      if(v){result.revisionHistory.push({id:v[1],node:v[2],available:states[v[3]],kind:"original",evidence});continue;}
+      if(r){result.revisionHistory.push({id:r[1],replaces:r[2],node:r[3],available:states[r[4]],kind:"correction",evidence});continue;}
+      if(w){result.revisionHistory.push({id:w[1],replaces:w[2],node:w[3],available:null,kind:"withdrawal",evidence});continue;}
       const m=observationForm.exec(span.quote);
       if(!m) return null;
       result.observations.push({node:m[1],available:states[m[2]],evidence});
     }
+  }
+  if(result.role==="Observasjoner"){
+    const versions=readObservationVersions(result.revisionHistory);
+    if(!versions)return null;
+    result.initialObservations=[...result.observations,...versions.initial];
+    result.observations.push(...versions.active);
   }
   if(result.role==="Modell"?!result.rules.length:!result.observations.length) return null;
   return result;
@@ -128,7 +159,17 @@ export function reasonFromScopedText(pair) {
   const {rules,observations,concepts}=resolved;
   const result=reasonFromPremises(rules,observations);
   if(!result) return null;
-  return {...result,scope:docs[0].scope,rules,observations,concepts,equivalences,distinctions,scopeEvidence:docs.map(x=>x.scopeEvidence)};
+  const revisionHistory=docs.flatMap(x=>x.revisionHistory);
+  let revision=null;
+  if(revisionHistory.some(x=>x.replaces)){
+    const initial=resolveScopedConcepts(originalRules,docs.flatMap(x=>x.initialObservations),equivalences,distinctions);
+    const previous=initial&&reasonFromPremises(initial.rules,initial.observations);
+    if(!previous)return null;
+    revision={previous:previous.available,current:result.available,changed:previous.available!==result.available,
+      previousTrace:previous.trace,currentTrace:result.trace,
+      superseded:revisionHistory.filter(x=>revisionHistory.some(y=>y.replaces===x.id)).map(x=>x.id)};
+  }
+  return {...result,scope:docs[0].scope,rules,observations,concepts,equivalences,distinctions,revisionHistory,revision,scopeEvidence:docs.map(x=>x.scopeEvidence)};
 }
 export function scopedPremiseCandidate(pair) {
   const r=reasonFromScopedText(pair);
@@ -136,11 +177,13 @@ export function scopedPremiseCandidate(pair) {
   const quotes=[pair.note.trim(),pair.article.trim()];
   const conclusion=r.available===true?"Modellen støtter at «"+r.root+"» er oppfylt.":
     r.available===false?"Ifølge modellen er «"+r.root+"» ikke oppfylt.":"Om «"+r.root+"» er oppfylt, er uavklart.";
-  const insight=[...quotes].sort().join(" ")+" "+conclusion;
+  const stateText=v=>v===true?"oppfylt":v===false?"ikke oppfylt":"uavklart";
+  const revisionText=r.revision?" Revisjonen endrer "+(r.revision.changed?"modellens konklusjon fra "+stateText(r.revision.previous)+" til "+stateText(r.revision.current):"ikke modellens konklusjon")+".":"";
+  const insight=[...quotes].sort().join(" ")+" "+conclusion+revisionText;
   if(insight.length>600) return null;
   return {type:r.available===false?"tension":"pattern",confidence:"medium",causal_status:"not_causal",insight,
-    abstraction:r.equivalences.length?"Konklusjonen kombinerer eksplisitte vilkår, observasjoner og kildebelagte begrepskoblinger innenfor samme vurdering.":"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
+    abstraction:r.revision?"En uttrykkelig rettelse eller tilbaketrekking erstatter sitt identifiserte premiss. Den tidligere slutningen og premisshistorikken beholdes.":r.equivalences.length?"Konklusjonen kombinerer eksplisitte vilkår, observasjoner og kildebelagte begrepskoblinger innenfor samme vurdering.":"Konklusjonen er en logisk slutning fra eksplisitte vilkår og observasjoner i samme vurdering.",
     why_it_matters:r.unknown.length?"Kontroller uavklarte premisser dersom de kan endre konklusjonen.":"Kontroller at modellen gjelder i praksis og at resultatet er observert.",
-    uncertainty:"Modellens gyldighet og faktisk utfall er ikke verifisert. Et oppfylt nødvendig vilkår alene dokumenterer ikke resultatet.",
+    uncertainty:r.revision?"Revisjonen følger kildens uttrykkelige rettelse, ikke en uavhengig rangering av kildenes pålitelighet. Modellens gyldighet og faktisk utfall er ikke verifisert.":"Modellens gyldighet og faktisk utfall er ikke verifisert. Et oppfylt nødvendig vilkår alene dokumenterer ikke resultatet.",
     evidence:quotes.map(quote=>({quote,role:"supports"}))};
 }
