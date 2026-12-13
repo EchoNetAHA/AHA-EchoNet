@@ -12,7 +12,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     concurrency:
       group: aha-hosted-research-smoke-1442
       cancel-in-progress: false
@@ -26,7 +26,7 @@ jobs:
           node-version: '22'
       - name: Run isolated tests before any model requests
         run: node --test experiments/insight-reasoning/*.test.mjs
-      - name: Evaluate two fixed public cases, at most eight HTTP requests
+      - name: Evaluate six fixed public cases, at most 24 HTTP requests
         env:
           AHA_HOSTED_RESEARCH_OPT_IN: 'yes'
         run: node experiments/insight-reasoning/hosted-smoke.mjs
