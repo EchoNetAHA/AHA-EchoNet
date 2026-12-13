@@ -59,3 +59,16 @@ test("four-arm review requires a valid legacy result and every rating",()=>{
  assert.deepEqual(missing.errors,["a","b"]);
  assert.equal(score(missing,[],labels).complete,false);
 });
+
+test("informed refusal counts as useful while silence does not",()=>{
+ const trial=[rows[0],{...rows[1],reason:"No source supports the proposed connection."}];
+ const p=blindPack(trial,corpus,secret);
+ const k=p.key.find(k=>k.id==="b");
+ const a=["X","Y"].find(l=>k[l]==="reasoning");
+ const b=["X","Y"].find(l=>k[l]==="baseline");
+ assert.match(p.sheet.find(s=>s.id==="b").answers.find(x=>x.label===a).text,/No source supports/);
+ const r=score(p,[rating("b",a,false,true),rating("b",b,true,true)],labels);
+ assert.equal(r.totals.reasoning.negativeAbstained,1);
+ assert.equal(r.totals.reasoning.negativeUsefulRefusal,0);
+ assert.equal(r.totals.baseline.negativeUsefulRefusal,1);
+});
