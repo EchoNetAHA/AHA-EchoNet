@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-13",
-  "scope": "Redaksjonell triage av V85-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
+  "scope": "Redaksjonell triage av V86-restregisteret; ikke nye kildekontrollerte betydninger. Kilder dokumenterer bare det avgrensede funnet. Fravær av treff er ikke bevis for at en form ikke finnes.",
   "entries": [
     {
       "id": "sp-00147",
@@ -202,23 +202,6 @@
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
         "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
-      ],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-00624",
-      "headword": "misantropologi",
-      "original_forms": [
-        "misantropologi"
-      ],
-      "batches": [
-        "lesenotater_3"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Eksakt form tidligere registrert som tittel; ikke faglig disiplinbelegg. Finn lesekontekst. Annika Ekaas Sæters Episke toner, trykt s. 54, bruker formuleringen den skandinaviske misantropologi om Matias Faldbakkens litterære prosjekt. PDF-tekstuttrekket er tilgjengelig, sidebildet ikke. Dette dokumenterer ordet utenfor musikktitler, men fastslår ikke en generell definisjon eller en etablert vitenskapelig disiplin. Litteraturhusets presentasjon av Faldbakkens trilogi forklarer dens misantropiske tematikk; dette gir kontekst til Sæters ordbruk, men definerer ikke misantropologi.",
-      "evidence_urls": [
-        "https://oda.oslomet.no/oda-xmlui/bitstream/handle/10642/2113/Saeter_Annika_Ekaas.pdf?isAllowed=y&sequence=2#page=55",
-        "https://www.litteraturhuset.no/en/arrangement/matias-faldbakken"
       ],
       "decision": "behold_kandidat"
     },
