@@ -1,0 +1,2169 @@
+{
+  "schema": "aha_atlas_source_revision_candidate_v1",
+  "phase": "126D",
+  "status": "editorial_candidate_not_activated",
+  "baseline_commit": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+  "baseline_blob": "0f4db9c9d8f8537fc48b9eef5d0a19c3e6ec42e0",
+  "baseline_path": "knowledge/dikotomiatlas/updates/2026-12-13-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+  "candidate_path": "knowledge/dikotomiatlas/updates/2026-12-13-v19-candidate/data/leksikon/sprak/dikotomiatlas/preview.json",
+  "review_blobs": {
+    "claim-review-phase-126c-1.json": "6ca60f9218e038df24089083335fd350c6fdc8c4",
+    "claim-review-phase-126c-2.json": "4e1e5fc3c692250e59dd6131558cc41a853f0232",
+    "source-review-phase-126a.json": "06d0088da1ad968f8ffdbcbe2423c594c3ea66f7",
+    "source-review-phase-126b.json": "4a400631909f6966d47dd0cd99e97ace1f5c4fa6"
+  },
+  "counts": {
+    "article_records": 1514,
+    "provisional_axes": 1512,
+    "questions": 1379,
+    "changed_articles": 25,
+    "unchanged_articles": 1489,
+    "source_fields_filled_candidate": 25,
+    "fulltext_approved": 0,
+    "pole_changes": 3,
+    "relation_changes": 2,
+    "answer_distribution": [
+      460,
+      460,
+      459
+    ],
+    "quiz_changes": 0
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "article_count": true,
+    "quiz_count": true,
+    "article_ids_order_unchanged": true,
+    "article_ids_unique": true,
+    "quiz_unchanged": true,
+    "quiz_ids_unique": true,
+    "unaffected_articles_unchanged": true,
+    "all_25_have_source_candidates": true,
+    "only_25_article_objects_changed": true,
+    "semantic_overlay_unchanged": true,
+    "candidates_unchanged": true,
+    "all_other_top_level_fields_unchanged": true,
+    "exact_pair_duplicate_groups_unchanged": true,
+    "direct_quiz_matches_unique": true,
+    "valid_quiz_indices": true
+  },
+  "exact_duplicate_groups": [
+    [
+      "kvalitet | tempo",
+      2
+    ]
+  ],
+  "article_revisions": [
+    {
+      "id": "general:modell_virkelighet",
+      "original_poles": [
+        "Modell",
+        "Virkelighet"
+      ],
+      "proposed_poles": [
+        "Modell",
+        "Virkelighet"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q1",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:modell_virkelighet",
+        "kind": "general",
+        "poles": [
+          "Modell",
+          "Virkelighet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Modeller representerer utvalgte trekk ved virkeligheten gjennom forenklinger.",
+        "example": "Et klimamodellscenario utelater enkelte lokale prosesser.",
+        "example_origin": "constructed",
+        "nuance": "En forenkling kan være hensiktsmessig for ett formål og misvisende for et annet.",
+        "analysis_question": "Hva avgjør om modellen er egnet?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:teori_modell"
+        ],
+        "candidate_links": [
+          "oppp_abd55b64728238e2"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:modell_virkelighet",
+        "kind": "general",
+        "poles": [
+          "Modell",
+          "Virkelighet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Mange vitenskapelige modeller representerer utvalgte trekk ved et fenomen. Idealiseringer kan gjøre fenomenet lettere å undersøke.",
+        "example": "Et klimamodellscenario utelater enkelte lokale prosesser.",
+        "example_origin": "constructed",
+        "nuance": "Kildens skille gjelder representerende og idealiserte modeller, ikke alle modeller.",
+        "analysis_question": "Hva avgjør om modellen er egnet?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Models in Science",
+            "url": "https://plato.stanford.edu/entries/models-science/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§1, representational models and idealized models"
+          }
+        ],
+        "related_article_ids": [
+          "general:teori_modell"
+        ],
+        "candidate_links": [
+          "oppp_abd55b64728238e2"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Avgrens til representerende modeller; ikke alle modeller har samme representasjonsfunksjon.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:objektivitet_situert_kunnskap",
+      "original_poles": [
+        "Objektivitet",
+        "Situert kunnskap"
+      ],
+      "proposed_poles": [
+        "Objektivitet",
+        "Situert kunnskap"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q2",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:objektivitet_situert_kunnskap",
+        "kind": "general",
+        "poles": [
+          "Objektivitet",
+          "Situert kunnskap"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Objektivitet gjelder kunnskapens begrunnelse; situert kunnskap fremhever betingelsene for kunnskapsproduksjon.",
+        "example": "En feltforsker dokumenterer sin rolle i intervjusituasjonen.",
+        "example_origin": "constructed",
+        "nuance": "Å synliggjøre posisjon kan styrke kritisk etterprøving uten å gjøre alle påstander like gyldige.",
+        "analysis_question": "Hvordan kan situert kunnskap bidra til objektivitet?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_114094c393fd55b6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:objektivitet_situert_kunnskap",
+        "kind": "general",
+        "poles": [
+          "Objektivitet",
+          "Situert kunnskap"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Vitenskapelig objektivitet er et omdiskutert kunnskapsideal. Teorier om situert kunnskap fremhever hvordan kunnskapsproduksjon formes av forskerens posisjon.",
+        "example": "En feltforsker dokumenterer sin rolle i intervjusituasjonen.",
+        "example_origin": "constructed",
+        "nuance": "Synliggjøring av posisjon kan bidra til kritikk, men garanterer ikke objektivitet.",
+        "analysis_question": "Hvordan kan situert kunnskap bidra til objektivitet?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Scientific Objectivity",
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§5.2 Feminist and Standpoint Epistemology"
+          },
+          {
+            "title": "The Social Dimensions of Scientific Knowledge",
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_114094c393fd55b6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Situert kunnskap er en bestemt epistemologisk posisjon, ikke synonymt med vilkårlig subjektivitet.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:objektivitet_perspektiv",
+      "original_poles": [
+        "Objektivitet",
+        "Perspektiv"
+      ],
+      "proposed_poles": [
+        "Objektivitet",
+        "Perspektiv"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q3",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:objektivitet_perspektiv",
+        "kind": "general",
+        "poles": [
+          "Objektivitet",
+          "Perspektiv"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Perspektiv betegner et analytisk ståsted, mens objektivitet gjelder blant annet kontroll av skjevheter.",
+        "example": "To forskere undersøker samme arbeidsplass med ulike faglige spørsmål.",
+        "example_origin": "constructed",
+        "nuance": "Ulike perspektiver kan avdekke hverandres blindsoner.",
+        "analysis_question": "Hva kan flere perspektiver bidra med?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_12becf6a749443f6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:objektivitet_perspektiv",
+        "kind": "general",
+        "poles": [
+          "Objektivitet",
+          "Perspektiv"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Perspektiv betegner et analytisk ståsted. Objektivitet kan blant annet søkes gjennom kritisk samhandling, åpne standarder og respons på kritikk.",
+        "example": "To forskere undersøker samme arbeidsplass med ulike faglige spørsmål.",
+        "example_origin": "constructed",
+        "nuance": "Longinos teori er én forståelse av objektivitet, ikke en allment vedtatt definisjon.",
+        "analysis_question": "Hva kan flere perspektiver bidra med?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "The Social Dimensions of Scientific Knowledge",
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§5, Longino's critical contextual empiricism"
+          },
+          {
+            "title": "Scientific Objectivity",
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_12becf6a749443f6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Objektivitet er omstridt og kan forstås prosessuelt; flere perspektiver garanterer ikke objektivitet.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:evidens_hypotese",
+      "original_poles": [
+        "Evidens",
+        "Hypotese"
+      ],
+      "proposed_poles": [
+        "Evidens",
+        "Hypotese"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q4",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:evidens_hypotese",
+        "kind": "general",
+        "poles": [
+          "Evidens",
+          "Hypotese"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "En hypotese er en foreløpig antakelse; evidens er materiale som kan støtte eller svekke den.",
+        "example": "En studie sammenligner plantevekst under ulike lysforhold.",
+        "example_origin": "constructed",
+        "nuance": "Evidens vurderes i lys av metode og alternative forklaringer.",
+        "analysis_question": "Hva er evidensens rolle?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:hypoteseprove_hypotesegenerering"
+        ],
+        "candidate_links": [
+          "oppp_1812574918eaae9e"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:evidens_hypotese",
+        "kind": "general",
+        "poles": [
+          "Evidens",
+          "Hypotese"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "En hypotese er en antakelse som kan undersøkes. Evidens er informasjon som kan styrke eller svekke hypotesens troverdighet.",
+        "example": "En studie sammenligner plantevekst under ulike lysforhold.",
+        "example_origin": "constructed",
+        "nuance": "Støtte er ikke det samme som logisk bevis; bakgrunnsantakelser og alternative forklaringer må vurderes.",
+        "analysis_question": "Hva er evidensens rolle?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Confirmation",
+            "url": "https://plato.stanford.edu/entries/confirmation/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Introduction; §2.3 underdetermination"
+          }
+        ],
+        "related_article_ids": [
+          "general:hypoteseprove_hypotesegenerering"
+        ],
+        "candidate_links": [
+          "oppp_1812574918eaae9e"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Alternative hypoteser og bakgrunnsantakelser må vurderes.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:metodekritikk_vitenskapelig_autoritet",
+      "original_poles": [
+        "Metodekritikk",
+        "Vitenskapelig autoritet"
+      ],
+      "proposed_poles": [
+        "Metodekritikk",
+        "Vitenskapelig autoritet"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q5",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:metodekritikk_vitenskapelig_autoritet",
+        "kind": "general",
+        "poles": [
+          "Metodekritikk",
+          "Vitenskapelig autoritet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Vitenskapelig autoritet bygger på faglig kompetanse og praksis; metodekritikk undersøker grunnlaget for konklusjoner.",
+        "example": "En fagfelle påpeker skjev utvelgelse i en studie.",
+        "example_origin": "constructed",
+        "nuance": "Begrunnet kritikk kan styrke autoritetens legitimitet.",
+        "analysis_question": "Hva kjennetegner faglig metodekritikk?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_444e1d6f5badb799"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:metodekritikk_vitenskapelig_autoritet",
+        "kind": "general",
+        "poles": [
+          "Metodekritikk",
+          "Vitenskapelig autoritet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Vitenskapelig autoritet kan bygge på faglig kompetanse og institusjonelle praksiser. Metodekritikk undersøker hvordan kunnskapskrav er begrunnet.",
+        "example": "En fagfelle påpeker skjev utvelgelse i en studie.",
+        "example_origin": "constructed",
+        "nuance": "Kritikkens kvalitet og fagfellesskapets respons er viktigere enn uenighet alene.",
+        "analysis_question": "Hva kjennetegner faglig metodekritikk?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "The Social Dimensions of Scientific Knowledge",
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§1 Historical Background; §5 Longino"
+          },
+          {
+            "title": "Scientific Objectivity",
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_444e1d6f5badb799"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Kritikk er en del av faglig kunnskapspraksis; ikke enhver innvending har lik metodisk tyngde.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:finansiering_forskning",
+      "original_poles": [
+        "Finansiering",
+        "Forskning"
+      ],
+      "proposed_poles": [
+        "Finansiering",
+        "Forskning"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q7",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:finansiering_forskning",
+        "kind": "general",
+        "poles": [
+          "Finansiering",
+          "Forskning"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Finansiering gir ressurser til forskning og kan påvirke hvilke spørsmål som prioriteres.",
+        "example": "En oppdragsgiver finansierer en evaluering med avtalt publiseringsfrihet.",
+        "example_origin": "constructed",
+        "nuance": "Finansiering alene avgjør ikke resultatets gyldighet; interessekonflikter og uavhengighet må vurderes.",
+        "analysis_question": "Hva er relevant ved vurdering av finansiert forskning?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_9c3dd8f1d7df7b41"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:finansiering_forskning",
+        "kind": "general",
+        "poles": [
+          "Finansiering",
+          "Forskning"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Finansiering muliggjør forskning og kan påvirke valg av forskningsspørsmål. Studier av industrifinansiering viser blant annet prioritering av kommersielt relevante temaer.",
+        "example": "En oppdragsgiver finansierer en evaluering med avtalt publiseringsfrihet.",
+        "example_origin": "constructed",
+        "nuance": "Funn om industrifinansiering kan ikke overføres ukritisk til alle finansieringsformer. Finansieringskilden alene avgjør ikke gyldigheten.",
+        "analysis_question": "Hva er relevant ved vurdering av finansiert forskning?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "The Influence of Industry Sponsorship on the Research Agenda: A Scoping Review",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6187765/",
+            "role": "empirical_review",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Fabbri et al. 2018, Abstract: Main Results; 36 included articles; Results"
+          },
+          {
+            "title": "Industry sponsorship and research outcome",
+            "url": "https://www.cochrane.org/evidence/MR000033_industry-sponsorship-and-research-outcome",
+            "role": "systematic_review",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_9c3dd8f1d7df7b41"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Ikke generaliser fra industriell finansiering til all forskning; finansiering alene falsifiserer ikke funn.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:makt_sannhet",
+      "original_poles": [
+        "Makt",
+        "Sannhet"
+      ],
+      "proposed_poles": [
+        "Makt",
+        "Sannhet"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q8",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:makt_sannhet",
+        "kind": "general",
+        "poles": [
+          "Makt",
+          "Sannhet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Makt kan påvirke hvilke utsagn som får autoritet; sannhet gjelder hvorvidt utsagn er sanne.",
+        "example": "En institusjon prioriterer bestemte forskningsspørsmål.",
+        "example_origin": "constructed",
+        "nuance": "Sosiale betingelser for kunnskap er ikke i seg selv bevis for at en påstand er falsk.",
+        "analysis_question": "Hva bør skilles analytisk?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_b109fc1eb2758919"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:makt_sannhet",
+        "kind": "general",
+        "poles": [
+          "Makt",
+          "Sannhet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Makt kan forme institusjonelle praksiser for kunnskapsproduksjon og autorisering av utsagn. Spørsmålet om et utsagn er sant må skilles analytisk fra hvem som har makt til å fremme det.",
+        "example": "En institusjon prioriterer bestemte forskningsspørsmål.",
+        "example_origin": "constructed",
+        "nuance": "Dette er en redaksjonell sammenstilling; ikke en påstand om at Foucault forsvarer et enkelt skille mellom makt og sannhet.",
+        "analysis_question": "Hva bør skilles analytisk?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Michel Foucault",
+            "url": "https://plato.stanford.edu/entries/foucault/index.html",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§3.4 Discipline and Punish, passage on examination and power/knowledge"
+          },
+          {
+            "title": "Scientific Objectivity",
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_b109fc1eb2758919"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Ikke tilskriv Foucault en enkel binær oppdeling mellom makt og sannhet; siste nyanse er redaksjonell epistemologisk avgrensning.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:data_modell",
+      "original_poles": [
+        "Data",
+        "Modell"
+      ],
+      "proposed_poles": [
+        "Data",
+        "Modell"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q9",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:data_modell",
+        "kind": "general",
+        "poles": [
+          "Data",
+          "Modell"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Data er registrerte observasjoner eller målinger; modeller organiserer og representerer sammenhenger.",
+        "example": "En regresjonsmodell tilpasses målinger av temperatur.",
+        "example_origin": "constructed",
+        "nuance": "Data kan være modellavhengige, og modeller kan prøves mot nye data.",
+        "analysis_question": "Hvordan kan en modell etterprøves?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:teori_modell"
+        ],
+        "candidate_links": [
+          "oppp_b14d659175518dc6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:data_modell",
+        "kind": "general",
+        "poles": [
+          "Data",
+          "Modell"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Data kan bestå av registrerte observasjoner, målinger eller annet evidensmateriale. Modeller kan organisere data eller representere forhold ved fenomenet.",
+        "example": "En regresjonsmodell tilpasses målinger av temperatur.",
+        "example_origin": "constructed",
+        "nuance": "Bearbeidede data kan allerede være modellmedierte; data og modeller er ikke alltid gjensidig utelukkende.",
+        "analysis_question": "Hvordan kan en modell etterprøves?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Models in Science",
+            "url": "https://plato.stanford.edu/entries/models-science/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "§1 Models of data"
+          },
+          {
+            "title": "Models in Science – 2017 archive",
+            "url": "https://plato.stanford.edu/archives/spr2017/entries/models-science/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:teori_modell"
+        ],
+        "candidate_links": [
+          "oppp_b14d659175518dc6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Skille rådata, bearbeidede data og modeller; enkelte datasett er allerede modellmedierte.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:institusjon_praksis",
+      "original_poles": [
+        "Institusjon",
+        "Praksis"
+      ],
+      "proposed_poles": [
+        "Institusjon",
+        "Praksis"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q11",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:institusjon_praksis",
+        "kind": "general",
+        "poles": [
+          "Institusjon",
+          "Praksis"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Institusjoner organiserer regler og forventninger; praksis er hvordan arbeidet faktisk utføres.",
+        "example": "Et laboratorium har en protokoll som forskerne tilpasser dokumentert.",
+        "example_origin": "constructed",
+        "nuance": "Formelle regler og faktisk praksis kan avvike uten at alle avvik er uforsvarlige.",
+        "analysis_question": "Hvordan undersøkes forholdet mellom institusjon og praksis?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:observasjon_intervensjon"
+        ],
+        "candidate_links": [
+          "oppp_c89358d2928db916"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:institusjon_praksis",
+        "kind": "general",
+        "poles": [
+          "Institusjon",
+          "Praksis"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Institusjoner organiserer relativt stabile roller, normer og forventninger; praksis betegner hvordan aktiviteter faktisk utføres.",
+        "example": "Et laboratorium har en protokoll som forskerne tilpasser dokumentert.",
+        "example_origin": "constructed",
+        "nuance": "Praksis er ofte konstituerende for institusjoner. Påstanden om frikobling mellom formelle strukturer og arbeid trenger særskilt kildekontroll.",
+        "analysis_question": "Hvordan undersøkes forholdet mellom institusjon og praksis?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Social Institutions",
+            "url": "https://plato.stanford.edu/entries/social-institutions/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_relevant_passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Introduction, Turner and Harré definitions"
+          },
+          {
+            "title": "Meyer & Rowan, Institutionalized Organizations: Formal Structure as Myth and Ceremony",
+            "url": "https://www.degruyterbrill.com/document/doi/10.1515/9780691229270-004/html",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:observasjon_intervensjon"
+        ],
+        "candidate_links": [
+          "oppp_c89358d2928db916"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Ikke alle institusjoner eller praksiser er frikoblet; avvik må vurderes empirisk.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:ansvar_innovasjon",
+      "original_poles": [
+        "Ansvar",
+        "Innovasjon"
+      ],
+      "proposed_poles": [
+        "Ansvar",
+        "Innovasjon"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q12",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:ansvar_innovasjon",
+        "kind": "general",
+        "poles": [
+          "Ansvar",
+          "Innovasjon"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Innovasjon innebærer utvikling eller innføring av nye løsninger; ansvar gjelder vurdering av konsekvenser og forpliktelser.",
+        "example": "En ny målemetode testes for skjevheter før innføring.",
+        "example_origin": "constructed",
+        "nuance": "Ansvarlig vurdering kan inngå i innovasjon fremfor å være dens motsetning.",
+        "analysis_question": "Hvordan kan ansvar integreres i innovasjon?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:observasjon_intervensjon"
+        ],
+        "candidate_links": [
+          "oppp_e888660a7b83a63f"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:ansvar_innovasjon",
+        "kind": "general",
+        "poles": [
+          "Ansvar",
+          "Innovasjon"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Innovasjon omfatter utvikling eller innføring av nye løsninger. Ansvarlig innovasjon integrerer vurdering av konsekvenser, refleksjon, deltakelse og respons på ny kunnskap.",
+        "example": "En ny målemetode testes for skjevheter før innføring.",
+        "example_origin": "constructed",
+        "nuance": "Rammeverket er utviklet med utgangspunkt i et britisk geoengineering-prosjekt; ikke bevis for alle innovasjoners faktiske konsekvenser.",
+        "analysis_question": "Hvordan kan ansvar integreres i innovasjon?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Stilgoe, Owen & Macnaghten (2013), Developing a framework for responsible innovation",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0048733313000930",
+            "role": "conceptual_framework",
+            "evidence": "publisher_abstract",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Stilgoe, Owen & Macnaghten 2013, abstract and highlights"
+          },
+          {
+            "title": "Stilgoe, Owen & Macnaghten (2013), Developing a framework for responsible innovation",
+            "url": "https://doi.org/10.1016/j.respol.2013.05.008",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:observasjon_intervensjon"
+        ],
+        "candidate_links": [
+          "oppp_e888660a7b83a63f"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Ansvar og innovasjon er komplementære dimensjoner; ikke en nødvendig motsetning.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:konsensus_kontrovers",
+      "original_poles": [
+        "Konsensus",
+        "Kontrovers"
+      ],
+      "proposed_poles": [
+        "Konsensus",
+        "Kontrovers"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q6",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:konsensus_kontrovers",
+        "kind": "general",
+        "poles": [
+          "Konsensus",
+          "Kontrovers"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Konsensus er bred faglig tilslutning; kontrovers er vedvarende faglig uenighet.",
+        "example": "Forskere er enige om et fenomen, men uenige om mekanismen.",
+        "example_origin": "constructed",
+        "nuance": "Konsensus kan være avgrenset og reviderbar; uenighet betyr ikke like sterk evidens på begge sider.",
+        "analysis_question": "Hva kan konsensus og kontrovers eksistere om samtidig?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_9a28e690829a154d"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:konsensus_kontrovers",
+        "kind": "general",
+        "poles": [
+          "Konsensus",
+          "Kontrovers"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Faglig konsensus betegner bred tilslutning til et kunnskapskrav i et fagmiljø. En vitenskapelig kontrovers innebærer faglig uenighet om eksempelvis evidens eller forklaringer.",
+        "example": "Forskere er enige om et fenomen, men uenige om mekanismen.",
+        "example_origin": "constructed",
+        "nuance": "Tilslutning er ikke bevis for ufeilbarlighet. Skill omstridte spørsmål fra godt dokumenterte resultater.",
+        "analysis_question": "Hva kan konsensus og kontrovers eksistere om samtidig?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "How Science Works – Reference Manual on Scientific Evidence",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK621586/?report=printable",
+            "role": "conceptual_framework",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Achieving Scientific Consensus"
+          },
+          {
+            "title": "The Social Dimensions of Scientific Knowledge",
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_excerpt_or_abstract",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:belegg_pastand"
+        ],
+        "candidate_links": [
+          "oppp_9a28e690829a154d"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Konsensus er ikke ufeilbarlighet; vurder evidensgrunnlaget fremfor å telle standpunkter.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:ekspertmakt_offentlighet",
+      "original_poles": [
+        "Ekspertmakt",
+        "Offentlighet"
+      ],
+      "proposed_poles": [
+        "Ekspertmakt",
+        "Offentlighet"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science33-q10",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:ekspertmakt_offentlighet",
+        "kind": "general",
+        "poles": [
+          "Ekspertmakt",
+          "Offentlighet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Ekspertmakt bygger på spesialisert kunnskap og institusjonell innflytelse; offentligheten er arenaen for samfunnsmessig meningsutveksling.",
+        "example": "Et fagutvalg forklarer usikkerhet i en offentlig høring.",
+        "example_origin": "constructed",
+        "nuance": "Faglig kompetanse og demokratisk deltakelse har ulike, forenlige funksjoner.",
+        "analysis_question": "Hva fremmer ansvarlig ekspertmakt?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_b1ae8c52abc62209"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "candidate_article": {
+        "id": "general:ekspertmakt_offentlighet",
+        "kind": "general",
+        "poles": [
+          "Ekspertmakt",
+          "Offentlighet"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Ekspertmakt betegner innflytelse som kan følge av spesialisert kompetanse og institusjonelle roller. Offentligheten omfatter arenaer for samfunnsmessig meningsutveksling.",
+        "example": "Et fagutvalg forklarer usikkerhet i en offentlig høring.",
+        "example_origin": "constructed",
+        "nuance": "Browns bok gir et demokratiteoretisk rammeverk, ikke en ordrett definisjon av offentlighet; de to dimensjonene kan være forenlige.",
+        "analysis_question": "Hva fremmer ansvarlig ekspertmakt?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Mark B. Brown (2009), Science in Democracy: Expertise, Institutions, and Representation",
+            "url": "https://academic.oup.com/mit-press-scholarship-online/book/23465",
+            "role": "conceptual_framework",
+            "evidence": "abstract",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Book abstract; DOI 10.7551/mitpress/9780262013246.001.0001"
+          }
+        ],
+        "related_article_ids": [
+          "general:objektivitet_subjektivitet"
+        ],
+        "candidate_links": [
+          "oppp_b1ae8c52abc62209"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-objektivitet-pilot-02.json"
+      },
+      "editorial_boundary": "Offentlighet er bredere enn demokratiske representasjonsordninger; kilden er faglig ramme, ikke ordrett definisjon.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "original_poles": [
+        "Teknologi som frigjøring",
+        "teknologi som kontroll"
+      ],
+      "proposed_poles": [
+        "Teknologi som frigjøring",
+        "teknologi som kontroll"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q6",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+        "kind": "general",
+        "poles": [
+          "Teknologi som frigjøring",
+          "teknologi som kontroll"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Teknologi kan utvide handlingsmuligheter eller brukes til å styre og overvåke handlinger.",
+        "example": "Et digitalt hjelpemiddel gir selvstendighet, men kan også registrere brukeraktivitet.",
+        "example_origin": "constructed",
+        "nuance": "Virkninger avhenger av design, eierskap og styring.",
+        "analysis_question": "Hva bør vurderes for å forstå teknologiens virkninger?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_6509c3415c4babc8"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+        "kind": "general",
+        "poles": [
+          "Teknologi som frigjøring",
+          "teknologi som kontroll"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Teknologi kan utvide handlingsmuligheter og samtidig strukturere, begrense eller kontrollere handlinger.",
+        "example": "Et digitalt hjelpemiddel gir selvstendighet, men kan også registrere brukeraktivitet.",
+        "example_origin": "constructed",
+        "nuance": "Undersøk utforming, anvendelse og institusjonelle maktforhold. Ikke en nødvendig todeling.",
+        "analysis_question": "Hva bør vurderes for å forstå teknologiens virkninger?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Winner (1980), Do Artifacts Have Politics?",
+            "url": "https://www.amacad.org/publication/daedalus/artifacts-politics",
+            "role": "conceptual_framework",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Opening and editorial introduction"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_6509c3415c4babc8"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Frigjøring og kontroll kan forekomme samtidig; ikke tilskriv teknologien én nødvendig politisk virkning.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:tapere_vinnere",
+      "original_poles": [
+        "Tapere",
+        "vinnere"
+      ],
+      "proposed_poles": [
+        "Tapere",
+        "vinnere"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q7",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:tapere_vinnere",
+        "kind": "general",
+        "poles": [
+          "Tapere",
+          "vinnere"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Begrepene betegner relative ulemper og fordeler innenfor en bestemt endring eller konkurranse.",
+        "example": "Automatisering reduserer enkelte oppgaver og skaper andre.",
+        "example_origin": "constructed",
+        "nuance": "Fordeler og ulemper kan fordeles ulikt og endres over tid.",
+        "analysis_question": "Hvordan bør virkninger av en omstilling undersøkes?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_28c0427ba8b37119"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:tapere_vinnere",
+        "kind": "general",
+        "poles": [
+          "Tapere",
+          "vinnere"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Vinnere og tapere betegner aktører som får relative fordeler eller ulemper ved en bestemt endring, vurdert mot et angitt utgangspunkt.",
+        "example": "Automatisering reduserer enkelte oppgaver og skaper andre.",
+        "example_origin": "constructed",
+        "nuance": "Angi mål, gruppe og tidshorisont. Klimaomstilling illustrerer mekanismen, ikke alle konkurranseforhold.",
+        "analysis_question": "Hvordan bør virkninger av en omstilling undersøkes?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "OECD (2024), Lessons from OECD countries on just climate transitions",
+            "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+            "role": "policy_synthesis",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "The uneven distribution of transitionary costs and benefits"
+          },
+          {
+            "title": "OECD (2025), Ensuring a just transition to net-zero emissions",
+            "url": "https://www.oecd.org/en/publications/ensuring-a-just-transition-to-net-zero-emissions_a3da7080-en.html",
+            "role": "policy_synthesis",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_28c0427ba8b37119"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Konkretiser gruppe, sammenligningsgrunnlag og tidshorisont; kildene gjelder klimaomstilling, ikke alle typer konkurranse.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:fremskritt_kostnader",
+      "original_poles": [
+        "Fremskritt",
+        "kostnader"
+      ],
+      "proposed_poles": [
+        "Fremskritt",
+        "kostnader"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "avveining",
+      "quiz_id": "science36-q8",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:fremskritt_kostnader",
+        "kind": "general",
+        "poles": [
+          "Fremskritt",
+          "kostnader"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Fremskritt betegner forbedring etter bestemte kriterier; kostnader er ressursbruk og ulemper knyttet til endringen.",
+        "example": "En effektiv maskin sparer energi, men krever investering og opplæring.",
+        "example_origin": "constructed",
+        "nuance": "Fremskritt kan være reelt selv om det har kostnader, og kriteriene kan være omstridte.",
+        "analysis_question": "Hva kreves for en balansert vurdering?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_928483c6bdbae99b"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:fremskritt_kostnader",
+        "kind": "general",
+        "poles": [
+          "Fremskritt",
+          "kostnader"
+        ],
+        "relation_type": "avveining",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Fremskritt er forbedring etter angitte kriterier. Kostnader omfatter ressursbruk og andre ulemper knyttet til endring.",
+        "example": "En effektiv maskin sparer energi, men krever investering og opplæring.",
+        "example_origin": "constructed",
+        "nuance": "Definisjonene er redaksjonelle. Vurder gevinster og kostnader fordelt på grupper og over tid.",
+        "analysis_question": "Hva kreves for en balansert vurdering?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "OECD (2024), Lessons from OECD countries on just climate transitions",
+            "url": "https://www.oecd.org/en/publications/development-co-operation-report-2024_357b63f7-en/full-report/lessons-from-oecd-countries-on-just-climate-transitions_c4b29919.html",
+            "role": "policy_synthesis",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "The uneven distribution of transitionary costs and benefits"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_928483c6bdbae99b"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Forbedringsmål og kostnadsbegrep er redaksjonelle definisjoner. Klimaomstilling illustrerer, men beviser ikke, en universell avveining.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "original_poles": [
+        "Digital infrastruktur",
+        "fysisk infrastruktur"
+      ],
+      "proposed_poles": [
+        "Digital infrastruktur",
+        "fysisk infrastruktur"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q9",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:digital_infrastruktur_fysisk_infrastruktur",
+        "kind": "general",
+        "poles": [
+          "Digital infrastruktur",
+          "fysisk infrastruktur"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Digital infrastruktur omfatter systemer for databehandling og kommunikasjon; fysisk infrastruktur omfatter materielle anlegg.",
+        "example": "Et forskningsnettverk krever kabler, strøm og programvare.",
+        "example_origin": "constructed",
+        "nuance": "Digitale tjenester er avhengige av materielle ressurser.",
+        "analysis_question": "Hva illustrerer et datasenter?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_9758a0859a355fc6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:digital_infrastruktur_fysisk_infrastruktur",
+        "kind": "general",
+        "poles": [
+          "Digital infrastruktur",
+          "fysisk infrastruktur"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Digital infrastruktur muliggjør databehandling og kommunikasjon; den omfatter både programvare og fysiske komponenter. Materiell infrastruktur omfatter blant annet bygninger, strømnett og kabler.",
+        "example": "Et forskningsnettverk krever kabler, strøm og programvare.",
+        "example_origin": "constructed",
+        "nuance": "Digitale og fysiske infrastrukturer overlapper. Skillet beskriver funksjon og materiell forankring, ikke to atskilte mengder.",
+        "analysis_question": "Hva illustrerer et datasenter?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "IEA (2025), Energy and AI",
+            "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+            "role": "research_report",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Executive summary; data centre electricity demand"
+          },
+          {
+            "title": "IEA (2025), Energy and AI",
+            "url": "https://www.iea.org/reports/energy-and-ai",
+            "role": "research_report",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_9758a0859a355fc6"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Digital infrastruktur kan selv være fysisk. Skill funksjonelt lag fra materielt fundament fremfor gjensidig utelukkende kategorier.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:globale_effekter_lokale_konsekvenser",
+      "original_poles": [
+        "Globale effekter",
+        "lokale konsekvenser"
+      ],
+      "proposed_poles": [
+        "Globale effekter",
+        "lokale konsekvenser"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q10",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:globale_effekter_lokale_konsekvenser",
+        "kind": "general",
+        "poles": [
+          "Globale effekter",
+          "lokale konsekvenser"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Globale effekter angår omfattende sammenhenger; lokale konsekvenser er virkninger på bestemte steder.",
+        "example": "En utslippsreduksjon har global betydning, mens et nytt anlegg påvirker nabolaget.",
+        "example_origin": "constructed",
+        "nuance": "Samme tiltak kan ha ulike virkninger på ulike skalaer.",
+        "analysis_question": "Hvordan bør et klimatiltak vurderes?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_9866b0ec28dc9617"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:globale_effekter_lokale_konsekvenser",
+        "kind": "general",
+        "poles": [
+          "Globale effekter",
+          "lokale konsekvenser"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Globale effekter beskriver virkninger på tvers av store geografiske sammenhenger. Lokale konsekvenser beskriver hvordan virkninger kommer til uttrykk på bestemte steder.",
+        "example": "En utslippsreduksjon har global betydning, mens et nytt anlegg påvirker nabolaget.",
+        "example_origin": "constructed",
+        "nuance": "Skalaene henger sammen. IPCC dokumenterer et klimaeksempel, ikke en universell lov om alle tiltak.",
+        "analysis_question": "Hvordan bør et klimatiltak vurderes?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "IPCC (2022), AR6 WGII Summary for Policymakers",
+            "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers/",
+            "role": "scientific_assessment",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "B.2"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_9866b0ec28dc9617"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Klimaforskningen eksemplifiserer skalaforskjell; ikke utled en generell kausal lov for alle tiltak.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "original_poles": [
+        "Kunnskapsdrevet byutvikling",
+        "markedstyrt gentrifisering"
+      ],
+      "proposed_poles": [
+        "Kunnskapsdrevet byutvikling",
+        "markedstyrt gentrifisering"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q11",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+        "kind": "general",
+        "poles": [
+          "Kunnskapsdrevet byutvikling",
+          "markedstyrt gentrifisering"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Kunnskapsdrevet byutvikling vektlegger forskning og kompetanse; markedstyrt gentrifisering viser til endringer der investeringer og prispress kan fortrenge tidligere beboere.",
+        "example": "Et nytt forskningsmiljø etableres i et område med stigende boligpriser.",
+        "example_origin": "constructed",
+        "nuance": "Kunnskapsinvesteringer kan bidra til prispress, men fortrengning må undersøkes konkret.",
+        "analysis_question": "Hva bør undersøkes ved en slik utvikling?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_a3a557fb5ecb12e3"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+        "kind": "general",
+        "poles": [
+          "Kunnskapsdrevet byutvikling",
+          "markedstyrt gentrifisering"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Kunnskapsdrevet byutvikling tar utgangspunkt i forskning, kompetansemiljøer og innovasjon. Gentrifisering betegner sosioøkonomisk omforming av et område gjennom investeringer og endret beboer- eller brukerprofil, med mulig fortrengning.",
+        "example": "Et nytt forskningsmiljø etableres i et område med stigende boligpriser.",
+        "example_origin": "constructed",
+        "nuance": "Prosessene kan overlappe. En lokal casestudie kan ikke etablere at all universitetsutvikling forårsaker fortrengning.",
+        "analysis_question": "Hva bør undersøkes ved en slik utvikling?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Katz & Wagner (2014), The Rise of Innovation Districts",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/02723638.2022.2073150",
+            "role": "research_report",
+            "evidence": "abstract",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Abstract; campus-led neighborhood change"
+          },
+          {
+            "title": "Katz & Wagner (2014), The Rise of Innovation Districts",
+            "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+            "role": "research_report",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          },
+          {
+            "title": "Before displacement: studentification, campus-led gentrification and rental market transformation in a multiethnic neighborhood (Parc-Extension, Montréal)",
+            "url": "https://doi.org/10.1080/02723638.2022.2073150",
+            "role": "empirical_case_study",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          },
+          {
+            "title": "Commuting to the urban tech campus: Tech companies’ and their elite workers’ co-production of South Lake Union, Seattle",
+            "url": "https://doi.org/10.1177/00420980241230883",
+            "role": "empirical_case_study",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:ansvar_innovasjon"
+        ],
+        "candidate_links": [
+          "oppp_a3a557fb5ecb12e3"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Prosessene kan overlappe; ikke klassifiser alle kunnskapsinvesteringer som gentrifisering. Fortrengning må dokumenteres lokalt.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "original_poles": [
+        "Gamle kunnskapsakser",
+        "nye innovasjonskorridorer"
+      ],
+      "proposed_poles": [
+        "Gamle kunnskapsakser",
+        "nye innovasjonskorridorer"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "science36-q12",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+        "kind": "general",
+        "poles": [
+          "Gamle kunnskapsakser",
+          "nye innovasjonskorridorer"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Gamle kunnskapsakser beskriver historiske forbindelser mellom fagmiljøer; nye innovasjonskorridorer er nyere konsentrasjoner og forbindelser for utvikling.",
+        "example": "Et eldre universitetsområde kobles til et nytt teknologimiljø.",
+        "example_origin": "constructed",
+        "nuance": "Nye nettverk kan bygge på eldre institusjoner fremfor å erstatte dem.",
+        "analysis_question": "Hva kan en historisk kartlegging av kunnskapsmiljøer avdekke?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:institusjon_praksis"
+        ],
+        "candidate_links": [
+          "oppp_c6e00b88008d1984"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "candidate_article": {
+        "id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+        "kind": "general",
+        "poles": [
+          "Gamle kunnskapsakser",
+          "nye innovasjonskorridorer"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "vitenskap"
+        ],
+        "meaning": "Eldre kunnskapsakser betegner etablerte romlige forbindelser mellom fagmiljøer. Nye innovasjonskorridorer betegner nyere forbindelser og konsentrasjoner av innovasjonsaktivitet.",
+        "example": "Et eldre universitetsområde kobles til et nytt teknologimiljø.",
+        "example_origin": "constructed",
+        "nuance": "Redaksjonelle begreper, ikke en standardisert dikotomi fra Katz og Wagner. Lokale historiske påstander krever egne kilder.",
+        "analysis_question": "Hva kan en historisk kartlegging av kunnskapsmiljøer avdekke?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Katz & Wagner (2014), The Rise of Innovation Districts",
+            "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+            "role": "research_report",
+            "evidence": "passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Introduction; Where They Are, anchor plus model"
+          },
+          {
+            "title": "One year after: Observations on the rise of innovation districts",
+            "url": "https://www.brookings.edu/articles/one-year-after-observations-on-the-rise-of-innovation-districts/",
+            "role": "research_report",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:institusjon_praksis"
+        ],
+        "candidate_links": [
+          "oppp_c6e00b88008d1984"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-vitenskap-restanse-pulje-36.json"
+      },
+      "editorial_boundary": "Begrepsparet er en redaksjonell romhistorisk sammenstilling, ikke etablert teori eller påvist historisk utviklingslov. Krever lokale historiske kilder ved konkrete eksempler.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:distribuert_robusthet_sentralisert",
+      "original_poles": [
+        "Distribuert robusthet",
+        "sentralisert"
+      ],
+      "proposed_poles": [
+        "Distribuert organisering",
+        "Sentralisert organisering"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "urban41-q5",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:distribuert_robusthet_sentralisert",
+        "kind": "general",
+        "poles": [
+          "Distribuert robusthet",
+          "sentralisert"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Distribuert robusthet betegner motstandskraft gjennom flere delsystemer eller alternative forbindelser; sentralisering samler funksjoner eller styring i et felles knutepunkt.",
+        "example": "Et nettverk har flere reserveforbindelser fremfor én eneste forbindelse.",
+        "example_origin": "constructed",
+        "nuance": "Sentraliserte systemer kan også være robuste, og distribusjon alene garanterer ikke robusthet.",
+        "analysis_question": "Hva bør undersøkes når robusthet sammenlignes?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:sentralisering_av_kompetanse_spredning_av_kunnskapsmiljoer"
+        ],
+        "candidate_links": [
+          "oppp_bb7ed818bd62daba"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-41.json"
+      },
+      "candidate_article": {
+        "id": "general:distribuert_robusthet_sentralisert",
+        "kind": "general",
+        "poles": [
+          "Distribuert organisering",
+          "Sentralisert organisering"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Sentralisert organisering samler funksjoner eller beslutningsmyndighet, mens distribuert organisering fordeler dem mellom flere enheter. Robusthet er en egen vurderingsdimensjon.",
+        "example": "Et nettverk har flere reserveforbindelser fremfor én eneste forbindelse.",
+        "example_origin": "constructed",
+        "nuance": "Resiliens er bredere enn robusthet. Verken distribusjon eller sentralisering garanterer robusthet.",
+        "analysis_question": "Hva bør undersøkes når robusthet sammenlignes?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Centralization and decentralization for resilient infrastructure and complexity",
+            "url": "https://iopscience.iop.org/article/10.1088/2634-4505/ac0a4f",
+            "role": "conceptual_framework",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Abstract and network-governance framing"
+          },
+          {
+            "title": "Centralization and decentralization for resilient infrastructure and complexity",
+            "url": "https://doi.org/10.1088/2634-4505/ac0a4f",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          },
+          {
+            "title": "OECD (2019), Governance challenges for critical infrastructure resilience",
+            "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+            "role": "policy_synthesis",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:sentralisering_av_kompetanse_spredning_av_kunnskapsmiljoer"
+        ],
+        "candidate_links": [
+          "oppp_bb7ed818bd62daba"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-41.json"
+      },
+      "editorial_boundary": "Robusthet er en systemegenskap, sentralisering et organisasjonsprinsipp. Distribusjon og robusthet er ikke synonymer. Foreslå presisering til sentralisert versus distribuert organisering, med robusthet som vurderingsdimensjon.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:overvaking_tillit",
+      "original_poles": [
+        "Overvåking",
+        "tillit"
+      ],
+      "proposed_poles": [
+        "Overvåking",
+        "tillit"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "urban41-q10",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:overvaking_tillit",
+        "kind": "general",
+        "poles": [
+          "Overvåking",
+          "tillit"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Overvåking innebærer systematisk observasjon eller registrering; tillit innebærer forventning om pålitelig og forsvarlig handling fra andre.",
+        "example": "En bygning innfører kameraer og informerer om formål og tilgang til opptak.",
+        "example_origin": "constructed",
+        "nuance": "Overvåking kan både påvirke og begrunnes med tillit; virkningene må undersøkes og personvern ivaretas.",
+        "analysis_question": "Hva er relevant når overvåking vurderes?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:kontroll_trygghet"
+        ],
+        "candidate_links": [
+          "oppp_cd7206179e838fdb"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-41.json"
+      },
+      "candidate_article": {
+        "id": "general:overvaking_tillit",
+        "kind": "general",
+        "poles": [
+          "Overvåking",
+          "tillit"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Overvåking innebærer systematisk observasjon eller registrering. Tillit betegner en forventning om andres pålitelighet i situasjoner der man er avhengig av dem.",
+        "example": "En bygning innfører kameraer og informerer om formål og tilgang til opptak.",
+        "example_origin": "constructed",
+        "nuance": "Overvåking og tillit kan eksistere samtidig. Effekter avhenger av kontekst og tillitsmål; annen sektorstudie ble bare kontrollert gjennom utdrag og kan ikke brukes til entydig kausal konklusjon.",
+        "analysis_question": "Hva er relevant når overvåking vurderes?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "The (electronic) walls between us: How employee monitoring undermines ethical leadership",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/1748-8583.12462",
+            "role": "empirical_research",
+            "evidence": "abstract",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Abstract; trust mechanism"
+          },
+          {
+            "title": "The (electronic) walls between us: How employee monitoring undermines ethical leadership",
+            "url": "https://doi.org/10.1111/1748-8583.12462",
+            "role": "empirical_research",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          },
+          {
+            "title": "Electronic monitoring, trust, and turnover intention in the public and private sector",
+            "url": "https://doi.org/10.1080/14719037.2025.2608281",
+            "role": "empirical_research",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:kontroll_trygghet"
+        ],
+        "candidate_links": [
+          "oppp_cd7206179e838fdb"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-41.json"
+      },
+      "editorial_boundary": "Ulike tillitsmål, sektorer og overvåkingsformer må holdes fra hverandre. Ikke generaliser til all offentlig overvåking eller påstå entydig årsakseffekt.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:kunstig_lys_naturlig",
+      "original_poles": [
+        "Kunstig lys",
+        "naturlig"
+      ],
+      "proposed_poles": [
+        "Kunstig lys",
+        "Naturlig lys"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "urban42-q5",
+      "correct_index": 1,
+      "original_article": {
+        "id": "general:kunstig_lys_naturlig",
+        "kind": "general",
+        "poles": [
+          "Kunstig lys",
+          "naturlig"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Kunstig lys kommer fra menneskeskapte lyskilder; naturlig lys kommer her fra dagslys og andre naturlige lyskilder.",
+        "example": "Et bibliotek bruker dagslys på dagtid og elektrisk belysning om kvelden.",
+        "example_origin": "constructed",
+        "nuance": "Lyskildene kan kombineres; kvalitet avhenger blant annet av lysfordeling, blending og tidspunkt.",
+        "analysis_question": "Hva er en relevant vurdering av belysningen?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:skygge_sol"
+        ],
+        "candidate_links": [
+          "oppp_f1b1c5f880a1dd16"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "candidate_article": {
+        "id": "general:kunstig_lys_naturlig",
+        "kind": "general",
+        "poles": [
+          "Kunstig lys",
+          "Naturlig lys"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Kunstig lys kommer fra menneskeskapte lyskilder. Naturlig lys kommer fra naturlige kilder, i bygninger særlig dagslys.",
+        "example": "Et bibliotek bruker dagslys på dagtid og elektrisk belysning om kvelden.",
+        "example_origin": "constructed",
+        "nuance": "Lyskildene kan kombineres. Integrativ lysdesign må ta hensyn til lysnivå, tidspunkt og blending.",
+        "analysis_question": "Hva er en relevant vurdering av belysningen?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "CIE Position Statement on Integrative Lighting: Recommending Proper Light at the Proper Time, 3rd Edition",
+            "url": "https://www.cie.co.at/publications/cie-position-statement-integrative-lighting-recommending-proper-light-proper-time-3rd",
+            "role": "technical_guidance",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Position statement recommendations"
+          }
+        ],
+        "related_article_ids": [
+          "general:skygge_sol"
+        ],
+        "candidate_links": [
+          "oppp_f1b1c5f880a1dd16"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "editorial_boundary": "Normaliser andre pol til naturlig lys. Kilden er teknisk veiledning, ikke en uttømmende definisjon av lyskilder.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:offentlig_ansvar_privat_leveranse",
+      "original_poles": [
+        "Offentlig ansvar",
+        "privat leveranse"
+      ],
+      "proposed_poles": [
+        "Offentlig ansvar",
+        "privat leveranse"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "urban42-q9",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:offentlig_ansvar_privat_leveranse",
+        "kind": "general",
+        "poles": [
+          "Offentlig ansvar",
+          "privat leveranse"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Offentlig ansvar gjelder myndigheters forpliktelser; privat leveranse betyr at en privat aktør utfører en tjeneste eller oppgave.",
+        "example": "Kommunen har ansvar for et tilbud som drives av en kontraktspartner.",
+        "example_origin": "constructed",
+        "nuance": "Leveranseform og ansvar er ulike dimensjoner; privat utførelse fjerner ikke automatisk offentlig ansvar.",
+        "analysis_question": "Hva bør avklares i en avtale om privat leveranse?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:demokrati_teknokrati"
+        ],
+        "candidate_links": [
+          "oppp_006c4c0fe3905df3"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "candidate_article": {
+        "id": "general:offentlig_ansvar_privat_leveranse",
+        "kind": "general",
+        "poles": [
+          "Offentlig ansvar",
+          "privat leveranse"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Offentlig ansvar gjelder myndigheters forpliktelser. Privat leveranse gjelder hvem som utfører tjenesten.",
+        "example": "Kommunen har ansvar for et tilbud som drives av en kontraktspartner.",
+        "example_origin": "constructed",
+        "nuance": "Ansvar og leveranseform er forskjellige dimensjoner. Kilden gir en forvaltningsmodell, ikke en rettslig vurdering av enkeltsektorer.",
+        "analysis_question": "Hva bør avklares i en avtale om privat leveranse?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "OECD, Restoring Public Finances: Government operations",
+            "url": "https://www.oecd.org/en/publications/restoring-public-finances_fbcf9161-en/full-report/government-operations_cfe3f4de.html",
+            "role": "policy_synthesis",
+            "evidence": "excerpt",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Outsourcing discussion"
+          }
+        ],
+        "related_article_ids": [
+          "general:demokrati_teknokrati"
+        ],
+        "candidate_links": [
+          "oppp_006c4c0fe3905df3"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "editorial_boundary": "Ansvar og leveranseform er ulike dimensjoner. Ikke bruk som rettslig konklusjon om bestemte norske tjenester.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:beredskapsmargin_effektivisering",
+      "original_poles": [
+        "Beredskapsmargin",
+        "effektivisering"
+      ],
+      "proposed_poles": [
+        "Beredskapsmargin",
+        "effektivisering"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "avveining",
+      "quiz_id": "urban42-q10",
+      "correct_index": 0,
+      "original_article": {
+        "id": "general:beredskapsmargin_effektivisering",
+        "kind": "general",
+        "poles": [
+          "Beredskapsmargin",
+          "effektivisering"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Beredskapsmargin er kapasitet eller ressurser som kan tas i bruk ved avvik; effektivisering søker bedre resultater per ressursenhet.",
+        "example": "Et kollektivsystem beholder reservekjøretøy selv om de ikke trengs i normal drift.",
+        "example_origin": "constructed",
+        "nuance": "Reservekapasitet kan redusere sårbarhet og dermed også gi bedre langsiktig ressursutnyttelse.",
+        "analysis_question": "Hva må vurderes før reservekapasitet reduseres?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:distribuert_robusthet_sentralisert"
+        ],
+        "candidate_links": [
+          "oppp_012cae4ba2493fa8"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "candidate_article": {
+        "id": "general:beredskapsmargin_effektivisering",
+        "kind": "general",
+        "poles": [
+          "Beredskapsmargin",
+          "effektivisering"
+        ],
+        "relation_type": "avveining",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Beredskapsmargin er tilgjengelig reservekapasitet for å håndtere avvik. Effektivisering søker bedre forhold mellom resultater og ressursinnsats.",
+        "example": "Et kollektivsystem beholder reservekjøretøy selv om de ikke trengs i normal drift.",
+        "example_origin": "constructed",
+        "nuance": "Reservekapasitet kan ha både kostnader og risikoreduserende verdi. Langsiktig nettogevinst må undersøkes konkret.",
+        "analysis_question": "Hva må vurderes før reservekapasitet reduseres?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "OECD (2019), Governance challenges for critical infrastructure resilience",
+            "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+            "role": "policy_synthesis",
+            "evidence": "passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Governance challenges for critical infrastructure resilience; redundancy"
+          },
+          {
+            "title": "The relationship between slack resources and organizational resilience: The moderating role of dual learning",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36915551/",
+            "role": "empirical_research",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:distribuert_robusthet_sentralisert"
+        ],
+        "candidate_links": [
+          "oppp_012cae4ba2493fa8"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "editorial_boundary": "Beredskapsmargin og effektivitet kan være komplementære; langsiktig ressursgevinst må undersøkes, ikke antas. Empirisk studie har avgrenset populasjon.",
+      "review_status": "candidate_not_fulltext_approved"
+    },
+    {
+      "id": "general:lov_sosial_toleranse",
+      "original_poles": [
+        "Lov",
+        "sosial toleranse"
+      ],
+      "proposed_poles": [
+        "Rettslig regulering",
+        "Sosial aksept"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_relation": "analytisk_skille",
+      "quiz_id": "urban42-q12",
+      "correct_index": 2,
+      "original_article": {
+        "id": "general:lov_sosial_toleranse",
+        "kind": "general",
+        "poles": [
+          "Lov",
+          "sosial toleranse"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Lov er formelt vedtatte rettsregler; sosial toleranse gjelder hva mennesker i et miljø aksepterer av ulike handlinger og livsformer.",
+        "example": "En lovlig aktivitet kan møte sosial motstand i et nabolag.",
+        "example_origin": "constructed",
+        "nuance": "Lovlighet og sosial aksept er ikke identiske; sosial toleranse kan heller ikke i seg selv oppheve lovkrav.",
+        "analysis_question": "Hva illustrerer skillet?",
+        "status": "editorial_draft",
+        "external_sources": [],
+        "related_article_ids": [
+          "general:handheving_toleranse"
+        ],
+        "candidate_links": [
+          "oppp_0178cb9b34993c52"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "candidate_article": {
+        "id": "general:lov_sosial_toleranse",
+        "kind": "general",
+        "poles": [
+          "Rettslig regulering",
+          "Sosial aksept"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "by"
+        ],
+        "meaning": "Rettslig regulering betegner regler med status i en rettsorden. Sosial aksept betegner hva aktører eller grupper anser som akseptabelt.",
+        "example": "En lovlig aktivitet kan møte sosial motstand i et nabolag.",
+        "example_origin": "constructed",
+        "nuance": "Sosial aksept er ikke nødvendigvis en sosial norm. Rettslig tillatelse og sosial aksept kan variere uavhengig.",
+        "analysis_question": "Hva illustrerer skillet?",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "title": "Social Norms, Stanford Encyclopedia of Philosophy",
+            "url": "https://plato.stanford.edu/entries/social-norms/",
+            "role": "conceptual_framework",
+            "evidence": "passage",
+            "review_status": "partial_review_pending_fulltext",
+            "locator": "Introduction; §1 General Issues"
+          },
+          {
+            "title": "Carbonara (2017), Law and Social Norms",
+            "url": "https://doi.org/10.1093/oxfordhb/9780199684267.013.032",
+            "role": "conceptual_framework",
+            "evidence": "retrieved_search_excerpt",
+            "review_status": "source_candidate_pending_fulltext"
+          }
+        ],
+        "related_article_ids": [
+          "general:handheving_toleranse"
+        ],
+        "candidate_links": [
+          "oppp_0178cb9b34993c52"
+        ],
+        "editorial_source": "docs/sprakleksikon/dikotomier-by-arkitektur-pulje-42.json"
+      },
+      "editorial_boundary": "Sosial toleranse er ikke nødvendigvis en norm. Lov er bredere enn vedtatte lover; vurder presisering til rettslig regulering versus sosial aksept.",
+      "review_status": "candidate_not_fulltext_approved"
+    }
+  ],
+  "related_quiz_checks": [
+    {
+      "id": "urban81-q07",
+      "article_id": "general:objektivitet_situert_kunnskap",
+      "decision": "retain_existing; separate applied pair"
+    }
+  ],
+  "activation_constraints": [
+    "Kandidatens kildefelter inneholder delvis kontrollerte kilder og uverifiserte kandidater, ikke fulltekstgodkjente referanser.",
+    "To endringer i polenes betydning (organisering og sosial aksept) krever utvidet semantisk sammenligning, gamle søkeord og vurdering av relaterte artikler før aktivering.",
+    "Ingen runtime-peker endres. Bevar V18 og historiske kildeposter.",
+    "Kontroller faktisk Node- og nettleseratferd på V19 før aktivering."
+  ],
+  "candidate_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040"
+}
