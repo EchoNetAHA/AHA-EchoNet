@@ -26454,18 +26454,46 @@
       "batches": [
         "lesenotater_3"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Mulig litterært og kunstnerisk nyord om undersøkelse av menneskets mindre sympatiske eller umenneskelige sider. Gary Saul Morson bruker under pseudonymet Alicia Chudo den engelske formen misanthropology som et bevisst oppfunnet, satirisk fagbegrep om menneskenaturens vranghet (2013). Den danske kunstneren Asbjørn Skou forklarer sin utstillingstittel Misanthropologi (2015) som et studium av det umenneskelige. Dette er to kontekstavgrensede betydningsbelegg for fremmedspråklige nærformer, ikke belegg for en etablert vitenskapelig disiplin eller en entydig norsk definisjon. Den tilsiktede betydningen i lesenotatet er ikke fastslått.",
+      "sources": [
+        {
+          "title": "Gary Saul Morson – Introduction, Prosaics and Other Provocations (2013)",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/9781618116758-004/html",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Alicia Chudo (Gary Saul Morson) – Misanthropology: Voyeurism and Human Nature (2013), s. 126",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/9781618116758-008/html",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Kunsthal NORD – Misanthropologi, Asbjørn Skou (2015), PDF-s. 10, kunstnerens egen forklaring",
+          "url": "https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
-        "domains": [],
-        "word_classes": [],
+        "domains": [
+          "språk_og_litteratur",
+          "filosofi_og_psykologi",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
         "register": [],
-        "classification_status": "ikke_klassifisert",
+        "classification_status": "redaksjonelt_utkast",
         "etymology": null,
         "etymology_sources": []
       }
