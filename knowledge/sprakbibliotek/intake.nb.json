@@ -16761,7 +16761,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non. NAOBs non dokumenterer den dialektale måltidsbetydningen og uttrykket spise (til) nons med litterære belegg hos Jørgen Moe, Andreas Haukland (1927) og Karl Ove Knausgård (2010). Os Sogelags lokalhistoriske framstilling angir nonstid mellom klokken fire og fem, mens Norsk Tradisjonsmat, basert på Norsk mat (1984), beskriver et måltid gjerne rundt fem. Vest-Telemark Blad beskriver dessuten lokal variasjon i måltidsnavn. Dette styrker dokumentasjonen av måltidstradisjonen, men ikke den eksakte fortidsformen holdt non.",
+      "meaning": "Spiste eller tok et ettermiddagsmåltid. Nynorskordboka dokumenterer uttrykket halde non, og Bokmålsordboka forklarer non som et måltid eller måltidstid på ettermiddagen. Notatformen holdt non er tolket som fortidsform av dette uttrykket; den eksakte fortidsformen er ikke direkte belagt i disse kildene. Aasen dokumenterte uttrykket allerede i 1850 og 1873; den elektroniske 1997-utgaven av 1873-ordboka forklarer det som å samles til måltid. En distriktslege beskrev i 1933 non som en tidligere spisetid omkring klokken fire i Oppdal. Tidspunktet gjelder den lokale beskrivelsen, ikke en universell definisjon. Den eksakte notatformen er fortsatt ikke direkte belagt. Frogn Historielag beskriver non som et måltid omkring klokken tre i lokal tradisjon, og knytter betegnelsen til den kirkelige tidebønnen non. Dette er et separat lokalhistorisk belegg for variasjon i måltidstid, ikke attestasjon av holdt non. NAOBs non dokumenterer den dialektale måltidsbetydningen og uttrykket spise (til) nons med litterære belegg hos Jørgen Moe, Andreas Haukland (1927) og Karl Ove Knausgård (2010). Os Sogelags lokalhistoriske framstilling angir nonstid mellom klokken fire og fem, mens Norsk Tradisjonsmat, basert på Norsk mat (1984), beskriver et måltid gjerne rundt fem. Vest-Telemark Blad beskriver dessuten lokal variasjon i måltidsnavn. Dette styrker dokumentasjonen av måltidstradisjonen, men ikke den eksakte fortidsformen holdt non. Norsk stadnamnleksikon (1997), grunnordet non, beskriver hvordan solens plassering over lokale fjell og høyder som Nonshaugen markerte måltidstid omkring klokken 15–16. Dette dokumenterer sammenhengen mellom stedsnavn og lokal tidsregning, ikke eksakt fortidsform.",
       "sources": [
         {
           "title": "Nynorskordboka og Bokmålsordboka – non, uttrykket halde non",
@@ -16829,6 +16829,13 @@
         {
           "title": "Vest-Telemark Blad – Mat og måltid i gamle dagar",
           "url": "https://www.vtb.no/nyhende/mat-og-maltid-i-gamle-dagar/576298",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
+        },
+        {
+          "title": "Norsk stadnamnleksikon (1997) – grunnord non, måltidstid og naturnavn",
+          "url": "https://www.norskstadnamnleksikon.no/grunnord.aspx",
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-13"
