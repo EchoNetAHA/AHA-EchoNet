@@ -3552,7 +3552,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Bildeskapende sammenligning: blå som lasurstein (lapis lazuli), vanligvis en klar eller dyp asurblå farge. Redaksjonell forklaring basert på dokumentert farge og litterære sammenligninger i NAOB; den nøyaktige notatformen er ikke direkte belagt.",
+      "meaning": "Bildeskapende sammenligning: blå som lasurstein (lapis lazuli), vanligvis en klar eller dyp asurblå farge. Redaksjonell forklaring basert på dokumentert farge og litterære sammenligninger i NAOB; den nøyaktige notatformen er ikke direkte belagt. Store norske leksikons edelstentabell angir blå som den ettertraktede fargen for lapis lazuli og knytter fargen til mineralet lasuritt. Dette er faglig støtte til fargereferansen, ikke et selvstendig litterært formbelegg for blå som lapis.",
       "sources": [
         {
           "title": "Store norske leksikon – lapis lazuli",
@@ -3567,6 +3567,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Store norske leksikon – edelstener, tabell over fargetoner",
+          "url": "https://snl.no/edelstener",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -22558,7 +22565,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Redsel for eller vegring mot farger, særlig i arkitektur og design. Skrivemåten kromoforbi forekommer i den tilgjengelige tekstuttrekkingen fra Egersunds fargeveileder fra 2018, side 7, der ordet forklares i parentes. Kunsthøgskolen i Oslo dokumenterer formen kromofobi i samme faglige betydning. Sidebildet i fargeveilederen lot seg ikke åpne til visuell kontroll; en mulig trykk- eller tekstuttrekkingsfeil kan derfor ikke utelukkes. Ikke brukt her som medisinsk diagnose.",
+      "meaning": "Redsel for eller vegring mot farger, særlig i arkitektur og design. Skrivemåten kromoforbi forekommer i den tilgjengelige tekstuttrekkingen fra Egersunds fargeveileder fra 2018, side 7, der ordet forklares i parentes. Kunsthøgskolen i Oslo dokumenterer formen kromofobi i samme faglige betydning. Sidebildet i fargeveilederen lot seg ikke åpne til visuell kontroll; en mulig trykk- eller tekstuttrekkingsfeil kan derfor ikke utelukkes. Ikke brukt her som medisinsk diagnose. Mette L’orange bruker normalformen kromofobi i en egen fagartikkel i Magasinet KOTE 15. april 2015, om fargevegring i moderne arkitektur og design. Dette er eldre, direkte faglig belegg for normalformen. Egersund-veilederen omtaler samme fagperson; kildene regnes ikke som uavhengige belegg for skrivemåten kromoforbi. Nytt forsøk på å hente sidebildet 13.12.2026 mislyktes.",
       "sources": [
         {
           "title": "Eigersund kommune – Okka farger, fargeveileder for Egersund sentrum (2018), trykt side 7 / PDF-side 9, tekstuttrekk",
@@ -22573,6 +22580,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Mette L’orange – Ny tilnærming til farger i arkitektur og design?, Magasinet KOTE (15.04.2015)",
+          "url": "https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
@@ -34725,7 +34739,7 @@
       "review_flags": [
         "uavklart_form"
       ],
-      "meaning": "Mulig spøkefull vending om noe som passer, treffer eller lykkes svært godt. NAOB dokumenterer sitte som et skudd med betydningen at noe passer eller er perfekt. En erindring fra 2016 dokumenterer nærformen gå som skudd i ost om et forslag som raskt fikk tilslutning. Hele originalformen sitter som skudd i ost er ikke direkte belagt; forklaringen er derfor en redaksjonell sammenstilling av nærformer, ikke en etablert ordbokbetydning. Originalformen beholdes uendret.",
+      "meaning": "Mulig spøkefull vending om noe som passer, treffer eller lykkes svært godt. NAOB dokumenterer sitte som et skudd med betydningen at noe passer eller er perfekt. En erindring fra 2016 dokumenterer nærformen gå som skudd i ost om et forslag som raskt fikk tilslutning. Hele originalformen sitter som skudd i ost er ikke direkte belagt; forklaringen er derfor en redaksjonell sammenstilling av nærformer, ikke en etablert ordbokbetydning. Originalformen beholdes uendret. Bokmålsordboka skiller mellom sitte som et skudd (passe perfekt eller lykkes svært godt) og som et skudd (svært raskt). Nærformen med gikk i erindringen fra 2016 gir derfor ikke alene grunnlag for å fastsette betydningen av notatets variant med sitter. Helformen er fortsatt ikke belagt.",
       "sources": [
         {
           "title": "NAOB – skudd, uttrykket sitte som et skudd",
@@ -34740,6 +34754,13 @@
           "supports": "meaning",
           "verification": "verified",
           "checked_on": "2026-12-12"
+        },
+        {
+          "title": "Bokmålsordboka – skudd, faste uttrykk sitte som et skudd og som et skudd",
+          "url": "https://ordbokene.no/bm/skudd",
+          "supports": "meaning",
+          "verification": "verified",
+          "checked_on": "2026-12-13"
         }
       ],
       "related_cliche_ids": [],
