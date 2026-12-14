@@ -28,12 +28,13 @@ function locateAnchor(text,anchor){
  return matches[0];
 }
 function validateFinding(f,s,gaps){
- if(!f||!s||s.id!==f.sourceId||s.sha256!==f.sha256||!gaps.some(g=>g.id===f.gapId)||f.relation!=="qualifies"||typeof f.section!=="string"||typeof f.text!=="string"||!f.text.trim()||typeof f.limitation!=="string"||!f.limitation.trim())throw Error("Editorial finding source or scope mismatch: "+f?.id);
+ if(!f||!s||s.id!==f.sourceId||!gaps.some(g=>g.id===f.gapId)||f.relation!=="qualifies"||typeof f.section!=="string"||typeof f.text!=="string"||!f.text.trim()||typeof f.limitation!=="string"||!f.limitation.trim())throw Error("Editorial finding source or scope mismatch: "+f?.id);
+ if(s.sha256!==f.sha256)throw Error("Editorial source version mismatch: "+f.id+" expected "+f.sha256+" observed "+s.sha256);
  const evidence=locateAnchor(s.text,f.anchor);
  const item={id:"kg-v36:"+f.id,gapId:f.gapId,sourceId:f.sourceId,sourceSha256:s.sha256,url:"https://www.rfc-editor.org/rfc/"+s.id+".txt",section:f.section,relation:f.relation,proposedPremise:f.text,limitation:f.limitation,evidence:{...evidence,digest:hash(evidence)},status:"assistant-editorial-proposal-awaiting-independent-review",currencyStatus:"not-fully-reviewed",independentSourceCount:null,publicationAllowed:false,modelEligible:false};
  return {...item,itemDigest:hash(item)};
 }
-function buildEditorialFindings(directory){
+function loadResearch(directory){
  const first=readCompletedResearch(directory),second=readRecursive(directory),graph=buildKnowledgeGraph(directory);
  if(first.mode!=="public-read-only-continuation"||first.summary.reportDigest!==second.plan.firstLevelReportDigest||graph.firstLevelReportDigest!==first.summary.reportDigest||graph.secondLevelPlanDigest!==second.plan.planDigest)throw Error("Verified public research required");
  const sources=new Map(first.packet.sources.map(s=>[s.id,s]));
@@ -43,15 +44,34 @@ function buildEditorialFindings(directory){
   sources.set(r.id,{id:r.id,sha256:r.sha256,text:new TextDecoder("utf-8",{fatal:true}).decode(Buffer.from(r.bytesBase64,"base64"))});
  }
  if(manifest.version!==36||manifest.independentReview!==false||new Set(manifest.findings.map(f=>f.id)).size!==manifest.findings.length)throw Error("Invalid editorial manifest");
- const gaps=discoverSources(first.packet).gaps,items=manifest.findings.map(f=>validateFinding(f,sources.get(f.sourceId),gaps));
+ const gaps=discoverSources(first.packet).gaps;
+ return {graph,sources,gaps};
+}
+function inspectFinding(f,s,gaps){
+ const result={id:f.id,sourceId:f.sourceId,expectedSha256:f.sha256,observedSha256:s?.sha256||null,versionMatches:s?.sha256===f.sha256,anchorStatus:"not-checked",startLine:null,endLine:null,eligible:false};
+ if(!s||s.id!==f.sourceId||!gaps.some(g=>g.id===f.gapId))return {...result,status:"missing-source-or-gap"};
+ try{
+  const e=locateAnchor(s.text,f.anchor);
+  Object.assign(result,{anchorStatus:"unique",startLine:e.startLine,endLine:e.endLine});
+ }catch(e){return {...result,anchorStatus:"missing-or-ambiguous",status:"anchor-reconciliation-required"};}
+ return {...result,status:result.versionMatches?"ready-for-strict-validation":"byte-version-reconciliation-required"};
+}
+function inspectEditorialFindings(directory){
+ const {graph,sources,gaps}=loadResearch(directory);
+ const items=manifest.findings.map(f=>inspectFinding(f,sources.get(f.sourceId),gaps));
+ const x={version:37,mode:"editorial-version-diagnostic-only",graphDigest:graph.graphDigest,items,matchingVersions:items.filter(i=>i.versionMatches).length,uniqueAnchors:items.filter(i=>i.anchorStatus==="unique").length,acceptedNewPremises:0,independentApprovals:0,publicationAllowed:false,productionEnabled:false};
+ return {...x,diagnosticDigest:hash(x)};
+}
+function buildEditorialFindings(directory){
+ const {graph,sources,gaps}=loadResearch(directory),items=manifest.findings.map(f=>validateFinding(f,sources.get(f.sourceId),gaps));
  const reviewedSourceIds=[...new Set(items.map(i=>i.sourceId))];
  const excerptNodes=graph.nodes.filter(n=>n.kind==="excerpt");
  // Targeted source passages are not blanket review of lexical snippets.
  const result={version:36,mode:"targeted-editorial-findings",graphDigest:graph.graphDigest,manifestDigest:hash(manifest),summary:{findings:items.length,reviewedDocuments:reviewedSourceIds.length,lexicalExcerpts:excerptNodes.length,individuallyReviewedLexicalExcerpts:0,independentlyApprovedPremises:0},items,remainingExcerptIds:excerptNodes.map(n=>n.id),acceptedNewPremises:0,modelCalls:0,publicationAllowed:false,productionEnabled:false};
  return {...result,findingsDigest:hash(result)};
 }
-module.exports={locateAnchor,validateFinding,buildEditorialFindings};
+module.exports={locateAnchor,validateFinding,inspectFinding,inspectEditorialFindings,buildEditorialFindings};
 if(require.main===module){
- try{if(process.argv.length!==3)throw Error("Usage: node scripts/knowledge-generator-editorial-findings.cjs ABSOLUTE_CYCLE_DIRECTORY");console.log(JSON.stringify(buildEditorialFindings(process.argv[2]),null,2));}
+ try{if(![3,4].includes(process.argv.length)||(process.argv.length===4&&process.argv[3]!=="--inspect"))throw Error("Usage: node scripts/knowledge-generator-editorial-findings.cjs ABSOLUTE_CYCLE_DIRECTORY [--inspect]");console.log(JSON.stringify(process.argv[3]==="--inspect"?inspectEditorialFindings(process.argv[2]):buildEditorialFindings(process.argv[2]),null,2));}
  catch(e){console.error("Editorial findings stopped: "+e.message);process.exitCode=1;}
 }

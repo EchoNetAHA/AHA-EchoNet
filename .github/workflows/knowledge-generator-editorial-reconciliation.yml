@@ -1,0 +1,40 @@
+name: Knowledge generator public editorial reconciliation
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-editorial-reconciliation.yml'
+      - 'scripts/knowledge-generator-editorial-findings.cjs'
+      - 'data/kunnskapsgenerator/editorial-findings.v36.json'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Observe actual source versions and unique anchors without approval
+        run: |
+          set -euo pipefail
+          umask 077
+          node tests/aha-kunnskapsgenerator-editorial-findings-v36.test.cjs
+          D="$RUNNER_TEMP/kg-reconcile"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
+          node scripts/knowledge-generator-editorial-findings.cjs "$D" --inspect > "$RUNNER_TEMP/kg-diagnostic.json"
+          cat "$RUNNER_TEMP/kg-diagnostic.json"
+          node -e 'const x=require(process.argv[1]);if(x.items.length!==6||x.acceptedNewPremises!==0||x.publicationAllowed!==false||x.items.some(i=>i.eligible!==false))process.exit(1)' "$RUNNER_TEMP/kg-diagnostic.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-generator-editorial-reconciliation
+          path: ${{ runner.temp }}/kg-diagnostic.json
+          retention-days: 14

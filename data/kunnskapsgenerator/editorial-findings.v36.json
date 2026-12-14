@@ -11,7 +11,7 @@
       "sha256": "4964147d2e6e16442d4a6dbfbe68178a8b33c3e791c06d68a8b33f51ad821537",
       "gapId": "kg-v22:integrity-is-not-authenticity",
       "section": "5.4 Attacks on Payload File Content",
-      "anchor": "is not designed to be secure against active attacks",
+      "anchor": "integrity assurance provided by manifests is designed to provide",
       "relation": "qualifies",
       "text": "BagIt-manifester er utformet for å avdekke datakorrupsjon, ikke for å gi tilstrekkelig beskyttelse mot aktive angrep. Ytterligere tiltak må vurderes.",
       "limitation": "Avgrenset til RFC 8493 sin integritetsmodell; beviser ikke avsenderidentitet eller sannhet. Ingen anbefaling av bestemte moderne signaturalgoritmer."
