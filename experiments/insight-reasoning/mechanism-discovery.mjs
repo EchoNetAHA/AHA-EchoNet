@@ -30,9 +30,14 @@ export function checkMechanismDiscovery(input,rawConcepts,proposal){
  if(!["candidate_only","no_candidates"].includes(concepts.status))return blocked("unavailable_concepts");
  if(!exact(proposal,mechanismDiscoverySchema)||!nonempty(proposal.answer,6000)||!nonempty(proposal.unresolved)||!Array.isArray(proposal.candidates)||proposal.candidates.length>6)return blocked("invalid_mechanism_discovery");
  const nodes=new Map(concepts.concepts.map(c=>[c.id,c])),seen=new Set(),candidates=[];
- for(const c of proposal.candidates){
+ for(const [index,c] of proposal.candidates.entries()){
   const t=templates.find(t=>t.id===c?.mechanism_id);
-  if(!exact(c,candidate)||!t||!Array.isArray(c.roles)||c.roles.length!==t.roles.length||!["claim","boundary","alternative","next_check"].every(k=>nonempty(c[k]))||!Array.isArray(c.evidence)||!c.evidence.length||c.evidence.length>6)return blocked("invalid_mechanism_candidate");
+  const invalid=field=>({...blocked("invalid_mechanism_candidate"),failure_detail:{candidate_index:index,field}});
+  if(!exact(c,candidate))return invalid("object_shape");
+  if(!t)return invalid("mechanism_id");
+  if(!Array.isArray(c.roles)||c.roles.length!==t.roles.length)return invalid("roles");
+  for(const k of ["claim","boundary","alternative","next_check"])if(!nonempty(c[k]))return invalid(k);
+  if(!Array.isArray(c.evidence)||!c.evidence.length||c.evidence.length>6)return invalid("evidence");
   const roles=Object.create(null),ids=new Set();
   for(const r of c.roles){
    if(!exact(r,role)||!t.roles.includes(r.role)||Object.hasOwn(roles,r.role)||!nodes.has(r.concept_id)||ids.has(r.concept_id))return blocked("invalid_concept_role_mapping");
@@ -93,7 +98,7 @@ export async function runMechanismTrial({client,model,input,optIn=false,anchorMo
    }catch(e){return {...blocked(e.message),calls,baseline,diagnostic:{stage,code:e.message}};}
   }
   const structured=checkMechanismDiscovery(data,rawConcepts,proposal);
-  if(structured.status==="blocked")return {...structured,calls,baseline,diagnostic:{stage,code:structured.reason}};
+  if(structured.status==="blocked")return {...structured,calls,baseline,diagnostic:{stage,code:structured.reason,...(structured.failure_detail??{})}};
   return {status:"paired_trial_ready",id:data.id,model,calls,baseline,structured,policy:policy(),comparison_status:"independent_review_required"};
  }catch(e){return {...blocked("trial_incomplete"),calls,baseline,error:safeError(e),diagnostic:{stage,code:safeError(e)}};}
 }
