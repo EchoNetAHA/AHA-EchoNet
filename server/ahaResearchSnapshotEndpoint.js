@@ -40,7 +40,8 @@ export function createResearchSnapshotHandler({env=process.env,fetcher=globalThi
    const envelope=JSON.parse(raw);
    if(envelope?.schema!=="aha_owner_research_snapshot_v1"||envelope.ownerId!==owner)return deny(503,"research_snapshot_unavailable");
    const snapshot=validateResearchSnapshot(envelope.snapshot),now=clock();
-   if(!Number.isSafeInteger(now)||snapshot.exportedAt>now||now-snapshot.exportedAt>AGE)return deny(503,"research_snapshot_stale");
+   if(snapshot.workStatus?.mode==="injected-test")return deny(503,"research_snapshot_unavailable");
+   if(!Number.isSafeInteger(now)||snapshot.exportedAt>now||now-(snapshot.workStatus?.observedAt??snapshot.exportedAt)>AGE)return deny(503,"research_snapshot_stale");
    return res.json({ok:true,snapshot});
   }catch{return deny(503,"research_snapshot_unavailable");}
  };

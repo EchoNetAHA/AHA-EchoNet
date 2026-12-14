@@ -153,6 +153,21 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(ready.graph.status,'graph_review_inventory_ready');assert.equal(ready.graph.pending,2);
  assert.equal(ready.graph.independentApprovals,0);assert.ok(ready.graph.reviewItems>0);
  assert.equal(ready.graph.scientificReviewQueue.unassessed,ready.graph.reviewItems);assert.equal(ready.graph.scientificReviewQueue.assessed,0);assert.equal(ready.graph.scientificReviewQueue.stagedGaps,0);
+ const {buildResearchWorkStatus}=await import('../experiments/insight-reasoning/generator-integrated-round.mjs');
+ const currentReport=await readReport(),currentContext={...local,report:currentReport};
+ const actualHistory=await runV32ReviewHistory({directory:dir,readCurrent:async()=>currentContext});
+ const workStatus=buildResearchWorkStatus({first:currentReport,graph:ready.graph,workControl:ready.workControl,history:actualHistory,approvedSources:approvals.entries.length,now:5});
+ assert.equal(workStatus.firstLevel.retrieved,8);assert.equal(workStatus.graph.pending,2);assert.equal(workStatus.work.hypothesisReassessments,1);
+ assert.equal(workStatus.mode,'injected-test');assert.equal(workStatus.localDiscovery,'not_reported');
+ const exportArgs={directory:dir,readCurrent:async()=>currentContext,subscriptions,conceptBindings,now:5,exportApproved:true,workStatus,expectedHistoryHead:actualHistory.head};
+ const exported=await exportV32ResearchSnapshot(exportArgs);
+ assert.deepEqual(exported.workStatus,workStatus);assert.deepEqual(validateResearchSnapshot(exported),exported);
+ assert.ok(!JSON.stringify(exported.workStatus).includes(observation.reviewerReference));
+ await assert.rejects(()=>exportV32ResearchSnapshot({...exportArgs,expectedHistoryHead:hash('obsolete')}),/research_export_history_changed/);
+ assert.throws(()=>validateResearchSnapshot({...exported,workStatus:{...workStatus,observedAt:6}}),/invalid_research_snapshot/);
+ assert.throws(()=>validateResearchSnapshot({...exported,workStatus:{...workStatus,approvedSources:9}}),/invalid_research_snapshot/);
+ assert.equal(requests,8);
+
  const {buildKnowledgeGraph}=require(join(root,'scripts/knowledge-generator-knowledge-graph.cjs'));
  const {analyzeResearch,buildGraphInsightBridge}=require(join(root,'scripts/knowledge-generator-graph-analysis.cjs'));
  const {adaptGeneratorGraphReview}=await import('../server/ahaResearchGraphAdapter.js');
