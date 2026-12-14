@@ -1,3 +1,4 @@
+import {causalGraphCandidate} from "./ahaCausalGraphReview.js";
 import {stratificationCandidate} from "./ahaStratificationReview.js";
 import {studyDesignCandidate} from "./ahaStudyDesignReview.js";
 import {scopedHierarchyCandidate} from "./ahaScopedHierarchy.js";
@@ -535,6 +536,8 @@ function networkCandidate(quotes) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const causalGraph = causalGraphCandidate(pair);
+  if (causalGraph) return causalGraph;
   const stratified = stratificationCandidate(pair);
   if (stratified) return stratified;
   const study = studyDesignCandidate(pair);
