@@ -1,0 +1,7 @@
+# V13 – første modellbaserte fagformat
+
+Offentlig V12-kildepakke gjenkontrollert mot RFC 8493 §1.1 og RFC 8785 abstract og §1. To premisser, tre artikkelseksjoner, tre begrepsforklaringer og to flervalgsoppgaver. Referanseutkast skrevet av assistenten i arbeidsøkten, ikke produsert ved selvstendig kjøring av AHA eller betalt API. Alle elementer peker på premiss-ID; kilderevisjoner og begrensninger bevares. Ingen hash for manuell webvisning.
+
+Adapteren benytter samme Responses SDK-grensesnitt som eksisterende AHA semantic model, med separat strukturert JSON-format. Ingen ny endpoint, ingen automatisk drift. Eksplisitt konfigurert enkeltkall, budsjett-ID, 2400 outputtoken, store:false, ingen verktøy, maxRetries:0 og timeout. Budsjett-ID er et krav til konfigurasjon, ikke en verifisert økonomisk godkjenning eller en dollargaranti. Betrodd eier må kontrollere modell, tilgang og faktisk kostnadsramme før bruk. Ingen live kall her. Input er avgrenset til denne redaksjonelle piloten, ikke en generell privat kildeinngang. Validatoren kontrollerer form, referanser og avgrensninger, ikke faglig sannhet eller faktisk semantisk støtte.
+
+22 direkte JS-kontroller bestått, inkludert mock av Responses-kallet. Full Node/CI, faktisk API-kjøring, uavhengig vurdering og måltilpasset duplikatkontroll gjenstår. Ingen godkjent eller publisert kandidat. Neste V14: faglig vurdering på påstands- og oppgavenivå, deretter eierkontrollert integrering.
