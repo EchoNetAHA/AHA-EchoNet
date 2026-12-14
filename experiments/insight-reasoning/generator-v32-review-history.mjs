@@ -41,7 +41,7 @@ function bound(history,context){
  if(h.checkpointDigest!==context.report?.checkpointDigest||h.planDigest!==context.report?.planDigest)fail("review_history_binding_changed");
  return h;
 }
-const latest=h=>[...new Map(h.entries.map(e=>[e.linkKey,e])).values()].filter(e=>e.action==="assess");
+const latest=h=>[...new Map(h.entries.map(e=>[e.linkKey,e])).values()];
 function checked(context,reviews){
  return planV32AdaptiveResearch({...context,reviews,reviewBudget:0,acquisitionBudget:0});
 }
@@ -69,11 +69,12 @@ export function appendV32ReviewHistory({history,context,expectedHead,action,revi
 export function deriveV32ReviewHistory({history,context}={}){
  const h=bound(history,context??{}),current=[],lineages=[];let withheld=0;
  for(const e of latest(h)){
-  if(checked(context,[e.review]).currentReviewedLinks!==1){withheld++;continue;}
-  current.push(e.review);
   const chain=h.entries.filter(x=>x.linkKey===e.linkKey);
+  const lastAssessment=chain.findLast(x=>x.action==="assess");
+  if(checked(context,[lastAssessment.review]).currentReviewedLinks!==1){withheld++;continue;}
+  if(e.action==="assess")current.push(e.review);
   if(chain.some(x=>x.action==="assess"&&checked(context,[x.review]).currentReviewedLinks!==1)){withheld++;continue;}
-  lineages.push({linkKey:e.linkKey,sourceId:e.review.sourceId,researchId:e.review.researchId,head:e.id,revisions:chain.map(x=>({action:x.action,at:x.at,disposition:x.review?.disposition??null,reason:x.reason,assessmentReason:x.review?.reason??null,limitation:x.review?.limitation??null}))});
+  lineages.push({linkKey:e.linkKey,sourceId:lastAssessment.review.sourceId,researchId:lastAssessment.review.researchId,head:e.id,status:e.action==="withdraw"?"withdrawn":"current",revisions:chain.map(x=>({action:x.action,at:x.at,disposition:x.review?.disposition??null,reason:x.reason,assessmentReason:x.review?.reason??null,limitation:x.review?.limitation??null}))});
  }
  return {status:"review_history_derived",head:head(h),recordedRevisions:h.entries.length,currentReviews:current.length,withheldLineages:withheld,lineages,plan:planV32AdaptiveResearch({...context,reviews:current}),modelCalls:0,publicationAllowed:false};
 }
