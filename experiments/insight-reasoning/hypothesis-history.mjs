@@ -32,7 +32,7 @@ function snapshot({input,documents,sourceBindings}){
   const bs=sourceBindings.filter(b=>b?.source_id===s.id),b=bs[0],d=documents.find(d=>d.id===b?.record_id);
   if(bs.length!==1||!str(d?.id,200)||!str(d.revision,200)||d.revision!==b.revision||d.url!==s.url||d.text!==s.text||!str(s.text,8000)||d.approved_for_local_analysis!==true||d.public_research_approved!==true||[d,d.meta].some(x=>x&&(x.private===true||x.private_psychology===true||x.sensitive===true||x.deleted===true||x.deleted_at||x.deletedAt||x.archived===true||["deleted","archived","rejected"].includes(x.status))))fail("revision_source_not_current_or_public");
   const u=new URL(s.url);if(u.protocol!=="https:"||u.username||u.password)fail("invalid_revision_url");
-  refs.push({source_id:s.id,record_id:d.id,revision:d.revision,url:d.url,excerpt_sha256:hash(d.text)});
+  refs.push({source_id:s.id,record_id:d.id,revision:d.revision,url:d.url,excerpt_sha256:createHash("sha256").update(d.text,"utf8").digest("hex")});
  }
  if(new Set(refs.map(r=>r.record_id)).size!==refs.length||new Set(refs.map(r=>r.url)).size!==refs.length)fail("duplicate_revision_sources");
  const data=structuredClone(input);
