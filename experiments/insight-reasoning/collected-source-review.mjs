@@ -43,7 +43,7 @@ export async function reviewCollectedSource({archiveRoot,context,source_id,revie
   // A source already in the original question is not new evidence.
   if(q.source_refs.some(r=>r.url===packet.source.url))return blocked("source_already_in_original_basis");
   const scope=Object.fromEntries(fields.map(k=>[k,review.scope[k]]));
-  const source={id:"archive:"+source_id+":"+packet.source.sha256,url:packet.source.url,text:block?.text??packet.blocks.map(b=>b.text).join("\n")};
+  const source={id:"archive:"+source_id+":"+packet.source.sha256,url:packet.source.url,text:packet.blocks.map(b=>b.text).join("\n")};
   const id=hash(JSON.stringify([q.id,source.id,review.statement,scope,review.strength]));
   const premise={id,statement:review.statement,scope,strength:review.strength};
   const assessment={premise_id:id,source_id:source.id,relation:review.relation,reason:review.reason,quotes:quote?[quote]:[],scope,strength:positive?review.strength:null};
