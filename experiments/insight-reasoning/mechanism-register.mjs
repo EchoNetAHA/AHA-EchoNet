@@ -94,3 +94,64 @@ export function assessExplanatoryBasis({proposal,catalog,alternative_binding}={}
   return result("needs_independent_explanatory_review","curated_requirements_met_not_explanation_verified",{checks:structural.checks,alternative,discrimination:a.discrimination});
  }catch{return result("blocked","invalid_explanatory_catalog");}
 }
+
+// Questions for missing evidence; not observations, findings or retrieval jobs.
+const investigationQuestions=freeze({
+ forward_link:"Hva dokumenterer påvirkning fra driver til effekt?",
+ return_link:"Hva dokumenterer at effekten igjen påvirker driveren?",
+ time_order:"Hvilke tidsdata etablerer rekkefølgen?",
+ amplification:"Hva dokumenterer at en tidligere endring forsterker en senere endring?",
+ repeated_cycle:"Hvor er gjentakelsen dokumentert?",
+ below_boundary:"Hvilke sammenlignbare observasjoner finnes under terskelen?",
+ above_boundary:"Hvilke sammenlignbare observasjoner finnes over terskelen?",
+ boundary_stability:"Er terskelen stabil, eller er responsen gradvis?",
+ capacity_constraint:"Hvilke målinger viser at ressursen faktisk begrenser kapasiteten?",
+ throughput_response:"Hva skjer med gjennomstrømningen når begrensningen endres?",
+ alternative_constraint:"Hvilke andre begrensninger er undersøkt?",
+ historical_sequence:"Hvilke kilder dokumenterer rekkefølgen mellom valgene?",
+ persistent_constraint:"Hva dokumenterer at det tidligere valget skaper en vedvarende begrensning for senere valg?",
+ alternative_history:"Hva viser sammenlignbare forløp med andre tidligere valg?",
+ component_behavior:"Hvordan oppfører delene seg hver for seg?",
+ interaction_pattern:"Hvilke observerte samspill mellom delene er dokumentert?",
+ aggregate_property:"Hvordan skiller systemegenskapen seg fra en enkel summering av delene?",
+ documented_intent:"Hva dokumenterer intensjonen før handlingen?",
+ observed_other_outcome:"Hva dokumenterer den andre virkningen?",
+ action_link:"Hva dokumenterer at handlingen bidro til virkningen?",
+ first_process:"Hva dokumenterer den første prosessen?",
+ second_process:"Hva dokumenterer den andre prosessen?",
+ tradeoff_under_constraint:"Hva dokumenterer en faktisk målkonflikt under den samme begrensningen?"
+});
+export function planExplanatoryInvestigation({proposal,catalog,alternative_binding}={}){
+ const structure=assessMechanismCandidate({proposal,catalog});
+ const assessment=assessExplanatoryBasis({proposal,catalog,alternative_binding});
+ if(structure.status==="blocked"&&structure.reason!=="mechanism_evidence_rejected")return out("blocked",structure.reason);
+ const req=mechanismEvidenceRequirements(proposal.mechanism_id),tasks=[],checks=[];
+ let register=null;
+ if(catalog){
+  try{register=buildPremiseRegister({sources:catalog.sources,premises:catalog.premises,assessments:catalog.assessments});}
+  catch{return out("blocked","invalid_mechanism_catalog");}
+ }
+ function record(id,minimum,state,reason,question,counterevidence=[]){
+  const row={check_id:id,minimum_strength:minimum,state,reason,...(counterevidence.length?{counterevidence}:{})};
+  checks.push(row);
+  if(state!=="curated_support")tasks.push({...row,question,task_type:state==="contradicted"?"resolve_counterevidence":"investigate_evidence_gap",evidence_status:"not_resolved"});
+ }
+ function gap(id,minimum,binding,question){
+  if(!binding||!register)return record(id,minimum,"not_assessed","missing_binding",question);
+  const check=checkAttribution({register,premise_id:binding.premise_id,source_ids:binding.source_ids,scope:binding.scope,strength:binding.strength});
+  const contrary=register.source_ids.filter(id=>checkAttribution({register,premise_id:binding.premise_id,source_ids:[id],scope:binding.scope,strength:binding.strength}).status==="contradicted");
+  if(contrary.length)return record(id,minimum,"contradicted","known_counterevidence",question,contrary);
+  if(check.status!=="supported")return record(id,minimum,check.status,check.reason??"attribution_not_supported",question);
+  if(!fits(binding.strength,minimum))return record(id,minimum,"weak","evidence_strength_too_low",question);
+  return record(id,minimum,"curated_support","editorial_mapping_only",question);
+ }
+ for(const q of req.checks)gap(q.check_id,q.minimum_strength,catalog?.bindings?.find(b=>b.check_id===q.check_id),investigationQuestions[q.check_id]);
+ const question="Hvilken separat undersøkelse kan skille den foreslåtte forklaringen fra alternativet?";
+ const a=alternative_binding;
+ if(a&&(!catalog||!nonempty(a.premise_id,120)||catalog.bindings.some(b=>b.premise_id===a.premise_id)||!fits(a.strength,"observation")||!nonempty(a.discrimination,2000)))record("rival_explanation","observation","invalid","invalid_alternative_binding",question);
+ else gap("rival_explanation","observation",a,question);
+ const bound=[...(catalog?.bindings??[]),...(a?[a]:[])];
+ if(bound.length>1&&req.common_scope_fields.some(k=>new Set(bound.map(b=>b.scope?.[k]).filter(nonempty)).size>1))tasks.push({check_id:"comparable_context",state:"incompatible",reason:"incompatible_mechanism_context",question:"Hvilke undersøkelser kan sammenligne mekanismen og alternativet i samme kontekst?",task_type:"reconcile_context",evidence_status:"not_resolved"});
+ if(!tasks.length&&assessment.status!=="needs_independent_explanatory_review")tasks.push({check_id:"unresolved_assessment",state:"unresolved",reason:assessment.reason,question:"Hvilket vurderingsgrunnlag må avklares før faglig gjennomgang?",task_type:"investigate_evidence_gap",evidence_status:"not_resolved"});
+ return out(tasks.length?"research_gaps_identified":"needs_independent_review",assessment.reason,{mechanism_id:proposal.mechanism_id,domain:proposal.domain,hypothesis:proposal.claim,roles:structure.candidate?.roles??{...proposal.roles},boundary:proposal.boundary,alternative:proposal.alternative,checks,tasks,assessment_status:assessment.status,automatic_enqueue:false,source_retrieval:false,task_status:"proposed_only"});
+}
