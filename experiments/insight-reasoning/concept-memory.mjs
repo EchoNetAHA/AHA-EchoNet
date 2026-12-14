@@ -23,7 +23,7 @@ function complete(c){return dimensions.every(k=>normalize(c[k])!=="unknown");}
 export function reviewDiscoveredConcept({memory,input,proposal,concept_id,decision,record_id,domain,replace_id=null}={}){
  requireMemory(memory);
  const d=reviewDecision(decision);
- if(!nonempty(record_id,120)||!nonempty(domain,120)||memory.records.length>=1000||memory.records.some(r=>r.id===record_id||r.review.review_id===d.review_id))fail("invalid_memory_record");
+ if(!nonempty(record_id,120)||!nonempty(domain,120)||memory.records.length>=1000||memory.records.some(r=>r.id===record_id||r.review.review_id===d.review_id||r.withdrawal?.review_id===d.review_id))fail("invalid_memory_record");
  const checked=checkConceptDiscovery(input,proposal);
  const c=checked.concepts?.find(c=>c.id===concept_id);
  if(checked.status!=="candidate_only"||!c)fail("invalid_discovery_candidate");
