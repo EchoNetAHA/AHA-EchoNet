@@ -7,6 +7,7 @@ import {snapshotFromV32} from "./generator-v32-bridge.mjs";
 import {readV32LivingResearch} from "./generator-v32-living-research.mjs";
 import {runV32ReviewHistory} from "./generator-v32-review-history.mjs";
 import {writeOwnerResearchSnapshot} from "./generator-v32-owner-delivery.mjs";
+import {adaptGeneratorGraphReview} from "../../server/ahaResearchGraphAdapter.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const fail=r=>{throw Error(r);};
 const seal=(x,k)=>{const {[k]:digest,...body}=x;return digest===hash(body);};
@@ -41,7 +42,9 @@ export async function runIntegratedResearchRound({directory,generatorRoot,cycleD
    const recursive=await runRecursive({directory:cycleDirectory,maxRequests:0,...injected});
    const g=buildKnowledgeGraph(cycleDirectory,testAcquisition),a=analyzeResearch(cycleDirectory,testAcquisition),b=buildGraphInsightBridge(cycleDirectory,testAcquisition);
    if(!seal(recursive,"reportDigest")||!seal(g,"graphDigest")||!seal(a,"analysisDigest")||!seal(b,"bridgeDigest")||g.firstLevelReportDigest!==first.reportDigest||g.secondLevelPlanDigest!==recursive.plan.planDigest||a.graphDigest!==g.graphDigest||b.graphDigest!==g.graphDigest||b.analysisDigest!==a.analysisDigest||g.acceptedPremises!==0||g.independentApprovals!==0||a.independentApprovals!==0||b.approvedInsights!==0||b.writeEnabled!==false||b.trainingAllowed!==false||b.runtimeAllowed!==false||[g,a,b].some(x=>x.publicationAllowed!==false))fail("integrated_graph_not_current");
-   graph={status:"graph_review_inventory_ready",retrieved:recursive.retrieved,pending:recursive.pending,failed:recursive.failed,reserved:recursive.reserved,sourceNodes:g.summary.sourceNodes,referencePaths:a.summary.referencePaths,openGaps:a.summary.openGaps,reviewItems:b.reviewItems.length,independentApprovals:0,semanticStatus:"not_reviewed"};
+   const at=clock();if(!Number.isSafeInteger(at)||at<0||at>8_640_000_000_000_000)fail("integrated_clock_invalid");
+   const scientific=adaptGeneratorGraphReview({graph:g,analysis:a,bridge:b,asOf:new Date(at).toISOString().slice(0,10)});
+   graph={status:"graph_review_inventory_ready",retrieved:recursive.retrieved,pending:recursive.pending,failed:recursive.failed,reserved:recursive.reserved,sourceNodes:g.summary.sourceNodes,referencePaths:a.summary.referencePaths,openGaps:a.summary.openGaps,reviewItems:b.reviewItems.length,scientificReviewQueue:{unassessed:scientific.queue.unassessed.length,assessed:scientific.queue.assessed.length,conflicted:scientific.queue.conflicted.length,stagedGaps:scientific.stagedGaps},independentApprovals:0,semanticStatus:"not_reviewed"};
   }
   const history=await runV32ReviewHistory({directory,readCurrent:stable});
   const view=await readV32LivingResearch({directory,readCurrent:stable,subscriptions:local.subscriptions,conceptBindings:local.conceptBindings});
