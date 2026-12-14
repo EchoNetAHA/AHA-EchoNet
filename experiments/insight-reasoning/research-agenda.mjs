@@ -4,6 +4,7 @@
 import {prepareFollowup} from "./investigation-followup.mjs";
 import {planExplanatoryInvestigation} from "./mechanism-register.mjs";
 import {planOutcomeResearch,validateOutcomeRequirement} from "./outcome-research-plan.mjs";
+import {planOutcomeChallenge} from "./outcome-challenge.mjs";
 const SCHEMA="aha_research_agenda_v1",MAX=128;
 const time=x=>Number.isSafeInteger(x)&&x>=0;
 const str=x=>typeof x==="string"&&x.trim().length>0&&x.length<=3000;
@@ -103,7 +104,7 @@ export function mechanismResearchQuestion(plan,task){
 // Multi-source admission for a reviewed outcome claim. The catalog is
 // checked again and every exact source excerpt is bound to a current,
 // explicitly public-approved local document and revision.
-export function enqueueOutcomeResearch({agenda,documents,input,proposal,review,sourceBindings,parent_task_id,editorialApproval=false,now,priority=2}={}){
+export function enqueueOutcomeResearch({agenda,documents,input,proposal,review,challengeReview,sourceBindings,parent_task_id,editorialApproval=false,now,priority=2}={}){
  if(!time(now)||![1,2,3].includes(priority))fail("invalid_research_options");
  const q=reconcileResearchAgenda({agenda,documents});
  const blocked=reason=>({status:"blocked",reason,agenda:q,registered:0,model_calls:0,source_requests:0});
@@ -119,7 +120,7 @@ export function enqueueOutcomeResearch({agenda,documents,input,proposal,review,s
   refs.push({record_id:d.id,revision:d.revision,url:d.url});
  }
  if(new Set(refs.map(r=>r.record_id)).size!==refs.length||new Set(refs.map(r=>r.url)).size!==refs.length)return blocked("duplicate_outcome_source");
- const plan=planOutcomeResearch({input,proposal,review});
+ const plan=challengeReview===undefined?planOutcomeResearch({input,proposal,review}):planOutcomeChallenge({input,proposal,review,challengeReview});
  if(plan.status!=="research_gaps_identified")return {...blocked(plan.reason),plan};
  const source_refs=refs.sort((a,b)=>a.record_id.localeCompare(b.record_id)),rows=[];
  for(const t of plan.tasks){
