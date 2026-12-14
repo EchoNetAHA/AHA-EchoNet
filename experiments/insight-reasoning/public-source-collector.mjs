@@ -12,6 +12,7 @@ export function normalizeSourcePlan(ids,budget){
  if(!Array.isArray(ids)||!ids.length||!Number.isSafeInteger(budget)||budget<1||budget>12||ids.length>budget||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=="string"||!Object.hasOwn(catalog,id)))fail("unapproved_source_plan");
  return [...ids].sort();
 }
+export function sourcePlanIdentity(ids,budget){return normalizeSourcePlan(ids,budget).map(id=>[id,catalog[id].url]);}
 export async function collectPublicSource({id,archiveDirectory,fetcher=globalThis.fetch,networkApproved=false,timeoutMs=20000}={}){
  if(networkApproved!==true)fail("explicit_source_retrieval_approval_required");
  if(!Object.hasOwn(catalog,id)||typeof fetcher!=="function"||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>30000)fail("invalid_source_request");
