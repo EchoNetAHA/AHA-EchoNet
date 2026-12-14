@@ -6,7 +6,7 @@ import {join,resolve} from "node:path";
 import {createRequire} from "node:module";
 import {snapshotFromGeneratorReport} from "../experiments/insight-reasoning/generator-receipt-snapshot.mjs";
 import {runGeneratorCognitiveCycle,runScheduledGeneratorCognitiveCycle,generatorScheduleEnvelope} from "../experiments/insight-reasoning/run-generator-cognitive-cycle.mjs";
-const root=process.env.AHA_GENERATOR_ROOT;
+const root=process.env.AHA_GENERATOR_ROOT?resolve(process.env.AHA_GENERATOR_ROOT):undefined;
 const require=createRequire(import.meta.url);
 async function fixture(t){
  const dir=await mkdtemp(join(tmpdir(),"aha-kg-bridge-"));t.after(()=>rm(dir,{recursive:true,force:true}));
