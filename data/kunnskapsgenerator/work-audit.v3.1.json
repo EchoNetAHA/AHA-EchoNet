@@ -1,0 +1,158 @@
+{
+  "version": "3.1",
+  "checkedAt": "2026-12-14",
+  "scope": "targeted-open-pr-and-file-review",
+  "exhaustive": false,
+  "checks": [
+    {
+      "surfaceId": "fagverk",
+      "status": "overlap-found",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7833,
+          "head": "722935af13bb54c75a3a61a484d95d991fee2ce5",
+          "match": "same-file",
+          "path": "data/fagverk/fagverk_registry.json"
+        }
+      ],
+      "note": "Shared register changed by Fossveien work; not evidence of work on religion itself."
+    },
+    {
+      "surfaceId": "hg-knowledge",
+      "status": "overlap-found",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7833,
+          "head": "722935af13bb54c75a3a61a484d95d991fee2ce5",
+          "match": "same-file",
+          "path": "data/knowledge/knowledge_emne_review_queue.generated.json"
+        }
+      ],
+      "note": "Current main queue still has 434 items; reconcile changes before assigning individual items."
+    },
+    {
+      "surfaceId": "hg-stories",
+      "status": "unknown",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7889,
+          "head": "9358da2e0916307ec08b51c893d0420b9eedd8d4",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "note": "Large episode migration; only first 100 of 597 changed files inspected. Existing batch file has two stories with two different place IDs; absent manifest entity_id may be intentional.",
+      "sourceObservation": {
+        "commit": "092d273c1ba75fb9ed441970828e9bfe6bd8ab4f",
+        "path": "data/stories/stories_etne_psykologi_rounds_batch1.json",
+        "blob": "97f0cc581c20ce08c46e54cc1000b9438759635b",
+        "storyCount": 2,
+        "distinctPlaceIds": 2
+      }
+    },
+    {
+      "surfaceId": "leksikon",
+      "status": "unknown",
+      "references": [],
+      "note": "Manifest still contains relative path. Root-relative data/ path exists; literal repository-root path returns 404. Loader resolution not inspected; no defect asserted.",
+      "sourceObservation": {
+        "commit": "092d273c1ba75fb9ed441970828e9bfe6bd8ab4f",
+        "path": "data/leksikon/places/oslo/by/leksikon_vaalerenga.json",
+        "blob": "08e31ed5c4749e7a85b3b122d9600f0798ef46a6"
+      }
+    },
+    {
+      "surfaceId": "akademi-skrivekunst",
+      "status": "unknown",
+      "references": [],
+      "note": "Targeted title search found no matching open PR; not exhaustive and does not establish absence of concurrent work."
+    },
+    {
+      "surfaceId": "regjeringsbibliotek",
+      "status": "unknown",
+      "references": [
+        {
+          "repository": "Paradispartiet/Paradispartiet",
+          "number": 259,
+          "head": "c7124fb159b6521a7a6f32517262c7045c54c6ff",
+          "match": "related-work",
+          "path": null
+        },
+        {
+          "repository": "Paradispartiet/Paradispartiet",
+          "number": 258,
+          "head": "40604142181ae4e89e60fe5b46d12a2e8f996a64",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "note": "Related model work, but R091 measurement rows not reconciled with actual newer evidence."
+    },
+    {
+      "surfaceId": "klisjebibliotek",
+      "status": "overlap-found",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1329,
+          "head": "40265732a1ea6b6291fab30aecb7aca0353a9cea",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        },
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1328,
+          "head": "32fac49a583c1c7572136189e1b745b174489e36",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        }
+      ],
+      "note": "Open branches change same register; not necessarily newer than main or unresolved entries."
+    },
+    {
+      "surfaceId": "sprakbibliotek",
+      "status": "overlap-found",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1482,
+          "head": "4aab4d6961deef4f673ac90a141f2b4688282234",
+          "match": "same-file",
+          "path": "knowledge/sprakbibliotek/intake.nb.json"
+        },
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1429,
+          "head": "4c4820054668beb597124e4e569abc8480917874",
+          "match": "same-file",
+          "path": "knowledge/sprakbibliotek/intake.nb.json"
+        }
+      ],
+      "note": "V140 branch contains 1703 entries and still 29 candidates; not merged or proof that candidate work is untouched.",
+      "sourceObservation": {
+        "commit": "4aab4d6961deef4f673ac90a141f2b4688282234",
+        "path": "knowledge/sprakbibliotek/intake.nb.json",
+        "blob": "4b63d4781ba62542db185ecff917c1fc73bb6eb5",
+        "entries": 1703,
+        "candidates": 29
+      }
+    },
+    {
+      "surfaceId": "atlas-dikotomi",
+      "status": "unknown",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1439,
+          "head": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "note": "V18 candidate changes adjacent atlas files; exact V17 article overlap not assessed."
+    }
+  ]
+}
