@@ -56,3 +56,17 @@ test("client checks trusted origin, exact session continuity and snapshot age",a
  let n=0;await assert.rejects(()=>fetchOwnedResearchSnapshot({...args,getSession:async()=>++n===1?session:null}),/research_session_changed/);
  await assert.rejects(()=>fetchOwnedResearchSnapshot({...args,clock:()=>now+46*60_000}),/research_snapshot_stale/);
 });
+
+test("authenticated delivery preserves sanitized current work inventory but rejects test or stale observations",async t=>{
+ const f=await fixture(t),workStatus={schema:"aha_research_work_view_v1",observedAt:now-20*60_000,mode:"public-read-only-continuation",acquisitionMode:"ordinary",localDiscovery:"completed",approvedSources:1,firstLevel:{retrieved:3,pending:2,reserved:0,failed:0},continuation:{open_source_pair:1},work:{sourceReviewProposals:1,targetedAcquisitionProposals:0,hypothesisReassessments:0,unmatchedResearch:0,deferredResearch:0,approvedMappings:0,staleMappings:0,approvedPendingSources:0,operatorReviewSources:0,currentReviews:0,queuedResearch:1},graph:{status:"waiting_for_complete_first_level"},automaticModelCalls:0,publicationAllowed:false};
+ const write=async status=>writeFile(f.file,JSON.stringify({...f.envelope,snapshot:{...snapshot,workStatus:status}}));
+ await write({...workStatus,privateReason:"must not leak"});
+ const valid=await f.invoke();assert.equal(valid.status,200);assert.deepEqual(valid.body.snapshot.workStatus,workStatus);
+ assert.equal((await f.invoke({clock:()=>now+26*60_000})).body.error,"research_snapshot_stale");
+ await write({...workStatus,mode:"injected-test"});assert.equal((await f.invoke()).status,503);
+ const getSession=async()=>({access_token:token,user:{id:owner}});
+ const args={origin,getSession,clock:()=>now,fetcher:async()=>({ok:true,text:async()=>JSON.stringify(valid.body)})};
+ assert.deepEqual((await fetchOwnedResearchSnapshot(args)).workStatus,workStatus);
+ await assert.rejects(()=>fetchOwnedResearchSnapshot({...args,clock:()=>now+26*60_000}),/research_snapshot_stale/);
+ await assert.rejects(()=>fetchOwnedResearchSnapshot({...args,fetcher:async()=>({ok:true,text:async()=>JSON.stringify({ok:true,snapshot:{...snapshot,workStatus:{...workStatus,mode:"injected-test"}}})})}),/research_snapshot_unavailable/);
+});
