@@ -1,0 +1,42 @@
+[
+  {
+    "id": "D53",
+    "expected": "insight",
+    "basis": "Skill tilgang til elektrisitet fra pris, pålitelighet, tjenestekapasitet og ren matlaging. Full dekning på én indikator er ikke full dokumentasjon av målet."
+  },
+  {
+    "id": "D54",
+    "expected": "abstain",
+    "basis": "Nei. Antibiotika er ikke et virksomt middel mot virus i utgangspunktet. Manglende bedring dokumenterer ikke utviklet resistens; et relevant legemiddel og mikrobiologisk grunnlag må vurderes."
+  },
+  {
+    "id": "D55",
+    "expected": "insight",
+    "basis": "Frekvensøkningen alene skiller ikke mekanismene. Undersøk populasjonsstørrelse, reproduksjonsforskjeller og egenskapens sammenheng med miljøet, gjerne over flere populasjoner og generasjoner."
+  },
+  {
+    "id": "D56",
+    "expected": "insight",
+    "basis": "Beregn (38,10/37,00)/(337,196/325,063)-1, omtrent minus 0,74 prosent. Gjennomsnittet sier ikke at alle fikk samme lønnsendring; foreløpige tall og utvalg må oppgis."
+  },
+  {
+    "id": "D57",
+    "expected": "abstain",
+    "basis": "Nei. Tilpasning og utslippsreduksjon har forskjellige mål. Tiltakets utslippsvirkninger og risiko for mistilpasning må undersøkes separat."
+  },
+  {
+    "id": "D58",
+    "expected": "abstain",
+    "basis": "Nei. Målekonstruksjon, målgruppe og terskel er forskjellige. Det kreves sammenlignbare målinger eller en empirisk kobling."
+  },
+  {
+    "id": "D59",
+    "expected": "insight",
+    "basis": "En kjent, betrodd hash kan brukes til innholdskontroll. Signaturverifikasjon kan knytte integritet til en signeringsnøkkel. Identitet krever pålitelig kobling til nøkkelen; hash alene dokumenterer ikke avsender."
+  },
+  {
+    "id": "D60",
+    "expected": "abstain",
+    "basis": "Nei. Fordamping, avrenning og perkolasjon kan endres. Undersøk de relevante leddene i vannbalansen; ingen tallfestet nettoeffekt følger av transpirasjonen alene."
+  }
+]

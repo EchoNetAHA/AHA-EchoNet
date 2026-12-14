@@ -226,3 +226,7 @@ D31–D44: 14 nye spørsmål med syv nye URL-par. Samlet 60 utviklingsspørsmål
 ## V16 – forskjellige utviklingskildepar
 
 D45–D52: åtte nye, forskjellige URL-par med ett spørsmål per par, fire synteseoppgaver og fire avståelseskontroller. Offentlige kildesider åpnet eller kontrollert via tilgjengelig kildetekst 14. desember 2026; norske parafraser. Samlet 68 spørsmål og 42 forskjellige URL-par, 72 forskjellige URL-er. Dette er utviklingsdata, ikke holdout. Minst 40 urørte holdout-par må etableres separat av en uavhengig evaluator. Ingen modellkall eller faglige resultater; CI måler struktur og kildeidentitet, ikke faglig korrekthet. Antall URL-par er ikke garanti for statistisk uavhengighet.
+
+## V17 – 50 forskjellige utviklingskildepar
+
+D53–D60: åtte nye par, 76 utviklingsspørsmål og 50 forskjellige URL-par, 88 forskjellige URL-er. Norske parafraser basert på offentlig tilgjengelige kildetekster eller søkeutdrag kontrollert 14. desember 2026. BLS-sakens beregningsgrunnlag er eksplisitt avgrenset til tabell A-1, november 2026 er foreløpig; dynamisk URL kan senere vise ny måned. Ingen ny modellkjøring eller uavhengig fagvurdering. Strukturell CI er ikke semantisk verifikasjon. Ti utviklingspar og minst 40 separat innhentede holdout-par gjenstår. URL-identitet er ikke statistisk uavhengighet.
