@@ -141,3 +141,48 @@ test("authoritative organization recovery replaces retained fingerprints after r
  const raw=JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8"));
  assert.deepEqual(raw.fingerprints.filter(x=>x.kind==="insight").map(x=>x.id),["i2"]);
 });
+
+
+// Deterministic legacy diagnostic adapter for state-machine regression tests.
+function graphFixture(f){
+ f.snapshot.graph={nodes:[{id:"g1",revision:"1",label:"Synthetic graph node",nodeType:"concept",approved_for_local_analysis:true,public_research_approved:true}],edges:[]};
+ let observed=true;
+ const graphApi={detectKnowledgeGaps:()=>({gaps:observed?[{gapType:"synthetic_gap",relatedNodeIds:["g1"],severity:"high"}]:[]}),suggestMissingLinks:()=>({suggestedLinks:[]})};
+ return {run:options=>f.run({graphApi,...options}),hide:()=>{observed=false;},show:()=>{observed=true;}};
+}
+test("opened graph investigation survives restart and can be reopened without duplication",async t=>{
+ const f=await fixture(t),g=graphFixture(f),a=await g.run();
+ const task=a.tasks.find(x=>x.work_kind==="graph_investigation");
+ assert.ok(task);
+ const b=await g.run({operation:"begin",taskId:task.id,expectedRevision:a.revision,now:2});
+ assert.equal(b.status,"needs_graph_investigation");
+ const c=await g.run({now:3});
+ assert.equal(c.continuation.filter(x=>x.id===task.id).length,1);
+ assert.equal(c.continuation.find(x=>x.id===task.id).kind,"resume_graph_investigation");
+ const d=await g.run({operation:"begin",taskId:task.id,expectedRevision:c.revision,now:4});
+ assert.equal(d.status,"needs_graph_investigation");
+ assert.equal(d.investigation.model_handoff_allowed,false);
+ assert.equal(d.state.graph_tasks.find(x=>x.id===task.id).updated_at,2);
+});
+test("unobserved graph task is suspended and resumes only when its signal returns",async t=>{
+ const f=await fixture(t),g=graphFixture(f),a=await g.run(),id=a.tasks.find(x=>x.work_kind==="graph_investigation").id;
+ await g.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ g.hide();const b=await g.run({now:3});
+ assert.ok(!b.continuation.some(x=>x.id===id));
+ assert.equal(b.state.graph_tasks.find(x=>x.id===id).state,"curating");
+ const c=await g.run({operation:"begin",taskId:id,expectedRevision:b.revision,now:4});
+ assert.equal(c.reason,"graph_signal_not_current");
+ g.show();const d=await g.run({now:5});
+ assert.equal(d.continuation.find(x=>x.id===id).kind,"resume_graph_investigation");
+ f.snapshot.graph.nodes[0].revision="2";const e=await g.run({now:6});
+ assert.ok(!e.continuation.some(x=>x.id===id));
+ assert.equal(e.state.graph_tasks.find(x=>x.id===id).state,"stale");
+});
+test("revoked graph node cannot revive an opened investigation",async t=>{
+ const f=await fixture(t),g=graphFixture(f),a=await g.run(),id=a.tasks.find(x=>x.work_kind==="graph_investigation").id;
+ await g.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ f.snapshot.graph.nodes[0].public_research_approved=false;
+ const b=await g.run({now:3});
+ assert.ok(!b.continuation.some(x=>x.id===id));
+ assert.ok(!b.state.graph_tasks.some(x=>x.id===id));
+});
