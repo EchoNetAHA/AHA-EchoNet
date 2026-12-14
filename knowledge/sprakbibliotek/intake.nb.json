@@ -30,7 +30,8 @@
     "ordskatt_18",
     "ordskatt_19",
     "ordskatt_20",
-    "ordskatt_21"
+    "ordskatt_21",
+    "ordskatt_22"
   ],
   "entries": [
     {
@@ -66715,6 +66716,1081 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01622",
+      "headword": "tiur",
+      "original_forms": [
+        "tiur"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hannen hos storfugl.",
+      "sources": [
+        {
+          "title": "NAOB – tiur",
+          "url": "https://naob.no/ordbok/tiur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þiðurr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tiur",
+            "url": "https://naob.no/ordbok/tiur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01623",
+      "headword": "røy",
+      "original_forms": [
+        "røy"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hunnen hos storfugl.",
+      "sources": [
+        {
+          "title": "NAOB – røy",
+          "url": "https://naob.no/ordbok/r%C3%B8y",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt reyðr, beslektet med rød.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – røy",
+            "url": "https://naob.no/ordbok/r%C3%B8y",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01624",
+      "headword": "jerpe",
+      "original_forms": [
+        "jerpe"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten, spraglete skogshøne (Tetrastes bonasia).",
+      "sources": [
+        {
+          "title": "NAOB – jerpe",
+          "url": "https://naob.no/ordbok/jerpe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt jarpi, av jarpr (brun).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jerpe",
+            "url": "https://naob.no/ordbok/jerpe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01625",
+      "headword": "rugde",
+      "original_forms": [
+        "rugde"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Brunspraglete fugl i snipefamilien med langt nebb og korte ben (Scolopax rusticola).",
+      "sources": [
+        {
+          "title": "NAOB – rugde",
+          "url": "https://naob.no/ordbok/rugde",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra rekonstruert norrøn form *hrugða, beslektet med ord for harking og rallende lyd; antakelig etter fuglens hese lyd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rugde",
+            "url": "https://naob.no/ordbok/rugde",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01626",
+      "headword": "vipe",
+      "original_forms": [
+        "vipe"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vadefugl med mørk, grønnskimrende rygg, lys buk og svart fjærtopp (Vanellus vanellus).",
+      "sources": [
+        {
+          "title": "NAOB – vipe",
+          "url": "https://naob.no/ordbok/vipe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig lydord etter fuglens skrik.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vipe",
+            "url": "https://naob.no/ordbok/vipe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01627",
+      "headword": "heilo",
+      "original_forms": [
+        "heilo"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gulbrunt spraglete vadefugl i lofamilien (Pluvialis apricaria).",
+      "sources": [
+        {
+          "title": "NAOB – heilo",
+          "url": "https://naob.no/ordbok/heilo",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hei og lo; jf. dialektformene helune og helun.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – heilo",
+            "url": "https://naob.no/ordbok/heilo",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01628",
+      "headword": "spove",
+      "original_forms": [
+        "spove"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fellesnavn på flere fugler i snipefamilien med langt, krumt nebb.",
+      "sources": [
+        {
+          "title": "NAOB – spove",
+          "url": "https://naob.no/ordbok/spove",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt spói.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spove",
+            "url": "https://naob.no/ordbok/spove",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01629",
+      "headword": "tjeld",
+      "original_forms": [
+        "tjeld"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svart og hvit vadefugl med rødt nebb og røde ben (Haematopus ostralegus).",
+      "sources": [
+        {
+          "title": "NAOB – tjeld",
+          "url": "https://naob.no/ordbok/tjeld_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt tjaldr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tjeld",
+            "url": "https://naob.no/ordbok/tjeld_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01630",
+      "headword": "alke",
+      "original_forms": [
+        "alke"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svart og hvit sjøfugl i alkefamilien med korte vinger (Alca torda).",
+      "sources": [
+        {
+          "title": "NAOB – alke",
+          "url": "https://naob.no/ordbok/alke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt alka.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – alke",
+            "url": "https://naob.no/ordbok/alke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01631",
+      "headword": "lomvi",
+      "original_forms": [
+        "lomvi"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svart og hvit sjøfugl i alkefamilien med spisst nebb (Uria aalge).",
+      "sources": [
+        {
+          "title": "NAOB – lomvi",
+          "url": "https://naob.no/ordbok/lomvi",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Omdannet fra norrønt langvé.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lomvi",
+            "url": "https://naob.no/ordbok/lomvi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01632",
+      "headword": "krykkje",
+      "original_forms": [
+        "krykkje"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Måkefugl med svarte ben og tre tær på hver fot.",
+      "sources": [
+        {
+          "title": "NAOB – krykkje",
+          "url": "https://naob.no/ordbok/krykkje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – krykkje",
+            "url": "https://naob.no/ordbok/krykkje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01633",
+      "headword": "hubro",
+      "original_forms": [
+        "hubro"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stor ugle med spraglete fjærdrakt og to fjærtopper (Bubo bubo).",
+      "sources": [
+        {
+          "title": "NAOB – hubro",
+          "url": "https://naob.no/ordbok/hubro",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hu, etter fuglens lyd, og bror.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hubro",
+            "url": "https://naob.no/ordbok/hubro",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01634",
+      "headword": "erle",
+      "original_forms": [
+        "erle"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fugl i slekten Motacilla, kjennetegnet av lang hale og spisst nebb.",
+      "sources": [
+        {
+          "title": "NAOB – erle",
+          "url": "https://naob.no/ordbok/erle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ertla.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – erle",
+            "url": "https://naob.no/ordbok/erle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01635",
+      "headword": "trost",
+      "original_forms": [
+        "trost"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fugl i slekten Turdus, eksempelvis måltrost eller svarttrost.",
+      "sources": [
+        {
+          "title": "NAOB – trost",
+          "url": "https://naob.no/ordbok/trost",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þrǫstr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trost",
+            "url": "https://naob.no/ordbok/trost",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01636",
+      "headword": "klegg",
+      "original_forms": [
+        "klegg"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Insekt i kleggfamilien.",
+      "sources": [
+        {
+          "title": "NAOB – klegg",
+          "url": "https://naob.no/ordbok/klegg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kleggi; også kleggr som tilnavn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – klegg",
+            "url": "https://naob.no/ordbok/klegg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01637",
+      "headword": "mygg",
+      "original_forms": [
+        "mygg"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Insekt i underordenen mygg.",
+      "sources": [
+        {
+          "title": "NAOB – mygg",
+          "url": "https://naob.no/ordbok/mygg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fellesgermansk; jf. engelsk midge, tysk Mücke og norrønt mý.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mygg",
+            "url": "https://naob.no/ordbok/mygg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01638",
+      "headword": "flått",
+      "original_forms": [
+        "flått"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leddyr i flåttordenen.",
+      "sources": [
+        {
+          "title": "NAOB – flått",
+          "url": "https://naob.no/ordbok/fl%C3%A5tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens beslektet med flå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flått",
+            "url": "https://naob.no/ordbok/fl%C3%A5tt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01639",
+      "headword": "midd",
+      "original_forms": [
+        "midd"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leddyr i gruppen midder.",
+      "sources": [
+        {
+          "title": "NAOB – midd",
+          "url": "https://naob.no/ordbok/midd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. dansk mide, svensk dialekt mit og middelnedertysk mīte; trolig beslektet med meite.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – midd",
+            "url": "https://naob.no/ordbok/midd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01640",
+      "headword": "åme",
+      "original_forms": [
+        "åme"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Insektlarve med føtter, særlig en sommerfugllarve.",
+      "sources": [
+        {
+          "title": "NAOB – åme",
+          "url": "https://naob.no/ordbok/%C3%A5me",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åme",
+            "url": "https://naob.no/ordbok/%C3%A5me",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01641",
+      "headword": "jerv",
+      "original_forms": [
+        "jerv"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kraftig rovdyr i mårfamilien (Gulo gulo).",
+      "sources": [
+        {
+          "title": "NAOB – jerv",
+          "url": "https://naob.no/ordbok/jerv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt jerfr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jerv",
+            "url": "https://naob.no/ordbok/jerv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01642",
+      "headword": "lemen",
+      "original_forms": [
+        "lemen"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Korthalet smågnager med svart og brungul pels (Lemmus lemmus).",
+      "sources": [
+        {
+          "title": "NAOB – lemen",
+          "url": "https://naob.no/ordbok/lemen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt lómundr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lemen",
+            "url": "https://naob.no/ordbok/lemen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01643",
+      "headword": "gaupe",
+      "original_forms": [
+        "gaupe"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kattedyr med kort hale, flekkete pels og øredusker (Lynx lynx).",
+      "sources": [
+        {
+          "title": "NAOB – gaupe",
+          "url": "https://naob.no/ordbok/gaupe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gaupa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gaupe",
+            "url": "https://naob.no/ordbok/gaupe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01644",
+      "headword": "røyskatt",
+      "original_forms": [
+        "røyskatt"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lite mårdyr med hvit vinterpels og svart halespiss (Mustela erminea).",
+      "sources": [
+        {
+          "title": "NAOB – røyskatt",
+          "url": "https://naob.no/ordbok/r%C3%B8yskatt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av røys og katt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – røyskatt",
+            "url": "https://naob.no/ordbok/r%C3%B8yskatt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01645",
+      "headword": "breke",
+      "original_forms": [
+        "breke"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lage lyden som sauer og lignende dyr gir fra seg.",
+      "sources": [
+        {
+          "title": "NAOB – breke",
+          "url": "https://naob.no/ordbok/breke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Lydord, muligens beslektet med brak.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – breke",
+            "url": "https://naob.no/ordbok/breke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01646",
+      "headword": "raute",
+      "original_forms": [
+        "raute"
+      ],
+      "batches": [
+        "ordskatt_22"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gi fra seg en dyp og kraftig lyd, særlig om storfe.",
+      "sources": [
+        {
+          "title": "NAOB – raute",
+          "url": "https://naob.no/ordbok/raute",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt rauta.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – raute",
+            "url": "https://naob.no/ordbok/raute",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -66777,7 +67853,8 @@
     "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk",
     "ordskatt_19": "Ordskatten – landskap og terreng",
     "ordskatt_20": "Ordskatten – vær og naturfenomener",
-    "ordskatt_21": "Ordskatten – skog, trær og vegetasjon"
+    "ordskatt_21": "Ordskatten – skog, trær og vegetasjon",
+    "ordskatt_22": "Ordskatten – dyreliv, fugler og dyrelyder"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
