@@ -1,0 +1,1072 @@
+{
+  "batch": {
+    "schema": "dikotomier_produksjonsrapport_v1",
+    "batch": 117,
+    "articles": [
+      {
+        "id": "general:moralsk_disiplin_moralsk_autonomi_durkheim",
+        "poles": [
+          "Moralsk disiplin (Durkheim)",
+          "Moralsk autonomi (Durkheim)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/0305724740040105",
+            "title": "The Quest for Moral Order: Emile Durkheim on Education",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralsk_disiplin_gruppetilknytning_durkheim",
+        "poles": [
+          "Moralsk disiplin (Durkheim)",
+          "Moralsk gruppetilknytning (Durkheim)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/0305724740040105",
+            "title": "The Quest for Moral Order: Emile Durkheim on Education",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralsk_gruppetilknytning_autonomi_durkheim",
+        "poles": [
+          "Moralsk gruppetilknytning (Durkheim)",
+          "Moralsk autonomi (Durkheim)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/0305724740040105",
+            "title": "The Quest for Moral Order: Emile Durkheim on Education",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralsk_regelfolging_personlig_ansvar_bauman",
+        "poles": [
+          "Moralsk regelfølging",
+          "Personlig moralsk ansvar (Bauman)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://doiserbia.nb.rs/Article.aspx?id=0038-03182503420M",
+            "title": "Moral, rules, and (moral) responsibility: Bauman’s understanding of ethics",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralsk_vurdering_adiaphorisering",
+        "poles": [
+          "Moralsk vurdering",
+          "Adiaphorisering (Bauman)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://link.springer.com/article/10.1007/s10612-024-09754-8",
+            "title": "Khat-Chewing, Adiaphorisation and Morality: Rethinking Ethics in the Age of the Synopticon",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:intern_ekstern_kritikk_verdsettingsorden",
+        "poles": [
+          "Kritikk innenfor en verdsettingsorden",
+          "Kritikk mellom verdsettingsordener"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://journals.sagepub.com/doi/10.1177/136843199002003010",
+            "title": "Boltanski og Thévenot – The Sociology of Critical Capacity",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:verdsettingsprove_kompromiss",
+        "poles": [
+          "Prøving innenfor en verdsettingsorden",
+          "Kompromiss mellom verdsettingsordener"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2010.00990.x",
+            "title": "Maintaining Legitimacy: Controversies, Orders of Worth, and Public Justifications",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:marked_industriell_verdsettingsorden",
+        "poles": [
+          "Markedsorientert verdsettingsorden",
+          "Industriell verdsettingsorden"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://press.princeton.edu/books/paperback/9780691125169/on-justification",
+            "title": "Boltanski og Thévenot – On Justification",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:sivil_domestisk_verdsettingsorden",
+        "poles": [
+          "Sivil verdsettingsorden",
+          "Domestisk verdsettingsorden"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/cars.12479",
+            "title": "The practices of artist-entrepreneurs located outside Canada's creative hubs viewed through the lens of the pragmatic sociology of critique",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:inspirasjon_berommelse_verdsettingsorden",
+        "poles": [
+          "Inspirasjonsorientert verdsettingsorden",
+          "Berømmelsesorientert verdsettingsorden"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/cars.12479",
+            "title": "The practices of artist-entrepreneurs located outside Canada's creative hubs viewed through the lens of the pragmatic sociology of critique",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralske_kulturelle_grenser_lamont",
+        "poles": [
+          "Moralske symbolske grenser (Lamont)",
+          "Kulturelle symbolske grenser (Lamont)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://press.uchicago.edu/ucp/books/book/chicago/M/bo3645663.html",
+            "title": "Lamont – Money, Morals, and Manners",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      },
+      {
+        "id": "general:moralske_sosiookonomiske_grenser_lamont",
+        "poles": [
+          "Moralske symbolske grenser (Lamont)",
+          "Sosioøkonomiske symbolske grenser (Lamont)"
+        ],
+        "relation_type": "analytisk_skille",
+        "subjects": [
+          "sosiologi",
+          "filosofi"
+        ],
+        "meaning": "fixture",
+        "nuance": "fixture",
+        "analysis_question": "fixture",
+        "example": "fixture",
+        "example_origin": "constructed",
+        "status": "editorial_draft",
+        "external_sources": [
+          {
+            "url": "https://lamont.scholars.harvard.edu/pages/research-interests",
+            "title": "Michèle Lamont – Research Interests",
+            "evidence": "retrieved_search_excerpt"
+          }
+        ],
+        "candidate_links": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "soc117-q01"
+      },
+      {
+        "id": "soc117-q02"
+      },
+      {
+        "id": "soc117-q03"
+      },
+      {
+        "id": "soc117-q04"
+      },
+      {
+        "id": "soc117-q05"
+      },
+      {
+        "id": "soc117-q06"
+      },
+      {
+        "id": "soc117-q07"
+      },
+      {
+        "id": "soc117-q08"
+      },
+      {
+        "id": "soc117-q09"
+      },
+      {
+        "id": "soc117-q10"
+      },
+      {
+        "id": "soc117-q11"
+      },
+      {
+        "id": "soc117-q12"
+      }
+    ]
+  },
+  "ref": "f083da18d7529e02abaf500cedd846fd71ad5441",
+  "news": {
+    "sourceRef": "df33b71e854a664da5492c025b61e3958e506ec3",
+    "atlasData": [
+      {
+        "id": "konfliktatlas",
+        "entries": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "id": "samfunnsatlas",
+        "entries": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "id": "kunstatlas",
+        "entries": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "id": "sportsstatistikk",
+        "entries": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    ],
+    "candidates": {
+      "schema": "paradisavisa.atlas-source-candidates.v1",
+      "candidates": [
+        {
+          "id": "konfliktatlas:genevekonvensjonene",
+          "key": "genevekonvensjonene",
+          "atlas_id": "konfliktatlas",
+          "title": "Genèvekonvensjonene",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "konfliktatlas:distinksjonsprinsippet",
+          "key": "distinksjonsprinsippet",
+          "atlas_id": "konfliktatlas",
+          "title": "Distinksjonsprinsippet",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:genevekonvensjonene"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:konsumprisindeksen",
+          "key": "konsumprisindeksen",
+          "atlas_id": "samfunnsatlas",
+          "title": "Konsumprisindeksen (KPI)",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "samfunnsatlas:kpi-jae",
+          "key": "kpi-jae",
+          "atlas_id": "samfunnsatlas",
+          "title": "KPI-JAE",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:aarsvekst-og-tolvmaanedersvekst",
+          "key": "aarsvekst-og-tolvmaanedersvekst",
+          "atlas_id": "samfunnsatlas",
+          "title": "Årsvekst og tolvmånedersvekst",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen"
+          ]
+        },
+        {
+          "id": "kunstatlas:nationaltheatret",
+          "key": "nationaltheatret",
+          "atlas_id": "kunstatlas",
+          "title": "Nationaltheatret",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "kunstatlas:nationaltheatret-forestillingsarkiv",
+          "key": "nationaltheatret-forestillingsarkiv",
+          "atlas_id": "kunstatlas",
+          "title": "Nationaltheatrets forestillingsarkiv",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nationaltheatret"
+          ]
+        },
+        {
+          "id": "kunstatlas:guggenheim-abu-dhabi",
+          "key": "guggenheim-abu-dhabi",
+          "atlas_id": "kunstatlas",
+          "title": "Guggenheim Abu Dhabi",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-2026-format",
+          "key": "fotball-vm-2026-format",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 2026 – turneringsformat",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "sportsstatistikk:langrenn-nasjonscup",
+          "key": "langrenn-nasjonscup",
+          "atlas_id": "sportsstatistikk",
+          "title": "Langrenn – nasjonscupen",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "konfliktatlas:felles-artikkel-3",
+          "key": "felles-artikkel-3",
+          "atlas_id": "konfliktatlas",
+          "title": "Felles artikkel 3",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:genevekonvensjonene"
+          ]
+        },
+        {
+          "id": "konfliktatlas:proporsjonalitetsprinsippet",
+          "key": "proporsjonalitetsprinsippet",
+          "atlas_id": "konfliktatlas",
+          "title": "Proporsjonalitetsprinsippet",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:distinksjonsprinsippet"
+          ]
+        },
+        {
+          "id": "konfliktatlas:forholdsregler-for-sivilbeskyttelse",
+          "key": "forholdsregler-for-sivilbeskyttelse",
+          "atlas_id": "konfliktatlas",
+          "title": "Forholdsregler for å beskytte sivile",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:distinksjonsprinsippet",
+            "konfliktatlas:proporsjonalitetsprinsippet"
+          ]
+        },
+        {
+          "id": "konfliktatlas:haagkonvensjonen-1954",
+          "key": "haagkonvensjonen-1954",
+          "atlas_id": "konfliktatlas",
+          "title": "Haagkonvensjonen av 1954",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:genevekonvensjonene",
+            "kunstatlas:kulturverdier-i-krig"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:prisvekst-2025",
+          "key": "prisvekst-2025",
+          "atlas_id": "samfunnsatlas",
+          "title": "Prisveksten i Norge i 2025",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen",
+            "samfunnsatlas:aarsvekst-og-tolvmaanedersvekst"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:vare-og-tjenestepriser-2025",
+          "key": "vare-og-tjenestepriser-2025",
+          "atlas_id": "samfunnsatlas",
+          "title": "Vare- og tjenestepriser i 2025",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:prisvekst-2025"
+          ]
+        },
+        {
+          "id": "kunstatlas:christiania-theater",
+          "key": "christiania-theater",
+          "atlas_id": "kunstatlas",
+          "title": "Christiania Theater",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nationaltheatret"
+          ]
+        },
+        {
+          "id": "kunstatlas:guggenheim-bilbao",
+          "key": "guggenheim-bilbao",
+          "atlas_id": "kunstatlas",
+          "title": "Guggenheim Museum Bilbao",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:guggenheim-abu-dhabi"
+          ]
+        },
+        {
+          "id": "kunstatlas:kulturverdier-i-krig",
+          "key": "kulturverdier-i-krig",
+          "atlas_id": "kunstatlas",
+          "title": "Kulturverdier under væpnet konflikt",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:haagkonvensjonen-1954"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-2022-format",
+          "key": "fotball-vm-2022-format",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 2022 – turneringsformat",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:fotball-vm-2026-format"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-2026-avancering",
+          "key": "fotball-vm-2026-avancering",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 2026 – avansement fra gruppespill",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:fotball-vm-2026-format",
+            "sportsstatistikk:fotball-vm-2022-format"
+          ]
+        },
+        {
+          "id": "konfliktatlas:haag-forste-protokoll",
+          "key": "haag-forste-protokoll",
+          "atlas_id": "konfliktatlas",
+          "title": "Haagkonvensjonens første protokoll",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:haagkonvensjonen-1954",
+            "kunstatlas:kulturverdier-i-krig"
+          ]
+        },
+        {
+          "id": "konfliktatlas:haag-andre-protokoll",
+          "key": "haag-andre-protokoll",
+          "atlas_id": "konfliktatlas",
+          "title": "Haagkonvensjonens andre protokoll",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:haagkonvensjonen-1954"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:inflasjonsmaal",
+          "key": "inflasjonsmaal",
+          "atlas_id": "samfunnsatlas",
+          "title": "Inflasjonsmålet i Norge",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen",
+            "samfunnsatlas:kpi-jae"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:kpi-vekter",
+          "key": "kpi-vekter",
+          "atlas_id": "samfunnsatlas",
+          "title": "Vekter i konsumprisindeksen",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen",
+            "samfunnsatlas:vare-og-tjenestepriser-2025"
+          ]
+        },
+        {
+          "id": "kunstatlas:henrik-bull-nationaltheatret",
+          "key": "henrik-bull-nationaltheatret",
+          "atlas_id": "kunstatlas",
+          "title": "Henrik Bull og Nationaltheatret",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nationaltheatret"
+          ]
+        },
+        {
+          "id": "kunstatlas:nationaltheatret-aapningsforestillinger",
+          "key": "nationaltheatret-aapningsforestillinger",
+          "atlas_id": "kunstatlas",
+          "title": "Nationaltheatrets åpningsforestillinger",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nationaltheatret",
+            "kunstatlas:nationaltheatret-forestillingsarkiv"
+          ]
+        },
+        {
+          "id": "kunstatlas:nationaltheatret-brann-og-gjenaapning",
+          "key": "nationaltheatret-brann-og-gjenaapning",
+          "atlas_id": "kunstatlas",
+          "title": "Nationaltheatrets brann og gjenåpning",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nationaltheatret"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-1998-format",
+          "key": "fotball-vm-1998-format",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 1998 – turneringsutvidelse",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:fotball-vm-2022-format",
+            "sportsstatistikk:fotball-vm-2026-format"
+          ]
+        },
+        {
+          "id": "konfliktatlas:wienkonvensjonen-1961",
+          "key": "wienkonvensjonen-1961",
+          "atlas_id": "konfliktatlas",
+          "title": "Wienkonvensjonen om diplomatisk samkvem",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "konfliktatlas:diplomatiske-oppgaver",
+          "key": "diplomatiske-oppgaver",
+          "atlas_id": "konfliktatlas",
+          "title": "Diplomatiske representasjoners oppgaver",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:wienkonvensjonen-1961"
+          ]
+        },
+        {
+          "id": "konfliktatlas:luftromsuverenitet",
+          "key": "luftromsuverenitet",
+          "atlas_id": "konfliktatlas",
+          "title": "Statlig suverenitet over luftrom",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "samfunnsatlas:stroemprisomraader",
+          "key": "stroemprisomraader",
+          "atlas_id": "samfunnsatlas",
+          "title": "Norges fem strømprisområder",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "samfunnsatlas:spotpris-stroem",
+          "key": "spotpris-stroem",
+          "atlas_id": "samfunnsatlas",
+          "title": "Spotpris på strøm",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:stroemprisomraader"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:handlingsregelen",
+          "key": "handlingsregelen",
+          "atlas_id": "samfunnsatlas",
+          "title": "Handlingsregelen",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "samfunnsatlas:strukturelt-oljekorrigert-underskudd",
+          "key": "strukturelt-oljekorrigert-underskudd",
+          "atlas_id": "samfunnsatlas",
+          "title": "Strukturelt oljekorrigert budsjettunderskudd",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:handlingsregelen"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:fjernvarmesystem",
+          "key": "fjernvarmesystem",
+          "atlas_id": "samfunnsatlas",
+          "title": "Fjernvarmesystem",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "samfunnsatlas:iskantsonen-historisk-avgrensning",
+          "key": "iskantsonen-historisk-avgrensning",
+          "atlas_id": "samfunnsatlas",
+          "title": "Iskantsonen i havforvaltningsplanene",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "kunstatlas:pliktavlevering-boeker",
+          "key": "pliktavlevering-boeker",
+          "atlas_id": "kunstatlas",
+          "title": "Pliktavlevering av trykte bøker",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "kunstatlas:nasjonalbiblioteket-filmsamling",
+          "key": "nasjonalbiblioteket-filmsamling",
+          "atlas_id": "kunstatlas",
+          "title": "Nasjonalbibliotekets filmsamling",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:pliktavlevering-boeker"
+          ]
+        },
+        {
+          "id": "kunstatlas:filmbevaring-masterkopi",
+          "key": "filmbevaring-masterkopi",
+          "atlas_id": "kunstatlas",
+          "title": "Masterkopier og filmbevaring",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:nasjonalbiblioteket-filmsamling"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:uci-worldtour-lisenser-2026-2028",
+          "key": "uci-worldtour-lisenser-2026-2028",
+          "atlas_id": "sportsstatistikk",
+          "title": "UCI WorldTour – lisensperioden 2026–2028",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "sportsstatistikk:uno-x-worldteam-2026",
+          "key": "uno-x-worldteam-2026",
+          "atlas_id": "sportsstatistikk",
+          "title": "Uno-X Mobility – WorldTeam-status 2026",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:uci-worldtour-lisenser-2026-2028"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:uci-ranking-lisenskriterium",
+          "key": "uci-ranking-lisenskriterium",
+          "atlas_id": "sportsstatistikk",
+          "title": "UCI-rankingen som lisenskriterium",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:uci-worldtour-lisenser-2026-2028",
+            "sportsstatistikk:uno-x-worldteam-2026"
+          ]
+        },
+        {
+          "id": "konfliktatlas:fns-sikkerhetsraad",
+          "key": "fns-sikkerhetsraad",
+          "atlas_id": "konfliktatlas",
+          "title": "FNs sikkerhetsråd",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": []
+        },
+        {
+          "id": "konfliktatlas:vetoretten",
+          "key": "vetoretten",
+          "atlas_id": "konfliktatlas",
+          "title": "Vetoretten i FNs sikkerhetsråd",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:fns-sikkerhetsraad"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:kpi-referanseaar-2025",
+          "key": "kpi-referanseaar-2025",
+          "atlas_id": "samfunnsatlas",
+          "title": "KPI – referanseår 2025",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:konsumprisindeksen",
+            "samfunnsatlas:aarsvekst-og-tolvmaanedersvekst"
+          ]
+        },
+        {
+          "id": "kunstatlas:pliktavlevering-musikk",
+          "key": "pliktavlevering-musikk",
+          "atlas_id": "kunstatlas",
+          "title": "Pliktavlevering av musikk",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:pliktavlevering-boeker"
+          ]
+        },
+        {
+          "id": "kunstatlas:norsk-nasjonaldiskografi",
+          "key": "norsk-nasjonaldiskografi",
+          "atlas_id": "kunstatlas",
+          "title": "Norsk nasjonaldiskografi",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:pliktavlevering-musikk"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-1930-format",
+          "key": "fotball-vm-1930-format",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 1930 – første sluttspill",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:fotball-vm-1998-format"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:fotball-vm-1982-format",
+          "key": "fotball-vm-1982-format",
+          "atlas_id": "sportsstatistikk",
+          "title": "Fotball-VM 1982 – utvidelse til 24 lag",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:fotball-vm-1998-format"
+          ]
+        },
+        {
+          "id": "konfliktatlas:fredelig-tvisteloesning",
+          "key": "fredelig-tvisteloesning",
+          "atlas_id": "konfliktatlas",
+          "title": "Fredelig tvisteløsning",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:diplomatiske-oppgaver",
+            "konfliktatlas:fns-sikkerhetsraad"
+          ]
+        },
+        {
+          "id": "konfliktatlas:sikkerhetsraadets-kapittel-vi",
+          "key": "sikkerhetsraadets-kapittel-vi",
+          "atlas_id": "konfliktatlas",
+          "title": "Sikkerhetsrådets rolle ved fredelig tvisteløsning",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "konfliktatlas:fredelig-tvisteloesning",
+            "konfliktatlas:fns-sikkerhetsraad"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:spu-etablering",
+          "key": "spu-etablering",
+          "atlas_id": "samfunnsatlas",
+          "title": "Statens pensjonsfond utland – etablering",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:handlingsregelen"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:spu-budsjettmekanisme",
+          "key": "spu-budsjettmekanisme",
+          "atlas_id": "samfunnsatlas",
+          "title": "Overføring mellom oljefondet og statsbudsjettet",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:spu-etablering",
+            "samfunnsatlas:handlingsregelen"
+          ]
+        },
+        {
+          "id": "samfunnsatlas:kpi-basisaarsskifte-2026",
+          "key": "kpi-basisaarsskifte-2026",
+          "atlas_id": "samfunnsatlas",
+          "title": "KPI – skifte av basisår i 2026",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "samfunnsatlas:kpi-referanseaar-2025",
+            "samfunnsatlas:konsumprisindeksen"
+          ]
+        },
+        {
+          "id": "kunstatlas:pliktavlevering-prinsipp",
+          "key": "pliktavlevering-prinsipp",
+          "atlas_id": "kunstatlas",
+          "title": "Pliktavlevering som kulturbevaring",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:pliktavlevering-boeker",
+            "kunstatlas:pliktavlevering-musikk"
+          ]
+        },
+        {
+          "id": "kunstatlas:nettarkivet",
+          "key": "nettarkivet",
+          "atlas_id": "kunstatlas",
+          "title": "Nasjonalbibliotekets nettarkiv",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "kunstatlas:pliktavlevering-prinsipp"
+          ]
+        },
+        {
+          "id": "sportsstatistikk:uci-registrering-2027",
+          "key": "uci-registrering-2027",
+          "atlas_id": "sportsstatistikk",
+          "title": "UCI – årlig lagregistrering i 2027",
+          "status": "source_checked_pending_editorial_review",
+          "aha_analysis": "not_run",
+          "related_candidates": [
+            "sportsstatistikk:uci-worldtour-lisenser-2026-2028",
+            "sportsstatistikk:uci-ranking-lisenskriterium"
+          ]
+        }
+      ]
+    },
+    "register": {
+      "schema": "paradisavisa.atlas-knowledge.v1",
+      "records": []
+    }
+  },
+  "expected": {
+    "drafts": {
+      "articles": 12,
+      "structured": 12,
+      "sourceLinked": 12,
+      "excerptOnly": 12,
+      "questions": 12
+    },
+    "news": {
+      "atlases": 4,
+      "articleReferences": 25,
+      "candidates": 59,
+      "pendingReview": 59,
+      "analysisNotRun": 59,
+      "registeredRecords": 0,
+      "relatedCandidateLinks": 61
+    }
+  }
+}
