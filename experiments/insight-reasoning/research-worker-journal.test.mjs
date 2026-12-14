@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
 import {heatCase} from "./public-heat-case.mjs";
-import {emptyResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
+import {emptyResearchAgenda,enqueueResearch,enqueueMechanismResearch,changeResearch} from "./research-agenda.mjs";
 import {openResearchJournal,runPreparationRound,runSourceCollectionRound} from "./research-worker-journal.mjs";
 const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce heat exposure.",bridge:"Cooling and vulnerability are distinct.",limitation:"No measured local outcome.",alternative:"Indoor cooling may help.",next_check:"Compare local cooling interventions."};
 const surface={id:"innsiktsmotor",products:["premisser"],ownerRepository:"EchoNetAHA/AHA-EchoNet",sourceRequirements:["traceable-source","claim-evidence","revision"],publicationGate:"owner-review-and-required-ci",adapter:null,schemaStatus:"unverified",coverage:null,writeEnabled:false,blocker:"Unverified adapter."};
@@ -88,4 +88,30 @@ test("failed network response consumes the reservation, holds and stops without 
  const r=await runSourceCollectionRound(q,[c],options);assert.equal(r.archived,0);assert.equal(r.held,1);
  assert.equal((await q.snapshot()).rows[0].state,"held");assert.equal((await q.snapshot()).stopped,true);
  assert.equal((await runSourceCollectionRound(q,[c],options)).source_requests,0);assert.equal(calls,1);
+});
+
+test("mechanism investigation traverses reviewed queue and approved source collector without model calls",async t=>{
+ const f=await fixture(t),q=f.journal,base=await context();
+ const c={...(await prepareHeatCase()).context,curation:heatCase.reference,proposal};
+ const mechanism={mechanism_id:"bottleneck",domain:"urban heat",claim:proposal.claim,roles:{system:"Urban cooling",limiting_resource:"Cooling access",throughput:"Residents reached"},boundary:proposal.limitation,alternative:proposal.alternative,next_check:proposal.next_check};
+ const a=enqueueMechanismResearch({...c,agenda:emptyResearchAgenda(),mechanism,editorialApproval:true,now:3});
+ assert.equal(a.registered,4);
+ const task=a.agenda.rows.find(row=>row.question.includes("Kontroll: capacity_constraint."));
+ assert.ok(task);
+ const request={...base,agenda:a.agenda,documents:c.documents,id:task.id,sourcePlan:["epa-adapting-heat"],sourceBudget:1};
+ assert.throws(()=>q.enqueue(request),/research_not_approved_for_collection/);
+ const approved=changeResearch({agenda:a.agenda,documents:c.documents,id:task.id,to:"queued",now:4});
+ const ready={...request,agenda:approved.agenda};
+ assert.equal((await q.enqueue(ready)).status,"registered");
+ let calls=0;
+ const options={archiveDirectory:join(f.directory,"archive"),networkApproved:true,fetcher:async(url,opts)=>{
+  calls++;assert.equal(url,"https://www.epa.gov/heatislands/adapting-heat");
+  assert.equal(opts.method,"GET");assert.equal(opts.body,undefined);return mockSource();
+ }};
+ const result=await runSourceCollectionRound(q,[ready],options);
+ assert.equal(result.archived,1);assert.equal(result.model_calls,0);assert.equal(result.source_requests,1);
+ assert.equal(result.receipts[0].claim_status,"not_reviewed");assert.equal(result.publication_allowed,false);
+ assert.equal(approved.agenda.rows.filter(row=>row.state==="proposed").length,3);
+ assert.equal((await runSourceCollectionRound(await f.reopen(),[ready],options)).source_requests,0);
+ assert.equal(calls,1);
 });
