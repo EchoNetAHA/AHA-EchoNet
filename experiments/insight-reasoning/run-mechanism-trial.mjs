@@ -16,9 +16,9 @@ const cases=JSON.parse(await readFile(new URL("./development-transfer-public.jso
 const expected=["D01","D02","D03","D04","D05","D06"];
 if(!Array.isArray(cases)||cases.length!==expected.length||cases.some((c,i)=>c.id!==expected[i]||c.public_sources!==true||typeof c.domain!=="string"))throw Error("unexpected_development_cases");
 const diagnosticCase=process.env.AHA_MECHANISM_DIAGNOSTIC_CASE??"";
-if(diagnosticCase&&(!["D01","D03-D05-D06"].includes(diagnosticCase)||mode!=="hosted"))throw Error("invalid_diagnostic_case");
-const selected=diagnosticCase==="D03-D05-D06"?cases.filter(c=>["D03","D05","D06"].includes(c.id)):diagnosticCase?cases.filter(c=>c.id===diagnosticCase):cases;
-if(diagnosticCase==="D03-D05-D06"&&(selected.length!==3||selected.map(c=>c.id).join("-")!==diagnosticCase))throw Error("unexpected_diagnostic_sample");
+if(diagnosticCase&&(!["D01","D03-D05-D06","D05-D06"].includes(diagnosticCase)||mode!=="hosted"))throw Error("invalid_diagnostic_case");
+const selected=diagnosticCase?cases.filter(c=>diagnosticCase.split("-").includes(c.id)):cases;
+if(diagnosticCase&&selected.map(c=>c.id).join("-")!==diagnosticCase)throw Error("unexpected_diagnostic_sample");
 const maximumCalls=selected.length*3;
 const model=mode==="hosted"?hostedModel:process.env.AHA_RESEARCH_MODEL;
 let providerCalls=0;
@@ -45,7 +45,9 @@ for(const input of selected){
  console.log(JSON.stringify({id:input.id,development_only:true,anchor_mode:"span_ids",provider:mode,strict_schema_enforced_by_provider:mode==="direct",token_limit_enforced_by_client_request:mode==="direct",source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
  if(result.status!=="paired_trial_ready"){
   console.error(JSON.stringify({id:input.id,status:result.status,reason:result.reason,calls:result.calls,diagnostic:result.diagnostic??null}));
-  process.exitCode=1;break;
+  process.exitCode=1;
+  // Isolate structural rejections; provider/runtime failures still stop the batch.
+  if(!result.diagnostic||result.reason==="trial_incomplete")break;
  }
 }
 console.error(JSON.stringify({provider:mode,calls,maximum_calls:maximumCalls,diagnostic_case:diagnosticCase||null,independent_review_required:true,holdout:false}));
