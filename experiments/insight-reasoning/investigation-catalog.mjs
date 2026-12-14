@@ -7,12 +7,17 @@ const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const strengths=["observation","association","causal","definition","hypothesis","recommendation"];
 const fields=["population","setting","outcome","period","condition"];
 const blocked=reason=>({status:"blocked",reason,model_calls:0});
-export function prepareInvestigationCatalog({state,task_id,documents,opened_sources,question,curation}={}){
+export function resolveInvestigationSources({state,task_id,documents,opened_sources}={}){
  const q=validateWorkRegister(state),row=q.associations.rows.find(r=>r.id===task_id);
  if(!row||row.state!=="curating")return blocked("source_task_not_in_curation");
  const handoff=prepareAssociationHandoff({task:{type:"semantic_association",status:"needs_premise_curation",refs:row.refs,question:"Kildebasert undersøkelse"},documents});
  if(handoff.status!=="needs_premise_curation")return blocked(handoff.reason);
  if(!Array.isArray(opened_sources)||opened_sources.length!==2||handoff.sources.some((s,i)=>["id","record_id","revision","url","text"].some(k=>s[k]!==opened_sources[i]?.[k])))return blocked("opened_source_changed");
+ return {status:"current_sources",sources:handoff.sources,model_calls:0};
+}
+export function prepareInvestigationCatalog({state,task_id,documents,opened_sources,question,curation}={}){
+ const handoff=resolveInvestigationSources({state,task_id,documents,opened_sources});
+ if(handoff.status!=="current_sources")return handoff;
  if(!nonempty(question)||question.length>1000||!Array.isArray(curation)||curation.length<2||curation.length>12)return blocked("invalid_curation");
  const premises=[],assessments=[],steps=[];
  for(const [i,c] of curation.entries()){
