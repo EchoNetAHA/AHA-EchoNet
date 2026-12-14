@@ -349,3 +349,17 @@ uavhengig vurdering. Dette er ikke automatisk semantisk klassifisering,
 full gjennomgang av alle svarsetninger eller en publiseringsport.
 En separat opt-in-replay vurderer den faktiske arkiverte responsen og
 en redaksjonelt avgrenset alternativ hypotese uten nye modellkall.
+
+### Reproduserbar mekanismehistorikk
+
+replayMechanismHistory leser en eksisterende historikk uten å skrive.
+Operatøren leverer den opprinnelige katalogen, hypotesen og de ordnede
+redaksjonelle vurderingsforespørslene med arkiver og nåværende
+kildegodkjenning. Hver revisjon beregnes på nytt fra forrige katalog.
+Resultatets kontrollsummer, vurderingsstatus, kilde- og vurderingsidentitet
+må samsvare med den lagrede oppføringen. Manglende eller endret materiale
+stanser gjennomgangen; delvis reproduksjon gir ikke en gjenopprettet
+katalog. Full reproduksjon bekrefter beregningssporet, ikke sannheten i
+hypotesen. Originalt materiale lagres fortsatt separat, og arkiver som
+har utløpt kan ikke rekonstrueres fra historikkens hashverdier alene.
+Ingen nettforespørsler, modellkall eller kanonisk skriving.
