@@ -1,0 +1,7 @@
+# V44 – isolert, kildebundet fagverksutvidelse
+
+V43-livekjøring 49389792561 bekreftet alle tre observerte validatorblobs. Direkte append ville bryte fire kontroller: 18→23 avsnitt, 6→12 kontrollspørsmål, alle fem nye avsnitt under 300 tegn, ni claims uten verified-status. Minimum 220 tegn og påstandsbruk besto. Ingen endring av eksisterende validatorer.
+
+V44 eksporterer et selvstendig ikke-runtime utvidelsesformat. Inneholder alle 17 produkter med overskrifter og originale quizalternativer, også eventuelt tilbakeholdte produkter, ni premissforslag med anker og omkringliggende originaltekst, fire kildeversjoner, begrensninger og basecommit/fil-/validatorbindinger. Utvidelsen får stabil pilot-ID og innholdsavhengig digest. Den bygges fra fersk V43 og samme V39/V40-pakke; endrede validatorblobs blokkerer bygging. Skriver bare separat lokal reviewfil med eksklusiv opprettelse; identisk replay tillatt, ulik fil overskrives ikke. Lokale hasher er ikke autentiserte attestasjoner.
+
+Kjør node scripts/knowledge-generator-history-go-extension.cjs ABSOLUTE_CYCLE_DIRECTORY ABSOLUTE_REVIEW_STAGING_DIRECTORY. CI eksporterer reviewfil og kontrollerer replay, kildebinding og manipulasjon. Ingen skriving til History Go, ingen ny runtime-loader, ingen endring i eksisterende fagverksmoduler. Dette er en transport- og stagingmekanisme, ikke full målrepository-integrering. Fremtidig aktivering krever separat, godkjent utvidelseskontrakt i History Go, uavhengig faglig/aktualitetskontroll, cross-chapter originalitet, releasemanifest og mål-CI. PR #1556 videreføres.

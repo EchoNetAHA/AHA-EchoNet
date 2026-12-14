@@ -1,0 +1,7 @@
+# V46 – faktisk AHA til History Go overføringsprøve
+
+V44.1-livekjøring 49396991904 besto. Faktisk utvidelse 2f28445c2cd6630aba03f546dc1dfe68eb638d72bd9bcbd141c34be2522b87af fra History Go base fcfe1e03758689ebdcdd3329d0e8ba6c543446e5: 17 produkter, ni claims, fire kilder og 24 quizalternativer, ingen skriving til fagverket. V45-mottak er lagret i History Go PR #7997.
+
+V46 utvider samme AHA CI med en separat, commit-låst History Go checkout på mottakscommit 0f020a5aa63074aadd7129d6767254989cbfc9a5. Den bruker den nye, faktisk kildeinnhentede og serialiserte V44-filen fra samme kjøring (ikke en syntetisk fixture). Mottaksprotokollen må gi received-for-editorial-review, 13/13 matchende lokale fil-/validatorblobs, korrekt innholds- og kvitteringsdigest, identisk kvittering ved replay, 17 produkter og full quiz-/kildebevaring. Eksportens SHA-256 og History Go arbeidskopiens git-status kontrolleres før/etter; manipulert innhold uten ny digest avvises. Kvittering og eksport arkiveres i CI-artefakten. Read-only token og ingen git credentials i mottakscheckout.
+
+Dette er en virkelig tverrrepository-test i CI, ikke overføring til en produksjonsserver eller publisering. Hvis målfilene har endret seg siden mottakscommit, stopper testen og krever eksplisitt ny mottaksversjon. Originalene er anskaffet av AHA, ikke uavhengig reanskaffet av mottaker. Ingen signert attest, uavhengig faglig godkjenning, canonical claims eller runtimeaktivering. PR #1556 og History Go #7997 bevares.

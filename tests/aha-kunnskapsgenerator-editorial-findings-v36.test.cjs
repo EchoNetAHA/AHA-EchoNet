@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {locateAnchor,validateFinding,inspectFinding}=require("../scripts/knowledge-generator-editorial-findings.cjs");
+const anchor="A long enough exact editorial anchor.";
+const text="Title\nA long enough exact\n   editorial anchor.\nOther";
+assert.deepEqual(locateAnchor(text,anchor),{startLine:2,endLine:3,raw:"A long enough exact\n   editorial anchor.",anchor});
+assert.throws(()=>locateAnchor(text+"\n"+anchor,anchor),/ambiguous/);
+assert.throws(()=>locateAnchor(text,anchor+"x"),/missing/);
+const f={id:"test",sourceId:"rfc1",sha256:"a".repeat(64),gapId:"gap",section:"1",anchor,relation:"qualifies",text:"Synthetic premise",limitation:"Synthetic limitation"};
+const s={id:f.sourceId,sha256:f.sha256,text},g=[{id:"gap"}];
+const a=validateFinding(f,s,g);assert.equal(a.publicationAllowed,false);assert.equal(a.modelEligible,false);assert.equal(a.independentSourceCount,null);assert.equal(a.evidence.startLine,2);assert.equal(a.evidence.context.raw,text);assert.equal(a.evidence.context.startLine,1);assert.equal(a.evidence.context.endLine,4);
+assert.deepEqual(validateFinding(f,s,g),a);
+assert.throws(()=>validateFinding(f,{...s,sha256:"b".repeat(64)},g),/source version mismatch/);
+const d=inspectFinding(f,{...s,sha256:"b".repeat(64)},g);assert.equal(d.status,"byte-version-reconciliation-required");assert.equal(d.anchorStatus,"unique");assert.equal(d.eligible,false);assert.equal(d.observedSha256,"b".repeat(64));assert.equal(inspectFinding(f,s,g).status,"ready-for-strict-validation");assert.equal(inspectFinding(f,{...s,text:"missing"},g).status,"anchor-reconciliation-required");
+assert.throws(()=>validateFinding(f,s,[]),/source or scope mismatch/);
+console.log("Knowledge generator V36: exact whitespace-normalized anchor, source-version binding and review-only gates passed (synthetic)");

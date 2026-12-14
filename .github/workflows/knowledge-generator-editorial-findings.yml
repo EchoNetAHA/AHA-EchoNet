@@ -1,0 +1,40 @@
+name: Knowledge generator public editorial findings
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-editorial-findings.yml'
+      - 'scripts/knowledge-generator-editorial-findings.cjs'
+      - 'data/kunnskapsgenerator/editorial-findings.v36.json'
+permissions:
+  contents: read
+jobs:
+  editorial-findings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Verify actual editorial findings against acquired source bytes
+        run: |
+          set -euo pipefail
+          umask 077
+          node tests/aha-kunnskapsgenerator-editorial-findings-v36.test.cjs
+          D="$RUNNER_TEMP/kg-editorial"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
+          node scripts/knowledge-generator-editorial-findings.cjs "$D" > "$RUNNER_TEMP/kg-findings.json"
+          node scripts/knowledge-generator-editorial-findings.cjs "$D" > "$RUNNER_TEMP/kg-findings-replay.json"
+          cmp "$RUNNER_TEMP/kg-findings.json" "$RUNNER_TEMP/kg-findings-replay.json"
+          node -e 'const x=require(process.argv[1]);if(x.summary.findings!==9||x.summary.reviewedDocuments!==4||x.acceptedNewPremises!==0||x.summary.individuallyReviewedLexicalExcerpts!==0||x.items.some(i=>!i.evidence.context?.digest||i.evidence.context.startLine>i.evidence.startLine||i.evidence.context.endLine<i.evidence.endLine)||x.publicationAllowed!==false||x.modelCalls!==0)process.exit(1);console.log(JSON.stringify({summary:x.summary,items:x.items.map(i=>({id:i.id,sourceId:i.sourceId,section:i.section,startLine:i.evidence.startLine,endLine:i.evidence.endLine,sourceSha256:i.sourceSha256})),findingsDigest:x.findingsDigest},null,2))' "$RUNNER_TEMP/kg-findings.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-editorial-findings
+          path: ${{ runner.temp }}/kg-findings.json
+          retention-days: 14
