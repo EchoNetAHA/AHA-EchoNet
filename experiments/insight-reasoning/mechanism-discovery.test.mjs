@@ -70,3 +70,16 @@ test("span selection cannot bypass concept structure checks",async()=>{
  const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids"});
  assert.equal(r.diagnostic.code,"invalid_discovered_concept");assert.equal(r.calls,2);
 });
+
+test("mechanism candidate diagnostics identify the rejected field and row",()=>{
+ for(const [field,value] of [["roles",[]],["mechanism_id","invalid"],["alternative",""]]){
+  const p=make();p.candidates[0][field]=value;
+  const r=check(p);assert.equal(r.reason,"invalid_mechanism_candidate");
+  assert.deepEqual(r.failure_detail,{candidate_index:0,field});
+ }
+});
+test("mechanism candidate diagnostics never expose malformed field content",()=>{
+ const p=make();p.candidates[0].extra="synthetic diagnostic detail";
+ const r=check(p);assert.deepEqual(r.failure_detail,{candidate_index:0,field:"object_shape"});
+ assert.equal(JSON.stringify(r).includes("synthetic diagnostic detail"),false);
+});
