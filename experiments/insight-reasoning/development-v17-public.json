@@ -1,0 +1,194 @@
+[
+  {
+    "id": "D53",
+    "domain": "energitilgang",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "En region når 100 prosent på indikator 7.1.1. Hvilke andre forhold må undersøkes før man kan vurdere om hele mål 7.1 er oppfylt?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.un.org/en/energy/page/sdg7-targets-indicators",
+        "section": "Target 7.1",
+        "text": "Bærekraftsmål 7.1 omfatter rimelige, pålitelige og moderne energitjenester. Indikator 7.1.1 måler andelen med tilgang til elektrisitet, mens 7.1.2 gjelder renere matlagingsløsninger.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.iea.org/articles/defining-energy-access-2020-methodology",
+        "section": "Energy access methodology",
+        "text": "IEAs energitilgangsbegrep omfatter pålitelig og økonomisk tilgjengelig elektrisitet og ren matlaging, med kapasitet til å dekke grunnleggende energibehov.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D54",
+    "domain": "antimikrobiell resistens",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan manglende bedring etter antibiotika ved en virusinfeksjon alene dokumentere at viruset har utviklet antibiotikaresistens?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/antimicrobial-resistance",
+        "section": "Definition",
+        "text": "Antimikrobiell resistens oppstår når blant annet bakterier, virus, sopp eller parasitter ikke lenger reagerer som forventet på antimikrobielle legemidler.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "section": "Appropriate antibiotic use",
+        "text": "Antibiotika virker ikke mot virus. Unødvendig antibiotikabruk kan gi bivirkninger og bidra til resistensproblemer.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D55",
+    "domain": "evolusjonsbiologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "I en liten isolert populasjon øker en genvariants frekvens. Hvordan kan en forsker undersøke om genetisk drift eller seleksjon er den mest plausible forklaringen?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.genome.gov/genetics-glossary/Genetic-Drift",
+        "section": "Definition",
+        "text": "Genetisk drift innebærer tilfeldige endringer i allelfrekvens, særlig merkbare i små isolerte populasjoner. Varianter kan forsvinne eller bli svært vanlige.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://openstax.org/books/biology/pages/18-1-understanding-evolution",
+        "section": "Natural selection",
+        "text": "Naturlig seleksjon kan endre populasjoner når individer med visse fordelaktige egenskaper får flere etterkommere.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D56",
+    "domain": "reallønn",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beregn endringen i reell gjennomsnittlig timelønn fra november 2025 til november 2026 ut fra de oppgitte tallene. Hva kan vi ikke si om den enkelte arbeidstaker?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/cpi/factsheets/income.htm",
+        "section": "Real income formula",
+        "text": "Realinntekt beregnes ved å dele nominell inntekt på prisindeksens endringsfaktor. Det gir kjøpekraft sammenlignet med basisperioden.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bls.gov/news.release/realer.htm",
+        "section": "Table A-1, November 2026, preliminary",
+        "text": "Tabell A-1 oppgir gjennomsnittlig timelønn for alle ansatte i privat ikke-landbrukssektor til 37,00 dollar i november 2025 og 38,10 i november 2026; tilsvarende CPI-U er 325,063 og 337,196. November 2026-tallene er foreløpige.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D57",
+    "domain": "klimapolitikk",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser en vellykket lokal klimatilpasning at tiltaket også har redusert globale klimagassutslipp?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-1/",
+        "section": "FAQ 1.1",
+        "text": "Klimagassreduksjon omfatter tiltak som begrenser utslipp til atmosfæren eller reduserer mengden klimagasser i atmosfæren.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers/",
+        "section": "Adaptation",
+        "text": "Tilpasning dreier seg om å håndtere faktiske eller forventede klimaforhold og virkninger. Dårlig utformet tilpasning kan blant annet øke utslipp eller flytte sårbarhet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D58",
+    "domain": "leseferdigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan en grunnleggende alfabetiseringsrate på 95 prosent omregnes direkte til andelen elever som når et bestemt PISA-nivå?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.unesco.org/en/legal-affairs/revised-recommendation-concerning-international-standardization-educational-statistics?hub=66535",
+        "section": "Definitions, 1978 recommendation",
+        "text": "UNESCOs statistiske anbefaling skiller grunnleggende lese- og skriveferdighet, knyttet til forståelse av en enkel hverdagstekst, fra funksjonell lese- og skrivekompetanse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.oecd.org/en/publications/how-does-pisa-define-and-measure-reading-literacy_efc4d0fe-en.html",
+        "section": "Reading literacy",
+        "text": "PISA legger vekt på å forstå, bruke, vurdere og reflektere over tekster for å nå mål og delta i samfunnet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D59",
+    "domain": "digital sikkerhet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "En arkivtjeneste lagrer både dokumenthash og digital signatur. Hvilke forskjellige kontroller kan de muliggjøre, og hva trenger man for å stole på avsenderidentiteten?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://csrc.nist.gov/glossary/term/hash_function",
+        "section": "Hash function",
+        "text": "En hashfunksjon beregner en representasjon basert på hele datainnholdet, ofte med fast lengde.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
+        "section": "Digital Signature Standard abstract",
+        "text": "Digitale signaturer kan brukes til å oppdage uautoriserte endringer og autentisere signaturens opphav.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D60",
+    "domain": "vannbalanse",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan redusert transpirasjon fra planter alene dokumentere at hele et områdes vannforbruk og øvrige vanntap har falt tilsvarende?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+        "section": "Evapotranspiration",
+        "text": "Evapotranspirasjon omfatter fordamping fra landoverflater og transpirasjon fra planter.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/media/images/evapotranspiration-sum-plant-transpiration-and-evaporation",
+        "section": "Landscape water consumption",
+        "text": "Landskapets vannbruk omfatter også vann som går tapt gjennom avrenning og dyp perkolasjon, i tillegg til evapotranspirasjon.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  }
+]
