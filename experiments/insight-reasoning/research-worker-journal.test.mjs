@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
 import {heatCase} from "./public-heat-case.mjs";
 import {emptyResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
-import {openResearchJournal,runPreparationRound} from "./research-worker-journal.mjs";
+import {openResearchJournal,runPreparationRound,runSourceCollectionRound} from "./research-worker-journal.mjs";
 const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce heat exposure.",bridge:"Cooling and vulnerability are distinct.",limitation:"No measured local outcome.",alternative:"Indoor cooling may help.",next_check:"Compare local cooling interventions."};
 const surface={id:"innsiktsmotor",products:["premisser"],ownerRepository:"EchoNetAHA/AHA-EchoNet",sourceRequirements:["traceable-source","claim-evidence","revision"],publicationGate:"owner-review-and-required-ci",adapter:null,schemaStatus:"unverified",coverage:null,writeEnabled:false,blocker:"Unverified adapter."};
 async function context(p=proposal){
@@ -62,4 +62,30 @@ test("attempt budget and manual stop are durable",async t=>{
 test("conflicting request parameters cannot silently replace a durable identity",async t=>{
  const f=await fixture(t),c=await context();await f.journal.enqueue(c);
  await assert.rejects(()=>f.journal.enqueue({...c,sourceBudget:8}),/research_identity_conflict/);
+});
+
+const mockSource=()=>new Response("<html><body>Public test material. Not a real source.</body></html>",{status:200,headers:{"content-type":"text/html"}});
+test("collection is bound to the approved plan and is not repeated after reopening",async t=>{
+ const f=await fixture(t),c={...await context(),sourcePlan:["epa-adapting-heat"]},q=f.journal;
+ await q.enqueue(c);assert.equal((await runPreparationRound(q,[c])).prepared,0);
+ let calls=0;const options={archiveDirectory:join(f.directory,"archive"),networkApproved:true,fetcher:async(url,opts)=>{calls++;assert.equal(url,"https://www.epa.gov/heatislands/adapting-heat");assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");assert.equal((await q.snapshot()).attempts,1);return mockSource();}};
+ const r=await runSourceCollectionRound(q,[c],options);assert.equal(r.archived,1);assert.equal(r.source_requests,1);assert.equal(r.receipts[0].claim_status,"not_reviewed");
+ assert.equal((await q.snapshot()).rows[0].state,"collected");assert.match(await readFile(join(options.archiveDirectory,r.receipts[0].archive_ref),"utf8"),/Public test material/);
+ assert.equal((await runSourceCollectionRound(await f.reopen(),[c],options)).archived,0);assert.equal(calls,1);
+});
+test("collection refuses unapproved plans, changed context and missing network authorization",async t=>{
+ const f=await fixture(t),c={...await context(),sourcePlan:["epa-adapting-heat"]},q=f.journal;
+ await assert.rejects(async()=>q.enqueue({...c,sourcePlan:["http://127.0.0.1"]}),/unapproved_source_plan/);
+ await q.enqueue(c);
+ const options={archiveDirectory:join(f.directory,"archive"),fetcher:async()=>{throw Error("unexpected request");}};
+ await assert.rejects(()=>runSourceCollectionRound(q,[c],options),/explicit_source_retrieval/);
+ const r=await runSourceCollectionRound(q,[{...c,sourceBudget:2}],{...options,networkApproved:true});
+ assert.equal(r.source_requests,0);assert.equal((await q.snapshot()).attempts,0);
+});
+test("failed network response consumes the reservation, holds and stops without retry",async t=>{
+ const f=await fixture(t),c={...await context(),sourcePlan:["epa-adapting-heat"]},q=f.journal;await q.enqueue(c);
+ let calls=0;const options={archiveDirectory:join(f.directory,"archive"),networkApproved:true,fetcher:async()=>{calls++;return new Response("Forbidden",{status:403});}};
+ const r=await runSourceCollectionRound(q,[c],options);assert.equal(r.archived,0);assert.equal(r.held,1);
+ assert.equal((await q.snapshot()).rows[0].state,"held");assert.equal((await q.snapshot()).stopped,true);
+ assert.equal((await runSourceCollectionRound(q,[c],options)).source_requests,0);assert.equal(calls,1);
 });
