@@ -45,7 +45,7 @@ async function fetchCandidate(c,{transport=globalThis.fetch}={}){
 function validateReceipt(c,r){
  if(r?.id!==c.id||r.url!==c.url||r.status!=="retrieved-awaiting-factual-review"||r.relevance!=="not-assessed"||r.independence!=="not-established"||r.publicationAllowed!==false||typeof r.bytesBase64!=="string"||r.bytesBase64.length>Math.ceil(MAX_BYTES/3)*4)throw Error("Invalid candidate receipt");
  const raw=Buffer.from(r.bytesBase64,"base64");
- if(!raw.length||raw.toString("base64")!==r.bytesBase64||raw.length!==r.byteCount||hash(raw)!==r.sha256)throw Error("Invalid candidate bytes");
+ if(!raw.length||raw.length>MAX_BYTES||raw.toString("base64")!==r.bytesBase64||raw.length!==r.byteCount||hash(raw)!==r.sha256)throw Error("Invalid candidate bytes");
  const text=new TextDecoder("utf-8",{fatal:true}).decode(raw);
  if(!text.trim()||text.includes("\0")||!new RegExp("(?:Request for Comments:\\s*|RFC\\s+)"+c.rfcNumber+"\\b","i").test(text.slice(0,4000)))throw Error("Invalid candidate identity marker");
  return {id:r.id,url:r.url,byteCount:r.byteCount,sha256:r.sha256,bytesBase64:r.bytesBase64,status:r.status,relevance:r.relevance,independence:r.independence,publicationAllowed:false};
@@ -75,7 +75,7 @@ async function runQueue({filename,packet,options={},acquisition=fetchCandidate})
  return {version:23,mode:acquisition===fetchCandidate?"live-rfc-source-inspection":"injected-test",plan,selectedJobs:jobs.length,retrieved:jobs.filter(x=>x.state==="retrieved").length,failed:jobs.filter(x=>x.state==="failed").length,reserved:jobs.filter(x=>x.state==="reserved").length,deferred:plan.candidates.length-jobs.length,jobs,modelCalls:0,independentApprovals:0,publicationAllowed:false,productionEnabled:false};
  }finally{db.close();}
 }
-module.exports={planQueue,fetchCandidate,runQueue};
+module.exports={planQueue,fetchCandidate,runQueue,validateReceipt};
 if(require.main===module){
  const fs=require("node:fs");
  (async()=>{if(process.argv.length!==4)throw Error("Usage: node scripts/knowledge-generator-research-queue.cjs PACKET ABSOLUTE_LEDGER");const f=process.argv[2],s=fs.statSync(f);if(!s.isFile()||s.size>4*1024*1024)throw Error("Invalid packet size");const result=await runQueue({packet:JSON.parse(fs.readFileSync(f,"utf8")),filename:process.argv[3]});console.log(JSON.stringify(result,null,2));if(result.failed||result.reserved||result.retrieved!==result.selectedJobs)process.exitCode=1;})().catch(e=>{console.error("Research queue stopped: "+e.message);process.exitCode=1;});
