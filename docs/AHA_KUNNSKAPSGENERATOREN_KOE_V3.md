@@ -1,0 +1,9 @@
+# Kunnskapsgeneratoren V3 – prioritert kontrollkø
+
+Status: første deterministiske arbeidsplan, ingen autonom drift. Bygger på V2.2 (#1483). Første kø inneholder ti kontrolloppgaver avledet fra dokumenterte inventarfunn. Ingen produksjonsjobber. Alle oppgaver har stabil ID, ansvarlig repo, kildecommit/blob, type, prioriteringsgrunn, avhengigheter og blokkering. Frosset kø: data/kunnskapsgenerator/queue.v3.json.
+
+Prioritering er foreslått policy, ikke målt faglig nytte: 1) register-, manifest- og eksisterende vurderingskø; 2) avstemming av import/plan; 3) kandidat- og kildekontroll; 4) redaksjonell gjennomgang. Stabil ID bryter lik prioritet. Klisjébibliotekets redaksjonelle kontroll avhenger av kildekontrollen. Ingen generell prioritering mellom fremtidige fagområder er vedtatt.
+
+Identiske funn dedupliseres, motstridende funn med samme ID avvises. Ny kildeversjon åpner ny vurdering og bevarer tidligere evidens og status. Oppgaver som ikke gjenfinnes beholdes blokkert, ikke markert ferdig. Eksisterende arbeid kan registreres som overlapp, men denne puljen har ikke gjennomført faktisk avstemming av åpne PR-er per flate; alle oppgaver forblir blokkert. recordReview er en ren funksjon som krever eksplisitt beslutning, reviewer, begrunnelse, referanse og eksakt kildeidentitet. Den autentiserer ikke revieweren og kan ikke aktivere produksjon. Ingen lease, serverkø, nettverkskall, modellbruk eller målrepo-skriving. Versjonert JSON er første vedvarende rapport, ikke en transaksjonell runtime-kø. Neste: reell avstemming mot pågående arbeid, eiergodkjent review, vedvarende kø med konkurransekontroll, og deretter kildeinnhenting og avgrensede kandidater.
+
+Kjør node scripts/knowledge-generator-queue.cjs for deterministisk rapport. Test: node tests/aha-kunnskapsgenerator-queue-v3.test.cjs (28 direkte JS-kontroller bestått ved opprettelse; tre ekstra regresjonskontroller for bevaring av reviewbeslutning lagt til; full CI gjenstår).

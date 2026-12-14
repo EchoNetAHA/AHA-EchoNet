@@ -1,0 +1,293 @@
+{
+  "version": 3,
+  "mode": "review-only",
+  "writeEnabled": false,
+  "productionJobs": 0,
+  "sourceInventoryVersion": "2.2",
+  "summary": {
+    "total": 10,
+    "observed": 10,
+    "blocked": 10,
+    "withDependencies": 1,
+    "byTier": {
+      "1": 4,
+      "2": 2,
+      "3": 2,
+      "4": 2
+    }
+  },
+  "tasks": [
+    {
+      "id": "kg-review:fagverk:empty:religion",
+      "surfaceId": "fagverk",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "kind": "registry-reconciliation",
+      "detail": "religion: no registered chapters; reconcile existing content before production.",
+      "taskType": "review",
+      "priorityTier": 1,
+      "priorityReason": "Resolve registry identity before new content",
+      "evidence": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/fagverk/fagverk_registry.json",
+        "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+        "blob": "b744586bd8d1abb5a357af706deb43e1195cf65a"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:hg-knowledge:emne-review",
+      "surfaceId": "hg-knowledge",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "kind": "existing-review-queue",
+      "detail": "Existing emne-link review queue must be reconciled; do not generate replacement knowledge.",
+      "taskType": "review",
+      "priorityTier": 1,
+      "priorityReason": "Reuse existing review work rather than duplicate",
+      "evidence": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/knowledge/knowledge_emne_review_queue.generated.json",
+        "commit": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+        "blob": "a1ee4bc47fa56a5cbfb9fe4f99991a3b49ca8810"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:hg-stories:entity-reference",
+      "surfaceId": "hg-stories",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "kind": "manifest-reconciliation",
+      "detail": "Some references have no entity_id; determine whether batch references are intentional.",
+      "taskType": "review",
+      "priorityTier": 1,
+      "priorityReason": "Resolve manifest reference before production",
+      "evidence": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/stories/stories_manifest.json",
+        "commit": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+        "blob": "e468bc1bd4ae4d2391be3dbc628d74d9810e81b0"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+      "surfaceId": "leksikon",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "kind": "manifest-path-reconciliation",
+      "detail": "Nonstandard manifest path: leksikon/places/oslo/by/leksikon_vaalerenga.json; verify resolution without automatic changes.",
+      "taskType": "review",
+      "priorityTier": 1,
+      "priorityReason": "Resolve source reference before production",
+      "evidence": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/leksikon/manifest.json",
+        "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+        "blob": "d521cd3a51fe057252571777062b332c046cf506"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:akademi-skrivekunst:import-review",
+      "surfaceId": "akademi-skrivekunst",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "kind": "import-snapshot-review",
+      "detail": "Import manifest is explicitly unreviewed. Reconcile against current course content and course standard before planning.",
+      "taskType": "review",
+      "priorityTier": 2,
+      "priorityReason": "Establish current content before planning",
+      "evidence": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "akademi/skrivekunst/AHA_IMPORT_MANIFEST.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "429451f717fce8eb63a7e0642b7892f1d6e2fcaa"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:regjeringsbibliotek:measurement-review",
+      "surfaceId": "regjeringsbibliotek",
+      "ownerRepository": "Paradispartiet/Paradispartiet",
+      "kind": "historical-plan-reconciliation",
+      "detail": "Historical measurement plan has null result fields; check newer completed work before scheduling measurements.",
+      "taskType": "review",
+      "priorityTier": 2,
+      "priorityReason": "Check newer results before commissioning work",
+      "evidence": {
+        "repository": "Paradispartiet/Paradispartiet",
+        "path": "docs/REGJERING-MAALEREGISTER-R091.json",
+        "commit": "b3bd814fc324c98b579d3e3f9cd999ceeefab4c3",
+        "blob": "9935ac9d21830849573cbed366d8e63a545a9378"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:klisjebibliotek:source-review",
+      "surfaceId": "klisjebibliotek",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "kind": "source-status-review",
+      "detail": "Some entries have no source marked verified; review before proposing new content.",
+      "taskType": "review",
+      "priorityTier": 3,
+      "priorityReason": "Review missing recorded source status",
+      "evidence": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "knowledge/klisjebibliotek/nb.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "d80c51a86febd137312c92d586a425af1a571df2"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:sprakbibliotek:candidates",
+      "surfaceId": "sprakbibliotek",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "kind": "candidate-review",
+      "detail": "Registered lexical candidates require review; source availability does not establish definition or etymology.",
+      "taskType": "review",
+      "priorityTier": 3,
+      "priorityReason": "Review existing candidates before expansion",
+      "evidence": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "knowledge/sprakbibliotek/intake.nb.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "bf3c651a4c0224e2b1c7e15460f0bb4358194ed1"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:atlas-dikotomi:editorial-review",
+      "surfaceId": "atlas-dikotomi",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "kind": "editorial-status-review",
+      "detail": "Draft articles require full-text and source review before production approval.",
+      "taskType": "review",
+      "priorityTier": 4,
+      "priorityReason": "Review editorial quality after source and registry checks",
+      "evidence": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:klisjebibliotek:draft-review",
+      "surfaceId": "klisjebibliotek",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "kind": "editorial-status-review",
+      "detail": "Draft status is preserved independently of recorded source verification.",
+      "taskType": "review",
+      "priorityTier": 4,
+      "priorityReason": "Review editorial quality after source and registry checks",
+      "evidence": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "knowledge/klisjebibliotek/nb.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "d80c51a86febd137312c92d586a425af1a571df2"
+      },
+      "history": [],
+      "reviewStatus": "pending-review",
+      "observationStatus": "observed",
+      "workCheck": null,
+      "dependencies": [
+        "kg-review:klisjebibliotek:source-review"
+      ],
+      "executionStatus": "blocked",
+      "blockers": [
+        "manual-review-only",
+        "current-work-reconciliation-required"
+      ],
+      "productionAllowed": false
+    }
+  ]
+}

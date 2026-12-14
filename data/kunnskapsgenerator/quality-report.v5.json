@@ -1,0 +1,132 @@
+{
+  "version": 5,
+  "mode": "quality-report-only",
+  "pilotId": "kg-pilot:source-provenance-v1",
+  "structurePassed": 3,
+  "sourceSupportedDescriptions": 2,
+  "proposals": 1,
+  "independentlyApproved": 0,
+  "publicationAllowed": 0,
+  "writeEnabled": false,
+  "results": [
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:fagverk",
+      "targetSurface": "fagverk",
+      "structuralStatus": "passed",
+      "sourceRecheckStatus": "recorded-not-independent",
+      "claimAssessments": [
+        {
+          "claimId": "provenance-model",
+          "status": "supported-description",
+          "documentCount": 1,
+          "declaredOriginGroups": 1,
+          "independentSourceCount": null
+        },
+        {
+          "claimId": "reports-versus-studies",
+          "status": "supported-description",
+          "documentCount": 1,
+          "declaredOriginGroups": 1,
+          "independentSourceCount": null
+        },
+        {
+          "claimId": "aha-source-rule",
+          "status": "proposal-only",
+          "documentCount": 2,
+          "declaredOriginGroups": 2,
+          "independentSourceCount": null
+        }
+      ],
+      "exactPilotDuplicateStatus": "no-duplicate-target-id",
+      "targetCorpusDuplicateStatus": "not-checked",
+      "targetSchemaStatus": "not-checked",
+      "independentReviewStatus": "not-reviewed",
+      "publicationAllowed": false,
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    },
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:akademi-skrivekunst",
+      "targetSurface": "akademi-skrivekunst",
+      "structuralStatus": "passed",
+      "sourceRecheckStatus": "recorded-not-independent",
+      "claimAssessments": [
+        {
+          "claimId": "reports-versus-studies",
+          "status": "supported-description",
+          "documentCount": 1,
+          "declaredOriginGroups": 1,
+          "independentSourceCount": null
+        },
+        {
+          "claimId": "aha-source-rule",
+          "status": "proposal-only",
+          "documentCount": 2,
+          "declaredOriginGroups": 2,
+          "independentSourceCount": null
+        }
+      ],
+      "exactPilotDuplicateStatus": "no-duplicate-target-id",
+      "targetCorpusDuplicateStatus": "not-checked",
+      "targetSchemaStatus": "not-checked",
+      "independentReviewStatus": "not-reviewed",
+      "publicationAllowed": false,
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    },
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:innsiktsmotor",
+      "targetSurface": "innsiktsmotor",
+      "structuralStatus": "passed",
+      "sourceRecheckStatus": "recorded-not-independent",
+      "claimAssessments": [
+        {
+          "claimId": "provenance-model",
+          "status": "supported-description",
+          "documentCount": 1,
+          "declaredOriginGroups": 1,
+          "independentSourceCount": null
+        },
+        {
+          "claimId": "reports-versus-studies",
+          "status": "supported-description",
+          "documentCount": 1,
+          "declaredOriginGroups": 1,
+          "independentSourceCount": null
+        },
+        {
+          "claimId": "aha-source-rule",
+          "status": "proposal-only",
+          "documentCount": 2,
+          "declaredOriginGroups": 2,
+          "independentSourceCount": null
+        }
+      ],
+      "exactPilotDuplicateStatus": "no-duplicate-target-id",
+      "targetCorpusDuplicateStatus": "not-checked",
+      "targetSchemaStatus": "not-checked",
+      "independentReviewStatus": "not-reviewed",
+      "publicationAllowed": false,
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    }
+  ]
+}
