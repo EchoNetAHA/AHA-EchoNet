@@ -5,6 +5,7 @@ import {compareOrganization} from "./organization-delta.mjs";
 import {emptyLiving,followConcept,unfollowConcept,buildLivingViews,loadLiving,saveLiving} from "./living-collections.mjs";
 import {prepareInvestigationCatalog} from "./investigation-catalog.mjs";
 import {renderPremiseEditor} from "./premise-editor.mjs";
+import {extractPremiseCandidates} from "./premise-discovery.mjs";
 const $=id=>document.getElementById(id);
 const apis={retrieval:window.AHASemanticRetrieval,projection:window.AHASemanticProjectionsV2},graphApi=window.AHAKnowledgeGraphIntelligence;
 function example(){
@@ -108,7 +109,7 @@ function render(){
  if(selected.work_kind==="source_pair"){
   detail.append(el("p",selected.handoff.question));
   for(const source of selected.handoff.sources)detail.append(el("h3","Kilde "+source.id),el("p",source.text));
-  renderPremiseEditor({mount:detail,sources:selected.handoff.sources,question:selected.handoff.question,check:(question,curation)=>prepareInvestigationCatalog({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation})});
+  renderPremiseEditor({mount:detail,sources:selected.handoff.sources,question:selected.handoff.question,discover:question=>extractPremiseCandidates({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question}),check:(question,curation)=>prepareInvestigationCatalog({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation})});
  }else detail.textContent="Undersøk grafoppgaven: "+(kinds[selected.investigation.kind]??selected.investigation.kind)+". Nodereferanser er ikke kildebevis.";
 }
 const runner=createLocalChangeRunner({target:window,document,read:()=>readApprovedArticles({storage:localStorage}),onSnapshot(next){
