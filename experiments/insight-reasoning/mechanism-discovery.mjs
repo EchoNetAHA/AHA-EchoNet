@@ -131,7 +131,7 @@ export async function runMechanismTrial({client,model,input,optIn=false,anchorMo
    const quarantine=[...(concepts.quarantine??[]),...(structured.quarantine??[])];
    if(quarantine.length){
     const {answer,...rest}=structured;
-    return {status:"partial_trial",id:data.id,model,calls,baseline,research_draft:answer,structured:{...rest,status:"partial_research",quarantine},policy:policy(),comparison_status:"incomplete_not_scoreable"};
+    return {status:"partial_trial",id:data.id,model,calls,baseline,research_draft:answer,structured:{...rest,status:"partial_research",complete:false,quarantine},policy:policy(),comparison_status:"incomplete_not_scoreable"};
    }
    return {status:"paired_trial_ready",id:data.id,model,calls,baseline,structured,policy:policy(),comparison_status:"independent_review_required"};
   }
