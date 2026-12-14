@@ -34,3 +34,4 @@ import "../experiments/insight-reasoning/investigation-catalog.test.mjs";
 import "../experiments/insight-reasoning/premise-discovery.test.mjs";
 import "../experiments/insight-reasoning/hosted-tankekraft-heat.test.mjs";
 import "../experiments/insight-reasoning/investigation-followup.test.mjs";
+import "../experiments/insight-reasoning/research-agenda.test.mjs";
