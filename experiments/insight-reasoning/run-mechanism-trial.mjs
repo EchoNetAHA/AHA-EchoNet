@@ -39,9 +39,9 @@ const hosted={responses:{create:async request=>{
 const client=mode==="direct"?new OpenAI({maxRetries:0,timeout:60000}):hosted;
 let calls=0;
 for(const input of selected){
- const result=await runMechanismTrial({client,model,input,optIn:true});
+ const result=await runMechanismTrial({client,model,input,optIn:true,anchorMode:"span_ids"});
  calls+=result.calls;
- console.log(JSON.stringify({id:input.id,development_only:true,provider:mode,strict_schema_enforced_by_provider:mode==="direct",token_limit_enforced_by_client_request:mode==="direct",source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
+ console.log(JSON.stringify({id:input.id,development_only:true,anchor_mode:"span_ids",provider:mode,strict_schema_enforced_by_provider:mode==="direct",token_limit_enforced_by_client_request:mode==="direct",source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
  if(result.status!=="paired_trial_ready"){
   console.error(JSON.stringify({id:input.id,status:result.status,reason:result.reason,calls:result.calls,diagnostic:result.diagnostic??null}));
   process.exitCode=1;break;
