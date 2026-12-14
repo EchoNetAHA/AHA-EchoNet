@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {listMechanismTemplates,assessMechanismCandidate,mechanismEvidenceRequirements,assessExplanatoryBasis} from "./mechanism-register.mjs";
+import {listMechanismTemplates,assessMechanismCandidate,mechanismEvidenceRequirements,assessExplanatoryBasis,planExplanatoryInvestigation} from "./mechanism-register.mjs";
 const templates=listMechanismTemplates();
 const scope={population:"synthetic system",setting:"model",outcome:"change",period:"2025",condition:"specified"};
 const proposal={mechanism_id:"feedback",domain:"ecology",claim:"A feedback loop may operate.",roles:{driver:"Population",effect:"Resource availability",return_path:"Resource effect on population"},boundary:"Synthetic ecosystem only.",alternative:"External resource shocks.",next_check:"Observe both directions over time."};
@@ -77,4 +77,49 @@ test("known contradiction cannot be hidden by excluding the source from binding"
 });
 test("complete curated explanatory basis is ready only for independent review",()=>{
  const r=assessExplanatoryBasis(stronger());assert.equal(r.status,"needs_independent_explanatory_review");assert.equal(r.policy.mechanism_verified,false);assert.equal(r.policy.causal_conclusion_verified,false);assert.equal(r.policy.automatic_promotion,false);
+});
+
+test("each exploratory mechanism exposes four research questions, not new evidence",()=>{
+ for(const t of templates){
+  const p={...proposal,mechanism_id:t.id,roles:Object.fromEntries(t.roles.map((k,i)=>[k,"Role "+i]))};
+  const r=planExplanatoryInvestigation({proposal:p});
+  assert.equal(r.status,"research_gaps_identified");assert.equal(r.tasks.length,4);
+  assert.deepEqual(r.tasks.map(x=>x.check_id),[...t.checks,"rival_explanation"]);
+  assert.ok(r.tasks.every(x=>x.state==="not_assessed"&&x.question&&x.evidence_status==="not_resolved"));
+  assert.equal(r.automatic_enqueue,false);assert.equal(r.source_retrieval,false);assert.equal(r.policy.model_calls,0);
+ }
+});
+test("research plan differentiates weak evidence from curated support",()=>{
+ const r=planExplanatoryInvestigation({proposal,catalog});
+ assert.deepEqual(r.tasks.map(x=>x.check_id),["forward_link","return_link","rival_explanation"]);
+ assert.deepEqual(r.checks.map(x=>x.state),["weak","weak","curated_support","not_assessed"]);
+});
+test("research plan retains missing checks alongside weak and rival evidence gaps",()=>{
+ const r=planExplanatoryInvestigation({proposal,catalog:{...catalog,bindings:bindings.slice(0,1)}});
+ assert.deepEqual(r.checks.map(x=>x.state),["weak","not_assessed","not_assessed","not_assessed"]);
+});
+test("research plan identifies contrary evidence even before other checks are fulfilled",()=>{
+ const v=stronger();const quote="Synthetic comparison contradicts the alleged feedback direction.";
+ v.catalog.sources[1].text+=" "+quote;
+ v.catalog.assessments.push({premise_id:"p0",source_id:"B",relation:"contradicts",reason:"Synthetic contrary observation.",quotes:[quote],scope,strength:"causal"});
+ v.catalog.bindings=v.catalog.bindings.slice(0,1);
+ const r=planExplanatoryInvestigation(v);
+ assert.equal(r.tasks[0].task_type,"resolve_counterevidence");assert.deepEqual(r.tasks[0].counterevidence,["B"]);
+ assert.ok(r.tasks.some(t=>t.check_id==="return_link"));
+});
+test("research plan flags incompatible contexts and reused rival premise",()=>{
+ const v=stronger();const other={...scope,population:"other system"};
+ v.catalog.premises[3].scope=other;v.catalog.assessments[3].scope=other;v.alternative_binding.scope=other;
+ assert.ok(planExplanatoryInvestigation(v).tasks.some(t=>t.check_id==="comparable_context"));
+ const q=stronger();q.alternative_binding.premise_id="p0";
+ assert.equal(planExplanatoryInvestigation(q).checks.at(-1).state,"invalid");
+});
+test("complete editorial basis produces review requirement, never automatic approval",()=>{
+ const r=planExplanatoryInvestigation(stronger());
+ assert.equal(r.status,"needs_independent_review");assert.equal(r.tasks.length,0);assert.equal(r.policy.mechanism_verified,false);
+ assert.equal(r.policy.automatic_promotion,false);
+});
+test("invalid mechanism or catalog cannot create research tasks",()=>{
+ assert.equal(planExplanatoryInvestigation({proposal:{...proposal,mechanism_id:"invented"}}).status,"blocked");
+ assert.equal(planExplanatoryInvestigation({proposal,catalog:{...catalog,domain:"economics"}}).status,"blocked");
 });
