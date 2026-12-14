@@ -1,7 +1,7 @@
 // Research-only discovery and paired evaluation. Model output remains a proposal.
 // No editor approvals are manufactured. No automatic retries or writes.
 import {discoverConcepts,buildDiscoverySpans,spanEvidenceSchema,expandSpanEvidence} from "./concept-discovery.mjs";
-import {listMechanismTemplates,assessMechanismCandidate} from "./mechanism-register.mjs";
+import {listMechanismTemplates,assessMechanismCandidate,planExplanatoryInvestigation} from "./mechanism-register.mjs";
 const str={type:"string"},arr=items=>({type:"array",items});
 const obj=properties=>({type:"object",properties,required:Object.keys(properties),additionalProperties:false});
 const templates=listMechanismTemplates();
@@ -54,7 +54,7 @@ export function checkMechanismDiscovery(input,rawConcepts,proposal){
   }
   const checked=assessMechanismCandidate({proposal:{mechanism_id:t.id,domain:data.domain,claim:c.claim,roles,boundary:c.boundary,alternative:c.alternative,next_check:c.next_check}});
   if(checked.status!=="exploratory_only")return blocked("mechanism_structure_rejected");
-  candidates.push({mechanism_id:t.id,role_mapping:c.roles.map(r=>({...r})),evidence,...checked});
+  candidates.push({mechanism_id:t.id,role_mapping:c.roles.map(r=>({...r})),evidence,...checked,investigation_plan:planExplanatoryInvestigation({proposal:checked.candidate})});
  }
  return {status:candidates.length?"exploratory_candidates":"no_mechanism_candidates",answer:proposal.answer,unresolved:proposal.unresolved,concepts,candidates,policy:policy(),comparison_status:"independent_review_required"};
 }
