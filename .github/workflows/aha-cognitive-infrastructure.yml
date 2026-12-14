@@ -27,6 +27,8 @@ jobs:
         env:
           AHA_GENERATOR_ROOT: .
         run: node --test tests/aha-cognitive-v32-bridge.test.mjs
+      - name: Verify recursive generator and graph compatibility without live HTTP
+        run: node tests/aha-kunnskapsgenerator-recursive-discovery-v33.test.cjs
       - uses: actions/checkout@v5
         with:
           ref: f083da18d7529e02abaf500cedd846fd71ad5441
