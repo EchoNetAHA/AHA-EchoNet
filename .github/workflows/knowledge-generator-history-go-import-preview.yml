@@ -1,0 +1,39 @@
+name: Knowledge generator public History Go import preview
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-history-go-import-preview.yml'
+      - 'scripts/knowledge-generator-history-go-import-preview.cjs'
+permissions:
+  contents: read
+jobs:
+  import-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build noncanonical import proposal from actual source and target bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          node tests/aha-kunnskapsgenerator-history-go-import-preview-v42.test.cjs
+          D="$RUNNER_TEMP/kg-import"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
+          node scripts/knowledge-generator-history-go-import-preview.cjs "$D" > "$RUNNER_TEMP/kg-import-preview.json"
+          node -e 'const {plan:p,capture:c}=require(process.argv[1]);if(p.summary.products!==17||p.summary.mappedProducts+p.summary.heldProducts!==17||p.summary.existingRecordsRemoved!==0||p.summary.canonicalWrites!==0||p.canonicalPatch!==null||p.publicationAllowed!==false||p.target.commit!==c.commit||p.registryProposals.claims.some(x=>x.status!=="proposed-review-not-verified"))process.exit(1);console.log(JSON.stringify({targetCommit:p.target.commit,summary:p.summary,appendChecks:p.appendChecks,held:p.held,importDigest:p.importDigest},null,2))' "$RUNNER_TEMP/kg-import-preview.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-history-go-import-preview
+          path: ${{ runner.temp }}/kg-import-preview.json
+          retention-days: 14
