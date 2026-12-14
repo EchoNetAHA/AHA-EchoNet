@@ -18,3 +18,4 @@ import "../experiments/insight-reasoning/analytical-objects.test.mjs";
 import "../experiments/insight-reasoning/association-bridge.test.mjs";
 import "../experiments/insight-reasoning/concept-relations.test.mjs";
 import "../experiments/insight-reasoning/tankekraft-queue.test.mjs";
+import "../experiments/insight-reasoning/graph-signals.test.mjs";
