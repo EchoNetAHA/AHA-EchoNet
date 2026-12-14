@@ -11,7 +11,7 @@ export function planCognitiveCycle({agenda,...options}){
  const current=reconcileResearchAgenda({agenda,documents:options.documents,completeSnapshot:options.completeSnapshot??false});
  const tasks=selectWork({state:work.state,documents:options.documents,graph:options.graph,graphApi:options.graphApi,limit:6});
  const research=currentResearch({agenda:current,documents:options.documents});
- return {state:work.state,agenda:current,added:work.added,tasks,research,
+ return {state:work.state,agenda:current,added:work.added,tasks,research,associationPass:work.association.pass,
   continuation:prioritizeContinuation({state:work.state,documents:options.documents,tasks,research}),
   policy:{model_calls:0,canonical_write:false,signals_are_evidence:false}};
 }
