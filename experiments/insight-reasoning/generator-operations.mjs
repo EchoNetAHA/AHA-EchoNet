@@ -39,7 +39,7 @@ export function assessOperations(status,{now=Date.now(),intervalMs=30*60_000,gra
  if(now<(s.finishedAt??s.startedAt))return {health:"clock_regression",attempts:s.attempts,publicationAllowed:false};
  const age=s.lastSuccess?now-s.lastSuccess.at:null;
  const health=s.status==="running"?(now-s.startedAt>runLimitMs?"interrupted_or_overdue":"running"):s.status==="blocked"?"blocked":age>intervalMs+graceMs?"overdue":s.lastSuccess.mode==="injected-test"?"test_only":"healthy";
- return {health,status:s.status,attempts:s.attempts,completed:s.completed,blocked:s.blocked,interrupted:s.interrupted,consecutiveFailures:s.consecutiveFailures,lastSuccessAgeMs:age,lastSuccess:s.lastSuccess,reason:s.reason,publicationAllowed:false};
+ return {health,status:s.status,attempts:s.attempts,completed:s.completed,blocked:s.blocked,interrupted:s.interrupted,consecutiveFailures:s.consecutiveFailures,lastSuccessAgeMs:age,lastSuccess:s.lastSuccess?{at:s.lastSuccess.at,revision:s.lastSuccess.revision,acquiredSources:s.lastSuccess.acquiredSources,sourceJobs:s.lastSuccess.sourceJobs,snapshotGeneratedAt:s.lastSuccess.snapshotGeneratedAt,mode:s.lastSuccess.mode}:null,reason:s.reason,publicationAllowed:false};
 }
 export async function readOperationsHealth({directory,...options}={}){
  if(typeof directory!=="string"||!isAbsolute(directory))fail("invalid_schedule_configuration");
