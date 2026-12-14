@@ -73,3 +73,46 @@ test("continuation resumes curation and then promotes hypothesis review without 
  const e=await f.run({now:5});
  assert.equal(e.continuation.length,1);assert.equal(e.continuation[0].kind,"review_hypothesis");assert.equal(e.continuation[0].id,d.id);
 });
+
+const organizedInsight=(id,text,doc)=>({id,revision:"1",approved_for_local_analysis:true,public_research_approved:true,organization_source_refs:[{id:doc.id,revision:doc.revision,url:doc.url}],source_event_id:"source_"+id,source_text_hash:"a".repeat(64),semantic_concepts:["heat","cooling"],candidate:{insight:text,type:"principle",causal_status:"not_causal",evidence:[{quote:"Synthetic first evidence for "+id+".",role:"supports"},{quote:"Synthetic second evidence for "+id+".",role:"supports"}]},gate_decision:{eligible_for_insight_review:true,blocking_reasons:[],metrics:{quality_score:0.86}}});
+function organize(f){
+ f.snapshot.completeOrganization=true;
+ f.snapshot.subscriptions={schema:"aha_living_collections_v1",subscriptions:[{concept:"heat",created_at:1}]};
+ f.snapshot.insights=[organizedInsight("i1","Heat adaptation includes multiple kinds of cooling.",f.snapshot.documents[0]),organizedInsight("i2","Cooling interventions must account for vulnerability to heat.",f.snapshot.documents[1])];
+}
+test("existing projections and living collections update across cognitive restarts",async t=>{
+ const f=await fixture(t);organize(f);
+ const a=await f.run(),b=await f.run({now:2});
+ assert.equal(a.organization.collections[0].documents.length,2);
+ assert.ok(a.organization.previews.lists.length);assert.ok(a.organization.previews.paths.length);
+ assert.equal(a.organization.collection_changes.added,1);assert.equal(b.organization.collection_changes.unchanged,1);
+ assert.ok(Object.values(b.organization.changes.changes).every(x=>!x.added.length&&!x.changed.length&&!x.withdrawn.length));
+ f.snapshot.documents.push({...f.snapshot.documents[0],id:"c",url:"https://example.org/c",revision:"1",text:"Synthetic additional heat material."});
+ const c=await f.run({now:3});
+ assert.equal(c.organization.collections[0].documents.length,3);assert.equal(c.organization.collection_changes.changed,1);
+ const raw=await readFile(join(f.directory,"cognitive.json"),"utf8");
+ assert.ok(!raw.includes(f.snapshot.insights[0].candidate.insight));assert.ok(!raw.includes(f.snapshot.documents[2].text));
+ assert.equal(c.organization.policy.lists_write,false);
+});
+test("revocation removes source-dependent insights and stale memberships from current view",async t=>{
+ const f=await fixture(t);organize(f);await f.run();
+ f.snapshot.documents[0].public_research_approved=false;
+ const b=await f.run({now:2});
+ assert.equal(b.organization.collections[0].documents.length,1);
+ assert.ok(b.organization.collections[0].insights.every(i=>!i.member_ids.includes("i1")));
+ assert.equal(b.organization.collection_changes.changed,1);
+});
+test("unavailable organization snapshot does not report deletion",async t=>{
+ const f=await fixture(t);organize(f);await f.run();
+ f.snapshot.completeOrganization=false;
+ const b=await f.run({now:2});assert.equal(b.organization,null);
+ f.snapshot.completeOrganization=true;
+ const c=await f.run({now:3});assert.equal(c.organization.collection_changes.unchanged,1);
+});
+test("changed insight without revision and changed subscription during cycle fail closed",async t=>{
+ const f=await fixture(t);organize(f);await f.run();
+ f.snapshot.insights[0].candidate.insight+=" Edited.";
+ await assert.rejects(()=>f.run({now:2}),/source_revision_required/);
+ f.snapshot.insights[0].revision="2";
+ let reads=0;await assert.rejects(()=>f.run({now:3,readSnapshot:async()=>{const s=structuredClone(f.snapshot);if(++reads===2)s.subscriptions.subscriptions=[];return s;}}),/snapshot_changed_during_cycle/);
+});
