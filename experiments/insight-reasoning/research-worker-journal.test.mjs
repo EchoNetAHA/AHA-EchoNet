@@ -4,7 +4,7 @@ import {mkdtemp,rm,readFile,writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {reviewCollectedSource} from "./collected-source-review.mjs";
 import {reassessCollectedMechanism} from "./mechanism-reassessment.mjs";
-import {readMechanismHistory,recordMechanismReassessment} from "./mechanism-history.mjs";
+import {readMechanismHistory,recordMechanismReassessment,replayMechanismHistory} from "./mechanism-history.mjs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
@@ -288,4 +288,50 @@ test("concurrent history writers cannot commit two revisions against the same he
  assert.equal(results.filter(r=>r.status==="history_recorded").length,1);
  assert.ok(results.some(r=>["history_locked","stale_history_head"].includes(r.reason)));
  assert.equal((await readMechanismHistory(o.directory)).count,1);
+});
+
+async function replayFixture(t){
+ const c=await reassessmentFixture(t),first={...c,collection:{...c.collection,review:{...c.collection.review,relation:"uncertain",locator:null}}};
+ const a=await recordMechanismReassessment(historyOptions(first));assert.equal(a.status,"history_recorded");
+ const second={...c,catalog:a.reassessment.catalog,collection:{...c.collection,review:{...c.collection.review,review_id:"replay-second-review",statement:"A second synthetic capacity premise."}}};
+ const b=await recordMechanismReassessment(historyOptions(second,{expectedHead:a.head,now:11}));assert.equal(b.status,"history_recorded");
+ const steps=[first,second].map(({check_id,collection,mappingApproval,discrimination})=>({check_id,collection,mappingApproval,discrimination}));
+ return {c,a,b,options:{directory:c.collection.archiveRoot,expectedHead:b.head,proposal:c.proposal,baseCatalog:c.catalog,steps,replayApproval:true}};
+}
+test("history replay reproduces two revisions from original archives and base catalog without writes",async t=>{
+ const {b,options}=await replayFixture(t),path=join(options.directory,"mechanism-history.json"),original=await readFile(path,"utf8");
+ const r=await replayMechanismHistory(options);
+ assert.equal(r.status,"history_reproduced");assert.equal(r.verified_count,2);assert.deepEqual(r.catalog,b.reassessment.catalog);
+ assert.equal(r.verified[0].current_state,"not_assessed");assert.equal(r.verified[1].current_state,"curated_support");
+ assert.equal(await readFile(path,"utf8"),original);assert.equal(r.scientific_validation,false);assert.equal(r.model_calls,0);assert.equal(r.source_requests,0);
+});
+test("history replay rejects unapproved, incomplete and wrong-base reconstruction",async t=>{
+ const {options}=await replayFixture(t);
+ for(const [patch,reason] of [[{replayApproval:false},"explicit_replay_approval_required"],[{steps:options.steps.slice(0,1)},"replay_step_count_mismatch"],[{expectedHead:"a".repeat(64)},"stale_history_head"],[{baseCatalog:{...options.baseCatalog,domain:"wrong"}},"replay_base_mismatch"]]){
+  assert.equal((await replayMechanismHistory({...options,...patch})).reason,reason);
+ }
+});
+test("history replay cannot silently substitute a different editorial review",async t=>{
+ const {options}=await replayFixture(t);
+ const steps=structuredClone(options.steps.map(({collection,...rest})=>({...rest,collection:{...collection,context:undefined}})));
+ steps[0].collection.context=options.steps[0].collection.context;steps[1].collection.context=options.steps[1].collection.context;
+ steps[1].collection.review.review_id="substitute";
+ const r=await replayMechanismHistory({...options,steps});
+ assert.equal(r.reason,"replay_result_mismatch");assert.equal(r.verified_count,1);assert.equal(r.failed_sequence,2);assert.equal(r.catalog,undefined);
+});
+test("history replay revalidates original source approval and rejects revoked source",async t=>{
+ const {options}=await replayFixture(t),first=options.steps[0],context=first.collection.context;
+ const steps=[{...first,collection:{...first.collection,context:{...context,documents:context.documents.map((d,i)=>i===0?{...d,public_research_approved:false}:d)}}},options.steps[1]];
+ const r=await replayMechanismHistory({...options,steps});
+ assert.equal(r.status,"blocked");assert.equal(r.verified_count,0);assert.equal(r.failed_sequence,1);assert.equal(r.catalog,undefined);
+});
+test("history replay detects reordered steps and changed archived bytes",async t=>{
+ const {options}=await replayFixture(t);
+ const reordered=await replayMechanismHistory({...options,steps:options.steps.slice().reverse()});
+ assert.equal(reordered.status,"blocked");assert.equal(reordered.verified_count,0);
+ const journal=JSON.parse(await readFile(join(options.directory,"research.json"),"utf8"));
+ const receipt=journal.rows.find(r=>r.state==="collected").receipts[0];
+ await writeFile(join(options.directory,"raw-sources",receipt.archive_ref),"Modified test archive.");
+ const r=await replayMechanismHistory(options);
+ assert.equal(r.status,"blocked");assert.equal(r.verified_count,0);assert.equal(r.catalog,undefined);
 });
