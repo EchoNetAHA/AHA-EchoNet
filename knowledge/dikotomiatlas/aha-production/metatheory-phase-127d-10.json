@@ -1,0 +1,986 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-10",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "f0ebbcb23b030fff41ff8b36c1bb51cdd2491735",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 293,
+    "new_assessed": 30,
+    "analytic_assessed_total": 323,
+    "analytic_remaining": 1001,
+    "all_assessed_records": 333,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 3,
+    "relation_distribution": {
+      "other": 9,
+      "analytic_distinction": 16,
+      "functional_complement": 2,
+      "taxonomic_sisters": 3
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:dag_natt",
+      "poles": [
+        "Dag",
+        "natt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Ett sted og tidspunkt med en uttrykkelig definisjon av dag og natt."
+      },
+      "editorial_subtype": "conditional_temporal_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Døgnfaser kan avgrenses binært med et fast kriterium; skumring, polarforhold og forskjell mellom lys og klokketid må håndteres.",
+      "boundary_case": "Et sted er i skumring, og klassifikasjonen avhenger av valgt solhøyde eller tidsgrense.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:anonymitet_kontakt",
+      "poles": [
+        "Anonymitet",
+        "kontakt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En sosial situasjon vurdert etter identifiserbarhet og faktisk samhandling."
+      },
+      "editorial_subtype": "identifiability_and_interaction",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kontakt kan foregå uten identifisering; anonymitet utelukker ikke sosial interaksjon.",
+      "boundary_case": "To reisende samtaler uten å utveksle navn.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:mal_virkemiddel",
+      "poles": [
+        "Mål",
+        "virkemiddel"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En handling eller plan med angitt ønsket resultat og tiltak."
+      },
+      "editorial_subtype": "means_end_relation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Mål og middel har komplementære roller; ett delmål kan være middel for et overordnet mål. Virkning krever særskilt vurdering.",
+      "boundary_case": "Et gangfelt er et tiltak for tryggere ferdsel, som igjen kan fremme selvstendig mobilitet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:skygge_sol",
+      "poles": [
+        "Skygge",
+        "sol"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et konkret punkt eller areal på et bestemt tidspunkt med avgrenset mål på direkte solinnstråling."
+      },
+      "editorial_subtype": "solar_exposure_gradient",
+      "strict_dichotomy": "not_established",
+      "rationale": "Direkte eksponering kan kodes binært med fast terskel, men delvis skygge, filtrert lys og variasjon over areal gjør den ordinære aksen gradert.",
+      "boundary_case": "En benk står delvis under løvverk som slipper gjennom sollys.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:aktivitet_stillhet",
+      "poles": [
+        "Aktivitet",
+        "stillhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et miljø vurdert etter aktivitet og lydnivå."
+      },
+      "editorial_subtype": "activity_and_sound",
+      "strict_dichotomy": "not_established",
+      "rationale": "Stillhet er ikke fravær av all aktivitet; bevegelse, lyd og opplevd ro må skilles.",
+      "boundary_case": "Flere mennesker leser eller arbeider stille i et bibliotek.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:faktisk_tilgang_visuell_tilgang",
+      "poles": [
+        "Faktisk tilgang",
+        "visuell tilgang"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En person og et sted, vurdert etter faktisk bruksmulighet og visuell innsynsmulighet."
+      },
+      "editorial_subtype": "access_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Synlighet kan støtte orientering, men verken garanterer eller er alltid nødvendig for fysisk adgang.",
+      "boundary_case": "Et inngjerdet gårdsrom er synlig, men utilgjengelig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lokal_bruk_turistbruk",
+      "poles": [
+        "Lokal bruk",
+        "turistbruk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En konkret stedlig aktivitet og brukerens forhold til stedet etter angitte kriterier."
+      },
+      "editorial_subtype": "user_group_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Lokale brukere og turister er ikke uttømmende eller nødvendigvis eksklusive kategorier; pendlere og midlertidige beboere kan kreve egne kategorier.",
+      "boundary_case": "En tidligere beboer besøker nabolaget og deltar i en lokal aktivitet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kort_vei_lang_omvei",
+      "poles": [
+        "Kort vei",
+        "lang omvei"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En rute mellom faste endepunkter, med angitt avstand og referanserute."
+      },
+      "editorial_subtype": "distance_and_detour",
+      "strict_dichotomy": "not_established",
+      "rationale": "Absolutt lengde og omveiens størrelse relativt til et alternativ er forskjellige mål; kort og lang krever terskler.",
+      "boundary_case": "En kort strekning kan likevel være en betydelig omvei relativt til en svært kort direkte forbindelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fleksibilitet_forutsigbarhet",
+      "poles": [
+        "Fleksibilitet",
+        "forutsigbarhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ordning vurdert etter endringsmuligheter og forutsigbarhet i rammer."
+      },
+      "editorial_subtype": "adaptability_and_stability",
+      "strict_dichotomy": "not_established",
+      "rationale": "Stabile regler kan muliggjøre fleksibel bruk. Uforutsigbarhet er ikke nødvendig for tilpasning.",
+      "boundary_case": "Et møterom kan ommøbleres fritt innenfor en fast reservasjonsordning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:midlertidig_permanent_bruk",
+      "poles": [
+        "Midlertidig",
+        "permanent bruk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én brukstillatelse eller plan med presisert sluttvilkår og planhorisont."
+      },
+      "editorial_subtype": "conditional_duration_intention",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Tidsavgrenset og ikke tidsavgrenset bruk kan klassifiseres når planstatus er kjent. Permanent betyr ikke uforanderlig; faktisk varighet må skilles fra intensjon.",
+      "boundary_case": "Et midlertidig tiltak forlenges flere ganger og blir etter hvert vedtatt som varig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:gjennomtrekk_stabilitet",
+      "poles": [
+        "Gjennomtrekk",
+        "stabilitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En definert populasjon av virksomheter eller beboere i et gitt område og tidsrom."
+      },
+      "editorial_subtype": "turnover_continuity",
+      "strict_dichotomy": "not_established",
+      "rationale": "Utskiftingsrate kan variere kontinuerlig. Stabilitet av sammensetning, antall og institusjonelle relasjoner må ikke forveksles.",
+      "boundary_case": "Antallet butikker er stabilt selv om mange leietakere byttes ut.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:arbeid_fritid",
+      "poles": [
+        "Arbeid",
+        "fritid"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En persons aktivitet og tidsbruk med avgrenset arbeids- og fritidsdefinisjon."
+      },
+      "editorial_subtype": "time_use_and_obligation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Arbeid og fritid kan overlappe i motivasjon og praksis; søvn, omsorg og andre forpliktelser viser at en enkel todeling ikke nødvendigvis uttømmer tidsbruk.",
+      "boundary_case": "En person driver med et interesseprosjekt som også gir betalt arbeid.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bolig_som_hjem_bolig_som_investeringsobjekt",
+      "poles": [
+        "Bolig som hjem",
+        "bolig som investeringsobjekt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Samme bolig vurdert etter bostedsfunksjon og økonomisk kapitalverdi."
+      },
+      "editorial_subtype": "housing_use_and_asset",
+      "strict_dichotomy": "not_established",
+      "rationale": "Boligens bruksverdi og investeringsfunksjon kan sameksistere, selv om prioriteringene kan komme i konflikt.",
+      "boundary_case": "En eier ønsker både å bli boende og å bevare boligens økonomiske verdi.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:autentisitet_iscenesettelse",
+      "poles": [
+        "Autentisitet",
+        "iscenesettelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En fremstilling eller opplevelse vurdert etter ekthetskriterier og bevisst organisering."
+      },
+      "editorial_subtype": "authenticity_and_presentation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Iscenesettelse kan formidle genuine forhold. Ekthet og grad av kuratering er ikke logiske komplementer.",
+      "boundary_case": "Et museum rekonstruerer et historisk miljø med dokumenterte gjenstander.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bilby_menneskeby",
+      "poles": [
+        "Bilby",
+        "menneskeby"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En planleggingsmodell vurdert etter prioriterte transportformer og menneskelige bruksbehov."
+      },
+      "editorial_subtype": "planning_ideal_types",
+      "strict_dichotomy": "not_established",
+      "rationale": "Paret er idealtypiske vektlegginger, ikke uttømmende bytyper. Biltilgang kan også inngå i en menneskeorientert løsning.",
+      "boundary_case": "En gate prioriterer gange, men beholder nødvendig varelevering og tilgjengelig transport.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:effektivitet_tilgjengelighet",
+      "poles": [
+        "Effektivitet",
+        "tilgjengelighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En tjeneste eller infrastruktur vurdert etter ressursbruk, resultat og brukernes adgang."
+      },
+      "editorial_subtype": "performance_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tilgjengelighet kan inngå i effektivitetsmålet, men er ikke identisk med det. Målkonflikt avhenger av valgt mål og brukergruppe.",
+      "boundary_case": "En rask bussrute får bedre gjennomsnittstid, men lengre gangavstand for noen brukere.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kommersielt_rom_offentlig_rom",
+      "poles": [
+        "Kommersielt rom",
+        "offentlig rom"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et sted vurdert etter økonomisk virksomhet, eierskap og allmennhetens adgang."
+      },
+      "editorial_subtype": "commerce_and_public_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kommersialitet og offentlig tilgang er selvstendige egenskaper; offentlig eierskap og faktisk adgang må også skilles.",
+      "boundary_case": "En offentlig plass rommer kommersielle markedsboder.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:planlagt_funksjon_spontan_aktivitet",
+      "poles": [
+        "Planlagt funksjon",
+        "spontan aktivitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et steds tiltenkte funksjon og konkret brukerinitiert aktivitet."
+      },
+      "editorial_subtype": "intended_and_emergent_use",
+      "strict_dichotomy": "not_established",
+      "rationale": "Spontan aktivitet kan realisere, supplere eller avvike fra planen. Planstatus og grad av organisering er ikke samme dimensjon.",
+      "boundary_case": "En planlagt sitteplass blir spontant brukt til et uformelt møte.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:midlertidig_permanent_handel",
+      "poles": [
+        "Midlertidig",
+        "permanent handel"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én handelsordning med definert planlagt driftsperiode eller tillatelse."
+      },
+      "editorial_subtype": "conditional_trade_duration",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "En fast sluttid kan skille tidsavgrenset fra løpende drift ved entydig planstatus; faktisk levetid og sesongmessig gjentakelse må skilles.",
+      "boundary_case": "Et årlig marked har korte åpninger, men er en varig institusjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:avstand_kontakt",
+      "poles": [
+        "Avstand",
+        "kontakt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "To personer eller grupper vurdert etter presisert fysisk eller sosial avstand og kontakt."
+      },
+      "editorial_subtype": "distance_and_interaction",
+      "strict_dichotomy": "not_established",
+      "rationale": "Avstand og kontakt kan variere uavhengig; fysisk avstand må skilles fra sosial distanse.",
+      "boundary_case": "Venner som bor langt fra hverandre, har hyppig digital kontakt.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kort_sikt_lang_sikt",
+      "poles": [
+        "Kort sikt",
+        "lang sikt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En virkning eller beslutning med angitt referansetidspunkt og tidshorisont."
+      },
+      "editorial_subtype": "time_horizon",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tidsavstand er gradert; kort og lang krever fagspesifikke grenser, og mellomlang sikt kan være relevant.",
+      "boundary_case": "Et tiltak vurderes etter virkninger etter én måned, ett år og ti år.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fremmedhet_gjenkjennelse",
+      "poles": [
+        "Fremmedhet",
+        "gjenkjennelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En persons opplevelse av en omgivelse og identifisering av kjente trekk."
+      },
+      "editorial_subtype": "familiarity_and_recognition",
+      "strict_dichotomy": "not_established",
+      "rationale": "Gjenkjennelse av enkelte trekk kan sameksistere med en overordnet fremmedhetsopplevelse. Følelse og kognitiv identifisering er ulike aspekter.",
+      "boundary_case": "En besøkende kjenner igjen en bygning, men opplever bydelen som fremmed.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lukket_transparent",
+      "poles": [
+        "Lukket",
+        "transparent"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et rom eller en institusjon vurdert etter adgang, synlighet og etterprøvbarhet."
+      },
+      "editorial_subtype": "access_and_visibility",
+      "strict_dichotomy": "not_established",
+      "rationale": "Lukkethet og transparens blir bare direkte kontrast dersom de gjelder samme tilgangsdimensjon. Visuelt innsyn kan kombineres med fysisk eller institusjonell lukkethet.",
+      "boundary_case": "Et låst glassrom er synlig, men fysisk utilgjengelig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hard_myk_materialitet",
+      "poles": [
+        "Hard",
+        "myk materialitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et materiale eller miljø med spesifisert fysisk eller sanselig egenskap."
+      },
+      "editorial_subtype": "material_property_gradient",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hardhet kan måles langs en definert skala, men akustikk, elastisitet, tekstur og opplevd mykhet er ikke én størrelse.",
+      "boundary_case": "Et hardt tredekke kan gi en varmere sanseopplevelse enn stein.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:regulert_rom_apent",
+      "poles": [
+        "Regulert rom",
+        "åpent"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et sted vurdert etter bruksvilkår og adgangs- eller aktivitetsmuligheter."
+      },
+      "editorial_subtype": "regulation_and_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Regulering kan sikre åpenhet; fravær av regler garanterer ikke lik adgang.",
+      "boundary_case": "En park er åpen for allmennheten med regler som beskytter gangveiene.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:forebygging_reparasjon",
+      "poles": [
+        "Forebygging",
+        "reparasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En vedlikeholdsstrategi vurdert etter tiltak før skade og utbedring etter skade."
+      },
+      "editorial_subtype": "maintenance_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Funksjonene kan kombineres, og en reparasjon kan også forebygge fremtidig skade. Tidsplassering og formål må spesifiseres.",
+      "boundary_case": "En lekkasje repareres samtidig som årsaken fjernes for å unngå gjentakelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:arbeidsby_fritidsby",
+      "poles": [
+        "Arbeidsby",
+        "fritidsby"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En by eller bydel vurdert etter dominerende arbeids- og fritidsfunksjoner."
+      },
+      "editorial_subtype": "urban_function_ideal_types",
+      "strict_dichotomy": "not_established",
+      "rationale": "Idealtypene er ikke uttømmende eller eksklusive. Bolig, omsorg og andre funksjoner må også kunne representeres.",
+      "boundary_case": "Et kontorområde har kulturtilbud og boliger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:individuell_bruk_kollektiv_bruk",
+      "poles": [
+        "Individuell bruk",
+        "kollektiv bruk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En stedsbrukshendelse med presisert aktør og grad av koordinering."
+      },
+      "editorial_subtype": "participation_mode",
+      "strict_dichotomy": "not_established",
+      "rationale": "Individuelle formål kan inngå i kollektive aktiviteter; samtidig bruk er ikke nødvendigvis koordinert bruk.",
+      "boundary_case": "En person trener individuelt under en organisert fellesøkt.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eventbruk_hverdagsbruk",
+      "poles": [
+        "Eventbruk",
+        "hverdagsbruk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et stedsbruksmønster vurdert etter organisert begivenhet og ordinær gjentakelse."
+      },
+      "editorial_subtype": "event_and_routine_use",
+      "strict_dichotomy": "not_established",
+      "rationale": "Et arrangement kan være del av hverdagsrutinen for deltakere eller ansatte; ulike tidsnivåer og brukerroller må skilles.",
+      "boundary_case": "Et ukentlig marked er en organisert begivenhet og en del av beboernes faste rutine.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kort_opphold_lengre_opphold",
+      "poles": [
+        "Kort opphold",
+        "lengre opphold"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én avgrenset oppholdshendelse med definert start, slutt og referanseperiode."
+      },
+      "editorial_subtype": "dwell_time_gradient",
+      "strict_dichotomy": "not_established",
+      "rationale": "Oppholdstid er gradert; en binær kode kan fastsettes ved terskel, men innebærer ikke en kvalitetsvurdering.",
+      "boundary_case": "Et langt opphold skyldes forsinket transport snarere enn trivsel.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:deltaker_tilskuer",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:faktisk_tilgang_visuell_tilgang",
+        "general:kommersielt_rom_offentlig_rom",
+        "general:lukket_transparent",
+        "general:regulert_rom_apent",
+        "general:effektivitet_tilgjengelighet"
+      ],
+      "reason": "Skill fysisk adgang, visuell tilgang, eierskap, regulering, faktisk bruk og institusjonelt innsyn i en fleraksial rommodell."
+    },
+    {
+      "ids": [
+        "general:midlertidig_permanent_bruk",
+        "general:midlertidig_permanent_handel",
+        "general:kort_sikt_lang_sikt",
+        "general:kort_opphold_lengre_opphold",
+        "general:eventbruk_hverdagsbruk"
+      ],
+      "reason": "Skill planlagt sluttvilkår, faktisk varighet, gjentakelse og analysehorisont; vurder overlapp uten automatisk sammenslåing."
+    },
+    {
+      "ids": [
+        "general:arbeid_fritid",
+        "general:arbeidsby_fritidsby",
+        "general:planlagt_funksjon_spontan_aktivitet"
+      ],
+      "reason": "Skill individets aktivitetsklassifikasjon fra byens funksjoner og stedets faktiske bruk."
+    },
+    {
+      "ids": [
+        "general:anonymitet_kontakt",
+        "general:avstand_kontakt",
+        "general:fremmedhet_gjenkjennelse"
+      ],
+      "reason": "Skill identifiserbarhet, fysisk eller sosial nærhet, interaksjon og opplevd fortrolighet."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
