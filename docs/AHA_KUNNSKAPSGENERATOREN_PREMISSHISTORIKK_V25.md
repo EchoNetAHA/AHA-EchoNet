@@ -1,0 +1,7 @@
+# V25 – versjonert premisshistorikk
+
+V24-livekjøring 49282045175 ga tre kilde/gap-punkter og 18 tekstutdrag. Samtlige er fortsatt uavhengig uvurdert. V25 bevarer V13-baseline med kildehash og registrerer observasjoner og senere V24-redaksjonelle forslag som separate hendelser i SQLite. Motstridende forslag overskrives ikke. Aktiv premissliste er uendret; ingen ny premissgodkjenning eller modellutvidelse.
+
+Hendelsesnøkkel er SHA-256 av den fast konstruerte JSON-payloaden, med sekvens og forrige digest i kjeden. Identiske hendelser gjenbrukes, også ved ny kjøring med samme innhold. Baselinebytte avvises. Historikk og baseline valideres i transaksjon; en lokal hashkjede oppdager inkonsistens, men kan ikke beskytte mot en aktør som omskriver hele databasen og beregner kjeden på nytt. Ingen signering eller ekstern forankring. Kildeobservasjoner bevares uavhengig av senere redaksjonell vurdering. Samme baseline krever samme kildebytes.
+
+Kjør med Node 22 og absolutt vedvarende databasefil: node scripts/knowledge-generator-premise-history.cjs PACKET QUEUE ABSOLUTE_LEDGER [REVIEW]. V25 er avgrenset til de to V13-premissene og V22-premissgap, ikke vilkårlige forskningsspor. Ved review brukes V24 sin validering på nytt. Redaksjonelle attestasjoner er ikke uavhengig autentisert. CI henter reelle offentlige kilder og tester identisk gjenopptakelse av observasjonsloggen; CI-databasen er midlertidig. Ingen betalte kall, publisering eller endring av fagverk. Neste: faglig aktualitetskontroll, eksplisitt premissrevisjonsbeslutning og vedvarende drift.

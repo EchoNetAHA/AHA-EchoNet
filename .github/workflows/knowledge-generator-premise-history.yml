@@ -1,0 +1,37 @@
+name: Knowledge generator public premise history
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-premise-history.yml'
+      - 'scripts/knowledge-generator-premise-history.cjs'
+permissions:
+  contents: read
+jobs:
+  premise-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Record actual source observations and verify identical resume
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-history"
+          mkdir -p "$D"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-premise-history.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/history.json"
+          node scripts/knowledge-generator-premise-history.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/resume.json"
+          cmp "$D/history.json" "$D/resume.json"
+          node -e 'const x=require(process.argv[1]);if(x.eventCount!==1||x.activePremises.length!==2||x.acceptedRevisions!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({eventCount:x.eventCount,activePremises:x.activePremises.length,observations:x.events[0].payload.observations.length,headDigest:x.headDigest,acceptedRevisions:x.acceptedRevisions},null,2))' "$D/history.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-premise-history
+          path: ${{ runner.temp }}/kg-history/history.json
+          retention-days: 14
