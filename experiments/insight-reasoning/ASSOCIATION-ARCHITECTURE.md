@@ -80,3 +80,22 @@ Gjenstår: hendelsesintegrasjon i AHA, separate grafoppgavetyper i
 undersøkelseskøen, lokal arbeidssyklus og eksplisitt kontrollert
 tilbakeføring. Ingen serverarbeider, automatisk modellkjøring eller
 automatisk lagring av produktdata er aktivert.
+
+## Felles arbeidsregister V3
+
+tankekraft-work-register.mjs samler kildeparkøen og grafoppgavene i én lokal
+arbeidsoversikt. Eksisterende V1-kvitteringer kan importeres eksplisitt
+uten endring av den gamle lagringsnøkkelen. Begge oppgavetyper har egen
+revisjonskontroll, livsløp og avgrenset oppdagelsesbudsjett. Køen tar eldste
+tilgjengelige arbeidsrunde først, og prioriterer kunnskapshull innen samme
+runde. Oppgaver som ikke lenger er observerbare i gjeldende graf, kan ikke
+startes, men fravær i en avgrenset grafanalyse beviser ikke at problemet
+er løst. Grafoppgaven gir bare nodereferanser og undersøkelsestype,
+aldri automatisk kildegrunnlag til KI. Kildepar må fortsatt forberedes
+og kontrolleres i premissregisteret.
+
+Lokal V2-lagring er eksplisitt og har ingen automatisk migrering eller
+fanekoordinering. Kilderevisjoner må oppdateres av dataleverandøren.
+Ingen graf, liste, sti, innsikt eller fjernlagring oppdateres.
+Neste steg: koble til eksisterende hendelser og visninger i et isolert
+lokalt prøvepanel, deretter teste arbeidsrunder i faktisk nettleser.
