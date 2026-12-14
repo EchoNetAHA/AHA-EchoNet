@@ -289,3 +289,20 @@ nettinnhenting og allerede inspiserte seksjoner. Vi omgår ikke denne
 kontrakten: en separat arkivkandidatform må avtales med generatoren før
 innsending til eksisterende kvalitetsport. Ingen automatisk godkjenning,
 publisering eller kontinuerlig drift. Artefakter har begrenset levetid.
+
+## Tilbakeføring av arkivpremisser V20
+
+Run 49250528088 ga 31 blokker, 39 rangerte utdrag, åtte kandidater.
+Faktisk artefakt 16732878178 ble lastet ned og gjennomgått. To EPA-
+anbefalinger er redaksjonelt kartlagt: langsiktige temperaturtiltak og
+kjølesentre rettet mot sårbare befolkningsområder. Sistnevnte ble ikke
+valgt av rangeringen og måtte gjenfinnes redaksjonelt i blokk 22.
+Én kandidat var en ufullstendig setning avkortet ved U.S.; de øvrige
+utelatte utdragene har eksplisitte begrunnelser. V20 bevarer den frosne
+rangeringen for sammenligning, og utvider bare forskningskatalogen etter
+ny kontroll av arkivhash, blokkhash, sitatposisjon og alle kandidat-ID-er.
+To EPA-dokumenter regnes ikke som uavhengige opphav. Dette er en
+same-assistant vurdering av kildetekst, ikke uavhengig faglig godkjenning.
+Ingen modellkall eller produksjonsskriving. En ny opt-in-jobb gjenbruker
+begge eksisterende artefakter og tester tilbakeføringen. Generatorens
+produksjonskontrakt og uavhengige kvalitetsport forblir uendret.
