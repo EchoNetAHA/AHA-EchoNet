@@ -36,7 +36,7 @@ export function snapshotFromContinuation({report,approval,allowTestReport=false}
   if(selected.some((x,i)=>i>0&&x.startLine<=selected[i-1].endLine))fail("overlapping_approved_excerpts");
   const text=selected.map(e=>e.quote).join("\n\n");
   if(text.length>8000)fail("continuation_excerpt_budget");
-  documents.push({id:"kg-v32:"+d.id,revision:d.sha256+"@"+hash(selected.map(e=>e.excerptDigest)),url:d.url,title:d.id.toUpperCase(),text,concepts:[],project:"",approved_for_local_analysis:true,public_research_approved:true,provenance:{generator_version:32,evidence_scope:"explicitly_selected_lexical_excerpts",source_sha256:d.sha256,excerpt_digests:selected.map(e=>e.excerptDigest),currency:"not_assessed",truth_status:"not_reviewed",independence:"not_established"}});
+  documents.push({id:"kg-v32:"+d.id,revision:d.sha256+"@"+hash(selected.map(e=>e.excerptDigest)),url:d.url,title:d.id.toUpperCase(),text,concepts:[],project:"",approved_for_local_analysis:true,public_research_approved:true,local_discovery_only:true,provenance:{generator_version:32,evidence_scope:"explicitly_selected_lexical_excerpts",source_sha256:d.sha256,excerpt_digests:selected.map(e=>e.excerptDigest),currency:"not_assessed",truth_status:"not_reviewed",independence:"not_established"}});
  }
  documents.sort((a,b)=>a.id.localeCompare(b.id));
  return {documents,graph:{nodes:[],edges:[]},completeSnapshot:true,completeGraph:true};
