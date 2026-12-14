@@ -10,7 +10,6 @@ import {packMemoryReview,scoreMemoryReview} from "./memory-review.mjs";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const fail=r=>{throw Error(r);};
 const validId=x=>typeof x==="string"&&/^H[0-9]{2}$/u.test(x);
-const clone=structuredClone;
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const HEX=/^[a-f0-9]{64}$/u;
 const maxBytes=32_000_000;
@@ -56,15 +55,17 @@ async function readInputs(dir){
 export async function registerMemoryTrial({directory,now=Date.now()}={}){
  return locked(directory,async dir=>{
   const inputs=await readInputs(dir),development=await loadFrozenDevelopment();
-  const reg=createTrialRegistration({development,...inputs,now});
-  const bundle={registration:reg,orderKey:randomBytes(32).toString("hex"),blindKey:randomBytes(32).toString("hex")};
+  const trial=createTrialRegistration({development,...inputs,now});
+  const orderKey=randomBytes(32).toString("hex"),blindKey=randomBytes(32).toString("hex");
+  const reg={...trial,orderKeySha256:hash(orderKey),blindKeySha256:hash(blindKey)};
+  const bundle={registration:reg,orderKey,blindKey};
   await writeNew(join(dir,"registration.json"),bundle);
   return {status:"trial_registered",registrationSha256:hash(reg),cases:40,modelCalls:0,publicationAllowed:false};
  });
 }
 async function registered(dir,expected){
  const b=await readJson(join(dir,"registration.json"));validateRegistration(b.registration,expected);
- if(!HEX.test(b.orderKey)||!HEX.test(b.blindKey)||b.orderKey===b.blindKey)fail("invalid_trial_keys");
+ if(!HEX.test(b.orderKey)||!HEX.test(b.blindKey)||b.orderKey===b.blindKey||hash(b.orderKey)!==b.registration.orderKeySha256||hash(b.blindKey)!==b.registration.blindKeySha256)fail("invalid_trial_keys");
  return b;
 }
 export async function runRegisteredMemoryCase({directory,registrationSha256,caseId,fetcher,publicResearchOptIn=false,comparisonOptIn=false}={}){
@@ -73,7 +74,7 @@ export async function runRegisteredMemoryCase({directory,registrationSha256,case
   const b=await registered(dir,registrationSha256),reg=b.registration,row=reg.cases.find(x=>x.id===caseId);
   if(!row)fail("unregistered_trial_case");if(await optional(join(dir,"finalized.json")))fail("trial_finalized");
   const inputs=await readInputs(dir),development=await loadFrozenDevelopment(),current=createTrialRegistration({development,...inputs,now:reg.createdAt});
-  if(hash(current)!==registrationSha256)fail("trial_input_changed");
+  if(hash({...current,orderKeySha256:reg.orderKeySha256,blindKeySha256:reg.blindKeySha256})!==registrationSha256)fail("trial_input_changed");
   // Exclusive reservation survives interruption; never retry a reserved ID.
   await writeNew(join(dir,caseId+".attempt.json"),{caseId,registrationSha256,startedAt:Date.now()});
   const readCurrent=async()=>{
