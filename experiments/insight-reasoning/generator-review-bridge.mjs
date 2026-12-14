@@ -28,7 +28,7 @@ export function extendGeneratorReviewQueue({queue,registry,validateRegistry,requ
  const researchReviews=[...admitted.values()].map(q=>({
   id:q.id,taskType:"research-request",parentResearchId:q.parent_research_id,parentTaskId:q.parent_task_id,
   question:q.question,hypothesis:q.hypothesis_to_test,alternative:q.alternative_to_test,limitation:q.known_limitation,
-  sourceRefs:q.source_refs,sourceBudget:q.source_budget,requestedPriority:q.priority,
+  sourceRefs:q.source_refs,sourceBudget:q.source_budget,requestedPriority:q.priority,...(q.evidence_requirement?{evidenceRequirement:q.evidence_requirement}:{}),
   targets:q.routes.map(r=>({surfaceId:r.surface_id,product:r.product,ownerRepository:r.owner_repository,publicationGate:r.publication_gate,sourceRequirements:r.source_requirements,
    // Surface overlap is a reconciliation hint, not a proof of duplication.
    existingReviewTaskIds:queue.tasks.filter(t=>t.surfaceId===r.surface_id).map(t=>t.id).sort(),
