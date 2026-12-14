@@ -5,11 +5,12 @@ import {mkdir,open,readFile,rename,unlink} from "node:fs/promises";
 import {join} from "node:path";
 import {randomUUID,createHash} from "node:crypto";
 import {prepareGeneratorRequest} from "./generator-research-handoff.mjs";
+import {normalizeSourcePlan,collectPublicSource} from "./public-source-collector.mjs";
 const SCHEMA="aha_research_worker_journal_v1";
 const digest=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const fail=s=>{throw Error(s)};
-const statuses=["queued","reserved","prepared","held"];
+const statuses=["queued","reserved","prepared","held","collected"];
 function current(context){
  const r=prepareGeneratorRequest(context);
  if(r.status!=="ready_for_generator_review")fail(r.reason??"request_not_ready");
@@ -20,13 +21,16 @@ function current(context){
   if(typeof d?.text!=="string"||d.text.length>8000||!d.text.trim())fail("invalid_current_source");
   return [ref.record_id,ref.revision,ref.url,d.text];
  }));
- return {id:digest(q.id),requestHash:digest(q),sourceHash,priority:q.priority,sourceBudget:q.source_budget};
+ const sourcePlan=context.sourcePlan===undefined?null:normalizeSourcePlan(context.sourcePlan,q.source_budget);
+ return {id:digest(q.id),requestHash:digest(sourcePlan?[q,sourcePlan]:q),sourceHash,priority:q.priority,sourceBudget:q.source_budget,...(sourcePlan?{sourcePlan}:{})};
 }
 function validate(s){
  if(s?.schema!==SCHEMA||typeof s.stopped!=="boolean"||!integer(s.maxAttempts,1,128)||!integer(s.attempts,0,s.maxAttempts)||!Array.isArray(s.rows)||s.rows.length>128)fail("invalid_worker_journal");
  const ids=new Set();
  for(const r of s.rows){
   if(![r.id,r.requestHash,r.sourceHash].every(x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x))||ids.has(r.id)||!statuses.includes(r.state)||!integer(r.priority,1,3)||!integer(r.sourceBudget,1,12)||!integer(r.createdAt,0,Number.MAX_SAFE_INTEGER)||!integer(r.attempts,0,1)||((r.state==="queued")!==(r.attempts===0))||r.state==="reserved"&&typeof r.reservation!=="string")fail("invalid_worker_row");
+  if(r.sourcePlan!==undefined){if(JSON.stringify(normalizeSourcePlan(r.sourcePlan,r.sourceBudget))!==JSON.stringify(r.sourcePlan)||r.state==="prepared")fail("invalid_collection_plan");}
+  if(r.state==="collected"){if(!r.sourcePlan||!Array.isArray(r.receipts)||r.receipts.length!==r.sourcePlan.length||r.receipts.some((x,i)=>x.source_id!==r.sourcePlan[i]||!/^[a-f0-9]{64}$/.test(x.sha256)||x.archive_ref!==x.sha256+".source"||!integer(x.bytes,1,512000)))fail("invalid_collection_receipt");}
   ids.add(r.id);
  }
  if(s.rows.filter(r=>r.state==="reserved").length>1||s.rows.reduce((n,r)=>n+r.attempts,0)!==s.attempts)fail("invalid_worker_reservations");
@@ -69,25 +73,28 @@ export async function openResearchJournal(directory,{maxAttempts=12}={}){
     next.rows.push({...r,state:"queued",attempts:0,createdAt:now,reservation:null});return {status:"registered",id:r.id};
    });
   },
-  reserve(contexts){
+  reserve(contexts,{mode="prepare"}={}){
+   if(!["prepare","collect"].includes(mode))fail("invalid_reservation_mode");
    if(!Array.isArray(contexts)||contexts.length>128)fail("invalid_contexts");
    return transact(next=>{
     if(next.stopped||next.attempts>=next.maxAttempts||next.rows.some(r=>r.state==="reserved"))return null;
-    const candidates=next.rows.filter(r=>r.state==="queued").sort((a,b)=>a.createdAt-b.createdAt||b.priority-a.priority||a.id.localeCompare(b.id));
+    const candidates=next.rows.filter(r=>r.state==="queued"&&(mode==="collect"?Array.isArray(r.sourcePlan):r.sourcePlan===undefined)).sort((a,b)=>a.createdAt-b.createdAt||b.priority-a.priority||a.id.localeCompare(b.id));
     // Only matching, currently authorized contexts are eligible.
     const fresh=new Map();
     for(const c of contexts){try{const r=current(c);if(fresh.has(r.id))fail("duplicate_current_context");fresh.set(r.id,r);}catch(e){if(e.message==="duplicate_current_context")throw e;}}
     const task=candidates.find(r=>{const x=fresh.get(r.id);return x&&x.requestHash===r.requestHash&&x.sourceHash===r.sourceHash;});
     if(!task)return null;
     task.state="reserved";task.reservation=randomUUID();task.attempts=1;next.attempts++;
-    return {id:task.id,reservation:task.reservation,sourceBudget:task.sourceBudget};
+    return {id:task.id,reservation:task.reservation,sourceBudget:task.sourceBudget,...(task.sourcePlan?{sourcePlan:task.sourcePlan}:{})};
    });
   },
-  finish({id,reservation,outcome}){
-   if(!["prepared","held"].includes(outcome))fail("invalid_outcome");
+  finish({id,reservation,outcome,receipts}){
+   if(!["prepared","held","collected"].includes(outcome))fail("invalid_outcome");
    return transact(next=>{
     const r=next.rows.find(x=>x.id===id);
     if(!r||r.state!=="reserved"||r.reservation!==reservation)fail("reservation_mismatch");
+    if(outcome==="prepared"&&r.sourcePlan||outcome==="collected"&&!r.sourcePlan)fail("reservation_mode_mismatch");
+    if(outcome==="collected")r.receipts=receipts.map(x=>({source_id:x.source_id,sha256:x.sha256,archive_ref:x.archive_ref,bytes:x.bytes,retrieved_at:x.retrieved_at}));
     r.state=outcome;r.reservation=null;if(outcome==="held")next.stopped=true;
     return {id,state:r.state};
    });
@@ -107,4 +114,25 @@ export async function runPreparationRound(journal,contexts,{maxTasks=4}={}){
   receipts.push(await journal.finish({...task,outcome:"prepared"}));
  }
  return {prepared:receipts.length,receipts,source_requests:0,model_calls:0,production_jobs:0,publication_allowed:false};
+}
+
+// Explicitly enabled bounded source collection. The reservation binds the
+// exact fixed-catalog plan and consumes an attempt before network activity.
+export async function runSourceCollectionRound(journal,contexts,{archiveDirectory,fetcher=globalThis.fetch,networkApproved=false,maxTasks=1}={}){
+ if(networkApproved!==true)fail("explicit_source_retrieval_approval_required");
+ if(!integer(maxTasks,1,4)||typeof archiveDirectory!=="string"||!archiveDirectory.trim())fail("invalid_collection_options");
+ const receipts=[];let requests=0,held=0;
+ for(let i=0;i<maxTasks;i++){
+  const task=await journal.reserve(contexts,{mode:"collect"});if(!task)break;
+  try{
+   const results=[];
+   for(const id of task.sourcePlan){
+    if((await journal.snapshot()).stopped)fail("collection_stopped");
+    requests++;
+    results.push(await collectPublicSource({id,archiveDirectory,fetcher,networkApproved:true}));
+   }
+   await journal.finish({...task,outcome:"collected",receipts:results});receipts.push(...results);
+  }catch(e){await journal.finish({...task,outcome:"held"});held++;break;}
+ }
+ return {archived:receipts.length,receipts,held,source_requests:requests,model_calls:0,production_jobs:0,publication_allowed:false};
 }
