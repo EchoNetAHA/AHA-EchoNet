@@ -25,12 +25,12 @@ export function selectApprovedWork({policy,report,approvals,plan,agenda,routing,
  const selected=current.find(c=>c.checked.pending.length);
  return {selected:selected?{mapping:selected.mapping,authorizationDigest:selected.checked.authorizationDigest,sourceId:selected.checked.pending[0]}:null,currentMappings:current.length,staleMappings:stale.length,pendingSources:new Set(current.flatMap(c=>c.checked.pending)).size,operatorReviewSources:new Set(current.flatMap(c=>[...c.checked.failed,...c.checked.reserved])).size};
 }
-export function summarizeWorkControl({continuation={},history,graph,firstLevel,policy,approvedWork=null}={}){
+export function summarizeWorkControl({continuation,history,graph,firstLevel,policy,approvedWork=null}={}){
  validateWorkControl(policy);
- if(!history?.plan?.portfolio||!firstLevel||!Object.values(continuation).every(count))fail();
+ if(!history?.plan?.portfolio||!firstLevel||!Object.values(continuation??{}).every(count))fail();
  const p=history.plan.portfolio;
  return {schema:"aha_work_control_status_v1",acquisitionMode:policy.acquisitionMode,
-  localDiscovery:"completed",continuation:{...continuation},
+  localDiscovery:continuation===undefined?"not_reported":"completed",continuation:{...continuation},
   sourceReviewProposals:p.reviews.length,targetedAcquisitionProposals:p.acquisitions.length,
   hypothesisReassessments:history.plan.editorialSynthesis.filter(s=>s.action==="reassess_hypothesis").length,
   unmatchedResearch:p.unmatchedResearch.length,deferredResearch:p.notSelectedResearch.length,
