@@ -77,3 +77,29 @@ test("Meta Insights displays only explicit curated tension metadata from a local
  await expect(page.locator("#meta-signals")).toContainText("Mulig spenning");
  await expect(page.locator("#meta-signals")).toContainText("faglig ikke vurdert");
 });
+
+test("living collections follow approved concepts and update with article revisions and revocations",async({page,context})=>{
+ const make=(id)=>({id,source:"aha_articles",status:"approved",consent:{useForRetrieval:true},meta:{url:"https://example.org/"+id},title:"Artikkel "+id,text:"Standardisering og fleksibilitet i faglig kunnskapsarbeid.",concepts:["standardisering"]});
+ const initial=[make("a"),make("b")];
+ await page.goto("/tankekraft-research.html");
+ await page.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),initial);
+ await page.locator("#live").click();
+ await expect(page.locator("#notice")).toContainText("2 godkjente artikler");
+ await page.getByRole("button",{name:"Følg standardisering",exact:true}).click();
+ await expect(page.locator("#living-collections")).toContainText("2 artikler");
+ await page.locator("#living-save").click();
+ const saved=await page.evaluate(()=>localStorage.getItem("aha_tankekraft_living_collections_v1"));
+ expect(saved).not.toContain("Artikkel a");expect(saved).not.toContain("https:");
+ const other=await context.newPage();await other.goto("/tankekraft-research.html");
+ await other.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),[...initial,make("c")]);
+ await page.bringToFront();await expect(page.locator("#living-collections")).toContainText("3 artikler");
+ await other.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),[{...initial[0],consent:{useForRetrieval:false}},initial[1],make("c")]);
+ await page.bringToFront();await expect(page.locator("#living-collections")).toContainText("2 artikler");
+ await expect(page.locator("#living-collections")).not.toContainText("Artikkel a");
+ await page.reload();await page.locator("#live").click();
+ await expect(page.locator("#notice")).toContainText("2 godkjente artikler");
+ await page.locator("#living-restore").click();
+ await expect(page.getByRole("button",{name:"Slutt å følge standardisering",exact:true})).toBeVisible();
+ await expect(page.locator("#living-collections")).toContainText("Artikkel c");
+ await other.close();
+});
