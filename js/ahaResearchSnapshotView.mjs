@@ -90,7 +90,7 @@ export function mountResearchSnapshot(root){
    }
    if(!snapshot.collections.length)fragment.append(el("p","Eksporten inneholder ingen temaer."));
    output.replaceChildren(fragment);status.textContent=(fromServer?"Autentisert øyeblikksbilde fra ":"Importert øyeblikksbilde fra ")+date(snapshot.exportedAt)+". Ikke live eller uavhengig verifisert.";clear.disabled=false;fetchButton.disabled=false;remote=fromServer;
-   if(fromServer)expiry=setTimeout(()=>{generation++;reset("Forskningsbildet er utløpt. Hent på nytt.");},Math.max(0,snapshot.exportedAt+45*60_000-Date.now()));
+   if(fromServer)expiry=setTimeout(()=>{generation++;reset("Forskningsbildet er utløpt. Hent på nytt.");},Math.max(0,(snapshot.workStatus?.observedAt??snapshot.exportedAt)+45*60_000-Date.now()));
  }
  fetchButton.addEventListener("click",async()=>{
   const version=++generation;reset("Henter forskningsbilde …");fetchButton.disabled=true;remote=true;
