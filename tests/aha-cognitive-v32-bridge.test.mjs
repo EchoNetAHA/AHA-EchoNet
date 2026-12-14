@@ -428,6 +428,14 @@ test('explicit research export uses the durable view and strips private archive 
  const revoked=await exportV32ResearchSnapshot({...args,readCurrent:async()=>({...context,approvals:{...context.approvals,entries:[]}}),exportApproved:true});
  assert.deepEqual(revoked.collections[0].questions,[]);
  assert.deepEqual(revoked.collections[0].documents,[]);
+ const {writeOwnerResearchSnapshot}=await import('../experiments/insight-reasoning/generator-v32-owner-delivery.mjs');
+ const {readFile,stat}=await import('node:fs/promises');
+ const file=join(directory,'owner-snapshot.json'),ownerId='11111111-1111-4111-8111-111111111111';
+ await assert.rejects(()=>writeOwnerResearchSnapshot({...args,file,ownerId}),/owner_delivery_approval_required/);
+ const delivered=await writeOwnerResearchSnapshot({...args,file,ownerId,deliveryApproved:true});
+ assert.equal(delivered.status,'private_owner_snapshot_written');
+ assert.deepEqual(JSON.parse(await readFile(file,'utf8')),{schema:'aha_owner_research_snapshot_v1',ownerId,snapshot});
+ assert.equal((await stat(file)).mode&0o077,0);
  const altered=structuredClone(snapshot);altered.collections[0].documents[0].url='javascript:alert(1)';
  assert.throws(()=>validateResearchSnapshot(altered),/invalid_research_snapshot/);
 });
