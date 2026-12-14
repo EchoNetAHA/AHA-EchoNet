@@ -27,3 +27,4 @@ import "../experiments/insight-reasoning/tankekraft-local-events.test.mjs";
 import "../experiments/insight-reasoning/meta-signals.test.mjs";
 import "../experiments/insight-reasoning/organization-delta.test.mjs";
 import "../experiments/insight-reasoning/mechanism-register.test.mjs";
+import "../experiments/insight-reasoning/mechanism-discovery.test.mjs";
