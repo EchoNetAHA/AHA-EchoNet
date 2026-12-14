@@ -1,22 +1,41 @@
-// Opt-in development trial, not a holdout benchmark. From repository root:
-// AHA_PUBLIC_RESEARCH_OPT_IN=yes AHA_RESEARCH_MODEL=<model> node experiments/insight-reasoning/run-mechanism-trial.mjs
-// OPENAI_API_KEY must already be provided securely in the environment.
-// At most 18 requests, no retries, no writes to AHA. Keep output local.
+// Opt-in six-case development trial, not a holdout benchmark.
+// Direct mode requires a configured model and API key.
+// Hosted mode requires a separate opt-in and uses the existing AHA gateway.
+// Never fall back automatically between providers. At most 18 requests.
 import {readFile} from "node:fs/promises";
 import OpenAI from "openai";
 import {runMechanismTrial} from "./mechanism-discovery.mjs";
-if(process.env.AHA_PUBLIC_RESEARCH_OPT_IN!=="yes"||!process.env.OPENAI_API_KEY||!process.env.AHA_RESEARCH_MODEL)throw Error("explicit_public_research_opt_in_and_model_required");
+import {parseAuditReply} from "./hosted-answer-audit.mjs";
+const hostedModel="gpt-4.1-mini-2025-04-14";
+const hostedEndpoint="https://aha-agent-7a3y.onrender.com/api/aha-agent/chat";
+const mode=process.env.AHA_MECHANISM_PROVIDER??"direct";
+if(process.env.AHA_PUBLIC_RESEARCH_OPT_IN!=="yes"||!["direct","hosted"].includes(mode))throw Error("explicit_public_research_opt_in_required");
+if(mode==="direct"&&(!process.env.OPENAI_API_KEY||!process.env.AHA_RESEARCH_MODEL))throw Error("direct_model_configuration_required");
+if(mode==="hosted"&&process.env.AHA_HOSTED_RESEARCH_OPT_IN!=="yes")throw Error("explicit_hosted_research_opt_in_required");
 const cases=JSON.parse(await readFile(new URL("./development-transfer-public.json",import.meta.url),"utf8"));
 const expected=["D01","D02","D03","D04","D05","D06"];
 if(!Array.isArray(cases)||cases.length!==expected.length||cases.some((c,i)=>c.id!==expected[i]||c.public_sources!==true||typeof c.domain!=="string"))throw Error("unexpected_development_cases");
-const client=new OpenAI({maxRetries:0,timeout:60000});
+const model=mode==="hosted"?hostedModel:process.env.AHA_RESEARCH_MODEL;
+let providerCalls=0;
+const hosted={responses:{create:async request=>{
+ if(++providerCalls>18)throw Error("hosted_call_budget");
+ if(request.model!==hostedModel)throw Error("unexpected_requested_model");
+ const format=request.text?.format;
+ if(format&&!["aha_concept_discovery","aha_mechanism_discovery"].includes(format.name))throw Error("unexpected_hosted_stage");
+ const message=request.input[0].content+(format?"\n\nSvar bare med ett gyldig JSON-objekt etter denne strukturen:\n"+JSON.stringify(format.schema):"")+"\n\nKildedata:\n"+request.input[1].content;
+ const res=await fetch(hostedEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Origin:"https://paradispartiet.github.io"},body:JSON.stringify({message,ai_state:{},similar_insights:[],memory_context:null,profile:{}}),signal:AbortSignal.timeout(90000),redirect:"error"});
+ const data=await res.json();
+ if(!res.ok||data?.ok!==true)throw Error("hosted_provider_failed");
+ if(data.model!==hostedModel)throw Error("hosted_model_mismatch");
+ if(typeof data.reply!=="string"||!data.reply.trim())throw Error("empty_hosted_reply");
+ return {status:"completed",output_text:format?JSON.stringify(parseAuditReply(data.reply)):data.reply};
+}}};
+const client=mode==="direct"?new OpenAI({maxRetries:0,timeout:60000}):hosted;
 let calls=0;
 for(const input of cases){
- const result=await runMechanismTrial({client,model:process.env.AHA_RESEARCH_MODEL,input,optIn:true});
+ const result=await runMechanismTrial({client,model,input,optIn:true});
  calls+=result.calls;
- // Separate trace from review text when preparing a blinded human evaluation.
- // This output is NOT itself blinded. Reviewers must not see the arm key.
- console.log(JSON.stringify({id:input.id,development_only:true,source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
+ console.log(JSON.stringify({id:input.id,development_only:true,provider:mode,strict_schema_enforced_by_provider:mode==="direct",token_limit_enforced_by_client_request:mode==="direct",source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
  if(result.status!=="paired_trial_ready"){process.exitCode=1;break;}
 }
-console.error(JSON.stringify({calls,maximum_calls:18,independent_review_required:true,holdout:false}));
+console.error(JSON.stringify({provider:mode,calls,maximum_calls:18,independent_review_required:true,holdout:false}));
