@@ -26,17 +26,18 @@ function choose(items,budget,utility){
  visit(0,[]);
  return {selected:best,value:bestValue,examined};
 }
-export function planV32Priorities({report,approvals,plan,discovery,agenda,routing,reviewBudget=6,acquisitionBudget=3,allowTestReport=false}={}){
+export function planV32Priorities({report,approvals,plan,discovery,agenda,routing,reviewBudget=6,acquisitionBudget=3,allowTestReport=false,reviewedLinks=[]}={}){
  if(!bounded(reviewBudget,24)||!bounded(acquisitionBudget,3))fail("priority_budget_invalid");
  const snapshot=snapshotFromV32({report,approvals,allowTestReport});
  validateMatchingPlan(report,plan,discovery);
  if(plan.candidates.length>40)fail("priority_candidate_budget");
  const rows=currentResearch({agenda,documents:snapshot.documents});
  const queued=rows.filter(r=>r.state==="queued").sort(older);
+ if(!Array.isArray(reviewedLinks)||reviewedLinks.length>512||reviewedLinks.some(l=>!l||!queued.some(r=>r.id===l.researchId)||!plan.candidates.some(c=>c.id===l.sourceId)))fail("priority_exclusion_invalid");
  const matches=[],unmatched=[];
  // V27 validates the exact plan, discovery, and registry for every request.
  for(const row of queued){
-  const result=suggestV32Matches({report,approvals,plan,discovery,agenda,routing,researchId:row.id,limit:24,allowTestReport});
+  const result=suggestV32Matches({report,approvals,plan,discovery,agenda,routing,researchId:row.id,limit:24,allowTestReport,excludeSourceIds:[...new Set(reviewedLinks.filter(l=>l.researchId===row.id).map(l=>l.sourceId))]});
   if(!result.suggestions.length){unmatched.push(row.id);continue;}
   matches.push({row,suggestions:result.suggestions});
  }
