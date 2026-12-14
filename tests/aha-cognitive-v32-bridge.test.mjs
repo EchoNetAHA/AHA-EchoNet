@@ -73,7 +73,7 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
   for(const s of catalog)report.sources.push({id:s.id,status:'done',attempts:1,receipt:await acquire(s.id,{transport})});return report;
  };
  let requests=0;
- const acquisition=c=>{requests++;return fetchCandidate(c,{transport:async url=>response(url,'Request for Comments: '+c.rfcNumber+'\nSynthetic JSON serialization and hash integrity security discussion.\nSynthetic fixture, not actual evidence.')});};
+ const acquisition=c=>{requests++;return fetchCandidate(c,{transport:async url=>response(url,'Request for Comments: '+c.rfcNumber+'\nSynthetic JSON serialization and hash integrity security discussion. RFC 6151 RFC 9000.\nSynthetic fixture, not actual evidence.')});};
  await runCoordinatedCycle({directory:cycle,maxStages:3,testDependencies:{sourceReport,sourceAcquisition,candidateAcquisition:acquisition,targetCapture:async()=>{throw Error('not needed');}}});
  const readReport=()=>continueResearch({directory:cycle,maxRequests:0,acquisition});
  const first=await readReport();assert.equal(first.retrieved,3);assert.equal(requests,3);
@@ -138,8 +138,23 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
 
 
 
+ const {runIntegratedResearchRound}=await import('../experiments/insight-reasoning/generator-integrated-round.mjs');
+ const local={...adaptiveInput,subscriptions,conceptBindings};
+ const integrated={directory:dir,generatorRoot:root,cycleDirectory:cycle,readCurrent:async()=>local,testAcquisition:acquisition,allowTestReport:true};
+ const waiting=await runIntegratedResearchRound(integrated);
+ assert.equal(waiting.graph.status,'waiting_for_complete_first_level');assert.equal(waiting.currentReviews,1);assert.equal(requests,7);
  // Unchanged ordinary queue semantics continue the other job.
  await continueResearch({directory:cycle,maxRequests:1,acquisition});assert.equal(requests,8);
+ const ready=await runIntegratedResearchRound(integrated);
+ assert.equal(ready.graph.status,'graph_review_inventory_ready');assert.equal(ready.graph.pending,2);
+ assert.equal(ready.graph.independentApprovals,0);assert.ok(ready.graph.reviewItems>0);
+ assert.equal(ready.firstLevel.retrieved,8);assert.equal(ready.currentReviews,1);assert.equal(ready.collections,1);assert.equal(ready.ownerSnapshotWritten,false);
+ assert.equal(ready.sourceRequests,0);assert.equal(requests,8);
+ assert.deepEqual(await runIntegratedResearchRound(integrated),ready);
+ let n=0;
+ await assert.rejects(()=>runIntegratedResearchRound({...integrated,readCurrent:async()=>++n===1?local:{...local,approvals:{...local.approvals,entries:[]}}}),/integrated_context_changed/);
+ await assert.rejects(()=>runIntegratedResearchRound({...integrated,delivery:{file:join(dir,'owner.json'),deliveryApproved:true,ownerId:'11111111-1111-4111-8111-111111111111'}}),/integrated_test_delivery_forbidden/);
+ assert.equal(requests,8);
 });
 
 
