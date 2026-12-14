@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "mode": "inventory-only",
+  "policy": {
+    "sourceScope": "public-or-explicitly-authorized-editorial",
+    "writeEnabled": false,
+    "networkEnabled": false,
+    "privateDataEnabled": false
+  },
+  "surfaces": [
+    {
+      "id": "fagverk",
+      "label": "Fagverkene",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/fagverk/fagverk_registry.json"
+      ],
+      "products": [
+        "fagkapitler",
+        "begreper",
+        "læringsmål",
+        "kilder"
+      ],
+      "goal": "Gjennomgå hvert registrert kapittel mot fagmål og kildekrav.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "akademi-skrivekunst",
+      "label": "Skrivekunstakademiet",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "akademi/skrivekunst/KURSSTANDARD.md",
+        "akademi/skrivekunst/fag"
+      ],
+      "products": [
+        "moduler",
+        "øvelser",
+        "spørsmål"
+      ],
+      "goal": "Dekning av læringsmål og faglig progresjon.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "atlas-dikotomi",
+      "label": "Dikotomiatlas",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "knowledge/dikotomiatlas/aha-production",
+        "docs/AHA_AKADEMI_ATLAS_KILDEOVERGANG.md"
+      ],
+      "products": [
+        "artikler",
+        "spørsmål",
+        "relasjoner"
+      ],
+      "goal": "Fulltekstkontroll, unike ID-er og belegg.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-place",
+      "label": "History Go – PlaceCard",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/places",
+        "data/places_baseskjema.json"
+      ],
+      "products": [
+        "stedskort",
+        "stedfakta"
+      ],
+      "goal": "Fullfør eksisterende stedssjekkliste per sted.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-stories",
+      "label": "History Go – historier",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/stories"
+      ],
+      "products": [
+        "historier",
+        "kronologi"
+      ],
+      "goal": "Dokumentert lokalhistorie og stedstilknytning.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-people",
+      "label": "History Go – personer",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/people",
+        "data/people_baseskjema.json"
+      ],
+      "products": [
+        "personkort",
+        "relasjoner"
+      ],
+      "goal": "Identitetskontroll og dokumenterte biografier.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-quiz",
+      "label": "History Go – quiz",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/quiz",
+        "data/quizcards"
+      ],
+      "products": [
+        "spørsmål",
+        "svar"
+      ],
+      "goal": "Kildebelagte spørsmål, entydige svar og relevante alternativer.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-knowledge",
+      "label": "History Go – Knowledge",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/knowledge"
+      ],
+      "products": [
+        "kunnskapspunkter"
+      ],
+      "goal": "Kildebelegg og dekning av stedets faglige mål.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-nature",
+      "label": "History Go – natur",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/natur"
+      ],
+      "products": [
+        "arter",
+        "naturkunnskap"
+      ],
+      "goal": "Dokumentert naturinformasjon og stedstilknytning.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "hg-culture",
+      "label": "History Go – kulturarv",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/art",
+        "data/epoker"
+      ],
+      "products": [
+        "kunst",
+        "epoker",
+        "kulturhistorie"
+      ],
+      "goal": "Dokumenterte objekter, kulturhistorie og rettigheter.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "leksikon",
+      "label": "History Go – leksikon",
+      "ownerRepository": "Paradispartiet/History-Go",
+      "sourcePaths": [
+        "data/leksikon/manifest.json"
+      ],
+      "products": [
+        "definisjoner",
+        "stedbundet språk"
+      ],
+      "goal": "Kildebelagte begreper og bevarte eiergrenser.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "sprakbibliotek",
+      "label": "Språkbiblioteket",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "knowledge/sprakbibliotek"
+      ],
+      "products": [
+        "ord",
+        "etymologi",
+        "bruk"
+      ],
+      "goal": "Dokumentert betydning, etymologi og varianter.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "klisjebibliotek",
+      "label": "Klisjébiblioteket",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "knowledge/klisjebibliotek/nb.json"
+      ],
+      "products": [
+        "uttrykk",
+        "varianter",
+        "opphav"
+      ],
+      "goal": "Kildebelegg og historisk bruk.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "paradisavisa",
+      "label": "Paradisavisa",
+      "ownerRepository": "Paradispartiet/Paradisavisa",
+      "sourcePaths": [
+        "artikler",
+        "REDAKSJONSPLAN.md"
+      ],
+      "products": [
+        "bakgrunnskunnskap",
+        "faktagrunnlag"
+      ],
+      "goal": "Kildebelegg, redaksjonell kontroll og tidsangivelse.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "nyhetsstats",
+      "label": "Nyhetsstats",
+      "ownerRepository": "Paradispartiet/Paradisavisa",
+      "sourcePaths": [
+        "nyhetsstats.html",
+        "kategoriatlas-kunnskap.json",
+        "kategoriatlas-statistikk.json"
+      ],
+      "products": [
+        "kategoriatlas",
+        "statistikk"
+      ],
+      "goal": "Definerte kategorier, statistikkgrunnlag og aktualitet.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "regjeringsbibliotek",
+      "label": "Regjeringsbiblioteket",
+      "ownerRepository": "Paradispartiet/Paradispartiet",
+      "sourcePaths": [
+        "docs"
+      ],
+      "products": [
+        "samfunnsdata",
+        "forskning",
+        "ressursgrunnlag"
+      ],
+      "goal": "Måleenheter, år, geografi, kildebelegg og usikkerhet.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "innsiktsmotor",
+      "label": "Innsiktsmotoren",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "docs/AHA_INSIGHT_CONTRACT.md",
+        "docs/AHA_INSIGHT_ENGINE_EVALUATION_CONTRACT_V1.md"
+      ],
+      "products": [
+        "premisser",
+        "forskningsspørsmål"
+      ],
+      "goal": "Kildebelegg og separat innsiktsvurdering; ingen kammer-skriving.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    },
+    {
+      "id": "aha-ai",
+      "label": "AHA AI",
+      "ownerRepository": "EchoNetAHA/AHA-EchoNet",
+      "sourcePaths": [
+        "docs/AHA_FAGVERK_GROUNDING_CONTRACT.md",
+        "data/integrations/history-go-fagverk-release.runtime-active.json"
+      ],
+      "products": [
+        "faglig referansegrunnlag"
+      ],
+      "goal": "Godkjent grounding, uten privat minne eller modelltrening.",
+      "coverage": null,
+      "inventoryCount": null,
+      "adapter": null,
+      "schemaStatus": "unverified",
+      "sourceRequirements": [
+        "traceable-source",
+        "claim-evidence",
+        "revision"
+      ],
+      "publicationGate": "owner-review-and-required-ci",
+      "writeEnabled": false,
+      "blocker": "Inventory, schema and adapter must be verified before activation."
+    }
+  ]
+}
