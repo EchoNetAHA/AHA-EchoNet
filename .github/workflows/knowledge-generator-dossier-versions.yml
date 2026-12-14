@@ -1,0 +1,38 @@
+name: Knowledge generator public dossier versions
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-dossier-versions.yml'
+      - 'scripts/knowledge-generator-dossier-versions.cjs'
+permissions:
+  contents: read
+jobs:
+  dossier-versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Archive actual observation-only dossier and verify replay
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-dossier"
+          mkdir -p "$D"
+          ZERO=$(printf '%064d' 0)
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-dossier-versions.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" "$D/archive.sqlite" "$ZERO" > "$D/dossier.json"
+          node scripts/knowledge-generator-dossier-versions.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" "$D/archive.sqlite" "$ZERO" > "$D/resume.json"
+          cmp "$D/dossier.json" "$D/resume.json"
+          node -e 'const x=require(process.argv[1]),c=x.candidate;if(x.seq!==1||c.premises.length!==2||c.premises.some(p=>p.action!=="awaiting-decision")||c.modelEligible!==false||c.publicationAllowed!==false||c.acceptedRevisions!==0)process.exit(1);console.log(JSON.stringify({version:x.seq,digest:x.digest,premises:c.premises.length,observations:c.premises.reduce((n,p)=>n+p.observations.length,0),acceptedRevisions:c.acceptedRevisions,modelEligible:c.modelEligible},null,2))' "$D/dossier.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-dossier-version
+          path: ${{ runner.temp }}/kg-dossier/dossier.json
+          retention-days: 14
