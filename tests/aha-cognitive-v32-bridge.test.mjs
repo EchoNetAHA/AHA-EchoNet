@@ -541,7 +541,7 @@ async function reasoningReviewFixture(t){
  const approved={...f,approvals:{...f.approvals,entries:[...f.approvals.entries,approval]}};
  const state=emptyWorkRegister();state.associations.rows.push({id:task_id,refs,state:'curating',score:0.8,created_at:1,updated_at:2});
  const opened_sources=refs.map((r,i)=>{const d=parentDocs.find(x=>x.id===r.id);return {id:i?'B':'A',record_id:d.id,revision:d.revision,url:d.url,text:d.text};});
- const scope={population:null,setting:null,outcome:null,period:null,condition:null};
+ const scope={population:'synthetic documents',setting:'test fixture',outcome:'integrity description',period:'fixture revision',condition:'supplied excerpts only'};
  const curation=opened_sources.map(s=>({source_id:s.id,confirmed:true,statement:s.text,reason:'Synthetic exact excerpt',strength:'observation',quote:s.text,scope}));
  const context={state,task_id,documents:parentDocs,opened_sources,question:'What do these documents suggest about integrity?',curation,agenda:f.agenda,generatorReview:approved};
  const proposal={stance:'hypothesis',basis_ids:['premise_1','premise_2'],claim:'Integrity may depend on the context.',bridge:'The two synthetic excerpts discuss integrity.',limitation:'No independent confirmation.',alternative:'The contexts may differ.',next_check:'Compare the contexts.'};
@@ -571,7 +571,7 @@ test('existing hosted adapter uses review counts only with explicit separate opt
   requests++;const body=JSON.parse(opts.body);assert.match(body.message,/source_review_context/);assert.match(body.message,/"contradicts":1/);assert.match(body.message,/reconsider_hypothesis/);
   assert.ok(!body.message.includes(decision.reason));assert.ok(!body.message.includes(decision.review.reviewerReference));return response();
  }});
- assert.equal(out.status,'research_review_pending');assert.equal(out.delegations,1);assert.equal(requests,1);assert.equal(out.canonical_write,false);
+ assert.equal(out.status,'research_review_pending',JSON.stringify(out));assert.equal(out.delegations,1);assert.equal(requests,1);assert.equal(out.canonical_write,false);
  const denied=await delegateCognitiveResearch({...args,researchMemoryOptIn:false,delegate:async()=>assert.fail('must not delegate')});
  assert.equal(denied.reason,'explicit_review_memory_opt_in_required');
  const invented=await delegateCognitiveResearch({...args,delegate:async()=>({...proposal,basis_ids:['source_review_context']})});assert.equal(invented.reason,'unavailable_basis');
