@@ -16,8 +16,9 @@ const cases=JSON.parse(await readFile(new URL("./development-transfer-public.jso
 const expected=["D01","D02","D03","D04","D05","D06"];
 if(!Array.isArray(cases)||cases.length!==expected.length||cases.some((c,i)=>c.id!==expected[i]||c.public_sources!==true||typeof c.domain!=="string"))throw Error("unexpected_development_cases");
 const diagnosticCase=process.env.AHA_MECHANISM_DIAGNOSTIC_CASE??"";
-if(diagnosticCase&&(diagnosticCase!=="D01"||mode!=="hosted"))throw Error("invalid_diagnostic_case");
-const selected=diagnosticCase?cases.filter(c=>c.id===diagnosticCase):cases;
+if(diagnosticCase&&(!["D01","D03-D05-D06"].includes(diagnosticCase)||mode!=="hosted"))throw Error("invalid_diagnostic_case");
+const selected=diagnosticCase==="D03-D05-D06"?cases.filter(c=>["D03","D05","D06"].includes(c.id)):diagnosticCase?cases.filter(c=>c.id===diagnosticCase):cases;
+if(diagnosticCase==="D03-D05-D06"&&(selected.length!==3||selected.map(c=>c.id).join("-")!==diagnosticCase))throw Error("unexpected_diagnostic_sample");
 const maximumCalls=selected.length*3;
 const model=mode==="hosted"?hostedModel:process.env.AHA_RESEARCH_MODEL;
 let providerCalls=0;
