@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'experiments/insight-reasoning/generator-research-handoff*'
+      - 'experiments/insight-reasoning/generator-review-bridge*'
       - '.github/workflows/aha-generator-research-handoff.yml'
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 7060e392e18b2412c90a0c76917a55dd770c20d5
+          ref: bd242253c4394c1cd52c73a90ef9e942d9ed85f9
           path: generator-reference
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -26,4 +27,4 @@ jobs:
       - name: Test against actual registered knowledge surfaces
         env:
           AHA_GENERATOR_REGISTRY_ROOT: generator-reference
-        run: node --test experiments/insight-reasoning/generator-research-handoff.test.mjs
+        run: node --test experiments/insight-reasoning/generator-research-handoff.test.mjs experiments/insight-reasoning/generator-review-bridge.test.mjs
