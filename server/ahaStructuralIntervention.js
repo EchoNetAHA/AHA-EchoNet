@@ -53,11 +53,56 @@ export function evaluateStructuralIntervention(equations,background,intervention
     targetChanged:before.values.get(target)!==after.values.get(target),changed,
     baselineTrace:before.trace,counterfactualTrace:after.trace,background:[...roots].sort(([a],[b])=>a.localeCompare(b)).map(([node,value])=>({node,value}))};
 }
+// Enumerate explicitly unknown binary background variables. A compatible
+// assignment is a possible world under the model, not a probability mass.
+export function evaluateInterventionSensitivity(equations,background,intervention,target,observed=[]){
+  if(!Array.isArray(background)||!background.length||background.length>16||
+    background.some(f=>!f||!valid(f.node)||![true,false,null].includes(f.value))||
+    new Set(background.map(f=>f.node)).size!==background.length||
+    !Array.isArray(observed)||observed.some(f=>!f||!valid(f.node)||typeof f.value!=="boolean")||
+    new Set(observed.map(f=>f.node)).size!==observed.length)return null;
+  const unknown=background.filter(f=>f.value===null).map(f=>f.node).sort();
+  if(!unknown.length||unknown.length>8)return null;
+  const worlds=[],byMask=new Map(),transitions={"0->0":0,"0->1":0,"1->0":0,"1->1":0};
+  for(let mask=0;mask<2**unknown.length;mask++){
+    const assignment=background.map(f=>({...f,value:f.value===null?Boolean(mask&(1<<unknown.indexOf(f.node))):f.value}));
+    // Validate every completed model separately from observation filtering.
+    const r=evaluateStructuralIntervention(equations,assignment,intervention,target);
+    if(!r)return null;
+    const values=new Map([...r.background,...r.baselineTrace].map(f=>[f.node,f.value]));
+    if(observed.some(f=>!values.has(f.node)))return null;
+    if(observed.some(f=>values.get(f.node)!==f.value))continue;
+    const w={mask,background:r.background,baseline:r.baseline,counterfactual:r.counterfactual,
+      delta:Number(r.counterfactual)-Number(r.baseline)};
+    worlds.push(w);byMask.set(mask,w);
+    transitions[Number(w.baseline)+"->"+Number(w.counterfactual)]++;
+  }
+  if(!worlds.length)return null;
+  const possible=key=>[...new Set(worlds.map(w=>w[key]))].sort((a,b)=>Number(a)-Number(b));
+  const baselineValues=possible("baseline"),counterfactualValues=possible("counterfactual"),deltas=possible("delta");
+  // A witness changes exactly one uncertain background input while all
+  // other inputs stay fixed; both worlds must satisfy baseline observations.
+  const sensitivity=unknown.map((node,i)=>{
+    let outcomeWitness=null,effectWitness=null,comparablePairs=0;
+    for(const w of worlds){
+      if(w.mask&(1<<i))continue;
+      const other=byMask.get(w.mask|(1<<i));if(!other)continue;
+      comparablePairs++;
+      if(!outcomeWitness&&w.counterfactual!==other.counterfactual)outcomeWitness=[w,other];
+      if(!effectWitness&&w.delta!==other.delta)effectWitness=[w,other];
+    }
+    return {node,comparablePairs,outcomeWitness,effectWitness};
+  });
+  return {target,intervention:{...intervention},unknown,worlds,transitions,
+    totalAssignments:2**unknown.length,compatibleAssignments:worlds.length,
+    baselineValues,counterfactualValues,deltas,
+    outcomeRobust:counterfactualValues.length===1,effectRobust:deltas.length===1,sensitivity};
+}
 const label="«([\\p{L}\\p{N}][\\p{L}\\p{N} -]{0,59})»";
 const header=/^(Intervensjonsmodell|Intervensjonsscenario) for sak ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
 const equation=new RegExp("^"+label+" er aktiv hvis og bare hvis (.+) er aktiv\\.$","u");
 const negation=new RegExp("^"+label+" er aktiv hvis og bare hvis "+label+" er inaktiv\\.$","u");
-const root=new RegExp("^Bakgrunnsvariabel "+label+" er (aktiv|inaktiv)\\.$","u");
+const root=new RegExp("^Bakgrunnsvariabel "+label+" er (aktiv|inaktiv|uavklart)\\.$","u");
 const observed=new RegExp("^Observert "+label+" er (aktiv|inaktiv)\\.$","u");
 const intervention=new RegExp("^Sett "+label+" til (aktiv|inaktiv) uavhengig av modellregelen\\.$","u");
 const target=new RegExp("^Vurder "+label+" med samme bakgrunnsverdier\\.$","u");
@@ -90,7 +135,7 @@ function read(text,source){
         const e=parseInputs(a[2]);if(!e)return null;d.equations.push({node:a[1],...e,evidence});
       }else return null;
     }else{
-      if((a=root.exec(evidence.quote)))d.background.push({node:a[1],value:a[2]==="aktiv",evidence});
+      if((a=root.exec(evidence.quote)))d.background.push({node:a[1],value:a[2]==="uavklart"?null:a[2]==="aktiv",evidence});
       else if((a=observed.exec(evidence.quote)))d.observed.push({node:a[1],value:a[2]==="aktiv",evidence});
       else if((a=intervention.exec(evidence.quote)))d.interventions.push({node:a[1],value:a[2]==="aktiv",evidence});
       else if((a=target.exec(evidence.quote)))d.targets.push({node:a[1],evidence});
@@ -104,13 +149,25 @@ export function reviewScopedIntervention(pair){
   if(docs.some(d=>!d)||docs[0].role===docs[1].role||docs[0].id!==docs[1].id)return null;
   const model=docs.find(d=>d.role==="Intervensjonsmodell"),scenario=docs.find(d=>d.role==="Intervensjonsscenario");
   if(scenario.interventions.length!==1||scenario.targets.length!==1)return null;
-  const r=evaluateStructuralIntervention(model.equations,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed);
-  return r?{...r,id:model.id,equations:model.equations,backgroundEvidence:scenario.background,observed:scenario.observed,
+  const uncertain=scenario.background.some(f=>f.value===null);
+  const evaluate=uncertain?evaluateInterventionSensitivity:evaluateStructuralIntervention;
+  const r=evaluate(model.equations,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed);
+  return r?{...r,uncertain,id:model.id,equations:model.equations,backgroundEvidence:scenario.background,observed:scenario.observed,
     targetEvidence:scenario.targets[0].evidence,scopeEvidence:docs.map(d=>d.header)}:null;
 }
 export function structuralInterventionCandidate(pair){
   const r=reviewScopedIntervention(pair);if(!r)return null;
   const state=v=>v?"aktiv":"inaktiv";
+  if(r.uncertain){
+    const values=r.counterfactualValues.map(state).join(" eller ");
+    const insight="I modellen for "+r.id+" er "+r.compatibleAssignments+" av "+r.totalAssignments+" mulige bakgrunnstildelinger forenlige med de oppgitte observasjonene. Med «"+r.intervention.node+"» satt til "+state(r.intervention.value)+" er «"+r.target+"» "+values+". "+(r.outcomeRobust?"Utfallet er det samme i alle forenlige scenarioer.":"Utfallet varierer mellom forenlige scenarioer.")+" "+(r.effectRobust?"Endringen fra utgangspunktet er lik i alle forenlige scenarioer.":"Endringen fra utgangspunktet varierer mellom scenarioene.");
+    if(insight.length>600)return null;
+    return {type:"consequence",confidence:"medium",causal_status:"not_causal",insight,
+      abstraction:"Robusthet vurderes over alle binære bakgrunnstildelinger som er forenlige med observasjonene. Et stabilt utfall er ikke nødvendigvis en stabil endring fra utgangspunktet.",
+      why_it_matters:"Undersøk uavklarte variabler og alternative modellregler før slutningen brukes utenfor modellen.",
+      uncertainty:"Scenarioantall er ikke sannsynligheter. Beregningen gjelder bare de oppgitte ligningene, binære bakgrunnsverdiene og observasjonene. Modellen og datakvaliteten er ikke verifisert.",
+      evidence:[pair.note.trim(),pair.article.trim()].map(quote=>({quote,role:"supports"}))};
+  }
   const insight="I den oppgitte modellen for "+r.id+" er «"+r.target+"» "+state(r.baseline)+" i utgangspunktet. Med «"+r.intervention.node+"» satt til "+state(r.intervention.value)+" uavhengig av sin modellregel, og med samme bakgrunnsverdier, er «"+r.target+"» "+state(r.counterfactual)+". "+(r.targetChanged?"Modellutfallet er forskjellig i de to scenarioene.":"Modellutfallet er likt i de to scenarioene.")+" Dette er en betinget modellberegning.";
   if(insight.length>600)return null;
   return {type:"consequence",confidence:"medium",causal_status:"not_causal",insight,
