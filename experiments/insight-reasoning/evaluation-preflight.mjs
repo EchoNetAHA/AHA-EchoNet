@@ -24,7 +24,9 @@ async function boundedRead(path,max=8_000_000){
  const raw=await readFile(path);if(raw.length>max)fail("invalid_evaluation_file");return raw;
 }
 export async function loadFrozenDevelopment({read=async name=>boundedRead(new URL(name,root))}={}){
- const manifestRaw=await read("development-freeze-v18.json"),m=JSON.parse(manifestRaw.toString());
+ const manifestRaw=await read("development-freeze-v18.json");
+ if(blob(manifestRaw)!=="7ea1feb95de04c221cf9da7949f762ee07e8f2b6")fail("development_manifest_changed");
+ const m=JSON.parse(manifestRaw.toString());
  if(m.schema!=="aha_development_freeze_v1"||m.revision!=="1f04ad31fe3b9f87c666e3f10e3c563c6054a90f"||m.questions!==86||m.pairs!==60||JSON.stringify(m.files.map(f=>f.name))!==JSON.stringify(names))fail("invalid_development_manifest");
  const cases=[],labels=[];
  for(const entry of m.files){
