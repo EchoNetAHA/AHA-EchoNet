@@ -7,6 +7,7 @@ import {emptyWorkRegister,validateWorkRegister,beginWork} from "./tankekraft-wor
 import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
 import {planCognitiveCycle,approveCognitiveResearch,deriveResearchMemory} from "./cognitive-cycle.mjs";
 import {validateLiving} from "./living-collections.mjs";
+import {prepareAssociationHandoff} from "./association-bridge.mjs";
 import {deriveCognitiveOrganization,validateCognitiveOrganization} from "./cognitive-organization.mjs";
 const SCHEMA="aha_cognitive_worker_v1",MAX_BYTES=4_000_000;
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -63,6 +64,20 @@ export async function readPersistentResearchAgenda({directory}={}){
  const state=await readState(path);
  if(state.revision<1)fail("missing_cognitive_checkpoint");
  return {revision:state.revision,updatedAt:state.updated_at,agenda:state.agenda};
+}
+// Read the real current curating task without starting a new discovery round.
+// This read is not a reservation; final registration uses expectedRevision.
+export async function readPersistentCognitiveCase({directory,readSnapshot,taskId,question,curation}={}){
+ if(typeof directory!=="string"||!isAbsolute(directory)||typeof readSnapshot!=="function")fail("invalid_cognitive_directory");
+ const info=await stat(directory),path=join(directory,"cognitive.json"),file=await stat(path);
+ if(!info.isDirectory()||(info.mode&0o077)!==0||!file.isFile()||(file.mode&0o077)!==0||file.size>MAX_BYTES)fail("invalid_private_cognitive_checkpoint");
+ const old=await readState(path),input=publicSnapshot(await readSnapshot());
+ invalidate(old,input);
+ const row=old.state.associations.rows.find(r=>r.id===taskId&&r.state==="curating");
+ if(!row)fail("current_editorial_curation_required");
+ const handoff=prepareAssociationHandoff({task:{type:"semantic_association",status:"needs_premise_curation",refs:row.refs,question},documents:input.documents});
+ if(handoff.status!=="needs_premise_curation")fail("current_source_required");
+ return {revision:old.revision,updatedAt:old.updated_at,context:{state:old.state,agenda:old.agenda,task_id:taskId,documents:input.documents,opened_sources:handoff.sources,question,curation,hypothesisHistories:input.hypothesisHistories}};
 }
 // A full current snapshot is required for each operation. Changed content
 // with an unchanged revision invalidates all dependent work before selection.

@@ -272,3 +272,53 @@ test("tampered or concurrently changed history cannot commit cognitive cycle",as
  await assert.rejects(()=>f.run({now:3}),/revision_chain_mismatch/);
  assert.equal(JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8")).revision,1);
 });
+
+
+import {runReservedCognitiveReasoning} from "../experiments/insight-reasoning/reserved-cognitive-reasoning.mjs";
+async function reservedFixture(t){
+ const f=await fixture(t),a=await f.run(),taskId=a.tasks[0].id;
+ const b=await f.run({operation:"begin",taskId,expectedRevision:a.revision,now:2});
+ const args={directory:f.directory,readSnapshot:async()=>f.snapshot,taskId,question:heatCase.question,curation:heatCase.reference,expectedRevision:b.revision,now:3,executionOptIn:true,publicResearchOptIn:true};
+ const response=()=>({ok:true,status:200,json:async()=>({ok:true,model:"gpt-4.1-mini-2025-04-14",reply:JSON.stringify(proposal)})});
+ return {f,args,response};
+}
+test("reserved reasoning registers an unverified proposal in actual worker and refuses replay",async t=>{
+ const {f,args,response}=await reservedFixture(t);let calls=0;
+ const fetcher=async()=>{calls++;return response();};
+ const denied=await runReservedCognitiveReasoning({...args,executionOptIn:false,fetcher});
+ assert.equal(denied.requests,0);assert.equal(calls,0);
+ const r=await runReservedCognitiveReasoning({...args,fetcher});
+ assert.equal(r.status,"research_proposal_persisted",JSON.stringify(r));assert.equal(r.workerRevision,3);assert.equal(r.semanticConclusion,"not_verified");assert.equal(calls,1);
+ const current=await f.run({now:4});assert.equal(current.agenda.rows.length,1);assert.equal(current.agenda.rows[0].state,"proposed");assert.equal(current.continuation[0].kind,"review_hypothesis");
+ const replay=await runReservedCognitiveReasoning({...args,expectedRevision:current.revision,now:5,fetcher});
+ assert.equal(replay.reason,"reasoning_attempt_already_reserved");assert.equal(calls,1);
+ const raw=await readFile(join(f.directory,"reasoning-attempts",r.attemptId+".attempt.json"),"utf8");
+ assert.ok(!raw.includes(heatCase.documents[0].text));assert.ok(!raw.includes(proposal.claim));
+});
+test("failed provider and interrupted reservation cannot trigger another request",async t=>{
+ const {f,args}=await reservedFixture(t);let calls=0;
+ const fetcher=async()=>{calls++;throw Error("synthetic provider interruption");};
+ const a=await runReservedCognitiveReasoning({...args,fetcher});assert.equal(a.requests,1);assert.equal(a.status,"blocked");
+ await rm(join(f.directory,"reasoning-attempts",a.attemptId+".result.json"));
+ const b=await runReservedCognitiveReasoning({...args,fetcher});
+ assert.equal(b.reason,"reasoning_attempt_already_reserved");assert.equal(calls,1);
+ const current=await f.run({now:4});assert.equal(current.agenda.rows.length,0);
+});
+test("concurrent worker change during model request prevents durable proposal registration",async t=>{
+ const {f,args,response}=await reservedFixture(t);let calls=0;
+ const a=await runReservedCognitiveReasoning({...args,fetcher:async()=>{calls++;await f.run({now:3});return response();}});
+ assert.equal(a.status,"blocked");assert.equal(a.requests,1);assert.equal(calls,1);
+ const current=await f.run({now:4});assert.equal(current.agenda.rows.length,0);
+ const b=await runReservedCognitiveReasoning({...args,expectedRevision:current.revision,now:5,fetcher:async()=>{assert.fail("no retry");}});
+ assert.equal(b.reason,"reasoning_attempt_already_reserved");
+});
+test("simultaneous reasoning attempts for the same catalog invoke transport at most once",async t=>{
+ const {args,response}=await reservedFixture(t);let calls=0,release,entered;
+ const gate=new Promise(r=>release=r),started=new Promise(r=>entered=r);
+ const fetcher=async()=>{calls++;entered();await gate;return response();};
+ const first=runReservedCognitiveReasoning({...args,fetcher});
+ await started;
+ try{const b=await runReservedCognitiveReasoning({...args,fetcher});assert.equal(b.reason,"reasoning_attempt_already_reserved");assert.equal(calls,1);}
+ finally{release();}
+ assert.equal((await first).status,"research_proposal_persisted");assert.equal(calls,1);
+});
