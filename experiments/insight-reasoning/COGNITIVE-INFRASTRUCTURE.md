@@ -230,3 +230,7 @@ D45–D52: åtte nye, forskjellige URL-par med ett spørsmål per par, fire synt
 ## V17 – 50 forskjellige utviklingskildepar
 
 D53–D60: åtte nye par, 76 utviklingsspørsmål og 50 forskjellige URL-par, 88 forskjellige URL-er. Norske parafraser basert på offentlig tilgjengelige kildetekster eller søkeutdrag kontrollert 14. desember 2026. BLS-sakens beregningsgrunnlag er eksplisitt avgrenset til tabell A-1, november 2026 er foreløpig; dynamisk URL kan senere vise ny måned. Ingen ny modellkjøring eller uavhengig fagvurdering. Strukturell CI er ikke semantisk verifikasjon. Ti utviklingspar og minst 40 separat innhentede holdout-par gjenstår. URL-identitet er ikke statistisk uavhengighet.
+
+## V18 – utviklingsbanken på 60 kildepar
+
+D61–D70: ti nye par, 86 spørsmål, 60 forskjellige URL-par og 106 forskjellige URL-er. Fem syntese-/beregningsoppgaver og fem avståelseskontroller i denne pakken. Kildetekster kontrollert mot offentlig nettindeks 14. desember 2026; norske parafraser av tilgjengelige utdrag, ikke fulltekstverifisering eller ordrette originalsitater. Den hypotetiske diagnostikksaken er en regneoppgave. Regresjonstesten kontrollerer alle korpusfiler mot separate rubrikker. Utviklingsbanken er nå ved planlagt 60-parsgrense, men minst 40 urørte par må leveres og vurderes separat av en uavhengig evaluator. Ingen modellkall eller faglig merverdi dokumentert. Eksakt URL-partelling er ikke garanti for uavhengighet mellom kilder eller problemstillinger. Publiseringsporten beholdes.
