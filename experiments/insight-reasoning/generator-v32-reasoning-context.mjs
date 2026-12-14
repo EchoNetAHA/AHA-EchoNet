@@ -11,12 +11,12 @@ const fail=()=>{throw Error("current_review_context_required");};
 const outcomes=["supports","qualifies","contradicts"];
 const refKey=r=>JSON.stringify([r.record_id,r.revision,r.url]);
 const samePair=(a,b)=>a.length===2&&b.length===2&&new Set(a.map(refKey)).size===2&&a.every(r=>b.some(s=>refKey(r)===refKey(s)));
-export async function readV32ReasoningReviewContext({directory,context}={}){
+export async function readV32ReasoningReviewContext({directory,context,allowTestReviewContext=false}={}){
  if(typeof directory!=="string"||!isAbsolute(directory)||!context?.generatorReview||!Array.isArray(context.opened_sources)||context.opened_sources.length!==2||!Array.isArray(context.documents))fail();
  const g=context.generatorReview;
  // No ability for the caller to replace the agenda or allow synthetic input
  // indirectly through generatorReview. The trusted case owns both.
- const local={report:g.report,approvals:g.approvals,plan:g.plan,discovery:g.discovery,routing:g.routing,agenda:context.agenda,allowTestReport:g.allowTestReport===true&&context.allowTestReviewContext===true};
+ const local={report:g.report,approvals:g.approvals,plan:g.plan,discovery:g.discovery,routing:g.routing,agenda:context.agenda,allowTestReport:g.allowTestReport===true&&allowTestReviewContext===true};
  const docs=snapshotFromV32(local).documents;
  if(!context.opened_sources.every(s=>docs.some(d=>d.id===s.record_id&&d.revision===s.revision&&d.url===s.url&&d.text===s.text)&&context.documents.some(d=>d.id===s.record_id&&d.revision===s.revision&&d.url===s.url&&d.text===s.text&&d.public_research_approved===true&&d.approved_for_local_analysis===true)))fail();
  const rows=currentResearch({agenda:context.agenda,documents:docs}).filter(r=>r.parent_task_id===context.task_id&&r.state==="queued"&&samePair(r.source_refs,context.opened_sources)).slice(-4);
