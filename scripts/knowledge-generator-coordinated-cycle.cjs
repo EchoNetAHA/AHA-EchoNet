@@ -74,7 +74,21 @@ async function runCoordinatedCycle({directory,maxStages=7,token="",testDependenc
  return {version:31,mode,status:complete?"awaiting-factual-and-cost-approval":"checkpointed",completedStages:s.completed,totalStages:STAGES.length,nextStage:STAGES[s.completed]||null,checkpoints:s.checkpoints,headDigest:s.head,originalSources:v["original-sources"]?.completedSources||0,discoveredCandidates:v["research-queue"]?.plan.candidates.length||0,newSources:v["research-queue"]?.retrieved||0,deferredSources:v["research-queue"]?.deferred||0,dossierVersion:v.dossier?.seq||null,providerPreflight:v["provider-preflight"]||null,targetCommit:v["target-snapshot"]?.snapshot.commit||null,quality:v["quality-report"]?{origin:v["quality-report"].origin,evaluationItems:v["quality-report"].evaluation.items.length,reviewedItems:v["quality-report"].reviewedItems,lexicalMatches:v["quality-report"].targetPreview.items.reduce((n,i)=>n+i.matchCount,0),qualityDigest:v["quality-report"].qualityDigest}:null,nextActions:complete?["review-source-observations-and-premises","obtain-explicit-model-budget-approval","run-separate-approved-v29-job","fresh-target-capture-before-integration"]:[],providerCalls:0,newModelGeneratedProducts:0,acceptedRevisions:0,publicationAllowed:false,productionEnabled:false};
  }finally{db.close();}
 }
-module.exports={runCoordinatedCycle,STAGES};
+function readResearchCheckpoint(directory){
+ if(typeof directory!=="string"||!isAbsolute(directory))throw Error("Absolute cycle directory required");
+ const db=new DatabaseSync(join(realpathSync(directory),"orchestration.sqlite"),{readOnly:true});
+ try{
+  db.exec("BEGIN");
+  const mode=db.prepare("SELECT mode FROM kg_v31_meta WHERE id=1").get()?.mode;
+  if(!["injected-test","public-read-only-rehearsal"].includes(mode))throw Error("Unknown cycle mode");
+  const s=readStages(db,mode);
+  if(s.completed<3)throw Error("Research checkpoint incomplete");
+  const packet=validatePacket(s.values["review-packet"]),queue=s.values["research-queue"];
+  db.exec("COMMIT");
+  return {mode,packet,queue,checkpointDigest:s.checkpoints[2].digest};
+ }finally{db.close();}
+}
+module.exports={runCoordinatedCycle,readResearchCheckpoint,STAGES};
 if(require.main===module){
  const [directory,limit]=process.argv.slice(2);
  if(!directory||process.argv.length>4){console.error("Usage: node scripts/knowledge-generator-coordinated-cycle.cjs ABSOLUTE_DIRECTORY [MAX_STAGES]");process.exitCode=1;}

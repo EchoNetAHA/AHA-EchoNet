@@ -1,0 +1,39 @@
+name: Knowledge generator public research continuation
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-research-continuation.yml'
+      - 'scripts/knowledge-generator-research-continuation.cjs'
+      - 'scripts/knowledge-generator-coordinated-cycle.cjs'
+permissions:
+  contents: read
+jobs:
+  research-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Resume actual source checkpoint through all discovered candidates
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-continue"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          node scripts/knowledge-generator-research-continuation.cjs "$D" 0 > "$RUNNER_TEMP/kg-initial.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-wave-$W.json"
+          done
+          node scripts/knowledge-generator-research-continuation.cjs "$D" 0 > "$RUNNER_TEMP/kg-final.json"
+          cmp "$RUNNER_TEMP/kg-wave-5.json" "$RUNNER_TEMP/kg-final.json"
+          node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);if(a.initialRetrieved!==3||b.pending!==0||b.reserved!==0||b.retrieved+b.failed!==b.totalCandidates||b.publicationAllowed!==false||b.modelCalls!==0||JSON.stringify(a.documents)!==JSON.stringify(b.documents.slice(0,3)))process.exit(1);console.log(JSON.stringify({totalCandidates:b.totalCandidates,initialRetrieved:b.initialRetrieved,continuationRetrieved:b.continuationRetrieved,retrieved:b.retrieved,failed:b.failed,pending:b.pending,reviewItems:b.items.length,excerpts:b.items.reduce((n,i)=>n+i.excerpts.length,0),bytes:b.documents.reduce((n,d)=>n+d.byteCount,0),reportDigest:b.reportDigest},null,2));if(b.failed)process.exit(1)' "$RUNNER_TEMP/kg-initial.json" "$RUNNER_TEMP/kg-final.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-generator-research-continuation
+          path: ${{ runner.temp }}/kg-final.json
+          retention-days: 14
