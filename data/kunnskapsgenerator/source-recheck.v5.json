@@ -1,0 +1,88 @@
+{
+  "version": 5,
+  "method": "same-assistant-source-recheck",
+  "independent": false,
+  "observedAt": "2026-12-14",
+  "pilotId": "kg-pilot:source-provenance-v1",
+  "packetRevision": {
+    "commit": "51fcce6a155e4b09a0704c7188bf78874fc15ed5",
+    "blob": "147fe0299899d2fa9f0194f5949104c739d0fac2"
+  },
+  "candidateRevision": {
+    "commit": "51fcce6a155e4b09a0704c7188bf78874fc15ed5",
+    "blob": "63904652c1a6dad2cd4bc5e3bfca98e6f90026fa"
+  },
+  "claims": [
+    {
+      "claim": {
+        "id": "provenance-model",
+        "type": "source-supported-description",
+        "text": "Kildeproveniens kan beskrives som en kjede mellom informasjonsobjekter, aktiviteter som bruker eller skaper dem, og ansvarlige aktører.",
+        "support": [
+          "w3c-prov-o-2013"
+        ],
+        "limitation": "Beskriver en representasjonsmodell, ikke en sannhetsgaranti."
+      },
+      "status": "supported-description",
+      "checks": [
+        {
+          "sourceId": "w3c-prov-o-2013",
+          "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+          "locator": "§3.1, Starting Point Terms",
+          "edition": "W3C Recommendation 30 April 2013",
+          "note": "Entiteter, aktiviteter og agenter er modellens grunnklasser; egenskaper beskriver blant annet bruk, generering og avledning."
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "reports-versus-studies",
+        "type": "source-supported-description",
+        "text": "I Cochrane-oversikter grupperes rapporter fra samme studie, slik at studien, ikke hver rapport, er analyseenheten.",
+        "support": [
+          "cochrane-handbook-ch4"
+        ],
+        "limitation": "Gjelder metodikken for systematiske oversikter; ikke en universell regel for alle kildetyper."
+      },
+      "status": "supported-description",
+      "checks": [
+        {
+          "sourceId": "cochrane-handbook-ch4",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+          "locator": "§4.6.1–4.6.2, MECIR C42",
+          "edition": "Handbook 6.5.1, chapter last updated March 2025",
+          "note": "Rapporter fra samme studie samles; sekundærrapporter kan bidra med ytterligere opplysninger. Studien er analyseenheten."
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "aha-source-rule",
+        "type": "proposed-application",
+        "text": "AHA bør registrere både dokumentidentitet og kjent opphavsgruppe. Flere dokumenter fra samme undersøkelse kan gi nyttig informasjon uten å gi flere uavhengige undersøkelser.",
+        "support": [
+          "w3c-prov-o-2013",
+          "cochrane-handbook-ch4"
+        ],
+        "limitation": "Foreslått AHA-regel, ikke en empirisk validert generalisering. Kildeuavhengighet må undersøkes for hver påstand."
+      },
+      "status": "proposal-only",
+      "checks": [
+        {
+          "sourceId": "w3c-prov-o-2013",
+          "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+          "locator": "§3.1",
+          "edition": "W3C Recommendation 30 April 2013",
+          "note": "Gir begrepsgrunnlag, ikke validering av AHA-regelen."
+        },
+        {
+          "sourceId": "cochrane-handbook-ch4",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+          "locator": "§4.6.2, MECIR C42",
+          "edition": "Handbook 6.5.1, chapter last updated March 2025",
+          "note": "Motiverer skillet mellom rapport og studie, men beviser ikke at regelen virker i AHA."
+        }
+      ]
+    }
+  ]
+}
