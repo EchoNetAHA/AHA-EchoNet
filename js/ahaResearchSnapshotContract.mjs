@@ -31,5 +31,35 @@ export function validateResearchSnapshot(input){
   return {concept:c.concept,documents,questions:qs};
  });
  if(questions>512||events>2048)fail();
- return {schema:input.schema,exportedAt:input.exportedAt,live:false,publicationAllowed:false,collections};
+ return {schema:input.schema,exportedAt:input.exportedAt,live:false,publicationAllowed:false,collections,...(input.workStatus===undefined?{}:{workStatus:validateResearchWorkStatus(input.workStatus,input.exportedAt)})};
+}
+
+const count=x=>Number.isSafeInteger(x)&&x>=0&&x<=1_000_000;
+const phases=["review_hypothesis","review_evidence","generator_collection","check_generator_progress","resume_curation","review_source_pair","review_graph_investigation","resume_graph_investigation","investigate_graph_signal","open_source_pair"];
+function counts(x,keys){
+ if(!x||keys.some(k=>!count(x[k])))fail();
+ return Object.fromEntries(keys.map(k=>[k,x[k]]));
+}
+// Inventory as observed, not proof of host health or actual scholarly progress.
+export function validateResearchWorkStatus(s,exportedAt){
+ if(s?.schema!=="aha_research_work_view_v1"||!time(s.observedAt)||s.observedAt>exportedAt||exportedAt-s.observedAt>45*60_000||!["public-read-only-continuation","injected-test"].includes(s.mode)||!["ordinary","approved_targeted_only"].includes(s.acquisitionMode)||!["completed","not_reported"].includes(s.localDiscovery)||!count(s.approvedSources)||s.automaticModelCalls!==0||s.publicationAllowed!==false)fail();
+ const firstLevel=counts(s.firstLevel,["retrieved","pending","reserved","failed"]);
+ if(s.approvedSources>firstLevel.retrieved)fail();
+ const continuation=s.continuation;
+ if(!continuation||typeof continuation!=="object"||Array.isArray(continuation)||Object.keys(continuation).some(k=>!phases.includes(k)||!count(continuation[k]))||Object.values(continuation).reduce((a,b)=>a+b,0)>6||s.localDiscovery==="not_reported"&&Object.keys(continuation).length)fail();
+ const work=counts(s.work,["sourceReviewProposals","targetedAcquisitionProposals","hypothesisReassessments","unmatchedResearch","deferredResearch","approvedMappings","staleMappings","approvedPendingSources","operatorReviewSources","currentReviews","queuedResearch"]);
+ let graph;
+ if(s.graph?.status==="waiting_for_complete_first_level"){
+  graph={status:s.graph.status};
+ }else if(s.graph?.status==="graph_review_inventory_ready"){
+  if(firstLevel.pending||firstLevel.reserved||firstLevel.failed)fail();
+  graph={status:s.graph.status,...counts(s.graph,["retrieved","pending","reserved","failed","reviewItems"])};
+  graph.scientificReviewQueue=counts(s.graph.scientificReviewQueue,["assessed","unassessed","conflicted"]);
+  if(Object.values(graph.scientificReviewQueue).reduce((a,b)=>a+b,0)!==graph.reviewItems)fail();
+  if(s.graph.scientificPlanning!==undefined){
+   if(s.graph.scientificPlanning.executionVerified!==false)fail();
+   graph.scientificPlanning={...counts(s.graph.scientificPlanning,["currentAssessments","staleAssessments","selected","active"]),executionVerified:false};
+  }
+ }else fail();
+ return {schema:s.schema,observedAt:s.observedAt,mode:s.mode,acquisitionMode:s.acquisitionMode,localDiscovery:s.localDiscovery,approvedSources:s.approvedSources,firstLevel,continuation:Object.fromEntries(phases.filter(k=>Object.hasOwn(continuation,k)).map(k=>[k,continuation[k]])),work,graph,automaticModelCalls:0,publicationAllowed:false};
 }
