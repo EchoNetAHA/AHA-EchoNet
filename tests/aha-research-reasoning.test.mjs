@@ -41,3 +41,4 @@ import "../experiments/insight-reasoning/research-checkpoint.test.mjs";
 import "../experiments/insight-reasoning/research-worker-journal.test.mjs";
 import "../experiments/insight-reasoning/public-source-collector.test.mjs";
 import "../experiments/insight-reasoning/archived-source-candidates.test.mjs";
+import "../experiments/insight-reasoning/archive-premise-return.test.mjs";
