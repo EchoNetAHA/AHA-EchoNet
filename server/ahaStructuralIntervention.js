@@ -155,7 +155,117 @@ export function reviewScopedIntervention(pair){
   return r?{...r,uncertain,id:model.id,equations:model.equations,backgroundEvidence:scenario.background,observed:scenario.observed,
     targetEvidence:scenario.targets[0].evidence,scopeEvidence:docs.map(d=>d.header)}:null;
 }
+// Compare explicitly competing deterministic models on the same background
+// assignments, retaining observational exclusions and matched-world witnesses.
+// Neither model counts nor assignment counts are probabilities.
+export function compareInterventionModels(models,background,action,target,observed=[]){
+  if(!Array.isArray(models)||models.length<2||models.length>4||
+    models.some(m=>!m||!valid(m.id)||!Array.isArray(m.equations))||
+    new Set(models.map(m=>m.id)).size!==models.length||
+    !Array.isArray(background)||!background.length||background.length>16||
+    background.some(f=>!f||!valid(f.node)||![true,false,null].includes(f.value))||
+    new Set(background.map(f=>f.node)).size!==background.length||
+    !Array.isArray(observed)||observed.some(f=>!f||!valid(f.node)||typeof f.value!=="boolean")||
+    new Set(observed.map(f=>f.node)).size!==observed.length)return null;
+  const unknown=background.filter(f=>f.value===null).map(f=>f.node).sort();
+  if(unknown.length>8)return null;
+  const count=2**unknown.length;
+  const reviews=[...models].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).map(m=>({id:m.id,worlds:[],excludedAssignments:0}));
+  for(let mask=0;mask<count;mask++){
+    const assignment=background.map(f=>({...f,value:f.value===null?Boolean(mask&(1<<unknown.indexOf(f.node))):f.value}));
+    for(const review of reviews){
+      const model=models.find(m=>m.id===review.id);
+      // An invalid graph is not a competing model falsified by observation.
+      const result=evaluateStructuralIntervention(model.equations,assignment,action,target);
+      if(!result)return null;
+      const facts=new Map([...result.background,...result.baselineTrace].map(f=>[f.node,f.value]));
+      if(observed.some(f=>!facts.has(f.node)))return null;
+      if(observed.some(f=>facts.get(f.node)!==f.value)){review.excludedAssignments++;continue;}
+      review.worlds.push({mask,background:result.background,baseline:result.baseline,
+        counterfactual:result.counterfactual,delta:Number(result.counterfactual)-Number(result.baseline)});
+    }
+  }
+  const values=(worlds,key)=>[...new Set(worlds.map(w=>w[key]))].sort((a,b)=>Number(a)-Number(b));
+  for(const review of reviews){
+    review.compatible=review.worlds.length>0;
+    review.counterfactualValues=values(review.worlds,"counterfactual");
+    review.deltas=values(review.worlds,"delta");
+  }
+  const compatible=reviews.filter(r=>r.compatible);
+  if(!compatible.length)return null;
+  const allWorlds=compatible.flatMap(r=>r.worlds);
+  const counterfactualValues=values(allWorlds,"counterfactual"),deltas=values(allWorlds,"delta");
+  const comparisons=[];
+  for(let i=0;i<compatible.length;i++)for(let j=i+1;j<compatible.length;j++){
+    const a=compatible[i],b=compatible[j],byMask=new Map(b.worlds.map(w=>[w.mask,w]));
+    let matched=0,outcomeWitness=null,effectWitness=null;
+    for(const w of a.worlds){
+      const other=byMask.get(w.mask);if(!other)continue;
+      matched++;
+      if(!outcomeWitness&&w.counterfactual!==other.counterfactual)outcomeWitness=[w,other];
+      if(!effectWitness&&w.delta!==other.delta)effectWitness=[w,other];
+    }
+    comparisons.push({models:[a.id,b.id],matched,outcomeWitness,effectWitness});
+  }
+  return {target,intervention:{...action},unknown,totalAssignments:count,models:reviews,
+    compatibleModels:compatible.map(r=>r.id),excludedModels:reviews.filter(r=>!r.compatible).map(r=>r.id),
+    counterfactualValues,deltas,outcomeRobust:counterfactualValues.length===1,effectRobust:deltas.length===1,
+    comparisons};
+}
+const competingHeader=/^Konkurrerende intervensjonsmodeller for sak ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
+const competingRule=/^Modell ([A-Z][A-Z0-9-]{0,15}): (.+)$/u;
+function readCompetingModels(text,source){
+  if(typeof text!=="string"||text.length>420||!text.trimEnd().endsWith("."))return null;
+  const spans=[];let start=0;
+  for(const m of text.matchAll(/\.(?=\s|$)/gu)){
+    const end=m.index+1,raw=text.slice(start,end),quote=raw.trim();if(!quote)return null;
+    const offset=start+raw.indexOf(quote);spans.push({source,quote,start:offset,end:offset+quote.length});start=end;
+  }
+  if(text.slice(start).trim()||spans.length<3||spans.length>15)return null;
+  const [head,...body]=spans,h=competingHeader.exec(head.quote);if(!h)return null;
+  const models=new Map();
+  for(const evidence of body){
+    const row=competingRule.exec(evidence.quote);if(!row)return null;
+    const [,id,statement]=row;
+    const neg=negation.exec(statement),eq=equation.exec(statement);
+    let e;
+    if(neg)e={node:neg[1],op:"not",inputs:[neg[2]],evidence};
+    else if(eq){const group=parseInputs(eq[2]);if(!group)return null;e={node:eq[1],...group,evidence};}
+    else return null;
+    if(!models.has(id))models.set(id,{id,equations:[]});
+    models.get(id).equations.push(e);
+  }
+  return {id:h[1],models:[...models.values()],header:head};
+}
+export function reviewCompetingIntervention(pair){
+  for(const [modelSource,scenarioSource] of [["note","article"],["article","note"]]){
+    const model=readCompetingModels(pair?.[modelSource],modelSource);
+    if(!model)continue;
+    const scenario=read(pair?.[scenarioSource],scenarioSource);
+    if(!scenario||scenario.role!=="Intervensjonsscenario"||scenario.id!==model.id||
+      scenario.interventions.length!==1||scenario.targets.length!==1)return null;
+    const r=compareInterventionModels(model.models,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed);
+    return r?{...r,id:model.id,modelEvidence:model.models,backgroundEvidence:scenario.background,
+      observed:scenario.observed,targetEvidence:scenario.targets[0].evidence,scopeEvidence:[model.header,scenario.header]}:null;
+  }
+  return null;
+}
+export function competingInterventionCandidate(pair){
+  const r=reviewCompetingIntervention(pair);if(!r)return null;
+  const state=v=>v?"aktiv":"inaktiv";
+  const sameBackground=r.comparisons.some(x=>x.outcomeWitness||x.effectWitness);
+  const insight="I sak "+r.id+" er "+r.compatibleModels.length+" av "+r.models.length+" oppgitte modeller forenlige med minst én bakgrunnstildeling og observasjonene. Med «"+r.intervention.node+"» satt til "+state(r.intervention.value)+" er «"+r.target+"» "+r.counterfactualValues.map(state).join(" eller ")+". "+(r.outcomeRobust?"Utfallet er likt i alle forenlige modellscenarioer.":"Utfallet varierer mellom forenlige modellscenarioer.")+" "+(r.effectRobust?"Endringen fra utgangspunktet er lik.":"Endringen fra utgangspunktet varierer.")+(sameBackground?" Minst to modeller har ulike beregninger med identiske bakgrunnsverdier.":"");
+  if(insight.length>600)return null;
+  return {type:r.outcomeRobust&&r.effectRobust?"pattern":"tension",confidence:"medium",causal_status:"not_causal",insight,
+    abstraction:"Robusthet må undersøkes både over uavklarte bakgrunnsverdier og konkurrerende modellregler. Samme bakgrunnsverdier kan brukes til å isolere modelluenighet.",
+    why_it_matters:"Undersøk hvilke modellregler som har selvstendig belegg, og hvilke nye observasjoner som kan skille de gjenværende modellene.",
+    uncertainty:"Dette gjelder bare de eksplisitte modellene og oppgitte observasjonene. Forenlighet er ikke bekreftelse; antall modeller eller scenarioer er ikke sannsynligheter.",
+    evidence:[pair.note.trim(),pair.article.trim()].map(quote=>({quote,role:"supports"}))};
+}
+
 export function structuralInterventionCandidate(pair){
+  const competing=competingInterventionCandidate(pair);
+  if(competing)return competing;
   const r=reviewScopedIntervention(pair);if(!r)return null;
   const state=v=>v?"aktiv":"inaktiv";
   if(r.uncertain){
