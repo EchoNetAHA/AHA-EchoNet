@@ -61,12 +61,12 @@ class ArticleParser(HTMLParser):
         self.tag = None
         self.parts = []
 
-def extract(archive_root):
+def extract(archive_root, journal_id=None):
     root = Path(archive_root)
     journal = json.loads((root / "research.json").read_text(encoding="utf-8"))
     if journal.get("schema") != "aha_research_worker_journal_v1":
         raise ValueError("invalid_journal")
-    rows = [r for r in journal.get("rows", []) if r.get("state") == "collected"]
+    rows = [r for r in journal.get("rows", []) if r.get("state") == "collected" and (journal_id is None or r.get("id") == journal_id)]
     if len(rows) != 1 or rows[0].get("sourcePlan") != [PINNED_SOURCE]:
         raise ValueError("invalid_collected_plan")
     receipts = rows[0].get("receipts", [])
@@ -105,9 +105,12 @@ def extract(archive_root):
         "semantic_status": "not_reviewed", "publication_allowed": False}
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: extract-archived-source.py archive-directory output.json")
-    result = extract(sys.argv[1])
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("usage: extract-archived-source.py archive-directory output.json [journal-id]")
+    result = extract(sys.argv[1], sys.argv[3] if len(sys.argv) == 4 else None)
+    if sys.argv[2] == "-":
+        print(json.dumps(result, ensure_ascii=False))
+        raise SystemExit(0)
     Path(sys.argv[2]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"block_count": len(result["blocks"]), "source": result["source"],
                       "semantic_status": "not_reviewed"}, ensure_ascii=False))
