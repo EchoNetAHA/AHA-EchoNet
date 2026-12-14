@@ -1,3 +1,4 @@
+import {studyDesignCandidate} from "./ahaStudyDesignReview.js";
 import {scopedHierarchyCandidate} from "./ahaScopedHierarchy.js";
 import {scopedPremiseCandidate} from "./ahaScopedPremises.js";
 import {combineConditions,reasonFromPremises} from "./ahaReasoningCore.js";
@@ -533,6 +534,8 @@ function networkCandidate(quotes) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const study = studyDesignCandidate(pair);
+  if (study) return study;
   const hierarchy = scopedHierarchyCandidate(pair);
   if (hierarchy) return hierarchy;
   const scoped = scopedPremiseCandidate(pair);
