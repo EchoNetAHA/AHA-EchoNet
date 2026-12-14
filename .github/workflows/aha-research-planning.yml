@@ -6,6 +6,7 @@ on:
       - 'server/ahaStructuralIntervention.js'
       - 'tests/aha-*research*.test.mjs'
       - 'tests/aha-adaptive-observation-planning.test.mjs'
+      - 'tests/fixtures/aha-research-product-snapshot.json'
       - '.github/workflows/aha-research-planning.yml'
   workflow_dispatch:
 jobs:
@@ -16,4 +17,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs tests/aha-research-knowledge-revision.test.mjs tests/aha-research-workflow.test.mjs tests/aha-research-register.test.mjs tests/aha-research-gap-detector.test.mjs
+      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs tests/aha-research-knowledge-revision.test.mjs tests/aha-research-workflow.test.mjs tests/aha-research-register.test.mjs tests/aha-research-gap-detector.test.mjs tests/aha-research-product-adapters.test.mjs

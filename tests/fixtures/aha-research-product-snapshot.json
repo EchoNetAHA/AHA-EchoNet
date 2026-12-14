@@ -1,0 +1,1595 @@
+{
+  "bridge": {
+    "schema": "aha_history_go_fagverk_bridge_v2",
+    "version": "2.0.0",
+    "authority": "history_go_canonical_fagverk",
+    "status": "active",
+    "canonical_source": {
+      "repository": "Paradispartiet/History-Go",
+      "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
+      "pin_mode": "exact_commit",
+      "paths": {
+        "release": "data/fagverk/fagverk_release.json",
+        "subject_inventory": "data/fagverk/subject_inventory.json",
+        "registry": "data/fagverk/fagverk_registry.json",
+        "fag_manifest": "data/fag/fag_manifest.json"
+      }
+    },
+    "expected": {
+      "registry_sha256": "8a749c2fa0bdfc08ad3267613ab74445761df95b55b124613b1931fe621b626f",
+      "subject_inventory_sha256": "1cdf54ba9dc36ffb21da65a7f01f547953afa13a13da52d189f1b0f83975fd2b",
+      "fag_manifest_sha256": "c852e90f6b71c943e12082c6d780a96ff16d5adce9f72b8b5977ce715d3c8b58",
+      "root_subject_count": 19,
+      "specialization_count": 1,
+      "chapter_count": 190,
+      "missing_file_count": 0
+    },
+    "consumer_policy": {
+      "subject_ids_from": "subject_inventory",
+      "package_paths_from": "fag_manifest",
+      "chapter_metadata_from": "fagverk_registry",
+      "release_integrity_from": "fagverk_release",
+      "aha_local_subject_data_role": "overlay_only",
+      "stale_runtime_registry_role": "compatibility_only_not_authority",
+      "fallback_to_partial_runtime_registry": false,
+      "fallback_to_local_subject_index_as_authority": false,
+      "fail_closed_when_canonical_package_unavailable": true
+    }
+  },
+  "release": {
+    "schema": "history_go_fagverk_release_v2",
+    "version": "2.0.0",
+    "source": {
+      "repository": "Paradispartiet/History-Go",
+      "branch": "main",
+      "source_ref_mode": "consumer_observed_head"
+    },
+    "registry": {
+      "path": "data/fagverk/fagverk_registry.json",
+      "schema": "history_go_fagverk_registry_v1",
+      "version": "3.16.0",
+      "updated_at": "2026-09-16",
+      "content_sha256": "8a749c2fa0bdfc08ad3267613ab74445761df95b55b124613b1931fe621b626f"
+    },
+    "subject_inventory": {
+      "path": "data/fagverk/subject_inventory.json",
+      "schema": "history_go_fagverk_subject_inventory_v1",
+      "version": "1.12.0",
+      "updated_at": "2026-08-20",
+      "content_sha256": "1cdf54ba9dc36ffb21da65a7f01f547953afa13a13da52d189f1b0f83975fd2b",
+      "root_subject_count": 19,
+      "specialization_count": 1
+    },
+    "fag_manifest": {
+      "path": "data/fag/fag_manifest.json",
+      "schema": null,
+      "version": null,
+      "updated_at": null,
+      "content_sha256": "c852e90f6b71c943e12082c6d780a96ff16d5adce9f72b8b5977ce715d3c8b58"
+    },
+    "summary": {
+      "subject_count": 20,
+      "root_subject_count": 19,
+      "specialization_count": 1,
+      "chapter_subject_count": 18,
+      "chapter_count": 190,
+      "module_file_count": 497,
+      "package_file_count": 447,
+      "chapter_referenced_file_count": 934,
+      "referenced_file_count": 1310,
+      "missing_file_count": 0,
+      "optional_gap_count": 1
+    },
+    "subjects": {
+      "by": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizPackageSchema",
+          "quizProduction",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 17,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "byliv-offentlige-rom"
+          },
+          {
+            "chapter_id": "byliv-sosial-offentlighet"
+          },
+          {
+            "chapter_id": "byliv-hendelser-midlertidighet"
+          },
+          {
+            "chapter_id": "byliv-stemning-mikrokomfort"
+          },
+          {
+            "chapter_id": "byliv-rytmer-miks-konflikt"
+          },
+          {
+            "chapter_id": "arkitektur-type-skala-byform"
+          },
+          {
+            "chapter_id": "arkitektur-gatekant-makt-ombruk"
+          },
+          {
+            "chapter_id": "bolig-nabolag-tilgang-endring"
+          },
+          {
+            "chapter_id": "administrasjon-plan-kontroll-beredskap"
+          },
+          {
+            "chapter_id": "urbanisme-idealer-forbindelser-fortetting"
+          },
+          {
+            "chapter_id": "arbeid-naering-handel-logistikk"
+          },
+          {
+            "chapter_id": "historiske-lag-ruiner-minner"
+          },
+          {
+            "chapter_id": "makt-konflikt-protest-grenser-trygghet"
+          },
+          {
+            "chapter_id": "klima-helse-varme-vann-tilgjengelighet"
+          },
+          {
+            "chapter_id": "data-styring-kart-plan-medvirkning-algoritmer"
+          },
+          {
+            "chapter_id": "regional-global-pendling-migrasjon-sammenligning"
+          },
+          {
+            "chapter_id": "boligpolitikk-pris-leie-eie-tilgang"
+          }
+        ]
+      },
+      "film_tv": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 17,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "kinoer-visningssteder-og-publikum"
+          },
+          {
+            "chapter_id": "produksjon-studio-og-filmarbeid"
+          },
+          {
+            "chapter_id": "audiovisuell-form-og-sansing"
+          },
+          {
+            "chapter_id": "fortelling-synsvinkel-og-sjanger"
+          },
+          {
+            "chapter_id": "serialitet-format-og-adaptasjon"
+          },
+          {
+            "chapter_id": "filmhistorie-bevegelser-og-historiografi"
+          },
+          {
+            "chapter_id": "fjernsyn-plattformer-og-deltakerhistorier"
+          },
+          {
+            "chapter_id": "dokumentar-evidens-og-etikk"
+          },
+          {
+            "chapter_id": "representasjon-posisjon-og-motbilder"
+          },
+          {
+            "chapter_id": "skjermoffentlighet-fellesskap-og-samfunn"
+          },
+          {
+            "chapter_id": "skapende-arbeid-teknologi-og-ansvar"
+          },
+          {
+            "chapter_id": "industri-regulering-og-distribusjon"
+          },
+          {
+            "chapter_id": "resepsjon-deltakelse-og-publikumsmetoder"
+          },
+          {
+            "chapter_id": "skjermsteder-identitet-og-sirkulasjon"
+          },
+          {
+            "chapter_id": "location-produksjon-og-stedsetikk"
+          },
+          {
+            "chapter_id": "arkiv-bevaring-tilgang-og-autentisitet"
+          },
+          {
+            "chapter_id": "kulturarv-kanon-stjerner-og-minne"
+          }
+        ]
+      },
+      "filosofi": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "status",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 20,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "filosofi-argumentasjon-logikk"
+          },
+          {
+            "chapter_id": "filosofi-erkjennelse-sannhet"
+          },
+          {
+            "chapter_id": "filosofi-metafysikk-virkelighet"
+          },
+          {
+            "chapter_id": "filosofi-sinn-bevissthet-identitet"
+          },
+          {
+            "chapter_id": "filosofi-etikk-moralpsykologi"
+          },
+          {
+            "chapter_id": "filosofi-politisk-filosofi-rettferdighet"
+          },
+          {
+            "chapter_id": "filosofi-sosial-filosofi-makt"
+          },
+          {
+            "chapter_id": "filosofi-estetikk-fortolkning"
+          },
+          {
+            "chapter_id": "filosofi-vitenskapsfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-teknologi-ai"
+          },
+          {
+            "chapter_id": "filosofi-eksistens-fenomenologi"
+          },
+          {
+            "chapter_id": "filosofi-miljo-dyr-klima"
+          },
+          {
+            "chapter_id": "filosofi-globale-tradisjoner"
+          },
+          {
+            "chapter_id": "filosofi-sprakfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-religionsfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-rettsfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-matematikkfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-handlingsfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-fysikkfilosofi"
+          },
+          {
+            "chapter_id": "filosofi-sannsynlighet-beslutning"
+          }
+        ]
+      },
+      "helse": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "chapters",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "safetyContract",
+          "sourceClaimBriefs",
+          "status",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 12,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "medisinsk-etikk-evidens-og-ansvarlig-beslutning"
+          },
+          {
+            "chapter_id": "anatomi-fysiologi-struktur-funksjon-og-regulering"
+          },
+          {
+            "chapter_id": "sykdom-og-patofysiologi-mekanisme-skade-og-systemsvikt"
+          },
+          {
+            "chapter_id": "klinisk-medisin-informasjon-testing-beslutning-og-oppfolging"
+          },
+          {
+            "chapter_id": "folkehelse-populasjon-determinanter-forebygging-og-ulikhet"
+          },
+          {
+            "chapter_id": "epidemiologi-design-mal-bias-confounding-og-kausalitet"
+          },
+          {
+            "chapter_id": "mikrobiologi-infeksjon-mikrober-smitte-vertrespons-og-resistens"
+          },
+          {
+            "chapter_id": "farmakologi-virkning-omsetning-dose-respons-og-legemiddelsikkerhet"
+          },
+          {
+            "chapter_id": "ernaering-metabolisme-energi-naeringsstoffer-regulering-og-kostmonster"
+          },
+          {
+            "chapter_id": "psykisk-helse-lidelse-tjenester-recovery-og-rettigheter"
+          },
+          {
+            "chapter_id": "rehabilitering-funksjon-icf-mal-deltakelse-og-tverrprofesjonell-praksis"
+          },
+          {
+            "chapter_id": "helsetjenester-helseokonomi-organisering-kvalitet-prioritering-og-ressursbruk"
+          }
+        ]
+      },
+      "historie": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "caseRequirements",
+          "claims",
+          "coverageContract",
+          "curriculumArchitecture",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "placeEvidence",
+          "profilesManifest",
+          "qualityContract",
+          "quizPackageSchema",
+          "quizProduction",
+          "quizQuestionSchema",
+          "quizStandard",
+          "scope",
+          "sources",
+          "supersetQuizMal",
+          "version"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 23,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "historisk_tid_periodisering"
+          },
+          {
+            "chapter_id": "kilder_arkiv_spor"
+          },
+          {
+            "chapter_id": "makt_stat_institusjoner"
+          },
+          {
+            "chapter_id": "middelalder_kirke_kongemakt"
+          },
+          {
+            "chapter_id": "1814_statsdannelse"
+          },
+          {
+            "chapter_id": "industri_arbeid_sosialhistorie"
+          },
+          {
+            "chapter_id": "krig_okkupasjon_motstand"
+          },
+          {
+            "chapter_id": "velferd_rett_hverdagsliv"
+          },
+          {
+            "chapter_id": "migrasjon_minoritet_tilhorighet"
+          },
+          {
+            "chapter_id": "minne_kulturarv_historiebruk"
+          },
+          {
+            "chapter_id": "byhistorie_stedsendring"
+          },
+          {
+            "chapter_id": "katastrofer_brudd_ulykker"
+          },
+          {
+            "chapter_id": "kjonn_familie_livslop"
+          },
+          {
+            "chapter_id": "okonomi_handel_materielle_systemer"
+          },
+          {
+            "chapter_id": "religion_reformasjon_livssyn"
+          },
+          {
+            "chapter_id": "samisk_urfolkshistorie"
+          },
+          {
+            "chapter_id": "miljo_klima_landskap"
+          },
+          {
+            "chapter_id": "vitenskap_teknologi_kunnskap"
+          },
+          {
+            "chapter_id": "global_kolonial_transnasjonal"
+          },
+          {
+            "chapter_id": "offentlighet_mobilisering_bevegelser"
+          },
+          {
+            "chapter_id": "forhistorie_arkeologi"
+          },
+          {
+            "chapter_id": "forste_verdenskrig_mellomkrig"
+          },
+          {
+            "chapter_id": "kald_krig_etterkrig"
+          }
+        ]
+      },
+      "kunst": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 6,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "felt-og-institusjon"
+          },
+          {
+            "chapter_id": "produksjon-og-praksis"
+          },
+          {
+            "chapter_id": "estetisk-sprak-og-form"
+          },
+          {
+            "chapter_id": "makt-og-legitimitet"
+          },
+          {
+            "chapter_id": "publikum-og-offentlighet"
+          },
+          {
+            "chapter_id": "tid-og-transformasjon"
+          }
+        ]
+      },
+      "litteratur": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "coverageContract",
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "scientificPackage",
+          "subjectPathwayPackage",
+          "subjectPathwaySchema",
+          "supersetQuizMal",
+          "topicFoundations"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 1,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "lesekultur_bokdeling_offentlighet"
+          }
+        ]
+      },
+      "media": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal",
+          "supplements"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 6,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "presse-redaksjoner-og-avishus"
+          },
+          {
+            "chapter_id": "offentlighet-ytringsfrihet-og-medieetikk"
+          },
+          {
+            "chapter_id": "kilder-kritikk-og-sannhet"
+          },
+          {
+            "chapter_id": "plattformer-algoritmer-og-distribusjon"
+          },
+          {
+            "chapter_id": "propaganda-pavirkning-og-informasjonskrig"
+          },
+          {
+            "chapter_id": "medieokonomi-eierskap-og-arbeid"
+          }
+        ]
+      },
+      "musikk": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizPackageSchema",
+          "quizQuestionSchema",
+          "quizStandard",
+          "scientificPackage",
+          "subjectPathwayPackage",
+          "subjectPathwaySchema",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 8,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "musikalsk-analyse-lyd-struktur"
+          },
+          {
+            "chapter_id": "historisk-musikkvitenskap-historiografi"
+          },
+          {
+            "chapter_id": "etnomusikologi-kultur-samfunn"
+          },
+          {
+            "chapter_id": "framforing-praksis-samspill"
+          },
+          {
+            "chapter_id": "lydmedier-teknologi-beregning"
+          },
+          {
+            "chapter_id": "persepsjon-kognisjon-akustikk"
+          },
+          {
+            "chapter_id": "institusjoner-okonomi-politikk-offentlighet"
+          },
+          {
+            "chapter_id": "norsk-nordisk-samisk-sted-arkiv"
+          }
+        ]
+      },
+      "naeringsliv": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "businessSchoolExtension",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizPackageSchema",
+          "quizProduction",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal",
+          "universityFramework"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 12,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "arbeid-produksjon-verdiskaping"
+          },
+          {
+            "chapter_id": "kapital-eierskap-finans"
+          },
+          {
+            "chapter_id": "handel-forbruk-marked"
+          },
+          {
+            "chapter_id": "teknologi-innovasjon-plattformer"
+          },
+          {
+            "chapter_id": "logistikk-infrastruktur-okonomisk-rom"
+          },
+          {
+            "chapter_id": "makt-regulering-baerekraft"
+          },
+          {
+            "chapter_id": "makrookonomi-konjunkturer-okonomisk-politikk"
+          },
+          {
+            "chapter_id": "regnskap-revisjon-okonomistyring"
+          },
+          {
+            "chapter_id": "markedsforing-strategi-kunder"
+          },
+          {
+            "chapter_id": "kvantitative-metoder-business-analytics"
+          },
+          {
+            "chapter_id": "forretningsjus-skatt-compliance"
+          },
+          {
+            "chapter_id": "internasjonal-okonomi-operations-prosjekt"
+          }
+        ]
+      },
+      "natur": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 12,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "okosystem_mangfold_habitat"
+          },
+          {
+            "chapter_id": "artskunnskap_systematikk"
+          },
+          {
+            "chapter_id": "evolusjon_biologisk_mangfold"
+          },
+          {
+            "chapter_id": "botanikk_vegetasjon"
+          },
+          {
+            "chapter_id": "zoologi_dyreliv"
+          },
+          {
+            "chapter_id": "sopp_lav_mikroorganismer"
+          },
+          {
+            "chapter_id": "organismebiologi_fysiologi"
+          },
+          {
+            "chapter_id": "vann_hydrologi_kretslop"
+          },
+          {
+            "chapter_id": "klima_energi_resiliens"
+          },
+          {
+            "chapter_id": "geologi_landskap_tid"
+          },
+          {
+            "chapter_id": "urban_okologi_gronnstruktur"
+          },
+          {
+            "chapter_id": "miljopavirkning_forvaltning_regenerasjon"
+          }
+        ]
+      },
+      "politikk": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "concepts",
+          "curriculum",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "runtimeManifest",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 13,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "forvaltning"
+          },
+          {
+            "chapter_id": "parlamentarisme"
+          },
+          {
+            "chapter_id": "regimer-og-institusjoner"
+          },
+          {
+            "chapter_id": "valg-partier-velgeratferd"
+          },
+          {
+            "chapter_id": "offentlig-politikk-beslutning-implementering"
+          },
+          {
+            "chapter_id": "internasjonal-politikk-sikkerhet-samarbeid"
+          },
+          {
+            "chapter_id": "politisk-okonomi-stat-marked"
+          },
+          {
+            "chapter_id": "statsvitenskapelig-metode-og-sammenligning"
+          },
+          {
+            "chapter_id": "norsk-politikk-eos-eu-flernivastyring"
+          },
+          {
+            "chapter_id": "rett-lov-rettssikkerhet"
+          },
+          {
+            "chapter_id": "fordeling-velferd-ulikhet"
+          },
+          {
+            "chapter_id": "konflikt-makt-sivilsamfunn"
+          },
+          {
+            "chapter_id": "normer-identitet-hverdagsliv"
+          }
+        ]
+      },
+      "psykologi": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 6,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "psykisk-helse-institusjoner-og-behandling"
+          },
+          {
+            "chapter_id": "fagtradisjoner-teori-og-sinnet"
+          },
+          {
+            "chapter_id": "utvikling-oppvekst-og-laring"
+          },
+          {
+            "chapter_id": "kognisjon-folelser-og-atferd"
+          },
+          {
+            "chapter_id": "sosialpsykologi-normalitet-og-stigma"
+          },
+          {
+            "chapter_id": "traume-krise-resiliens-og-omsorg"
+          }
+        ]
+      },
+      "religion": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "status",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 0,
+        "chapter_status": "not_materialized",
+        "chapters": []
+      },
+      "scenekunst": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "status",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 4,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "institusjon-historie-produksjonsfelt"
+          },
+          {
+            "chapter_id": "dramaturgi-utover-regi-scenisk-form"
+          },
+          {
+            "chapter_id": "dans-musikkteater-komikk-hybridformer"
+          },
+          {
+            "chapter_id": "publikum-resepsjon-deltakelse-etikk"
+          }
+        ]
+      },
+      "sport": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emneMappings",
+          "emner",
+          "fagkart",
+          "knowledgeArchitecture",
+          "knowledgePolicy",
+          "knowledgeUnitSchema",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [
+          "README/KNOWLEDGE_MEMORY_CHAMBER.md"
+        ],
+        "chapter_count": 6,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "arenaer-steder-groundhopper"
+          },
+          {
+            "chapter_id": "regler-spill-konkurranse"
+          },
+          {
+            "chapter_id": "kropp-trening-prestasjon"
+          },
+          {
+            "chapter_id": "klubber-lag-frivillighet"
+          },
+          {
+            "chapter_id": "supportere-publikum-kultur"
+          },
+          {
+            "chapter_id": "inkludering-helse-lek-samfunn"
+          }
+        ]
+      },
+      "subkultur": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizPackageSchema",
+          "quizQuestionSchema",
+          "quizStandard",
+          "runtimeManifest",
+          "subjectPathwayPackage",
+          "subjectPathwaySchema",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 8,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "subkulturteori_feltgrenser"
+          },
+          {
+            "chapter_id": "fellesskap_scener_egenorganisering"
+          },
+          {
+            "chapter_id": "stil_symboler_koder_kropp"
+          },
+          {
+            "chapter_id": "steder_territorier_okkupering"
+          },
+          {
+            "chapter_id": "motstand_avvik_kontroll"
+          },
+          {
+            "chapter_id": "medier_objekter_praksiser"
+          },
+          {
+            "chapter_id": "sosiale_randsoner_omsorg_skadereduksjon"
+          },
+          {
+            "chapter_id": "kommersialisering_institusjonalisering_minne"
+          }
+        ]
+      },
+      "teknologi": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "canonicalModelVersion",
+          "emner",
+          "fagkart",
+          "geographicProduction",
+          "methods",
+          "pensum",
+          "quizPackageSchema",
+          "quizQuestionSchema",
+          "quizStandard",
+          "scientificPackage",
+          "subjectPathwayPackage",
+          "subjectPathwaySchema",
+          "supersetQuizMal",
+          "universalCoverage"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 0,
+        "chapter_status": "not_materialized",
+        "chapters": []
+      },
+      "utdanning": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "chapters",
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "sourceClaimBriefs",
+          "status",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 14,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "pedagogikk-laeringsteori-laering-kunnskap-motivasjon-og-selvregulering"
+          },
+          {
+            "chapter_id": "didaktikk-mal-innhold-arbeidsformer-vurdering-og-kontekst"
+          },
+          {
+            "chapter_id": "barnehage-tidlig-laering-lek-sprak-samspill-og-utvikling"
+          },
+          {
+            "chapter_id": "grunnskole-fag-progresjon-fellesskap-og-institusjon"
+          },
+          {
+            "chapter_id": "videregaende-yrkesfag-overgang-fordypning-og-laering-i-arbeid"
+          },
+          {
+            "chapter_id": "hoyere-utdanning-kunnskap-studiekvalitet-og-deltakelse"
+          },
+          {
+            "chapter_id": "vurdering-pedagogiske-malinger-validitet-reliabilitet-og-bruk"
+          },
+          {
+            "chapter_id": "spesialpedagogikk-rettigheter-deltakelse-og-malrettet-stotte"
+          },
+          {
+            "chapter_id": "inkludering-tilpasset-opplaering-fellesskap-tilgang-og-progresjon"
+          },
+          {
+            "chapter_id": "utdanningshistorie-fellesskole-reformer-og-historisk-dommekraft"
+          },
+          {
+            "chapter_id": "utdanningspolitikk-rettigheter-styring-ulikhet-og-legitimitet"
+          },
+          {
+            "chapter_id": "skoleledelse-organisasjon-ansvar-profesjonsfellesskap-og-utvikling"
+          },
+          {
+            "chapter_id": "profesjoner-laererrollen-kunnskap-skjonn-etikk-og-samarbeid"
+          },
+          {
+            "chapter_id": "teknologi-medier-laering-design-deltakelse-og-ansvar"
+          }
+        ]
+      },
+      "vitenskap": {
+        "required_manifest_fields": [
+          "pensum",
+          "emner",
+          "fagkart",
+          "methods"
+        ],
+        "present_manifest_fields": [
+          "emner",
+          "fagkart",
+          "methods",
+          "pensum",
+          "quizQuestionSchema",
+          "quizStandard",
+          "specializations",
+          "supersetQuizMal"
+        ],
+        "missing_manifest_fields": [],
+        "missing_required_files": [],
+        "missing_chapter_files": [],
+        "missing_optional_files": [],
+        "chapter_count": 5,
+        "chapter_status": "materialized",
+        "chapters": [
+          {
+            "chapter_id": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap"
+          },
+          {
+            "chapter_id": "vitenskap-matematisk-bevis-struktur-og-modell"
+          },
+          {
+            "chapter_id": "vitenskap-fysikk-fra-bevegelse-til-kosmos"
+          },
+          {
+            "chapter_id": "vitenskap-kjemi-fra-atomstruktur-til-materialegenskap"
+          },
+          {
+            "chapter_id": "vitenskap-medisin-fra-mekanisme-til-folkehelse"
+          }
+        ]
+      }
+    },
+    "release_sha256": "27f59728ea7099dfaacadb9cdafad4c62103dd563d6bb2e0d0ac6ebf81aed7fb"
+  },
+  "matrix": {
+    "schema": "aha_history_fagverk_evaluation_matrix_v1",
+    "version": "1.0.0",
+    "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
+    "corpus_sha256": "643838c2dbdc1d9a801a4e2424563e53aeaf53b59e5b014b95c4799efd9aa2b0",
+    "subject_id": "historie",
+    "positive_cases": [
+      {
+        "id": "history-positive-1814-statsdannelse",
+        "expected_chapter_id": "1814_statsdannelse"
+      },
+      {
+        "id": "history-positive-byhistorie-stedsendring",
+        "expected_chapter_id": "byhistorie_stedsendring"
+      },
+      {
+        "id": "history-positive-forhistorie-arkeologi",
+        "expected_chapter_id": "forhistorie_arkeologi"
+      },
+      {
+        "id": "history-positive-forste-verdenskrig-mellomkrig",
+        "expected_chapter_id": "forste_verdenskrig_mellomkrig"
+      },
+      {
+        "id": "history-positive-global-kolonial-transnasjonal",
+        "expected_chapter_id": "global_kolonial_transnasjonal"
+      },
+      {
+        "id": "history-positive-historisk-tid-periodisering",
+        "expected_chapter_id": "historisk_tid_periodisering"
+      },
+      {
+        "id": "history-positive-industri-arbeid-sosialhistorie",
+        "expected_chapter_id": "industri_arbeid_sosialhistorie"
+      },
+      {
+        "id": "history-positive-kald-krig-etterkrig",
+        "expected_chapter_id": "kald_krig_etterkrig"
+      },
+      {
+        "id": "history-positive-katastrofer-brudd-ulykker",
+        "expected_chapter_id": "katastrofer_brudd_ulykker"
+      },
+      {
+        "id": "history-positive-kilder-arkiv-spor",
+        "expected_chapter_id": "kilder_arkiv_spor"
+      },
+      {
+        "id": "history-positive-kjonn-familie-livslop",
+        "expected_chapter_id": "kjonn_familie_livslop"
+      },
+      {
+        "id": "history-positive-krig-okkupasjon-motstand",
+        "expected_chapter_id": "krig_okkupasjon_motstand"
+      },
+      {
+        "id": "history-positive-makt-stat-institusjoner",
+        "expected_chapter_id": "makt_stat_institusjoner"
+      },
+      {
+        "id": "history-positive-middelalder-kirke-kongemakt",
+        "expected_chapter_id": "middelalder_kirke_kongemakt"
+      },
+      {
+        "id": "history-positive-migrasjon-minoritet-tilhorighet",
+        "expected_chapter_id": "migrasjon_minoritet_tilhorighet"
+      },
+      {
+        "id": "history-positive-miljo-klima-landskap",
+        "expected_chapter_id": "miljo_klima_landskap"
+      },
+      {
+        "id": "history-positive-minne-kulturarv-historiebruk",
+        "expected_chapter_id": "minne_kulturarv_historiebruk"
+      },
+      {
+        "id": "history-positive-offentlighet-mobilisering-bevegelser",
+        "expected_chapter_id": "offentlighet_mobilisering_bevegelser"
+      },
+      {
+        "id": "history-positive-okonomi-handel-materielle-systemer",
+        "expected_chapter_id": "okonomi_handel_materielle_systemer"
+      },
+      {
+        "id": "history-positive-religion-reformasjon-livssyn",
+        "expected_chapter_id": "religion_reformasjon_livssyn"
+      },
+      {
+        "id": "history-positive-samisk-urfolkshistorie",
+        "expected_chapter_id": "samisk_urfolkshistorie"
+      },
+      {
+        "id": "history-positive-velferd-rett-hverdagsliv",
+        "expected_chapter_id": "velferd_rett_hverdagsliv"
+      },
+      {
+        "id": "history-positive-vitenskap-teknologi-kunnskap",
+        "expected_chapter_id": "vitenskap_teknologi_kunnskap"
+      }
+    ]
+  },
+  "report": {
+    "schema": "aha_history_fagverk_evaluation_report_v1",
+    "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
+    "corpus_sha256": "643838c2dbdc1d9a801a4e2424563e53aeaf53b59e5b014b95c4799efd9aa2b0",
+    "matrix_version": "1.0.0",
+    "summary": {
+      "total": 58,
+      "passed": 58,
+      "failed": 0,
+      "positive": 23,
+      "confusion": 23,
+      "ambiguity": 12,
+      "chapters_covered": 23,
+      "evidence_errors": 0
+    },
+    "chapter_coverage": [
+      "1814_statsdannelse",
+      "byhistorie_stedsendring",
+      "forhistorie_arkeologi",
+      "forste_verdenskrig_mellomkrig",
+      "global_kolonial_transnasjonal",
+      "historisk_tid_periodisering",
+      "industri_arbeid_sosialhistorie",
+      "kald_krig_etterkrig",
+      "katastrofer_brudd_ulykker",
+      "kilder_arkiv_spor",
+      "kjonn_familie_livslop",
+      "krig_okkupasjon_motstand",
+      "makt_stat_institusjoner",
+      "middelalder_kirke_kongemakt",
+      "migrasjon_minoritet_tilhorighet",
+      "miljo_klima_landskap",
+      "minne_kulturarv_historiebruk",
+      "offentlighet_mobilisering_bevegelser",
+      "okonomi_handel_materielle_systemer",
+      "religion_reformasjon_livssyn",
+      "samisk_urfolkshistorie",
+      "velferd_rett_hverdagsliv",
+      "vitenskap_teknologi_kunnskap"
+    ],
+    "cases": [
+      {
+        "id": "history-positive-1814-statsdannelse",
+        "passed": true
+      },
+      {
+        "id": "history-positive-byhistorie-stedsendring",
+        "passed": true
+      },
+      {
+        "id": "history-positive-forhistorie-arkeologi",
+        "passed": true
+      },
+      {
+        "id": "history-positive-forste-verdenskrig-mellomkrig",
+        "passed": true
+      },
+      {
+        "id": "history-positive-global-kolonial-transnasjonal",
+        "passed": true
+      },
+      {
+        "id": "history-positive-historisk-tid-periodisering",
+        "passed": true
+      },
+      {
+        "id": "history-positive-industri-arbeid-sosialhistorie",
+        "passed": true
+      },
+      {
+        "id": "history-positive-kald-krig-etterkrig",
+        "passed": true
+      },
+      {
+        "id": "history-positive-katastrofer-brudd-ulykker",
+        "passed": true
+      },
+      {
+        "id": "history-positive-kilder-arkiv-spor",
+        "passed": true
+      },
+      {
+        "id": "history-positive-kjonn-familie-livslop",
+        "passed": true
+      },
+      {
+        "id": "history-positive-krig-okkupasjon-motstand",
+        "passed": true
+      },
+      {
+        "id": "history-positive-makt-stat-institusjoner",
+        "passed": true
+      },
+      {
+        "id": "history-positive-middelalder-kirke-kongemakt",
+        "passed": true
+      },
+      {
+        "id": "history-positive-migrasjon-minoritet-tilhorighet",
+        "passed": true
+      },
+      {
+        "id": "history-positive-miljo-klima-landskap",
+        "passed": true
+      },
+      {
+        "id": "history-positive-minne-kulturarv-historiebruk",
+        "passed": true
+      },
+      {
+        "id": "history-positive-offentlighet-mobilisering-bevegelser",
+        "passed": true
+      },
+      {
+        "id": "history-positive-okonomi-handel-materielle-systemer",
+        "passed": true
+      },
+      {
+        "id": "history-positive-religion-reformasjon-livssyn",
+        "passed": true
+      },
+      {
+        "id": "history-positive-samisk-urfolkshistorie",
+        "passed": true
+      },
+      {
+        "id": "history-positive-velferd-rett-hverdagsliv",
+        "passed": true
+      },
+      {
+        "id": "history-positive-vitenskap-teknologi-kunnskap",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-1814-not-institutions",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-city-not-environment",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-archaeology-not-sources",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-ww1-not-occupation",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-colonial-not-migration",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-periodization-not-sources",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-industry-not-economy",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-coldwar-not-war",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-disaster-not-war",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-sources-not-periodization",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-gender-not-welfare",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-occupation-not-coldwar",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-institutions-not-1814",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-medieval-not-religion",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-migration-not-colonial",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-environment-not-city",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-memory-not-public",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-public-not-memory",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-economy-not-industry",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-religion-not-medieval",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-sami-not-migration",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-welfare-not-economy",
+        "passed": true
+      },
+      {
+        "id": "history-confusion-science-not-economy",
+        "passed": true
+      },
+      {
+        "id": "history-negative-generic-system",
+        "passed": true
+      },
+      {
+        "id": "history-negative-legal",
+        "passed": true
+      },
+      {
+        "id": "history-negative-technical",
+        "passed": true
+      },
+      {
+        "id": "history-negative-diary",
+        "passed": true
+      },
+      {
+        "id": "history-negative-theology",
+        "passed": true
+      },
+      {
+        "id": "history-negative-policy",
+        "passed": true
+      },
+      {
+        "id": "history-negative-place",
+        "passed": true
+      },
+      {
+        "id": "history-negative-change",
+        "passed": true
+      },
+      {
+        "id": "history-negative-source-word",
+        "passed": true
+      },
+      {
+        "id": "history-negative-economy",
+        "passed": true
+      },
+      {
+        "id": "history-negative-environment",
+        "passed": true
+      },
+      {
+        "id": "history-negative-ai",
+        "passed": true
+      }
+    ]
+  }
+}
