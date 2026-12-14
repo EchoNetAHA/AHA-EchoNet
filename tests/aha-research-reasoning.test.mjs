@@ -15,3 +15,4 @@ import "../experiments/insight-reasoning/reasoning-contract.test.mjs";
 import "../experiments/insight-reasoning/catalog-proposal.test.mjs";
 import "../experiments/insight-reasoning/hosted-catalog-proposal.test.mjs";
 import "../experiments/insight-reasoning/analytical-objects.test.mjs";
+import "../experiments/insight-reasoning/association-bridge.test.mjs";
