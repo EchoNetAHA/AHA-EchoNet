@@ -103,3 +103,27 @@ test("living collections follow approved concepts and update with article revisi
  await expect(page.locator("#living-collections")).toContainText("Artikkel c");
  await other.close();
 });
+
+test("source-pair editor validates curated exact premises locally",async({page})=>{
+ await page.goto("/tankekraft-research.html");
+ await page.locator("#run").click();
+ await page.locator(".task").filter({has:page.getByRole("heading",{name:"Semantisk forbindelse",exact:true})}).first().getByRole("button",{name:"Åpne undersøkelse"}).click();
+ const editor=page.locator("#premise-editor");await expect(editor).toBeVisible();
+ const sources=(await page.locator("#detail > p").allTextContents()).slice(1,3);expect(sources.length).toBe(2);
+ for(const [i,source] of sources.entries()){
+  const group=editor.locator("fieldset").nth(i);
+  await group.getByLabel("Eksakt kildeutdrag").fill(source);
+  await group.getByLabel("Avgrenset påstand").fill(source);
+  await group.getByLabel("Hvorfor støtter utdraget påstanden?").fill("Eksplisitt i utdraget.");
+  await group.getByLabel("Påstandstype").selectOption("observation");
+  for(const label of ["Hvem / hva","Kontekst","Fenomen / utfall","Periode","Vilkår"])await group.getByLabel(label,{exact:true}).fill("Avgrenset eksempel");
+  await group.getByLabel("Jeg har vurdert kildebelegg og avgrensning").check();
+ }
+ await editor.getByRole("button",{name:"Kontroller premissgrunnlaget"}).click();
+ await expect(page.locator("#premise-result")).toContainText("Premissgrunnlag klart");
+ await expect(page.locator("#premise-result")).toContainText("Ingen modellforespørsel sendt");
+ await editor.locator("fieldset").first().getByLabel("Eksakt kildeutdrag").fill("Et oppdiktet kildeutdrag.");
+ await editor.locator("fieldset").first().getByLabel("Jeg har vurdert kildebelegg og avgrensning").check();
+ await editor.getByRole("button",{name:"Kontroller premissgrunnlaget"}).click();
+ await expect(page.locator("#premise-result")).toContainText("stoppet");
+});
