@@ -38,3 +38,20 @@ test("V14 adds twelve development cases without reusing earlier case IDs or sour
  }
  assert.equal(seen.size,6);
 });
+
+test("V15 freezes the development question bank at sixty and counts distinct URL pairs",async()=>{
+ const names=["calibration-public.json","development-transfer-public.json","development-v13-public.json","development-v14-public.json","development-v15-public.json"];
+ const parts=await Promise.all(names.map(read)),all=parts.flat(),c=parts.at(-1),r=await read("development-v15-rubric.json");
+ const key=x=>x.sources.map(s=>s.url).sort().join("|");
+ assert.equal(all.length,60);assert.equal(new Set(all.map(x=>x.id)).size,60);
+ assert.equal(new Set(all.map(key)).size,34);
+ assert.equal(c.length,14);assert.equal(r.length,14);assert.deepEqual(c.map(x=>x.id),r.map(x=>x.id));
+ const previous=new Set(parts.slice(0,-1).flat().map(key)),seen=new Set();
+ for(let i=0;i<c.length;i+=2){
+  const a=c[i],b=c[i+1];assert.deepEqual(a.sources,b.sources);assert.notEqual(a.question,b.question);
+  assert.equal(r[i].expected,"insight");assert.equal(r[i+1].expected,"abstain");
+  assert.ok(!previous.has(key(a))&&!seen.has(key(a)));seen.add(key(a));
+  for(const x of [a,b]){validateCase(x);assert.equal(x.public_sources,true);assert.ok(x.source_representation.includes("parafrase"));assert.ok(x.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section));}
+ }
+ assert.equal(seen.size,7);
+});
