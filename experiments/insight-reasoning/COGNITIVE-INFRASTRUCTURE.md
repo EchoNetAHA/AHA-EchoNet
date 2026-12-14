@@ -192,3 +192,21 @@ kontrolleres samme kontekst; endringer blokkerer registrering. Ingen
 nytt modellendepunkt, automatisk betalt drift eller publisering. Fire
 regresjonstester med injisert transport. Dette er forskningsrutens
 integrasjon, ikke aktivering i alle AHA AI-produktflater.
+
+## V12 – integrasjon mot gjeldende main
+
+V11 og main 943e93b0bc608c0162c5a37230c6ea0d7414eae6 er samlet på isolert
+forsøksgren via #1533. Begge opprinnelige historikker er bevart. Den
+kognitive CI kjører samme generatorbro-testpakke både mot den integrerte
+Kunnskapsgeneratoren og mot låst V16-referanse. Dagens generator har samme
+V16-cycle-blob som referansen, men en endret kildeinnhentingsmodul; faktisk
+kompatibilitet skal derfor testes, ikke antas. Syntetisk HTTP-transport i
+begge kjøringer, ingen nye live-kilde- eller modellkall.
+
+Faglig publiseringsport beholdes fra forskningskjernens README og #1442:
+100 kildepar, minst 40 urørte holdout-saker, blind uavhengig faglig vurdering
+og sammenligning med baseline og eksisterende V2. Eksisterende korpus har
+16 kalibreringssaker og seks utviklingsoverføringssaker, ikke 22 holdout-saker.
+Ingen påstand om faglig merverdi, ingen merge til main eller deploy. Før
+kontinuerlig drift trengs også en betrodd persistent vert, aktuell autoritativ
+snapshot-leveranse og verifisert operatørstyrt kjøring.
