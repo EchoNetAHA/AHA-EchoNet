@@ -1,6 +1,6 @@
 // AHA AI owns reasoning; existing insight modules own discovery and review.
 // No new reasoning algorithm, database, automatic publication or paid retry.
-import {discoverWork,selectWork} from "./tankekraft-work-register.mjs";
+import {discoverWork,selectWork,selectResumableGraphWork} from "./tankekraft-work-register.mjs";
 import {prepareInvestigationCatalog,checkInvestigationDraft} from "./investigation-catalog.mjs";
 import {reconcileResearchAgenda,currentResearch,enqueueResearch,changeResearch} from "./research-agenda.mjs";
 import {prepareGeneratorRequest} from "./generator-research-handoff.mjs";
@@ -12,7 +12,7 @@ export function planCognitiveCycle({agenda,...options}){
  const tasks=selectWork({state:work.state,documents:options.documents,graph:options.graph,graphApi:options.graphApi,limit:6});
  const research=currentResearch({agenda:current,documents:options.documents});
  return {state:work.state,agenda:current,added:work.added,tasks,research,associationPass:work.association.pass,
-  continuation:prioritizeContinuation({state:work.state,documents:options.documents,tasks,research}),
+  continuation:prioritizeContinuation({state:work.state,documents:options.documents,tasks,research,graphContinuation:selectResumableGraphWork({state:work.state,graph:options.graph,graphApi:options.graphApi})}),
   policy:{model_calls:0,canonical_write:false,signals_are_evidence:false}};
 }
 const blocked=(reason,calls=0)=>({status:"blocked",reason,delegations:calls,canonical_write:false});
@@ -68,7 +68,7 @@ export function approveCognitiveResearch({agenda,documents,id,now,editorialAppro
 // A derived view of current work, not another queue. Open source tasks resume
 // before new discovery at equal age. Research proposals need human review;
 // queued/collecting work is only a hint to the existing generator worker.
-export function prioritizeContinuation({state,documents,tasks,research,limit=6}){
+export function prioritizeContinuation({state,documents,tasks,research,graphContinuation=[],limit=6}){
  if(!Number.isInteger(limit)||limit<1||limit>24)throw Error("invalid_continuation_limit");
  const active=research.filter(r=>["proposed","queued","collecting","review"].includes(r.state));
  const parents=new Set(research.map(r=>r.parent_task_id));
@@ -77,6 +77,7 @@ export function prioritizeContinuation({state,documents,tasks,research,limit=6})
  const rows=[
   ...active.map(r=>({id:r.id,kind:r.state==="proposed"?"review_hypothesis":r.state==="review"?"review_evidence":r.state==="queued"?"generator_collection":"check_generator_progress",priority:r.priority,created_at:r.created_at,resume:true})),
   ...state.associations.rows.filter(r=>["curating","review"].includes(r.state)&&!parents.has(r.id)&&visible(r)).map(r=>({id:r.id,kind:r.state==="curating"?"resume_curation":"review_source_pair",priority:1,created_at:r.created_at,resume:true})),
+  ...graphContinuation.filter(r=>!parents.has(r.id)).map(r=>({id:r.id,kind:r.state==="review"?"review_graph_investigation":"resume_graph_investigation",priority:r.priority,created_at:r.created_at,resume:true})),
   ...tasks.filter(r=>!parents.has(r.id)).map(r=>({id:r.id,kind:r.work_kind==="graph_investigation"?"investigate_graph_signal":"open_source_pair",priority:r.priority,created_at:r.created_at,resume:false}))
  ];
  // Oldest work first prevents starvation. No similarity or priority score
