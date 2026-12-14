@@ -64,3 +64,43 @@ export function compareOrganization(previous,current){
  }
  return {status:before?"compared":"initial",changes,policy};
 }
+
+// Compact, content-free checkpoint from exactly the same normalized identities
+// as compareOrganization. A missing projection is unavailable, not deletion.
+export function fingerprintOrganization(preview,hash){
+ if(preview===null)return null;
+ if(typeof hash!=="function")fail("missing_organization_digest");
+ const n=normalize(preview),result={};
+ for(const type of ["lists","paths","mindmap"]){
+  result[type]=[...n[type]].map(([id,row])=>({id:hash(id),content:hash(row),members:arr(row.members).map(m=>hash(m.ref)).sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+ }
+ return validateOrganizationFingerprints(result);
+}
+export function validateOrganizationFingerprints(value){
+ if(value===null)return null;
+ if(!value||Object.keys(value).length!==3)fail("invalid_organization_fingerprints");
+ const result={},digest=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+ for(const type of ["lists","paths","mindmap"]){
+  const rows=value[type],limit=type==="lists"?4096:type==="paths"?64:4608;
+  if(!Array.isArray(rows)||rows.length>limit||rows.some(r=>!r||!digest(r.id)||!digest(r.content)||!Array.isArray(r.members)||r.members.length>64||r.members.some(x=>!digest(x)))||new Set(rows.map(r=>r.id)).size!==rows.length)fail("invalid_organization_fingerprints");
+  result[type]=rows.map(r=>({id:r.id,content:r.content,members:[...r.members]}));
+ }
+ return result;
+}
+export function compareOrganizationFingerprints(previous,current){
+ const policy={candidate_only:true,canonical_write:false,model_calls:0};
+ if(current===null)return {status:"unavailable",changes:null,policy};
+ const next=validateOrganizationFingerprints(current),old=validateOrganizationFingerprints(previous),changes={};
+ for(const type of ["lists","paths","mindmap"]){
+  const a=new Map((old?.[type]??[]).map(r=>[r.id,r])),b=new Map(next[type].map(r=>[r.id,r]));
+  const added=[],changed=[],withdrawn=[];
+  for(const [id,r] of b){
+   const before=a.get(id);
+   if(!before)added.push({candidate_added:true});
+   else if(before.content!==r.content)changed.push({added_members:r.members.filter(x=>!before.members.includes(x)).length,withdrawn_members:before.members.filter(x=>!r.members.includes(x)).length});
+  }
+  for(const id of a.keys())if(!b.has(id))withdrawn.push({candidate_withdrawn:true});
+  changes[type]={added,changed,withdrawn,unchanged:b.size-added.length-changed.length};
+ }
+ return {status:old?"compared":"initial",changes,policy};
+}
