@@ -8,6 +8,7 @@ const {scanReferences}=require("./knowledge-generator-source-discovery.cjs");
 const {fetchCandidate,validateReceipt}=require("./knowledge-generator-research-queue.cjs");
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const MAX_CANDIDATES=12,MAX_REQUESTS=3;
+const failureReason=e=>['Source too large','Source response rejected','RFC identity marker missing','Invalid candidate bytes','Invalid candidate identity marker','Invalid candidate receipt'].includes(e?.message)?e.message:e?.name==='TimeoutError'?'request-timeout':'acquisition-or-validation-failed';
 function discoverNext(directory,acquisition=fetchCandidate){
  const p=readCompletedResearch(directory,acquisition),known=new Set([...p.packet.sources.map(s=>s.id),...p.plan.candidates.map(c=>c.id)]),next=new Map();
  let knownLinks=0;
@@ -28,7 +29,7 @@ function discoverNext(directory,acquisition=fetchCandidate){
  return {...plan,planDigest:hash(plan)};
 }
 function rowsFor(db,plan){
- const rows=db.prepare("SELECT id,priority,state,receipt,digest FROM kg_v33_jobs ORDER BY priority").all();
+ const rows=db.prepare("SELECT id,priority,state,receipt,digest,error FROM kg_v33_jobs ORDER BY priority").all();
  if(rows.length!==plan.candidates.length)throw Error("Recursive queue membership mismatch");
  return rows.map((r,i)=>{
   const c=plan.candidates[i];if(r.id!==c.id||r.priority!==c.priority||!["pending","reserved","failed","retrieved"].includes(r.state))throw Error("Recursive queue job mismatch");
@@ -36,7 +37,8 @@ function rowsFor(db,plan){
   if(r.state==="retrieved"){
    receipt=validateReceipt(c,JSON.parse(r.receipt));if(hash(receipt)!==r.digest)throw Error("Recursive receipt digest mismatch");
   }else if(r.receipt!==null||r.digest!==null)throw Error("Unexpected recursive receipt");
-  return {id:r.id,priority:r.priority,state:r.state,receipt};
+  if(r.error!==null&&r.state!=="failed")throw Error("Unexpected recursive failure reason");
+  return {id:r.id,priority:r.priority,state:r.state,receipt,error:r.error};
  });
 }
 async function runRecursive({directory,maxRequests=MAX_REQUESTS,acquisition=fetchCandidate}){
@@ -44,11 +46,12 @@ async function runRecursive({directory,maxRequests=MAX_REQUESTS,acquisition=fetc
  const plan=discoverNext(directory,acquisition),db=new DatabaseSync(join(directory,"recursive.sqlite"));
  const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v;}catch(e){db.exec("ROLLBACK");throw e;}};
  try{
- db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS kg_v33_meta(id INTEGER PRIMARY KEY CHECK(id=1),digest TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kg_v33_jobs(id TEXT PRIMARY KEY,priority INTEGER UNIQUE NOT NULL,state TEXT NOT NULL,receipt TEXT,digest TEXT);");
+ db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS kg_v33_meta(id INTEGER PRIMARY KEY CHECK(id=1),digest TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kg_v33_jobs(id TEXT PRIMARY KEY,priority INTEGER UNIQUE NOT NULL,state TEXT NOT NULL,receipt TEXT,digest TEXT,error TEXT);");
+ if(!db.prepare("PRAGMA table_info(kg_v33_jobs)").all().some(c=>c.name==="error"))db.exec("ALTER TABLE kg_v33_jobs ADD COLUMN error TEXT");
  tx(()=>{
   db.prepare("INSERT OR IGNORE INTO kg_v33_meta VALUES(1,?)").run(plan.planDigest);
   if(db.prepare("SELECT digest FROM kg_v33_meta WHERE id=1").get().digest!==plan.planDigest)throw Error("Recursive plan mismatch");
-  for(const c of plan.candidates)db.prepare("INSERT OR IGNORE INTO kg_v33_jobs VALUES(?,?,'pending',NULL,NULL)").run(c.id,c.priority);
+  for(const c of plan.candidates)db.prepare("INSERT OR IGNORE INTO kg_v33_jobs(id,priority,state,receipt,digest,error) VALUES(?,?,'pending',NULL,NULL,NULL)").run(c.id,c.priority);
   rowsFor(db,plan);
  });
  for(let i=0;i<maxRequests;i++){
@@ -61,7 +64,7 @@ async function runRecursive({directory,maxRequests=MAX_REQUESTS,acquisition=fetc
   if(!c)break;
   let receipt;
   try{receipt=validateReceipt(c,await acquisition(c));}
-  catch{tx(()=>{if(db.prepare("UPDATE kg_v33_jobs SET state='failed' WHERE id=? AND state='reserved'").run(c.id).changes!==1)throw Error("Recursive failure state lost");});continue;}
+  catch(e){tx(()=>{if(db.prepare("UPDATE kg_v33_jobs SET state='failed',error=? WHERE id=? AND state='reserved'").run(failureReason(e),c.id).changes!==1)throw Error("Recursive failure state lost");});continue;}
   tx(()=>{if(db.prepare("UPDATE kg_v33_jobs SET state='retrieved',receipt=?,digest=? WHERE id=? AND state='reserved'").run(JSON.stringify(receipt),hash(receipt),c.id).changes!==1)throw Error("Recursive reservation lost");});
  }
  const rows=tx(()=>rowsFor(db,plan));
@@ -69,7 +72,15 @@ async function runRecursive({directory,maxRequests=MAX_REQUESTS,acquisition=fetc
  return {...result,reportDigest:hash(result)};
  }finally{db.close();}
 }
-module.exports={discoverNext,runRecursive};
+function readRecursive(directory,acquisition=fetchCandidate){
+ const plan=discoverNext(directory,acquisition),db=new DatabaseSync(join(directory,"recursive.sqlite"),{readOnly:true});
+ try{
+  db.exec("BEGIN");
+  if(db.prepare("SELECT digest FROM kg_v33_meta WHERE id=1").get()?.digest!==plan.planDigest)throw Error("Recursive plan mismatch");
+  const rows=rowsFor(db,plan);db.exec("COMMIT");return {plan,rows};
+ }finally{db.close();}
+}
+module.exports={discoverNext,runRecursive,readRecursive};
 if(require.main===module){
  const [directory,limit]=process.argv.slice(2);
  if(!directory||process.argv.length>4){console.error("Usage: node scripts/knowledge-generator-recursive-discovery.cjs ABSOLUTE_CYCLE_DIRECTORY [0–3]");process.exitCode=1;}

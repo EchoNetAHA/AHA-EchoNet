@@ -5,6 +5,7 @@ const {fetchCandidate}=require("../scripts/knowledge-generator-research-queue.cj
 const {runCoordinatedCycle}=require("../scripts/knowledge-generator-coordinated-cycle.cjs");
 const {continueResearch}=require("../scripts/knowledge-generator-research-continuation.cjs");
 const {discoverNext,runRecursive}=require("../scripts/knowledge-generator-recursive-discovery.cjs");
+const {buildKnowledgeGraph}=require("../scripts/knowledge-generator-knowledge-graph.cjs");
 (async()=>{
  const directory=mkdtempSync(join(tmpdir(),"kg-v33-"));
  try{
@@ -23,9 +24,15 @@ const {discoverNext,runRecursive}=require("../scripts/knowledge-generator-recurs
  await continueResearch({directory,acquisition});
  const p=discoverNext(directory,acquisition);
  assert.equal(p.depth,2);assert.equal(p.discoveredCandidates,4);assert.ok(p.knownLinks>0);assert.ok(p.candidates.every(c=>c.parents.length===8&&!p.knownSources.includes(c.id)));
- const a=await runRecursive({directory,acquisition,maxRequests:0});assert.equal(a.pending,4);assert.equal(calls.length,8);
+ const a=await runRecursive({directory,acquisition,maxRequests:0});
+ const graph0=buildKnowledgeGraph(directory,acquisition);assert.equal(graph0.summary.retrievedSources,10);assert.equal(graph0.summary.pendingSources,4);assert.equal(a.pending,4);assert.equal(calls.length,8);
  const b=await runRecursive({directory,acquisition});assert.equal(b.retrieved,3);assert.equal(b.pending,1);
  const c=await runRecursive({directory,acquisition});assert.equal(c.retrieved,4);assert.equal(c.pending,0);assert.equal(new Set(calls).size,12);
+ const graph=buildKnowledgeGraph(directory,acquisition);assert.equal(graph.summary.retrievedSources,14);assert.equal(graph.summary.pendingSources,0);assert.ok(graph.summary.referenceEdges>0);assert.ok(graph.summary.excerptNodes>0);assert.equal(graph.acceptedPremises,0);assert.deepEqual(buildKnowledgeGraph(directory,acquisition),graph);
+ const ids=new Set(graph.nodes.map(n=>n.id));assert.equal(ids.size,graph.nodes.length);assert.ok(graph.edges.every(e=>ids.has(e.from)&&ids.has(e.to)));assert.ok(graph.edges.filter(e=>e.kind==="explicit-rfc-reference").every(e=>e.evidence.lineNumbers.length>0&&e.evidence.sourceSha256));
+ const big={...p.candidates[0],depth:2};const long=await fetchCandidate(big,{transport:async url=>response(url,"Request for Comments: "+big.rfcNumber+"\n"+"a".repeat(300*1024))});assert.ok(long.byteCount>256*1024);
+ await assert.rejects(()=>fetchCandidate({...big,depth:1},{transport:async url=>response(url,"Request for Comments: "+big.rfcNumber+"\n"+"a".repeat(300*1024))}),/Source too large/);
+ await assert.rejects(()=>fetchCandidate(big,{transport:async url=>response(url,"Request for Comments: "+big.rfcNumber+"\n"+"a".repeat(513*1024))}),/Source too large/);
  assert.deepEqual(await runRecursive({directory,acquisition}),c);assert.equal(calls.length,12);assert.equal(c.publicationAllowed,false);
  await assert.rejects(()=>runRecursive({directory,acquisition,maxRequests:4}),/wave limit/);
  console.log("Knowledge generator V33: bounded depth, inherited gap provenance, known-source exclusion and durable replay passed (synthetic)");
