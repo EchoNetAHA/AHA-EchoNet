@@ -60,3 +60,25 @@ Kjør på betrodd persistent vert med Node 22:
 Godkjenningsfilen er et objekt med kilde-ID til eksplisitt vurdert hash; oppdateres bare etter ny redaksjonell vurdering. Bruk V16-rapport fra generatorens egen runner. Egen tilstand under generator-v16, ikke en komplett snapshot av alle AHA-flater. Manglende godkjenning blokkerer kjøringen; en operatør må fjerne eller erstatte tidligere godkjent snapshot ved tilbaketrekking. Ingen automatisk gjenbruk av en gammel rapport dersom den aktuelle rapporten mangler.
 
 En operatørstyrt timer kan kalle kommandoen hver halvtime. For faktisk drift må betrodd vert, absolutte filstier, rapportleveranse med atomisk erstatning, godkjenningsforvaltning og varsling ved feil etableres. Ingen timer er installert eller aktivert. CI bruker generatorens faktiske kode fra pin f083da18d7529e02abaf500cedd846fd71ad5441 med syntetisk HTTP-transport og lokal SQLite; ikke et nytt live kilde- eller modellforsøk.
+
+## V4 – levende kunnskapsorganisering
+
+Gjenbruker association-bridge, living-collections og normalisering i
+organization-delta, ikke nye liste-, sti- eller tankekartmotorer. Den
+vedvarende kognitive arbeidsprosessen kan motta completeOrganization:true,
+insights og subscriptions (eksisterende aha_living_collections_v1).
+Hver innsiktsoppføring krever egen revisjon, eksplisitt offentlig
+analysesamtykke og organization_source_refs med gjeldende dokument-ID,
+revisjon og URL. Provisoriske forslag utelates; gamle kvalitetsporter
+brukes fortsatt. Medlemskap er organisering, ikke faglig godkjenning.
+Eksisterende fullstendige dokument- og grafsnapshots uten dette valgfrie
+organisasjonsgrunnlaget kjører som før. Manglende organisasjonsgrunnlag
+betyr utilgjengelig, ikke sletting. Generatorkvitteringer alene er ikke
+godkjente innsikter og leverer ikke automatisk slike oppføringer.
+Checkpoint lagrer bare SHA-256 av normaliserte identiteter, innhold og
+medlemskap, ikke liste-/stititler eller kildeutdrag. Gjeldende visning
+beregnes fra nytt snapshot. Endringer i samlinger og projeksjoner
+rapporteres aggregert i CLI. Ingen automatisk produktoppdatering eller
+bruk av private data. Fire nye restart- og revisjonstester dekker reelle
+legacy-projeksjoner med syntetiske innsikter. Produksjonsgrensesnitt,
+autoritativ snapshot-leverandør og planlagt kjøring gjenstår.
