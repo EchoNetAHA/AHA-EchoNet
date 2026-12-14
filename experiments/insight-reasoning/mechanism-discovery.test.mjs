@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {checkMechanismDiscovery,runMechanismTrial} from "./mechanism-discovery.mjs";
+import {checkMechanismDiscovery,runMechanismTrial,isolateMechanismDiscovery} from "./mechanism-discovery.mjs";
 const sources=[{id:"A",url:"https://example.org/a",text:"Population growth changes resource availability."},{id:"B",url:"https://example.org/b",text:"Resource availability is associated with subsequent survival."}];
 const input={id:"synthetic",domain:"ecology",public_sources:true,question:"What mechanism might be relevant?",sources};
 const anchor=i=>({source_id:sources[i].id,quote:sources[i].text});
@@ -82,4 +82,37 @@ test("mechanism candidate diagnostics never expose malformed field content",()=>
  const p=make();p.candidates[0].extra="synthetic diagnostic detail";
  const r=check(p);assert.deepEqual(r.failure_detail,{candidate_index:0,field:"object_shape"});
  assert.equal(JSON.stringify(r).includes("synthetic diagnostic detail"),false);
+});
+
+test("isolated mechanism validation retains a valid row and records invalid role mapping",()=>{
+ const p=make();const bad=structuredClone(p.candidates[0]);bad.roles[0].concept_id="missing";p.candidates.push(bad);
+ const r=isolateMechanismDiscovery(input,concepts,p);
+ assert.equal(r.status,"partial_mechanism_candidates");assert.equal(r.complete,false);assert.equal(r.candidates.length,1);
+ assert.deepEqual(r.quarantine,[{kind:"mechanism",index:1,reason:"invalid_concept_role_mapping"}]);
+});
+test("duplicate mechanism mappings are all quarantined, not counted as absence",()=>{
+ const p=make();p.candidates.push(structuredClone(p.candidates[0]));
+ const r=isolateMechanismDiscovery(input,concepts,p);assert.equal(r.status,"partial_mechanism_candidates");assert.equal(r.candidates.length,0);assert.equal(r.quarantine.length,2);
+});
+test("all-invalid mechanism proposals remain partial, while legitimate absence stays complete",()=>{
+ const p=make();p.candidates[0].roles[0].concept_id="missing";
+ const r=isolateMechanismDiscovery(input,concepts,p);assert.equal(r.status,"partial_mechanism_candidates");assert.equal(r.candidates.length,0);
+ assert.equal(isolateMechanismDiscovery(input,concepts,{...make(),candidates:[]}).status,"no_mechanism_candidates");
+});
+test("quarantine trial keeps valid concepts and excludes invalid relation without counting a complete pair",async()=>{
+ const p=spanConcepts();p.relations=[{from:"a",to:"missing",kind:"causes",claim:"Synthetic claim",scope:{population:"unknown",setting:"unknown",outcome:"unknown",period:"unknown",condition:"unknown"},evidence:["S1_1"]}];
+ const replies=["Baseline",JSON.stringify(p),JSON.stringify(spanMechanisms())];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids",recoveryMode:"quarantine"});
+ assert.equal(r.status,"partial_trial");assert.equal(r.calls,3);assert.equal(r.comparison_status,"incomplete_not_scoreable");assert.equal(r.structured.candidates.length,1);assert.equal(r.structured.answer,undefined);assert.equal(typeof r.research_draft,"string");assert.equal(r.structured.quarantine[0].kind,"relation");
+});
+test("unknown mechanism span is quarantined without turning partial trial into a valid refusal",async()=>{
+ const p=spanMechanisms();p.candidates[0].evidence=["S9_1"];
+ const replies=["Baseline",JSON.stringify(spanConcepts()),JSON.stringify(p)];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids",recoveryMode:"quarantine"});
+ assert.equal(r.status,"partial_trial");assert.equal(r.structured.candidates.length,0);assert.equal(r.structured.quarantine[0].reason,"unknown_source_span");
+});
+test("recovery mode does not alter fully valid trial semantics",async()=>{
+ const replies=["Baseline",JSON.stringify(spanConcepts()),JSON.stringify(spanMechanisms())];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids",recoveryMode:"quarantine"});
+ assert.equal(r.status,"paired_trial_ready");assert.equal(r.structured.complete,true);assert.equal(r.calls,3);
 });
