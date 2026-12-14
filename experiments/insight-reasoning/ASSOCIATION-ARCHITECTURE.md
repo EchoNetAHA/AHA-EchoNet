@@ -125,3 +125,20 @@ Tidligere bortfalte titler vises ikke. Sammenligningen er sesjonslokal;
 ved bytte av arbeidsgrunnlag nullstilles den. Eksisterende lister,
 stier og tankekart endres ikke. Neste port: godkjente, dynamiske
 samlinger som separat lokalt lag, med kildevalidering før visning.
+
+## Levende AHA-samlinger
+
+living-collections.mjs avleder en separat samlingsvisning for hvert
+uttrykkelig fulgt begrep. Godkjente artikler grupperes etter registrerte
+begreper; projiserte innsikter krever eksisterende kvalitetsport og
+fortsatt godkjente medlemsreferanser. Sti vises bare når den gamle
+projeksjonsmotoren har valgt en sti for dette konkrete begrepet.
+Begrepskartets koblinger betyr registrert/projisert medlemskap, ikke
+årsaksforhold eller faglig bevis. Ved endret arbeidsgrunnlag beregnes
+medlemmer på nytt; tilbakekalt samtykke skal fjerne medlemsvisningen.
+Bare fulgte begreper og opprettelsestid kan lagres eksplisitt under
+aha_tankekraft_living_collections_v1. Ingen samlingsmedlemmer, kildetekst,
+produktdata eller modellresultater lagres. Eksempelmodus lagres ikke.
+Dette er en separat prøveflate, ikke en automatisk migrering av brukerens
+samlinger. Automatikken følger foreløpig godkjente artikler mens siden er
+åpen; nye innsikter kan mates inn gjennom godkjente lokale utdrag.
