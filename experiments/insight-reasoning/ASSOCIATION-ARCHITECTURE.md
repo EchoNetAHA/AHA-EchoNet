@@ -182,3 +182,18 @@ Arbeidsgrunnlagets revisjoner må endres ved kildeendringer. Agendaen er
 sesjonslokal, ikke del av vedvarende arbeidsregister. Den nye editoren
 sender ingen forespørsler. Avsluttet oppgave betyr ikke godkjent innsikt.
 Automatisk kildeinnhenting, vedvarende agenda og tilbakeføring gjenstår.
+
+## Kunnskapsgeneratorens mottakskontrakt V14
+
+Hovedgrenen har et eget lesebasert register (18 flater, fire repositorier)
+med eier- og produktkontrakter. generator-research-handoff.mjs bruker det
+registeret og dets validator som avhengighet, ikke et nytt produktregister.
+Godkjent forskningsoppgave, eksplisitt offentlig kildegodkjenning,
+redaksjonell eksportgodkjenning og eksplisitte registrerte målprodukter
+kreves. Mottakspakken har stabil identitet, kildehistorikk, spørsmål,
+hypotese, alternativ, begrensning og budsjett (1–12 kilder). Ingen
+kildetekst sendes, ingen nettverks- eller produktoperasjon utføres.
+Dekning forblir ukjent, adaptere inaktive og eierens publiseringsport
+uendret. En egen CI-jobb bruker det faktiske registeret og validatoren
+fra hovedgrenens revisjon 7060e392e18b2412c90a0c76917a55dd770c20d5.
+Generatorens runtime og vedvarende mottakskø er ennå ikke koblet til.
