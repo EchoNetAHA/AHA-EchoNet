@@ -6,6 +6,7 @@ import {emptyLiving,followConcept,unfollowConcept,buildLivingViews,loadLiving,sa
 import {prepareInvestigationCatalog} from "./investigation-catalog.mjs";
 import {renderPremiseEditor} from "./premise-editor.mjs";
 import {extractPremiseCandidates} from "./premise-discovery.mjs";
+import {emptyResearchAgenda,enqueueResearch,currentResearch,reconcileResearchAgenda,changeResearch} from "./research-agenda.mjs";
 const $=id=>document.getElementById(id);
 const apis={retrieval:window.AHASemanticRetrieval,projection:window.AHASemanticProjectionsV2},graphApi=window.AHAKnowledgeGraphIntelligence;
 function example(){
@@ -16,7 +17,7 @@ function example(){
  return {documents,insights,graph:{nodes,edges:[{from:"p",to:"a"},{from:"p",to:"b"}]}};
 }
 let snapshot=example(),state=emptyWorkRegister(),mode="demo",previews=null,organizationDelta=null,selected=null;
-let living=emptyLiving();
+let living=emptyLiving(),agenda=emptyResearchAgenda();
 function setPreviews(next){organizationDelta=compareOrganization(previews,next);previews=next;}
 function resetPreviews(){previews=null;organizationDelta=null;}
 const now=()=>Date.now();
@@ -43,7 +44,26 @@ function begin(id){
  const result=beginWork({...options(),state,id});state=result.state;selected=result.status==="blocked"?null:{...result,task_id:id};
  render();notice(result.status==="blocked"?"Undersøkelsen er ikke lenger tilgjengelig.":"Undersøkelsen er åpnet lokalt.");
 }
+function renderAgenda(){
+ agenda=reconcileResearchAgenda({agenda,documents:snapshot.documents,completeSnapshot:mode==="live"});
+ const mount=$("research-agenda");mount.replaceChildren();
+ const stages={proposed:"Forslag til vurdering",queued:"Godkjent for innhenting",collecting:"Innhenting påbegynt",review:"Til vurdering",closed:"Avsluttet",dismissed:"Avvist"};
+ const rows=currentResearch({agenda,documents:snapshot.documents});
+ for(const row of rows.slice(0,24)){
+  const item=el("article",undefined,"task");item.append(el("h3",row.question),el("small",stages[row.state]+" · Prioritet "+row.priority+" · Ikke verifisert innsikt"),el("p","Hypotese: "+row.hypothesis_to_test),el("p","Uavklart: "+row.known_limitation),el("p","Alternativ: "+row.alternative_to_test));
+  const controls=el("div",undefined,"controls");
+  const change=(to,priority)=>{const r=changeResearch({agenda,documents:snapshot.documents,id:row.id,to,now:now(),priority});agenda=r.agenda;renderAgenda();notice(r.status==="updated"?"Forskningsstatus oppdatert. Ingen kunnskap godkjent.":"Forskningsoppgaven er ikke tilgjengelig.");};
+  if(row.state==="proposed"){controls.append(button("Godkjenn for innhenting",()=>change("queued",1)),button("Prioriter høyt",()=>change("queued",3)));}
+  if(row.state==="queued")controls.append(button("Start innhenting manuelt",()=>change("collecting")));
+  if(row.state==="collecting")controls.append(button("Til faglig vurdering",()=>change("review")),button("Tilbake i forskningskø",()=>change("queued")));
+  if(row.state==="review")controls.append(button("Avslutt forskningsoppgave",()=>change("closed")),button("Undersøk videre",()=>change("collecting")));
+  if(!["closed","dismissed"].includes(row.state))controls.append(button("Avvis forskningsforslag",()=>change("dismissed")));
+  item.append(controls);mount.append(item);
+ }
+ if(!mount.children.length)mount.append(el("p","Ingen oppfølgingsspørsmål registrert ennå.","muted"));
+}
 function render(){
+ renderAgenda();
  const all=rows(),visible=all.filter(currentRefs);
  $("pending").textContent=visible.filter(r=>r.state==="pending").length;
  $("active").textContent=visible.filter(r=>r.state==="curating").length;
@@ -109,7 +129,7 @@ function render(){
  if(selected.work_kind==="source_pair"){
   detail.append(el("p",selected.handoff.question));
   for(const source of selected.handoff.sources)detail.append(el("h3","Kilde "+source.id),el("p",source.text));
-  renderPremiseEditor({mount:detail,sources:selected.handoff.sources,question:selected.handoff.question,discover:question=>extractPremiseCandidates({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question}),check:(question,curation)=>prepareInvestigationCatalog({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation})});
+  renderPremiseEditor({mount:detail,sources:selected.handoff.sources,question:selected.handoff.question,discover:question=>extractPremiseCandidates({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question}),check:(question,curation)=>prepareInvestigationCatalog({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation}),onFollowup:({question,curation,proposal})=>{const r=enqueueResearch({agenda,now:now(),state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation,proposal});agenda=r.agenda;renderAgenda();return r;}});
  }else detail.textContent="Undersøk grafoppgaven: "+(kinds[selected.investigation.kind]??selected.investigation.kind)+". Nodereferanser er ikke kildebevis.";
 }
 const runner=createLocalChangeRunner({target:window,document,read:()=>readApprovedArticles({storage:localStorage}),onSnapshot(next){
@@ -118,14 +138,14 @@ const runner=createLocalChangeRunner({target:window,document,read:()=>readApprov
  snapshot=next;state=result.state;setPreviews(result.association.pass?.previews??null);selected=null;render();notice("Automatisk lokal arbeidsrunde: "+result.added.associations+" nye kildepar. "+next.documents.length+" godkjente artikler; "+next.excluded+" øvrige poster utelatt.");
 },onError(e){if(mode!=="live")return;snapshot={documents:[],insights:[],graph:{nodes:[],edges:[]}};selected=null;resetPreviews();render();notice("Automatisk arbeidsrunde stoppet: "+e.message);}});
 function stopLive(){runner.stop();}
-$("live").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();mode="live";snapshot={documents:[],insights:[],graph:{nodes:[],edges:[]}};state=emptyWorkRegister();resetPreviews();selected=null;$("mode").textContent="Følger godkjente artikler lokalt – bare mens siden er åpen.";render();notice("Leser godkjent arbeidsgrunnlag.");runner.start();}));
-$("stop-live").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();mode="paused";snapshot={documents:[],insights:[],graph:{nodes:[],edges:[]}};state=emptyWorkRegister();resetPreviews();selected=null;$("mode").textContent="Automatikk stoppet – lokal sesjon avsluttet.";render();notice("Ingen videre automatiske arbeidsrunder.");}));
+$("live").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();agenda=emptyResearchAgenda();mode="live";snapshot={documents:[],insights:[],graph:{nodes:[],edges:[]}};state=emptyWorkRegister();resetPreviews();selected=null;$("mode").textContent="Følger godkjente artikler lokalt – bare mens siden er åpen.";render();notice("Leser godkjent arbeidsgrunnlag.");runner.start();}));
+$("stop-live").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();agenda=emptyResearchAgenda();mode="paused";snapshot={documents:[],insights:[],graph:{nodes:[],edges:[]}};state=emptyWorkRegister();resetPreviews();selected=null;$("mode").textContent="Automatikk stoppet – lokal sesjon avsluttet.";render();notice("Ingen videre automatiske arbeidsrunder.");}));
 function run(){if(mode==="paused"){notice("Velg nytt arbeidsgrunnlag.");return;}
  const result=discoverWork({...options(),state});state=result.state;setPreviews(result.association.pass?.previews??null);selected=null;render();notice("Ny arbeidsrunde: "+result.added.associations+" kildepar og "+result.added.graph+" grafoppgaver.");
 }
 function guarded(fn){return()=>{try{fn()}catch(e){notice("Arbeidet ble stoppet: "+e.message);}};}
 $("run").addEventListener("click",guarded(run));
-$("demo").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();snapshot=example();state=emptyWorkRegister();mode="demo";resetPreviews();selected=null;$("mode").textContent="Eksempeldata – ikke din lagrede kunnskap.";render();notice("Eksempeldata lastet. Køen lagres ikke.");}));
+$("demo").addEventListener("click",guarded(()=>{stopLive();living=emptyLiving();agenda=emptyResearchAgenda();snapshot=example();state=emptyWorkRegister();mode="demo";resetPreviews();selected=null;$("mode").textContent="Eksempeldata – ikke din lagrede kunnskap.";render();notice("Eksempeldata lastet. Køen lagres ikke.");}));
 $("snapshot").addEventListener("change",async event=>{
  const file=event.target.files?.[0];if(!file)return;
  try{
@@ -135,7 +155,7 @@ $("snapshot").addEventListener("change",async event=>{
   const next={documents:candidate.documents,insights:candidate.insights,graph:candidate.graph,...(candidate.meta_records===undefined?{}:{meta_records:candidate.meta_records})};
   discoverMetaSignals({records:next.meta_records??next.documents,api:window.MetaInsightsEngine});
   discoverWork({...next,apis,graphApi,now:now(),state:emptyWorkRegister()});
-  stopLive();if(mode!=="local")living=emptyLiving();snapshot=next;state=emptyWorkRegister();mode="local";resetPreviews();selected=null;$("mode").textContent="Lokalt importert utdrag – ingen nettverksoverføring.";render();notice("Utdrag kontrollert. Velg arbeidsrunde eller hent lokal kø.");
+  stopLive();agenda=emptyResearchAgenda();if(mode!=="local")living=emptyLiving();snapshot=next;state=emptyWorkRegister();mode="local";resetPreviews();selected=null;$("mode").textContent="Lokalt importert utdrag – ingen nettverksoverføring.";render();notice("Utdrag kontrollert. Velg arbeidsrunde eller hent lokal kø.");
  }catch(e){notice("Import avvist: "+e.message)}finally{event.target.value=""}
 });
 $("restore").addEventListener("click",guarded(()=>{if(mode!=="local")return;const result=discoverWork({...options(),state:loadWorkRegister(localStorage)});state=result.state;setPreviews(result.association.pass?.previews??null);selected=null;render();notice("Lokal kø hentet og kontrollert mot utdraget.");}));
