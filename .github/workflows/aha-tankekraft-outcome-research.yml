@@ -1,0 +1,44 @@
+name: AHA heat outcome research planning replay (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-outcome-research-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cf767bfcd94e28ab315c3187511e2cc95d50363
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check outcome planning and existing agenda regressions
+        run: node --test experiments/insight-reasoning/outcome-research-plan.test.mjs experiments/insight-reasoning/research-agenda.test.mjs experiments/insight-reasoning/research-checkpoint.test.mjs experiments/insight-reasoning/research-worker-journal.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-archive-premise-return
+          run-id: 49254220250
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-return
+      - name: Recompute actual outcome gap and review-only generator requests
+        run: node experiments/insight-reasoning/heat-outcome-research-replay.mjs "$RUNNER_TEMP/aha-return/extended-catalog.json" "$RUNNER_TEMP/aha-outcome-research.json" generator-reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-heat-outcome-research-replay
+          path: ${{ runner.temp }}/aha-outcome-research.json
+          retention-days: 7
