@@ -1,0 +1,108 @@
+{
+  "version": 4,
+  "id": "kg-pilot:source-provenance-v1",
+  "mode": "isolated-method-pilot",
+  "requestedBy": "assistant-selected-demonstration",
+  "topic": "Kildeproveniens og kildeuavhengighet",
+  "question": "Hvordan skiller vi kildenes sporbarhet fra antall uavhengige undersøkelser?",
+  "sourceScope": "public-editorial",
+  "retrievalMode": "manual-web-retrieval",
+  "observedAt": "2026-12-14",
+  "sources": [
+    {
+      "id": "w3c-prov-o-2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "publisher": "W3C",
+      "title": "PROV-O: The PROV Ontology",
+      "revision": "2013-04-30 Recommendation",
+      "locator": "Section 3.1, Starting Point Terms",
+      "originGroup": "w3c-prov",
+      "evidenceSummary": "Modellen beskriver entiteter, aktiviteter og agenter, samt relasjoner for bruk, generering og avledning.",
+      "retrievalStatus": "relevant-section-inspected"
+    },
+    {
+      "id": "cochrane-handbook-ch4",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+      "publisher": "Cochrane",
+      "title": "Chapter 4: Searching for and selecting studies",
+      "revision": "Current web edition; accessed 2026-12-14, no immutable revision captured",
+      "locator": "Sections 4.2.3, 4.6.1 and 4.6.2; MECIR Box 4.6.a",
+      "originGroup": "cochrane-review-methods",
+      "evidenceSummary": "En studie kan ha flere rapporter. Rapportene knyttes til studien og kan bidra med forskjellige opplysninger; studien skal ikke telles flere ganger i en metaanalyse.",
+      "retrievalStatus": "relevant-section-inspected"
+    }
+  ],
+  "claims": [
+    {
+      "id": "provenance-model",
+      "type": "source-supported-description",
+      "text": "Kildeproveniens kan beskrives som en kjede mellom informasjonsobjekter, aktiviteter som bruker eller skaper dem, og ansvarlige aktører.",
+      "support": [
+        "w3c-prov-o-2013"
+      ],
+      "limitation": "Beskriver en representasjonsmodell, ikke en sannhetsgaranti."
+    },
+    {
+      "id": "reports-versus-studies",
+      "type": "source-supported-description",
+      "text": "I Cochrane-oversikter grupperes rapporter fra samme studie, slik at studien, ikke hver rapport, er analyseenheten.",
+      "support": [
+        "cochrane-handbook-ch4"
+      ],
+      "limitation": "Gjelder metodikken for systematiske oversikter; ikke en universell regel for alle kildetyper."
+    },
+    {
+      "id": "aha-source-rule",
+      "type": "proposed-application",
+      "text": "AHA bør registrere både dokumentidentitet og kjent opphavsgruppe. Flere dokumenter fra samme undersøkelse kan gi nyttig informasjon uten å gi flere uavhengige undersøkelser.",
+      "support": [
+        "w3c-prov-o-2013",
+        "cochrane-handbook-ch4"
+      ],
+      "limitation": "Foreslått AHA-regel, ikke en empirisk validert generalisering. Kildeuavhengighet må undersøkes for hver påstand."
+    }
+  ],
+  "targets": [
+    {
+      "id": "fagverk",
+      "format": "method-article-draft",
+      "title": "Kildeproveniens: fra dokument til kunnskapsgrunnlag",
+      "claimIds": [
+        "provenance-model",
+        "reports-versus-studies",
+        "aha-source-rule"
+      ]
+    },
+    {
+      "id": "akademi-skrivekunst",
+      "format": "learning-card-draft",
+      "title": "Tre tekster er ikke nødvendigvis tre undersøkelser",
+      "claimIds": [
+        "reports-versus-studies",
+        "aha-source-rule"
+      ],
+      "exercise": {
+        "question": "Tre artikler refererer til samme forskningsstudie. Hvor mange underliggende studier er dokumentert i eksemplet?",
+        "options": [
+          "Én",
+          "To",
+          "Tre",
+          "Det kan aldri avgjøres"
+        ],
+        "answerIndex": 0,
+        "explanation": "Eksemplet forutsetter at alle tre rapporterer samme studie. Tekstene kan fortsatt tilføre ulike opplysninger.",
+        "claimId": "reports-versus-studies"
+      }
+    },
+    {
+      "id": "innsiktsmotor",
+      "format": "premise-draft",
+      "title": "Skille dokumentantall fra underliggende undersøkelser",
+      "claimIds": [
+        "provenance-model",
+        "reports-versus-studies",
+        "aha-source-rule"
+      ]
+    }
+  ]
+}

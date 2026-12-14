@@ -1,0 +1,7 @@
+# V3.1 – avstemming mot pågående arbeid
+
+Målrettet manuell GitHub-kontroll 14.12.2026. Fire av ni oppgaveflater har bekreftet endring i samme kildefil i åpne PR-er, fem av ti oppgaver berøres. Samme fil er ikke bevis på identiske oppgaver. Fem oppgaver har ukjent overlapp, ingen er frikjent. Listen er ikke uttømmende: første PR-side og målrettede søk, utvalgte PR-filer, store PR-er delvis undersøkt. Ingen andre PR-er endret.
+
+Språkbibliotek V140 (#1482) har 1703 oppføringer, 29 kandidater i eksakt grenblob, ikke main. Stories Etne-filen har to historier med ulike place_id; fravær av entity_id i manifest kan være legitimt. Vålerenga-leksikonfilen finnes under data/, men ikke bokstavelig repository-root-sti; loader ikke kontrollert, ingen feilretting. Fossveien #7833 endrer Knowledge-kø og fagregister, uten bevis på endring i religion. Regjeringsbibliotekets nyere resultater er ikke avstemt. Alle arbeidsoppgaver er fortsatt blokkert for produksjon.
+
+work-audit.v3.1.json inneholder PR-nummer, eksakt head-SHA, verifiserte filstier og kildeobservasjoner. work-report.v3.1.json er deterministisk avledet. Kontrollfunksjonen verifiserer eier og samsvar med funnets filsti for overlappstatus, ikke GitHub-signatur eller oppgavenes faglige identitet. 15 direkte JS-kontroller bestått; full CI gjenstår. Neste steg er eksakte oppgave-ID-avstemminger, eierkontrollert kildepakke og avgrenset forskningskandidat. Ingen automatisk jobbstarter.

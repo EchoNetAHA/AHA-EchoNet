@@ -1,0 +1,36 @@
+name: Knowledge generator public research queue
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-research-queue.yml'
+      - 'scripts/knowledge-generator-research-queue.cjs'
+permissions:
+  contents: read
+jobs:
+  research-queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch up to three discovered public RFCs and verify replay
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/kg-queue"
+          D="$RUNNER_TEMP/kg-queue"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/resume.json"
+          cmp "$D/queue.json" "$D/resume.json"
+          node -e 'const x=require(process.argv[1]);if(x.mode!=="live-rfc-source-inspection"||x.retrieved!==3||x.modelCalls!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({candidates:x.plan.candidates.length,retrieved:x.retrieved,deferred:x.deferred,jobs:x.jobs.map(j=>({id:j.id,sha256:j.receipt.sha256,bytes:j.receipt.byteCount}))},null,2))' "$D/queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-research-queue
+          path: ${{ runner.temp }}/kg-queue/queue.json
+          retention-days: 14

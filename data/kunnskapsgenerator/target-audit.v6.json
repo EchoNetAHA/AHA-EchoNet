@@ -1,0 +1,93 @@
+{
+  "version": 6,
+  "method": "selected-target-snapshots",
+  "exhaustive": false,
+  "observations": [
+    {
+      "target": "fagverk",
+      "sources": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/fagverk/by/byliv-offentlige-rom.json",
+          "commit": "e7a592cb56decb93cd9ce5c2605430a6341465c6",
+          "blob": "eb4bdd1ad166e441fcb3f80e7f2f388bcd9db955"
+        },
+        {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/fagverk/by/byliv-offentlige-rom/claims.json",
+          "commit": "e7a592cb56decb93cd9ce5c2605430a6341465c6",
+          "blob": "1f1804966207e72a4b4ad7bafc35ff165a1f23ae"
+        }
+      ],
+      "observedSchema": "history_go_fagverk_chapter_v1",
+      "claimSchema": "history_go_fagverk_claim_registry_v1",
+      "exampleChapterId": "byliv-offentlige-rom",
+      "exampleSubjectId": "by",
+      "chapterFields": [
+        "briefFile",
+        "chapter_id",
+        "claimTraceRequired",
+        "claimsFile",
+        "diagnosticQuestions",
+        "editorialStatus",
+        "emne_ids",
+        "id",
+        "lead",
+        "learningObjectives",
+        "method_ids",
+        "moduleFiles",
+        "primary_domain_id",
+        "schema",
+        "subject",
+        "subject_id",
+        "subtitle",
+        "title",
+        "version"
+      ],
+      "claimFields": [
+        "claim",
+        "classification",
+        "id",
+        "source_ids",
+        "status",
+        "used_in"
+      ],
+      "scope": "one-example-not-target-selection",
+      "duplicateStatus": "not-established",
+      "targetIdentityStatus": "unresolved"
+    },
+    {
+      "target": "akademi-skrivekunst",
+      "sources": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "akademi/skrivekunst/fag/journalistikk/undervisning.md",
+          "commit": "7060e392e18b2412c90a0c76917a55dd770c20d5",
+          "blob": "f63a8df0bc1f6f3772be69287d6b76389352e4df"
+        }
+      ],
+      "scope": "one-existing-course-file",
+      "anchor": "## 4. Faktasjekk og kildebredde",
+      "anchorLine": 18,
+      "overlapLine": 19,
+      "overlapExcerpt": "Opplysninger må ikke anses bekreftet fordi flere medier gjengir samme opphavskilde.",
+      "duplicateStatus": "related-existing-teaching-found",
+      "targetIdentityStatus": "proposed-existing-anchor"
+    },
+    {
+      "target": "innsiktsmotor",
+      "sources": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "docs/AHA_INSIGHT_ENGINE_SEMANTIC_CORE_V1.md",
+          "commit": "7060e392e18b2412c90a0c76917a55dd770c20d5",
+          "blob": "c2f7ba6f92ecc383215ed04c6b2d765103746a8d"
+        }
+      ],
+      "scope": "semantic-core-boundary-contract",
+      "boundaryExcerpt": "Agentens svar kan brukes i utvikling og evaluering som et **QA-orakel**:",
+      "duplicateStatus": "not-established",
+      "targetIdentityStatus": "qa-only-no-runtime"
+    }
+  ]
+}

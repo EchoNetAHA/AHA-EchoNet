@@ -1,0 +1,7 @@
+# V21 – automatisk målinnhenting
+
+V21 henter det offentlige History Go-vitenskapskapittelet fra GitHub via en avgrenset, skrivebeskyttet adapter. Referansen main leses først, alle ti filer hentes med eksakt commit, og main kontrolleres igjen før resultatet utgis. Adapteren tillater bare de registrerte filene og stopper hvis den gjenkjennelige kanoniske filgruppen endres. JSON, bytegrense, base64, størrelse og Git-blob-hash kontrolleres. V20 sin strukturelle snapshot-validator kjøres på resultatet.
+
+En capture består av snapshot (rå UTF-8) og summary (filversjoner, endringer mot V20-observasjonen, bytes og digest). Sammenligning er mot den versjonerte V20-basisen, ikke en vedvarende historikk over alle senere kjøringer. Nye kapitler, andre repoer og andre filnavn trenger eksplisitt omfangsavstemming; ingen generell crawler. Main kan endres etter kontrollen, så ny sjekk kreves før eventuell integrering. GitHub API over HTTPS er tillitsgrensen; dette er ikke uavhengig autentisering av faginnhold.
+
+Kjør Node 22: node scripts/knowledge-generator-target-snapshot.cjs. Valgfri GH_TOKEN leses fra miljø og sendes bare til fast GitHub API med GET, ingen redirects. Ingen skrivekall. CI bruker read-only GitHub-token og arkiverer offentlig snapshot i 14 dager. Ingen modellkall, publisering eller planlagt serverdrift. Mock-test og faktisk CI-kildekjøring holdes atskilt. Ingen live resultat hevdes før workflowen er verifisert.

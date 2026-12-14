@@ -1,0 +1,40 @@
+name: Knowledge generator public-source rehearsal
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-source-rehearsal.yml'
+      - 'scripts/knowledge-generator-cycle.cjs'
+      - 'scripts/knowledge-generator-source-acquisition.cjs'
+      - 'data/kunnskapsgenerator/model-dossier.v13.json'
+permissions:
+  contents: read
+jobs:
+  source-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch two fixed public RFC sources and verify resume
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/kg-rehearsal"
+          DB="$RUNNER_TEMP/kg-rehearsal/cycle.sqlite"
+          node scripts/knowledge-generator-cycle.cjs "$DB" > "$RUNNER_TEMP/kg-rehearsal/report.json"
+          node scripts/knowledge-generator-cycle.cjs "$DB" > "$RUNNER_TEMP/kg-rehearsal/resume.json"
+          cmp "$RUNNER_TEMP/kg-rehearsal/report.json" "$RUNNER_TEMP/kg-rehearsal/resume.json"
+          node -e 'const r=require(process.argv[1]);if(r.mode!=="fixed-catalog-live"||r.completedSources!==2||r.newModelCalls!==0||r.publicationAllowed!==false)process.exit(1)' "$RUNNER_TEMP/kg-rehearsal/report.json"
+      - name: Preserve public source receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-source-rehearsal
+          path: ${{ runner.temp }}/kg-rehearsal/*.json
+          if-no-files-found: warn
+          retention-days: 14

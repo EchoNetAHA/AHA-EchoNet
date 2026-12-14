@@ -1,0 +1,36 @@
+"use strict";
+const assert=require("node:assert/strict"),{mkdtempSync,rmSync}=require("node:fs"),{tmpdir}=require("node:os"),{join}=require("node:path"),{createHash}=require("node:crypto");
+const {openDurableQueue}=require("../scripts/knowledge-generator-durable-queue.cjs");
+const queue=require("../data/kunnskapsgenerator/queue.v3.json"),work=require("../data/kunnskapsgenerator/work-report.v3.1.json");
+const dir=mkdtempSync(join(tmpdir(),"kg-v8-"));let now=100,a,b,n=0;
+const hash=s=>createHash("sha256").update(s).digest("hex"),tokenA="test-only-token-a".repeat(3),tokenB="test-only-token-b".repeat(3),tokenC="test-only-token-c".repeat(3);
+const workers=[{id:"a",role:"fagverk",tokenHash:hash(tokenA)},{id:"b",role:"sted",tokenHash:hash(tokenB)},{id:"c",role:"fagverk",tokenHash:hash(tokenC)}];
+const config={filename:join(dir,"queue.sqlite"),queue,work,workers,clock:()=>now},aa={worker:"a",token:tokenA},bb={worker:"b",token:tokenB},cc={worker:"c",token:tokenC};
+const ok=(x)=>{assert.ok(x);n++;},reject=(f,re)=>{assert.throws(f,re);n++;};
+try{
+ a=openDurableQueue(config);b=openDurableQueue(config);
+ ok(a.snapshot().jobs.length===10);ok(b.snapshot().revision===0);
+ reject(()=>a.execute({worker:"a",token:tokenB},{requestId:"bad",type:"claim",expectedRevision:0,ttl:10}),/authentication/);
+ reject(()=>a.execute(aa,{requestId:"role",type:"claim",expectedRevision:0,ttl:10,role:"sted"}),/Unexpected/);
+ const cmd={requestId:"a1",type:"claim",expectedRevision:0,ttl:10};
+ const first=a.execute(aa,cmd);ok(first.result.jobId==="kg-review:fagverk:empty:religion");ok(b.snapshot().revision===1);
+ reject(()=>b.execute(bb,{requestId:"b1",type:"claim",expectedRevision:0,ttl:10}),/stale revision/);
+ ok(b.snapshot().revision===1);
+ const second=b.execute(bb,{requestId:"b1",type:"claim",expectedRevision:1,ttl:10});ok(second.result.jobId!==first.result.jobId);
+ ok(a.execute(aa,cmd).replayed);ok(a.snapshot().revision===2);
+ reject(()=>a.execute(aa,{...cmd,ttl:11}),/reused/);
+ reject(()=>b.execute(bb,{requestId:"foreign",type:"finish",expectedRevision:2,jobId:first.result.jobId,token:first.result.token,outcome:"simulation-complete"}),/role mismatch/);
+ reject(()=>a.execute(aa,{requestId:"publish",type:"finish",expectedRevision:2,jobId:first.result.jobId,token:first.result.token,outcome:"published"}),/prohibited/);
+ ok(a.snapshot().revision===2);
+ a.close();b.close();a=openDurableQueue(config);ok(a.snapshot().revision===2);ok(a.execute(aa,cmd).replayed);
+ now=111;
+ const third=a.execute(cc,{requestId:"c1",type:"claim",expectedRevision:2,ttl:10});
+ ok(third.result.jobId===first.result.jobId&&third.result.token!==first.result.token);
+ reject(()=>a.execute(aa,{requestId:"old",type:"finish",expectedRevision:3,jobId:first.result.jobId,token:first.result.token,outcome:"simulation-complete"}),/Stale or foreign/);
+ const finish={requestId:"c2",type:"finish",expectedRevision:3,jobId:third.result.jobId,token:third.result.token,outcome:"simulation-complete"};
+ const done=a.execute(cc,finish);ok(done.result.status==="simulated");ok(a.snapshot().productionJobs===0&&!a.snapshot().writeEnabled);ok(a.execute(cc,finish).replayed);
+ now=110;reject(()=>a.execute(bb,{requestId:"clock",type:"claim",expectedRevision:4,ttl:10}),/regressed/);
+ ok(a.snapshot().revision===4);
+ const changed=JSON.parse(JSON.stringify(queue));changed.tasks[0].priorityTier=9;reject(()=>openDurableQueue({...config,queue:changed}),/seed mismatch/);
+ console.log("Knowledge generator V8: "+n+" durable queue checks passed");
+}finally{a?.close();b?.close();rmSync(dir,{recursive:true,force:true});}

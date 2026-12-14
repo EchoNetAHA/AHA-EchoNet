@@ -1,0 +1,48 @@
+{
+  "version": 9,
+  "mode": "editorial-qa-only",
+  "pilotId": "kg-pilot:source-provenance-v1",
+  "scope": "public-editorial",
+  "allowedGapKinds": [
+    "origin-independence-unestablished",
+    "proposal-not-validated"
+  ],
+  "contractSources": [
+    {
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "commit": "1cf767bfcd94e28ab315c3187511e2cc95d50363",
+      "path": "docs/AHA_INSIGHT_TO_INQUIRY_PATH_V1.md",
+      "blob": "0139a2b1846b9a48c0228fd178bd2bfe7e960e52"
+    },
+    {
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "commit": "1cf767bfcd94e28ab315c3187511e2cc95d50363",
+      "path": "docs/AHA_INSIGHT_ENGINE_EVALUATION_CONTRACT_V1.md",
+      "blob": "7bfb5f774947a9da54c45f2a7a2c662852cc0a9d"
+    },
+    {
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "commit": "1cf767bfcd94e28ab315c3187511e2cc95d50363",
+      "path": "docs/AHA_KNOWLEDGE_PIPELINE_BOUNDARY.md",
+      "blob": "2f5e1f2a52e0c3612fd7a0723278a291bdc2dc7e"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "data/kunnskapsgenerator/pilot-source-packet.v4.json",
+      "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+      "blob": "147fe0299899d2fa9f0194f5949104c739d0fac2"
+    },
+    {
+      "path": "data/kunnskapsgenerator/quality-report.v5.json",
+      "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+      "blob": "2cff56aa4fbbcaef9354649a43be4eed3a939354"
+    },
+    {
+      "path": "data/kunnskapsgenerator/integration-dry-run.v6.json",
+      "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+      "blob": "576704111d10346a286fcd3f96cbe6d86f7b122c"
+    }
+  ],
+  "writeEnabled": false
+}

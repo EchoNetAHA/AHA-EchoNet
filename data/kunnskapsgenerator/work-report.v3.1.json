@@ -1,0 +1,194 @@
+{
+  "version": "3.1",
+  "mode": "review-only",
+  "exhaustive": false,
+  "checkedSurfaces": 9,
+  "overlapSurfaces": 4,
+  "overlapTasks": 5,
+  "unknownTasks": 5,
+  "productionJobs": 0,
+  "tasks": [
+    {
+      "id": "kg-review:fagverk:empty:religion",
+      "surfaceId": "fagverk",
+      "priorityTier": 1,
+      "workStatus": "overlap-found",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7833,
+          "head": "722935af13bb54c75a3a61a484d95d991fee2ce5",
+          "match": "same-file",
+          "path": "data/fagverk/fagverk_registry.json"
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:hg-knowledge:emne-review",
+      "surfaceId": "hg-knowledge",
+      "priorityTier": 1,
+      "workStatus": "overlap-found",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7833,
+          "head": "722935af13bb54c75a3a61a484d95d991fee2ce5",
+          "match": "same-file",
+          "path": "data/knowledge/knowledge_emne_review_queue.generated.json"
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:hg-stories:entity-reference",
+      "surfaceId": "hg-stories",
+      "priorityTier": 1,
+      "workStatus": "unknown",
+      "references": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "number": 7889,
+          "head": "9358da2e0916307ec08b51c893d0420b9eedd8d4",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+      "surfaceId": "leksikon",
+      "priorityTier": 1,
+      "workStatus": "unknown",
+      "references": [],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:akademi-skrivekunst:import-review",
+      "surfaceId": "akademi-skrivekunst",
+      "priorityTier": 2,
+      "workStatus": "unknown",
+      "references": [],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:regjeringsbibliotek:measurement-review",
+      "surfaceId": "regjeringsbibliotek",
+      "priorityTier": 2,
+      "workStatus": "unknown",
+      "references": [
+        {
+          "repository": "Paradispartiet/Paradispartiet",
+          "number": 259,
+          "head": "c7124fb159b6521a7a6f32517262c7045c54c6ff",
+          "match": "related-work",
+          "path": null
+        },
+        {
+          "repository": "Paradispartiet/Paradispartiet",
+          "number": 258,
+          "head": "40604142181ae4e89e60fe5b46d12a2e8f996a64",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:klisjebibliotek:source-review",
+      "surfaceId": "klisjebibliotek",
+      "priorityTier": 3,
+      "workStatus": "overlap-found",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1329,
+          "head": "40265732a1ea6b6291fab30aecb7aca0353a9cea",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        },
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1328,
+          "head": "32fac49a583c1c7572136189e1b745b174489e36",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:sprakbibliotek:candidates",
+      "surfaceId": "sprakbibliotek",
+      "priorityTier": 3,
+      "workStatus": "overlap-found",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1482,
+          "head": "4aab4d6961deef4f673ac90a141f2b4688282234",
+          "match": "same-file",
+          "path": "knowledge/sprakbibliotek/intake.nb.json"
+        },
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1429,
+          "head": "4c4820054668beb597124e4e569abc8480917874",
+          "match": "same-file",
+          "path": "knowledge/sprakbibliotek/intake.nb.json"
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:atlas-dikotomi:editorial-review",
+      "surfaceId": "atlas-dikotomi",
+      "priorityTier": 4,
+      "workStatus": "unknown",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1439,
+          "head": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+          "match": "related-work",
+          "path": null
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-review:klisjebibliotek:draft-review",
+      "surfaceId": "klisjebibliotek",
+      "priorityTier": 4,
+      "workStatus": "overlap-found",
+      "references": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1329,
+          "head": "40265732a1ea6b6291fab30aecb7aca0353a9cea",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        },
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "number": 1328,
+          "head": "32fac49a583c1c7572136189e1b745b174489e36",
+          "match": "same-file",
+          "path": "knowledge/klisjebibliotek/nb.json"
+        }
+      ],
+      "executionStatus": "blocked",
+      "productionAllowed": false
+    }
+  ]
+}

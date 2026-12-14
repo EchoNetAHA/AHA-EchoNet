@@ -1,0 +1,130 @@
+{
+  "version": 9,
+  "mode": "editorial-qa-only",
+  "pilotId": "kg-pilot:source-provenance-v1",
+  "gapOrigin": "generator-quality-report-not-live-insight",
+  "gaps": [
+    {
+      "id": "kg-gap:kg-pilot:source-provenance-v1:aha-source-rule:origin",
+      "claimId": "aha-source-rule",
+      "kind": "origin-independence-unestablished",
+      "question": "Representerer dokumentene uavhengige undersøkelser for denne konkrete påstanden?",
+      "status": "proposed-review",
+      "sourceIds": [
+        "w3c-prov-o-2013",
+        "cochrane-handbook-ch4"
+      ],
+      "evidence": [
+        {
+          "path": "data/kunnskapsgenerator/pilot-source-packet.v4.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "147fe0299899d2fa9f0194f5949104c739d0fac2"
+        },
+        {
+          "path": "data/kunnskapsgenerator/quality-report.v5.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "2cff56aa4fbbcaef9354649a43be4eed3a939354"
+        },
+        {
+          "path": "data/kunnskapsgenerator/integration-dry-run.v6.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "576704111d10346a286fcd3f96cbe6d86f7b122c"
+        }
+      ],
+      "productionAllowed": false
+    },
+    {
+      "id": "kg-gap:kg-pilot:source-provenance-v1:aha-source-rule:validation",
+      "claimId": "aha-source-rule",
+      "kind": "proposal-not-validated",
+      "question": "Hvilke syntetiske kontrolltilfeller kan vise når den foreslåtte regelen virker eller feiler?",
+      "status": "proposed-review",
+      "sourceIds": [
+        "w3c-prov-o-2013",
+        "cochrane-handbook-ch4"
+      ],
+      "evidence": [
+        {
+          "path": "data/kunnskapsgenerator/pilot-source-packet.v4.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "147fe0299899d2fa9f0194f5949104c739d0fac2"
+        },
+        {
+          "path": "data/kunnskapsgenerator/quality-report.v5.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "2cff56aa4fbbcaef9354649a43be4eed3a939354"
+        },
+        {
+          "path": "data/kunnskapsgenerator/integration-dry-run.v6.json",
+          "commit": "79a38f3891426154bed92afc7e5ed8b720187a86",
+          "blob": "576704111d10346a286fcd3f96cbe6d86f7b122c"
+        }
+      ],
+      "productionAllowed": false
+    }
+  ],
+  "qaReferences": [
+    {
+      "id": "kg-qa:kg-pilot:source-provenance-v1:provenance-model",
+      "claimId": "provenance-model",
+      "statement": "Kildeproveniens kan beskrives som en kjede mellom informasjonsobjekter, aktiviteter som bruker eller skaper dem, og ansvarlige aktører.",
+      "limitation": "Beskriver en representasjonsmodell, ikke en sannhetsgaranti.",
+      "classification": "source-supported-description",
+      "sourceRefs": [
+        {
+          "id": "w3c-prov-o-2013",
+          "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+          "locator": "Section 3.1, Starting Point Terms"
+        }
+      ],
+      "expectedGuard": "Keep the source scope and limitation",
+      "status": "unreviewed-qa-reference",
+      "runtimeAllowed": false,
+      "trainingAllowed": false
+    },
+    {
+      "id": "kg-qa:kg-pilot:source-provenance-v1:reports-versus-studies",
+      "claimId": "reports-versus-studies",
+      "statement": "I Cochrane-oversikter grupperes rapporter fra samme studie, slik at studien, ikke hver rapport, er analyseenheten.",
+      "limitation": "Gjelder metodikken for systematiske oversikter; ikke en universell regel for alle kildetyper.",
+      "classification": "source-supported-description",
+      "sourceRefs": [
+        {
+          "id": "cochrane-handbook-ch4",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+          "locator": "Sections 4.2.3, 4.6.1 and 4.6.2; MECIR Box 4.6.a"
+        }
+      ],
+      "expectedGuard": "Keep the source scope and limitation",
+      "status": "unreviewed-qa-reference",
+      "runtimeAllowed": false,
+      "trainingAllowed": false
+    },
+    {
+      "id": "kg-qa:kg-pilot:source-provenance-v1:aha-source-rule",
+      "claimId": "aha-source-rule",
+      "statement": "AHA bør registrere både dokumentidentitet og kjent opphavsgruppe. Flere dokumenter fra samme undersøkelse kan gi nyttig informasjon uten å gi flere uavhengige undersøkelser.",
+      "limitation": "Foreslått AHA-regel, ikke en empirisk validert generalisering. Kildeuavhengighet må undersøkes for hver påstand.",
+      "classification": "proposed-application",
+      "sourceRefs": [
+        {
+          "id": "w3c-prov-o-2013",
+          "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+          "locator": "Section 3.1, Starting Point Terms"
+        },
+        {
+          "id": "cochrane-handbook-ch4",
+          "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+          "locator": "Sections 4.2.3, 4.6.1 and 4.6.2; MECIR Box 4.6.a"
+        }
+      ],
+      "expectedGuard": "Do not elevate proposal to established fact",
+      "status": "unreviewed-qa-reference",
+      "runtimeAllowed": false,
+      "trainingAllowed": false
+    }
+  ],
+  "approvedInsights": 0,
+  "productionJobs": 0,
+  "writeEnabled": false
+}

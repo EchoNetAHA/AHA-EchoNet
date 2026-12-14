@@ -1,0 +1,35 @@
+name: Knowledge generator public target snapshot
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-target-snapshot.yml'
+      - 'scripts/knowledge-generator-target-snapshot.cjs'
+      - 'scripts/knowledge-generator-target-preview.cjs'
+      - 'data/kunnskapsgenerator/target-observation.v20.json'
+permissions:
+  contents: read
+jobs:
+  target-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Capture public History Go chapter with commit-bound files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/kg-target"
+          node scripts/knowledge-generator-target-snapshot.cjs > "$RUNNER_TEMP/kg-target/capture.json"
+          node -e 'const x=require(process.argv[1]);if(x.summary.files!==10||x.summary.writeEnabled!==false||x.summary.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify(x.summary,null,2))' "$RUNNER_TEMP/kg-target/capture.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-target-capture
+          path: ${{ runner.temp }}/kg-target/capture.json
+          retention-days: 14

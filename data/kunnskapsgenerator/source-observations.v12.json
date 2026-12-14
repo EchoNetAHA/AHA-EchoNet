@@ -1,0 +1,53 @@
+{
+  "version": 12,
+  "mode": "manual-web-source-observation",
+  "observedAt": "2026-12-14",
+  "sources": [
+    {
+      "id": "rfc8493",
+      "url": "https://www.rfc-editor.org/rfc/rfc8493.txt",
+      "title": "The BagIt File Packaging Format (V1.0)",
+      "revision": "RFC 8493, October 2018",
+      "locator": "§1.1, Purpose",
+      "excerpt": "not designed to be secure against active attacks.",
+      "summary": "BagIt støtter kontrollsummer for å oppdage korrupsjon, men formatet er ikke laget for å motstå aktive angrep.",
+      "retrievalMethod": "web-text-view",
+      "rawByteHash": null,
+      "status": "source-observed-not-independently-reviewed"
+    },
+    {
+      "id": "rfc8785",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.txt",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "revision": "RFC 8785, June 2020",
+      "locator": "Abstract",
+      "excerpt": "by using deterministic property sorting.",
+      "summary": "En kanonisk JSON-representasjon gjør kryptografiske operasjoner reproduserbare ved å bruke avgrenset datamodell og deterministisk serialisering.",
+      "retrievalMethod": "web-text-view",
+      "rawByteHash": null,
+      "status": "source-observed-not-independently-reviewed"
+    }
+  ],
+  "proposedClaims": [
+    {
+      "id": "integrity-is-not-authenticity",
+      "text": "En kontrollsum kan bidra til å avdekke endringer i bytes, men alene beviser den ikke kildens opphav eller at innholdet er sant.",
+      "sourceIds": [
+        "rfc8493"
+      ],
+      "classification": "method-application",
+      "limitation": "BagIt beskriver integritetskontroll, ikke en full autentiseringsprotokoll."
+    },
+    {
+      "id": "canonical-json-reproducibility",
+      "text": "Kanonisk JSON kan gi reproduserbare hashverdier for data innenfor det valgte serialiseringsskjemaet.",
+      "sourceIds": [
+        "rfc8785"
+      ],
+      "classification": "source-supported-description",
+      "limitation": "RFC 8785 har spesifikke krav; vanlig JSON.stringify er ikke nødvendigvis JCS."
+    }
+  ],
+  "publicationAllowed": false,
+  "writeEnabled": false
+}
