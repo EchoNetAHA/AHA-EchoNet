@@ -108,7 +108,10 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.throws(()=>planV32Feedback({...matchingInput,mapping:match.suggestions[0].mappingDraft,allowTestReport:true}),/feedback_mapping_required/);
  const authorized=planV32Feedback({...matchingInput,mapping:{...match.suggestions[0].mappingDraft,editorialApproval:true},allowTestReport:true});assert.deepEqual(authorized.pending,[selectedId]);
  const feedback=mappedFeedback({report:before,approvals,plan,candidateId:selectedId});
+ const policy={schema:'aha_work_control_v1',acquisitionMode:'approved_targeted_only',mappings:[feedback.mapping]};
  const input=async()=>({...feedback,report:await readReport()});
+ const selection=selectApprovedWork({...await input(),policy,allowTestReport:true});
+ assert.equal(selection.selected.sourceId,selectedId);assert.equal(selection.pendingSources,1);assert.equal(requests,6);
  const targeted=args=>continueResearch({directory:cycle,acquisition,...args});
  await assert.rejects(()=>targeted({maxRequests:1,candidateIds:[selectedId],expectedPlanDigest:'wrong'}),/Continuation plan changed/);
  await assert.rejects(()=>targeted({maxRequests:1,candidateIds:['rfc99999'],expectedPlanDigest:plan.planDigest,expectedCheckpointDigest:before.checkpointDigest}),/Invalid targeted continuation selection/);
@@ -117,6 +120,7 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const result=await runV32Feedback(opts);assert.equal(result.retrieved,1);assert.equal(result.wavesInvoked,1);assert.equal(result.status,'feedback_awaiting_evidence_review');assert.equal(result.publicationAllowed,false);
  const after=await readReport();assert.equal(requests,7);assert.equal(after.jobs.find(j=>j.id===selectedId).state,'retrieved');assert.equal(after.jobs.find(j=>j.id===pending[0].id).state,'pending');
  const replay=await runV32Feedback(opts);assert.equal(replay.wavesInvoked,0);assert.equal(requests,7);
+ assert.equal(selectApprovedWork({...await input(),policy,allowTestReport:true}).selected,null);
  // A retrieved candidate now becomes a review action, not another acquisition.
  const adaptiveInput={...matchingInput,discovery,report:after,allowTestReport:true,reviewBudget:1,acquisitionBudget:1};
  const reviewedCandidate=planV32AdaptiveResearch(adaptiveInput);
@@ -209,13 +213,18 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
  const denied=await runResearchHost(hostArgs);assert.equal(denied.health,'blocked');assert.equal(denied.reason,'host_network_opt_in_required');assert.equal(requests,8);
+ config.workControl={schema:'aha_work_control_v1',acquisitionMode:'approved_targeted_only',mappings:[]};await save();
+ const restricted=await runResearchHost({...hostArgs,networkOptIn:true});
+ assert.equal(restricted.health,'test_only');assert.equal(restricted.lastResult.workControl.acquisitionMode,'approved_targeted_only');
+ assert.equal(restricted.lastResult.workControl.ordinaryPendingSources,2);assert.equal(restricted.lastResult.acquisitionWavesInvoked,0);assert.equal(requests,8);
+ delete config.workControl;await save();
  const stopped=await runResearchHost({...hostArgs,networkOptIn:true,testAcquisition:async candidate=>{
   const receipt=await acquisition(candidate);config.maxSourceRequests=0;config.publicAcquisitionApproved=false;await save();return receipt;
  }});
  assert.equal(stopped.health,'blocked');assert.equal(stopped.reason,'host_input_changed');assert.equal(requests,9);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
- const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,2);assert.equal(h2.lastResult.acquisitionWavesInvoked,1);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
- const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,3);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,3);assert.equal(replayHost.blocked,2);assert.equal(requests,10);
+ const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,3);assert.equal(h2.lastResult.acquisitionWavesInvoked,1);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
+ const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,4);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,4);assert.equal(replayHost.blocked,2);assert.equal(requests,10);
  assert.equal((await readResearchHostHealth({configFile,now:ticks+46*60_000})).health,'overdue');
  assert.equal((await stat(join(hostState,'host-status.json'))).mode&0o077,0);
  await writeFile(join(hostState,'research-host.lock'),'reserved',{mode:0o600});
@@ -579,4 +588,18 @@ test('existing hosted adapter uses review counts only with explicit separate opt
   requests++;await runV32ReviewHistory({directory,readCurrent:async()=>f,decision:{expectedHead:saved.entryId,action:'withdraw',linkKey:saved.linkKey,editorialApproval:true,editorReference:decision.editorReference,reason:'Synthetic withdrawal',now:6}});return response();
  }});
  assert.equal(stale.reason,'context_changed_during_reasoning');assert.equal(stale.delegations,1);assert.equal(requests,2);
+});
+
+
+import {selectApprovedWork,validateWorkControl} from '../experiments/insight-reasoning/work-control.mjs';
+test('work control prioritizes only valid editorial mappings and deduplicates pending sources',()=>{
+ const f=matchingFixture(),policy={schema:'aha_work_control_v1',acquisitionMode:'approved_targeted_only',mappings:[f.mapping,f.mapping]};
+ const a=selectApprovedWork({...f,policy});
+ assert.equal(a.currentMappings,2);assert.equal(a.pendingSources,1);assert.equal(a.selected.sourceId,'rfc8259');
+ assert.deepEqual(selectApprovedWork({...f,policy}),a);
+ const revoked=selectApprovedWork({...f,policy,approvals:{...f.approvals,entries:[]}});
+ assert.equal(revoked.staleMappings,2);assert.equal(revoked.selected,null);
+ assert.throws(()=>selectApprovedWork({...f,policy:{...policy,mappings:[{...f.mapping,requestDigest:hash('changed')}]}}),/feedback_request_changed_or_budget_exceeded/);
+ assert.throws(()=>validateWorkControl({...policy,mappings:[{...f.mapping,editorialApproval:false}]}),/work_control_invalid/);
+ assert.throws(()=>validateWorkControl({...policy,acquisitionMode:'ordinary'}),/work_control_invalid/);
 });
