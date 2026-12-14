@@ -20,7 +20,7 @@ function publicSnapshot(snapshot){
  const ids=new Set(nodes.map(n=>n.id));
  const edges=snapshot.graph.edges.filter(e=>ids.has(e?.from)&&ids.has(e?.to)&&e.from!==e.to);
  // Persist only identifiers and fingerprints, not raw source/graph data.
- const fingerprints=[...documents.map(d=>({kind:"document",id:d.id,revision:d.revision,hash:hash([d.url,d.text])})),...nodes.map(n=>({kind:"graph",id:n.id,revision:n.revision,hash:hash([n.label,n.nodeType,n.project,n.concepts,n.tags,n.entities,n.sourceType,n.source,n.sourceId,n.meta?.curationItemId])}))].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));
+ const fingerprints=[...documents.map(d=>({kind:"document",id:d.id,revision:d.revision,hash:hash([d.url,d.text,d.title,d.concepts,d.project])})),...nodes.map(n=>({kind:"graph",id:n.id,revision:n.revision,hash:hash([n.label,n.nodeType,n.project,n.concepts,n.tags,n.entities,n.sourceType,n.source,n.sourceId,n.meta?.curationItemId])}))].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));
  return {documents,graph:{nodes,edges},fingerprints,completeSnapshot:true,completeGraph:true,insights:[]};
 }
 function validate(s){
