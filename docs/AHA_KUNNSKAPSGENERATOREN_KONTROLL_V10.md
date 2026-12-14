@@ -1,0 +1,5 @@
+# V10 – felles lesbar kontrollflate
+
+Versjonert status på tvers av V1–V9, separat fra personlig Knowledge Workbench. Åpne kunnskapsgenerator.html fra Workbench. Ingen nettverkskall, brukerdata, runtime-køtilgang eller publisering fra panelet. Alle tall er avledet fra de eksisterende versjonerte rapportene; dato gjelder inventaret, ikke live observasjon. Aktiv arbeiderstatus er ukjent. 18 kartlagte flater er ikke 18 komplette kunnskapskorpus. Ti oppgaver er sperret, tre kandidater ikke godkjent, ti simulerte oppgaver ikke reell forskning. V8 er lokal køkode under test, ikke drift. V9 er offline QA, ikke live Innsiktsmotor.
+
+Node scripts/knowledge-generator-control.cjs leser rapportene og gir status. Med --write-preview regenereres kun status.v10.json og kunnskapsgenerator.html lokalt. Validerer identiteter, rapportgrenser og sperrer; autentiserer ikke kildene. 22 direkte JS-kontroller bestått, inkludert HTML escaping. Full Node/CI og visuell iPad-kontroll gjenstår. V10 er ikke ferdig produksjonsaktivering: faktiske arbeidere, godkjent kilde-/modelltilgang, uavhengig review, måladaptere og drift må etableres før aktivering.
