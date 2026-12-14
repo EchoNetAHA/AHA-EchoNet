@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs
+      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs tests/aha-research-knowledge-revision.test.mjs
