@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/knowledge-generator-history-go-import-preview.yml'
       - 'scripts/knowledge-generator-history-go-import-preview.cjs'
+      - 'scripts/knowledge-generator-history-go-preflight.cjs'
+      - 'data/kunnskapsgenerator/history-go-target-contract.v43.json'
 permissions:
   contents: read
 jobs:
@@ -32,8 +34,12 @@ jobs:
           node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
           node scripts/knowledge-generator-history-go-import-preview.cjs "$D" > "$RUNNER_TEMP/kg-import-preview.json"
           node -e 'const {plan:p,capture:c}=require(process.argv[1]);if(p.summary.products!==17||p.summary.mappedProducts+p.summary.heldProducts!==17||p.summary.existingRecordsRemoved!==0||p.summary.canonicalWrites!==0||p.canonicalPatch!==null||p.publicationAllowed!==false||p.target.commit!==c.commit||p.registryProposals.claims.some(x=>x.status!=="proposed-review-not-verified"))process.exit(1);console.log(JSON.stringify({targetCommit:p.target.commit,summary:p.summary,appendChecks:p.appendChecks,held:p.held,importDigest:p.importDigest},null,2))' "$RUNNER_TEMP/kg-import-preview.json"
+          node scripts/knowledge-generator-history-go-preflight.cjs "$D" > "$RUNNER_TEMP/kg-import-preflight.json"
+          node -e 'const {preflight:p}=require(process.argv[1]);if(p.summary.products!==17||p.canonicalImportAllowed!==false||p.canonicalPatch!==null||p.summary.canonicalWrites!==0||p.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({targetCommit:p.target.commit,validatorMatches:p.observedContractMatches,counts:p.counts,checks:p.checks,summary:p.summary,preflightDigest:p.preflightDigest},null,2))' "$RUNNER_TEMP/kg-import-preflight.json"
       - uses: actions/upload-artifact@v4
         with:
           name: knowledge-generator-history-go-import-preview
-          path: ${{ runner.temp }}/kg-import-preview.json
+          path: |
+            ${{ runner.temp }}/kg-import-preview.json
+            ${{ runner.temp }}/kg-import-preflight.json
           retention-days: 14

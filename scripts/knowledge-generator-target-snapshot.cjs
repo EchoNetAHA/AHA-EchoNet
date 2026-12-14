@@ -51,5 +51,5 @@ async function captureTarget({transport=globalThis.fetch,token=""}={}){
  const summary={version:21,mode:"github-read-only-target-capture",repository:observed.repository,commit,previousCommit:observed.commit,files:files.length,bytes:revisions.reduce((n,f)=>n+f.bytes,0),changedFiles:revisions.filter(f=>f.changed).length,revisions,snapshotDigest:createHash("sha256").update(JSON.stringify(snapshot)).digest("hex"),publicationAllowed:false,writeEnabled:false,productionEnabled:false};
  return {snapshot,summary};
 }
-module.exports={captureTarget};
+module.exports={captureTarget,request};
 if(require.main===module)captureTarget({token:process.env.GH_TOKEN||""}).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error("Target capture stopped: "+e.message);process.exitCode=1;});

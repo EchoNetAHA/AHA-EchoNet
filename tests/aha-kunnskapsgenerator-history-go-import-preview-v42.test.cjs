@@ -24,3 +24,14 @@ assert.ok(p.appendChecks.every(c=>c.previewCount===c.oldCount+c.added));
 const tampered=structuredClone(snapshot);tampered.files[6].raw+=" ";assert.throws(()=>importPreview(d,tampered),/blob mismatch/);
 const collision=structuredClone(snapshot),reg=JSON.parse(collision.files[9].raw);reg.sources.push({id:"vit1-kg-"+sources[0].id,url:"https://example.net"});collision.files[9].raw=JSON.stringify(reg);collision.files[9].blob=blobHash(collision.files[9].raw);assert.throws(()=>importPreview(d,collision),/explicit reconciliation/);
 console.log("Knowledge generator V42: 17 mapped products, 24 retained options, nine proposed claims, append-only simulation and collision guards passed (synthetic)");
+
+const {assessCompatibility}=require("../scripts/knowledge-generator-history-go-preflight.cjs");
+const contract=require("../data/kunnskapsgenerator/history-go-target-contract.v43.json");
+const observations=contract.validators.map(v=>({path:v.path,blob:v.blob,commit:snapshot.commit}));
+const pre=assessCompatibility(p,snapshot,observations);
+assert.equal(pre.observedContractMatches,true);assert.equal(pre.canonicalImportAllowed,false);assert.equal(pre.summary.preservedProducts,17);assert.ok(pre.summary.blockedChecks>=3);
+assert.equal(pre.reviewPackage.quizSidecar.length,6);assert.equal(pre.checks.find(c=>c.id==="canonical-claim-status").status,"blocked");
+assert.equal(pre.checks.find(c=>c.id==="new-claim-usage").status,"pass");
+const changed=structuredClone(observations);changed[0].blob="f".repeat(40);const drift=assessCompatibility(p,snapshot,changed);assert.equal(drift.observedContractMatches,false);assert.equal(drift.summary.unresolvedChecks,pre.checks.length);assert.equal(drift.canonicalImportAllowed,false);
+assert.throws(()=>assessCompatibility({...p,publicationAllowed:true},snapshot,observations),/Bound V42/);
+console.log("V43: observed target constraints, validator drift and nonruntime review package passed (synthetic)");

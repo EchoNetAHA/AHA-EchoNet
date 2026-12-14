@@ -1,0 +1,27 @@
+{
+  "version": 43,
+  "repository": "Paradispartiet/History-Go",
+  "observedCommit": "d74d362a9aad6827b25617472c581d17432a4cc4",
+  "validators": [
+    {
+      "path": "scripts/audit-fagverk-vitenskap-unit1.mjs",
+      "blob": "72f6038943f04ca7ce6f0c061a7cd0938aaf038b"
+    },
+    {
+      "path": "scripts/audit-fagverk-vitenskap-digital-science-data-infrastructure-coverage.mjs",
+      "blob": "05300f93e6819043ce968e94b9e573a906bd65a9"
+    },
+    {
+      "path": "scripts/build-fagverk-release-manifest.mjs",
+      "blob": "4de6132e139d46b70ef24b997be481f1f3e39e03"
+    }
+  ],
+  "rules": {
+    "unit1MinimumParagraphLength": 220,
+    "digitalModuleParagraphCount": 18,
+    "digitalModuleMinimumParagraphLength": 300,
+    "digitalModuleSelfCheckCount": 6,
+    "canonicalClaimStatus": "verified"
+  },
+  "scope": "observed-subset-of-target-contract-not-full-target-ci"
+}
