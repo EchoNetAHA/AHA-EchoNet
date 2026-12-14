@@ -116,3 +116,28 @@ test("changed insight without revision and changed subscription during cycle fai
  f.snapshot.insights[0].revision="2";
  let reads=0;await assert.rejects(()=>f.run({now:3,readSnapshot:async()=>{const s=structuredClone(f.snapshot);if(++reads===2)s.subscriptions.subscriptions=[];return s;}}),/snapshot_changed_during_cycle/);
 });
+
+
+test("organization outage preserves insight revision checks until authoritative recovery",async t=>{
+ const f=await fixture(t);organize(f);await f.run();
+ f.snapshot.completeOrganization=false;
+ await f.run({now:2});await f.run({now:3});
+ const raw=JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8"));
+ assert.equal(raw.fingerprints.filter(x=>x.kind==="insight").length,2);
+ f.snapshot.completeOrganization=true;
+ f.snapshot.insights[0].candidate.insight+=" Changed during outage.";
+ await assert.rejects(()=>f.run({now:4}),/source_revision_required/);
+ assert.equal(JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8")).revision,3);
+ f.snapshot.insights[0].revision="2";
+ assert.equal((await f.run({now:5})).revision,4);
+});
+test("authoritative organization recovery replaces retained fingerprints after revocation",async t=>{
+ const f=await fixture(t);organize(f);await f.run();
+ f.snapshot.completeOrganization=false;await f.run({now:2});
+ f.snapshot.documents[0].public_research_approved=false;
+ f.snapshot.completeOrganization=true;
+ const result=await f.run({now:3});
+ assert.ok(result.organization.collections[0].insights.every(i=>!i.member_ids.includes("i1")));
+ const raw=JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8"));
+ assert.deepEqual(raw.fingerprints.filter(x=>x.kind==="insight").map(x=>x.id),["i2"]);
+});
