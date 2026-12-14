@@ -155,9 +155,36 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  await assert.rejects(()=>runIntegratedResearchRound({...integrated,readCurrent:async()=>++n===1?local:{...local,approvals:{...local.approvals,entries:[]}}}),/integrated_context_changed/);
  await assert.rejects(()=>runIntegratedResearchRound({...integrated,delivery:{file:join(dir,'owner.json'),deliveryApproved:true,ownerId:'11111111-1111-4111-8111-111111111111'}}),/integrated_test_delivery_forbidden/);
  assert.equal(requests,8);
+ // Scheduled host uses actual durable worker state, actual registry and both
+ // actual SQLite ledgers. No generated or duplicated editable agenda.
+ const {runResearchHost,readResearchHostHealth}=await import('../experiments/insight-reasoning/research-host.mjs');
+ const {readPersistentResearchAgenda}=await import('../experiments/insight-reasoning/cognitive-worker.mjs');
+ const {writeFile,stat}=await import('node:fs/promises');
+ const hostState=join(dir,'host-state'),configFile=join(dir,'host-config.json');
+ const config={schema:'aha_research_host_v1',stateDirectory:hostState,generatorRoot:root,cycleDirectory:cycle,maxSourceRequests:0,publicAcquisitionApproved:false,sourceBudget:1,approvals,subscriptions,conceptBindings};
+ const save=()=>writeFile(configFile,JSON.stringify(config),{mode:0o600});await save();
+ let ticks=100;const hostArgs={configFile,testAcquisition:acquisition,allowTestReport:true,clock:()=>++ticks};
+ const initial=await readResearchHostHealth({configFile,now:ticks});assert.equal(initial.health,'not_started');
+ const h1=await runResearchHost(hostArgs);assert.equal(h1.health,'test_only');assert.equal(h1.lastResult.workerRevision,1);assert.equal(h1.lastResult.acquisitionWavesInvoked,0);assert.equal(h1.lastResult.graph.pending,2);assert.equal(requests,8);
+ const workerLane=join(hostState,'generator-v32',first.checkpointDigest),actualAgenda=await readPersistentResearchAgenda({directory:workerLane});
+ assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
+ config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
+ const denied=await runResearchHost(hostArgs);assert.equal(denied.health,'blocked');assert.equal(denied.reason,'host_network_opt_in_required');assert.equal(requests,8);
+ const stopped=await runResearchHost({...hostArgs,networkOptIn:true,testAcquisition:async candidate=>{
+  const receipt=await acquisition(candidate);config.maxSourceRequests=0;config.publicAcquisitionApproved=false;await save();return receipt;
+ }});
+ assert.equal(stopped.health,'blocked');assert.equal(stopped.reason,'host_input_changed');assert.equal(requests,9);
+ config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
+ const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,2);assert.equal(h2.lastResult.acquisitionWavesInvoked,1);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
+ const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,3);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,3);assert.equal(replayHost.blocked,2);assert.equal(requests,10);
+ assert.equal((await readResearchHostHealth({configFile,now:ticks+46*60_000})).health,'overdue');
+ assert.equal((await stat(join(hostState,'host-status.json'))).mode&0o077,0);
+ await writeFile(join(hostState,'research-host.lock'),'reserved',{mode:0o600});
+ await assert.rejects(()=>runResearchHost({...hostArgs,networkOptIn:true}),/EEXIST/);
+ assert.equal(requests,10);
 });
 
-
+ 
 import {planV32Feedback,runV32Feedback} from '../experiments/insight-reasoning/generator-v32-feedback.mjs';
 import {prepareGeneratorRequest} from '../experiments/insight-reasoning/generator-research-handoff.mjs';
 import {emptyResearchAgenda} from '../experiments/insight-reasoning/research-agenda.mjs';
