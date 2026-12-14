@@ -1,7 +1,7 @@
 // Browser-safe, bounded read-only interchange. Not an authenticated live status.
 const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x);
 const text=(x,n)=>typeof x==="string"&&x.trim().length>0&&x.length<=n;
-const time=x=>Number.isSafeInteger(x)&&x>=0;
+const time=x=>Number.isSafeInteger(x)&&x>=0&&x<=8_640_000_000_000_000;
 const states=["proposed","queued","collecting","review"];
 const outcomes=["supports","qualifies","contradicts","unrelated","insufficient"];
 const fail=()=>{throw Error("invalid_research_snapshot");};
