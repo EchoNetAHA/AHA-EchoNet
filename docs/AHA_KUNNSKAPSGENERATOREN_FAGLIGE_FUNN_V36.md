@@ -1,0 +1,7 @@
+# V36 – første målrettede faglige kildevurdering
+
+V35-liveprøve 49376406651: 134 referansestier, 23 foreslåtte vurderingsoppgaver, 64 utdrag for integritet og 57 for kanonisk JSON. V36 registrerer seks faktisk redaksjonelt vurderte premissforslag fra fire RFC-originaler, gjennom manuell lesing av RFC Editors offentlige tekster. De er ikke uavhengig vurdert. BagIt 5.4, JCS 3.1/3.2.3, JSON 4 og PKIX 6.1. Hvert forslag avgrenser et eksisterende pilotpremiss, med seksjonsreferanse, kort tekstanker, konkret begrensning og tidligere registrert kildehash.
+
+V36 kontrollerer at ankeret finnes entydig etter utjevning av whitespace i samme byteversjon og lagrer faktisk linjeintervall. Dette er sporbarhet, ikke automatisk semantisk verifisering. Kildeaktualitet og errata er ikke fullstendig gjennomgått; ingen moderne kryptografisk anbefaling. Kildehashene må samsvare; avvik stopper prøven. De 121 leksikalske grafutdragene er fortsatt ikke individuelt faglig gjennomgått. Disse seks forslagene bygger på målrettede passasjer i fulltekst, ikke blanket-godkjenning av grafutdrag. Ingen nye aktive premisser, uavhengig godkjenning, modellkall, publisering eller Tankekraft-skriving.
+
+Kjør node scripts/knowledge-generator-editorial-findings.cjs ABSOLUTE_CYCLE_DIRECTORY etter V32/V33. Live CI kontrollerer seks anker mot reelle kildebytes, og replay. Egen syntetisk kontroll av manglende/tvetydig anker og versjonsbinding. Neste: faglig vurdering av resten av grafutdragene, beslutning om premissrevisjon, og trygg integrasjon i aktivt dossier.

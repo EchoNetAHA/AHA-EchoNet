@@ -1,0 +1,75 @@
+{
+  "version": 36,
+  "mode": "assistant-editorial-review-of-public-originals",
+  "reviewedAt": "2026-12-14",
+  "independentReview": false,
+  "sourceCurrencyReview": "not-complete",
+  "findings": [
+    {
+      "id": "bagit-active-attack-boundary",
+      "sourceId": "rfc8493",
+      "sha256": "4964147d2e6e16442d4a6dbfbe68178a8b33c3e791c06d68a8b33f51ad821537",
+      "gapId": "kg-v22:integrity-is-not-authenticity",
+      "section": "5.4 Attacks on Payload File Content",
+      "anchor": "is not designed to be secure against active attacks",
+      "relation": "qualifies",
+      "text": "BagIt-manifester er utformet for å avdekke datakorrupsjon, ikke for å gi tilstrekkelig beskyttelse mot aktive angrep. Ytterligere tiltak må vurderes.",
+      "limitation": "Avgrenset til RFC 8493 sin integritetsmodell; beviser ikke avsenderidentitet eller sannhet. Ingen anbefaling av bestemte moderne signaturalgoritmer."
+    },
+    {
+      "id": "jcs-unique-keys",
+      "sourceId": "rfc8785",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "3.1 Creation of Input Data",
+      "anchor": "JSON objects MUST NOT exhibit duplicate property names.",
+      "relation": "qualifies",
+      "text": "JCS forutsetter at JSON-objekter ikke inneholder dupliserte egenskapsnavn.",
+      "limitation": "Krav til JCS-inndata; en parser som allerede har forkastet duplikater, dokumenterer ikke at den opprinnelige teksten var gyldig JCS-inndata."
+    },
+    {
+      "id": "jcs-recursive-sorting",
+      "sourceId": "rfc8785",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "3.2.3 Sorting of Object Properties",
+      "anchor": "JSON object properties MUST be sorted recursively",
+      "relation": "qualifies",
+      "text": "JCS krever rekursiv sortering av objekters egenskapsnavn. Vanlig serialisering av et objekt er derfor ikke alene dokumentasjon på JCS-kompatibilitet.",
+      "limitation": "Sorteringskravet er bare én del av JCS; tall, strenger, Unicode og bytekoding må også håndteres riktig."
+    },
+    {
+      "id": "jcs-array-order",
+      "sourceId": "rfc8785",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "3.2.3 Sorting of Object Properties",
+      "anchor": "array element order MUST NOT be changed.",
+      "relation": "qualifies",
+      "text": "JCS bevarer rekkefølgen på elementer i JSON-arrays, selv om objekter inni dem må sorteres.",
+      "limitation": "Kanonisering betyr ikke at vilkårlig omordning av lister bevarer betydningen."
+    },
+    {
+      "id": "json-duplicate-ambiguity",
+      "sourceId": "rfc8259",
+      "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "4 Objects",
+      "anchor": "the behavior of software that receives such an object is unpredictable.",
+      "relation": "qualifies",
+      "text": "RFC 8259 advarer om at dupliserte egenskapsnavn kan føre til ulik fortolkning av et JSON-objekt mellom implementasjoner.",
+      "limitation": "RFC 8259 anbefaler unike navn; JCS stiller et strengere krav. Ingen påstand om alle parseres oppførsel."
+    },
+    {
+      "id": "pkix-trust-anchor",
+      "sourceId": "rfc5280",
+      "sha256": "a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d",
+      "gapId": "kg-v22:integrity-is-not-authenticity",
+      "section": "6.1 Basic Path Validation",
+      "anchor": "The trust anchor is an input to the algorithm.",
+      "relation": "qualifies",
+      "text": "I RFC 5280 sin modell er et tillitsanker en forutsetning for sertifikatstivalideringen, som kontrollerer bindingen mellom navn og offentlig nøkkel.",
+      "limitation": "Beskriver avgrenset PKIX-modell, ikke generell sannhetskontroll eller komplett moderne TLS-validering. Senere oppdateringer og errata må vurderes før sikkerhetsanbefalinger."
+    }
+  ]
+}
