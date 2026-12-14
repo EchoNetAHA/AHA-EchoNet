@@ -10,6 +10,7 @@ test("Tankekraft demo uses real legacy modules without writes or remote requests
  await expect(page.locator("#tasks")).toContainText("Kunnskapshull");
  await expect(page.locator("#tasks")).toContainText("Semantisk forbindelse");
  await expect(page.locator("#previews")).toContainText("Lister");
+ await expect(page.locator("#organization-delta")).toContainText("Første oversikt");
  await expect(page.locator("#meta-signals")).toContainText("Begreper som opptrer sammen");
  await expect(page.locator("#save")).toBeDisabled();
  await page.getByRole("button",{name:"Åpne undersøkelse"}).first().click();
@@ -20,6 +21,8 @@ test("Tankekraft demo uses real legacy modules without writes or remote requests
  await expect(page.locator("#finished")).toHaveText("1");
  await page.locator("#run").click();
  await expect(page.locator("#finished")).toHaveText("1");
+ await expect(page.locator("#organization-delta")).toContainText("Endringer siden forrige arbeidsrunde");
+ await expect(page.locator("#organization-delta")).toContainText("0 nye · 0 endret · 0 bortfalt");
  expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
  expect(external).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
