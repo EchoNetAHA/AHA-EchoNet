@@ -520,3 +520,63 @@ test('explicit research export uses the durable view and strips private archive 
  const altered=structuredClone(snapshot);altered.collections[0].documents[0].url='javascript:alert(1)';
  assert.throws(()=>validateResearchSnapshot(altered),/invalid_research_snapshot/);
 });
+
+
+import {readV32ReasoningReviewContext} from '../experiments/insight-reasoning/generator-v32-reasoning-context.mjs';
+import {delegateToHostedAha,delegateCognitiveResearch} from '../experiments/insight-reasoning/cognitive-cycle.mjs';
+import {emptyWorkRegister} from '../experiments/insight-reasoning/tankekraft-work-register.mjs';
+async function reasoningReviewFixture(t){
+ const {mkdtemp,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+ const directory=await mkdtemp(join(tmpdir(),'aha-v38-reasoning-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const {context:f}=historyFixture();
+ const parentDocs=snapshotFromV32(f).documents.slice(0,2);
+ const refs=parentDocs.map(({id,revision,url})=>({id,revision,url})).sort((a,b)=>a.id.localeCompare(b.id));
+ const task_id=JSON.stringify(['association_v1',...refs.map(r=>[r.id,r.revision,r.url])]);
+ f.agenda.rows[0].parent_task_id=task_id;
+ const review=linkReview(f,'rfc6920','contradicts');
+ const item=f.report.items.find(i=>i.itemDigest===review.itemDigest);
+ const approval={sourceId:item.sourceId,sourceSha256:item.sourceSha256,itemDigest:item.itemDigest,excerptDigests:review.excerptDigests};
+ const decision={expectedHead:null,action:'assess',review,editorialApproval:true,editorReference:review.reviewerReference,reason:'Private synthetic review rationale',now:4};
+ const saved=await runV32ReviewHistory({directory,readCurrent:async()=>f,decision});
+ const approved={...f,approvals:{...f.approvals,entries:[...f.approvals.entries,approval]}};
+ const state=emptyWorkRegister();state.associations.rows.push({id:task_id,refs,state:'curating',score:0.8,created_at:1,updated_at:2});
+ const opened_sources=refs.map((r,i)=>{const d=parentDocs.find(x=>x.id===r.id);return {id:i?'B':'A',record_id:d.id,revision:d.revision,url:d.url,text:d.text};});
+ const scope={population:'synthetic documents',setting:'test fixture',outcome:'integrity description',period:'fixture revision',condition:'supplied excerpts only'};
+ const curation=opened_sources.map(s=>({source_id:s.id,confirmed:true,statement:s.text,reason:'Synthetic exact excerpt',strength:'observation',quote:s.text,scope}));
+ const context={state,task_id,documents:parentDocs,opened_sources,question:'What do these documents suggest about integrity?',curation,agenda:f.agenda,generatorReview:approved};
+ const proposal={stance:'hypothesis',basis_ids:['premise_1','premise_2'],claim:'Integrity may depend on the context.',bridge:'The two synthetic excerpts discuss integrity.',limitation:'No independent confirmation.',alternative:'The contexts may differ.',next_check:'Compare the contexts.'};
+ return {directory,context,f,approved,saved,decision,proposal};
+}
+test('reasoning review context requires exact approved excerpts, current question and parent source pair',async t=>{
+ const {directory,context,f,decision}=await reasoningReviewFixture(t);
+ const args={directory,context,allowTestReviewContext:true};
+ const r=await readV32ReasoningReviewContext(args);
+ assert.equal(r.context.review_summaries.length,1);assert.equal(r.context.review_summaries[0].editorial_review_counts.contradicts,1);
+ assert.equal(r.context.review_summaries[0].action,'reconsider_hypothesis');
+ assert.ok(!JSON.stringify(r.context).includes(decision.reason));assert.ok(!JSON.stringify(r.context).includes(decision.review.reviewerReference));
+ const noApproval=await readV32ReasoningReviewContext({...args,context:{...context,generatorReview:f}});
+ assert.deepEqual(noApproval.context.review_summaries,[]);
+ const unrelated=await readV32ReasoningReviewContext({...args,context:{...context,task_id:'another'}});
+ assert.deepEqual(unrelated.context.review_summaries,[]);
+ await assert.rejects(()=>readV32ReasoningReviewContext({...args,allowTestReviewContext:false}),/v32_read_only_report_required/);
+ await assert.rejects(()=>readV32ReasoningReviewContext({...args,context:{...context,opened_sources:context.opened_sources.map((s,i)=>i?{...s,text:s.text+' changed'}:s)}}),/current_review_context_required/);
+});
+test('existing hosted adapter uses review counts only with explicit separate opt-in and rejects review changes',async t=>{
+ const {directory,context,f,proposal,decision,saved}=await reasoningReviewFixture(t);
+ let requests=0,current=context;
+ const args={readCurrent:async()=>current,publicResearchOptIn:true,researchMemoryOptIn:true,reviewHistoryOptIn:true,reviewHistoryDirectory:directory,allowTestReviewContext:true,now:5};
+ assert.equal((await delegateToHostedAha({...args})).reason,'test_review_context_requires_injected_transport');
+ const response=()=>({ok:true,status:200,json:async()=>({ok:true,model:'gpt-4.1-mini-2025-04-14',reply:JSON.stringify(proposal)})});
+ const out=await delegateToHostedAha({...args,fetcher:async(url,opts)=>{
+  requests++;const body=JSON.parse(opts.body);assert.match(body.message,/source_review_context/);assert.match(body.message,/"contradicts":1/);assert.match(body.message,/reconsider_hypothesis/);
+  assert.ok(!body.message.includes(decision.reason));assert.ok(!body.message.includes(decision.review.reviewerReference));return response();
+ }});
+ assert.equal(out.status,'research_review_pending',JSON.stringify(out));assert.equal(out.delegations,1);assert.equal(requests,1);assert.equal(out.canonical_write,false);
+ const denied=await delegateCognitiveResearch({...args,researchMemoryOptIn:false,delegate:async()=>assert.fail('must not delegate')});
+ assert.equal(denied.reason,'explicit_review_memory_opt_in_required');
+ const invented=await delegateCognitiveResearch({...args,delegate:async()=>({...proposal,basis_ids:['source_review_context']})});assert.equal(invented.reason,'unavailable_basis');
+ const stale=await delegateToHostedAha({...args,fetcher:async()=>{
+  requests++;await runV32ReviewHistory({directory,readCurrent:async()=>f,decision:{expectedHead:saved.entryId,action:'withdraw',linkKey:saved.linkKey,editorialApproval:true,editorReference:decision.editorReference,reason:'Synthetic withdrawal',now:6}});return response();
+ }});
+ assert.equal(stale.reason,'context_changed_during_reasoning');assert.equal(stale.delegations,1);assert.equal(requests,2);
+});
