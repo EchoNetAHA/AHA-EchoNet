@@ -1,0 +1,28 @@
+name: AHA Tankekraft focused browser gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tankekraft-research.html'
+      - 'css/aha-tankekraft-research.css'
+      - 'experiments/insight-reasoning/**'
+      - 'tests/browser/aha-tankekraft-research.spec.cjs'
+      - '.github/workflows/aha-tankekraft-browser.yml'
+concurrency:
+  group: aha-tankekraft-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --config=playwright.config.cjs tests/browser/aha-tankekraft-research.spec.cjs
+        env:
+          AHA_LIVE_PRODUCT_MODE: offline
