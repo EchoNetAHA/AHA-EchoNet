@@ -218,3 +218,7 @@ Tolv nye utviklingssaker D07–D18, seks forskjellige kildesett med positive syn
 ## V14 – videre faglig prøvebank
 
 Tolv nye utviklingsspørsmål D19–D30 fra seks nye kildesett: epidemiologi, internasjonal beskyttelse, immaterielle rettigheter, astronomi, naturvern og grunnvann. Offentlige nettbaserte kildetekster kontrollert 14. desember 2026 og representert som norske parafraser. Separate vurderingsrubrikker; kontrastspørsmål deler kilder og skal holdes i samme datasplitt. Samlet 46 utviklingsspørsmål, ikke 46 uavhengige kildesett. Maks 60 utviklingsspørsmål ved målet 100 spørsmål, minst 40 urørte holdout-saker. Hvis publiseringsporten tolkes bokstavelig som 100 forskjellige kildepar, må unike sett telles særskilt. Ingen modellkall, uavhengig fagvurdering eller holdout-resultater i denne pakken.
+
+## V15 – 60 utviklingsspørsmål
+
+D31–D44: 14 nye spørsmål med syv nye URL-par. Samlet 60 utviklingsspørsmål, 34 forskjellige URL-par og 56 forskjellige URL-er (eksakt URL-identitet, ikke garanti for faglig uavhengighet). Kilder gjennomgått 14. desember 2026, norske parafraser. Det opprinnelige målet er 100 kildepar, ikke bare 100 spørsmål; ved bokstavelig partelling gjenstår 66 forskjellige par, hvorav minst 40 må være urørte holdout-par. Ikke lag holdout i offentlig utviklingsgren. Ingen nye modellkall, blind uavhengig vurdering eller produksjonsaktivering. CI kontrollerer struktur, ikke faglig merverdi.
