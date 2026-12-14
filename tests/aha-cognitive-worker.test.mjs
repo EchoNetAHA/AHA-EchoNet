@@ -5,6 +5,8 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import vm from "node:vm";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
+import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
+import {emptyHypothesisHistory,appendHypothesisRevision} from "../experiments/insight-reasoning/hypothesis-history.mjs";
 import {runPersistentCognitiveCycle} from "../experiments/insight-reasoning/cognitive-worker.mjs";
 const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce heat exposure.",bridge:"The sources describe cooling and vulnerability.",limitation:"No local health outcome is measured.",alternative:"Indoor cooling may be more accessible.",next_check:"Compare local cooling measures."};
 async function fixture(t){
@@ -227,4 +229,46 @@ test("research memory drops dependent proposals when current source approval is 
  assert.equal(d.research_memory.entries.length,0);
  assert.equal(d.research_memory.terminal_count,0);
  assert.equal(d.agenda.rows.length,0);
+});
+
+
+async function historyFixture(f){
+ const c=await prepareHeatCase();
+ const input=c.catalog.input,documents=c.context.documents;
+ const ctx={input,documents,sourceBindings:c.context.opened_sources.map(s=>({source_id:s.id,record_id:s.record_id,revision:s.revision})),editorialApproval:true,reviewer:"Synthetic editor",reason:"Synthetic initial review.",now:1};
+ const p={...proposal,stance:"interpretation",claim:"Combined cooling effectively protects older adults."};
+ const first=appendHypothesisRevision({...ctx,history:emptyHypothesisHistory("synthetic-history-case"),action:"draft",proposal:p});
+ const review={claim:p.claim,kind:"causal_effect",reason:"Asserts effectiveness.",reviewer:"Synthetic editor",scope:{population:"older adults",setting:"urban heat",outcome:"health outcomes",period:"heat waves",condition:"combined cooling"},outcome_bindings:[]};
+ const next=appendHypothesisRevision({...ctx,history:first.history,expectedHead:first.entry.id,action:"withdraw",review,challengeReview:{claim:p.claim,reviewer:"Synthetic editor",assessments:[]},reason:"Synthetic withdrawal reason.",now:2});
+ f.snapshot.documents=structuredClone(documents);
+ f.snapshot.completeHypothesisHistory=true;f.snapshot.hypothesisHistories=[next.history];
+ return next.history;
+}
+test("research memory derives validated hypothesis chronology without duplicating archive",async t=>{
+ const f=await fixture(t);await historyFixture(f);
+ const a=await f.run(),b=await f.run({now:2});
+ const m=a.research_memory.hypotheses;
+ assert.equal(m.cases.length,1);assert.equal(m.cases[0].status,"withdrawn");
+ assert.deepEqual(m.cases[0].revisions.map(x=>x.action),["draft","withdraw"]);
+ assert.equal(m.cases[0].revisions[1].reason,"Synthetic withdrawal reason.");
+ assert.equal(m.policy.claim_verified,false);assert.deepEqual(b.research_memory.hypotheses,m);
+ const raw=await readFile(join(f.directory,"cognitive.json"),"utf8");
+ assert.ok(!raw.includes("Synthetic withdrawal reason."));assert.ok(!raw.includes("synthetic-history-case"));
+});
+test("hypothesis lineage is withheld when source approval is revoked or source revision changes",async t=>{
+ const f=await fixture(t);await historyFixture(f);await f.run();
+ f.snapshot.documents[0].public_research_approved=false;
+ const a=await f.run({now:2});assert.equal(a.research_memory.hypotheses.withheld,1);assert.deepEqual(a.research_memory.hypotheses.cases,[]);
+ f.snapshot.documents[0].public_research_approved=true;f.snapshot.documents[0].revision="new";
+ const b=await f.run({now:3});assert.equal(b.research_memory.hypotheses.withheld,1);
+ f.snapshot.completeHypothesisHistory=false;const c=await f.run({now:4});
+ assert.equal(c.research_memory.hypotheses.status,"unavailable");
+});
+test("tampered or concurrently changed history cannot commit cognitive cycle",async t=>{
+ const f=await fixture(t);await historyFixture(f);await f.run();
+ let reads=0;
+ await assert.rejects(()=>f.run({now:2,readSnapshot:async()=>{const s=structuredClone(f.snapshot);if(++reads===2)s.hypothesisHistories=[];return s;}}),/snapshot_changed_during_cycle/);
+ f.snapshot.hypothesisHistories[0].entries[0].reason="tampered";
+ await assert.rejects(()=>f.run({now:3}),/revision_chain_mismatch/);
+ assert.equal(JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8")).revision,1);
 });
