@@ -170,8 +170,13 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
  const denied=await runResearchHost(hostArgs);assert.equal(denied.health,'blocked');assert.equal(denied.reason,'host_network_opt_in_required');assert.equal(requests,8);
- const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,2);assert.equal(h2.lastResult.acquisitionWavesInvoked,2);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
- const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,3);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,3);assert.equal(replayHost.blocked,1);assert.equal(requests,10);
+ const stopped=await runResearchHost({...hostArgs,networkOptIn:true,testAcquisition:async candidate=>{
+  const receipt=await acquisition(candidate);config.maxSourceRequests=0;config.publicAcquisitionApproved=false;await save();return receipt;
+ }});
+ assert.equal(stopped.health,'blocked');assert.equal(stopped.reason,'host_input_changed');assert.equal(requests,9);
+ config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
+ const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,2);assert.equal(h2.lastResult.acquisitionWavesInvoked,1);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
+ const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,3);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,3);assert.equal(replayHost.blocked,2);assert.equal(requests,10);
  assert.equal((await readResearchHostHealth({configFile,now:ticks+46*60_000})).health,'overdue');
  assert.equal((await stat(join(hostState,'host-status.json'))).mode&0o077,0);
  await writeFile(join(hostState,'research-host.lock'),'reserved',{mode:0o600});
