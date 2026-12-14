@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {createRequire} from "node:module";
 import {snapshotFromGeneratorReport} from "../experiments/insight-reasoning/generator-receipt-snapshot.mjs";
-import {runGeneratorCognitiveCycle} from "../experiments/insight-reasoning/run-generator-cognitive-cycle.mjs";
+import {runGeneratorCognitiveCycle,runScheduledGeneratorCognitiveCycle,generatorScheduleEnvelope} from "../experiments/insight-reasoning/run-generator-cognitive-cycle.mjs";
 const root=process.env.AHA_GENERATOR_ROOT;
 const require=createRequire(import.meta.url);
 async function fixture(t){
@@ -40,4 +40,41 @@ test("approved generator report drives actual offline worker and resumes isolate
  const raw=await readFile(join(f.dir,"generator-v16","cognitive.json"),"utf8");for(const s of f.report.sources)assert.ok(!raw.includes(s.receipt.excerpt));
  await writeFile(approvalFile,"{}");await assert.rejects(()=>runGeneratorCognitiveCycle({...args,now:3}),/approval_required/);
  assert.equal(await readFile(join(f.dir,"generator-v16","cognitive.json"),"utf8"),raw);
+});
+
+
+test("scheduled generator round uses oldest receipt timestamp and reuses isolated worker",{skip:!root},async t=>{
+ const f=await fixture(t),reportFile=join(f.dir,"report.json"),approvalFile=join(f.dir,"approval.json");
+ const oldest=Math.min(...f.report.sources.map(s=>Date.parse(s.receipt.retrievedAt)));
+ const newest=Math.max(...f.report.sources.map(s=>Date.parse(s.receipt.retrievedAt)));
+ await writeFile(reportFile,JSON.stringify(f.report));await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
+ const args={directory:f.dir,reportFile,approvalFile,generatorRoot:root,allowTestReport:true};
+ const a=await runScheduledGeneratorCognitiveCycle({...args,clock:()=>newest+1});
+ const b=await runScheduledGeneratorCognitiveCycle({...args,clock:()=>newest+30*60_000});
+ assert.equal(a.snapshotGeneratedAt,oldest);assert.equal(a.status,"round_completed");
+ assert.equal(b.revision,2);assert.equal(b.added.associations,0);assert.equal(b.modelCalls,0);
+ const checkpoint=join(f.dir,"generator-v16","cognitive.json"),raw=await readFile(checkpoint,"utf8");
+ await writeFile(reportFile,JSON.stringify(f.report)); // a fresh file is not fresh evidence
+ await assert.rejects(()=>runScheduledGeneratorCognitiveCycle({...args,clock:()=>newest+46*60_000}),/schedule_snapshot_not_fresh/);
+ assert.equal(await readFile(checkpoint,"utf8"),raw);
+ await writeFile(approvalFile,"{}");
+ await assert.rejects(()=>runScheduledGeneratorCognitiveCycle({...args,clock:()=>newest+31*60_000}),/approval_required/);
+ assert.equal(await readFile(checkpoint,"utf8"),raw);
+});
+test("one future receipt blocks entire batch even if oldest receipt is current",{skip:!root},async t=>{
+ const f=await fixture(t),now=Math.max(...f.report.sources.map(s=>Date.parse(s.receipt.retrievedAt)));
+ const report=structuredClone(f.report);
+ report.sources[0].receipt.retrievedAt=new Date(now+1000).toISOString();
+ assert.throws(()=>generatorScheduleEnvelope({...f,report,now}),/schedule_snapshot_not_fresh/);
+});
+test("oldest receipt governs freshness and test reports remain opt-in",{skip:!root},async t=>{
+ const f=await fixture(t),now=Math.max(...f.report.sources.map(s=>Date.parse(s.receipt.retrievedAt)));
+ const report=structuredClone(f.report);
+ report.sources[0].receipt.retrievedAt=new Date(now-60*60_000).toISOString();
+ const envelope=generatorScheduleEnvelope({...f,report,now});
+ assert.equal(envelope.generated_at,now-60*60_000);
+ assert.throws(()=>generatorScheduleEnvelope({...f,report,now,allowTestReport:false}),/not_complete_or_read_only/);
+ const reportFile=join(f.dir,"report.json"),approvalFile=join(f.dir,"approval.json");
+ await writeFile(reportFile,JSON.stringify(report));await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
+ await assert.rejects(()=>runScheduledGeneratorCognitiveCycle({directory:f.dir,reportFile,approvalFile,generatorRoot:root,allowTestReport:true,clock:()=>now}),/schedule_snapshot_not_fresh/);
 });
