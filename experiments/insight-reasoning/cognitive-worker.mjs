@@ -33,7 +33,9 @@ function publicSnapshot(snapshot){
   insights=insights.filter(i=>i.organization_source_refs.every(r=>{const d=docIndex.get(r.id);return d&&d.revision===r.revision&&d.url===r.url;}));
  }
  const fingerprints=[...documents.map(d=>({kind:"document",id:d.id,revision:d.revision,hash:hash([d.url,d.text,d.title,d.concepts,d.project])})),...nodes.map(n=>({kind:"graph",id:n.id,revision:n.revision,hash:hash([n.label,n.nodeType,n.project,n.concepts,n.tags,n.entities,n.sourceType,n.source,n.sourceId,n.meta?.curationItemId])})),...insights.map(i=>({kind:"insight",id:i.id,revision:i.revision,hash:hash(i)}))].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));
- return {documents,graph:{nodes,edges},fingerprints,completeSnapshot:true,completeGraph:true,insights,subscriptions,organizationRequested};
+ const hypothesisHistories=snapshot.completeHypothesisHistory===true?snapshot.hypothesisHistories:null;
+ if(snapshot.completeHypothesisHistory===true&&(!Array.isArray(hypothesisHistories)||hypothesisHistories.length>32||JSON.stringify(hypothesisHistories).length>4_000_000))fail("invalid_hypothesis_memory_snapshot");
+ return {documents,graph:{nodes,edges},fingerprints,completeSnapshot:true,completeGraph:true,insights,subscriptions,organizationRequested,hypothesisHistories};
 }
 function validate(s){
  if(s?.schema!==SCHEMA||!time(s.revision)||!time(s.updated_at)||!Array.isArray(s.fingerprints)||s.fingerprints.length>192||s.fingerprints.some(f=>!["document","graph","insight"].includes(f?.kind)||!str(f.id)||!str(f.revision)||! /^[a-f0-9]{64}$/.test(f.hash))||new Set(s.fingerprints.map(f=>JSON.stringify([f.kind,f.id]))).size!==s.fingerprints.length)fail("invalid_cognitive_checkpoint");
@@ -104,7 +106,7 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    if(dismissed.status!=="updated")fail(dismissed.reason);
    agenda=dismissed.agenda;result={status:"proposal_dismissed",id:taskId,semantic_conclusion:"not_verified"};
   }
-  const research_memory=deriveResearchMemory({agenda,documents:input.documents});
+  const research_memory=deriveResearchMemory({agenda,documents:input.documents,hypothesisHistories:input.hypothesisHistories});
   const organization=input.organizationRequested?deriveCognitiveOrganization({documents:input.documents,insights:input.insights,subscriptions:input.subscriptions,apis,previous:old.organization,pass:plan.associationPass}):null;
   // An unavailable organization snapshot is not a deletion. Retain the last
   // known insight revision fingerprints until an authoritative full snapshot
@@ -114,7 +116,7 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
   // Detect a source change during the operation. No async external reasoning
   // happens under the lock. Snapshot authority is the caller's responsibility.
   const latest=publicSnapshot(await readSnapshot());
-  if(hash([latest.fingerprints,latest.graph.edges,latest.organizationRequested,latest.subscriptions])!==hash([fingerprints,input.graph.edges,input.organizationRequested,input.subscriptions]))fail("snapshot_changed_during_cycle");
+  if(hash([latest.fingerprints,latest.graph.edges,latest.organizationRequested,latest.subscriptions,latest.hypothesisHistories])!==hash([fingerprints,input.graph.edges,input.organizationRequested,input.subscriptions,input.hypothesisHistories]))fail("snapshot_changed_during_cycle");
   await persist(directory,path,next);
   return {...result,revision:next.revision,state,agenda,research_memory,organization:organization?.view??null,policy:{model_calls:0,canonical_write:false,automatic_publication:false}};
  }finally{try{await lock.close();}finally{await unlink(lockPath);}}

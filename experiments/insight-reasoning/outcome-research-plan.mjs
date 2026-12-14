@@ -4,7 +4,7 @@ import {reviewOutcomeClaim} from "./outcome-claim-review.mjs";
 const fields=["population","setting","outcome","period","condition"];
 const str=(s,n=250)=>typeof s==="string"&&s.trim().length>0&&s.length<=n;
 export function validateOutcomeRequirement(r){
- if(!r||Object.keys(r).length!==3||!["direct_outcome","comparative_effect","context_measurement"].includes(r.kind)||!["observation","causal"].includes(r.minimum_strength)||!r.scope||Object.keys(r.scope).length!==fields.length||!fields.every(k=>str(r.scope[k])))throw Error("invalid_outcome_requirement");
+ if(!r||Object.keys(r).length!==3||!["direct_outcome","comparative_effect","context_measurement","counterevidence","rival_explanation"].includes(r.kind)||!["observation","causal"].includes(r.minimum_strength)||!r.scope||Object.keys(r.scope).length!==fields.length||!fields.every(k=>str(r.scope[k])))throw Error("invalid_outcome_requirement");
  if(r.kind==="comparative_effect"&&r.minimum_strength!=="causal"||r.kind==="context_measurement"&&r.minimum_strength!=="observation")throw Error("invalid_outcome_strength");
  return {kind:r.kind,minimum_strength:r.minimum_strength,scope:Object.fromEntries(fields.map(k=>[k,r.scope[k]]))};
 }

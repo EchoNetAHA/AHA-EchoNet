@@ -119,3 +119,17 @@ Visningen lagres ikke separat, og tilbakekalte kilder fjernes av eksisterende
 avstemming. CLI rapporterer bare statustall. Tre regresjonstester dekker
 omstart, avvisning og tilbakekalling. Forskningsgrenens nyere hypotesehistorikk
 må samordnes før full faglig revisjonshistorikk kan kobles til denne visningen.
+
+## V8 – samordnet hypotesehistorikk
+
+De to utviklingslinjene er samlet på en isolert integrasjonsgren.
+Eksisterende hypotesehistorikk er gjenbrukt direkte: med eksplisitt
+completeHypothesisHistory:true og hypothesisHistories fra en betrodd
+redaksjonell snapshot-leverandør kan forskningshukommelsen vise en
+hashvalidert tidslinje med tidligere hypoteser, status og begrunnelser.
+Alle kildereferanser i hele linjen må fortsatt matche godkjente offentlige
+kilders revisjon, URL og utdragsfingeravtrykk. Ved ugyldig grunnlag skjules
+hele linjen, også senere begrunnelser som kan inneholde eldre materiale.
+Ingen historikk eller utdrag kopieres inn i kognitiv checkpoint. Endringer
+under kjøringen blokkerer lagring. Hashkjeden er integritetskontroll, ikke
+signatur eller uavhengig faglig verifikasjon. Tre nye regresjonstester.

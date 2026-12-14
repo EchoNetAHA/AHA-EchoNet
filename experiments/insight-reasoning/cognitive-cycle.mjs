@@ -5,6 +5,7 @@ import {prepareInvestigationCatalog,checkInvestigationDraft} from "./investigati
 import {reconcileResearchAgenda,currentResearch,enqueueResearch,changeResearch} from "./research-agenda.mjs";
 import {prepareGeneratorRequest} from "./generator-research-handoff.mjs";
 import {runCatalogCase} from "./hosted-catalog-proposal.mjs";
+import {deriveHypothesisMemory} from "./hypothesis-history.mjs";
 
 export function planCognitiveCycle({agenda,...options}){
  const work=discoverWork(options);
@@ -88,7 +89,7 @@ export function prioritizeContinuation({state,documents,tasks,research,graphCont
 
 // Read-only research memory over the existing agenda, not another archive.
 // A workflow decision is not evidence that a hypothesis is true or false.
-export function deriveResearchMemory({agenda,documents}){
+export function deriveResearchMemory({agenda,documents,hypothesisHistories}){
  const eligible=documents.filter(d=>d.approved_for_local_analysis===true&&publicOnly(d));
  const rows=currentResearch({agenda,documents:eligible});
  const states={proposed:0,queued:0,collecting:0,review:0,closed:0,dismissed:0};
@@ -102,6 +103,6 @@ export function deriveResearchMemory({agenda,documents}){
  }));
  return {status:"current_research_memory",counts:states,
   active_count:states.proposed+states.queued+states.collecting+states.review,
-  terminal_count:states.closed+states.dismissed,entries,
+  terminal_count:states.closed+states.dismissed,entries,hypotheses:deriveHypothesisMemory({histories:hypothesisHistories,documents:eligible}),
   policy:{derived_only:true,canonical_write:false,model_calls:0,automatic_verification:false}};
 }
