@@ -12,6 +12,7 @@ export async function fetchOwnedResearchSnapshot({getSession,origin,fetcher=glob
  const body=JSON.parse(raw);if(body.ok!==true)fail("research_snapshot_unavailable");
  const snapshot=validateResearchSnapshot(body.snapshot),after=await getSession();
  if(after?.user?.id!==id||after?.access_token!==token)fail("research_session_changed");
- const now=clock();if(snapshot.exportedAt>now||now-snapshot.exportedAt>45*60_000)fail("research_snapshot_stale");
+ if(snapshot.workStatus?.mode==="injected-test")fail("research_snapshot_unavailable");
+ const now=clock();if(snapshot.exportedAt>now||now-(snapshot.workStatus?.observedAt??snapshot.exportedAt)>45*60_000)fail("research_snapshot_stale");
  return snapshot;
 }
