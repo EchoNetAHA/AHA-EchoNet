@@ -28,7 +28,9 @@ const hosted={responses:{create:async request=>{
  if(!res.ok||data?.ok!==true)throw Error("hosted_provider_failed");
  if(data.model!==hostedModel)throw Error("hosted_model_mismatch");
  if(typeof data.reply!=="string"||!data.reply.trim())throw Error("empty_hosted_reply");
- return {status:"completed",output_text:format?JSON.stringify(parseAuditReply(data.reply)):data.reply};
+ if(!format)return {status:"completed",output_text:data.reply};
+ let parsed;try{parsed=parseAuditReply(data.reply);}catch{throw Error("invalid_hosted_json");}
+ return {status:"completed",output_text:JSON.stringify(parsed)};
 }}};
 const client=mode==="direct"?new OpenAI({maxRetries:0,timeout:60000}):hosted;
 let calls=0;
@@ -36,6 +38,9 @@ for(const input of cases){
  const result=await runMechanismTrial({client,model,input,optIn:true});
  calls+=result.calls;
  console.log(JSON.stringify({id:input.id,development_only:true,provider:mode,strict_schema_enforced_by_provider:mode==="direct",token_limit_enforced_by_client_request:mode==="direct",source_representation:input.source_representation,question:input.question,sources:input.sources,result}));
- if(result.status!=="paired_trial_ready"){process.exitCode=1;break;}
+ if(result.status!=="paired_trial_ready"){
+  console.error(JSON.stringify({id:input.id,status:result.status,reason:result.reason,calls:result.calls,diagnostic:result.diagnostic??null}));
+  process.exitCode=1;break;
+ }
 }
 console.error(JSON.stringify({provider:mode,calls,maximum_calls:18,independent_review_required:true,holdout:false}));
