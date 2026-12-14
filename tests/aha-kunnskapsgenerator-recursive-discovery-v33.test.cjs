@@ -6,6 +6,7 @@ const {runCoordinatedCycle}=require("../scripts/knowledge-generator-coordinated-
 const {continueResearch}=require("../scripts/knowledge-generator-research-continuation.cjs");
 const {discoverNext,runRecursive}=require("../scripts/knowledge-generator-recursive-discovery.cjs");
 const {buildKnowledgeGraph}=require("../scripts/knowledge-generator-knowledge-graph.cjs");
+const {analyzeResearch,buildGraphInsightBridge}=require("../scripts/knowledge-generator-graph-analysis.cjs");
 (async()=>{
  const directory=mkdtempSync(join(tmpdir(),"kg-v33-"));
  try{
@@ -29,6 +30,10 @@ const {buildKnowledgeGraph}=require("../scripts/knowledge-generator-knowledge-gr
  const b=await runRecursive({directory,acquisition});assert.equal(b.retrieved,3);assert.equal(b.pending,1);
  const c=await runRecursive({directory,acquisition});assert.equal(c.retrieved,4);assert.equal(c.pending,0);assert.equal(new Set(calls).size,12);
  const graph=buildKnowledgeGraph(directory,acquisition);assert.equal(graph.summary.retrievedSources,14);assert.equal(graph.summary.pendingSources,0);assert.ok(graph.summary.referenceEdges>0);assert.ok(graph.summary.excerptNodes>0);assert.equal(graph.acceptedPremises,0);assert.deepEqual(buildKnowledgeGraph(directory,acquisition),graph);
+ const analysis=analyzeResearch(directory,acquisition),bridge=buildGraphInsightBridge(directory,acquisition);
+ assert.equal(analysis.summary.actualSources,14);assert.equal(analysis.summary.openGaps,2);assert.ok(analysis.summary.reviewTasks>0);assert.equal(analysis.independentApprovals,0);assert.deepEqual(analyzeResearch(directory,acquisition),analysis);
+ assert.equal(bridge.analysisDigest,analysis.analysisDigest);assert.equal(bridge.approvedInsights,0);assert.equal(bridge.writeEnabled,false);assert.ok(bridge.gaps.every(g=>g.independentSourceCount===null));assert.ok(bridge.reviewItems.every(i=>i.runtimeAllowed===false&&i.trainingAllowed===false));
+ const edgeById=new Map(graph.edges.map(e=>[e.id,e]));for(const path of analysis.referencePaths){assert.ok(path.edgeIds.length<=2);assert.equal(path.nodes.length,path.edgeIds.length+1);path.edgeIds.forEach((id,i)=>{const e=edgeById.get(id);assert.equal(e.from,path.nodes[i]);assert.equal(e.to,path.nodes[i+1]);assert.equal(e.kind,"explicit-rfc-reference");});}
  const ids=new Set(graph.nodes.map(n=>n.id));assert.equal(ids.size,graph.nodes.length);assert.ok(graph.edges.every(e=>ids.has(e.from)&&ids.has(e.to)));assert.ok(graph.edges.filter(e=>e.kind==="explicit-rfc-reference").every(e=>e.evidence.lineNumbers.length>0&&e.evidence.sourceSha256));
  const big={...p.candidates[0],depth:2};const long=await fetchCandidate(big,{transport:async url=>response(url,"Request for Comments: "+big.rfcNumber+"\n"+"a".repeat(300*1024))});assert.ok(long.byteCount>256*1024);
  await assert.rejects(()=>fetchCandidate({...big,depth:1},{transport:async url=>response(url,"Request for Comments: "+big.rfcNumber+"\n"+"a".repeat(300*1024))}),/Source too large/);
