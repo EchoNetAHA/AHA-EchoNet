@@ -61,3 +61,15 @@ test("corrupt checkpoint is not silently replaced",async t=>{
  const f=await fixture(t);await writeFile(join(f.directory,"cognitive.json"),"{broken");
  await assert.rejects(()=>f.run(),SyntaxError);assert.equal(await readFile(join(f.directory,"cognitive.json"),"utf8"),"{broken");
 });
+
+test("continuation resumes curation and then promotes hypothesis review without duplicate parent",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ assert.equal(a.continuation[0].kind,"open_source_pair");
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ const c=await f.run({now:3});
+ assert.equal(c.continuation[0].kind,"resume_curation");
+ assert.equal(c.continuation[0].id,id);
+ const d=await f.run({operation:"register",taskId:id,expectedRevision:c.revision,now:4,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ const e=await f.run({now:5});
+ assert.equal(e.continuation.length,1);assert.equal(e.continuation[0].kind,"review_hypothesis");assert.equal(e.continuation[0].id,d.id);
+});
