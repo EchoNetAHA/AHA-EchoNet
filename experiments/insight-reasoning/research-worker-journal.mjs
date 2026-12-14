@@ -5,7 +5,7 @@ import {mkdir,open,readFile,rename,unlink} from "node:fs/promises";
 import {join} from "node:path";
 import {randomUUID,createHash} from "node:crypto";
 import {prepareGeneratorRequest} from "./generator-research-handoff.mjs";
-import {normalizeSourcePlan,collectPublicSource} from "./public-source-collector.mjs";
+import {normalizeSourcePlan,sourcePlanIdentity,collectPublicSource} from "./public-source-collector.mjs";
 const SCHEMA="aha_research_worker_journal_v1";
 const digest=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
@@ -22,7 +22,7 @@ function current(context){
   return [ref.record_id,ref.revision,ref.url,d.text];
  }));
  const sourcePlan=context.sourcePlan===undefined?null:normalizeSourcePlan(context.sourcePlan,q.source_budget);
- return {id:digest(q.id),requestHash:digest(sourcePlan?[q,sourcePlan]:q),sourceHash,priority:q.priority,sourceBudget:q.source_budget,...(sourcePlan?{sourcePlan}:{})};
+ return {id:digest(q.id),requestHash:digest(sourcePlan?[q,sourcePlanIdentity(sourcePlan,q.source_budget)]:q),sourceHash,priority:q.priority,sourceBudget:q.source_budget,...(sourcePlan?{sourcePlan}:{})};
 }
 function validate(s){
  if(s?.schema!==SCHEMA||typeof s.stopped!=="boolean"||!integer(s.maxAttempts,1,128)||!integer(s.attempts,0,s.maxAttempts)||!Array.isArray(s.rows)||s.rows.length>128)fail("invalid_worker_journal");
