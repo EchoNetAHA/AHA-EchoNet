@@ -57,6 +57,7 @@
       <p>Åpne et lokalt øyeblikksbilde av forskningsspørsmål, kildekoblinger og vurderingshistorikk. Forskningsforslag er ikke etablerte innsikter. Filen behandles bare i denne fanen.</p>
       <div class="aha-research-actions">
         <label>Forskningsfil <input type="file" accept=".json,application/json" data-research-file /></label>
+        <button type="button" data-research-fetch>Hent siste forskningsbilde</button>
         <button type="button" data-research-clear disabled>Fjern visning</button>
       </div>
       <p role="status" aria-live="polite" data-research-status>Ingen eksport åpnet.</p>
@@ -74,6 +75,10 @@
   <script src="js/ahaSubjectEngine.js"></script>
   <script src="js/ahaPaths.js"></script>
   <script src="js/ahaInsights.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/ahaConfig.js"></script>
+  <script src="js/ahaDb.js"></script>
+  <script src="js/ahaAuth.js"></script>
   <script type="module" src="js/ahaResearchSnapshotView.mjs"></script>
   <script src="js/ahaProvenanceSurface.js"></script>
 <script src="js/ahaModules.js"></script>

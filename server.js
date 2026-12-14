@@ -13,6 +13,7 @@ import net from "node:net";
 import { createSemanticModelHandler } from "./server/ahaSemanticModelEndpoint.js";
 import { buildRuntimeManifest } from "./server/ahaRuntimeManifest.js";
 import { classifyOpenAIError } from "./server/ahaOpenAIError.js";
+import { createResearchSnapshotHandler } from "./server/ahaResearchSnapshotEndpoint.js";
 
 const PORT = Number(process.env.PORT || 3030);
 const VOYAGE_API_KEY = process.env.VOYAGE_API_KEY;
@@ -304,6 +305,8 @@ app.use(
     methods: ["GET", "POST", "OPTIONS"]
   })
 );
+
+app.get("/api/aha-agent/research-snapshot",createResearchSnapshotHandler());
 
 app.get("/api/aha-agent/health", (_req, res) => {
   res.json({
