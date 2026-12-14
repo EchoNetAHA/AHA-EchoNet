@@ -1,0 +1,39 @@
+name: Knowledge generator public quality pipeline
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-quality-pipeline.yml'
+      - 'scripts/knowledge-generator-quality-pipeline.cjs'
+      - 'scripts/knowledge-generator-evaluation.cjs'
+      - 'scripts/knowledge-generator-target-preview.cjs'
+permissions:
+  contents: read
+jobs:
+  quality-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Evaluate reference fixture against actual source and target bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-quality"
+          mkdir -p "$D"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-quality-pipeline.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/quality.json"
+          node -e 'const x=require(process.argv[1]),q=x.quality;if(q.origin!=="v13-reference-fixture-not-model-generated"||q.reviewedItems!==0||q.publicationAllowed!==false||x.targetCapture.files!==10||x.providerCalls!==0)process.exit(1);console.log(JSON.stringify({origin:q.origin,evaluationItems:q.evaluation.items.length,reviewedItems:q.reviewedItems,lexicalMatches:q.targetPreview.items.reduce((n,i)=>n+i.matchCount,0),corpusStrings:q.targetPreview.summary.corpusStrings,targetCommit:x.targetCapture.commit,targetFiles:x.targetCapture.files,qualityDigest:q.qualityDigest,providerCalls:x.providerCalls},null,2))' "$D/quality.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-quality-report
+          path: ${{ runner.temp }}/kg-quality/quality.json
+          retention-days: 14
