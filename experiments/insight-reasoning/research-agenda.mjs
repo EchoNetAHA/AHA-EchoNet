@@ -81,7 +81,8 @@ export function enqueueMechanismResearch({agenda,now,priority=1,proposal,mechani
  const source_refs=checked.source_refs.slice().sort((a,b)=>a.record_id.localeCompare(b.record_id));
  const rows=[];
  for(const task of plan.tasks){
-  const question=task.question+" Mekanisme: "+plan.mechanism_id+". Kontroll: "+task.check_id+". Hypotese: "+checked.hypothesis_to_test;
+  const roles=Object.entries(plan.roles).map(([role,value])=>role+": "+value).join("; ");
+  const question=task.question+" Mekanisme: "+plan.mechanism_id+". Kontroll: "+task.check_id+". Hypotese: "+checked.hypothesis_to_test+". Roller: "+roles+". Alternativ: "+checked.alternative_to_test;
   const limitation=checked.known_limitation+" Kontroll "+task.check_id+": "+task.state+". Minste evidensstyrke: "+task.minimum_strength+". Ikke faglig verifisert.";
   if(!str(question)||!str(limitation))return blocked("mechanism_question_size_limit");
   const id=idOf(source_refs,question);
