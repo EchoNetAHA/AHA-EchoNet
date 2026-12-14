@@ -21,3 +21,20 @@ test("V13 development corpus has valid unique cases and paired contrast controls
  assert.equal(pairs.size,6);
  for(const c of corpus){assert.equal(c.public_sources,true);assert.ok(c.source_representation.includes("parafrase"));validateCase(c);}
 });
+
+test("V14 adds twelve development cases without reusing earlier case IDs or source pairs",async()=>{
+ const [c,r,p,d,v]=await Promise.all(["development-v14-public.json","development-v14-rubric.json","calibration-public.json","development-transfer-public.json","development-v13-public.json"].map(read));
+ assert.equal(c.length,12);assert.equal(r.length,12);
+ const all=[...p,...d,...v,...c];assert.equal(all.length,46);assert.equal(new Set(all.map(x=>x.id)).size,46);
+ assert.deepEqual(c.map(x=>x.id),r.map(x=>x.id));
+ const key=x=>x.sources.map(s=>s.url).sort().join("|");
+ const old=new Set([...p,...d,...v].map(key)),seen=new Set();
+ for(let i=0;i<c.length;i+=2){
+  const a=c[i],b=c[i+1];assert.deepEqual(a.sources,b.sources);
+  assert.equal(a.domain,b.domain);assert.notEqual(a.question,b.question);
+  assert.equal(r[i].expected,"insight");assert.equal(r[i+1].expected,"abstain");
+  assert.ok(r[i].basis&&r[i+1].basis);assert.ok(!old.has(key(a)));assert.ok(!seen.has(key(a)));seen.add(key(a));
+  for(const x of [a,b]){validateCase(x);assert.equal(x.public_sources,true);assert.ok(x.source_representation.includes("parafrase"));assert.ok(x.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section));}
+ }
+ assert.equal(seen.size,6);
+});
