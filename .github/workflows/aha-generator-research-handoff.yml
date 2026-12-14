@@ -1,0 +1,29 @@
+name: AHA Generator research handoff compatibility
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/insight-reasoning/generator-research-handoff*'
+      - '.github/workflows/aha-generator-research-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7060e392e18b2412c90a0c76917a55dd770c20d5
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test against actual registered knowledge surfaces
+        env:
+          AHA_GENERATOR_REGISTRY_ROOT: generator-reference
+        run: node --test experiments/insight-reasoning/generator-research-handoff.test.mjs
