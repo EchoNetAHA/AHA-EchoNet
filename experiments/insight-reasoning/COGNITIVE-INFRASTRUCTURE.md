@@ -222,3 +222,7 @@ Tolv nye utviklingsspørsmål D19–D30 fra seks nye kildesett: epidemiologi, in
 ## V15 – 60 utviklingsspørsmål
 
 D31–D44: 14 nye spørsmål med syv nye URL-par. Samlet 60 utviklingsspørsmål, 34 forskjellige URL-par og 56 forskjellige URL-er (eksakt URL-identitet, ikke garanti for faglig uavhengighet). Kilder gjennomgått 14. desember 2026, norske parafraser. Det opprinnelige målet er 100 kildepar, ikke bare 100 spørsmål; ved bokstavelig partelling gjenstår 66 forskjellige par, hvorav minst 40 må være urørte holdout-par. Ikke lag holdout i offentlig utviklingsgren. Ingen nye modellkall, blind uavhengig vurdering eller produksjonsaktivering. CI kontrollerer struktur, ikke faglig merverdi.
+
+## V16 – forskjellige utviklingskildepar
+
+D45–D52: åtte nye, forskjellige URL-par med ett spørsmål per par, fire synteseoppgaver og fire avståelseskontroller. Offentlige kildesider åpnet eller kontrollert via tilgjengelig kildetekst 14. desember 2026; norske parafraser. Samlet 68 spørsmål og 42 forskjellige URL-par, 72 forskjellige URL-er. Dette er utviklingsdata, ikke holdout. Minst 40 urørte holdout-par må etableres separat av en uavhengig evaluator. Ingen modellkall eller faglige resultater; CI måler struktur og kildeidentitet, ikke faglig korrekthet. Antall URL-par er ikke garanti for statistisk uavhengighet.
