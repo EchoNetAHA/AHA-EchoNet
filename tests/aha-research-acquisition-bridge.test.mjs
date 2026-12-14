@@ -4,13 +4,15 @@ import {createRequire} from "node:module";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 import {bindResearchAcquisition,loadResearchAcquisition} from "../server/ahaResearchAcquisitionBridge.js";
 import {buildResearchQueue} from "../server/ahaResearchQueue.js";
 import {planResearchPortfolio} from "../server/ahaResearchPortfolio.js";
 const pin="e2cb1953a283c0b237a434d785adae3e497b6938";
 test("actual generator V23 SQLite worker, exact portfolio binding and durable replay",async()=>{
- const root=process.env.KG_REFERENCE_ROOT;
- assert.ok(root,"Pinned generator checkout required");
+ const localRoot=fileURLToPath(new URL("../",import.meta.url));
+ const root=process.env.KG_REFERENCE_ROOT??localRoot;
+ assert.ok(root,"Generator checkout required");
  const require=createRequire(resolve(root,"package.json"));
  const worker=require("./scripts/knowledge-generator-research-queue.cjs");
  const {catalog,acquire}=require("./scripts/knowledge-generator-source-acquisition.cjs");
@@ -27,7 +29,7 @@ test("actual generator V23 SQLite worker, exact portfolio binding and durable re
  const queue=buildResearchQueue(batches,"2026-12-14",[{gapId,consequence:3,knowledgeValue:2,sourceReadiness:2,resources,evidenceRef:"assessment",reviewerRef:"review"}]);
  const portfolio=planResearchPortfolio(queue,[{id:"pilot-batch",covers:[gapId],resources,evidenceRef:"assessment",reviewerRef:"review"}],resources,{cost:"credits",time:"minutes",effort:"points"});
  const input={queue,portfolio,packet,workerRef:pin,bindings:plan.candidates.slice(0,3).map(c=>({candidateId:c.id,generatorGapId:c.gapIds[0],researchGapId:gapId,optionId:"pilot-batch",evidenceRef:"mapping",reviewerRef:"review"}))};
- const api=resolve(root)===process.cwd()?await loadResearchAcquisition():bindResearchAcquisition(worker),preview=api.prepare(input);
+ const api=resolve(root)===resolve(localRoot)?await loadResearchAcquisition():bindResearchAcquisition(worker),preview=api.prepare(input);
  assert.equal(preview.maxRequests,3);
  assert.equal(api.prepare({...input,bindings:input.bindings.slice(0,2)}),null);
  const approval={approvalDigest:preview.approvalDigest,candidateIds:preview.candidateIds,maxRequests:3,reviewRef:"approved"};
