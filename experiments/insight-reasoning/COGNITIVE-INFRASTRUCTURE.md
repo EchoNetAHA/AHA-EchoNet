@@ -133,3 +133,27 @@ hele linjen, også senere begrunnelser som kan inneholde eldre materiale.
 Ingen historikk eller utdrag kopieres inn i kognitiv checkpoint. Endringer
 under kjøringen blokkerer lagring. Hashkjeden er integritetskontroll, ikke
 signatur eller uavhengig faglig verifikasjon. Tre nye regresjonstester.
+
+## V9 – planlagt offline bakgrunnsdrift
+
+`run-scheduled-cognitive-round.mjs` er et avgrenset scheduler-grensesnitt
+for samme kognitive arbeider. Input er en atomisk levert JSON-konvolutt:
+`{schema:"aha_cognitive_schedule_input_v1",generated_at:<UTC epoch ms>,snapshot:<komplett eksisterende snapshot>}`.
+En betrodd kildeleverandør må sette generated_at etter faktisk innhenting
+og godkjenningskontroll, ikke bare oppdatere et gammelt tidsstempel.
+Standard maksimal alder er 45 minutter; fremtidige, manglende, ufullstendige
+eller endrede snapshots avvises. Den samme eksisterende arbeidslåsen og
+checkpointet hindrer samtidige skrivinger og dupliserte oppgaver.
+Ingen modellkall, nettinnhenting eller automatisk publisering.
+
+I `deployment/systemd/` ligger eksempel på brukertjeneste og halvtimes-timer
+for en betrodd Linux-vert med vedvarende lokal disk, Node 22 og checkout
+under ~/aha-checkout. Tilpass absolutte stier og Node-binær før eventuell
+installasjon. Konvolutten må produseres eksternt; dette er ikke en
+autoritativ kildeleverandør. Test først en manuell kjøring. For kontinuerlig
+drift uten brukerinnlogging må vertens user manager/linger være konfigurert
+av operatøren. Loggene inneholder bare statustall eller kontrollerte
+feilkoder. Ved avbrutt prosess og gjenværende lås gjelder V2s manuelle
+gjenoppretting; ingen automatisk sletting av lås eller replay.
+Eksempelkonfigurasjon er ikke installert eller aktivert i produksjon.
+Fire regresjonstester bruker eksisterende offline-arbeider.
