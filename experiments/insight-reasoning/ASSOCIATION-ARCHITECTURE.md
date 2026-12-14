@@ -255,3 +255,20 @@ prosesser mot samme midlertidige journal og kontrollerer at andre runde
 ikke gjentar arbeidet. Servermontering, varig serverdisk, godkjent
 kontekstleveranse, autentisering, driftsbudsjett og planlagt kjøring
 gjenstår før faktisk bakgrunnsdrift.
+
+## Kontrollert offentlig kildeinnhenting V18
+
+public-source-collector.mjs har en fast katalog med én offentlig EPA-side
+(Adapting to Heat). Ingen frie bruker-URL-er, lenkefølging, omdirigeringer,
+innlogging, crawling eller modellbruk. Eksplisitt nettgodkjenning,
+20 sekunders tidsgrense, HTML-medietype og maks 512 000 byte per svar.
+Råbytes arkiveres som inaktive .source-filer med SHA-256 og kildekvittering.
+Ingen automatisk tolkning av HTML eller godkjenning av faktapåstander.
+Journalen binder godkjente kilde-ID-er og URL-er til oppgaveidentiteten,
+reserverer forsøket før nettaktivitet og registrerer kvitteringer ved
+fullført arkivering. Feil setter oppgaven på hold og stopper videre arbeid;
+ingen automatisk retry. Arkiver fra ufullførte oppgaver må avstemmes.
+Avgrenset GitHub Actions-pilot krever særskilt etikett og beståtte offline-
+tester. Maks én kildeforespørsel; ingen modellkall eller produksjonsendringer.
+Workflow-artefakt lagres i sju dager i henhold til repoets tilgangsregler.
+Ingen kontinuerlig drift, fri kildesøking eller faglig innholdsproduksjon.
