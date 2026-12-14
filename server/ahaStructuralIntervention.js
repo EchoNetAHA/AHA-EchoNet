@@ -163,6 +163,69 @@ export function reviewScopedIntervention(pair){
 // Set-based information value: no priors, sampling probabilities or costs
 // are invented. All branches represent possible exact baseline measurements.
 // Score single observations and pairs separately for three explicit objectives.
+// Exact bounded minimax decision tree for perfect baseline observations.
+// Optimize the maximum number of distinct possibilities remaining at any
+// feasible leaf, then the smallest worst-case observation budget attaining
+// that bound. No probability, expected cost or measurement accuracy inferred.
+export function planAdaptiveObservations(worlds,candidates,maxDepth=3){
+  if(!Array.isArray(worlds)||!worlds.length||worlds.length>1024||
+    !Array.isArray(candidates)||!candidates.length||candidates.length>8||
+    candidates.some(n=>!valid(n))||new Set(candidates).size!==candidates.length||
+    !Number.isInteger(maxDepth)||maxDepth<1||maxDepth>4)return null;
+  candidates=[...candidates].sort();
+  const rows=[];
+  for(const w of worlds){
+    if(!w||!valid(w.model)||typeof w.counterfactual!=="boolean"||![-1,0,1].includes(w.delta)||
+      !Array.isArray(w.measurements)||w.measurements.some(m=>!m||!valid(m.node)||typeof m.value!=="boolean")||
+      new Set(w.measurements.map(m=>m.node)).size!==w.measurements.length)return null;
+    const facts=new Map(w.measurements.map(m=>[m.node,m.value]));
+    if(candidates.some(n=>!facts.has(n)))return null;
+    rows.push({...w,bits:candidates.map(n=>facts.get(n))});
+  }
+  const limit=Math.min(maxDepth,candidates.length),objectives={};
+  for(const [objective,field] of [["models","model"],["outcomes","counterfactual"],["deltas","delta"]]){
+    const memo=new Map();
+    const options=items=>[...new Set(items.map(w=>w[field]))].sort((a,b)=>typeof a==="string"?(a<b?-1:a>b?1:0):Number(a)-Number(b));
+    function solve(items,state,budget){
+      const key=state.join("")+":"+budget;
+      if(memo.has(key))return memo.get(key);
+      const remaining=options(items);
+      const leaf={kind:"stop",remaining,worldCount:items.length,worstRemaining:remaining.length,minMeasurements:0,maxMeasurements:0};
+      let best=leaf;
+      if(budget&&remaining.length>1){
+        for(let i=0;i<candidates.length;i++){
+          if(state[i]!==2)continue;
+          const parts=[items.filter(w=>!w.bits[i]),items.filter(w=>w.bits[i])];
+          if(parts.some(p=>!p.length))continue; // constant measurement gives no information
+          const branches=parts.map((part,value)=>{
+            const next=state.slice();next[i]=value;
+            return {value:Boolean(value),next:solve(part,next,budget-1)};
+          });
+          const worstRemaining=Math.max(...branches.map(b=>b.next.worstRemaining));
+          const maxMeasurements=1+Math.max(...branches.map(b=>b.next.maxMeasurements));
+          const minMeasurements=1+Math.min(...branches.map(b=>b.next.minMeasurements));
+          if(worstRemaining<best.worstRemaining||(worstRemaining===best.worstRemaining&&maxMeasurements<best.maxMeasurements)){
+            best={kind:"observe",node:candidates[i],remaining,worldCount:items.length,branches,worstRemaining,minMeasurements,maxMeasurements};
+          }
+        }
+      }
+      memo.set(key,best);return best;
+    }
+    const rootState=candidates.map(()=>2),optimal=solve(rows,rootState,limit);
+    // Search all smaller budgets for the same minimax bound: this ensures
+    // the secondary objective at the root even when branch bounds differ.
+    let tree=optimal;
+    for(let depth=0;depth<limit;depth++){
+      const candidate=solve(rows,rootState,depth);
+      if(candidate.worstRemaining===optimal.worstRemaining){tree=candidate;break;}
+    }
+    objectives[objective]={initialPossibilities:tree.remaining.length,
+      guaranteedReduction:tree.remaining.length-tree.worstRemaining,
+      worstRemaining:tree.worstRemaining,minMeasurements:tree.minMeasurements,maxMeasurements:tree.maxMeasurements,tree};
+  }
+  return {maxDepth:limit,objectives};
+}
+
 function reviewObservationValue(reviews,candidates){
   const worlds=reviews.flatMap(r=>r.worlds.map(w=>({...w,model:r.id})));
   const distinct=(items,key)=>[...new Set(items.map(w=>w[key]))].sort((a,b)=>typeof a==="string"?(a<b?-1:a>b?1:0):Number(a)-Number(b));
@@ -199,7 +262,7 @@ function reviewObservationValue(reviews,candidates){
       plans:improving.filter(p=>p.nodes.length===minSize).map(p=>p.nodes),
       possibleReduction:Math.max(0,...plans.map(p=>p.possibleReduction[objective]))};
   }
-  return {initial,plans,recommendations};
+  return {initial,plans,recommendations,adaptive:planAdaptiveObservations(worlds,candidates)};
 }
 
 export function compareInterventionModels(models,background,action,target,observed=[],candidates=[]){
@@ -306,7 +369,19 @@ export function competingInterventionCandidate(pair){
   if(insight.length>600)return null;
   const info=r.informationValue?.recommendations;
   const describe=key=>info[key].plans[0]?.map(n=>"«"+n+"»").join(" og ");
-  const recommendation=info?(info.outcomes.plans.length?"Observasjon av "+describe("outcomes")+" reduserer utfallsusikkerheten i alle mulige måleresultater.":info.deltas.plans.length?"Observasjon av "+describe("deltas")+" reduserer usikkerheten om endringen i alle mulige måleresultater.":info.models.plans.length?"Observasjon av "+describe("models")+" utelukker minst én modell ved alle mulige måleresultater.":"Ingen av de undersøkte enkeltobservasjonene eller parene garanterer mindre usikkerhet."):"";
+  const fixedRecommendation=info?(info.outcomes.plans.length?"Observasjon av "+describe("outcomes")+" reduserer utfallsusikkerheten i alle mulige måleresultater.":info.deltas.plans.length?"Observasjon av "+describe("deltas")+" reduserer usikkerheten om endringen i alle mulige måleresultater.":info.models.plans.length?"Observasjon av "+describe("models")+" utelukker minst én modell ved alle mulige måleresultater.":"Ingen av de undersøkte enkeltobservasjonene eller parene garanterer mindre usikkerhet."):"";
+  const adaptive=r.informationValue?.adaptive?.objectives;
+  const priority=["outcomes","deltas","models"];
+  const objective=adaptive&&priority.find(key=>adaptive[key].guaranteedReduction>0);
+  const plan=objective?adaptive[objective]:null;
+  const label=objective==="outcomes"?"utfallet":objective==="deltas"?"endringen":"modellvalget";
+  // Keep the established fixed-plan wording when it achieves the same
+  // guarantee with no greater worst-case depth and no early-stop advantage.
+  const fixed=objective?info[objective]:null;
+  const fixedDepth=fixed?.plans[0]?.length??Infinity;
+  const useAdaptive=plan&&(plan.guaranteedReduction>fixed.guaranteedReduction||
+    (plan.guaranteedReduction===fixed.guaranteedReduction&&(plan.maxMeasurements<fixedDepth||plan.minMeasurements<fixedDepth)));
+  const recommendation=useAdaptive?"Start med å observere «"+plan.tree.node+"». Velg eventuelle neste observasjoner ut fra måleresultatet. Innenfor modellene reduserer strategien usikkerheten om "+label+" med høyst "+plan.maxMeasurements+" observasjoner.":fixedRecommendation;
   return {type:r.outcomeRobust&&r.effectRobust?"pattern":"tension",confidence:"medium",causal_status:"not_causal",insight,
     abstraction:"Robusthet må undersøkes både over uavklarte bakgrunnsverdier og konkurrerende modellregler. Samme bakgrunnsverdier kan brukes til å isolere modelluenighet.",
     why_it_matters:recommendation&&recommendation.length<=400?recommendation:"Undersøk hvilke modellregler som har selvstendig belegg, og hvilke nye observasjoner som kan skille de gjenværende modellene.",
