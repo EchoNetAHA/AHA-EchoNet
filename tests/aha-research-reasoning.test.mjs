@@ -12,3 +12,4 @@ import "../experiments/insight-reasoning/quantity-check.test.mjs";
 import "../experiments/insight-reasoning/quantity-register.test.mjs";
 import "../experiments/insight-reasoning/premise-register.test.mjs";
 import "../experiments/insight-reasoning/reasoning-contract.test.mjs";
+import "../experiments/insight-reasoning/catalog-proposal.test.mjs";
