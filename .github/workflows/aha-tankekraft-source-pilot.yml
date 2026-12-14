@@ -1,0 +1,45 @@
+name: AHA public source acquisition pilot (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  source-pilot:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-source-pilot-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: aha-tankekraft-source-pilot-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bd242253c4394c1cd52c73a90ef9e942d9ed85f9
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source transport and durable journal offline
+        run: node --test experiments/insight-reasoning/public-source-collector.test.mjs experiments/insight-reasoning/research-worker-journal.test.mjs
+      - name: Retrieve one approved public page without model calls
+        env:
+          AHA_RESEARCH_SOURCE_PILOT: 'yes'
+        run: node experiments/insight-reasoning/research-worker-pilot.mjs "$RUNNER_TEMP/aha-source-pilot" generator-reference
+      - name: Keep private workflow artifact of raw source and receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aha-source-pilot-raw
+          path: ${{ runner.temp }}/aha-source-pilot/
+          if-no-files-found: ignore
+          retention-days: 7
