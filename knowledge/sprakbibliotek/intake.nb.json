@@ -25,7 +25,8 @@
     "ordskatt_13",
     "ordskatt_14",
     "ordskatt_15",
-    "ordskatt_16"
+    "ordskatt_16",
+    "ordskatt_17"
   ],
   "entries": [
     {
@@ -61529,6 +61530,1048 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01502",
+      "headword": "tankefoster",
+      "original_forms": [
+        "tankefoster"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En idé eller fantasiforestilling som gjerne mangler grunnlag i virkeligheten. Belagt hos Karsten Alnæs i Sabina (1994).",
+      "sources": [
+        {
+          "title": "NAOB – tankefoster",
+          "url": "https://naob.no/ordbok/tankefoster",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01503",
+      "headword": "tankegods",
+      "original_forms": [
+        "tankegods"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samling av ideer og synsmåter som en ideologi eller bevegelse bygger på.",
+      "sources": [
+        {
+          "title": "NAOB – tankegods",
+          "url": "https://naob.no/ordbok/tankegods",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til gods som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tankegods",
+            "url": "https://naob.no/ordbok/tankegods",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01504",
+      "headword": "anskuelse",
+      "original_forms": [
+        "anskuelse"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om et syn på eller en oppfatning av noe.",
+      "sources": [
+        {
+          "title": "NAOB – anskuelse",
+          "url": "https://naob.no/ordbok/anskuelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til anskue med endelsen -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – anskuelse",
+            "url": "https://naob.no/ordbok/anskuelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01505",
+      "headword": "formodning",
+      "original_forms": [
+        "formodning"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Antakelse om et forhold eller forventning om et utfall.",
+      "sources": [
+        {
+          "title": "NAOB – formodning",
+          "url": "https://naob.no/ordbok/formodning",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av formode med -ning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – formodning",
+            "url": "https://naob.no/ordbok/formodning",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01506",
+      "headword": "formening",
+      "original_forms": [
+        "formening"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppfatning eller syn på en sak.",
+      "sources": [
+        {
+          "title": "NAOB – formening",
+          "url": "https://naob.no/ordbok/formening",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til formene med -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – formening",
+            "url": "https://naob.no/ordbok/formening",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01507",
+      "headword": "forutanelse",
+      "original_forms": [
+        "forutanelse"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Anelse om en hendelse før den inntreffer. Belagt hos Erna Holmboe Bang i Det hendte i Paris (1951), s. 68.",
+      "sources": [
+        {
+          "title": "NAOB – forutanelse",
+          "url": "https://naob.no/ordbok/forutanelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til forutane.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forutanelse",
+            "url": "https://naob.no/ordbok/forutanelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01508",
+      "headword": "innskytelse",
+      "original_forms": [
+        "innskytelse"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Idé eller tanke som oppstår plutselig.",
+      "sources": [
+        {
+          "title": "NAOB – innskytelse",
+          "url": "https://naob.no/ordbok/innskytelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av innskyte med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – innskytelse",
+            "url": "https://naob.no/ordbok/innskytelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01509",
+      "headword": "åndsfelle",
+      "original_forms": [
+        "åndsfelle"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person man har et åndelig eller intellektuelt fellesskap med. Belagt hos Lorentz Eckhoff i Førerne i vår tids franske litteratur (1928), s. 101.",
+      "sources": [
+        {
+          "title": "NAOB – åndsfelle",
+          "url": "https://naob.no/ordbok/%C3%A5ndsfelle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til felle som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åndsfelle",
+            "url": "https://naob.no/ordbok/%C3%A5ndsfelle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01510",
+      "headword": "kløkt",
+      "original_forms": [
+        "kløkt"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Evne til å tenke skarpt og finne praktiske løsninger på vanskeligheter.",
+      "sources": [
+        {
+          "title": "NAOB – kløkt",
+          "url": "https://naob.no/ordbok/kl%C3%B8kt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk klücht eller klüft (spøk); beslektet med kløft og kløve, med grunnbetydning knyttet til å skille eller skjelne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kløkt",
+            "url": "https://naob.no/ordbok/kl%C3%B8kt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01511",
+      "headword": "beskuelse",
+      "original_forms": [
+        "beskuelse"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om det å betrakte noe eller bli betraktet. Belagt hos Henrik Wergeland i Samlede Skrifter III, s. 279.",
+      "sources": [
+        {
+          "title": "NAOB – beskuelse",
+          "url": "https://naob.no/ordbok/beskuelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av beskue med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – beskuelse",
+            "url": "https://naob.no/ordbok/beskuelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01512",
+      "headword": "ihukomme",
+      "original_forms": [
+        "ihukomme"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om å huske på eller minnes noe.",
+      "sources": [
+        {
+          "title": "NAOB – ihukomme",
+          "url": "https://naob.no/ordbok/ihukomme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av ihu og komme.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ihukomme",
+            "url": "https://naob.no/ordbok/ihukomme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01513",
+      "headword": "ihukommelse",
+      "original_forms": [
+        "ihukommelse"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet om det å minnes eller huske på noe.",
+      "sources": [
+        {
+          "title": "NAOB – ihukommelse",
+          "url": "https://naob.no/ordbok/ihukommelse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av ihukomme med -else.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ihukommelse",
+            "url": "https://naob.no/ordbok/ihukommelse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01514",
+      "headword": "grubleri",
+      "original_forms": [
+        "grubleri"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tendens til å kretse om tanker, særlig uten å komme videre.",
+      "sources": [
+        {
+          "title": "NAOB – grubleri",
+          "url": "https://naob.no/ordbok/grubleri",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av gruble med -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – grubleri",
+            "url": "https://naob.no/ordbok/grubleri",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01515",
+      "headword": "tvisyn",
+      "original_forms": [
+        "tvisyn",
+        "tvesyn"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Evne eller tilbøyelighet til å betrakte en sak fra ulike sider. Også om dobbeltsyn eller utsyn i to retninger.",
+      "sources": [
+        {
+          "title": "NAOB – tvisyn",
+          "url": "https://naob.no/ordbok/tvisyn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av tvi- og syn. Den overførte betydningen ble lansert av Aasmund Olavsson Vinje i Ferdaminne (1860).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tvisyn",
+            "url": "https://naob.no/ordbok/tvisyn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01516",
+      "headword": "villrede",
+      "original_forms": [
+        "villrede"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tilstand der man er forvirret og usikker på hva man skal mene eller gjøre.",
+      "sources": [
+        {
+          "title": "NAOB – villrede",
+          "url": "https://naob.no/ordbok/villrede",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av vill og rede.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – villrede",
+            "url": "https://naob.no/ordbok/villrede",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01517",
+      "headword": "drømmesyn",
+      "original_forms": [
+        "drømmesyn"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Syn i en drøm, uvirkelig syn eller forestilling formet av minner og drømmer; også om et svært vakkert syn. Belagt hos Nansen i Fram over Polhavet I (1897), s. 197.",
+      "sources": [
+        {
+          "title": "NAOB – drømmesyn",
+          "url": "https://naob.no/ordbok/dr%C3%B8mmesyn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til syn som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – drømmesyn",
+            "url": "https://naob.no/ordbok/dr%C3%B8mmesyn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01518",
+      "headword": "fabulere",
+      "original_forms": [
+        "fabulere"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dikte eller fortelle med stor fantasi; i medisinsk bruk å fortelle innbilte opplevelser som virkelige.",
+      "sources": [
+        {
+          "title": "NAOB – fabulere",
+          "url": "https://naob.no/ordbok/fabulere",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin fabulari, å fortelle en historie.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fabulere",
+            "url": "https://naob.no/ordbok/fabulere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01519",
+      "headword": "fantasteri",
+      "original_forms": [
+        "fantasteri"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om virkelighetsfjerne forestillinger eller fantasering.",
+      "sources": [
+        {
+          "title": "NAOB – fantasteri",
+          "url": "https://naob.no/ordbok/fantasteri",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "litterært"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av fantast med -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fantasteri",
+            "url": "https://naob.no/ordbok/fantasteri",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01520",
+      "headword": "ettertenksom",
+      "original_forms": [
+        "ettertenksom"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tankefull; i sjeldnere bruk også omtenksom og forstandig. Belagt hos Sigrid Undset i Jenny (1911), s. 47.",
+      "sources": [
+        {
+          "title": "NAOB – ettertenksom",
+          "url": "https://naob.no/ordbok/ettertenksom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av ettertenke med -som.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ettertenksom",
+            "url": "https://naob.no/ordbok/ettertenksom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01521",
+      "headword": "kontemplasjon",
+      "original_forms": [
+        "kontemplasjon"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Filosofisk eller religiøs fordypelse i tanker; i kirkelig sammenheng også meditativ, ordløs bønn.",
+      "sources": [
+        {
+          "title": "NAOB – kontemplasjon",
+          "url": "https://naob.no/ordbok/kontemplasjon",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin contemplatio, av contemplari (betrakte), knyttet til templum (blant annet utsiktspunkt og tempel).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kontemplasjon",
+            "url": "https://naob.no/ordbok/kontemplasjon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01522",
+      "headword": "apori",
+      "original_forms": [
+        "apori"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I filosofi og logikk et problem eller en selvmotsigelse som synes å mangle en løsning.",
+      "sources": [
+        {
+          "title": "NAOB – apori",
+          "url": "https://naob.no/ordbok/apori",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk aporia (mangel på utvei), av aporos, knyttet til a- og poros (vei).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – apori",
+            "url": "https://naob.no/ordbok/apori",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01523",
+      "headword": "lærenem",
+      "original_forms": [
+        "lærenem"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som tilegner seg kunnskap lett.",
+      "sources": [
+        {
+          "title": "NAOB – lærenem",
+          "url": "https://naob.no/ordbok/l%C3%A6renem",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til nem som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lærenem",
+            "url": "https://naob.no/ordbok/l%C3%A6renem",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01524",
+      "headword": "vitebegjær",
+      "original_forms": [
+        "vitebegjær"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterk trang til å tilegne seg kunnskap. Belagt hos Fridtjof Nansen i Fram over Polhavet I (1897), s. 4.",
+      "sources": [
+        {
+          "title": "NAOB – vitebegjær",
+          "url": "https://naob.no/ordbok/vitebegj%C3%A6r",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til begjær som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vitebegjær",
+            "url": "https://naob.no/ordbok/vitebegj%C3%A6r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01525",
+      "headword": "fantasme",
+      "original_forms": [
+        "fantasme"
+      ],
+      "batches": [
+        "ordskatt_17"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fantasibilde, drømmesyn eller sansebedrag. Belagt hos Henrik Wergeland i Samlede Skrifter II, s. 31.",
+      "sources": [
+        {
+          "title": "NAOB – fantasme",
+          "url": "https://naob.no/ordbok/fantasme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk fantasme/phantasme og latin fantasme fra gresk phantasma (bilde, syn eller spøkelse), av phantazein (gjøre synlig).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fantasme",
+            "url": "https://naob.no/ordbok/fantasme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -61586,7 +62629,8 @@
     "ordskatt_13": "Ordskatten – kystkultur og sjøfart",
     "ordskatt_14": "Ordskatten – gårdsliv og seterdrift",
     "ordskatt_15": "Ordskatten – lynne, karakter og væremåte",
-    "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet"
+    "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet",
+    "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
