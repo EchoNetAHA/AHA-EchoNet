@@ -21,10 +21,12 @@ function verifyProjection(p,api){
  if(!p||p.schema!=="aha_semantic_projections_v2"||!["ready","ready_with_exclusions"].includes(p.status)||p.validation?.valid!==true||api.validate(p)?.valid!==true)return false;
  return ["production_gate_authority","automatic_projection_authority","canonical_write","persistent_write","remote_write","lists_write","paths_write","mindmap_write","chamber_write"].every(k=>p.policy?.[k]===false);
 }
-export function runAssociationPass({documents=[],insights=[],apis,threshold=0.22,limit=12}={}){
+export function runAssociationPass({documents=[],insights=[],apis,threshold=0.22,limit=12,excludeTaskIds=[]}={}){
  if(!apis?.retrieval?.extractSemanticFeatures||!apis?.retrieval?.semanticSimilarity||!apis?.projection?.project||!apis?.projection?.validate)throw Error("missing_legacy_api");
  if(!Number.isFinite(threshold)||threshold<0||threshold>1||!Number.isInteger(limit)||limit<1||limit>MAX_TASKS)throw Error("invalid_discovery_budget");
  if(!Array.isArray(insights)||insights.length>MAX_INSIGHTS)throw Error("insight_batch_budget");
+ if(!Array.isArray(excludeTaskIds)||excludeTaskIds.length>4096||excludeTaskIds.some(id=>!nonempty(id)))throw Error("invalid_exclusion_budget");
+ const excluded=new Set(excludeTaskIds);
  const docs=validateDocuments(documents);
  const features=docs.map(d=>apis.retrieval.extractSemanticFeatures(d.text,d));
  const pairs=[];
@@ -38,12 +40,13 @@ export function runAssociationPass({documents=[],insights=[],apis,threshold=0.22
   pairs.push({id:JSON.stringify(["association_v1",...refs.map(r=>[r.id,r.revision,r.url])]),type:"semantic_association",status:"needs_premise_curation",refs,similarity_score:similarity.score,reasons:Array.isArray(similarity.reasons)?similarity.reasons.filter(nonempty).slice(0,8):[],question:"Hvilken faglig sammenheng, forskjell eller motsetning kan undersøkes mellom disse kildene?",truth_status:"not_evaluated",independence_status:"not_evaluated"});
  }
  pairs.sort((a,b)=>b.similarity_score-a.similarity_score||a.id.localeCompare(b.id));
+ const fresh=pairs.filter(p=>!excluded.has(p.id));
  // Only explicitly opted-in existing records reach the old projection engine;
  // its own existing quality gate still applies. Never inject provisional proposals.
  const projectionInput=insights.filter(allowed).filter(i=>i.research_proposal!==true&&i.status!=="proposal");
  const p=apis.projection.project({insights:clone(projectionInput)});
  const projectionReady=verifyProjection(p,apis.projection);
- return {schema:"aha_association_pass_v1",tasks:pairs.slice(0,limit),deferred_task_count:Math.max(0,pairs.length-limit),document_count:docs.length,projection_input_count:projectionInput.length,projection_status:projectionReady?p.status:"blocked",projection_exclusions:clone(p?.exclusions??[]),previews:projectionReady?clone({lists:p.projections.lists,paths:p.projections.paths,mindmap:p.projections.mindmap,concepts:p.projections.concepts}):null,policy:policy()};
+ return {schema:"aha_association_pass_v1",tasks:fresh.slice(0,limit),deferred_task_count:Math.max(0,fresh.length-limit),known_task_count:pairs.length-fresh.length,document_count:docs.length,projection_input_count:projectionInput.length,projection_status:projectionReady?p.status:"blocked",projection_exclusions:clone(p?.exclusions??[]),previews:projectionReady?clone({lists:p.projections.lists,paths:p.projections.paths,mindmap:p.projections.mindmap,concepts:p.projections.concepts}):null,policy:policy()};
 }
 // A handoff is a local source packet, not a ready-to-send model request.
 // A changed/deleted source invalidates the task; the caller must re-discover it.
