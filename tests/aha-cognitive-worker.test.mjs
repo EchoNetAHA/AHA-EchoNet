@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import vm from "node:vm";
+import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
+import {runPersistentCognitiveCycle} from "../experiments/insight-reasoning/cognitive-worker.mjs";
+const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce heat exposure.",bridge:"The sources describe cooling and vulnerability.",limitation:"No local health outcome is measured.",alternative:"Indoor cooling may be more accessible.",next_check:"Compare local cooling measures."};
+async function fixture(t){
+ const directory=await mkdtemp(join(tmpdir(),"aha-cognitive-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const deny=()=>{throw Error("legacy_side_effect")};
+ const box={console,localStorage:{getItem:deny,setItem:deny},fetch:deny};box.window=box;vm.createContext(box);
+ for(const name of ["ahaSemanticRetrieval.js","ahaInsightRelationClassifierV2.js","ahaInsightSaturationV2.js","ahaSemanticProjectionsV2.js","ahaKnowledgeGraphIntelligence.js"])vm.runInContext(await readFile(new URL("../js/"+name,import.meta.url),"utf8"),box);
+ let snapshot={documents:structuredClone(heatCase.documents),graph:{nodes:[],edges:[]},completeSnapshot:true,completeGraph:true};
+ const run=(options={})=>runPersistentCognitiveCycle({directory,readSnapshot:async()=>snapshot,apis:{retrieval:box.AHASemanticRetrieval,projection:box.AHASemanticProjectionsV2},graphApi:box.AHAKnowledgeGraphIntelligence,now:1,...options});
+ return {directory,run,get snapshot(){return snapshot;},set snapshot(v){snapshot=v;}};
+}
+test("discovery survives restart and does not duplicate an existing task",async t=>{
+ const f=await fixture(t),a=await f.run(),b=await f.run({now:2});
+ assert.equal(a.added.associations,1);assert.equal(b.added.associations,0);assert.equal(b.tasks[0].id,a.tasks[0].id);assert.equal(b.revision,2);
+ assert.equal(b.policy.model_calls,0);
+ const raw=await readFile(join(f.directory,"cognitive.json"),"utf8");assert.ok(!raw.includes(heatCase.documents[0].text));
+});
+test("curation and research proposal persist across independent operations",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});assert.equal(b.status,"needs_premise_curation");
+ const c=await f.run({operation:"register",taskId:id,expectedRevision:b.revision,now:3,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ assert.equal(c.status,"registered");assert.equal(c.agenda.rows[0].state,"proposed");
+ const d=await f.run({now:4});assert.equal(d.research[0].id,c.id);assert.equal(d.agenda.rows.length,1);
+ const again=await f.run({operation:"register",taskId:id,expectedRevision:d.revision,now:5,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});assert.equal(again.status,"already_registered");assert.equal(again.agenda.rows.length,1);
+});
+test("public permission revocation removes task and agenda from durable state",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ await f.run({operation:"register",taskId:id,expectedRevision:b.revision,now:3,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ f.snapshot.documents[0].public_research_approved=false;
+ const c=await f.run({now:4});assert.equal(c.state.associations.rows.length,0);assert.equal(c.agenda.rows.length,0);
+ assert.ok(!(await readFile(join(f.directory,"cognitive.json"),"utf8")).includes(id));
+});
+test("stale editor revision and same-revision altered evidence are rejected",async t=>{
+ const f=await fixture(t),a=await f.run();await f.run({now:2});
+ await assert.rejects(()=>f.run({operation:"begin",taskId:a.tasks[0].id,expectedRevision:a.revision,now:3}),/revision_conflict/);
+ f.snapshot.documents[0].text+=" Changed.";
+ await assert.rejects(()=>f.run({now:3}),/source_revision_required/);
+ f.snapshot.documents[0].revision="v2";
+ const c=await f.run({now:3});assert.equal(c.state.associations.rows.find(r=>r.id===a.tasks[0].id).state,"stale");
+});
+test("exclusive lock prevents parallel cycles and partial snapshots are refused",async t=>{
+ const f=await fixture(t);await writeFile(join(f.directory,"cognitive.lock"),"operator",{flag:"wx"});
+ await assert.rejects(()=>f.run(),{code:"EEXIST"});await rm(join(f.directory,"cognitive.lock"));
+ f.snapshot.completeSnapshot=false;await assert.rejects(()=>f.run(),/complete_public_snapshot_required/);
+ f.snapshot.completeSnapshot=true;assert.equal((await f.run()).revision,1);
+});
+test("a changed snapshot during a cycle cannot overwrite the previous checkpoint",async t=>{
+ const f=await fixture(t);await f.run();let reads=0;
+ await assert.rejects(()=>f.run({now:2,readSnapshot:async()=>{const s=structuredClone(f.snapshot);if(++reads===2)s.documents[0].text+=" changed";return s;}}),/snapshot_changed_during_cycle/);
+ assert.equal((await f.run({now:3})).revision,2);
+});
+test("corrupt checkpoint is not silently replaced",async t=>{
+ const f=await fixture(t);await writeFile(join(f.directory,"cognitive.json"),"{broken");
+ await assert.rejects(()=>f.run(),SyntaxError);assert.equal(await readFile(join(f.directory,"cognitive.json"),"utf8"),"{broken");
+});
