@@ -1,0 +1,21 @@
+"use strict";
+const {defs,inspectRemaining,summarizeFinal}=require("../scripts/knowledge-generator-inventory-remaining.cjs");
+const registry=require("../data/kunnskapsgenerator/registry.v1.json");
+const snapshot=require("../data/kunnskapsgenerator/inventory.v2.2.json");
+const runTests=function runTests(){
+ let n=0;const ok=v=>{if(!v)throw Error("Assertion "+(n+1));n++},reject=f=>{let b=false;try{f()}catch{b=true}ok(b)};
+ const scan=(id,data)=>inspectRemaining(id,{...defs[id],commit:"a".repeat(40),blob:"b".repeat(40),data});
+ const s=scan("hg-stories",{files:[{path:"data/a.json",category:"x",entity_id:"a"},{path:"data/a.json",category:"x"}]});ok(s.metrics.manifestReferences===2&&s.metrics.uniqueFilePaths===1);ok(s.metrics.referencesWithoutEntityId===1&&s.metrics.storyCount===null&&s.findings.length===1);
+ const p=scan("hg-people",{files:["a.json","a.json"]});ok(p.metrics.uniqueFilePaths===1&&p.metrics.personCount===null&&p.findings.length===1);
+ const q=scan("hg-quiz",{sets:[{file:"a.json",targetId:"a"},{file:"a.json",targetId:"b"}],files:[],subjectPackages:[]});ok(q.metrics.setReferences===2&&q.metrics.uniqueSetFilePaths===1&&q.metrics.uniqueTargetIds===2&&q.metrics.questionCount===null);
+ const k=scan("hg-knowledge",{schema:"queue",version:1,items:[{reason:"ambiguous",file:"a"}]});ok(k.metrics.reviewQueueItems===1&&k.metrics.knowledgeUnitCount===null&&k.findings.length===1);
+ const nat=scan("hg-nature",{schema:"history-go-runtime-shards-v1",groups:{fauna:["a.json"],flora:["b.json"]}});ok(nat.metrics.groups===2&&nat.metrics.shardFileReferences===2&&nat.metrics.speciesCount===null);
+ const c=scan("hg-culture",{version:1,domain:"kunst",epoker:[{id:"a"}],parallel_epoker:[{id:"b"}]});ok(c.metrics.artEpochs===1&&c.metrics.parallelArtEpochs===1&&c.metrics.culturalHeritageObjectCount===null);
+ const news=scan("paradisavisa",[{url:"a",title:"a",date:"2026-12-14"}]);ok(news.metrics.newsIndexReferences===1&&news.metrics.totalArticleCount===null);
+ const r=scan("regjeringsbibliotek",{version:1,status:"measurement-plan-not-results",rows:[{id:"a",actualWorkMinutes:null,actualActivity:null,allocatedCostNok:null}],sourceCatalog:[{id:"b"}]});ok(r.metrics.measurementPlanRows===1&&r.metrics.rowsWithUnfilledResultFields===1&&r.metrics.verifiedResultCount===null&&r.findings.length===1);
+ const i=scan("innsiktsmotor",{schema:"aha_semantic_insight_review_gold_v2",version:2,cases:[{gold_id:"a"}]});ok(i.metrics.evaluationCases===1&&i.metrics.approvedInsightCount===null);
+ reject(()=>scan("hg-people",{files:["../x.json"]}));reject(()=>scan("hg-stories",{files:[{category:"a",path:1}]}));reject(()=>scan("hg-quiz",{sets:[{file:"a.json"}],files:[],subjectPackages:[]}));reject(()=>scan("hg-culture",{version:1,domain:"kunst",epoker:[{id:"a"}],parallel_epoker:[{id:"a"}]}));reject(()=>scan("innsiktsmotor",{schema:"aha_semantic_insight_review_gold_v2",version:2,cases:[{gold_id:"a"},{gold_id:"a"}]}));reject(()=>scan("regjeringsbibliotek",{version:1,status:"results",rows:[],sourceCatalog:[]}));reject(()=>inspectRemaining("other",{}));
+ const sm=summarizeFinal(registry,[s,p,q,k,nat,c,news,r,i]);ok(sm.observedSurfaces===9&&sm.unobservedSurfaces===9);ok(sm.productionJobs===0&&!sm.writeEnabled);reject(()=>summarizeFinal(registry,[s,s]));reject(()=>summarizeFinal(registry,[{...s,writeEnabled:true}]));reject(()=>summarizeFinal(registry,[{...s,findings:[{disposition:"auto-production"}]}]));
+ ok(snapshot.summary.observedSurfaces===18&&snapshot.summary.unobservedSurfaces===0);ok(snapshot.observations.every(x=>x.coverage===null&&!x.writeEnabled));ok(JSON.stringify(summarizeFinal(registry,snapshot.observations))===JSON.stringify(snapshot.summary));return n;
+};
+console.log("Knowledge generator V2.2: "+runTests()+" checks passed");

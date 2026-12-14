@@ -1,0 +1,389 @@
+{
+  "version": 2,
+  "observedAt": "2026-12-14",
+  "summary": {
+    "version": 2,
+    "mode": "read-only",
+    "registeredSurfaces": 18,
+    "observedSurfaces": 3,
+    "unobservedSurfaces": 15,
+    "reviewFindings": 2,
+    "productionJobs": 0,
+    "writeEnabled": false,
+    "surfaces": [
+      {
+        "surfaceId": "fagverk",
+        "status": "inventory-observed",
+        "coverage": null
+      },
+      {
+        "surfaceId": "akademi-skrivekunst",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "atlas-dikotomi",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-place",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-stories",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-people",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-quiz",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-knowledge",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-nature",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "hg-culture",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "leksikon",
+        "status": "inventory-observed",
+        "coverage": null
+      },
+      {
+        "surfaceId": "sprakbibliotek",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "klisjebibliotek",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "paradisavisa",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "nyhetsstats",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "regjeringsbibliotek",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "innsiktsmotor",
+        "status": "not-inspected",
+        "coverage": null
+      },
+      {
+        "surfaceId": "aha-ai",
+        "status": "inventory-observed",
+        "coverage": null
+      }
+    ]
+  },
+  "observations": [
+    {
+      "surfaceId": "fagverk",
+      "status": "inventory-observed",
+      "provenance": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/fagverk/fagverk_registry.json",
+        "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+        "blob": "b744586bd8d1abb5a357af706deb43e1195cf65a"
+      },
+      "metrics": {
+        "registeredSubjects": 19,
+        "registeredChapters": 191,
+        "explicitChapterTargets": 6,
+        "withinDeclaredRange": 6,
+        "belowDeclaredMinimum": 0,
+        "emptyRegistries": 1
+      },
+      "subjects": [
+        {
+          "id": "by",
+          "registeredChapters": 17,
+          "target": {
+            "minimum": 17,
+            "maximum": 17
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "film_tv",
+          "registeredChapters": 17,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "filosofi",
+          "registeredChapters": 20,
+          "target": {
+            "minimum": 20,
+            "maximum": 20
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "helse",
+          "registeredChapters": 12,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "historie",
+          "registeredChapters": 23,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "kunst",
+          "registeredChapters": 6,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "litteratur",
+          "registeredChapters": 2,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "media",
+          "registeredChapters": 6,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "musikk",
+          "registeredChapters": 8,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "naeringsliv",
+          "registeredChapters": 12,
+          "target": {
+            "minimum": 12,
+            "maximum": 14
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "natur",
+          "registeredChapters": 12,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "politikk",
+          "registeredChapters": 13,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "psykologi",
+          "registeredChapters": 6,
+          "target": {
+            "minimum": 6,
+            "maximum": 6
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "religion",
+          "registeredChapters": 0,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "scenekunst",
+          "registeredChapters": 4,
+          "target": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "sport",
+          "registeredChapters": 6,
+          "target": {
+            "minimum": 6,
+            "maximum": 6
+          },
+          "status": "within-declared-range",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "subkultur",
+          "registeredChapters": 8,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "utdanning",
+          "registeredChapters": 14,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "vitenskap",
+          "registeredChapters": 5,
+          "target": null,
+          "status": "target-unknown",
+          "qualityStatus": "not-assessed"
+        }
+      ],
+      "findings": [
+        {
+          "id": "fagverk:empty:religion",
+          "kind": "registry-reconciliation",
+          "detail": "religion: no registered chapters; reconcile existing content before production.",
+          "disposition": "review-required",
+          "provenance": {
+            "repository": "Paradispartiet/History-Go",
+            "path": "data/fagverk/fagverk_registry.json",
+            "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+            "blob": "b744586bd8d1abb5a357af706deb43e1195cf65a"
+          }
+        }
+      ],
+      "coverage": null,
+      "writeEnabled": false
+    },
+    {
+      "surfaceId": "leksikon",
+      "status": "inventory-observed",
+      "provenance": {
+        "repository": "Paradispartiet/History-Go",
+        "path": "data/leksikon/manifest.json",
+        "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+        "blob": "d521cd3a51fe057252571777062b332c046cf506"
+      },
+      "metrics": {
+        "registeredFiles": 175,
+        "standardPathCount": 174,
+        "atypicalPathCount": 1,
+        "articleCount": null
+      },
+      "subjects": [],
+      "findings": [
+        {
+          "id": "leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+          "kind": "manifest-path-reconciliation",
+          "detail": "Nonstandard manifest path: leksikon/places/oslo/by/leksikon_vaalerenga.json; verify resolution without automatic changes.",
+          "disposition": "review-required",
+          "provenance": {
+            "repository": "Paradispartiet/History-Go",
+            "path": "data/leksikon/manifest.json",
+            "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+            "blob": "d521cd3a51fe057252571777062b332c046cf506"
+          }
+        }
+      ],
+      "coverage": null,
+      "writeEnabled": false
+    },
+    {
+      "surfaceId": "aha-ai",
+      "status": "inventory-observed",
+      "provenance": {
+        "repository": "EchoNetAHA/AHA-EchoNet",
+        "path": "data/integrations/history-go-fagverk-release.runtime-active.json",
+        "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+        "blob": "b66507d248dd6d2c7bb705b0dae67159a8e1daae"
+      },
+      "metrics": {
+        "runtimeActiveSubjects": 8,
+        "registeredRuntimeChapters": 98,
+        "legacyUnreplacedSubjects": 0,
+        "fullReleaseActive": false
+      },
+      "subjects": [
+        {
+          "id": "by",
+          "registeredRuntimeChapters": 17,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "historie",
+          "registeredRuntimeChapters": 23,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "kunst",
+          "registeredRuntimeChapters": 6,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "musikk",
+          "registeredRuntimeChapters": 8,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "naeringsliv",
+          "registeredRuntimeChapters": 12,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "natur",
+          "registeredRuntimeChapters": 11,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "politikk",
+          "registeredRuntimeChapters": 13,
+          "qualityStatus": "not-assessed"
+        },
+        {
+          "id": "subkultur",
+          "registeredRuntimeChapters": 8,
+          "qualityStatus": "not-assessed"
+        }
+      ],
+      "findings": [],
+      "coverage": null,
+      "writeEnabled": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+"use strict";
+const {planQueue,recordReview}=require("../scripts/knowledge-generator-queue.cjs");
+const registry=require("../data/kunnskapsgenerator/registry.v1.json");
+const snapshot=require("../data/kunnskapsgenerator/inventory.v2.2.json");
+const queue=require("../data/kunnskapsgenerator/queue.v3.json");
+const runTests=function runTests(){
+ let n=0;const ok=v=>{if(!v)throw Error("Assertion "+(n+1));n++},reject=f=>{let b=false;try{f()}catch{b=true}ok(b)},clone=x=>JSON.parse(JSON.stringify(x));
+ const q=planQueue(registry,snapshot);
+ ok(q.summary.total===10);ok(q.summary.blocked===10);ok(q.summary.withDependencies===1);ok(q.productionJobs===0&&!q.writeEnabled);ok(q.tasks.every(t=>!t.productionAllowed&&t.executionStatus==="blocked"));ok(q.tasks.every(t=>t.workCheck===null));ok(q.tasks.every((t,i)=>i===0||q.tasks[i-1].priorityTier<=t.priorityTier));ok(JSON.stringify(q)===JSON.stringify(planQueue(registry,snapshot,q)));
+ const reorder=clone(snapshot);reorder.observations.reverse();ok(JSON.stringify(q)===JSON.stringify(planQueue(registry,reorder)));
+ const dup=clone(snapshot);const o=dup.observations.find(o=>o.findings.length);o.findings.push(clone(o.findings[0]));ok(planQueue(registry,dup).summary.total===10);o.findings[o.findings.length-1].detail+=" conflict";reject(()=>planQueue(registry,dup));
+ const bad=clone(snapshot);bad.observations.find(o=>o.findings.length).findings[0].disposition="auto-production";reject(()=>planQueue(registry,bad));
+ const badOwner=clone(snapshot);badOwner.observations.find(o=>o.findings.length).findings[0].provenance.repository="other/repo";reject(()=>planQueue(registry,badOwner));
+ const source=q.tasks.find(t=>t.id==="kg-review:klisjebibliotek:source-review"),draft=q.tasks.find(t=>t.id==="kg-review:klisjebibliotek:draft-review");ok(draft.dependencies[0]===source.id);
+ const decision=t=>({status:"reviewed",reviewer:"test-reviewer",reason:"test-only",reference:"test-reference",commit:t.evidence.commit,blob:t.evidence.blob});
+ reject(()=>recordReview(q,draft.id,decision(draft)));reject(()=>recordReview(q,source.id,{...decision(source),blob:"0".repeat(40)}));
+ const reviewed=recordReview(q,source.id,decision(source));ok(reviewed.tasks.find(t=>t.id===source.id).reviewStatus==="reviewed");ok(reviewed.tasks.every(t=>!t.productionAllowed));ok(q.tasks.find(t=>t.id===source.id).reviewStatus==="pending-review");
+ ok(JSON.stringify(planQueue(registry,snapshot,reviewed).tasks.find(t=>t.id===source.id).reviewDecision)===JSON.stringify(decision(source)));
+ const reviewed2=recordReview(reviewed,draft.id,decision(draft));ok(reviewed2.tasks.find(t=>t.id===draft.id).reviewStatus==="reviewed");
+ const updated=clone(snapshot),u=updated.observations.find(o=>o.surfaceId==="klisjebibliotek");u.provenance.commit="a".repeat(40);for(const f of u.findings)f.provenance.commit=u.provenance.commit;
+ const reopened=planQueue(registry,updated,reviewed2);const t=reopened.tasks.find(t=>t.id===source.id);ok(t.reviewStatus==="pending-review"&&t.history.length===1&&t.history[0].reviewStatus==="reviewed");ok(reopened.summary.total===10);ok(JSON.stringify(t.history[0].reviewDecision)===JSON.stringify(decision(source)));ok(!Object.hasOwn(t,"reviewDecision"));
+ const removed=clone(snapshot);removed.observations.find(o=>o.surfaceId==="klisjebibliotek").findings=[];const retained=planQueue(registry,removed,q);ok(retained.summary.total===10&&retained.summary.observed===8);ok(retained.tasks.find(t=>t.id===source.id).observationStatus==="not-reobserved");reject(()=>recordReview(retained,source.id,decision(source)));
+ const check={surfaceId:"klisjebibliotek",status:"overlap-found",checkedAt:"2026-12-14",reference:"test-only"};const overlap=planQueue(registry,snapshot,null,[check]);ok(overlap.tasks.find(t=>t.id===source.id).blockers.includes("existing-work-overlap"));reject(()=>planQueue(registry,snapshot,null,[check,check]));
+ ok(JSON.stringify(queue)===JSON.stringify(q));return n;
+};
+console.log("Knowledge generator V3: "+runTests()+" checks passed");
