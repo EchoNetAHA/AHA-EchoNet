@@ -142,3 +142,15 @@ produktdata eller modellresultater lagres. Eksempelmodus lagres ikke.
 Dette er en separat prøveflate, ikke en automatisk migrering av brukerens
 samlinger. Automatikken følger foreløpig godkjente artikler mens siden er
 åpen; nye innsikter kan mates inn gjennom godkjente lokale utdrag.
+
+## Fra undersøkelseskø til resonnement
+
+investigation-catalog.mjs kontrollerer at oppgaven er under premissforberedelse,
+at begge kilder er gjeldende og godkjente, og at åpnet kildetekst fortsatt er
+identisk. Eksplisitt menneskelig vurdering av eksakt sitat, påstandstype,
+rekkevidde og begrunnelse bygges inn i prepareCatalog. Uavklart rekkevidde
+eller ensidig kildegrunnlag stopper klargjøring. Editor i prøveflaten tar ett
+premiss per kilde, mens API-et støtter opptil tolv. Ingen premisser lagres
+eller sendes. checkInvestigationDraft kontrollerer en manuelt levert
+slutning mot katalogen, uten faglig godkjenning. Egen avgrenset modellfri
+nettleserjobb kjører Tankekraft-testene på begge nettleserplattformene.
