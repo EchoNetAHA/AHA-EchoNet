@@ -19,3 +19,12 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs
+      - uses: actions/checkout@v5
+        with:
+          ref: f083da18d7529e02abaf500cedd846fd71ad5441
+          path: generator-reference
+          persist-credentials: false
+      - name: Verify actual generator V16 compatibility (offline transport)
+        env:
+          AHA_GENERATOR_ROOT: generator-reference
+        run: node --test tests/aha-cognitive-generator-bridge.test.mjs
