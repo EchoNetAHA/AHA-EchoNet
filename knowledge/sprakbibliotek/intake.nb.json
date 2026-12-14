@@ -26,7 +26,8 @@
     "ordskatt_14",
     "ordskatt_15",
     "ordskatt_16",
-    "ordskatt_17"
+    "ordskatt_17",
+    "ordskatt_18"
   ],
   "entries": [
     {
@@ -62572,6 +62573,1046 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01526",
+      "headword": "bakse",
+      "original_forms": [
+        "bakse"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flytte eller manøvrere noe med betydelig fysisk anstrengelse.",
+      "sources": [
+        {
+          "title": "NAOB – bakse",
+          "url": "https://naob.no/ordbok/bakse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk backsen, å tumle med noe; i en annen betydning er sammenfall med en avledning av båg mulig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bakse",
+            "url": "https://naob.no/ordbok/bakse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01527",
+      "headword": "kneise",
+      "original_forms": [
+        "kneise"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Holde hodet hevet og rette opp kroppen, ofte av stolthet.",
+      "sources": [
+        {
+          "title": "NAOB – kneise",
+          "url": "https://naob.no/ordbok/kneise",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk knejse, avledet av knege, som svarer til norrønt kneikja (bøye eller klemme).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kneise",
+            "url": "https://naob.no/ordbok/kneise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01528",
+      "headword": "plire",
+      "original_forms": [
+        "plire"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Myse mens øyelokkene gjør små bevegelser.",
+      "sources": [
+        {
+          "title": "NAOB – plire",
+          "url": "https://naob.no/ordbok/plire",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk pliren, muligens en sammenblanding av piren (knipende øyne) og blerren (gråte).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – plire",
+            "url": "https://naob.no/ordbok/plire",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01529",
+      "headword": "skotte",
+      "original_forms": [
+        "skotte"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kaste et kort, gjerne ubemerket blikk. Belagt hos Henrik Ibsen i Samfundets støtter (1877), s. 145.",
+      "sources": [
+        {
+          "title": "NAOB – skotte",
+          "url": "https://naob.no/ordbok/skotte_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens av skue.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skotte",
+            "url": "https://naob.no/ordbok/skotte_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01530",
+      "headword": "sprade",
+      "original_forms": [
+        "sprade"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå omkring for å vise seg frem, gjerne med klær eller manerer. Belagt hos Hans E. Kinck i Doktor Gabriel Jahr (1902), s. 7.",
+      "sources": [
+        {
+          "title": "NAOB – sprade",
+          "url": "https://naob.no/ordbok/sprade_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig beslektet med sprelle og sprette.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sprade",
+            "url": "https://naob.no/ordbok/sprade_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01531",
+      "headword": "stolpre",
+      "original_forms": [
+        "stolpre"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå tungt eller besværlig, med lite stø gange.",
+      "sources": [
+        {
+          "title": "NAOB – stolpre",
+          "url": "https://naob.no/ordbok/stolpre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av verbet stolpe; jf. nedertysk stolpern.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stolpre",
+            "url": "https://naob.no/ordbok/stolpre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01532",
+      "headword": "lufse",
+      "original_forms": [
+        "lufse"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektalt om hår som fyker frem og tilbake, eksempelvis i vind. Belagt hos Magnhild Haalke i Allis sønn (1935), s. 178.",
+      "sources": [
+        {
+          "title": "NAOB – lufse",
+          "url": "https://naob.no/ordbok/lufse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med lue og lubben.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lufse",
+            "url": "https://naob.no/ordbok/lufse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01533",
+      "headword": "svinse",
+      "original_forms": [
+        "svinse"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vrikke med kroppen eller bevege seg rastløst omkring.",
+      "sources": [
+        {
+          "title": "NAOB – svinse",
+          "url": "https://naob.no/ordbok/svinse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "muntlig"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig av svanse, muligens påvirket av svinte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svinse",
+            "url": "https://naob.no/ordbok/svinse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01534",
+      "headword": "vrinske",
+      "original_forms": [
+        "vrinske"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utstøte hestens karakteristiske lyd; om mennesker også le med en lyd som minner om den.",
+      "sources": [
+        {
+          "title": "NAOB – vrinske",
+          "url": "https://naob.no/ordbok/vrinske",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med dialektalt vrine; jf. tilsvarende danske, svenske og nedertyske former.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vrinske",
+            "url": "https://naob.no/ordbok/vrinske",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01535",
+      "headword": "snøfte",
+      "original_forms": [
+        "snøfte"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Puste kraftig og hørbart gjennom nesen; om mennesker blant annet som uttrykk for irritasjon eller avvisning.",
+      "sources": [
+        {
+          "title": "NAOB – snøfte",
+          "url": "https://naob.no/ordbok/sn%C3%B8fte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med snuse; jf. dansk snøfte og svensk snyfta.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – snøfte",
+            "url": "https://naob.no/ordbok/sn%C3%B8fte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01536",
+      "headword": "geipe",
+      "original_forms": [
+        "geipe"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Forme munnen til en grimase, gjerne for å erte eller uttrykke misnøye.",
+      "sources": [
+        {
+          "title": "NAOB – geipe",
+          "url": "https://naob.no/ordbok/geipe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt geipa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – geipe",
+            "url": "https://naob.no/ordbok/geipe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01537",
+      "headword": "glåpe",
+      "original_forms": [
+        "glåpe"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektalt om å stirre eller feste blikket stivt på noe. Belagt hos Hans E. Kinck i Hugormen (1898), s. 71.",
+      "sources": [
+        {
+          "title": "NAOB – glåpe",
+          "url": "https://naob.no/ordbok/gl%C3%A5pe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med glåme.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glåpe",
+            "url": "https://naob.no/ordbok/gl%C3%A5pe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01538",
+      "headword": "keike",
+      "original_forms": [
+        "keike"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektalt om å bøye bakover eller gjøre motstand; også om å krangle.",
+      "sources": [
+        {
+          "title": "NAOB – keike",
+          "url": "https://naob.no/ordbok/keike",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til keik.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – keike",
+            "url": "https://naob.no/ordbok/keike",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01539",
+      "headword": "hutre",
+      "original_forms": [
+        "hutre"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skjelve av kulde, gjerne med en dempet lyd. Belagt hos Jonas Lie i Gaa paa! (1882), s. 170.",
+      "sources": [
+        {
+          "title": "NAOB – hutre",
+          "url": "https://naob.no/ordbok/hutre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Lydord.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hutre",
+            "url": "https://naob.no/ordbok/hutre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01540",
+      "headword": "tasse",
+      "original_forms": [
+        "tasse"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå med lette, subbende eller slepende skritt. Belagt hos Hans E. Kinck i Driftekaren (1908), s. 6.",
+      "sources": [
+        {
+          "title": "NAOB – tasse",
+          "url": "https://naob.no/ordbok/tasse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig lydord; jf. svensk tassa og dansk tasse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tasse",
+            "url": "https://naob.no/ordbok/tasse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01541",
+      "headword": "veive",
+      "original_forms": [
+        "veive"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svinge eller vifte kraftig, blant annet med armene for å signalisere eller holde balansen.",
+      "sources": [
+        {
+          "title": "NAOB – veive",
+          "url": "https://naob.no/ordbok/veive",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt veifa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – veive",
+            "url": "https://naob.no/ordbok/veive",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01542",
+      "headword": "knise",
+      "original_forms": [
+        "knise"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Le lavt, gjerne undertrykt. Belagt hos Knut Hamsun i Markens Grøde I (1917), s. 152.",
+      "sources": [
+        {
+          "title": "NAOB – knise",
+          "url": "https://naob.no/ordbok/knise",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens beslektet med gnisse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – knise",
+            "url": "https://naob.no/ordbok/knise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01543",
+      "headword": "slentre",
+      "original_forms": [
+        "slentre"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå makelig omkring; billedlig også leve sorgløst og uten fast plan.",
+      "sources": [
+        {
+          "title": "NAOB – slentre",
+          "url": "https://naob.no/ordbok/slentre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig av dialektalt slente; jf. dansk slentre og påvirkning fra nedertysk slentern.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – slentre",
+            "url": "https://naob.no/ordbok/slentre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01544",
+      "headword": "kravle",
+      "original_forms": [
+        "kravle"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Krype eller bevege seg langsomt og tungt, gjerne ved å støtte seg på hendene; også om myldrende smådyr.",
+      "sources": [
+        {
+          "title": "NAOB – kravle",
+          "url": "https://naob.no/ordbok/kravle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt krafla, beslektet med krafse og krabbe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kravle",
+            "url": "https://naob.no/ordbok/kravle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01545",
+      "headword": "luske",
+      "original_forms": [
+        "luske"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå forsiktig og stille for å unngå oppmerksomhet. Belagt hos Alexander L. Kielland i Fortuna (1884), s. 293.",
+      "sources": [
+        {
+          "title": "NAOB – luske",
+          "url": "https://naob.no/ordbok/luske",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk luschen (ligge på lur).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – luske",
+            "url": "https://naob.no/ordbok/luske",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01546",
+      "headword": "vrikke",
+      "original_forms": [
+        "vrikke"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dreie eller bevege noe i små utslag; også om å komme til å forvri et ledd.",
+      "sources": [
+        {
+          "title": "NAOB – vrikke",
+          "url": "https://naob.no/ordbok/vrikke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra dansk vrikke, som trolig svarer til rikke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vrikke",
+            "url": "https://naob.no/ordbok/vrikke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01547",
+      "headword": "vralte",
+      "original_forms": [
+        "vralte"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gå tungt med kroppen vekselvis lent mot hver side.",
+      "sources": [
+        {
+          "title": "NAOB – vralte",
+          "url": "https://naob.no/ordbok/vralte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse ifølge NAOB.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vralte",
+            "url": "https://naob.no/ordbok/vralte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01548",
+      "headword": "skule",
+      "original_forms": [
+        "skule"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Se med et skjevt eller senket blikk, gjerne med uttrykk for mistanke eller misnøye.",
+      "sources": [
+        {
+          "title": "NAOB – skule",
+          "url": "https://naob.no/ordbok/skule",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk schulen (være skjult).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skule",
+            "url": "https://naob.no/ordbok/skule",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01549",
+      "headword": "flanere",
+      "original_forms": [
+        "flanere"
+      ],
+      "batches": [
+        "ordskatt_18"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spasere sorgløst uten bestemt mål, særlig i byens gater.",
+      "sources": [
+        {
+          "title": "NAOB – flanere",
+          "url": "https://naob.no/ordbok/flanere",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "handling_og_oppførsel"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk flâner, trolig av germansk opphav.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flanere",
+            "url": "https://naob.no/ordbok/flanere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -62630,7 +63671,8 @@
     "ordskatt_14": "Ordskatten – gårdsliv og seterdrift",
     "ordskatt_15": "Ordskatten – lynne, karakter og væremåte",
     "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet",
-    "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne"
+    "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne",
+    "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
