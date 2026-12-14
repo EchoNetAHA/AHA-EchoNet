@@ -185,6 +185,14 @@ hopper over `enrichWithEmneMatcher` for alt med `imported: true`,
 `"historygo"`. AHA stoler på History Go sin egen eksporterte metadata
 (concepts, related_emner, categoryId, place_id, person_id).
 
+## Kunnskapsgeneratoren – felles målarkitektur
+
+[Kunnskapsgeneratoren V1](AHA_KUNNSKAPSGENERATOREN_V1.md) er styrende produktretning for kontinuerlig, kildebelagt kunnskapsproduksjon på tvers av fagverk, akademier, atlas, History Go, leksikon og øvrige kunnskapsflater.
+
+Kunnskapsgeneratoren bygger. Kunnskapsuniverset husker. Innsiktsmotoren tenker. AHA AI formidler.
+
+Dette er målarkitektur, ikke aktiv runtime. Gjeldende eier-, personvern-, synkroniserings-, kvalitets- og publiseringsporter forblir uendret. Eksisterende lokal kunnskapspipeline forblir manuell inntil særskilt godkjent aktivering.
+
 ## Operasjonelle arkitekturdokumenter
 
 Denne filen beskriver hovedarkitekturen. For analyseflyt, kildebinding, cache, backendmål og feilsøking skal disse dokumentene brukes som arbeidsgrunnlag:
