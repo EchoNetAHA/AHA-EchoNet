@@ -47,9 +47,13 @@ function report(p,rows){
  const result={version:32,mode:p.mode,checkpointDigest:p.checkpointDigest,planDigest:p.plan.planDigest,binding:p.binding,totalCandidates:rows.length,initialRetrieved:p.queue.retrieved,retrieved:documents.length,continuationRetrieved:documents.filter(d=>d.origin==="continuation").length,pending:rows.filter(r=>r.state==="pending").length,reserved:rows.filter(r=>r.state==="reserved").length,failed:rows.filter(r=>r.state==="failed").length,documents,items,jobs:rows.map(({receipt,...r})=>({...r,sha256:receipt?.sha256||null,byteCount:receipt?.byteCount||0})),reviewedItems:0,acceptedNewPremises:0,modelCalls:0,publicationAllowed:false,productionEnabled:false};
  return {...result,reportDigest:hash(result)};
 }
-async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate}){
+async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate,candidateIds,expectedPlanDigest}){
  if(!Number.isInteger(maxRequests)||maxRequests<0||maxRequests>MAX_PER_WAVE||typeof acquisition!=="function")throw Error("Wave limit must be 0–3");
- const p=prepare(directory,acquisition),db=new DatabaseSync(join(directory,"continuation.sqlite"));
+ const p=prepare(directory,acquisition);
+ if(expectedPlanDigest!==undefined&&expectedPlanDigest!==p.plan.planDigest)throw Error("Continuation plan changed");
+ if(candidateIds!==undefined&&(!Array.isArray(candidateIds)||candidateIds.length>p.plan.candidates.length||new Set(candidateIds).size!==candidateIds.length||candidateIds.some(id=>!p.plan.candidates.some(c=>c.id===id))||expectedPlanDigest!==p.plan.planDigest))throw Error("Invalid targeted continuation selection");
+ const selected=candidateIds===undefined?null:new Set(candidateIds);
+ const db=new DatabaseSync(join(directory,"continuation.sqlite"));
  const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v;}catch(e){db.exec("ROLLBACK");throw e;}};
  try{
  db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS kg_v32_meta(id INTEGER PRIMARY KEY CHECK(id=1),binding TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kg_v32_jobs(id TEXT PRIMARY KEY,priority INTEGER NOT NULL UNIQUE,state TEXT NOT NULL,origin TEXT NOT NULL,receipt TEXT,receipt_digest TEXT);");
@@ -65,7 +69,7 @@ async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=
  });
  for(let i=0;i<maxRequests;i++){
   const candidate=tx(()=>{
-   const rows=readRows(db,p),next=rows.find(r=>r.state==="pending");
+   const rows=readRows(db,p),next=rows.find(r=>r.state==="pending"&&(!selected||selected.has(r.id)));
    if(!next)return null;
    if(db.prepare("UPDATE kg_v32_jobs SET state='reserved' WHERE id=? AND state='pending'").run(next.id).changes!==1)throw Error("Continuation reservation failed");
    return p.plan.candidates.find(c=>c.id===next.id);
