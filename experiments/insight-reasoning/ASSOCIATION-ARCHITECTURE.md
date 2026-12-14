@@ -400,3 +400,24 @@ målte kombinerte helseeffekten; dette er ikke bevis for null effekt.
 Opt-in-replay legger to forslag til de tre tidligere oppgavene uten
 nye modell- eller kildekall, og simulerer bare eierbeslutninger på kopier.
 Uavhengig semantisk vurdering, faktisk søk og produksjonsaktivering gjenstår.
+
+## V25: hypoteserevisjon med bevart kunnskapshistorie
+
+V24-replay 49266351107 besto 23 tester, fem forslag totalt, ingen
+faktiske motbevis i de tre utdragene. hypothesis-history.mjs bygger en
+hash-lenket forskningshistorie, maks 32 revisjoner per sak. Hver revisjon
+bevarer eksakt forslag, kildeversjoner, SHA-256 av utdrag, kontrollert
+katalog, redaksjonell begrunnelse og eventuelle støtte/motbevisvurderinger.
+Opptak krever eksplisitt redaksjonell godkjenning, gjeldende offentlig
+kildegrunnlag og forventet historikkhode. Endret tekst under samme
+kilderevisjon avvises. Manglende effektbelegg blir not_established,
+ikke falsifisert; konflikt blir contested. Tilbaketrekking er en
+redaksjonell beslutning, ikke et sannhetsbevis. Erstatningshypoteser
+må kontrolleres på nytt og er ikke automatisk bevist snevrere eller
+bedre. Hashkjeden er ikke digitalt signert, autorisasjonskontroll eller
+beskyttelse mot at en operatør skriver om hele kjeden. Historikken er
+kun en forskningsartefakt for uttrykkelig offentlig materiale; ingen
+produksjonslagring, personlig kunnskap eller publisering. En separat
+replay bruker tidligere artefakter og rekonstruerer fire versjoner:
+originalt modellforslag, utvidet modellforslag, vurdert utilstrekkelig
+belegg og redaksjonell erstatningshypotese. Ingen nye modellkall.
