@@ -1,0 +1,7 @@
+# V22 – referansebasert kildeoppdagelse og V21-reparasjon
+
+V21 sin faktiske GitHub-kjøring 49273951242 stoppet med Target chapter mismatch. De tre første faktiske modulene mangler chapter_id/schema og bruker sections/concepts med faste vit1-grunnlag-, vit1-fordypning- og vit1-anvendelse-ID-er. Validatoren gjenkjenner dette eldre formatet kun for de tre registrerte filposisjonene og krever korrekt prefiks, unike seksjoner og parallell claim-ID-struktur. De øvrige filene beholder kapittelkontrollen. Testene gjenspeiler eldre format; målfilene endres ikke.
+
+V22 validerer V18-pakken og trekker ut eksplisitte RFC-numre fra de to hashkontrollerte originaltekstene. Referanser knyttes til eksisterende premissoppfølging eller til kildebundne V19-forskningsgap når faktisk resultat og vurdering leveres. Allerede kjente kilder ekskluderes, kandidater dedupliseres, og kildehash samt linjenumre bevares. Maks 40 kandidater og åtte linjenumre per kilde. Rangering er kun antall gap-/dokumentkoblinger, ikke relevans eller faglig styrke. Nye RFC-lenker er kandidater, ikke kontrollert at de er tilgjengelige eller relevante. Ingen nye dokumenter hentes, ingen betalte modellkall, ingen publisering. Generell søkemotor, kildeprioritering, ny innhentingsgodkjenning og faglig kontroll gjenstår.
+
+CI kjører en faktisk avgrenset kildeoppdagelse ved å hente de to originaltekstene, verifisere dem mot V16-kvitteringene og arkivere kandidatrapport. Den gamle target-snapshot-workflowen trigges også av validatorreparasjonen. Mock-tester er ikke live resultat.

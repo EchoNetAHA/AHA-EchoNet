@@ -6,11 +6,15 @@ const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 function blobHash(raw){const b=Buffer.from(raw,"utf8");return createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex");}
 function readSnapshot(snapshot){
  if(snapshot?.repository!==observed.repository||snapshot.chapterId!==observed.chapterId||typeof snapshot.commit!=="string"||!/^[a-f0-9]{40}$/.test(snapshot.commit)||!Array.isArray(snapshot.files)||snapshot.files.length!==observed.files.length)throw Error("Invalid target snapshot");
- const files=observed.files.map(expected=>{
+ const files=observed.files.map((expected,index)=>{
   const matches=snapshot.files.filter(f=>f?.path===expected.path),f=matches[0];
   if(matches.length!==1||typeof f.raw!=="string"||Buffer.byteLength(f.raw)>512*1024||typeof f.blob!=="string"||! /^[a-f0-9]{40}$/.test(f.blob)||blobHash(f.raw)!==f.blob)throw Error("Target blob mismatch: "+expected.path);
   const parsed=JSON.parse(f.raw);
-  if(parsed.chapter_id!==observed.chapterId)throw Error("Target chapter mismatch");
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("Invalid target object");
+  if(index<3&&!Object.hasOwn(parsed,"chapter_id")){
+   const prefix=["vit1-grunnlag-","vit1-fordypning-","vit1-anvendelse-"][index];
+   if(Object.hasOwn(parsed,"schema")||!Array.isArray(parsed.sections)||!parsed.sections.length||!Array.isArray(parsed.concepts)||new Set(parsed.sections.map(s=>s?.id)).size!==parsed.sections.length||!parsed.sections.every(s=>s&&typeof s.id==="string"&&s.id.startsWith(prefix)&&/^\d+$/.test(s.id.slice(prefix.length))&&typeof s.title==="string"&&Array.isArray(s.paragraphs)&&Array.isArray(s.paragraphClaimIds)&&s.paragraphs.length===s.paragraphClaimIds.length&&Array.isArray(s.keyPoints)&&Array.isArray(s.keyPointClaimIds)&&s.keyPoints.length===s.keyPointClaimIds.length))throw Error("Invalid legacy target module: "+expected.path);
+  }else if(parsed.chapter_id!==observed.chapterId)throw Error("Target chapter mismatch: "+expected.path);
   return {path:f.path,blob:f.blob,parsed};
  });
  const target=files[6],registry=files[9];

@@ -7,6 +7,7 @@ const observed=require("../data/kunnskapsgenerator/target-observation.v20.json")
  const commit="1".repeat(40),folder=observed.files[0].path.split("/").slice(0,-1).join("/");
  const items=observed.files.map((f,i)=>{
  const obj={chapter_id:observed.chapterId};
+ if(i<3){delete obj.chapter_id;obj.sections=[{id:["vit1-grunnlag-","vit1-fordypning-","vit1-anvendelse-"][i]+"1",title:"Legacy section",paragraphs:["Existing text"],paragraphClaimIds:[["existing"]],keyPoints:[],keyPointClaimIds:[]}];obj.concepts=[];}
  if(i===6)Object.assign(obj,{schema:"history_go_fagverk_editorial_coverage_supplement_v1",sections:[{id:observed.sectionId,paragraphs:["Kunnskap og øvelse"],paragraphClaimIds:[["existing"]]}]});
  if(i===9)Object.assign(obj,{schema:"history_go_fagverk_claim_registry_v1",claims:[],sources:[]});
  const raw=JSON.stringify(obj)+"\n";

@@ -17,6 +17,7 @@ const observed=require("../data/kunnskapsgenerator/target-observation.v20.json")
  const q=buildEvaluation(packet,result),review={version:19,evaluationDigest:q.evaluationDigest,reviewerId:"mock-editor",method:"editorial-attestation-not-independently-authenticated",checks:q.items.map(i=>({key:i.key,itemDigest:i.itemDigest,status:"supported-for-draft",reason:"Synthetic review only",evidence:i.premises.flatMap(m=>m.sourceIds.map(id=>({sourceId:id,locator:"fixture",quote:catalog.find(s=>s.id===id).anchor,premiseIds:[m.id]})))}))};
  const snapshot={repository:observed.repository,chapterId:observed.chapterId,commit:"1".repeat(40),files:observed.files.map((f,i)=>{
   const obj={chapter_id:observed.chapterId};
+  if(i<3){delete obj.chapter_id;obj.sections=[{id:["vit1-grunnlag-","vit1-fordypning-","vit1-anvendelse-"][i]+"1",title:"Legacy section",paragraphs:["Existing text"],paragraphClaimIds:[["existing"]],keyPoints:[],keyPointClaimIds:[]}];obj.concepts=[];}
   if(i===0)obj.existing=draft.article[0].text;
   if(i===6)Object.assign(obj,{schema:"history_go_fagverk_editorial_coverage_supplement_v1",sections:[{id:observed.sectionId,paragraphs:["Existing paragraph."],paragraphClaimIds:[["existing"]]}]});
   if(i===9)Object.assign(obj,{schema:"history_go_fagverk_claim_registry_v1",claims:[],sources:[]});
@@ -24,6 +25,10 @@ const observed=require("../data/kunnskapsgenerator/target-observation.v20.json")
  })};
  assert.equal(blobHash(""),"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391");
  assert.equal(readSnapshot(snapshot).files.length,10);
+ const wrongLegacy=structuredClone(snapshot),badLegacy=JSON.parse(wrongLegacy.files[0].raw);
+ badLegacy.sections[0].id="vit1-fordypning-1";
+ wrongLegacy.files[0].raw=JSON.stringify(badLegacy);wrongLegacy.files[0].blob=blobHash(wrongLegacy.files[0].raw);
+ assert.throws(()=>readSnapshot(wrongLegacy),/Invalid legacy target module/);
  const before=JSON.stringify(snapshot),v=buildTargetPreview(packet,result,review,snapshot);
  assert.equal(v.items.length,q.items.length);assert.equal(v.target.files.length,10);
  assert.equal(v.items.find(i=>i.key==="article:0").duplicateStatus,"possible-duplicate");

@@ -1,0 +1,22 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {catalog,acquire}=require("../scripts/knowledge-generator-source-acquisition.cjs");
+const {createReviewPacket}=require("../scripts/knowledge-generator-review-entry.cjs");
+const {discoverSources}=require("../scripts/knowledge-generator-source-discovery.cjs");
+(async()=>{
+ const transport=async url=>{const s=catalog.find(x=>x.url===url),body=s.title+"\n"+s.anchor+"\nRFC 8493, RFC8785, RFC 2119, [RFC2119]\nRFC 8174\n"+(s.id==="rfc8493"?"RFC 1234":"RFC 5678");const r=new Response(body,{headers:{"content-type":"text/plain"}});Object.defineProperty(r,"url",{value:url});return r;};
+ const acquisition=(id,o)=>acquire(id,{...o,transport});
+ const report={version:16,mode:"fixed-catalog-live",stage:"source-receipts-ready-for-review",sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+ for(const s of catalog)report.sources.push({id:s.id,status:"done",attempts:1,receipt:await acquisition(s.id)});
+ const p=await createReviewPacket(report,{acquisition}),v=discoverSources(p);
+ assert.equal(v.gaps.length,2);assert.equal(v.distinctReferenceCandidates,4);assert.equal(v.candidates.length,4);
+ assert.equal(v.candidates[0].id,"rfc2119");assert.equal(v.candidates[0].gapIds.length,2);assert.equal(v.candidates[0].discoveredFrom.length,2);
+ assert.equal(v.candidates[0].discoveredFrom[0].mentionCount,2);assert.deepEqual(v.candidates[0].discoveredFrom[0].lineNumbers,[3]);
+ assert.ok(v.candidates.every(c=>!v.knownSources.includes(c.id)&&c.status==="reference-observed-not-retrieved"&&c.relevance==="not-assessed"&&!c.publicationAllowed));
+ assert.equal(v.newSourceDocumentsRetrieved,0);assert.equal(v.modelCalls,0);assert.equal(v.writeEnabled,false);
+ assert.deepEqual(discoverSources(p),v);
+ const changed=structuredClone(p);changed.sources[0].text+=" RFC 9999";
+ assert.throws(()=>discoverSources(changed),/display text mismatch/);
+ assert.throws(()=>discoverSources(p,{result:{}}),/Both model result/);
+ console.log("Knowledge generator V22: reference deduplication, provenance, gap mapping and no-write guards passed (synthetic only)");
+})().catch(e=>{console.error(e);process.exitCode=1;});
