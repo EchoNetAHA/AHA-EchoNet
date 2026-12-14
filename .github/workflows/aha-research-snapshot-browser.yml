@@ -1,0 +1,32 @@
+name: AHA research snapshot browser
+on:
+  pull_request:
+    paths:
+      - 'insights.html'
+      - 'js/ahaResearchSnapshot*.mjs'
+      - 'css/aha-research-snapshot.css'
+      - 'tests/browser/research-snapshot-v32.spec.cjs'
+      - '.github/workflows/aha-research-snapshot-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium-corpus
+            browser: chromium
+          - project: ipad-webkit
+            browser: webkit
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test tests/browser/research-snapshot-v32.spec.cjs --project=${{ matrix.project }}
