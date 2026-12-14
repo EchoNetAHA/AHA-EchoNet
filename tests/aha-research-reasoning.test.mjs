@@ -23,3 +23,4 @@ import "../experiments/insight-reasoning/concept-discovery.test.mjs";
 import "../experiments/insight-reasoning/tankekraft-work-register.test.mjs";
 import "../experiments/insight-reasoning/concept-memory.test.mjs";
 import "../experiments/insight-reasoning/cross-domain-transfer.test.mjs";
+import "../experiments/insight-reasoning/tankekraft-local-events.test.mjs";
