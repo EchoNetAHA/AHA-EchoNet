@@ -51,7 +51,7 @@ export function blindMemoryComparison({comparison,secret}={}){
  const order=createHmac("sha256",secret).update(comparison.caseId).digest()[0]%2?["memory","control"]:["control","memory"];
  const answers=order.map((arm,i)=>{
   const p=comparison.arms[arm].proposal;
-  return {label:["X","Y"][i],text:[p.claim,p.bridge,p.limitation,p.alternative,p.next_check,"Grunnlag: "+p.basis_ids.join(", ")].join("\n\n")};
+  return {label:["X","Y"][i],text:["Svarstatus: "+p.stance,p.claim,p.bridge,p.limitation,p.alternative,p.next_check,"Grunnlag: "+p.basis_ids.join(", ")].join("\n\n")};
  });
  return {sheet:{id:comparison.caseId,question,sources:structuredClone(sources),catalog:structuredClone({premises,assessments,steps}),answers},key:{id:comparison.caseId,X:order[0],Y:order[1],input_sha256:comparison.input_sha256,memory_sha256:comparison.memory_sha256}};
 }
