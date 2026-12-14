@@ -157,3 +157,22 @@ feilkoder. Ved avbrutt prosess og gjenværende lås gjelder V2s manuelle
 gjenoppretting; ingen automatisk sletting av lås eller replay.
 Eksempelkonfigurasjon er ikke installert eller aktivert i produksjon.
 Fire regresjonstester bruker eksisterende offline-arbeider.
+
+## V10 – planlagt arbeid fra Kunnskapsgeneratorens kvitteringer
+
+Den eksisterende generatorbroen støtter nå `--scheduled`, som bruker V9s
+bakgrunnsarbeider med generatorens faktiske kvitteringsvalidator og eksplisitte
+kildehash-godkjenninger. Ferskhet beregnes fra eldste retrievedAt i hele
+katalogen, aldri filens endringstid eller ny kjøringstid. Fremtidige
+kvitteringer, ufullstendig katalog, utdaterte kvitteringer og manglende
+godkjenning blokkerer hele arbeidsrunden. Begge inputfiler inngår i
+schedulerens uendret-kontroll. Arbeidsdata forblir i generator-v16, adskilt
+fra AHAs generelle checkpoint. Ingen nye nettverks- eller modellkall.
+
+`node experiments/insight-reasoning/run-generator-cognitive-cycle.mjs --scheduled /private/state /private/report.json /private/approved-hashes.json /trusted/generator-checkout`
+
+Den betrodde checkouten må levere V16-kontrakten; nyere generatorversjoner
+må valideres separat. En faktisk planlagt kildeinnhenting må levere ferske
+rapporter og oppdaterte godkjenninger. Ikke installer tjenesten før dette
+er etablert. Tre nye integrasjonstester benytter generatorens faktiske
+V16-kode med syntetisk transport. Ingen produksjonsdrift er aktivert.
