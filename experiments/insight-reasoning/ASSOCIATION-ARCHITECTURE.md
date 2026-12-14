@@ -233,3 +233,25 @@ Web Locks brukes dersom tilgjengelig. Uten Web Locks er sjekken optimistisk,
 ikke atomisk. Ingen garanti mot annen kode eller manuell manipulering av
 lokal lagring. Brukeren kan slette kontrollpunktet eksplisitt.
 Ingen serverdrift, synkronisering, automatisk innhenting eller produksjon.
+
+## Node-basert arbeidsjournal V17
+
+research-worker-journal.mjs følger Bildefabrikkens eksisterende mønster
+for eksklusiv lokal prosesslås, synkronisert temporærfil og atomisk rename.
+Journalen beholder hash av forespørsel og kildetekst, oppgaveidentitet,
+prioritet, reservasjonsstatus og forsøksbudsjett. Gjeldende godkjent
+forskningskontekst og generatorregister må leveres på nytt for reservasjon;
+lagrede hashverdier er ikke kildegrunnlag. Én reservasjon om gangen,
+128 oppgaver maksimalt, 1–128 forsøk per journal og 1–12 per runde.
+Avbrutt reservasjon settes på hold og journalen stoppes. En prosesslås
+etter krasj må undersøkes og fjernes manuelt av operatør; aldri automatisk
+låsestjeling. Dette er lokal filpersistens, ikke distribuert låsing eller
+beskyttelse mot en operatør som endrer filene.
+research-worker-pilot.mjs kan kjøres uten nettleser med eksplisitt dry-run
+og det eksisterende generatorregisteret. Den forbereder bare en offentlig
+forskningsforespørsel for videre vurdering; ingen kilder hentes, ingen
+modellkall og ingen produktendring. CI kjører piloten i to adskilte Node-
+prosesser mot samme midlertidige journal og kontrollerer at andre runde
+ikke gjentar arbeidet. Servermontering, varig serverdisk, godkjent
+kontekstleveranse, autentisering, driftsbudsjett og planlagt kjøring
+gjenstår før faktisk bakgrunnsdrift.
