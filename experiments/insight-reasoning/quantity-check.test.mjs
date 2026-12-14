@@ -65,3 +65,20 @@ test("tolerances are explicit and unsupported operations fail closed",()=>{
  assert.equal(compareQuantities({left:q(1,"m"),right:q(1,"m"),relation:"eq",relative_tolerance:2}).reason,"invalid_tolerance");
  assert.equal(calc({op:"eval",code:"anything"},"1").reason,"unsupported_operation");
 });
+
+test("replay the documented numerical inputs from frozen calibration, without automated extraction",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const corpus=JSON.parse(await readFile(new URL("./calibration-public.json",import.meta.url),"utf8"));
+ const p02=corpus.find(c=>c.id==="P02"),p13=corpus.find(c=>c.id==="P13");
+ // Manually curated values, checked against the exact frozen excerpts.
+ // This does not establish correctness of an arbitrary number extractor.
+ assert.match(p02.sources[0].text,/15 660 kWh i 2024 og 15 277 kWh i 2025/);
+ assert.match(p02.sources[1].text,/reduksjon på 1,2 prosent fra 2024/);
+ assert.match(p13.sources[0].text,/700 GW/);
+ const inputs={previous:{value:15660,unit:"kWh/count"},current:{value:15277,unit:"kWh/count"},power:{value:700,unit:"GW"},duration:null};
+ const change=calc(op("relative_change",ref("current"),ref("previous")),"%",inputs);
+ assert.equal(change.status,"calculated");
+ assert.ok(Math.abs(change.value+2.44572158365)<1e-9);
+ assert.equal(calc(op("mul",ref("power"),ref("duration")),"GWh",inputs).status,"unknown");
+ assert.equal(cmp(ref("power"),q(700,"GWh"),"lt",inputs).reason,"dimension_mismatch");
+});
