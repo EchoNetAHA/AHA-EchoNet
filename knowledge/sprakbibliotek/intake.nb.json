@@ -21,7 +21,8 @@
     "ordskatt_09",
     "ordskatt_10",
     "ordskatt_11",
-    "ordskatt_12"
+    "ordskatt_12",
+    "ordskatt_13"
   ],
   "entries": [
     {
@@ -57343,6 +57344,809 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01403",
+      "headword": "andøve",
+      "original_forms": [
+        "andøve"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Holde båten omtrent i ro ved å bruke årene mot vind eller strøm. Belagt hos Fridtjof Nansen i Fram over Polhavet I (1897), s. 137.",
+      "sources": [
+        {
+          "title": "NAOB – andøve",
+          "url": "https://naob.no/ordbok/and%C3%B8ve",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt andǿfa; den videre opprinnelsen er usikker, og NAOB oppgir alternative forklaringer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – andøve",
+            "url": "https://naob.no/ordbok/and%C3%B8ve",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01404",
+      "headword": "keip",
+      "original_forms": [
+        "keip"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Feste for åren på en robåt.",
+      "sources": [
+        {
+          "title": "NAOB – keip",
+          "url": "https://naob.no/ordbok/keip_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt keipr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – keip",
+            "url": "https://naob.no/ordbok/keip_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01405",
+      "headword": "færing",
+      "original_forms": [
+        "færing"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpen båt med spisse stevner og vanligvis to, men også tre årepar. Belagt hos Bjørnstjerne Bjørnson i Over Ævne I (1883), s. 23.",
+      "sources": [
+        {
+          "title": "NAOB – færing",
+          "url": "https://naob.no/ordbok/f%C3%A6ring",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra rekonstruert norrønt *feræringr, opprinnelig om en båt med fire årer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – færing",
+            "url": "https://naob.no/ordbok/f%C3%A6ring",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01406",
+      "headword": "seksæring",
+      "original_forms": [
+        "seksæring"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpen nordlandsbåt med seks årer fordelt på tre par.",
+      "sources": [
+        {
+          "title": "NAOB – seksæring",
+          "url": "https://naob.no/ordbok/seks%C3%A6ring",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sexæringr, av sexærr, om å ha seks årer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seksæring",
+            "url": "https://naob.no/ordbok/seks%C3%A6ring",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01407",
+      "headword": "tofte",
+      "original_forms": [
+        "tofte"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Benk på tvers av en båt, brukt blant annet som sete for roere. Også eldre eller dialektalt om en planke.",
+      "sources": [
+        {
+          "title": "NAOB – tofte",
+          "url": "https://naob.no/ordbok/tofte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þopta.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tofte",
+            "url": "https://naob.no/ordbok/tofte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01408",
+      "headword": "esing",
+      "original_forms": [
+        "esing"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Forsterkningslist innenfor den øverste bordgangen i en båt, der blant annet årefestene kan monteres.",
+      "sources": [
+        {
+          "title": "NAOB – esing",
+          "url": "https://naob.no/ordbok/esing",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av ås med endelsen -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – esing",
+            "url": "https://naob.no/ordbok/esing",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01409",
+      "headword": "kjølsvin",
+      "original_forms": [
+        "kjølsvin"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsgående forsterkning av tre eller metall ved kjølen i et fartøy.",
+      "sources": [
+        {
+          "title": "NAOB – kjølsvin",
+          "url": "https://naob.no/ordbok/kj%C3%B8lsvin",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er kjøl; sisteleddet er trolig en omforming av svill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjølsvin",
+            "url": "https://naob.no/ordbok/kj%C3%B8lsvin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01410",
+      "headword": "høvedsmann",
+      "original_forms": [
+        "høvedsmann"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk leder for mannskap på åpen fiskebåt i Nord-Norge, særlig under skreifisket. Også eldre militær befalingsmann.",
+      "sources": [
+        {
+          "title": "NAOB – høvedsmann",
+          "url": "https://naob.no/ordbok/h%C3%B8vedsmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt høvizmann, lånt fra middelnedertysk hōvetman; formen er påvirket av norrønt hǫfuðsmaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høvedsmann",
+            "url": "https://naob.no/ordbok/h%C3%B8vedsmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01411",
+      "headword": "råseil",
+      "original_forms": [
+        "råseil"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Firkantet seil som bæres av en rå på et fartøy.",
+      "sources": [
+        {
+          "title": "NAOB – råseil",
+          "url": "https://naob.no/ordbok/r%C3%A5seil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01412",
+      "headword": "rorkult",
+      "original_forms": [
+        "rorkult"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndtak eller stang som brukes til å dreie roret på en mindre båt.",
+      "sources": [
+        {
+          "title": "NAOB – rorkult",
+          "url": "https://naob.no/ordbok/rorkult",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til kult som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rorkult",
+            "url": "https://naob.no/ordbok/rorkult",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01413",
+      "headword": "kause",
+      "original_forms": [
+        "kause"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ring eller innlegg som hindrer slitasje på tau, blant annet i et tauøye.",
+      "sources": [
+        {
+          "title": "NAOB – kause",
+          "url": "https://naob.no/ordbok/kause",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk kause eller kaus og nederlandsk kous.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kause",
+            "url": "https://naob.no/ordbok/kause",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01414",
+      "headword": "naust",
+      "original_forms": [
+        "naust"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bygning ved vannet der båter og fiskeredskaper kan oppbevares.",
+      "sources": [
+        {
+          "title": "NAOB – naust",
+          "url": "https://naob.no/ordbok/naust",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt naust.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – naust",
+            "url": "https://naob.no/ordbok/naust",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01415",
+      "headword": "lunn",
+      "original_forms": [
+        "lunn"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rund trestokk som brukes som rulle eller underlag ved flytting av tunge ting, for eksempel en båt. Belagt hos Johan Bojer i Folk ved sjøen (1929), s. 98.",
+      "sources": [
+        {
+          "title": "NAOB – lunn",
+          "url": "https://naob.no/ordbok/lunn_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hlunnr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lunn",
+            "url": "https://naob.no/ordbok/lunn_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01416",
+      "headword": "rås",
+      "original_forms": [
+        "rås"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for åpent sjøstykke eller farled i skjærgården; kan også betegne sti, ferd eller skred.",
+      "sources": [
+        {
+          "title": "NAOB – rås",
+          "url": "https://naob.no/ordbok/r%C3%A5s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt rás, med betydninger knyttet til ferd, spor og vannløp.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rås",
+            "url": "https://naob.no/ordbok/r%C3%A5s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01417",
+      "headword": "spriseil",
+      "original_forms": [
+        "spriseil"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Firkantet seil som holdes utspent ved hjelp av en spri.",
+      "sources": [
+        {
+          "title": "NAOB – spriseil",
+          "url": "https://naob.no/ordbok/spriseil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01418",
+      "headword": "dregg",
+      "original_forms": [
+        "dregg"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lite anker uten stokk, med flere klør, brukt blant annet til småbåter.",
+      "sources": [
+        {
+          "title": "NAOB – dregg",
+          "url": "https://naob.no/ordbok/dregg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk dragge eller dregge, eller nederlandsk dreg; beslektet med dra.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dregg",
+            "url": "https://naob.no/ordbok/dregg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01419",
+      "headword": "båtstø",
+      "original_forms": [
+        "båtstø"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted i strandkanten der båter kan lande eller trekkes på land.",
+      "sources": [
+        {
+          "title": "NAOB – båtstø",
+          "url": "https://naob.no/ordbok/b%C3%A5tst%C3%B8",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til stø som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – båtstø",
+            "url": "https://naob.no/ordbok/b%C3%A5tst%C3%B8",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01420",
+      "headword": "stø",
+      "original_forms": [
+        "stø"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Landingsplass for båt, særlig et sted der båten kan dras opp på stranden. Belagt hos Jonas Lie i Gaa paa! (1882), s. 84.",
+      "sources": [
+        {
+          "title": "NAOB – stø",
+          "url": "https://naob.no/ordbok/st%C3%B8_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stǫð, om stedet der noe står.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stø",
+            "url": "https://naob.no/ordbok/st%C3%B8_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01421",
+      "headword": "sjøbu",
+      "original_forms": [
+        "sjøbu"
+      ],
+      "batches": [
+        "ordskatt_13"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bu ved sjøen, blant annet brukt om naust.",
+      "sources": [
+        {
+          "title": "NAOB – sjøbu",
+          "url": "https://naob.no/ordbok/sj%C3%B8bu",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -57396,7 +58200,8 @@
     "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger",
     "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag",
     "ordskatt_11": "Ordskatten – karakter og væremåte",
-    "ordskatt_12": "Ordskatten – håndverk og kulturarv"
+    "ordskatt_12": "Ordskatten – håndverk og kulturarv",
+    "ordskatt_13": "Ordskatten – kystkultur og sjøfart"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
