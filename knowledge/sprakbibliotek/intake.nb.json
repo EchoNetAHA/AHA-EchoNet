@@ -31,7 +31,8 @@
     "ordskatt_19",
     "ordskatt_20",
     "ordskatt_21",
-    "ordskatt_22"
+    "ordskatt_22",
+    "ordskatt_23"
   ],
   "entries": [
     {
@@ -67791,6 +67792,1081 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01647",
+      "headword": "skrei",
+      "original_forms": [
+        "skrei"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Havtorsk som er gyteklar og vandrer inn mot kysten vinter og vår; også om en stim av slik torsk.",
+      "sources": [
+        {
+          "title": "NAOB – skrei",
+          "url": "https://naob.no/ordbok/skrei_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skreið, brukt om torsk og tørket skrei; samme ord som skrei i betydningen flokk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skrei",
+            "url": "https://naob.no/ordbok/skrei_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01648",
+      "headword": "lodde",
+      "original_forms": [
+        "lodde"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten sølvfarget fisk i loddefamilien (Mallotus villosus).",
+      "sources": [
+        {
+          "title": "NAOB – lodde",
+          "url": "https://naob.no/ordbok/lodde_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Navnet viser til de lodne skjellbåndene hos hannen under gytingen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lodde",
+            "url": "https://naob.no/ordbok/lodde_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01649",
+      "headword": "sei",
+      "original_forms": [
+        "sei"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Torskefisk med mørk rygg, lyse sider og nær rett sidelinje (Pollachius virens).",
+      "sources": [
+        {
+          "title": "NAOB – sei",
+          "url": "https://naob.no/ordbok/sei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt seiðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sei",
+            "url": "https://naob.no/ordbok/sei",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01650",
+      "headword": "hyse",
+      "original_forms": [
+        "hyse"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Torskefisk med en karakteristisk mørk flekk på hver side, under fremste ryggfinne; også kalt kolje.",
+      "sources": [
+        {
+          "title": "NAOB – hyse",
+          "url": "https://naob.no/ordbok/hyse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ýsa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hyse",
+            "url": "https://naob.no/ordbok/hyse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01651",
+      "headword": "kolje",
+      "original_forms": [
+        "kolje"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektal og gastronomisk betegnelse på hyse.",
+      "sources": [
+        {
+          "title": "NAOB – kolje",
+          "url": "https://naob.no/ordbok/kolje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av norrønt kol (kull), etter den mørke flekken på fisken.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kolje",
+            "url": "https://naob.no/ordbok/kolje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01652",
+      "headword": "brosme",
+      "original_forms": [
+        "brosme"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Torskefisk med én sammenhengende lang ryggfinne (Brosme brosme).",
+      "sources": [
+        {
+          "title": "NAOB – brosme",
+          "url": "https://naob.no/ordbok/brosme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt brosma; beslektet med brasme.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brosme",
+            "url": "https://naob.no/ordbok/brosme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01653",
+      "headword": "lange",
+      "original_forms": [
+        "lange"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langstrakt torskefisk med to ryggfinner av ulik lengde.",
+      "sources": [
+        {
+          "title": "NAOB – lange",
+          "url": "https://naob.no/ordbok/lange_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av lang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lange",
+            "url": "https://naob.no/ordbok/lange_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01654",
+      "headword": "uer",
+      "original_forms": [
+        "uer"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rødfarget fisk i uerfamilien med store skjell.",
+      "sources": [
+        {
+          "title": "NAOB – uer",
+          "url": "https://naob.no/ordbok/uer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dialektform, trolig fra norrønt ǫgr eller augr; det eldre opphavet er uvisst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – uer",
+            "url": "https://naob.no/ordbok/uer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01655",
+      "headword": "kveite",
+      "original_forms": [
+        "kveite"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stor flyndrefisk med mørk overside og lys underside.",
+      "sources": [
+        {
+          "title": "NAOB – kveite",
+          "url": "https://naob.no/ordbok/kveite",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra rekonstruert norrønt *hveita, avlydsform av hvítr (hvit), etter fiskens farge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kveite",
+            "url": "https://naob.no/ordbok/kveite",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01656",
+      "headword": "harr",
+      "original_forms": [
+        "harr"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ferskvannsfisk i laksefamilien med høy, mørkflekket ryggfinne (Thymallus thymallus).",
+      "sources": [
+        {
+          "title": "NAOB – harr",
+          "url": "https://naob.no/ordbok/harr",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med litauisk kérszas (spraglete); grunnbetydningen viser til mørke flekker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – harr",
+            "url": "https://naob.no/ordbok/harr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01657",
+      "headword": "sik",
+      "original_forms": [
+        "sik"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blank ferskvannsfisk i laksefamilien med kløftet hale (Coregonus lavaretus).",
+      "sources": [
+        {
+          "title": "NAOB – sik",
+          "url": "https://naob.no/ordbok/sik_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sikr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sik",
+            "url": "https://naob.no/ordbok/sik_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01658",
+      "headword": "brasme",
+      "original_forms": [
+        "brasme"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Høyrygget, sideflat ferskvannsfisk i karpefamilien (Abramis brama).",
+      "sources": [
+        {
+          "title": "NAOB – brasme",
+          "url": "https://naob.no/ordbok/brasme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra germansk *brehwan (glinse); jf. norrønt brjá og det beslektede brosme.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brasme",
+            "url": "https://naob.no/ordbok/brasme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01659",
+      "headword": "karuss",
+      "original_forms": [
+        "karuss"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Karpefisk med sideflat kropp og lang ryggfinne (Carassius carassius).",
+      "sources": [
+        {
+          "title": "NAOB – karuss",
+          "url": "https://naob.no/ordbok/karuss",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk karusse, fra et slavisk eller baltisk språk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – karuss",
+            "url": "https://naob.no/ordbok/karuss",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01660",
+      "headword": "horngjel",
+      "original_forms": [
+        "horngjel"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langstrakt fisk med kjever som danner et langt nebb (Belone belone).",
+      "sources": [
+        {
+          "title": "NAOB – horngjel",
+          "url": "https://naob.no/ordbok/horngjel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er horn; andreleddet kan være beslektet med norrønt geirr (spyd).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – horngjel",
+            "url": "https://naob.no/ordbok/horngjel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01661",
+      "headword": "brisling",
+      "original_forms": [
+        "brisling"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten sildefisk med skarp kjøl langs buken.",
+      "sources": [
+        {
+          "title": "NAOB – brisling",
+          "url": "https://naob.no/ordbok/brisling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk brētling, av brēt (bred).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brisling",
+            "url": "https://naob.no/ordbok/brisling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01662",
+      "headword": "rur",
+      "original_forms": [
+        "rur"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Krepsdyr i ordenen rur, ofte fastsittende på stein; ordet betyr også sårskorpe.",
+      "sources": [
+        {
+          "title": "NAOB – rur",
+          "url": "https://naob.no/ordbok/rur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hrúðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rur",
+            "url": "https://naob.no/ordbok/rur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01663",
+      "headword": "tare",
+      "original_forms": [
+        "tare"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for store brunalger med flerårig stilk og bladliknende del.",
+      "sources": [
+        {
+          "title": "NAOB – tare",
+          "url": "https://naob.no/ordbok/tare",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þari.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tare",
+            "url": "https://naob.no/ordbok/tare",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01664",
+      "headword": "nise",
+      "original_forms": [
+        "nise"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten tannhval med mørk rygg og spadeformede tenner (Phocoena phocoena).",
+      "sources": [
+        {
+          "title": "NAOB – nise",
+          "url": "https://naob.no/ordbok/nise",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hnísa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – nise",
+            "url": "https://naob.no/ordbok/nise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01665",
+      "headword": "kobbe",
+      "original_forms": [
+        "kobbe"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse på flere arter ekte sel, særlig steinkobbe.",
+      "sources": [
+        {
+          "title": "NAOB – kobbe",
+          "url": "https://naob.no/ordbok/kobbe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kobbi.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kobbe",
+            "url": "https://naob.no/ordbok/kobbe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01666",
+      "headword": "teine",
+      "original_forms": [
+        "teine"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fangstredskap av blant annet netting eller flettverk, med traktformet inngang.",
+      "sources": [
+        {
+          "title": "NAOB – teine",
+          "url": "https://naob.no/ordbok/teine",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt teina; jf. tein.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – teine",
+            "url": "https://naob.no/ordbok/teine",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01667",
+      "headword": "pilk",
+      "original_forms": [
+        "pilk"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiskeredskap med krok eller kroker festet til et tungt søkke.",
+      "sources": [
+        {
+          "title": "NAOB – pilk",
+          "url": "https://naob.no/ordbok/pilk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til pilke; jf. nedertysk pilke, diminutiv av pil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pilk",
+            "url": "https://naob.no/ordbok/pilk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01668",
+      "headword": "håv",
+      "original_forms": [
+        "håv"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nettpose på ring og skaft, blant annet til å løfte fanget fisk opp av vannet.",
+      "sources": [
+        {
+          "title": "NAOB – håv",
+          "url": "https://naob.no/ordbok/h%C3%A5v",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt háfr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – håv",
+            "url": "https://naob.no/ordbok/h%C3%A5v",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01669",
+      "headword": "lyster",
+      "original_forms": [
+        "lyster"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gaffelliknende fiskeredskap med mothaker på tindene.",
+      "sources": [
+        {
+          "title": "NAOB – lyster",
+          "url": "https://naob.no/ordbok/lyster",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ljóstr, av ljósta (slå eller stikke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lyster",
+            "url": "https://naob.no/ordbok/lyster",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01670",
+      "headword": "smolt",
+      "original_forms": [
+        "smolt"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Unglaks som er klar til å vandre ut i sjøen.",
+      "sources": [
+        {
+          "title": "NAOB – smolt",
+          "url": "https://naob.no/ordbok/smolt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk smolt; eldre opprinnelse uviss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – smolt",
+            "url": "https://naob.no/ordbok/smolt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01671",
+      "headword": "gyte",
+      "original_forms": [
+        "gyte"
+      ],
+      "batches": [
+        "ordskatt_23"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Om fisk og andre vanndyr: slippe ut egg eller melke ved formering; eldre betydning også helle eller øse.",
+      "sources": [
+        {
+          "title": "NAOB – gyte",
+          "url": "https://naob.no/ordbok/gyte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gjóta.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gyte",
+            "url": "https://naob.no/ordbok/gyte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -67854,7 +68930,8 @@
     "ordskatt_19": "Ordskatten – landskap og terreng",
     "ordskatt_20": "Ordskatten – vær og naturfenomener",
     "ordskatt_21": "Ordskatten – skog, trær og vegetasjon",
-    "ordskatt_22": "Ordskatten – dyreliv, fugler og dyrelyder"
+    "ordskatt_22": "Ordskatten – dyreliv, fugler og dyrelyder",
+    "ordskatt_23": "Ordskatten – fiske, sjøliv og fangsttradisjoner"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
