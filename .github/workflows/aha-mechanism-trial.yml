@@ -8,7 +8,8 @@ jobs:
   mechanism-comparison:
     if: >-
       (github.event.label.name == 'aha-mechanism-trial-opt-in' ||
-      github.event.label.name == 'aha-mechanism-hosted-trial-opt-in') &&
+      github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' ||
+      github.event.label.name == 'aha-mechanism-d01-diagnostic') &&
       github.event.pull_request.number == 1442 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
@@ -29,13 +30,14 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           node --test experiments/insight-reasoning/*.test.mjs
-      - name: Run six public development cases, at most eighteen requests
+      - name: Run bounded public development or single-case diagnostic
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AHA_RESEARCH_MODEL: ${{ vars.AHA_RESEARCH_MODEL || 'gpt-4.1-mini' }}
           AHA_PUBLIC_RESEARCH_OPT_IN: 'yes'
-          AHA_MECHANISM_PROVIDER: ${{ github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' && 'hosted' || 'direct' }}
-          AHA_HOSTED_RESEARCH_OPT_IN: ${{ github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' && 'yes' || 'no' }}
+          AHA_MECHANISM_PROVIDER: ${{ github.event.label.name != 'aha-mechanism-trial-opt-in' && 'hosted' || 'direct' }}
+          AHA_HOSTED_RESEARCH_OPT_IN: ${{ github.event.label.name != 'aha-mechanism-trial-opt-in' && 'yes' || 'no' }}
+          AHA_MECHANISM_DIAGNOSTIC_CASE: ${{ github.event.label.name == 'aha-mechanism-d01-diagnostic' && 'D01' || '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/aha-mechanism"
           node experiments/insight-reasoning/run-mechanism-trial.mjs > "$RUNNER_TEMP/aha-mechanism/results.jsonl"
