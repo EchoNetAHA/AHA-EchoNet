@@ -10,3 +10,4 @@ import "../experiments/insight-reasoning/segment-audit.test.mjs";
 import "../experiments/insight-reasoning/audit-diagnostics.test.mjs";
 import "../experiments/insight-reasoning/quantity-check.test.mjs";
 import "../experiments/insight-reasoning/quantity-register.test.mjs";
+import "../experiments/insight-reasoning/premise-register.test.mjs";
