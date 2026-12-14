@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { snapshotFromV32, runV32Discovery } from '../experiments/insight-reasoning/generator-v32-bridge.mjs';
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const seal=(object,key)=>({...object,[key]:hash(object)});
+function fixture(){
+  const docs=[1321,3174,6234,6920].map((n,i)=>({id:'rfc'+n,url:'https://www.rfc-editor.org/rfc/rfc'+n+'.txt',sha256:hash('fixture '+n),byteCount:300,origin:i<3?'v31-checkpoint':'continuation',currency:'not-assessed',independence:'not-established'}));
+  const jobs=docs.map((d,i)=>({id:d.id,priority:i+1,state:'retrieved',origin:d.origin,sha256:d.sha256,byteCount:d.byteCount}));
+  jobs.push({id:'rfc8259',priority:5,state:'pending',origin:'continuation',sha256:null,byteCount:0});
+  const items=docs.map((d,i)=>seal({sourceId:d.id,sourceSha256:d.sha256,gapId:'fixture-gap',question:'Synthetic question',originalSourceIds:['rfc8493'],excerpts:[seal({startLine:10,endLine:12,quote:'Synthetic excerpt '+i+' about hashing, signatures and data integrity.',signals:['hashing','integrity']},'excerptDigest')],status:'awaiting-semantic-review'},'itemDigest'));
+  const report=seal({version:32,mode:'injected-test',checkpointDigest:hash('checkpoint'),planDigest:hash('plan'),binding:hash('binding'),totalCandidates:5,initialRetrieved:3,retrieved:4,continuationRetrieved:1,pending:1,reserved:0,failed:0,documents:docs,items,jobs,reviewedItems:0,acceptedNewPremises:0,modelCalls:0,publicationAllowed:false,productionEnabled:false},'reportDigest');
+  const approvals={schema:'aha_v32_discovery_approval_v1',checkpointDigest:report.checkpointDigest,planDigest:report.planDigest,allowPublicResearchDiscovery:true,entries:items.slice(0,2).map(i=>({sourceId:i.sourceId,sourceSha256:i.sourceSha256,itemDigest:i.itemDigest,excerptDigests:i.excerpts.map(e=>e.excerptDigest)}))};
+  return {report,approvals,allowTestReport:true};
+}
+function reseal(r){const {reportDigest,...body}=r;return seal(body,'reportDigest');}
+test('only explicitly selected V32 excerpts enter isolated discovery, not accepted knowledge',()=>{
+ const f=fixture(),s=snapshotFromV32(f);assert.equal(s.documents.length,2);assert.equal(s.completeSnapshot,true);assert.deepEqual(s.graph,{nodes:[],edges:[]});
+ for(const d of s.documents){assert.equal(d.provenance.truth_status,'not_reviewed');assert.equal(d.provenance.currency,'not_assessed');assert.ok(d.approved_for_local_analysis);assert.ok(d.revision.startsWith(d.provenance.source_sha256));}
+ assert.ok(!s.documents.some(d=>d.id==='kg-v32:rfc6920'));
+ assert.throws(()=>snapshotFromV32({...f,allowTestReport:false}),/v32_read_only_report_required/);
+});
+test('report, item, excerpt and byte identity checks reject mutation',()=>{
+ let f=fixture();f.report.documents[0].byteCount++;assert.throws(()=>snapshotFromV32(f),/v32_report_integrity/);
+ f=fixture();f.report.documents[0].byteCount++;f.report=reseal(f.report);assert.throws(()=>snapshotFromV32(f),/v32_document_invalid/);
+ f=fixture();f.report.items[0].excerpts[0].quote+=' altered';f.report=reseal(f.report);assert.throws(()=>snapshotFromV32(f),/v32_item_invalid/);
+ f=fixture();f.report.items[0].excerpts[0].quote+=' altered';const {itemDigest,...body}=f.report.items[0];f.report.items[0]=seal(body,'itemDigest');f.report=reseal(f.report);assert.throws(()=>snapshotFromV32(f),/v32_excerpt_invalid/);
+});
+test('approval is bound to exact checkpoint, source and excerpt; explicit revocation works',()=>{
+ const f=fixture();assert.throws(()=>snapshotFromV32({...f,approvals:{...f.approvals,planDigest:hash('other')}}),/v32_explicit_approval_required/);
+ const bad=structuredClone(f.approvals);bad.entries[0].sourceSha256=hash('wrong');assert.throws(()=>snapshotFromV32({...f,approvals:bad}),/v32_approved_item_not_current/);
+ const bad2=structuredClone(f.approvals);bad2.entries[0].excerptDigests=[hash('wrong')];assert.throws(()=>snapshotFromV32({...f,approvals:bad2}),/v32_approved_excerpt_not_current/);
+ const revoked=snapshotFromV32({...f,approvals:{...f.approvals,entries:[]}});assert.deepEqual(revoked.documents,[]);
+});
+test('later retrieval wave leaves old approvals valid, without approving new documents',()=>{
+ const f=fixture(),before=snapshotFromV32(f);const job=f.report.jobs.at(-1);job.state='retrieved';job.sha256=hash('new');job.byteCount=300;
+ f.report.documents.push({id:job.id,url:'https://www.rfc-editor.org/rfc/'+job.id+'.txt',sha256:job.sha256,byteCount:job.byteCount,origin:'continuation',currency:'not-assessed',independence:'not-established'});f.report.retrieved++;f.report.continuationRetrieved++;f.report.pending--;f.report=reseal(f.report);
+ assert.deepEqual(snapshotFromV32(f),before);
+});
+test('bridge uses separate checkpoint lane and reports bounded aggregate counts',async()=>{
+ const f=fixture();let n=0;
+ const result=await runV32Discovery({directory:'/tmp/aha-bridge-test',readReport:async()=>f.report,readApprovals:async()=>f.approvals,allowTestReport:true,now:4,runDiscovery:async({directory,readSnapshot,now})=>{assert.ok(directory.endsWith('/generator-v32/'+f.report.checkpointDigest));assert.equal(now,4);const a=await readSnapshot(),b=await readSnapshot();n+=2;assert.deepEqual(a,b);return {revision:2,added:{associations:1,graph:0},tasks:[{}]};}});
+ assert.equal(n,2);assert.equal(result.approvedSources,2);assert.equal(result.acquiredSources,4);assert.equal(result.pendingSources,1);assert.equal(result.freshness,'not_assessed');assert.equal(result.modelCalls,0);assert.equal(result.publicationAllowed,false);
+});
+test('changed report or approval during round prevents worker completion',async()=>{
+ const f=fixture();let reads=0;
+ await assert.rejects(()=>runV32Discovery({directory:'/tmp/aha-bridge-test',readReport:async()=>f.report,readApprovals:async()=>++reads===1?f.approvals:{...f.approvals,entries:[]},allowTestReport:true,runDiscovery:async({readSnapshot})=>{await readSnapshot();assert.fail('must not continue');}}),/v32_input_changed_during_round/);
+});
+test('one contiguous excerpt per approved document and explicit consent for a new wave',async()=>{
+ const f=fixture(),a=structuredClone(f.approvals);a.entries[0].excerptDigests.push(hash('second excerpt'));
+ assert.throws(()=>snapshotFromV32({...f,approvals:a}),/v32_approved_item_not_current/);
+ const {runGeneratorV32Bridge}=await import('../experiments/insight-reasoning/generator-v32-bridge.mjs');
+ await assert.rejects(()=>runGeneratorV32Bridge({directory:'/tmp/a',approvalFile:'/tmp/b',generatorRoot:'/tmp/c',cycleDirectory:'/tmp/d',maxRequests:3}),/v32_bridge_configuration/);
+});
+
+// Real module integration with synthetic HTTP; no live I/O.
+test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persistent worker',{skip:!process.env.AHA_GENERATOR_ROOT},async t=>{
+ const {createRequire}=await import('node:module');const {resolve,join}=await import('node:path');
+ const {mkdtemp,rm,readFile}=await import('node:fs/promises');const {tmpdir}=await import('node:os');
+ const require=createRequire(import.meta.url),root=resolve(process.env.AHA_GENERATOR_ROOT);
+ const {catalog,acquire}=require(join(root,'scripts/knowledge-generator-source-acquisition.cjs'));
+ const {fetchCandidate}=require(join(root,'scripts/knowledge-generator-research-queue.cjs'));
+ const {runCoordinatedCycle}=require(join(root,'scripts/knowledge-generator-coordinated-cycle.cjs'));
+ const {continueResearch}=require(join(root,'scripts/knowledge-generator-research-continuation.cjs'));
+ const {runOfflineCognitiveDiscovery}=await import('../experiments/insight-reasoning/run-cognitive-cycle.mjs');
+ const dir=await mkdtemp(join(tmpdir(),'aha-v32-bridge-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cycle=join(dir,'cycle'),state=join(dir,'state');
+ const response=(url,body)=>{const r=new Response(body,{headers:{'content-type':'text/plain'}});Object.defineProperty(r,'url',{value:url});return r;};
+ const transport=async url=>{const s=catalog.find(x=>x.url===url);return response(url,s.title+'\n'+s.anchor+'\n'+(s.id==='rfc8493'?'hash security RFC 1321 RFC 3174 RFC 6234 RFC 6920':'JSON serialization RFC 8259 RFC 7493 RFC 3629 RFC 7515'));};
+ const sourceAcquisition=(id,o)=>acquire(id,{...o,transport});
+ const sourceReport=async()=>{
+  const report={version:16,mode:'fixed-catalog-live',stage:'source-receipts-ready-for-review',sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+  for(const s of catalog)report.sources.push({id:s.id,status:'done',attempts:1,receipt:await acquire(s.id,{transport})});return report;
+ };
+ let requests=0;
+ const acquisition=c=>{requests++;return fetchCandidate(c,{transport:async url=>response(url,'Request for Comments: '+c.rfcNumber+'\nSynthetic JSON serialization and hash integrity security discussion.\nSynthetic fixture, not actual evidence.')});};
+ await runCoordinatedCycle({directory:cycle,maxStages:3,testDependencies:{sourceReport,sourceAcquisition,candidateAcquisition:acquisition,targetCapture:async()=>{throw Error('not needed');}}});
+ const readReport=()=>continueResearch({directory:cycle,maxRequests:0,acquisition});
+ const first=await readReport();assert.equal(first.retrieved,3);assert.equal(requests,3);
+ const entry=item=>({sourceId:item.sourceId,sourceSha256:item.sourceSha256,itemDigest:item.itemDigest,excerptDigests:[item.excerpts[0].excerptDigest]});
+ const selected=[];for(const i of first.items){if(i.excerpts.length&&!selected.some(s=>s.sourceId===i.sourceId))selected.push(entry(i));if(selected.length===2)break;}
+ assert.equal(selected.length,2);
+ const approvals={schema:'aha_v32_discovery_approval_v1',checkpointDigest:first.checkpointDigest,planDigest:first.planDigest,allowPublicResearchDiscovery:true,entries:selected};
+ const args={directory:state,readReport,readApprovals:async()=>approvals,runDiscovery:runOfflineCognitiveDiscovery,allowTestReport:true};
+ const a=await runV32Discovery({...args,now:1});assert.equal(a.revision,1);assert.equal(a.approvedSources,2);
+ const second=await continueResearch({directory:cycle,maxRequests:3,acquisition});assert.equal(second.retrieved,6);assert.equal(requests,6);
+ const b=await runV32Discovery({...args,now:2});assert.equal(b.revision,2);assert.equal(b.approvedSources,2);assert.equal(b.acquiredSources,6);
+ const next=second.items.find(i=>i.excerpts.length&&!first.documents.some(d=>d.id===i.sourceId));assert.ok(next);approvals.entries.push(entry(next));
+ const c=await runV32Discovery({...args,now:3});assert.equal(c.revision,3);assert.equal(c.approvedSources,3);assert.equal(c.modelCalls,0);
+ const checkpoint=JSON.parse(await readFile(join(state,'generator-v32',first.checkpointDigest,'cognitive.json'),'utf8'));
+ assert.equal(checkpoint.revision,3);assert.equal(checkpoint.fingerprints.filter(x=>x.kind==='document').length,3);
+});
