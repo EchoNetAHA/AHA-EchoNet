@@ -30,3 +30,18 @@ cognitive-cycle.mjs samordner eksisterende moduler uten en ny resonneringsalgori
 Dette er første avgrensede integrasjon på forsøksgrenen, ikke en produksjonsutrulling. En faktisk planlagt prosess trenger en autoritativ snapshot-leser, vedvarende lagring med atomisk revisjonskontroll, låsing mot parallelle kjøringer, gjenopptak uten duplikate betalte kall og eksplisitt budsjett. Bruk eksisterende register og journal der de dekker behovet. Ikke aktiver automatisk ekstern behandling eller publisering. Ikke påstå at faglig merverdi er målt før uavhengig evaluering.
 
 Test: node --test tests/aha-cognitive-cycle.test.mjs. Testfilen bruker den eksisterende testløperen. Hosted-testen simulerer HTTP; ingen modellkall i testene.
+
+
+## V2 – vedvarende kognitiv arbeidsprosess
+
+`cognitive-worker.mjs` lagrer den eksisterende arbeidskøen og forskningsagendaen i én atomisk checkpoint på en betrodd POSIX-vert. Ingen ny resonneringsmotor. Hver kjøring krever en komplett, autoritativ snapshot med eksplisitt offentlig/redaksjonell godkjenning for dokumenter og grafnoder. Ved tilbakekalt tillatelse fjernes avhengige poster; endret kilderevisjon gjør gamle arbeidsoppgaver stale, og endret tekst uten ny revisjon blokkerer kjøringen. Ingen kildeutdrag lagres.
+
+Operatøren kan gjenoppta oppdagelse, åpne kuratering, registrere et kontrollert AI-forslag og godkjenne ruting til Kunnskapsgeneratoren. Redaksjonelle operasjoner krever gjeldende checkpoint-revisjon. En eksklusiv låsefil hindrer samtidige skrivinger. Etter prosesskrasj må en betrodd operatør verifisere at prosessen er stoppet før en gjenværende lås fjernes. Ikke bruk delte nettverksdisker eller flere verter. Kildesnapshot-leseren er ansvarlig for autoritativ tilgang og må levere komplette data; denne kontrakten er ikke en distribuert transaksjon.
+
+En kjørbar lokal oppdagelsesrunde:
+
+`node experiments/insight-reasoning/run-cognitive-cycle.mjs /private/state /private/snapshot.json`
+
+Snapshot-format: {documents, graph:{nodes,edges}, completeSnapshot:true, completeGraph:true}. Dokumenter og grafnoder følger eksisterende skjema og må ha approved_for_local_analysis:true og public_research_approved:true. Ikke bruk en tom eller delvis snapshot som erstatning for utilgjengelig kilde. Planlagt drift og automatisk betalt delegering er ikke aktivert. CLI skriver kun aggregerte tall til stdout.
+
+Dedikert offline CI: `node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs`.
