@@ -89,4 +89,66 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const c=await runV32Discovery({...args,now:3});assert.equal(c.revision,3);assert.equal(c.approvedSources,3);assert.equal(c.modelCalls,0);
  const checkpoint=JSON.parse(await readFile(join(state,'generator-v32',first.checkpointDigest,'cognitive.json'),'utf8'));
  assert.equal(checkpoint.revision,3);assert.equal(checkpoint.fingerprints.filter(x=>x.kind==='document').length,3);
+ // Feed the actual current V32 report and a mapped research request back to
+ // the same SQLite ledger; deliberately choose the last pending candidate.
+ const {readResearchCheckpoint}=require(join(root,'scripts/knowledge-generator-coordinated-cycle.cjs'));
+ const {planQueue}=require(join(root,'scripts/knowledge-generator-research-queue.cjs'));
+ const plan=planQueue(readResearchCheckpoint(cycle).packet),before=await readReport();
+ const pending=before.jobs.filter(j=>j.state==='pending');assert.equal(pending.length,2);
+ const selectedId=pending.at(-1).id;
+ const feedback=mappedFeedback({report:before,approvals,plan,candidateId:selectedId});
+ const input=async()=>({...feedback,report:await readReport()});
+ const targeted=args=>continueResearch({directory:cycle,acquisition,...args});
+ await assert.rejects(()=>targeted({maxRequests:1,candidateIds:[selectedId],expectedPlanDigest:'wrong'}),/Continuation plan changed/);
+ await assert.rejects(()=>targeted({maxRequests:1,candidateIds:['rfc99999'],expectedPlanDigest:plan.planDigest}),/Invalid targeted continuation selection/);
+ const opts={readInputs:input,continueTargeted:targeted,maxRequests:3,publicAcquisitionOptIn:true,allowTestReport:true};
+ const result=await runV32Feedback(opts);assert.equal(result.retrieved,1);assert.equal(result.wavesInvoked,1);assert.equal(result.status,'feedback_awaiting_evidence_review');assert.equal(result.publicationAllowed,false);
+ const after=await readReport();assert.equal(requests,7);assert.equal(after.jobs.find(j=>j.id===selectedId).state,'retrieved');assert.equal(after.jobs.find(j=>j.id===pending[0].id).state,'pending');
+ const replay=await runV32Feedback(opts);assert.equal(replay.wavesInvoked,0);assert.equal(requests,7);
+ // Unchanged ordinary queue semantics continue the other job.
+ await continueResearch({directory:cycle,maxRequests:1,acquisition});assert.equal(requests,8);
+});
+
+
+import {planV32Feedback,runV32Feedback} from '../experiments/insight-reasoning/generator-v32-feedback.mjs';
+import {prepareGeneratorRequest} from '../experiments/insight-reasoning/generator-research-handoff.mjs';
+import {emptyResearchAgenda} from '../experiments/insight-reasoning/research-agenda.mjs';
+function mappedFeedback({report,approvals,plan,candidateId}){
+ const documents=snapshotFromV32({report,approvals,allowTestReport:true}).documents;
+ const source_refs=documents.slice(0,2).map(d=>({record_id:d.id,revision:d.revision,url:d.url})).sort((a,b)=>a.record_id.localeCompare(b.record_id));
+ const question='Which referenced public documents can qualify the hypothesis?';
+ const researchId=JSON.stringify(['research_followup_v1',...source_refs.map(r=>[r.record_id,r.revision,r.url]),question.toLowerCase().replace(/\?$/u,'')]);
+ const agenda=emptyResearchAgenda();
+ agenda.rows.push({id:researchId,parent_task_id:'fixture-parent',source_refs,question,hypothesis_to_test:'Synthetic hypothesis',known_limitation:'Synthetic limitation',alternative_to_test:'Synthetic alternative',state:'queued',priority:1,created_at:1,updated_at:2});
+ const routing={registry:{version:1,mode:'inventory-only',policy:{writeEnabled:false,networkEnabled:false,privateDataEnabled:false},surfaces:[{id:'innsiktsmotor',products:['premisser'],ownerRepository:'EchoNetAHA/AHA-EchoNet',sourceRequirements:['traceable-source'],publicationGate:'owner-review-and-required-ci',adapter:null,schemaStatus:'unverified',coverage:null,writeEnabled:false,blocker:'not activated'}]},validateRegistry:()=>true,targets:[{surface_id:'innsiktsmotor',product:'premisser'}],sourceBudget:1};
+ const routed=prepareGeneratorRequest({...routing,agenda,documents,id:researchId,editorialApproval:true});assert.equal(routed.status,'ready_for_generator_review');
+ const candidate=plan.candidates.find(c=>c.id===candidateId);assert.ok(candidate);
+ const mapping={schema:'aha_v32_feedback_mapping_v1',editorialApproval:true,researchId,requestDigest:hash(routed.request),reason:'Synthetic editorial mapping, not evidence.',checkpointDigest:report.checkpointDigest,planDigest:plan.planDigest,gapId:candidate.gapIds[0],candidateIds:[candidate.id]};
+ return {report,approvals,plan,agenda,routing,mapping};
+}
+function feedbackFixture(){
+ const f=fixture(),plan=seal({version:23,mode:'bounded-rfc-research-queue',candidates:f.report.jobs.map(j=>({id:j.id,priority:j.priority,gapIds:['fixture-gap']})),publicationAllowed:false,productionEnabled:false},'planDigest');
+ f.report.planDigest=plan.planDigest;f.report=reseal(f.report);f.approvals.planDigest=plan.planDigest;
+ return mappedFeedback({...f,plan,candidateId:'rfc8259'});
+}
+test('feedback binds an approved current research request to one existing mapped gap and budget',()=>{
+ const f=feedbackFixture(),a=planV32Feedback({...f,allowTestReport:true});
+ assert.deepEqual(a.pending,['rfc8259']);assert.equal(a.publicationAllowed,false);
+ assert.throws(()=>planV32Feedback({...f,mapping:{...f.mapping,gapId:'unknown'},allowTestReport:true}),/feedback_candidate_not_mapped_to_gap/);
+ assert.throws(()=>planV32Feedback({...f,mapping:{...f.mapping,candidateIds:['rfc8259','rfc1321']},allowTestReport:true}),/feedback_request_changed_or_budget_exceeded/);
+ assert.throws(()=>planV32Feedback({...f,mapping:{...f.mapping,editorialApproval:false},allowTestReport:true}),/feedback_mapping_required/);
+ const agenda=structuredClone(f.agenda);agenda.rows[0].state='proposed';
+ assert.throws(()=>planV32Feedback({...f,agenda,allowTestReport:true}),/feedback_research_not_current_or_approved/);
+});
+test('feedback rechecks permission and never starts a wave without explicit opt-in',async()=>{
+ const f=feedbackFixture();let calls=0,reads=0;
+ const args={readInputs:async()=>f,continueTargeted:async()=>{calls++;},allowTestReport:true,maxRequests:1};
+ await assert.rejects(()=>runV32Feedback(args),/feedback_configuration_or_opt_in_required/);
+ await assert.rejects(()=>runV32Feedback({...args,publicAcquisitionOptIn:true,readInputs:async()=>++reads===1?f:{...f,approvals:{...f.approvals,entries:[]}}}),/feedback_research_not_current_or_approved/);
+ assert.equal(calls,0);
+});
+test('feedback detects revoked source after a wave without claiming evidence acceptance',async()=>{
+ const f=feedbackFixture();let calls=0;
+ await assert.rejects(()=>runV32Feedback({readInputs:async()=>f,continueTargeted:async args=>{calls++;assert.deepEqual(args.candidateIds,['rfc8259']);f.approvals.entries=[];},allowTestReport:true,maxRequests:3,publicAcquisitionOptIn:true}),/feedback_research_not_current_or_approved/);
+ assert.equal(calls,1);
 });
