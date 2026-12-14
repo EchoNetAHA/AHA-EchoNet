@@ -46,3 +46,4 @@ import "../experiments/insight-reasoning/hosted-heat-followup.test.mjs";
 import "../experiments/insight-reasoning/outcome-claim-review.test.mjs";
 import "../experiments/insight-reasoning/outcome-research-plan.test.mjs";
 import "../experiments/insight-reasoning/public-evidence-extension.test.mjs";
+import "../experiments/insight-reasoning/outcome-challenge.test.mjs";
