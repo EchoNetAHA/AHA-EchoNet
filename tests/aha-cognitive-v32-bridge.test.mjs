@@ -100,7 +100,8 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const input=async()=>({...feedback,report:await readReport()});
  const targeted=args=>continueResearch({directory:cycle,acquisition,...args});
  await assert.rejects(()=>targeted({maxRequests:1,candidateIds:[selectedId],expectedPlanDigest:'wrong'}),/Continuation plan changed/);
- await assert.rejects(()=>targeted({maxRequests:1,candidateIds:['rfc99999'],expectedPlanDigest:plan.planDigest}),/Invalid targeted continuation selection/);
+ await assert.rejects(()=>targeted({maxRequests:1,candidateIds:['rfc99999'],expectedPlanDigest:plan.planDigest,expectedCheckpointDigest:before.checkpointDigest}),/Invalid targeted continuation selection/);
+ await assert.rejects(()=>targeted({maxRequests:1,candidateIds:[selectedId],expectedPlanDigest:plan.planDigest,expectedCheckpointDigest:'wrong'}),/Continuation checkpoint changed/);
  const opts={readInputs:input,continueTargeted:targeted,maxRequests:3,publicAcquisitionOptIn:true,allowTestReport:true};
  const result=await runV32Feedback(opts);assert.equal(result.retrieved,1);assert.equal(result.wavesInvoked,1);assert.equal(result.status,'feedback_awaiting_evidence_review');assert.equal(result.publicationAllowed,false);
  const after=await readReport();assert.equal(requests,7);assert.equal(after.jobs.find(j=>j.id===selectedId).state,'retrieved');assert.equal(after.jobs.find(j=>j.id===pending[0].id).state,'pending');
