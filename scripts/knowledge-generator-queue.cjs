@@ -60,11 +60,11 @@ function planQueue(registry,snapshot,previous=null,workChecks=[]){
    if(seen.has(id)){if(seen.get(id)!==signature)fail("Conflicting finding identity");continue;}seen.set(id,signature);
    const old=prev.get(id);const same=old&&evidenceKey(old.evidence)===evidenceKey(e)&&old.detail===f.detail&&old.kind===f.kind;
    const history=old?[...old.history]:[];
-   if(old&&!same)history.push({evidence:old.evidence,detail:old.detail,kind:old.kind,reviewStatus:old.reviewStatus});
+   if(old&&!same)history.push({evidence:old.evidence,detail:old.detail,kind:old.kind,reviewStatus:old.reviewStatus,...(old.reviewDecision?{reviewDecision:old.reviewDecision}:{})});
    const check=checks.get(o.surfaceId)??null;
    const reviewStatus=same?old.reviewStatus:"pending-review";
    if(!["pending-review","reviewed","dismissed"].includes(reviewStatus))fail("Invalid review status");
-   tasks.push({id,surfaceId:o.surfaceId,ownerRepository:s.ownerRepository,kind:f.kind,detail:f.detail,taskType:"review",priorityTier:policy[f.kind].tier,priorityReason:policy[f.kind].reason,evidence:e,history,reviewStatus,observationStatus:"observed",workCheck:check,dependencies:[],executionStatus:"blocked",blockers:["manual-review-only",...(check?.status==="overlap-found"?["existing-work-overlap"]:["current-work-reconciliation-required"])],productionAllowed:false});
+   tasks.push({id,surfaceId:o.surfaceId,ownerRepository:s.ownerRepository,kind:f.kind,detail:f.detail,taskType:"review",priorityTier:policy[f.kind].tier,priorityReason:policy[f.kind].reason,evidence:e,history,reviewStatus,...(same&&old.reviewDecision?{reviewDecision:old.reviewDecision}:{}),observationStatus:"observed",workCheck:check,dependencies:[],executionStatus:"blocked",blockers:["manual-review-only",...(check?.status==="overlap-found"?["existing-work-overlap"]:["current-work-reconciliation-required"])],productionAllowed:false});
   }
  }
  for(const old of prev.values())if(!seen.has(old.id))tasks.push({...old,observationStatus:observed.has(old.surfaceId)?"not-reobserved":"surface-not-reobserved",executionStatus:"blocked",blockers:["revalidation-required"],productionAllowed:false});
