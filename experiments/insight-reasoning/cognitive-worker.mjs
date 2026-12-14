@@ -81,7 +81,7 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    const opened=beginWork({state,id:taskId,documents:input.documents,graph:input.graph,graphApi,now});
    state=opened.state;
    // Excerpts are returned to the current editor only, never written to disk.
-   result=opened.status==="needs_premise_curation"?{status:opened.status,handoff:opened.handoff}:opened.status==="needs_graph_investigation"?{status:opened.status,investigation:opened.investigation}:{status:opened.status,reason:opened.reason};
+   result=opened.status==="needs_premise_curation"?{status:opened.status,handoff:opened.handoff}:["needs_graph_investigation","needs_graph_review"].includes(opened.status)?{status:opened.status,investigation:opened.investigation}:{status:opened.status,reason:opened.reason};
   }
   if(operation==="register"){
    const row=state.associations.rows.find(r=>r.id===taskId&&r.state==="curating");
