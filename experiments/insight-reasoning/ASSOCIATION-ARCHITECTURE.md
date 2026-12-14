@@ -381,3 +381,72 @@ arbeid dedupliseres; avvikende krav under samme ID blokkeres. Generatorens
 mottak og vurderingsflate bevarer evidenskravet. Pilotens tre oppgaver
 beholdes som forslag; handoff-forhåndsvisninger bruker isolerte simulerte
 købeslutninger. Ingen produksjonsgodkjenning, nye kilde- eller modellkall.
+
+## V24: aktiv etterspørring av motbevis
+
+V23-replay 49258256413 besto 55 tester og produserte tre foreslåtte
+oppgaver uten duplikater. V24 outcome-challenge.mjs bruker eksplisitte
+redaksjonelle vurderinger av den eksakte påstanden per kildedokument.
+Støtte og motbevis krever samme styrke og kontekst; svakere evidens,
+ukjent omfang, ikke vurdert og ikke omtalt holdes adskilt. En motstridende
+påstand uten tilstrekkelig styrke er ikke avgjørende motbevis. Blandede
+vurderinger merkes omstridt, ikke automatisk avgjort. Ingen stemmetelling
+som mål på sannhet eller uavhengige kilder. To nye typede forskningskrav
+(counterevidence, rival_explanation) sendes gjennom eksisterende agenda
+og generatorens review-only grensesnitt, ikke en ny kø. Aktivt søk etter
+negative resultater, usikkerhet og alternativer er planlagt, men ikke
+utført av denne mekanismen. Pilotens tre arkivutdrag omtaler ikke den
+målte kombinerte helseeffekten; dette er ikke bevis for null effekt.
+Opt-in-replay legger to forslag til de tre tidligere oppgavene uten
+nye modell- eller kildekall, og simulerer bare eierbeslutninger på kopier.
+Uavhengig semantisk vurdering, faktisk søk og produksjonsaktivering gjenstår.
+
+## V25: hypoteserevisjon med bevart kunnskapshistorie
+
+V24-replay 49266351107 besto 23 tester, fem forslag totalt, ingen
+faktiske motbevis i de tre utdragene. hypothesis-history.mjs bygger en
+hash-lenket forskningshistorie, maks 32 revisjoner per sak. Hver revisjon
+bevarer eksakt forslag, kildeversjoner, SHA-256 av utdrag, kontrollert
+katalog, redaksjonell begrunnelse og eventuelle støtte/motbevisvurderinger.
+Opptak krever eksplisitt redaksjonell godkjenning, gjeldende offentlig
+kildegrunnlag og forventet historikkhode. Endret tekst under samme
+kilderevisjon avvises. Manglende effektbelegg blir not_established,
+ikke falsifisert; konflikt blir contested. Tilbaketrekking er en
+redaksjonell beslutning, ikke et sannhetsbevis. Erstatningshypoteser
+må kontrolleres på nytt og er ikke automatisk bevist snevrere eller
+bedre. Hashkjeden er ikke digitalt signert, autorisasjonskontroll eller
+beskyttelse mot at en operatør skriver om hele kjeden. Historikken er
+kun en forskningsartefakt for uttrykkelig offentlig materiale; ingen
+produksjonslagring, personlig kunnskap eller publisering. En separat
+replay bruker tidligere artefakter og rekonstruerer fire versjoner:
+originalt modellforslag, utvidet modellforslag, vurdert utilstrekkelig
+belegg og redaksjonell erstatningshypotese. Ingen nye modellkall.
+
+## V26: samordning på tvers av trådene
+
+PR #1508 (feature/aha-cognitive-infrastructure-v1) er bygget på denne
+forsøksgrenen og eier AHA AI-delegering, kognitiv orkestrering og
+vedvarende kognitivt checkpoint. Gjenbruk den, ikke bygg en ny scheduler.
+PR #1495 (research/knowledge-revision-20261214) eier versjonert
+kunnskapsregister, eksakte avhengigheter og produktvarsler; PR #1498
+forvalter varige forskningssesjoner og gjenåpning av kunnskapshull.
+PR #1491 eier generatorens redaksjonelle QA-bro, ikke godkjent kunnskap.
+Tankekraft eier eksperimentell hypoteseforskning, kildegrunnlag og
+revisjonshistorie før eventuell faglig godkjenning. AHA AI eier
+resonnementet; vi utvikler ikke en konkurrerende KI.
+
+hypothesis-impact-preview.mjs gjenbruker eksisterende
+replayResearchKnowledge fra PR #1495 (pin 92a1a4f687b47cc0c05aafd0c851d17dea9bc0c9).
+Eksperimentell historikk er ikke det autoritative kunnskapsregisteret.
+Eksakt eksisterende claim/version/scope-binding kreves; utilstrekkelig
+belegg gir bare redaksjonell vurderingsforespørsel. Kun eksplisitt
+redaksjonell contest/withdraw som samsvarer med revisjonshistorien kan
+simuleres som en ledger-hendelse. Ingen automatisk godkjenning eller
+oppdatering av produkter, ingen nye produktkoblinger og ingen skriving.
+Tre integrasjonstester bruker den faktiske revisjonsmotoren fra den andre
+grenen, ikke en kopi. Endelig sammenslåing, autoritativt register,
+autorisasjon og leveranse av revisjonsvarsler må samordnes med eierne av
+PR #1508/#1495/#1498/#1491 før produksjon. Ikke merge eller aktiver disse
+stakkede PR-ene ukritisk. V25-replay 49267213784 besto 18 tester med fire
+historikkversjoner. Bred nettleserjobb 49267187874 feilet under installasjon
+av nettleseravhengigheter (exit 100), ikke i en påvist faglig test.
