@@ -1,0 +1,13 @@
+[Unit]
+Description=AHA fresh public generator and offline cognitive round (experimental)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=AHA_PUBLIC_ACQUISITION_OPT_IN=yes
+ExecStart=/usr/bin/node %h/aha-checkout/experiments/insight-reasoning/generator-operations.mjs run %h/.local/state/aha-generator-cognitive %h/.local/share/aha-cognitive/approved-hashes.json %h/aha-checkout
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=5min

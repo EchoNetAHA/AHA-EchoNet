@@ -1,0 +1,47 @@
+name: AHA heat followup comparison (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  followup:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-heat-followup-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: aha-heat-followup-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify comparison safeguards
+        run: node --test experiments/insight-reasoning/hosted-heat-followup.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-archive-premise-return
+          run-id: 49254220250
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-return
+      - name: Compare with original archived model response, maximum one request
+        env:
+          AHA_HEAT_FOLLOWUP_OPT_IN: 'yes'
+        run: |
+          node experiments/insight-reasoning/hosted-heat-followup.mjs "$RUNNER_TEMP/aha-return/extended-catalog.json" "$RUNNER_TEMP/aha-heat-followup.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aha-heat-followup-comparison
+          path: ${{ runner.temp }}/aha-heat-followup.json
+          if-no-files-found: ignore
+          retention-days: 7

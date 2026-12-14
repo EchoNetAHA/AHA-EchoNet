@@ -1,0 +1,32 @@
+name: AHA Tankekraft public heat experiment (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  public-heat:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-public-heat-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: aha-tankekraft-public-heat-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify local end-to-end chain before any request
+        run: node --test experiments/insight-reasoning/hosted-tankekraft-heat.test.mjs experiments/insight-reasoning/premise-discovery.test.mjs experiments/insight-reasoning/investigation-catalog.test.mjs
+      - name: Public research case, maximum two HTTP requests, no retries
+        env:
+          AHA_PUBLIC_HEAT_RESEARCH_OPT_IN: 'yes'
+        run: node experiments/insight-reasoning/hosted-tankekraft-heat.mjs

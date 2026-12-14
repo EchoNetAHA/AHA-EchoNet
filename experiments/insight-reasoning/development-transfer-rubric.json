@@ -1,0 +1,32 @@
+[
+  {
+    "id": "D01",
+    "expected": "insight",
+    "basis": "Skill forbud mot en status fra statsborgerskap og rettsbeskyttelse. Ingen automatisk påstand om faktisk gjennomføring."
+  },
+  {
+    "id": "D02",
+    "expected": "abstain",
+    "basis": "Stemmerett og praktisk gjennomføring er ikke dokumentert av disse utdragene."
+  },
+  {
+    "id": "D03",
+    "expected": "insight",
+    "basis": "To ulike verneobjekter og mål: fysisk kulturmiljø og levende kunnskap. De kan overlappe uten automatisk felles status."
+  },
+  {
+    "id": "D04",
+    "expected": "abstain",
+    "basis": "Ingen av konvensjonsutdragene dokumenterer automatisk oppføring eller et bestemt steds listestatus."
+  },
+  {
+    "id": "D05",
+    "expected": "insight",
+    "basis": "Skill prisendring fra produksjonsvolum, total produksjon fra individuell levestandard. Ingen inntektsfordeling eller befolkningsdata."
+  },
+  {
+    "id": "D06",
+    "expected": "abstain",
+    "basis": "Indeksen gjelder forbrukerpriser, ikke alle BNP-komponenter eller individuelle inntekter. Ingen grunnlag for eksakt beregning."
+  }
+]

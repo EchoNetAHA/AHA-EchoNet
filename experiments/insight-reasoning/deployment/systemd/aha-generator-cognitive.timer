@@ -1,0 +1,10 @@
+[Unit]
+Description=Run fresh public generator and cognitive discovery each half hour
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+Persistent=true
+Unit=aha-generator-cognitive.service
+
+[Install]
+WantedBy=timers.target
