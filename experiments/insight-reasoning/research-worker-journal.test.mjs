@@ -4,6 +4,7 @@ import {mkdtemp,rm,readFile,writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {reviewCollectedSource} from "./collected-source-review.mjs";
 import {reassessCollectedMechanism} from "./mechanism-reassessment.mjs";
+import {readMechanismHistory,recordMechanismReassessment} from "./mechanism-history.mjs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
@@ -226,4 +227,65 @@ test("reassessment rejects changed original catalog and duplicate evidence",asyn
  assert.equal((await reassessCollectedMechanism({...c,catalog:r.catalog})).reason,"duplicate_source_assessment");
  const stale=structuredClone(c.catalog);stale.sources[0].text+=" Changed.";
  assert.equal((await reassessCollectedMechanism({...c,catalog:stale})).reason,"original_catalog_snapshot_mismatch");
+});
+
+const historyOptions=(request,patch={})=>({directory:request.collection.archiveRoot,expectedHead:null,request,historyApproval:true,now:10,...patch});
+test("mechanism history persists a verified reassessment with no source text or reviewer names",async t=>{
+ const c=await reassessmentFixture(t),options=historyOptions(c);
+ assert.equal((await readMechanismHistory(options.directory)).count,0);
+ const r=await recordMechanismReassessment(options);
+ assert.equal(r.status,"history_recorded");assert.equal(r.entry.previous_state,"not_assessed");assert.equal(r.entry.current_state,"curated_support");
+ assert.equal(r.entry.previous_entry,null);assert.equal(r.entry.sequence,1);
+ const reopened=await readMechanismHistory(options.directory);
+ assert.equal(reopened.head,r.head);assert.deepEqual(reopened.history,r.history);
+ const raw=await readFile(join(options.directory,"mechanism-history.json"),"utf8");
+ for(const text of [returnedText,c.proposal.claim,c.collection.review.question,c.collection.review.reviewer_id,c.collection.review.review_id])assert.ok(!raw.includes(text));
+ assert.equal(r.canonical_write,false);assert.equal(r.model_calls,0);
+});
+test("mechanism history preserves a linked sequence without overwriting an inconclusive first review",async t=>{
+ const c=await reassessmentFixture(t);
+ const first={...c,collection:{...c.collection,review:{...c.collection.review,relation:"uncertain",locator:null}}};
+ const a=await recordMechanismReassessment(historyOptions(first));
+ assert.equal(a.status,"history_recorded");assert.equal(a.entry.current_state,"not_assessed");
+ const second={...c,catalog:a.reassessment.catalog,collection:{...c.collection,review:{...c.collection.review,review_id:"second-review",statement:"A different synthetic capacity premise."}}};
+ const b=await recordMechanismReassessment(historyOptions(second,{expectedHead:a.head,now:11}));
+ assert.equal(b.status,"history_recorded");assert.equal(b.history.entries.length,2);
+ assert.deepEqual(b.history.entries[0],a.entry);
+ assert.equal(b.entry.previous_entry,a.head);assert.equal(b.entry.previous_digest,a.entry.next_digest);assert.equal(b.entry.current_state,"curated_support");
+});
+test("history rejects stale head, changed catalog, different hypothesis and backward time",async t=>{
+ const c=await reassessmentFixture(t),o=historyOptions(c),a=await recordMechanismReassessment(o);
+ assert.equal(a.status,"history_recorded");
+ assert.equal((await recordMechanismReassessment(o)).reason,"stale_history_head");
+ assert.equal((await recordMechanismReassessment({...o,expectedHead:a.head})).reason,"history_catalog_mismatch");
+ assert.equal((await recordMechanismReassessment({...o,expectedHead:a.head,now:9})).reason,"history_time_reversal");
+ assert.equal((await recordMechanismReassessment({...o,expectedHead:a.head,request:{...c,proposal:{...c.proposal,claim:"Changed hypothesis"}}})).reason,"history_proposal_mismatch");
+ assert.equal((await readMechanismHistory(o.directory)).count,1);
+});
+test("history write requires explicit consent and valid collected evidence",async t=>{
+ const c=await reassessmentFixture(t),o=historyOptions(c);
+ assert.equal((await recordMechanismReassessment({...o,historyApproval:false})).reason,"explicit_history_approval_required");
+ const bad={...c,collection:{...c.collection,editorialApproval:false}};
+ assert.equal((await recordMechanismReassessment({...o,request:bad})).reason,"explicit_editorial_review_required");
+ assert.equal((await readMechanismHistory(o.directory)).count,0);
+});
+test("modified history and existing exclusive lock cannot be silently overwritten",async t=>{
+ const c=await reassessmentFixture(t),o=historyOptions(c);
+ await writeFile(join(o.directory,"mechanism-history.lock"),"held");
+ assert.equal((await recordMechanismReassessment(o)).reason,"history_locked");
+ await rm(join(o.directory,"mechanism-history.lock"));
+ const a=await recordMechanismReassessment(o);assert.equal(a.status,"history_recorded");
+ const path=join(o.directory,"mechanism-history.json"),tampered=structuredClone(a.history);
+ tampered.entries[0].current_state="contradicted";
+ await writeFile(path,JSON.stringify(tampered));
+ await assert.rejects(()=>readMechanismHistory(o.directory),/history_integrity_failure/);
+ assert.equal((await recordMechanismReassessment({...o,expectedHead:a.head})).status,"blocked");
+ assert.deepEqual(JSON.parse(await readFile(path,"utf8")),tampered);
+});
+test("concurrent history writers cannot commit two revisions against the same head",async t=>{
+ const c=await reassessmentFixture(t),o=historyOptions(c);
+ const results=await Promise.all([recordMechanismReassessment(o),recordMechanismReassessment(o)]);
+ assert.equal(results.filter(r=>r.status==="history_recorded").length,1);
+ assert.ok(results.some(r=>["history_locked","stale_history_head"].includes(r.reason)));
+ assert.equal((await readMechanismHistory(o.directory)).count,1);
 });
