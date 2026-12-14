@@ -41,3 +41,32 @@ test("provider exception details are not exposed in diagnostic results",async()=
  const r=await runMechanismTrial({client:{responses:{create:async()=>{throw Error("synthetic private detail");}}},model:"mock",input,optIn:true});
  assert.deepEqual(r.diagnostic,{stage:"baseline_request",code:"provider_or_runtime_error"});assert.equal(JSON.stringify(r).includes("synthetic private detail"),false);
 });
+
+const spanConcepts=()=>({concepts:concepts.concepts.map((c,i)=>({...c,evidence:[i===2?"S2_1":"S1_1"]})),relations:[]});
+const spanMechanisms=()=>{const p=make();p.candidates[0].evidence=["S1_1","S2_1"];return p;};
+test("span-based trial resolves evidence in both stages without model-authored quotation",async()=>{
+ const requests=[],replies=["Baseline",JSON.stringify(spanConcepts()),JSON.stringify(spanMechanisms())];
+ const r=await runMechanismTrial({client:{responses:{create:async req=>{requests.push(req);return {status:"completed",output_text:replies.shift()};}}},model:"mock",input,optIn:true,anchorMode:"span_ids"});
+ assert.equal(r.status,"paired_trial_ready");assert.equal(r.calls,3);
+ assert.equal(r.structured.concepts.concepts[0].evidence[0].quote,sources[0].text);
+ assert.equal(r.structured.candidates[0].evidence[1].quote,sources[1].text);
+ assert.deepEqual(JSON.parse(requests[1].input[1].content).source_spans.map(s=>s.span_id),["S1_1","S2_1"]);
+ assert.deepEqual(requests[2].text.format.schema.properties.candidates.items.properties.evidence.items.enum,["S1_1","S2_1"]);
+});
+test("unknown source span is rejected before mechanism call",async()=>{
+ const p=spanConcepts();p.concepts[0].evidence=["S9_1"];const replies=["Baseline",JSON.stringify(p)];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids"});
+ assert.equal(r.calls,2);assert.equal(r.diagnostic.code,"unknown_source_span");
+});
+test("duplicate or unknown mechanism spans cannot become evidence",async()=>{
+ for(const evidence of [["S1_1","S1_1"],["S9_1"]]){
+  const p=spanMechanisms();p.candidates[0].evidence=evidence;const replies=["Baseline",JSON.stringify(spanConcepts()),JSON.stringify(p)];
+  const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids"});
+  assert.equal(r.status,"blocked");assert.equal(r.diagnostic.code,evidence.length===2?"invalid_span_selection":"unknown_source_span");
+ }
+});
+test("span selection cannot bypass concept structure checks",async()=>{
+ const p=spanConcepts();p.concepts[0].definition="";const replies=["Baseline",JSON.stringify(p)];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids"});
+ assert.equal(r.diagnostic.code,"invalid_discovered_concept");assert.equal(r.calls,2);
+});
