@@ -7,7 +7,8 @@ permissions:
 jobs:
   mechanism-comparison:
     if: >-
-      github.event.label.name == 'aha-mechanism-trial-opt-in' &&
+      (github.event.label.name == 'aha-mechanism-trial-opt-in' ||
+      github.event.label.name == 'aha-mechanism-hosted-trial-opt-in') &&
       github.event.pull_request.number == 1442 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
@@ -33,6 +34,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AHA_RESEARCH_MODEL: ${{ vars.AHA_RESEARCH_MODEL || 'gpt-4.1-mini' }}
           AHA_PUBLIC_RESEARCH_OPT_IN: 'yes'
+          AHA_MECHANISM_PROVIDER: ${{ github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' && 'hosted' || 'direct' }}
+          AHA_HOSTED_RESEARCH_OPT_IN: ${{ github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' && 'yes' || 'no' }}
         run: |
           mkdir -p "$RUNNER_TEMP/aha-mechanism"
           node experiments/insight-reasoning/run-mechanism-trial.mjs > "$RUNNER_TEMP/aha-mechanism/results.jsonl"
@@ -50,7 +53,7 @@ jobs:
             const corpus=JSON.parse(fs.readFileSync("experiments/insight-reasoning/development-transfer-public.json","utf8"));
             const {sheet,key,errors}=packMechanismReview({rows,corpus,secret:randomBytes(32).toString("hex")});
             fs.writeFileSync(dir+"/reviewer.json",JSON.stringify(sheet,null,2));
-            fs.writeFileSync(dir+"/coordinator.json",JSON.stringify({key,errors},null,2));
+            fs.writeFileSync(dir+"/coordinator.json",JSON.stringify({key,errors,provider:rows[0]?.provider,model:rows[0]?.result?.model??null,strict_schema_enforced_by_provider:rows[0]?.strict_schema_enforced_by_provider,token_limit_enforced_by_client_request:rows[0]?.token_limit_enforced_by_client_request},null,2));
             console.log(JSON.stringify({complete_pairs:sheet.length,incomplete_cases:errors.length,independent_review_required:true}));
           '
       - uses: actions/upload-artifact@v4
