@@ -11,6 +11,7 @@ import {runOfflineCognitiveDiscovery} from "./run-cognitive-cycle.mjs";
 import {readPersistentResearchAgenda} from "./cognitive-worker.mjs";
 import {runIntegratedResearchRound} from "./generator-integrated-round.mjs";
 import {validateLiving} from "./living-collections.mjs";
+import {validateScientificPlanning} from "../../server/ahaResearchGraphAdapter.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const fail=r=>{throw Error(r)};
 const absolute=x=>typeof x==="string"&&isAbsolute(x);
@@ -18,7 +19,7 @@ const outside=(root,p)=>{const r=relative(root,p);return r===".."||r.startsWith(
 const time=x=>Number.isSafeInteger(x)&&x>=0;
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const statusSchema="aha_research_host_status_v1";
-const known=new Set(["host_configuration_invalid","host_private_path_required","host_input_changed","host_network_opt_in_required","host_clock_invalid","host_status_invalid","host_test_delivery_forbidden","host_worker_unavailable","integrated_context_changed","integrated_review_history_changed","v32_input_changed_during_round","v32_explicit_approval_required","v32_approved_item_not_current","v32_approved_excerpt_not_current","v32_read_only_report_required","source_revision_required","snapshot_changed_during_cycle","clock_regression"]);
+const known=new Set(["invalid_public_graph_review_inventory","host_configuration_invalid","host_private_path_required","host_input_changed","host_network_opt_in_required","host_clock_invalid","host_status_invalid","host_test_delivery_forbidden","host_worker_unavailable","integrated_context_changed","integrated_review_history_changed","v32_input_changed_during_round","v32_explicit_approval_required","v32_approved_item_not_current","v32_approved_excerpt_not_current","v32_read_only_report_required","source_revision_required","snapshot_changed_during_cycle","clock_regression"]);
 const safe=e=>e?.code==="EEXIST"?"worker_locked":e?.code==="ENOENT"?"required_input_unavailable":known.has(e?.message)?e.message:"research_round_failed";
 async function privateJson(file,limit){
  const h=await open(file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
@@ -39,6 +40,7 @@ async function privateDirectory(p,root,create=false){
 function validateConfig(c){
  if(c?.schema!=="aha_research_host_v1"||![c.stateDirectory,c.generatorRoot,c.cycleDirectory].every(absolute)||!Number.isInteger(c.maxSourceRequests)||c.maxSourceRequests<0||c.maxSourceRequests>3||![true,false].includes(c.publicAcquisitionApproved)||c.maxSourceRequests>0&&!c.publicAcquisitionApproved||!Number.isInteger(c.sourceBudget)||c.sourceBudget<1||c.sourceBudget>12||!Array.isArray(c.conceptBindings)||c.conceptBindings.length>512||!c.approvals)fail("host_configuration_invalid");
  validateLiving(c.subscriptions);
+ if(c.scientificPlanning!==undefined)validateScientificPlanning(c.scientificPlanning);
  if(c.delivery!==undefined&&(c.delivery?.deliveryApproved!==true||!absolute(c.delivery.file)||typeof c.delivery.ownerId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.delivery.ownerId)))fail("host_configuration_invalid");
  return c;
 }
@@ -125,7 +127,7 @@ export async function runResearchHost({configFile,checkout=process.cwd(),network
    const lane=join(directory,"generator-v32",report.checkpointDigest);
    const readCurrent=async()=>{
     const c=await stable(),s=await readPersistentResearchAgenda({directory:lane});
-    return {approvals:c.approvals,agenda:s.agenda,routing,subscriptions:c.subscriptions,conceptBindings:c.conceptBindings};
+    return {approvals:c.approvals,agenda:s.agenda,routing,subscriptions:c.subscriptions,conceptBindings:c.conceptBindings,scientificPlanning:c.scientificPlanning};
    };
    const round=await runIntegratedResearchRound({directory,generatorRoot,cycleDirectory,readCurrent,delivery:config.delivery?{...config.delivery,checkout:root}:undefined,clock,testAcquisition,allowTestReport});
    const {sourceRequests,...inventory}=round;
