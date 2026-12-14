@@ -12,7 +12,7 @@ overskriving, migrering eller aktivering i produksjon.
 | ahaInsightRelationClassifierV2 | Resonans/ekvivalenskandidater | Gjenbrukt via projeksjonsmotor |
 | ahaInsightSaturationV2 | Kvalitetsberedskap; senere metningssignaler | Gjenbrukt via projeksjonsmotor |
 | ahaSemanticProjectionsV2 | Liste-, sti-, begreps- og tankekartforhåndsvisning | Koblet til forskningsbro |
-| ahaKnowledgeGraphIntelligence | Kunnskapshull, lenkeforslag og grafanalyse | Planlagt, ikke koblet |
+| ahaKnowledgeGraphIntelligence | Kunnskapshull, lenkeforslag og grafanalyse | Koblet til separat lokal signalfunksjon |
 | metaInsightsEngine | Mønstre, spenninger og tematisk analyse | Planlagt, ikke koblet |
 | ahaLists / ahaPaths / ahaMindmap | Brukerens eksisterende organisering | Bevares uendret |
 | Tidligere synteseregler | Eventuelle undersøkelseskandidater, ikke sannhetsautoritet | Ikke koblet |
@@ -52,3 +52,31 @@ oppdatering av lister/stier eller automatisk innsiktsgodkjenning. Nettleseren
 kan ikke garanteres å kjøre når appen er lukket. En vedvarende kø og eventuell
 serverarbeider krever en separat personvern- og ressursbeslutning; privat
 materiale må ikke sendes til serveren som følge av denne omorganiseringen.
+
+## Lokal kø og grafdiagnostikk
+
+tankekraft-queue.mjs har en eksplisitt lokal lagringsadapter under
+aha_tankekraft_research_queue_v1. Køen lagrer kun metadata, kildeidentitet,
+URL, revisjon og prosessstatus. Kildetekst hentes fra gjeldende godkjent
+snapshot ved handoff. Gjentatt oppdagelse hopper over alle kjente
+revisjonspar, også ferdige og avviste. Endret revisjon gjør gamle
+kvitteringer utdaterte og åpner for ny behandling. Tilbaketrukket
+godkjenning eller eksplisitt sletting fjerner berørte køposter.
+Fravær i delvis snapshot skal ikke tolkes som sletting. Aldste
+tilgjengelige oppgave velges først; kapasitet og passbudsjett er begrenset.
+"done" betyr at arbeidsoppgaven er avsluttet, ikke at en innsikt er sann.
+
+Kildeidentitet forutsetter at dataleverandøren oppdaterer revisjonen ved
+innholdsendringer. Køen er enkeltklientorientert og har ikke låsing på
+tvers av nettleserfaner. Den er ikke aktivert i produktet.
+
+graph-signals.mjs gjenbruker de gamle, rene funksjonene
+detectKnowledgeGaps og suggestMissingLinks på en begrenset, godkjent graf.
+Signalene er prioriterte undersøkelsesforslag med nodereferanser, ikke
+sannhetsvurderinger. De har foreløpig separat resultatliste og er ikke
+lagt inn i kildeparkøen. Ingen gamle grafer, lister eller stier endres.
+
+Gjenstår: hendelsesintegrasjon i AHA, separate grafoppgavetyper i
+undersøkelseskøen, lokal arbeidssyklus og eksplisitt kontrollert
+tilbakeføring. Ingen serverarbeider, automatisk modellkjøring eller
+automatisk lagring av produktdata er aktivert.
