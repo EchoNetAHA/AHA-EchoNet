@@ -17,7 +17,7 @@ export function planCognitiveCycle({agenda,...options}){
   policy:{model_calls:0,canonical_write:false,signals_are_evidence:false}};
 }
 const blocked=(reason,calls=0)=>({status:"blocked",reason,delegations:calls,canonical_write:false});
-const publicOnly=d=>d?.public_research_approved===true&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));
+const publicOnly=d=>d?.public_research_approved===true&&d.local_discovery_only!==true&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));
 function permitted(context){
  return context.opened_sources.every(s=>context.documents.some(d=>d.id===s.record_id&&publicOnly(d)));
 }

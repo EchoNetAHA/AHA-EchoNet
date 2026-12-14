@@ -32,3 +32,12 @@ jobs:
         env:
           AHA_GENERATOR_ROOT: generator-reference
         run: node --test tests/aha-cognitive-generator-bridge.test.mjs
+      - uses: actions/checkout@v5
+        with:
+          ref: d8cb8758208556a53a26e2446118ab73e8ad6345
+          path: generator-v32-reference
+          persist-credentials: false
+      - name: Verify actual generator V32 continuation compatibility (offline transport)
+        env:
+          AHA_GENERATOR_V32_ROOT: generator-v32-reference
+        run: node --test tests/aha-cognitive-generator-continuation.test.mjs

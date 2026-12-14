@@ -8,7 +8,7 @@ import {runCatalogCase} from "./hosted-catalog-proposal.mjs";
 const MODEL="gpt-4.1-mini-2025-04-14";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const blocked=(reason,calls=0)=>({status:"comparison_blocked",reason,requests:calls,canonical_write:false,publicationAllowed:false});
-const publicDoc=d=>d?.approved_for_local_analysis===true&&d.public_research_approved===true&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));
+const publicDoc=d=>d?.approved_for_local_analysis===true&&d.public_research_approved===true&&d.local_discovery_only!==true&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));
 export function freezeMemoryComparisonContext(context){
  const c=prepareInvestigationCatalog(context);
  if(c.status!=="ready_for_proposal"||!context.opened_sources.every(s=>context.documents.some(d=>d.id===s.record_id&&publicDoc(d))))throw Error("current_public_catalog_required");
