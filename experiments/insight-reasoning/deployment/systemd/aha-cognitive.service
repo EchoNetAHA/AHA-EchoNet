@@ -1,0 +1,10 @@
+[Unit]
+Description=AHA offline cognitive discovery (experimental)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node %h/aha-checkout/experiments/insight-reasoning/run-scheduled-cognitive-round.mjs %h/.local/state/aha-cognitive %h/.local/share/aha-cognitive/snapshot-envelope.json
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=5min
