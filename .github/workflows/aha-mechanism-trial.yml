@@ -52,8 +52,9 @@ jobs:
             const rows=fs.readFileSync(dir+"/results.jsonl","utf8").split("\n").filter(Boolean).map(JSON.parse);
             const corpus=JSON.parse(fs.readFileSync("experiments/insight-reasoning/development-transfer-public.json","utf8"));
             const {sheet,key,errors}=packMechanismReview({rows,corpus,secret:randomBytes(32).toString("hex")});
+            const case_status=corpus.map(c=>{const r=rows.find(r=>r.id===c.id)?.result;return {id:c.id,status:r?.status??"not_attempted",calls:r?.calls??0,reason:r?.reason??null,diagnostic:r?.diagnostic??null};});
             fs.writeFileSync(dir+"/reviewer.json",JSON.stringify(sheet,null,2));
-            fs.writeFileSync(dir+"/coordinator.json",JSON.stringify({key,errors,provider:rows[0]?.provider,model:rows[0]?.result?.model??null,strict_schema_enforced_by_provider:rows[0]?.strict_schema_enforced_by_provider,token_limit_enforced_by_client_request:rows[0]?.token_limit_enforced_by_client_request},null,2));
+            fs.writeFileSync(dir+"/coordinator.json",JSON.stringify({key,errors,case_status,provider:rows[0]?.provider,model:rows[0]?.result?.model??null,strict_schema_enforced_by_provider:rows[0]?.strict_schema_enforced_by_provider,token_limit_enforced_by_client_request:rows[0]?.token_limit_enforced_by_client_request},null,2));
             console.log(JSON.stringify({complete_pairs:sheet.length,incomplete_cases:errors.length,independent_review_required:true}));
           '
       - uses: actions/upload-artifact@v4
