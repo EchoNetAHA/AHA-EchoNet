@@ -9,7 +9,7 @@ const MODEL="gpt-4.1-mini-2025-04-14";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const blocked=(reason,calls=0)=>({status:"comparison_blocked",reason,requests:calls,canonical_write:false,publicationAllowed:false});
 const publicDoc=d=>d?.approved_for_local_analysis===true&&d.public_research_approved===true&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));
-function frozen(context){
+export function freezeMemoryComparisonContext(context){
  const c=prepareInvestigationCatalog(context);
  if(c.status!=="ready_for_proposal"||!context.opened_sources.every(s=>context.documents.some(d=>d.id===s.record_id&&publicDoc(d))))throw Error("current_public_catalog_required");
  const memory=prepareCognitiveResearchContext(context);
@@ -20,10 +20,10 @@ export async function compareResearchMemory({caseId,readCurrent,fetcher,publicRe
  if(publicResearchOptIn!==true||comparisonOptIn!==true)return blocked("explicit_comparison_opt_in_required");
  if(typeof caseId!=="string"||!caseId.trim()||caseId.length>100||typeof readCurrent!=="function"||typeof fetcher!=="function"||typeof orderKey!=="string"||orderKey.length<16||!Number.isSafeInteger(now)||now<0)return blocked("invalid_comparison_configuration");
  let original;
- try{original=frozen(await readCurrent());}catch(e){return blocked(e.message==="nonempty_current_memory_required"?e.message:"current_public_catalog_required");}
+ try{original=freezeMemoryComparisonContext(await readCurrent());}catch(e){return blocked(e.message==="nonempty_current_memory_required"?e.message:"current_public_catalog_required");}
  const order=createHmac("sha256",orderKey).update(caseId).digest()[0]%2?["memory","control"]:["control","memory"];
  const arms={};let requests=0;
- const unchanged=async()=>{try{return frozen(await readCurrent()).identity===original.identity;}catch{return false;}};
+ const unchanged=async()=>{try{return freezeMemoryComparisonContext(await readCurrent()).identity===original.identity;}catch{return false;}};
  for(const arm of order){
   if(!await unchanged())return blocked("comparison_context_changed",requests);
   const researchContext=arm==="memory"?original.memory:{previous_work:[],previous_hypotheses:[],verification:"review_context_only_not_evidence"};
@@ -36,7 +36,7 @@ export async function compareResearchMemory({caseId,readCurrent,fetcher,publicRe
   if(!await unchanged())return blocked("comparison_context_changed",requests);
   if(out.status!=="completed"||out.result?.status!=="proposal"||count!==1||out.trace?.[0]?.model!==MODEL)return blocked("comparison_arm_unavailable",requests);
   let checked;
-  try{const current=await readCurrent();if(frozen(current).identity!==original.identity)return blocked("comparison_context_changed",requests);checked=checkInvestigationDraft({...current,proposal:out.result.research_proposal});}
+  try{const current=await readCurrent();if(freezeMemoryComparisonContext(current).identity!==original.identity)return blocked("comparison_context_changed",requests);checked=checkInvestigationDraft({...current,proposal:out.result.research_proposal});}
   catch{return blocked("comparison_context_changed",requests);}
   if(checked.status!=="proposal"||!await unchanged())return blocked("comparison_context_changed",requests);
   arms[arm]={proposal:structuredClone(out.result.research_proposal),elapsed_ms:Math.max(0,Math.round(performance.now()-started)),semantic_conclusion:"not_verified"};
