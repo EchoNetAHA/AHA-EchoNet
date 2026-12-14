@@ -265,3 +265,7 @@ evaluator må kontrollere eventuell lekkasje. Samme instruksjoner i begge
 armer er en kontrollert forsøksbeslutning, ikke sammenligning med helt
 ordinær chat. Fire offline regresjonstester bruker syntetiske modellsvar.
 Ingen ekte modellkall, holdout-resultater eller produksjonsaktivering.
+
+## V21 – blind vurdering av forskningshukommelsens merverdi
+
+memory-review.mjs pakker planlagte saker til blind vurdering ved hjelp av eksisterende blindMemoryComparison, og bruker score fra blind.mjs med kontroll som baseline og minnearm som reasoning. Fem eksisterende kriterier, 0–2 per kriterium, alvorlige feil og faglig begrunnet avståelse. Hele saklisten må registreres før svarinnhenting; pakkens planhash beskytter mot utilsiktede endringer etter pakking, ikke mot etterfølgende valg av plan før pakking. Manglende eller blokkerte sammenligninger beholdes som manglende, og ufullstendige vurderinger gir ingen forbedringsrater. To ulike vurdererreferanser med erklært uavhengighet og blindhet; dette er ikke autentisert identitet. Vurderingsark og privat nøkkel holdes adskilt. Begge vurderernes resultater og uenighet rapporteres separat; ingen automatisk faglig godkjenning, gjennomsnitt som skjuler alvorlige feil eller publisering. Fire syntetiske offline tester. Faktiske holdout-data, uavhengige fagvurderere og reelle modellresultater gjenstår.
