@@ -363,3 +363,21 @@ katalog. Full reproduksjon bekrefter beregningssporet, ikke sannheten i
 hypotesen. Originalt materiale lagres fortsatt separat, og arkiver som
 har utløpt kan ikke rekonstrueres fra historikkens hashverdier alene.
 Ingen nettforespørsler, modellkall eller kanonisk skriving.
+
+## V23: målrettet forskning etter manglende effektbelegg
+
+V22-replay 49256758522 besto seks tester og identifiserte manglende
+direkte utfallsbelegg i den faktiske oppfølgingsresponsen. En anbefaling
+kunne ikke fungere som dokumentasjon av effekt. outcome-research-plan.mjs
+beregner nye forskningsspørsmål fra en ny kontroll av den eksplisitte
+redaksjonelle effektvurderingen. Ved kausal påstand kreves direkte
+utfallsbelegg, sammenlignende effektbelegg og observasjoner av kontekst.
+Ved observasjonspåstand kreves ikke automatisk kausal evidens. Ukjent
+omfang krever avklaring, ikke kildebestilling. Hvert oppgaveforslag har
+typet evidenskrav og fem kontekstfelt. Eksisterende forskningsagenda
+støtter nå to til åtte kildeversjoner; de må samsvare med eksakt
+katalogtekst og eksplisitt offentlig godkjenning ved opptak. Identisk
+arbeid dedupliseres; avvikende krav under samme ID blokkeres. Generatorens
+mottak og vurderingsflate bevarer evidenskravet. Pilotens tre oppgaver
+beholdes som forslag; handoff-forhåndsvisninger bruker isolerte simulerte
+købeslutninger. Ingen produksjonsgodkjenning, nye kilde- eller modellkall.
