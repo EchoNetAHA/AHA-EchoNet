@@ -82,3 +82,14 @@ rapporteres aggregert i CLI. Ingen automatisk produktoppdatering eller
 bruk av private data. Fire nye restart- og revisjonstester dekker reelle
 legacy-projeksjoner med syntetiske innsikter. Produksjonsgrensesnitt,
 autoritativ snapshot-leverandør og planlagt kjøring gjenstår.
+
+## V5 – revisjonskontinuitet ved utilgjengelig organisering
+
+Midlertidig utilgjengelig organisasjonsgrunnlag beholder siste kjente
+innsiktsfingeravtrykk i checkpointet, men brukes aldri til å rekonstruere
+eller vise gamle innsikter. Ved neste komplette snapshot kontrolleres
+revisjonsintegriteten før nye visninger beregnes. Fullstendig snapshot
+erstatter de beholdte fingeravtrykkene; tilbakekalte eller foreldede
+innsikter faller da ut. To regresjonstester dekker flere utilgjengelige
+kjøringer, endring uten revisjon, og tilbakekalt kilde ved gjenoppretting.
+Ingen nye modeller, lagringsregistre eller produksjonskoblinger.
