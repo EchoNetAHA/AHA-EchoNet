@@ -2,6 +2,7 @@
 // Admission must pass the current investigation catalog. Research questions
 // are hypotheses to investigate, never new evidence or approved insights.
 import {prepareFollowup} from "./investigation-followup.mjs";
+import {planExplanatoryInvestigation} from "./mechanism-register.mjs";
 const SCHEMA="aha_research_agenda_v1",MAX=128;
 const time=x=>Number.isSafeInteger(x)&&x>=0;
 const str=x=>typeof x==="string"&&x.trim().length>0&&x.length<=3000;
@@ -59,4 +60,35 @@ export function changeResearch({agenda,documents,id,to,now,priority}){
  if(!r||!currentResearch({agenda:q,documents}).some(x=>x.id===id)||now<r.updated_at||!transitions[r.state].includes(to))return {status:"blocked",reason:"research_transition_unavailable",agenda:q};
  r.state=to;r.updated_at=now;if(priority!==undefined)r.priority=priority;
  return {status:"updated",agenda:validateResearchAgenda(q)};
+}
+
+// A mechanism-specific follow-up must originate in the same checked draft
+// and the current source snapshot. Register questions only, never evidence.
+// The ordinary review/queue transitions and generator gate still apply.
+export function enqueueMechanismResearch({agenda,now,priority=1,proposal,mechanism,editorialApproval=false,...context}={}){
+ if(!time(now)||![1,2,3].includes(priority))fail("invalid_research_options");
+ const q=reconcileResearchAgenda({agenda,documents:context.documents});
+ const blocked=reason=>({status:"blocked",reason,agenda:q,registered:0,model_calls:0,source_requests:0});
+ if(editorialApproval!==true)return blocked("explicit_editorial_approval_required");
+ const checked=prepareFollowup({...context,proposal});
+ if(checked.status!=="proposed_research")return blocked(checked.reason);
+ if(!mechanism||mechanism.claim!==checked.hypothesis_to_test||mechanism.boundary!==checked.known_limitation||mechanism.alternative!==checked.alternative_to_test||mechanism.next_check!==checked.question)return blocked("mechanism_draft_mismatch");
+ if(!checked.source_refs.every(ref=>context.documents.some(d=>matches(ref,d)&&d.public_research_approved===true)))return blocked("public_editorial_sources_required");
+ // Recompute from the validated hypothesis. No external plan, catalog,
+ // or model-supplied assessment may mark any check as supported here.
+ const plan=planExplanatoryInvestigation({proposal:mechanism});
+ if(plan.status!=="research_gaps_identified"||!Array.isArray(plan.tasks)||!plan.tasks.length)return blocked("invalid_mechanism_research_plan");
+ const source_refs=checked.source_refs.slice().sort((a,b)=>a.record_id.localeCompare(b.record_id));
+ const rows=[];
+ for(const task of plan.tasks){
+  const question=task.question+" Mekanisme: "+plan.mechanism_id+". Kontroll: "+task.check_id+". Hypotese: "+checked.hypothesis_to_test;
+  const limitation=checked.known_limitation+" Kontroll "+task.check_id+": "+task.state+". Minste evidensstyrke: "+task.minimum_strength+". Ikke faglig verifisert.";
+  if(!str(question)||!str(limitation))return blocked("mechanism_question_size_limit");
+  const id=idOf(source_refs,question);
+  rows.push({id,parent_task_id:checked.parent_task_id,source_refs,question,hypothesis_to_test:checked.hypothesis_to_test,known_limitation:limitation,alternative_to_test:checked.alternative_to_test,state:"proposed",priority,created_at:now,updated_at:now});
+ }
+ const fresh=rows.filter(row=>!q.rows.some(r=>r.id===row.id));
+ if(q.rows.length+fresh.length>MAX)return {...blocked("capacity_reached"),status:"capacity_reached"};
+ q.rows.push(...fresh);
+ return {status:fresh.length?"registered":"already_registered",agenda:validateResearchAgenda(q),ids:rows.map(r=>r.id),registered:fresh.length,model_calls:0,source_requests:0,automatic_collection:false};
 }
