@@ -75,3 +75,16 @@ test("V17 adds eight distinct public source pairs with separate balanced labels"
  const prior=new Set(parts.slice(0,-1).flat().map(key)),seen=new Set();
  for(const x of c){validateCase(x);assert.equal(x.public_sources,true);assert.ok(!prior.has(key(x))&&!seen.has(key(x)));seen.add(key(x));assert.ok(x.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section));}
 });
+
+test("V18 completes sixty distinct development URL pairs with balanced new labels",async()=>{
+ const names=["calibration-public.json","development-transfer-public.json","development-v13-public.json","development-v14-public.json","development-v15-public.json","development-v16-public.json","development-v17-public.json","development-v18-public.json"];
+ const parts=await Promise.all(names.map(read)),all=parts.flat(),c=parts.at(-1),r=await read("development-v18-rubric.json");
+ const key=x=>x.sources.map(s=>s.url).sort().join("|");
+ assert.equal(all.length,86);assert.equal(new Set(all.map(x=>x.id)).size,86);assert.equal(new Set(all.map(key)).size,60);
+ assert.equal(c.length,10);assert.deepEqual(c.map(x=>x.id),r.map(x=>x.id));assert.equal(r.filter(x=>x.expected==="insight").length,5);assert.equal(r.filter(x=>x.expected==="abstain").length,5);
+ const prior=new Set(parts.slice(0,-1).flat().map(key)),seen=new Set();
+ for(const x of c){validateCase(x);assert.equal(x.public_sources,true);assert.ok(!prior.has(key(x))&&!seen.has(key(x)));seen.add(key(x));assert.ok(x.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section&&s.verification_scope==="indexed_source_excerpt"));}
+ const rubrics=await Promise.all(["calibration-rubric.json","development-transfer-rubric.json",...Array.from({length:6},(_,i)=>"development-v"+(13+i)+"-rubric.json")].map(read));
+ const labels=rubrics.flat();assert.equal(labels.length,86);assert.deepEqual(all.map(x=>x.id).sort(),labels.map(x=>x.id).sort());
+ assert.ok(labels.every(x=>["insight","abstain"].includes(x.expected)&&typeof x.basis==="string"&&x.basis.length>0));
+});
