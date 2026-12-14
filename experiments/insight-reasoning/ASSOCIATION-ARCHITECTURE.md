@@ -215,3 +215,21 @@ faktiske register- og kødata testes mot hovedgrensrevisjon
 bd242253c4394c1cd52c73a90ef9e942d9ed85f9. Integrering i generatorens egen
 runtime og varig mottak av forskningsoppgaver krever fortsatt en felles
 kontrakt med generatorens utviklingsarbeid.
+
+## Varig lokalt kontrollpunkt V16
+
+research-checkpoint.mjs lagrer en eksplisitt godkjent forskningsagenda
+under en isolert lokal nøkkel. Kun lokalt importerte utdrag med
+public_research_approved og gjeldende analysesamtykke kan brukes.
+Forskningsspørsmål, hypoteser, begrensninger, status og kildereferanser
+lagres; kildeteksten og premissutdragene lagres ikke som egne felt.
+Operatøren må påse at redaksjonell tekst ikke inneholder privat materiale.
+Gjenopptak krever alle refererte kilder med identisk URL, revisjon og
+SHA-256 av kildeteksten. Manglende/endret/tilbakekalt kilde blokkerer
+hele gjenopptaket; lagret kontrollpunkt slettes ikke automatisk.
+Avbrutt innhenting returneres til ventende kø, ikke en påstått aktiv jobb.
+Samtidige lagringsforsøk sjekkes mot tidligere kontrollpunkt; nettleserens
+Web Locks brukes dersom tilgjengelig. Uten Web Locks er sjekken optimistisk,
+ikke atomisk. Ingen garanti mot annen kode eller manuell manipulering av
+lokal lagring. Brukeren kan slette kontrollpunktet eksplisitt.
+Ingen serverdrift, synkronisering, automatisk innhenting eller produksjon.
