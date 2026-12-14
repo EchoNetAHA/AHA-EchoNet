@@ -197,3 +197,21 @@ Dekning forblir ukjent, adaptere inaktive og eierens publiseringsport
 uendret. En egen CI-jobb bruker det faktiske registeret og validatoren
 fra hovedgrenens revisjon 7060e392e18b2412c90a0c76917a55dd770c20d5.
 Generatorens runtime og vedvarende mottakskø er ennå ikke koblet til.
+
+## Samlet vurderingsflate V15
+
+Kunnskapsgeneratorens V3 planQueue produserer inventarbaserte
+vurderingsoppgaver med Git commit/blob-proveniens, ikke forskningsjobber.
+generator-review-bridge.mjs gjenbruker planQueue og viser forskningsforslag
+som en separat type i samme avledede vurderingsmodell. Eksisterende
+inventarkø bevares uendret; det fabrikeres ikke inventarfunn eller Git-belegg.
+Forslag bygges på nytt fra gjeldende, godkjent forskningsagenda og kilder.
+Målflatenes eksisterende oppgaver vises som avstemmingsreferanser, ikke
+som bevis på faktisk duplikat. Identiske forespørsler dedupliseres;
+konfliktende parametre for samme identitet avvises. Eiergjennomgang,
+arbeidsavstemming, kildeinnhenting og adapteraktivering blokkerer produksjon.
+Ingen persistens eller ny selvstendig produksjonskø. V3-planleggeren og
+faktiske register- og kødata testes mot hovedgrensrevisjon
+bd242253c4394c1cd52c73a90ef9e942d9ed85f9. Integrering i generatorens egen
+runtime og varig mottak av forskningsoppgaver krever fortsatt en felles
+kontrakt med generatorens utviklingsarbeid.
