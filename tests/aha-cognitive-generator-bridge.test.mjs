@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mkdtemp,writeFile,readFile,rm} from "node:fs/promises";
+import {mkdtemp,writeFile,readFile,rm,readdir} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {createRequire} from "node:module";
@@ -77,4 +77,54 @@ test("oldest receipt governs freshness and test reports remain opt-in",{skip:!ro
  const reportFile=join(f.dir,"report.json"),approvalFile=join(f.dir,"approval.json");
  await writeFile(reportFile,JSON.stringify(report));await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
  await assert.rejects(()=>runScheduledGeneratorCognitiveCycle({directory:f.dir,reportFile,approvalFile,generatorRoot:root,allowTestReport:true,clock:()=>now}),/schedule_snapshot_not_fresh/);
+});
+
+
+import {runFreshGeneratorRound} from "../experiments/insight-reasoning/run-fresh-generator-round.mjs";
+function freshTransport(f,onFetch=async()=>{}){
+ let calls=0;
+ const transport=async url=>{
+  calls++;await onFetch(calls);const s=f.catalog.find(x=>x.url===url);
+  if(!s)throw Error("unexpected_source");
+  const response=new Response(s.title+"\n"+s.anchor,{headers:{"content-type":"text/plain"}});
+  Object.defineProperty(response,"url",{value:s.url});return response;
+ };
+ return {transport,calls:()=>calls};
+}
+test("fresh generator rounds reacquire every source while preserving the cognitive checkpoint",{skip:!root},async t=>{
+ const f=await fixture(t),approvalFile=join(f.dir,"approval.json");
+ await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
+ const x=freshTransport(f);
+ const args={directory:f.dir,approvalFile,generatorRoot:root,publicAcquisitionOptIn:true,testTransport:x.transport,allowTestReport:true};
+ const a=await runFreshGeneratorRound(args),b=await runFreshGeneratorRound(args);
+ assert.equal(x.calls(),2*f.catalog.length);
+ assert.equal(a.acquiredSources,f.catalog.length);assert.equal(b.acquiredSources,f.catalog.length);
+ assert.equal(a.revision,1);assert.equal(b.revision,2);assert.equal(b.added.associations,0);
+ assert.equal(b.modelCalls,0);assert.equal(b.canonicalWrite,false);assert.equal(b.acquisitionMode,"injected-test");
+ assert.ok(b.snapshotGeneratedAt>=a.snapshotGeneratedAt);
+ assert.ok(!(await readdir(f.dir)).some(n=>n.startsWith("acquisition-")||n==="fresh-generator.lock"));
+});
+test("fresh round requires opt-in and matching approval before checkpoint writes",{skip:!root},async t=>{
+ const f=await fixture(t),approvalFile=join(f.dir,"approval.json"),x=freshTransport(f);
+ await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
+ const args={directory:f.dir,approvalFile,generatorRoot:root,publicAcquisitionOptIn:true,testTransport:x.transport,allowTestReport:true};
+ await assert.rejects(()=>runFreshGeneratorRound({...args,publicAcquisitionOptIn:false}),/explicit_public_acquisition_opt_in_required/);
+ assert.equal(x.calls(),0);
+ await runFreshGeneratorRound(args);
+ const path=join(f.dir,"generator-v16","cognitive.json"),before=await readFile(path,"utf8");
+ await writeFile(approvalFile,JSON.stringify({...f.approvedHashes,[f.catalog[0].id]:"0".repeat(64)}));
+ await assert.rejects(()=>runFreshGeneratorRound(args),/source_receipt_not_approved/);
+ assert.equal(await readFile(path,"utf8"),before);
+ await writeFile(approvalFile,"{}");
+ const calls=x.calls();await assert.rejects(()=>runFreshGeneratorRound(args),/explicit_source_hash_approval_required/);assert.equal(x.calls(),calls);
+});
+test("fresh round detects approval replacement and overlapping scheduler",{skip:!root},async t=>{
+ const f=await fixture(t),approvalFile=join(f.dir,"approval.json");
+ await writeFile(approvalFile,JSON.stringify(f.approvedHashes));
+ const x=freshTransport(f,async n=>{if(n===1)await writeFile(approvalFile,JSON.stringify({...f.approvedHashes,[f.catalog[0].id]:"0".repeat(64)}));});
+ const args={directory:f.dir,approvalFile,generatorRoot:root,publicAcquisitionOptIn:true,testTransport:x.transport,allowTestReport:true};
+ await assert.rejects(()=>runFreshGeneratorRound(args),/source_approval_changed_during_round/);
+ await assert.rejects(()=>readFile(join(f.dir,"generator-v16","cognitive.json")),/ENOENT/);
+ await writeFile(join(f.dir,"fresh-generator.lock"),"reserved");
+ const calls=x.calls();await assert.rejects(()=>runFreshGeneratorRound(args),/EEXIST/);assert.equal(x.calls(),calls);
 });
