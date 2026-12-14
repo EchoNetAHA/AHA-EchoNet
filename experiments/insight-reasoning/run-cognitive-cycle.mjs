@@ -11,7 +11,10 @@ export async function runOfflineCognitiveDiscovery({directory,readSnapshot,now=D
 }
 export function summarizeDiscovery(result){
  const continuation={};for(const row of result.continuation??[])continuation[row.kind]=(continuation[row.kind]??0)+1;
- return {status:result.status,revision:result.revision,added:result.added,pending:result.tasks.length,currentResearch:result.research.length,continuation,modelCalls:0,canonicalWrite:false};
+ const organization=result.organization;
+ const changes=organization?.changes?.changes;
+ const projectionChanges=changes?Object.fromEntries(Object.entries(changes).map(([k,v])=>[k,{added:v.added.length,changed:v.changed.length,withdrawn:v.withdrawn.length,unchanged:v.unchanged}])):null;
+ return {status:result.status,revision:result.revision,added:result.added,pending:result.tasks.length,currentResearch:result.research.length,continuation,organization:organization?{status:organization.status,projectionStatus:organization.projection_status,collections:organization.collections.length,suggestions:organization.suggestions.length,collectionChanges:organization.collection_changes,projectionChanges}:null,modelCalls:0,canonicalWrite:false};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [directory,snapshotFile]=process.argv.slice(2);
