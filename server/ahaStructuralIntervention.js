@@ -1,3 +1,4 @@
+import {planImperfectObservations} from "./ahaImperfectResearchPlanning.js";
 import {planResourceConstrainedObservations} from "./ahaResourceResearchPlanning.js";
 // Deterministic binary structural equations, not causal discovery.
 // Counterfactuals keep the same explicit exogenous assignment and replace
@@ -266,7 +267,7 @@ function reviewObservationValue(reviews,candidates){
   return {initial,plans,recommendations,adaptive:planAdaptiveObservations(worlds,candidates)};
 }
 
-export function compareInterventionModels(models,background,action,target,observed=[],candidates=[],resourcePlanning=null){
+export function compareInterventionModels(models,background,action,target,observed=[],candidates=[],resourcePlanning=null,imperfectPlanning=null){
   if(!Array.isArray(models)||models.length<2||models.length>4||
     models.some(m=>!m||!valid(m.id)||!Array.isArray(m.equations))||
     new Set(models.map(m=>m.id)).size!==models.length||
@@ -329,10 +330,18 @@ export function compareInterventionModels(models,background,action,target,observ
       resourcePlanning.candidates,resourcePlanning.budgets,resourcePlanning.maxDepth);
     if(!resourceConstrained)return null;
   }
+  let imperfect=null;
+  if(imperfectPlanning!==null){
+    if(!imperfectPlanning||!Array.isArray(imperfectPlanning.methods)||
+      imperfectPlanning.methods.some(m=>!m||!candidates.includes(m.node)))return null;
+    imperfect=planImperfectObservations(compatible.flatMap(r=>r.worlds.map(w=>({...w,model:r.id}))),
+      imperfectPlanning.methods,imperfectPlanning.budgets,imperfectPlanning.maxDepth);
+    if(!imperfect)return null;
+  }
   return {target,intervention:{...action},unknown,totalAssignments:count,models:reviews,
     compatibleModels:compatible.map(r=>r.id),excludedModels:reviews.filter(r=>!r.compatible).map(r=>r.id),
     counterfactualValues,deltas,outcomeRobust:counterfactualValues.length===1,effectRobust:deltas.length===1,
-    comparisons,...(candidates.length?{informationValue:{...reviewObservationValue(compatible,candidates),...(resourceConstrained?{resourceConstrained}:{})}}:{})};
+    comparisons,...(candidates.length?{informationValue:{...reviewObservationValue(compatible,candidates),...(resourceConstrained?{resourceConstrained}:{}),...(imperfect?{imperfect}:{})}}:{})};
 }
 const competingHeader=/^Konkurrerende intervensjonsmodeller for sak ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
 const competingRule=/^Modell ([A-Z][A-Z0-9-]{0,15}): (.+)$/u;
