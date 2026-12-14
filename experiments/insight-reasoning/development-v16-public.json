@@ -1,0 +1,194 @@
+[
+  {
+    "id": "D45",
+    "domain": "måleteknikk",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan et instrument som gir nesten identiske resultater ved gjentakelse, uten sammenligning med referanse, anses dokumentert nøyaktig?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology",
+        "section": "D.1.1.1–D.1.1.3",
+        "text": "Nærhet til måleverdien er et annet begrep enn samsvar mellom gjentatte målinger under samme betingelser. Reproduserbarhet gjelder samsvar under endrede betingelser.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.nist.gov/glossary-term/36846",
+        "section": "Accuracy",
+        "text": "Måleresultaters nøyaktighet avhenger både av tilfeldige variasjoner og en eventuell systematisk skjevhet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D46",
+    "domain": "astronomi og observasjon",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en formidlingsmodell vise hvorfor observasjonssted og atmosfære har ulike roller ved sol- og måneformørkelser?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/eclipses/geometry/",
+        "section": "Hybrid solar eclipse",
+        "text": "Ved en hybrid solformørkelse kan månens skyggekjerne nå jordoverflaten noen steder, mens jordens krumning gjør at formørkelsen blir ringformet andre steder.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://science.nasa.gov/moon/eclipses/",
+        "section": "Lunar eclipses",
+        "text": "Ved en måneformørkelse faller jordens skygge på månen. Lys som går gjennom jordens atmosfære kan gi månen en rødlig farge.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D47",
+    "domain": "makroøkonomi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en analyse av lavkonjunktur skille virkemidler og tidshorisont i finans- og pengepolitikken?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Fiscal-Policy.",
+        "section": "Fiscal policy",
+        "text": "Finanspolitikk påvirker økonomien gjennom offentlige utgifter, skatter og overføringer. Økte offentlige utgifter kan øke samlet etterspørsel.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Monetary-Policy",
+        "section": "Monetary policy",
+        "text": "Pengepolitikken brukes blant annet til å stabilisere produksjon og inflasjon; den kan ofte endres raskere enn mange finanspolitiske tiltak.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D48",
+    "domain": "statsdannelse",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Dokumenterer uavhengighetserklæringens kunngjøring av et nytt land i seg selv at grunnlovens føderale maktfordeling allerede var etablert?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.archives.gov/founding-docs/declaration/what-does-it-say",
+        "section": "Purpose of the Declaration",
+        "text": "Den amerikanske uavhengighetserklæringen skulle blant annet forklare kolonienes begrunnelse for løsrivelse og kunngjøre opprettelsen av et nytt land.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.archives.gov/founding-docs/constitution/what-does-it-say",
+        "section": "Articles I–VII",
+        "text": "Grunnloven etablerer føderale statsorganer og deres myndighet, regulerer forholdet til delstatene og angir prosesser for endring og ratifikasjon.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D49",
+    "domain": "urban hydrologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan et byprosjekt undersøke om lokal tilbakeholdelse av regnvann både demper avrenning og øker grunnvannsfornyelsen?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle",
+        "section": "Infiltration and recharge",
+        "text": "Vann som trenger ned i bakken kan bidra til fornyelse av grunnvannsmagasiner. Å holde tilbake overflateavrenning kan legge til rette for infiltrasjon.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/water-science-school/science/surface-runoff-and-water-cycle",
+        "section": "Urbanization and runoff",
+        "text": "Ved nedbør kan vann enten infiltrere bakken eller renne langs overflaten mot vassdrag. Urbanisering påvirker denne fordelingen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D50",
+    "domain": "opphavsrett i USA",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Betyr det at en konkret bruk av et beskyttet verk anses som fair use i USA at selve verket dermed er i public domain?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.copyright.gov/fair-use/",
+        "section": "Fair use",
+        "text": "Amerikansk fair use kan tillate bruk av opphavsrettsbeskyttede verk uten lisens under bestemte omstendigheter. Vurderingen tar blant annet hensyn til brukens formål, verkets art, omfanget og markedseffekt.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.copyright.gov/what-is-copyright/",
+        "section": "Public domain",
+        "text": "Public domain omfatter blant annet materiale som aldri var opphavsrettsbeskyttet, eller verk der beskyttelsen er utløpt.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D51",
+    "domain": "vannmiljø",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør kartlegging av forurensning i en innsjø skille mellom identifiserte utslippspunkter og annen tilførsel fra nedbørfeltet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.epa.gov/nps/basic-information-about-nonpoint-source-nps-pollution",
+        "section": "Nonpoint sources vs point sources",
+        "text": "Diffus vannforurensning avgrenses i amerikansk miljøforvaltning fra utslipp som omfattes av den lovbestemte definisjonen av punktkilder.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.epa.gov/sourcewaterprotection/drinking-water-mapping-application-protect-source-waters-dwmaps-glossary",
+        "section": "Point source pollution",
+        "text": "Punktutslipp kan være forurensningsbelastning som slippes ut på et bestemt sted via eksempelvis rør eller utslippskanaler.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D52",
+    "domain": "forskningsmetode og vaksiner",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan en observert forskjell mellom et kontrollert forsøk og en observasjonsstudie alene bevise at vaksinen har mistet biologisk virkning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.who.int/news-room/feature-stories/detail/vaccine-efficacy-effectiveness-and-protection",
+        "section": "Vaccine efficacy and effectiveness",
+        "text": "Effekt i en kontrollert studie gjelder de undersøkte utfallene og betingelsene. Effekt i praktisk bruk kan avvike fordi den større befolkningen og omstendighetene varierer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.cdc.gov/flu-vaccines-work/php/effectivenessqa/index.html",
+        "section": "Randomized controlled trials and observational studies",
+        "text": "Observasjonsstudier av influensavaksiner kan være utsatt for blant annet seleksjonsskjevhet og konfunderende faktorer som randomiserte kontrollerte studier i større grad kan begrense.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  }
+]

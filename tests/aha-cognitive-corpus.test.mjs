@@ -55,3 +55,14 @@ test("V15 freezes the development question bank at sixty and counts distinct URL
  }
  assert.equal(seen.size,7);
 });
+
+test("V16 adds eight distinct pairs rather than repeated contrast questions",async()=>{
+ const names=["calibration-public.json","development-transfer-public.json","development-v13-public.json","development-v14-public.json","development-v15-public.json","development-v16-public.json"];
+ const parts=await Promise.all(names.map(read)),all=parts.flat(),c=parts.at(-1),r=await read("development-v16-rubric.json");
+ const key=x=>x.sources.map(s=>s.url).sort().join("|");
+ assert.equal(all.length,68);assert.equal(new Set(all.map(x=>x.id)).size,68);assert.equal(new Set(all.map(key)).size,42);
+ assert.equal(c.length,8);assert.equal(r.length,8);assert.deepEqual(c.map(x=>x.id),r.map(x=>x.id));
+ assert.equal(r.filter(x=>x.expected==="insight").length,4);assert.equal(r.filter(x=>x.expected==="abstain").length,4);
+ const previous=new Set(parts.slice(0,-1).flat().map(key)),seen=new Set();
+ for(const x of c){validateCase(x);assert.equal(x.public_sources,true);assert.ok(!previous.has(key(x))&&!seen.has(key(x)));seen.add(key(x));assert.ok(x.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section));}
+});
