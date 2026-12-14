@@ -1,0 +1,3 @@
+# V16 – verifisert kildeprøve
+
+PR #1503 merget til main f083da18d7529e02abaf500cedd846fd71ad5441 etter 6/6 CI. Node 576/576 testfiler. Faktisk Actions-kjøring https://github.com/EchoNetAHA/AHA-EchoNet/actions/runs/49258075753, artifact 16737181761. Arkivets report.json og resume.json lest og sammenlignet; identiske. To RFC-kilder, 90 662 bytes, begge første forsøk. Hashverdier fra arkiverte kvitteringer (ikke uavhengig beregnet fra rå kildedata). Statusvisningen skiller arkivert kjøring fra live telemetri. Ingen modellkall, nye kandidater, godkjenninger eller publisering. Ingen permanent host. Sju direkte kontrollsjekker av kvitteringsvalidering og visning bestått; full regenererings-/Node-/nettleser-CI gjenstår.

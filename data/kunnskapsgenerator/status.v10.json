@@ -5,6 +5,40 @@
   "liveStatus": "not-connected",
   "productionEnabled": false,
   "coverageKnown": false,
+  "rehearsal": {
+    "runId": "49258075753",
+    "artifactId": "16737181761",
+    "testedCommit": "9c17e00aa8d28367ed8d4043735ad72535278fcd",
+    "mergedCommit": "f083da18d7529e02abaf500cedd846fd71ad5441",
+    "sourceCount": 2,
+    "byteCount": 90662,
+    "sources": [
+      {
+        "id": "rfc8493",
+        "retrievedAt": "2026-12-14T09:48:24.038Z",
+        "bytes": 48783,
+        "sha256": "4964147d2e6e16442d4a6dbfbe68178a8f33c3e791c06d68a8b33f51ad821537",
+        "attempts": 1
+      },
+      {
+        "id": "rfc8785",
+        "retrievedAt": "2026-12-14T09:48:24.135Z",
+        "bytes": 41879,
+        "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+        "attempts": 1
+      }
+    ],
+    "reportEqualsResume": true,
+    "nodeFilesPassed": 576,
+    "nodeFilesTotal": 576,
+    "checksPassed": 6,
+    "checksTotal": 6,
+    "newModelCalls": 0,
+    "newKnowledgeCandidates": 0,
+    "independentApprovals": 0,
+    "publicationAllowed": false,
+    "productionEnabled": false
+  },
   "summary": {
     "registered": 18,
     "observed": 18,
