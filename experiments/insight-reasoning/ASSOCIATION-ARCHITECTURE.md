@@ -381,3 +381,22 @@ arbeid dedupliseres; avvikende krav under samme ID blokkeres. Generatorens
 mottak og vurderingsflate bevarer evidenskravet. Pilotens tre oppgaver
 beholdes som forslag; handoff-forhåndsvisninger bruker isolerte simulerte
 købeslutninger. Ingen produksjonsgodkjenning, nye kilde- eller modellkall.
+
+## V24: aktiv etterspørring av motbevis
+
+V23-replay 49258256413 besto 55 tester og produserte tre foreslåtte
+oppgaver uten duplikater. V24 outcome-challenge.mjs bruker eksplisitte
+redaksjonelle vurderinger av den eksakte påstanden per kildedokument.
+Støtte og motbevis krever samme styrke og kontekst; svakere evidens,
+ukjent omfang, ikke vurdert og ikke omtalt holdes adskilt. En motstridende
+påstand uten tilstrekkelig styrke er ikke avgjørende motbevis. Blandede
+vurderinger merkes omstridt, ikke automatisk avgjort. Ingen stemmetelling
+som mål på sannhet eller uavhengige kilder. To nye typede forskningskrav
+(counterevidence, rival_explanation) sendes gjennom eksisterende agenda
+og generatorens review-only grensesnitt, ikke en ny kø. Aktivt søk etter
+negative resultater, usikkerhet og alternativer er planlagt, men ikke
+utført av denne mekanismen. Pilotens tre arkivutdrag omtaler ikke den
+målte kombinerte helseeffekten; dette er ikke bevis for null effekt.
+Opt-in-replay legger to forslag til de tre tidligere oppgavene uten
+nye modell- eller kildekall, og simulerer bare eierbeslutninger på kopier.
+Uavhengig semantisk vurdering, faktisk søk og produksjonsaktivering gjenstår.
