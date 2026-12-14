@@ -92,3 +92,9 @@ test("changed or invalid history during reasoning prevents registration",async()
  }});
  assert.equal(r.reason,"context_changed_during_reasoning");assert.equal(r.delegations,1);
 });
+
+test("local-discovery-only source cannot be delegated to hosted reasoning",async()=>{
+ const c=await context();c.documents=c.documents.map(d=>({...d,local_discovery_only:true}));
+ const result=await call(c,{delegate:async()=>assert.fail("local-only source must not leave worker")});
+ assert.equal(result.reason,"public_editorial_sources_required");assert.equal(result.delegations,0);
+});
