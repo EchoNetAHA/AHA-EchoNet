@@ -84,3 +84,24 @@ export function prioritizeContinuation({state,documents,tasks,research,graphCont
  // is interpreted as factual confidence or model permission.
  return rows.sort((a,b)=>a.created_at-b.created_at||Number(b.resume)-Number(a.resume)||b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,limit);
 }
+
+
+// Read-only research memory over the existing agenda, not another archive.
+// A workflow decision is not evidence that a hypothesis is true or false.
+export function deriveResearchMemory({agenda,documents}){
+ const eligible=documents.filter(d=>d.approved_for_local_analysis===true&&publicOnly(d));
+ const rows=currentResearch({agenda,documents:eligible});
+ const states={proposed:0,queued:0,collecting:0,review:0,closed:0,dismissed:0};
+ for(const row of rows)states[row.state]++;
+ const entries=rows.map(r=>({
+  id:r.id,parent_task_id:r.parent_task_id,state:r.state,question:r.question,
+  hypothesis_to_test:r.hypothesis_to_test,known_limitation:r.known_limitation,
+  alternative_to_test:r.alternative_to_test,source_refs:r.source_refs,
+  created_at:r.created_at,updated_at:r.updated_at,
+  assessment:"not_established_by_workflow",requires_independent_review:true
+ }));
+ return {status:"current_research_memory",counts:states,
+  active_count:states.proposed+states.queued+states.collecting+states.review,
+  terminal_count:states.closed+states.dismissed,entries,
+  policy:{derived_only:true,canonical_write:false,model_calls:0,automatic_verification:false}};
+}

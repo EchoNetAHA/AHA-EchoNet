@@ -186,3 +186,45 @@ test("revoked graph node cannot revive an opened investigation",async t=>{
  assert.ok(!b.continuation.some(x=>x.id===id));
  assert.ok(!b.state.graph_tasks.some(x=>x.id===id));
 });
+
+
+test("research memory reflects a proposal immediately and survives restart",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ assert.equal(a.research_memory.active_count,0);
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ const c=await f.run({operation:"register",taskId:id,expectedRevision:b.revision,now:3,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ assert.equal(c.research_memory.counts.proposed,1);
+ const d=await f.run({now:4});
+ assert.deepEqual(d.research_memory,c.research_memory);
+ assert.equal(d.research_memory.entries[0].assessment,"not_established_by_workflow");
+ assert.equal(d.research_memory.entries[0].source_refs.length,2);
+ const raw=JSON.parse(await readFile(join(f.directory,"cognitive.json"),"utf8"));
+ assert.equal(Object.hasOwn(raw,"research_memory"),false);
+});
+test("explicit dismissal persists without implying disproof or duplicate parent work",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ const c=await f.run({operation:"register",taskId:id,expectedRevision:b.revision,now:3,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ const args={operation:"dismiss_proposal",taskId:c.id,expectedRevision:c.revision,now:4};
+ await assert.rejects(()=>f.run(args),/explicit_editorial_approval_required/);
+ const d=await f.run({...args,editorialApproval:true});
+ assert.equal(d.status,"proposal_dismissed");
+ assert.equal(d.research_memory.counts.dismissed,1);
+ assert.equal(d.research_memory.terminal_count,1);
+ assert.equal(d.research_memory.entries[0].assessment,"not_established_by_workflow");
+ const e=await f.run({now:5});
+ assert.equal(e.research_memory.counts.dismissed,1);
+ assert.ok(!e.continuation.some(x=>x.id===id||x.id===c.id));
+ await assert.rejects(()=>f.run({...args,expectedRevision:e.revision,now:6,editorialApproval:true}),/current_proposal_required/);
+});
+test("research memory drops dependent proposals when current source approval is revoked",async t=>{
+ const f=await fixture(t),a=await f.run(),id=a.tasks[0].id;
+ const b=await f.run({operation:"begin",taskId:id,expectedRevision:a.revision,now:2});
+ const c=await f.run({operation:"register",taskId:id,expectedRevision:b.revision,now:3,question:heatCase.question,curation:heatCase.reference,proposal,editorialApproval:true});
+ await f.run({operation:"dismiss_proposal",taskId:c.id,expectedRevision:c.revision,now:4,editorialApproval:true});
+ f.snapshot.documents[0].public_research_approved=false;
+ const d=await f.run({now:5});
+ assert.equal(d.research_memory.entries.length,0);
+ assert.equal(d.research_memory.terminal_count,0);
+ assert.equal(d.agenda.rows.length,0);
+});

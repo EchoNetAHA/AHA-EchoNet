@@ -4,8 +4,8 @@ import {mkdir,open,readFile,rename,unlink} from "node:fs/promises";
 import {join} from "node:path";
 import {createHash,randomUUID} from "node:crypto";
 import {emptyWorkRegister,validateWorkRegister,beginWork} from "./tankekraft-work-register.mjs";
-import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch} from "./research-agenda.mjs";
-import {planCognitiveCycle,approveCognitiveResearch} from "./cognitive-cycle.mjs";
+import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
+import {planCognitiveCycle,approveCognitiveResearch,deriveResearchMemory} from "./cognitive-cycle.mjs";
 import {validateLiving} from "./living-collections.mjs";
 import {deriveCognitiveOrganization,validateCognitiveOrganization} from "./cognitive-organization.mjs";
 const SCHEMA="aha_cognitive_worker_v1",MAX_BYTES=4_000_000;
@@ -62,7 +62,7 @@ function invalidate(old,current){
  if(changed.size)fail("source_revision_required");
 }
 export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,graphApi,now,expectedRevision,operation="discover",taskId,question,curation,proposal,routing,editorialApproval=false}={}){
- if(!str(directory)||typeof readSnapshot!=="function"||!time(now)||!["discover","begin","register","approve"].includes(operation))fail("invalid_cognitive_operation");
+ if(!str(directory)||typeof readSnapshot!=="function"||!time(now)||!["discover","begin","register","approve","dismiss_proposal"].includes(operation))fail("invalid_cognitive_operation");
  if(operation!=="discover"&&!time(expectedRevision))fail("expected_revision_required");
  await mkdir(directory,{recursive:true,mode:0o700});
  const lockPath=join(directory,"cognitive.lock"),path=join(directory,"cognitive.json");
@@ -96,6 +96,15 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    if(approved.status==="ready_for_generator_review")agenda=approved.agenda;
    result={status:approved.status,reason:approved.reason??null,...(approved.request?{request:approved.request}:{})};
   }
+  if(operation==="dismiss_proposal"){
+   if(editorialApproval!==true)fail("explicit_editorial_approval_required");
+   const row=agenda.rows.find(r=>r.id===taskId&&r.state==="proposed");
+   if(!row)fail("current_proposal_required");
+   const dismissed=changeResearch({agenda,documents:input.documents,id:taskId,to:"dismissed",now});
+   if(dismissed.status!=="updated")fail(dismissed.reason);
+   agenda=dismissed.agenda;result={status:"proposal_dismissed",id:taskId,semantic_conclusion:"not_verified"};
+  }
+  const research_memory=deriveResearchMemory({agenda,documents:input.documents});
   const organization=input.organizationRequested?deriveCognitiveOrganization({documents:input.documents,insights:input.insights,subscriptions:input.subscriptions,apis,previous:old.organization,pass:plan.associationPass}):null;
   // An unavailable organization snapshot is not a deletion. Retain the last
   // known insight revision fingerprints until an authoritative full snapshot
@@ -107,6 +116,6 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
   const latest=publicSnapshot(await readSnapshot());
   if(hash([latest.fingerprints,latest.graph.edges,latest.organizationRequested,latest.subscriptions])!==hash([fingerprints,input.graph.edges,input.organizationRequested,input.subscriptions]))fail("snapshot_changed_during_cycle");
   await persist(directory,path,next);
-  return {...result,revision:next.revision,state,agenda,organization:organization?.view??null,policy:{model_calls:0,canonical_write:false,automatic_publication:false}};
+  return {...result,revision:next.revision,state,agenda,research_memory,organization:organization?.view??null,policy:{model_calls:0,canonical_write:false,automatic_publication:false}};
  }finally{try{await lock.close();}finally{await unlink(lockPath);}}
 }
