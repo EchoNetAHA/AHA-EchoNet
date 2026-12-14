@@ -7,7 +7,7 @@ const s=catalog[0],text=s.title+"\n"+s.anchor,bytes=Buffer.from(text);
 const mock=(body=text,overrides={})=>async(url,opts)=>{
  assert.equal(url,s.url);assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");
  const r=new Response(body,{status:200,headers:{"content-type":"text/plain"}});
- Object.defineProperty(r,"url",{value:s.url});
+ Object.defineProperty(r,"url",{value:s.url,configurable:true});
  for(const [k,v] of Object.entries(overrides))Object.defineProperty(r,k,{value:v});
  return r;
 };
