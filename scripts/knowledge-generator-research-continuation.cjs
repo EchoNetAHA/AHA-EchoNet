@@ -87,7 +87,18 @@ async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=
  return tx(()=>report(p,readRows(db,p)));
  }finally{db.close();}
 }
-module.exports={continueResearch};
+function readCompletedResearch(directory,acquisition=fetchCandidate){
+ const p=prepare(directory,acquisition),db=new DatabaseSync(join(directory,"continuation.sqlite"),{readOnly:true});
+ try{
+  db.exec("BEGIN");
+  if(db.prepare("SELECT binding FROM kg_v32_meta WHERE id=1").get()?.binding!==p.binding)throw Error("Continuation binding mismatch");
+  const rows=readRows(db,p),summary=report(p,rows);
+  if(summary.pending||summary.reserved||summary.failed||summary.retrieved!==summary.totalCandidates)throw Error("Complete first-level research required");
+  db.exec("COMMIT");
+  return {mode:p.mode,packet:p.packet,plan:p.plan,summary,rows};
+ }finally{db.close();}
+}
+module.exports={continueResearch,readCompletedResearch};
 if(require.main===module){
  const [directory,limit]=process.argv.slice(2);
  if(!directory||process.argv.length>4){console.error("Usage: node scripts/knowledge-generator-research-continuation.cjs ABSOLUTE_CYCLE_DIRECTORY [0–3]");process.exitCode=1;}
