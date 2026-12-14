@@ -41,3 +41,27 @@ test("explicit import and save restores only research queue metadata",async({pag
  await expect(page.locator("#pending")).toHaveText("1");
  await expect(page.locator("#notice")).toContainText("Lokal kø hentet");
 });
+
+test("article-following mode reacts to actual same-origin storage changes and stops",async({page,context})=>{
+ const make=id=>({id,source:"aha_articles",status:"approved",consent:{useForRetrieval:true},meta:{url:"https://example.org/"+id},text:"Standardisering og fleksibilitet i faglig kunnskapsarbeid.",concepts:["standardisering","fleksibilitet"]});
+ const initial=[make("a"),make("b")];
+ await page.goto("/tankekraft-research.html");
+ await page.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),initial);
+ await page.locator("#live").click();
+ await expect(page.locator("#notice")).toContainText("2 godkjente artikler");
+ await expect(page.locator("#pending")).toHaveText("1");
+ const other=await context.newPage();
+ await other.goto("/tankekraft-research.html");
+ await other.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),[...initial,make("c")]);
+ await page.bringToFront();
+ await expect(page.locator("#notice")).toContainText("3 godkjente artikler");
+ await expect(page.locator("#pending")).toHaveText("3");
+ await other.evaluate(rows=>localStorage.setItem("aha_data_intake_queue_v1",JSON.stringify(rows)),[{...initial[0],consent:{useForRetrieval:false}},initial[1],make("c")]);
+ await page.bringToFront();
+ await expect(page.locator("#notice")).toContainText("2 godkjente artikler");
+ await expect(page.locator("#pending")).toHaveText("1");
+ await page.locator("#stop-live").click();
+ await expect(page.locator("#pending")).toHaveText("0");
+ await expect(page.locator("#save")).toBeDisabled();
+ await other.close();
+});
