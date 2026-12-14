@@ -148,6 +148,20 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const ready=await runIntegratedResearchRound(integrated);
  assert.equal(ready.graph.status,'graph_review_inventory_ready');assert.equal(ready.graph.pending,2);
  assert.equal(ready.graph.independentApprovals,0);assert.ok(ready.graph.reviewItems>0);
+ assert.equal(ready.graph.scientificReviewQueue.unassessed,ready.graph.reviewItems);assert.equal(ready.graph.scientificReviewQueue.assessed,0);assert.equal(ready.graph.scientificReviewQueue.stagedGaps,0);
+ const {buildKnowledgeGraph}=require(join(root,'scripts/knowledge-generator-knowledge-graph.cjs'));
+ const {analyzeResearch,buildGraphInsightBridge}=require(join(root,'scripts/knowledge-generator-graph-analysis.cjs'));
+ const {adaptGeneratorGraphReview}=await import('../server/ahaResearchGraphAdapter.js');
+ const graph=buildKnowledgeGraph(cycle,acquisition),analysis=analyzeResearch(cycle,acquisition),bridge=buildGraphInsightBridge(cycle,acquisition);
+ const reviewInput={graph,analysis,bridge,asOf:'2026-12-14'};
+ const scientific=adaptGeneratorGraphReview(reviewInput);assert.equal(scientific.queue.unassessed.length,bridge.reviewItems.length);
+ assert.equal(scientific.stagedGaps,0);assert.equal(scientific.approvedObservations,0);assert.equal(scientific.sourceRequests,0);
+ assert.deepEqual(adaptGeneratorGraphReview(reviewInput),scientific);assert.equal(requests,8);
+ const stale=structuredClone(bridge);stale.reviewItems[0].sourceSha256=hash('changed');
+ assert.throws(()=>adaptGeneratorGraphReview({...reviewInput,bridge:stale}),/invalid_public_graph_review_inventory/);
+ const {bridgeDigest,...badBody}=stale;
+ assert.throws(()=>adaptGeneratorGraphReview({...reviewInput,bridge:seal(badBody,'bridgeDigest')}),/invalid_public_graph_review_inventory/);
+
  assert.equal(ready.firstLevel.retrieved,8);assert.equal(ready.currentReviews,1);assert.equal(ready.collections,1);assert.equal(ready.ownerSnapshotWritten,false);
  assert.equal(ready.sourceRequests,0);assert.equal(requests,8);
  assert.deepEqual(await runIntegratedResearchRound(integrated),ready);
