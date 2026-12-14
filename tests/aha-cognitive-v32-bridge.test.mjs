@@ -96,6 +96,14 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const plan=planQueue(readResearchCheckpoint(cycle).packet),before=await readReport();
  const pending=before.jobs.filter(j=>j.state==='pending');assert.equal(pending.length,2);
  const selectedId=pending.at(-1).id;
+ const {discoverSources}=require(join(root,'scripts/knowledge-generator-source-discovery.cjs'));
+ const discovery=discoverSources(readResearchCheckpoint(cycle).packet);
+ const matchingInput=mappedFeedback({report:before,approvals,plan,candidateId:selectedId,question:'Can RFC '+selectedId.slice(3)+' clarify hash integrity?'});
+ const match=suggestV32Matches({...matchingInput,discovery,researchId:matchingInput.mapping.researchId,allowTestReport:true});
+ assert.equal(match.suggestions[0].sourceId,selectedId);assert.equal(match.suggestions[0].signals.explicitRfcReference,true);assert.equal(match.suggestions[0].mappingDraft.editorialApproval,false);
+ assert.equal(requests,6);
+ assert.throws(()=>planV32Feedback({...matchingInput,mapping:match.suggestions[0].mappingDraft,allowTestReport:true}),/feedback_mapping_required/);
+ const authorized=planV32Feedback({...matchingInput,mapping:{...match.suggestions[0].mappingDraft,editorialApproval:true},allowTestReport:true});assert.deepEqual(authorized.pending,[selectedId]);
  const feedback=mappedFeedback({report:before,approvals,plan,candidateId:selectedId});
  const input=async()=>({...feedback,report:await readReport()});
  const targeted=args=>continueResearch({directory:cycle,acquisition,...args});
@@ -114,10 +122,9 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
 import {planV32Feedback,runV32Feedback} from '../experiments/insight-reasoning/generator-v32-feedback.mjs';
 import {prepareGeneratorRequest} from '../experiments/insight-reasoning/generator-research-handoff.mjs';
 import {emptyResearchAgenda} from '../experiments/insight-reasoning/research-agenda.mjs';
-function mappedFeedback({report,approvals,plan,candidateId}){
+function mappedFeedback({report,approvals,plan,candidateId,question='Which referenced public documents can qualify the hypothesis?'}){
  const documents=snapshotFromV32({report,approvals,allowTestReport:true}).documents;
  const source_refs=documents.slice(0,2).map(d=>({record_id:d.id,revision:d.revision,url:d.url})).sort((a,b)=>a.record_id.localeCompare(b.record_id));
- const question='Which referenced public documents can qualify the hypothesis?';
  const researchId=JSON.stringify(['research_followup_v1',...source_refs.map(r=>[r.record_id,r.revision,r.url]),question.toLowerCase().replace(/\?$/u,'')]);
  const agenda=emptyResearchAgenda();
  agenda.rows.push({id:researchId,parent_task_id:'fixture-parent',source_refs,question,hypothesis_to_test:'Synthetic hypothesis',known_limitation:'Synthetic limitation',alternative_to_test:'Synthetic alternative',state:'queued',priority:1,created_at:1,updated_at:2});
@@ -152,4 +159,42 @@ test('feedback detects revoked source after a wave without claiming evidence acc
  const f=feedbackFixture();let calls=0;
  await assert.rejects(()=>runV32Feedback({readInputs:async()=>f,continueTargeted:async args=>{calls++;assert.deepEqual(args.candidateIds,['rfc8259']);f.approvals.entries=[];},allowTestReport:true,maxRequests:3,publicAcquisitionOptIn:true}),/feedback_research_not_current_or_approved/);
  assert.equal(calls,1);
+});
+
+
+import {suggestV32Matches} from '../experiments/insight-reasoning/generator-v32-matching.mjs';
+function matchingFixture(question='Hvordan kan hashverdier, integritet og kanonisering undersøkes?'){
+ const f=fixture();
+ const candidates=f.report.jobs.map(j=>({id:j.id,url:'https://www.rfc-editor.org/rfc/'+j.id+'.txt',gapIds:['fixture-gap']}));
+ const discovery=seal({version:22,mode:'bounded-reference-discovery',reviewPacketDigest:hash('packet'),gaps:[{id:'fixture-gap',question:'Investigate hash integrity and signatures'}],candidates,modelCalls:0,publicationAllowed:false,productionEnabled:false,writeEnabled:false},'discoveryDigest');
+ const plan=seal({version:23,mode:'bounded-rfc-research-queue',reviewPacketDigest:discovery.reviewPacketDigest,sourceDiscoveryDigest:discovery.discoveryDigest,candidates:candidates.map((c,i)=>({...c,priority:i+1,signals:[{words:i===4?['hash','integrity','canonicalization']:['signature']}]})),publicationAllowed:false,productionEnabled:false},'planDigest');
+ f.report.planDigest=plan.planDigest;f.report=reseal(f.report);f.approvals.planDigest=plan.planDigest;
+ const mapped=mappedFeedback({...f,plan,candidateId:'rfc8259',question});
+ return {...mapped,discovery,researchId:mapped.mapping.researchId,allowTestReport:true};
+}
+test('matching supports bounded Norwegian/English terms, excludes parent sources and emits only unapproved drafts',()=>{
+ const f=matchingFixture(),r=suggestV32Matches(f);
+ assert.equal(r.status,'matching_suggestions_ready');assert.equal(r.suggestions.length,1);
+ assert.equal(r.suggestions[0].sourceId,'rfc8259');assert.deepEqual(r.suggestions[0].signals.referenceTerms,['canonicalization','hash','integrity']);
+ assert.equal(r.suggestions[0].action,'consider_targeted_retrieval');assert.equal(r.suggestions[0].mappingDraft.editorialApproval,false);
+ assert.equal(r.networkRequests,0);assert.equal(r.modelCalls,0);
+ assert.throws(()=>planV32Feedback({...f,mapping:r.suggestions[0].mappingDraft,allowTestReport:false}),/v32_read_only_report_required/);
+ assert.throws(()=>planV32Feedback({...f,mapping:r.suggestions[0].mappingDraft,allowTestReport:true}),/feedback_mapping_required/);
+});
+test('direct RFC reference can locate a retrieved candidate and reuse its existing material',()=>{
+ const f=matchingFixture('Can RFC 6920 clarify the issue?'),r=suggestV32Matches(f);
+ assert.equal(r.suggestions[0].sourceId,'rfc6920');assert.equal(r.suggestions[0].action,'review_existing_receipt');assert.equal(r.suggestions[0].signals.explicitRfcReference,true);
+ assert.equal(r.semanticRelevance,'not_assessed');
+});
+test('no shared signals yields no candidate rather than a forced recommendation',()=>{
+ const f=matchingFixture('How does photosynthesis regulate chlorophyll?'),r=suggestV32Matches(f);
+ assert.equal(r.status,'matching_no_supported_candidate');assert.deepEqual(r.suggestions,[]);
+});
+test('matching fails closed on unapproved or changed source and discovery plan',()=>{
+ const f=matchingFixture();
+ assert.throws(()=>suggestV32Matches({...f,approvals:{...f.approvals,entries:[]}}),/matching_current_queued_research_required/);
+ const discovery=structuredClone(f.discovery);discovery.gaps[0].question='Changed';
+ assert.throws(()=>suggestV32Matches({...f,discovery}),/matching_plan_mismatch/);
+ const agenda=structuredClone(f.agenda);agenda.rows[0].state='proposed';
+ assert.throws(()=>suggestV32Matches({...f,agenda}),/matching_current_queued_research_required/);
 });
