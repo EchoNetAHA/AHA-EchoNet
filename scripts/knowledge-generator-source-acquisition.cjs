@@ -26,9 +26,9 @@ function inspectText(spec,text){
  if(!normalized.includes(spec.title)||!normalized.includes(spec.anchor))throw Error("Source anchor missing");
  return {id:spec.id,url:spec.url,title:spec.title,revision:spec.revision,locator:spec.locator,excerpt:spec.anchor,status:"anchor-observed",truthStatus:"not-reviewed"};
 }
-async function acquire(id,{transport=globalThis.fetch}={}){
+async function acquire(id,{transport=globalThis.fetch,includeBytes=false}={}){
  const spec=catalog.find(x=>x.id===id);
- if(!spec||typeof transport!=="function")throw Error("Unapproved source");
+ if(!spec||typeof transport!=="function"||typeof includeBytes!=="boolean")throw Error("Unapproved source");
  const signal=AbortSignal.timeout(TIMEOUT_MS);
  const response=await transport(spec.url,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:"text/plain"},signal});
  if(!response||response.status!==200||response.redirected||response.url!==spec.url)throw Error("Unexpected response");
@@ -46,7 +46,7 @@ async function acquire(id,{transport=globalThis.fetch}={}){
  }catch(e){try{await reader.cancel();}catch{}throw e;}finally{reader.releaseLock();}
  const bytes=Buffer.concat(chunks),text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
  const evidence=inspectText(spec,text);
- return {...evidence,retrievalMode:"https-fixed-catalog",retrievedAt:new Date().toISOString(),byteCount:size,sha256:createHash("sha256").update(bytes).digest("hex"),hashScope:"decoded-http-response-body-bytes",sourceAuthenticity:"not-established-by-hash",publicationAllowed:false};
+ return {...evidence,retrievalMode:"https-fixed-catalog",retrievedAt:new Date().toISOString(),byteCount:size,sha256:createHash("sha256").update(bytes).digest("hex"),hashScope:"decoded-http-response-body-bytes",sourceAuthenticity:"not-established-by-hash",publicationAllowed:false,...(includeBytes?{bytesBase64:bytes.toString("base64")}:{})};
 }
 module.exports={acquire,inspectText,catalog,MAX_BYTES};
 if(require.main===module){if(process.argv.length!==3)throw Error("Usage: node scripts/knowledge-generator-source-acquisition.cjs rfc8493|rfc8785");acquire(process.argv[2]).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error(e.message);process.exitCode=1;});}

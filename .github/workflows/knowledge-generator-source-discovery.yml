@@ -1,0 +1,34 @@
+name: Knowledge generator public source discovery
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-source-discovery.yml'
+      - 'scripts/knowledge-generator-source-discovery.cjs'
+      - 'scripts/knowledge-generator-review-entry.cjs'
+permissions:
+  contents: read
+jobs:
+  source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Acquire original texts, verify bytes, discover cited RFCs
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/kg-discovery"
+          node scripts/knowledge-generator-cycle.cjs "$RUNNER_TEMP/kg-discovery/cycle.sqlite" > "$RUNNER_TEMP/kg-discovery/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$RUNNER_TEMP/kg-discovery/report.json" > "$RUNNER_TEMP/kg-discovery/packet.json"
+          node scripts/knowledge-generator-source-discovery.cjs "$RUNNER_TEMP/kg-discovery/packet.json" > "$RUNNER_TEMP/kg-discovery/discovery.json"
+          node -e 'const x=require(process.argv[1]);if(x.candidates.length<1||x.modelCalls!==0||x.newSourceDocumentsRetrieved!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify(x,null,2))' "$RUNNER_TEMP/kg-discovery/discovery.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-source-discovery
+          path: ${{ runner.temp }}/kg-discovery/discovery.json
+          retention-days: 14

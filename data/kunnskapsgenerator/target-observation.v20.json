@@ -1,0 +1,53 @@
+{
+  "version": 20,
+  "mode": "observed-target-manifest",
+  "repository": "Paradispartiet/History-Go",
+  "commit": "0729b78cd1cc468c5f4a7269ea32a57224430306",
+  "chapterId": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap",
+  "sectionId": "vit1-digital-2",
+  "files": [
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/01-grunnlag.json",
+      "blob": "2e594a672db13b84ac6453e6c27aa12c4943673a"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/02-fordypning.json",
+      "blob": "dd5890340d524007ca4b27748da153a139875501"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/03-anvendelse.json",
+      "blob": "b8a2acec7e437f1db8f06db0c5defaba346de829"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/04-metoder-maling-modeller.json",
+      "blob": "3450559312ac73f9190ba16470607e6421b473b1"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/05-institusjoner-laboratorier-kunnskapssteder.json",
+      "blob": "1c8a3868a2b8e9411488ac379b9e200fbe95d240"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/06-samfunn-makt-etikk.json",
+      "blob": "41836492a07aec4ba278c9100c789dcd385b3b63"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/07-teknologi-data-infrastruktur.json",
+      "blob": "6f516a6ae85ce58d892dad15687087ed40ca34a0"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/08-natur-medisin-miljo.json",
+      "blob": "f4e982cb3ec356e6354b04f81507b7904fbc1cf6"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/09-paradigmer-teorier-sannhet.json",
+      "blob": "8a0d696417cb096975d35fd2135f2bb60c62fd8b"
+    },
+    {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/claims.json",
+      "blob": "b30280d8f08d803d8cf29263a301e50e0866f328"
+    }
+  ],
+  "scope": "nine-module-files-and-claims-registry",
+  "publicationAllowed": false,
+  "writeEnabled": false
+}
