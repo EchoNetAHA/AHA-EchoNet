@@ -32,7 +32,7 @@ jobs:
           node scripts/knowledge-generator-editorial-findings.cjs "$D" > "$RUNNER_TEMP/kg-findings.json"
           node scripts/knowledge-generator-editorial-findings.cjs "$D" > "$RUNNER_TEMP/kg-findings-replay.json"
           cmp "$RUNNER_TEMP/kg-findings.json" "$RUNNER_TEMP/kg-findings-replay.json"
-          node -e 'const x=require(process.argv[1]);if(x.summary.findings!==6||x.summary.reviewedDocuments!==4||x.acceptedNewPremises!==0||x.summary.individuallyReviewedLexicalExcerpts!==0||x.publicationAllowed!==false||x.modelCalls!==0)process.exit(1);console.log(JSON.stringify({summary:x.summary,items:x.items.map(i=>({id:i.id,sourceId:i.sourceId,section:i.section,startLine:i.evidence.startLine,endLine:i.evidence.endLine,sourceSha256:i.sourceSha256})),findingsDigest:x.findingsDigest},null,2))' "$RUNNER_TEMP/kg-findings.json"
+          node -e 'const x=require(process.argv[1]);if(x.summary.findings!==9||x.summary.reviewedDocuments!==4||x.acceptedNewPremises!==0||x.summary.individuallyReviewedLexicalExcerpts!==0||x.items.some(i=>!i.evidence.context?.digest||i.evidence.context.startLine>i.evidence.startLine||i.evidence.context.endLine<i.evidence.endLine)||x.publicationAllowed!==false||x.modelCalls!==0)process.exit(1);console.log(JSON.stringify({summary:x.summary,items:x.items.map(i=>({id:i.id,sourceId:i.sourceId,section:i.section,startLine:i.evidence.startLine,endLine:i.evidence.endLine,sourceSha256:i.sourceSha256})),findingsDigest:x.findingsDigest},null,2))' "$RUNNER_TEMP/kg-findings.json"
       - uses: actions/upload-artifact@v4
         with:
           name: knowledge-generator-editorial-findings

@@ -31,7 +31,9 @@ function validateFinding(f,s,gaps){
  if(!f||!s||s.id!==f.sourceId||!gaps.some(g=>g.id===f.gapId)||f.relation!=="qualifies"||typeof f.section!=="string"||typeof f.text!=="string"||!f.text.trim()||typeof f.limitation!=="string"||!f.limitation.trim())throw Error("Editorial finding source or scope mismatch: "+f?.id);
  if(s.sha256!==f.sha256)throw Error("Editorial source version mismatch: "+f.id+" expected "+f.sha256+" observed "+s.sha256);
  const evidence=locateAnchor(s.text,f.anchor);
- const item={id:"kg-v36:"+f.id,gapId:f.gapId,sourceId:f.sourceId,sourceSha256:s.sha256,url:"https://www.rfc-editor.org/rfc/"+s.id+".txt",section:f.section,relation:f.relation,proposedPremise:f.text,limitation:f.limitation,evidence:{...evidence,digest:hash(evidence)},status:"assistant-editorial-proposal-awaiting-independent-review",currencyStatus:"not-fully-reviewed",independentSourceCount:null,publicationAllowed:false,modelEligible:false};
+ const lines=s.text.split(/\r?\n/),startLine=Math.max(1,evidence.startLine-4),endLine=Math.min(lines.length,evidence.endLine+7);
+ const context={startLine,endLine,raw:lines.slice(startLine-1,endLine).join("\n")};
+ const item={id:"kg-v36:"+f.id,gapId:f.gapId,sourceId:f.sourceId,sourceSha256:s.sha256,url:"https://www.rfc-editor.org/rfc/"+s.id+".txt",section:f.section,relation:f.relation,proposedPremise:f.text,limitation:f.limitation,evidence:{...evidence,digest:hash(evidence),context:{...context,digest:hash(context)}},status:"assistant-editorial-proposal-awaiting-independent-review",currencyStatus:"not-fully-reviewed",independentSourceCount:null,publicationAllowed:false,modelEligible:false};
  return {...item,itemDigest:hash(item)};
 }
 function loadResearch(directory){

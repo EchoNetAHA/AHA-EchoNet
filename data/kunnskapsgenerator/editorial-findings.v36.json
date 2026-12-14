@@ -8,7 +8,7 @@
     {
       "id": "bagit-active-attack-boundary",
       "sourceId": "rfc8493",
-      "sha256": "4964147d2e6e16442d4a6dbfbe68178a8b33c3e791c06d68a8b33f51ad821537",
+      "sha256": "4964147d2e6e16442d4a6dbfbe68178a8f33c3e791c06d68a8b33f51ad821537",
       "gapId": "kg-v22:integrity-is-not-authenticity",
       "section": "5.4 Attacks on Payload File Content",
       "anchor": "integrity assurance provided by manifests is designed to provide",
@@ -70,6 +70,50 @@
       "relation": "qualifies",
       "text": "I RFC 5280 sin modell er et tillitsanker en forutsetning for sertifikatstivalideringen, som kontrollerer bindingen mellom navn og offentlig nøkkel.",
       "limitation": "Beskriver avgrenset PKIX-modell, ikke generell sannhetskontroll eller komplett moderne TLS-validering. Senere oppdateringer og errata må vurderes før sikkerhetsanbefalinger."
+    },
+    {
+      "id": "jcs-preserve-unicode",
+      "sourceId": "rfc8785",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "3.1 Creation of Input Data",
+      "anchor": "MUST preserve Unicode string data",
+      "relation": "qualifies",
+      "text": "JCS krever at Unicode-strengdata bevares uendret. Kanonisering av JSON innebærer ikke Unicode-normalisering av strengenes innhold.",
+      "limitation": "Gjelder de dekodede strengdataene; serialiseringen kan endre representasjonen av escape-sekvenser. Visuelt like strenger kan fortsatt ha ulik tegnsekvens."
+    },
+    {
+      "id": "jcs-number-domain",
+      "sourceId": "rfc8785",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "gapId": "kg-v22:canonical-json-reproducibility",
+      "section": "3.1 Creation of Input Data",
+      "anchor": "JSON number data MUST be expressible",
+      "relation": "qualifies",
+      "text": "JCS forutsetter tall som kan uttrykkes i IEEE 754 dobbel presisjon. Ved behov for høyere presisjon anbefaler spesifikasjonen representasjon som JSON-strenger.",
+      "limitation": "En streng er ikke en JSON-tallverdi. Behovet for eksakt numerisk semantikk må håndteres i applikasjonens datamodell."
+    },
+    {
+      "id": "pkix-trust-policy",
+      "sourceId": "rfc5280",
+      "sha256": "a2f2628c0a83b873fc4786abd921f9b2c02395954b655d190bf16b831633345d",
+      "gapId": "kg-v22:integrity-is-not-authenticity",
+      "section": "6 Certification Path Validation",
+      "anchor": "The selection of a trust anchor is a matter of policy:",
+      "relation": "qualifies",
+      "text": "Valget av tillitsanker er et policyvalg. Ulike applikasjoner kan bruke ulike tillitsankre, selv om de bruker samme valideringsalgoritme.",
+      "limitation": "Gjelder sertifikatstivalidering, ikke generell pålitelighet eller sannhet. Oppdateringer og gjeldende sikkerhetskrav må vurderes separat."
     }
-  ]
+  ],
+  "reconciliation": {
+    "version": 38,
+    "diagnosticRunId": "49379005733",
+    "archiveRunId": "49258075753",
+    "sourceId": "rfc8493",
+    "incorrectManifestSha256": "4964147d2e6e16442d4a6dbfbe68178a8b33c3e791c06d68a8b33f51ad821537",
+    "observedSha256": "4964147d2e6e16442d4a6dbfbe68178a8f33c3e791c06d68a8b33f51ad821537",
+    "archivedSha256": "4964147d2e6e16442d4a6dbfbe68178a8f33c3e791c06d68a8b33f51ad821537",
+    "reason": "transcription-error-in-manifest-not-source-change",
+    "independentReview": false
+  }
 }
