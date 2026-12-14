@@ -45,3 +45,18 @@ En kjørbar lokal oppdagelsesrunde:
 Snapshot-format: {documents, graph:{nodes,edges}, completeSnapshot:true, completeGraph:true}. Dokumenter og grafnoder følger eksisterende skjema og må ha approved_for_local_analysis:true og public_research_approved:true. Ikke bruk en tom eller delvis snapshot som erstatning for utilgjengelig kilde. Planlagt drift og automatisk betalt delegering er ikke aktivert. CLI skriver kun aggregerte tall til stdout.
 
 Dedikert offline CI: `node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs`.
+
+
+## V3 – videreføring og Kunnskapsgeneratorens kildekvitteringer
+
+Oppdagelsesrunden gir nå en avledet prioriteringsliste for aktuelle undersøkelser: fortsett kildekuratering, vurder hypoteser, sjekk generatorens innsamlingsarbeid og vurder belegg. Eldste arbeid først; et aktivt forskningsforslag erstatter foreldresignalet i denne visningen. Ingen ny kø eller automatisk sannhetsvurdering.
+
+`generator-receipt-snapshot.mjs` adapterer V16-generatorens ferdige kildekvitteringer og bruker generatorens egen validReceipt, en fast katalog og eksplisitt godkjente SHA-256-verdier. Bare kvitteringens faktiske utdrag blir kildegrunnlag; ingen syntetiske forbindelser, autentisitetsbevis eller faglig godkjenning. Inkomplett rapport blokkeres, ikke behandles som en tom snapshot. Testtransport er sperret med mindre testmodus velges uttrykkelig via API. Ingen ny innhenting eller modellkostnad.
+
+Kjør på betrodd persistent vert med Node 22:
+
+`node experiments/insight-reasoning/run-generator-cognitive-cycle.mjs /private/state /private/generator-report.json /private/approved-hashes.json /trusted/generator-checkout`
+
+Godkjenningsfilen er et objekt med kilde-ID til eksplisitt vurdert hash; oppdateres bare etter ny redaksjonell vurdering. Bruk V16-rapport fra generatorens egen runner. Egen tilstand under generator-v16, ikke en komplett snapshot av alle AHA-flater. Manglende godkjenning blokkerer kjøringen; en operatør må fjerne eller erstatte tidligere godkjent snapshot ved tilbaketrekking. Ingen automatisk gjenbruk av en gammel rapport dersom den aktuelle rapporten mangler.
+
+En operatørstyrt timer kan kalle kommandoen hver halvtime. For faktisk drift må betrodd vert, absolutte filstier, rapportleveranse med atomisk erstatning, godkjenningsforvaltning og varsling ved feil etableres. Ingen timer er installert eller aktivert. CI bruker generatorens faktiske kode fra pin f083da18d7529e02abaf500cedd846fd71ad5441 med syntetisk HTTP-transport og lokal SQLite; ikke et nytt live kilde- eller modellforsøk.
