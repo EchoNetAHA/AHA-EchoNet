@@ -81,8 +81,7 @@ export function enqueueMechanismResearch({agenda,now,priority=1,proposal,mechani
  const source_refs=checked.source_refs.slice().sort((a,b)=>a.record_id.localeCompare(b.record_id));
  const rows=[];
  for(const task of plan.tasks){
-  const roles=Object.entries(plan.roles).map(([role,value])=>role+": "+value).join("; ");
-  const question=task.question+" Mekanisme: "+plan.mechanism_id+". Kontroll: "+task.check_id+". Hypotese: "+checked.hypothesis_to_test+". Roller: "+roles+". Alternativ: "+checked.alternative_to_test;
+  const question=mechanismResearchQuestion(plan,task);
   const limitation=checked.known_limitation+" Kontroll "+task.check_id+": "+task.state+". Minste evidensstyrke: "+task.minimum_strength+". Ikke faglig verifisert.";
   if(!str(question)||!str(limitation))return blocked("mechanism_question_size_limit");
   const id=idOf(source_refs,question);
@@ -92,4 +91,10 @@ export function enqueueMechanismResearch({agenda,now,priority=1,proposal,mechani
  if(q.rows.length+fresh.length>MAX)return {...blocked("capacity_reached"),status:"capacity_reached"};
  q.rows.push(...fresh);
  return {status:fresh.length?"registered":"already_registered",agenda:validateResearchAgenda(q),ids:rows.map(r=>r.id),registered:fresh.length,model_calls:0,source_requests:0,automatic_collection:false};
+}
+
+// Keep the exact research question identity shared with the return path.
+export function mechanismResearchQuestion(plan,task){
+ const roles=Object.entries(plan.roles).map(([role,value])=>role+": "+value).join("; ");
+ return task.question+" Mekanisme: "+plan.mechanism_id+". Kontroll: "+task.check_id+". Hypotese: "+plan.hypothesis+". Roller: "+roles+". Alternativ: "+plan.alternative;
 }
