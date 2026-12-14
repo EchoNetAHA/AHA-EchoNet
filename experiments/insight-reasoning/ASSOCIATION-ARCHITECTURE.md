@@ -168,3 +168,17 @@ Ett strukturert kall kan foreslå påstand og avgrensning, men får bare
 velge eksisterende utdrags-ID-er. Alle resultatene er ubekreftet,
 og ukjente felt beholdes som null. Adapteren er ikke koblet til nettleser,
 produksjon eller automatisk modellkjøring. Ingen ekte modellkall i V10.
+
+## Forskningsagenda V13
+
+research-agenda.mjs registrerer oppfølgingsspørsmål fra kontrollerte
+premisser og manuelt formulerte innsiktsforslag. Identiteten er basert på
+normalisert spørsmål og kildepar med revisjoner; dette er ikke semantisk
+deduplisering. Forslag krever eksplisitt godkjenning før manuell innhenting.
+Oppgavene har status, prioritet, hypotese, alternativ og begrensning.
+Endrede eller tilbakekalte kilder fjerner berørte oppgaver fra sesjonen;
+ufullstendig utdrag skjuler dem. Kapasitet 128; panelet viser opptil 24.
+Arbeidsgrunnlagets revisjoner må endres ved kildeendringer. Agendaen er
+sesjonslokal, ikke del av vedvarende arbeidsregister. Den nye editoren
+sender ingen forespørsler. Avsluttet oppgave betyr ikke godkjent innsikt.
+Automatisk kildeinnhenting, vedvarende agenda og tilbakeføring gjenstår.
