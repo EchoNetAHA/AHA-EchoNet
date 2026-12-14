@@ -176,3 +176,19 @@ må valideres separat. En faktisk planlagt kildeinnhenting må levere ferske
 rapporter og oppdaterte godkjenninger. Ikke installer tjenesten før dette
 er etablert. Tre nye integrasjonstester benytter generatorens faktiske
 V16-kode med syntetisk transport. Ingen produksjonsdrift er aktivert.
+
+## V11 – forskningshukommelse i eksisterende AHA AI-resonnement
+
+Den eksisterende hosted katalogruten kan nå få et avgrenset minne som
+kontekst ved eksplisitt researchMemoryOptIn:true i tillegg til offentlig
+forskningsopt-in. Bare samme kildepar og revisjoner kan gjenbrukes;
+agendaoppgaver må også ha samme parent_task_id. Hypotesehistorikk må
+passere eksisterende kjede- og kildekontroll. Maks fire agendapunkter
+og tre historikklinjer med fire revisjoner, korte tekstfelt, ingen
+reviewer-identiteter, ekstra kildeutdrag eller nye basis-ID-er.
+Modellens katalog og utdata-validering er uendret. Historikk er data,
+ikke instruksjoner eller faglig belegg. Før og etter delegasjonen
+kontrolleres samme kontekst; endringer blokkerer registrering. Ingen
+nytt modellendepunkt, automatisk betalt drift eller publisering. Fire
+regresjonstester med injisert transport. Dette er forskningsrutens
+integrasjon, ikke aktivering i alle AHA AI-produktflater.
