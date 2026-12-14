@@ -3,11 +3,15 @@ import {readFile} from "node:fs/promises";
 import vm from "node:vm";
 import {pathToFileURL} from "node:url";
 import {runPersistentCognitiveCycle} from "./cognitive-worker.mjs";
-export async function runOfflineCognitiveDiscovery({directory,readSnapshot,now=Date.now()}){
+export async function loadOfflineCognitiveApis(){
  const deny=()=>{throw Error("legacy_side_effect")};
  const box={console,localStorage:{getItem:deny,setItem:deny},fetch:deny};box.window=box;vm.createContext(box);
  for(const name of ["ahaSemanticRetrieval.js","ahaInsightRelationClassifierV2.js","ahaInsightSaturationV2.js","ahaSemanticProjectionsV2.js","ahaKnowledgeGraphIntelligence.js"])vm.runInContext(await readFile(new URL("../../js/"+name,import.meta.url),"utf8"),box);
- return runPersistentCognitiveCycle({directory,readSnapshot,apis:{retrieval:box.AHASemanticRetrieval,projection:box.AHASemanticProjectionsV2},graphApi:box.AHAKnowledgeGraphIntelligence,now});
+ return {apis:{retrieval:box.AHASemanticRetrieval,projection:box.AHASemanticProjectionsV2},graphApi:box.AHAKnowledgeGraphIntelligence};
+}
+export async function runOfflineCognitiveDiscovery({directory,readSnapshot,now=Date.now()}){
+ const {apis,graphApi}=await loadOfflineCognitiveApis();
+ return runPersistentCognitiveCycle({directory,readSnapshot,apis,graphApi,now});
 }
 export function summarizeDiscovery(result){
  const continuation={};for(const row of result.continuation??[])continuation[row.kind]=(continuation[row.kind]??0)+1;
