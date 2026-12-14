@@ -31,3 +31,4 @@ import "../experiments/insight-reasoning/mechanism-discovery.test.mjs";
 import "../experiments/insight-reasoning/mechanism-review.test.mjs";
 import "../experiments/insight-reasoning/living-collections.test.mjs";
 import "../experiments/insight-reasoning/investigation-catalog.test.mjs";
+import "../experiments/insight-reasoning/premise-discovery.test.mjs";
