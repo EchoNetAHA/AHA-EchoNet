@@ -87,3 +87,33 @@ export async function recordMechanismReassessment({directory,expectedHead,reques
  }catch(e){return blocked(e.code==="EEXIST"&&!lock?"history_locked":"history_validation_or_storage_failed");}
  finally{if(tmp)await unlink(tmp).catch(()=>{});if(lock){await lock.close();await unlink(lockPath);}}
 }
+
+// Read-only replay from separately retained original archive requests.
+// Each step is reconstructed from its predecessor, never from a supplied
+// final catalog or a serialized claim of successful reassessment.
+export async function replayMechanismHistory({directory,expectedHead,proposal,baseCatalog,baseAlternative=null,steps,replayApproval=false}={}){
+ if(replayApproval!==true)return blocked("explicit_replay_approval_required");
+ if(!sha(expectedHead)||!Array.isArray(steps)||steps.length<1||steps.length>MAX)return blocked("invalid_replay_options");
+ try{
+  const history=await read(directory);
+  if(history.head!==expectedHead)return blocked("stale_history_head");
+  if(history.entries.length!==steps.length)return blocked("replay_step_count_mismatch");
+  if(digest(proposal)!==history.proposal_digest||digest([proposal,baseCatalog,baseAlternative])!==history.base_digest)return blocked("replay_base_mismatch");
+  let catalog=structuredClone(baseCatalog),alternative_binding=structuredClone(baseAlternative);
+  const verified=[];
+  for(const [i,e] of history.entries.entries()){
+   const step=steps[i];
+   const reject=reason=>({...blocked(reason),verified_count:verified.length,failed_sequence:e.sequence});
+   if(!step||step.check_id!==e.check_id||digest([proposal,catalog,alternative_binding])!==e.previous_digest)return reject("replay_step_identity_mismatch");
+   const result=await reassessCollectedMechanism({proposal,catalog,alternative_binding,check_id:step.check_id,collection:step.collection,mappingApproval:step.mappingApproval,discrimination:step.discrimination});
+   if(result.status!=="reassessment_ready_for_review")return reject(result.reason);
+   const rev=result.revision;
+   const body={sequence:e.sequence,at:e.at,previous_entry:e.previous_entry,previous_digest:rev.previous_digest,next_digest:rev.next_digest,check_id:result.check_id,previous_state:result.previous_state,current_state:result.current_state,before_assessment:result.before.assessment.status,after_assessment:result.after.assessment.status,change:result.change,source_revision:rev.source_revision,review_digest:digest([rev.reviewer_id,rev.review_id]),research_digest:digest(rev.research_id),relation:rev.relation};
+   if(digest(body)!==e.entry_digest||digest([proposal,result.catalog,result.alternative_binding??null])!==e.next_digest)return reject("replay_result_mismatch");
+   catalog=result.catalog;alternative_binding=result.alternative_binding??null;
+   verified.push({sequence:e.sequence,entry_digest:e.entry_digest,check_id:e.check_id,previous_state:e.previous_state,current_state:e.current_state});
+  }
+  if((await read(directory)).head!==expectedHead)return blocked("history_changed_during_replay");
+  return {status:"history_reproduced",head:expectedHead,verified_count:verified.length,verified,catalog,alternative_binding,scientific_validation:false,requires_independent_review:true,publication_allowed:false,canonical_write:false,model_calls:0,source_requests:0};
+ }catch{return blocked("history_replay_validation_failed");}
+}
