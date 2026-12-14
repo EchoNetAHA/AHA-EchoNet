@@ -35,19 +35,23 @@ export async function compareResearchMemory({caseId,readCurrent,fetcher,publicRe
   }});
   if(!await unchanged())return blocked("comparison_context_changed",requests);
   if(out.status!=="completed"||out.result?.status!=="proposal"||count!==1||out.trace?.[0]?.model!==MODEL)return blocked("comparison_arm_unavailable",requests);
-  const checked=checkInvestigationDraft({...await readCurrent(),proposal:out.result.research_proposal});
+  let checked;
+  try{const current=await readCurrent();if(frozen(current).identity!==original.identity)return blocked("comparison_context_changed",requests);checked=checkInvestigationDraft({...current,proposal:out.result.research_proposal});}
+  catch{return blocked("comparison_context_changed",requests);}
   if(checked.status!=="proposal"||!await unchanged())return blocked("comparison_context_changed",requests);
   arms[arm]={proposal:structuredClone(out.result.research_proposal),elapsed_ms:Math.max(0,Math.round(performance.now()-started)),semantic_conclusion:"not_verified"};
  }
- return {status:"comparison_ready_for_blind_review",caseId,model:MODEL,order,arms,requests,input_sha256:hash(original.input),memory_sha256:hash(original.memory),context_sha256:original.identity,canonical_write:false,publicationAllowed:false};
+ return {status:"comparison_ready_for_blind_review",caseId,model:MODEL,order,arms,requests,review_input:structuredClone(original.input),input_sha256:hash(original.input),memory_sha256:hash(original.memory),context_sha256:original.identity,canonical_write:false,publicationAllowed:false};
 }
 // Coordinator retains arm mapping outside reviewer sheet. No correctness claim.
-export function blindMemoryComparison({comparison,question,sources,secret}={}){
- if(comparison?.status!=="comparison_ready_for_blind_review"||typeof question!=="string"||!Array.isArray(sources)||sources.length!==2||typeof secret!=="string"||secret.length<16)throw Error("invalid_memory_review_input");
+export function blindMemoryComparison({comparison,secret}={}){
+ if(comparison?.status!=="comparison_ready_for_blind_review"||typeof secret!=="string"||secret.length<16||!comparison.review_input||hash(comparison.review_input)!==comparison.input_sha256)throw Error("invalid_memory_review_input");
+ const {question,sources,premises,assessments,steps}=comparison.review_input;
+ if(typeof question!=="string"||!Array.isArray(sources)||sources.length!==2)throw Error("invalid_memory_review_input");
  const order=createHmac("sha256",secret).update(comparison.caseId).digest()[0]%2?["memory","control"]:["control","memory"];
  const answers=order.map((arm,i)=>{
   const p=comparison.arms[arm].proposal;
   return {label:["X","Y"][i],text:[p.claim,p.bridge,p.limitation,p.alternative,p.next_check,"Grunnlag: "+p.basis_ids.join(", ")].join("\n\n")};
  });
- return {sheet:{id:comparison.caseId,question,sources:structuredClone(sources),answers},key:{id:comparison.caseId,X:order[0],Y:order[1],input_sha256:comparison.input_sha256,memory_sha256:comparison.memory_sha256}};
+ return {sheet:{id:comparison.caseId,question,sources:structuredClone(sources),catalog:structuredClone({premises,assessments,steps}),answers},key:{id:comparison.caseId,X:order[0],Y:order[1],input_sha256:comparison.input_sha256,memory_sha256:comparison.memory_sha256}};
 }
