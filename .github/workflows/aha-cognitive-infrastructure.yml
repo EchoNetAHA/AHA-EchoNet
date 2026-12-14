@@ -23,6 +23,10 @@ jobs:
         env:
           AHA_GENERATOR_ROOT: .
         run: node --test tests/aha-cognitive-generator-bridge.test.mjs
+      - name: Verify integrated V31/V32 continuation and cognitive bridge (offline transport)
+        env:
+          AHA_GENERATOR_ROOT: .
+        run: node --test tests/aha-cognitive-v32-bridge.test.mjs
       - uses: actions/checkout@v5
         with:
           ref: f083da18d7529e02abaf500cedd846fd71ad5441
