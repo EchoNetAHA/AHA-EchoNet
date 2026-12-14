@@ -1,7 +1,7 @@
 // Durable, public-editorial-only local cognitive cycle. One trusted operator
 // directory, one process lock, atomic snapshot replacement. No provider calls.
-import {mkdir,open,readFile,rename,unlink} from "node:fs/promises";
-import {join} from "node:path";
+import {mkdir,open,readFile,rename,unlink,stat} from "node:fs/promises";
+import {join,isAbsolute} from "node:path";
 import {createHash,randomUUID} from "node:crypto";
 import {emptyWorkRegister,validateWorkRegister,beginWork} from "./tankekraft-work-register.mjs";
 import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
@@ -53,6 +53,16 @@ async function persist(directory,path,next){
  // Directory sync is supported by the intended POSIX host. A failed sync is
  // reported, not automatically retried; the commit may already be visible.
  const dir=await open(directory,"r");try{await dir.sync();}finally{await dir.close();}
+}
+// A trusted local host reads the real, atomically persisted agenda rather
+// than accepting a second editable copy. Missing state is not an empty agenda.
+export async function readPersistentResearchAgenda({directory}={}){
+ if(typeof directory!=="string"||!isAbsolute(directory))fail("invalid_cognitive_directory");
+ const info=await stat(directory),path=join(directory,"cognitive.json"),file=await stat(path);
+ if(!info.isDirectory()||(info.mode&0o077)!==0||!file.isFile()||(file.mode&0o077)!==0||file.size>MAX_BYTES)fail("invalid_private_cognitive_checkpoint");
+ const state=await readState(path);
+ if(state.revision<1)fail("missing_cognitive_checkpoint");
+ return {revision:state.revision,updatedAt:state.updated_at,agenda:state.agenda};
 }
 // A full current snapshot is required for each operation. Changed content
 // with an unchanged revision invalidates all dependent work before selection.
