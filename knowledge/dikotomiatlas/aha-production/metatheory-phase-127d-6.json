@@ -1,0 +1,979 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-6",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "c8b7105dea8213276f6390f09b172c582c3b9be2",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 173,
+    "new_assessed": 30,
+    "analytic_assessed_total": 203,
+    "analytic_remaining": 1121,
+    "all_assessed_records": 213,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 2,
+    "relation_distribution": {
+      "analytic_distinction": 14,
+      "taxonomic_sisters": 10,
+      "other": 5,
+      "converse": 1
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:intensjonsgjetning_tekstbelegg",
+      "poles": [
+        "Intensjonsgjetning",
+        "Tekstbelegg"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En fortolkning av en ytring og belegget for en tilskrevet hensikt."
+      },
+      "editorial_subtype": "inference_and_evidence",
+      "strict_dichotomy": "not_established",
+      "rationale": "En slutning om hensikt og tekstlig evidens har ulike epistemiske roller. Tekstbelegg kan støtte en tolkning uten å fastslå privat motiv.",
+      "boundary_case": "Et bestemt ordvalg dokumenteres, men avsenderens hensikt forblir uviss.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:maalt_virkning_pastand",
+      "poles": [
+        "Målt virkning",
+        "Påstand"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En påstand om virkning og måleresultater som er relevante for den."
+      },
+      "editorial_subtype": "measurement_and_assertion",
+      "strict_dichotomy": "not_established",
+      "rationale": "En målt virkning kan være belegg for en påstand, men er ikke påstandens negasjon; kausal tolkning krever egne forutsetninger.",
+      "boundary_case": "En rapport hevder økt deltakelse og viser en målt økning, uten å etablere hva som forårsaket den.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:deliberativ_judisiell_retorikk",
+      "poles": [
+        "Deliberativ retorikk",
+        "Judisiell retorikk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En retorisk ytrings dominerende funksjon i aristotelisk typologi."
+      },
+      "editorial_subtype": "rhetorical_genres",
+      "strict_dichotomy": "not_established",
+      "rationale": "Deliberativ og judisiell retorikk er to av flere genrer; epideiktisk retorikk er et tredje sentralt ledd. Samme tale kan kombinere funksjoner.",
+      "boundary_case": "En tale vurderer tidligere ansvar, roser en innsats og anbefaler en fremtidig beslutning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:synonymi_antonymi",
+      "poles": [
+        "Synonymi",
+        "Antonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "To avgrensede leksikalske betydninger og den semantiske relasjonen mellom dem."
+      },
+      "editorial_subtype": "lexical_relation_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Synonymi og antonymi er ulike relasjonstyper, ikke en uttømmende klassifikasjon av ordpar. Andre relasjoner inkluderer hyponymi og meronymi.",
+      "boundary_case": "Spurv og fugl står i en underbegrepsrelasjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:full_synonymi_naersynonymi",
+      "poles": [
+        "Full synonymi",
+        "Nærsynonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "To bestemte leksikalske betydninger vurdert mot eksplisitte utskiftbarhetskriterier."
+      },
+      "editorial_subtype": "semantic_similarity_threshold",
+      "strict_dichotomy": "not_established",
+      "rationale": "Full og nær synonymi uttrykker ulike grader eller terskler av likhet. En binær kode forutsetter en presis definisjon av nærhet; ikke alle ordpar er synonyme.",
+      "boundary_case": "To uttrykk er utskiftbare i én kontekst, men ikke i en annen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:gradert_komplementaer_antonymi",
+      "poles": [
+        "Gradert antonymi",
+        "Komplementær antonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "To uttrykks avgrensede betydninger i en definert semantisk klassifikasjon."
+      },
+      "editorial_subtype": "antonym_subtypes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Graderte og komplementære antonymer er ulike kontrasttyper; konverse og reversible relasjoner må også skilles ut der teorien inkluderer dem.",
+      "boundary_case": "Varm og kald tillater mellomtilfeller, mens registrert medlemskap kan være binært.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konverser_reversiver",
+      "poles": [
+        "Konverser",
+        "Reversiver"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et ordpar og dets relasjonelle eller prosessuelle semantikk."
+      },
+      "editorial_subtype": "lexical_relation_subtypes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konverser vender deltakerroller i samme relasjon; reversiver betegner motsatt endringsretning. Dette er relasjonstyper, ikke logiske negasjoner.",
+      "boundary_case": "Kjøpe og selge beskriver samme transaksjon fra to roller; åpne og lukke beskriver endringsretninger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hyponymi_hyperonymi",
+      "poles": [
+        "Hyponymi",
+        "Hyperonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "categorical",
+        "relational_structure": "converse",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En ordnet relasjon mellom to begreper i et taksonomisk hierarki."
+      },
+      "editorial_subtype": "inverse_hierarchical_relation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hyponymi og hyperonymi beskriver samme hierarkiske relasjon med ombyttede argumenter. De er konverse, ikke uforenlige kategorier.",
+      "boundary_case": "Spurv er hyponym til fugl; fugl er hyperonym til spurv.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kohyponymi_antonymi",
+      "poles": [
+        "Kohyponymi",
+        "Antonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et begrepspar undersøkt for felles overbegrep og semantisk kontrast."
+      },
+      "editorial_subtype": "taxonomy_vs_contrast",
+      "strict_dichotomy": "not_established",
+      "rationale": "Sideordning er en taksonomisk egenskap; antonymi er en kontrastrelasjon. De kan overlappe, men følger ikke nødvendigvis av hverandre.",
+      "boundary_case": "To farger er sideordnede uten å være antonymer.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hyponymi_meronymi",
+      "poles": [
+        "Hyponymi",
+        "Meronymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et begrepspar med presisert kategori- eller del–helhet-relasjon."
+      },
+      "editorial_subtype": "hierarchy_relation_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Underart og del er ulike relasjonstyper; samme klassifikasjon omfatter flere typer enn disse to.",
+      "boundary_case": "Et hjul er del av en bil, mens en personbil er en type bil.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:polysemi_homonymi",
+      "poles": [
+        "Polysemi",
+        "Homonymi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "unknown",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En felles ordform med flere tolkninger, vurdert etter en eksplisitt leksemanalyse."
+      },
+      "editorial_subtype": "lexeme_individuation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Skillet gjelder om tolkningene analyseres som beslektede betydninger eller ulike leksemer. Kriterier kan gi motstridende resultater; streng todeling er ikke etablert.",
+      "boundary_case": "Historisk beslektede betydninger oppfattes ikke lenger som beslektede av språkbrukere.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:monosemi_polysemi",
+      "poles": [
+        "Monosemi",
+        "Polysemi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Ett etablert leksem med minst én betydning i et avgrenset språkdomene og et fast kriterium for å telle betydninger."
+      },
+      "editorial_subtype": "conditional_sense_count",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Med fast betydningsinndeling kan én mot flere betydninger være en uttømmende todeling. Uavklarte leksemgrenser og kontekstvariasjon krever egne avgjørelser.",
+      "boundary_case": "Et faguttrykk har én definert betydning i faget, men flere bruksmåter i allmennspråket.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:denotasjon_konnotasjon",
+      "poles": [
+        "Denotasjon",
+        "Konnotasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et uttrykks betegnende funksjon og assosiasjoner i en angitt brukskontekst."
+      },
+      "editorial_subtype": "meaning_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Et uttrykk kan ha både denotativ og konnotativ betydning; assosiasjonene varierer uten at referansen nødvendigvis endres.",
+      "boundary_case": "Hjem og bolig viser til samme sted, men vekker ulike assosiasjoner.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:leksikalsk_syntaktisk_flertydighet",
+      "poles": [
+        "Leksikalsk flertydighet",
+        "Syntaktisk flertydighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En ytring og de mekanismene som gir flere mulige tolkninger."
+      },
+      "editorial_subtype": "ambiguity_sources",
+      "strict_dichotomy": "not_established",
+      "rationale": "Leksikalske og syntaktiske kilder til flertydighet kan samvirke, og andre former for flertydighet er mulige.",
+      "boundary_case": "En setning har både et flertydig substantiv og en tvetydig grammatisk tilknytning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konvensjonell_kontekstuell_motsetning",
+      "poles": [
+        "Konvensjonell motsetning",
+        "Kontekstuell motsetning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et uttrykkspar vurdert etter etablert språkbruk og aktuell diskursfunksjon."
+      },
+      "editorial_subtype": "contrast_conventionalization",
+      "strict_dichotomy": "not_established",
+      "rationale": "En konvensjonell kontrast kan aktualiseres i en bestemt kontekst; kontekstuelle kontraster kan konvensjonaliseres over tid.",
+      "boundary_case": "Et etablert antonympar brukes i en situasjon som tilfører en ny kontrastdimensjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:semantisk_pragmatisk_mening",
+      "poles": [
+        "Semantisk mening",
+        "Pragmatisk mening"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ytrings konvensjonelle innhold og kontekstavhengige meningsbidrag."
+      },
+      "editorial_subtype": "meaning_layers",
+      "strict_dichotomy": "not_established",
+      "rationale": "Semantikk og pragmatikk er analytiske nivåer som samvirker; grensen er teoretisk omstridt.",
+      "boundary_case": "En temperaturbeskrivelse fungerer samtidig som en indirekte forespørsel.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:assertasjon_presupposisjon",
+      "poles": [
+        "Assertasjon",
+        "Presupposisjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ytrings fremsatte innhold og informasjon som presenteres som forutsatt."
+      },
+      "editorial_subtype": "information_status",
+      "strict_dichotomy": "not_established",
+      "rationale": "Samme ytring kan både fremsette og forutsette innhold. Innholdsrollene må skilles fra sannhetsstatus.",
+      "boundary_case": "Hun har sluttet å sykle fremsetter en endring og forutsetter normalt tidligere sykling.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:logisk_folge_presupposisjon",
+      "poles": [
+        "Logisk følge",
+        "Presupposisjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En ytring og en avledet proposisjon under en fast tolkning."
+      },
+      "editorial_subtype": "inference_relation_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Logisk følge og presupposisjon har ulike diagnostiske egenskaper; samme innhold kan i enkelte analyser stå i begge relasjoner. Ingen uttømmende todeling er etablert.",
+      "boundary_case": "En presupposisjon kan overleve en nektelse, mens en ordinær positiv følge ikke nødvendigvis gjør det.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:generalisert_partikularisert_implikatur",
+      "poles": [
+        "Generalisert samtaleimplikatur",
+        "Partikularisert samtaleimplikatur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En samtaleimplikaturs avhengighet av en typisk uttrykksform eller særtrekk ved en situasjon."
+      },
+      "editorial_subtype": "implicature_subtypes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Dette er teorispesifikke undertyper; kontekst er også relevant for generaliserte implikaturer, og grensetilfeller krever vurdering.",
+      "boundary_case": "En vanlig antydning oppstår bare dersom samtalens særtrekk ikke blokkerer den.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:skalar_implikatur_logisk_folge",
+      "poles": [
+        "Skalar implikatur",
+        "Logisk følge"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En ytring og en påstått avledet proposisjon under en angitt tolkning."
+      },
+      "editorial_subtype": "pragmatic_vs_semantic_inference",
+      "strict_dichotomy": "not_established",
+      "rationale": "Skalar implikatur er normalt opphevelig; logisk følge er nødvendig gitt premiss og tolkning. Andre slutningsrelasjoner finnes.",
+      "boundary_case": "Noen, kanskje alle avbryter antydningen om ikke alle uten å motsi den bokstavelige påstanden.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:implikatur_kansellering",
+      "poles": [
+        "Implikatur",
+        "Kansellering av implikatur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et indirekte meningsbidrag og den kontekstuelle eller språklige mekanismen som avverger det."
+      },
+      "editorial_subtype": "inference_and_cancellation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kansellering er en operasjon eller et utfall knyttet til en mulig implikatur, ikke en selvstendig motkategori av samme type.",
+      "boundary_case": "En taler sier noen av dem, kanskje alle, slik at en vanlig antydning bortfaller.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:direkte_indirekte_talehandling",
+      "poles": [
+        "Direkte talehandling",
+        "Indirekte talehandling"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én talehandlings språklige realisering under angitte teoretiske kriterier."
+      },
+      "editorial_subtype": "speech_act_realization",
+      "strict_dichotomy": "not_established",
+      "rationale": "Direkte og indirekte realisering er relaterte former; en ytring kan samtidig utføre flere handlinger, og klassifikasjonen avhenger av valgt analyseenhet.",
+      "boundary_case": "Et spørsmål om mulighet fungerer også som en forespørsel.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:proposisjonelt_innhold_illokusjonaer_kraft",
+      "poles": [
+        "Proposisjonelt innhold",
+        "Illokusjonær kraft"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ytrings innhold og kommunikative handlingstype."
+      },
+      "editorial_subtype": "speech_act_components",
+      "strict_dichotomy": "not_established",
+      "rationale": "Innhold og kraft er komplementære analysekomponenter; samme innhold kan inngå i ulike talehandlinger.",
+      "boundary_case": "Et spørsmål og en påstand kan gjelde samme forventede hendelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:illokusjon_perlokusjon",
+      "poles": [
+        "Illokusjon",
+        "Perlokusjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ytrings utførte talehandling og dens virkninger på tilhørere."
+      },
+      "editorial_subtype": "speech_act_effect",
+      "strict_dichotomy": "not_established",
+      "rationale": "Illokusjon og perlokusjon angir ulike aspekter, og lokusjon er også relevant i Austins modell. Vellykket illokusjon garanterer ikke ønsket effekt.",
+      "boundary_case": "En advarsel forstås som advarsel uten at mottakeren endrer atferd.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:oppfylte_ikke_oppfylte_vellykkethetsvilkar",
+      "poles": [
+        "Oppfylte vellykkethetsvilkår",
+        "Ikke oppfylte vellykkethetsvilkår"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Ett klart definert vellykkethetsvilkår vurdert for én talehandling i én situasjon."
+      },
+      "editorial_subtype": "conditional_felicity_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Oppfylt og ikke oppfylt kan utgjøre en streng formell todeling dersom vilkåret er presist og avgjort. Flere vilkår, uvisshet og delvis oppfyllelse må skilles ut.",
+      "boundary_case": "En møteleder har nødvendig myndighet, men et annet vilkår for erklæringen er uavklart.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fellesgrunn_akkommodasjon",
+      "poles": [
+        "Fellesgrunn",
+        "Presupposisjonsakkommodasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En samtales antatte felles bakgrunn og en mulig oppdatering av den."
+      },
+      "editorial_subtype": "discourse_state_update",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fellesgrunn er en samtaletilstand, mens akkommodasjon betegner en mulig endringsprosess; de er ikke motpoler.",
+      "boundary_case": "En deltaker innfører en ny presupposisjon som andre foreløpig aksepterer som samtalebakgrunn.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:oppriktig_ros_ironisk_ros",
+      "poles": [
+        "Oppriktig ros",
+        "Ironisk ros"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "unknown",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En rosende formulering vurdert etter kommunikativ hensikt, kontekst og faktisk tolkning."
+      },
+      "editorial_subtype": "sincerity_and_irony",
+      "strict_dichotomy": "not_established",
+      "rationale": "Oppriktighet og ironi er ikke nødvendigvis én uttømmende dimensjon; ironisk uttrykk kan ha blandet funksjon og hensikt kan være ukjent.",
+      "boundary_case": "En venn bruker en overdrevet rosende formulering på lekent vis, uten klar kritisk hensikt.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ansiktsbevaring_ansiktstrussel",
+      "poles": [
+        "Ansiktsbevaring",
+        "Ansiktstrussel"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En samhandlingshandling og dens mulige konsekvenser for sosialt ansikt."
+      },
+      "editorial_subtype": "interactional_face_work",
+      "strict_dichotomy": "not_established",
+      "rationale": "Samme handling kan true ett aspekt ved ansikt og ivareta et annet; ansiktsbevarende arbeid kan også avbøte en trussel.",
+      "boundary_case": "En respektfull korrigering utfordrer en påstand, men beskytter deltakerens verdighet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:positivt_negativt_ansikt",
+      "poles": [
+        "Positivt ansikt",
+        "Negativt ansikt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En samhandlingsdeltakers ønske om anerkjennelse og handlingsrom i den aktuelle teorien."
+      },
+      "editorial_subtype": "face_needs",
+      "strict_dichotomy": "not_established",
+      "rationale": "Positivt og negativt ansikt er samtidige behovsdimensjoner i modellen, ikke en rangering av godt og dårlig; modellens universelle anvendelighet er omstridt.",
+      "boundary_case": "En invitasjon uttrykker tilhørighet samtidig som den åpner for å avslå.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:normbrudd_hoflighet",
+      "poles": [
+        "Brudd på norm",
+        "Høflighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En handling vurdert etter etterlevelse av en konkret norm og dens samhandlingsmessige høflighet."
+      },
+      "editorial_subtype": "norm_compliance_and_politeness",
+      "strict_dichotomy": "not_established",
+      "rationale": "Normetterlevelse og høflighet er ulike vurderingskriterier; brudd kan være respektfullt og etterlevelse uhøflig avhengig av norm og situasjon.",
+      "boundary_case": "En deltaker avbryter en formell turregel for å hindre at en annen blir oversett.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:samarbeidende_overlapp_konkurrerende_avbrytelse",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:synonymi_antonymi",
+        "general:gradert_komplementaer_antonymi",
+        "general:konverser_reversiver",
+        "general:hyponymi_hyperonymi",
+        "general:kohyponymi_antonymi",
+        "general:hyponymi_meronymi"
+      ],
+      "reason": "Rekonstruer leksikalske relasjonstyper som en taksonomi med retning, symmetri og transitivitet som separate egenskaper."
+    },
+    {
+      "ids": [
+        "general:assertasjon_presupposisjon",
+        "general:logisk_folge_presupposisjon",
+        "general:skalar_implikatur_logisk_folge",
+        "general:implikatur_kansellering"
+      ],
+      "reason": "Skill innholdsstatus og slutningsrelasjon fra diagnostiske tester som kansellering og projeksjon."
+    },
+    {
+      "ids": [
+        "general:proposisjonelt_innhold_illokusjonaer_kraft",
+        "general:illokusjon_perlokusjon",
+        "general:direkte_indirekte_talehandling",
+        "general:oppfylte_ikke_oppfylte_vellykkethetsvilkar"
+      ],
+      "reason": "Bygg en flerleddet talehandlingsmodell som skiller uttrykk, handling, vilkår og virkning."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
