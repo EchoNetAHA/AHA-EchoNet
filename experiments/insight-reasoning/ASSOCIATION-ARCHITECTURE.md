@@ -99,3 +99,15 @@ fanekoordinering. Kilderevisjoner må oppdateres av dataleverandøren.
 Ingen graf, liste, sti, innsikt eller fjernlagring oppdateres.
 Neste steg: koble til eksisterende hendelser og visninger i et isolert
 lokalt prøvepanel, deretter teste arbeidsrunder i faktisk nettleser.
+
+## Meta Insights i Tankekraft
+
+meta-signals.mjs gjenbruker eksisterende buildConceptCoOccurrenceGraph og
+buildTensionProfile. Samforekomst er basert på godkjente, registrerte
+begreper; den er ikke en årsaksforklaring. Spenningssignaler krever
+uttrykkelig redaksjonell valens og modalitet. Ingen automatisk
+klassifisering av følelser, personlighet eller privat materiale utføres.
+Prøveflaten viser signalene separat fra arbeidskøen. De er ikke
+modellklare kildepakker. Import kan inneholde et eksplisitt meta_records
+utdrag; automatisk artikkelmodus bruker kun eksisterende begrepsmetadata.
+Ingen produktdata endres, og ingen modellkall er introdusert.
