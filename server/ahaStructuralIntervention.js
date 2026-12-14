@@ -1,3 +1,4 @@
+import {auditResearchMethodSources} from "./ahaResearchSourceLineage.js";
 import {planImperfectObservations} from "./ahaImperfectResearchPlanning.js";
 import {planResourceConstrainedObservations} from "./ahaResourceResearchPlanning.js";
 // Deterministic binary structural equations, not causal discovery.
@@ -337,6 +338,13 @@ export function compareInterventionModels(models,background,action,target,observ
     imperfect=planImperfectObservations(compatible.flatMap(r=>r.worlds.map(w=>({...w,model:r.id}))),
       imperfectPlanning.methods,imperfectPlanning.budgets,imperfectPlanning.maxDepth);
     if(!imperfect)return null;
+    if(imperfectPlanning.sourceAudit!==undefined){
+      const config=imperfectPlanning.sourceAudit;
+      if(!config)return null;
+      const audit=auditResearchMethodSources(config.claim,config.records,imperfectPlanning.methods);
+      if(!audit)return null;
+      imperfect={...imperfect,sourceAudit:audit};
+    }
   }
   return {target,intervention:{...action},unknown,totalAssignments:count,models:reviews,
     compatibleModels:compatible.map(r=>r.id),excludedModels:reviews.filter(r=>!r.compatible).map(r=>r.id),
