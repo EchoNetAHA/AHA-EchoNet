@@ -151,3 +151,40 @@ test("source-pair editor validates curated exact premises locally",async({page})
  await editor.getByRole("button",{name:"Kontroller premissgrunnlaget"}).click();
  await expect(page.locator("#premise-result")).toContainText("stoppet");
 });
+
+test("public research checkpoint resumes interrupted collection after reload and refuses changed content",async({page})=>{
+ const documents=[{id:"a",text:"Standardisering gir sammenlignbarhet, mens valgfrie felt gir fleksibilitet."},{id:"b",text:"Fleksibilitet gjennom valgfrie felt kan gjøre lokal kvalitetssikring mer krevende."}].map(d=>({...d,revision:"1",url:"https://example.org/"+d.id,concepts:["standardisering","fleksibilitet"],approved_for_local_analysis:true,public_research_approved:true}));
+ const open=async docs=>{await page.locator("#snapshot").setInputFiles({name:"public.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({documents:docs,insights:[],graph:{nodes:[],edges:[]}}))});await expect(page.locator("#mode")).toContainText("Lokalt importert");};
+ await page.goto("/tankekraft-research.html");await open(documents);
+ await page.locator("#run").click();
+ await page.locator(".task").filter({has:page.getByRole("heading",{name:"Semantisk forbindelse",exact:true})}).first().getByRole("button",{name:"Åpne undersøkelse"}).click();
+ const editor=page.locator("#premise-editor");
+ const sources=(await page.locator("#detail > p").allTextContents()).slice(1,3);
+ for(const [i,source] of sources.entries()){
+  const group=editor.locator("fieldset").nth(i);
+  await group.getByLabel("Eksakt kildeutdrag").fill(source);
+  await group.getByLabel("Avgrenset påstand").fill(source);
+  await group.getByLabel("Hvorfor støtter utdraget påstanden?").fill("Eksplisitt i utdraget.");
+  await group.getByLabel("Påstandstype").selectOption("observation");
+  for(const label of ["Hvem / hva","Kontekst","Fenomen / utfall","Periode","Vilkår"])await group.getByLabel(label,{exact:true}).fill("Avgrenset eksempel");
+  await group.getByLabel("Jeg har vurdert kildebelegg og avgrensning").check();
+ }
+ await editor.getByRole("button",{name:"Kontroller premissgrunnlaget"}).click();
+ const draft=editor.getByRole("group",{name:"Oppfølgingsundersøkelse"});
+ await draft.getByLabel("Forslag til innsikt",{exact:true}).fill("To hensyn bør undersøkes sammen.");
+ await draft.getByLabel("Hvorfor følger forslaget av premissene?").fill("Utdragene belyser begge hensyn.");
+ await draft.getByLabel("Hva er ikke dokumentert?").fill("Effekten er uavklart.");
+ await draft.getByLabel("Alternativ forklaring").fill("Andre prosesser kan ha betydning.");
+ await draft.getByLabel("Neste undersøkelsesspørsmål").fill("Hvordan påvirker valgfrie felt kvaliteten?");
+ await draft.getByRole("button",{name:"Registrer forskningsforslag"}).click();
+ const agenda=page.locator("#research-agenda");await agenda.getByRole("button",{name:"Prioriter høyt"}).click();await agenda.getByRole("button",{name:"Start innhenting manuelt"}).click();
+ await page.locator("#research-save").click();await expect(page.locator("#notice")).toContainText("Forskningskø lagret lokalt");
+ const stored=await page.evaluate(()=>localStorage.getItem("aha_tankekraft_research_checkpoint_v1"));
+ expect(stored).not.toContain(documents[0].text);
+ await page.reload();await open(documents);await page.locator("#research-restore").click();
+ await expect(page.locator("#notice")).toContainText("1 avbrutte innhentinger tilbake i kø");
+ await expect(agenda).toContainText("Godkjent for innhenting");await expect(agenda).toContainText("Prioritet 3");
+ await page.reload();await open([{...documents[0],text:"Innholdet er endret uten ny revisjon."},documents[1]]);
+ await page.locator("#research-restore").click();await expect(page.locator("#notice")).toContainText("checkpoint_content_changed");
+ await expect(agenda).not.toContainText("Hvordan påvirker valgfrie felt kvaliteten?");
+});
