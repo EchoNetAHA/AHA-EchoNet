@@ -6,6 +6,7 @@ import {reconcileResearchAgenda,currentResearch,enqueueResearch,changeResearch} 
 import {prepareGeneratorRequest} from "./generator-research-handoff.mjs";
 import {runCatalogCase} from "./hosted-catalog-proposal.mjs";
 import {deriveHypothesisMemory} from "./hypothesis-history.mjs";
+import {readV32ReasoningReviewContext} from "./generator-v32-reasoning-context.mjs";
 
 export function planCognitiveCycle({agenda,...options}){
  const work=discoverWork(options);
@@ -37,16 +38,19 @@ export function prepareCognitiveResearchContext(context){
  }));
  return {previous_work,previous_hypotheses,verification:"review_context_only_not_evidence"};
 }
-export async function delegateCognitiveResearch({readCurrent,delegate,publicResearchOptIn=false,researchMemoryOptIn=false,now}={}){
+export async function delegateCognitiveResearch({readCurrent,delegate,publicResearchOptIn=false,researchMemoryOptIn=false,reviewHistoryOptIn=false,reviewHistoryDirectory,now}={}){
  if(publicResearchOptIn!==true)return blocked("explicit_opt_in_required");
+ if(reviewHistoryOptIn===true&&researchMemoryOptIn!==true)return blocked("explicit_review_memory_opt_in_required");
  if(typeof readCurrent!=="function"||typeof delegate!=="function"||!Number.isSafeInteger(now)||now<0)return blocked("invalid_cycle_configuration");
  const before=await readCurrent();
  const catalog=prepareInvestigationCatalog(before);
  if(catalog.status!=="ready_for_proposal")return blocked(catalog.reason??catalog.status);
  if(!permitted(before))return blocked("public_editorial_sources_required");
  const frozen=JSON.stringify(catalog.input),task=before.task_id,agenda=JSON.stringify(before.agenda);
- let researchContext=null;
- try{if(researchMemoryOptIn===true)researchContext=prepareCognitiveResearchContext(before);}
+ let researchContext=null,reviewIdentity=null;
+ try{if(researchMemoryOptIn===true)researchContext=prepareCognitiveResearchContext(before);
+  if(reviewHistoryOptIn===true){const review=await readV32ReasoningReviewContext({directory:reviewHistoryDirectory,context:before});researchContext={...researchContext,source_review_context:review.context};reviewIdentity=review.identity;}
+ }
  catch{return blocked("research_memory_unavailable");}
  const memoryIdentity=JSON.stringify(researchContext);
  let proposal;
@@ -56,7 +60,9 @@ export async function delegateCognitiveResearch({readCurrent,delegate,publicRese
  const fresh=prepareInvestigationCatalog(after);
  if(fresh.status!=="ready_for_proposal"||!permitted(after)||task!==after.task_id||frozen!==JSON.stringify(fresh.input)||agenda!==JSON.stringify(after.agenda))return blocked("context_changed_during_reasoning",1);
  if(researchMemoryOptIn===true){
-  try{if(JSON.stringify(prepareCognitiveResearchContext(after))!==memoryIdentity)return blocked("context_changed_during_reasoning",1);}
+  try{let current=prepareCognitiveResearchContext(after);
+   if(reviewHistoryOptIn===true){const review=await readV32ReasoningReviewContext({directory:reviewHistoryDirectory,context:after});if(review.identity!==reviewIdentity)return blocked("context_changed_during_reasoning",1);current={...current,source_review_context:review.context};}
+   if(JSON.stringify(current)!==memoryIdentity)return blocked("context_changed_during_reasoning",1);}
   catch{return blocked("context_changed_during_reasoning",1);}
  }
  const checked=checkInvestigationDraft({...after,proposal});
