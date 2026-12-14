@@ -1,0 +1,970 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-3",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "561f3f044685b02dd130c44376b1790f1faaa7bb",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 83,
+    "new_assessed": 30,
+    "analytic_assessed_total": 113,
+    "analytic_remaining": 1211,
+    "all_assessed_records": 123,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 3,
+    "relation_distribution": {
+      "analytic_distinction": 21,
+      "other": 4,
+      "taxonomic_sisters": 5
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:forrefleksiv_refleksiv",
+      "poles": [
+        "Førrefleksiv selvbevissthet",
+        "Refleksiv selvbevissthet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Én erfaring og dens implicitte selvmanifestasjon kontra eksplisitt refleksjon."
+      },
+      "editorial_subtype": "phenomenological_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Refleksjon kan selv ha førrefleksiv selvbevissthet; skillet angir nivåer, ikke bevissthet kontra ubevissthet.",
+      "boundary_case": "Jeg reflekterer over glede samtidig som selve refleksjonen er umiddelbart erfart.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:livsverden_vitenskapelig_abstraksjon",
+      "poles": [
+        "Livsverden",
+        "Vitenskapelig abstraksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Erfaringsverdenen og vitenskapelig idealisering av samme fenomen."
+      },
+      "editorial_subtype": "experience_idealization",
+      "strict_dichotomy": "not_established",
+      "rationale": "Vitenskapelig abstraksjon kan bygge på livsverdenen; de er ikke alternative verdener.",
+      "boundary_case": "En temperaturmåling knyttes til erfaringen av en kald morgen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:naturlig_innstilling_fenomenologisk_innstilling",
+      "poles": [
+        "Naturlig innstilling",
+        "Fenomenologisk innstilling"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En undersøkelses innstilling til verdensantakelsen i husserlsk forstand."
+      },
+      "editorial_subtype": "methodological_attitude",
+      "strict_dichotomy": "not_established",
+      "rationale": "Metodiske orienteringer kan avløse hverandre; hele feltet av mulige innstillinger er ikke uttømt.",
+      "boundary_case": "En forsker veksler mellom praktisk bruk og fenomenologisk beskrivelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bruksgjenstand_betraktet_gjenstand",
+      "poles": [
+        "Bruksgjenstand",
+        "Betraktet gjenstand"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En tings fremtreden i praktisk virksomhet og tematisk betraktning."
+      },
+      "editorial_subtype": "modes_of_disclosure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Samme ting kan fremtre forskjellig; paret uttømmer ikke Heideggers ontologi.",
+      "boundary_case": "En håndverker undersøker et redskap mens det fortsatt inngår i arbeidet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:haap_forventning",
+      "poles": [
+        "Håp",
+        "Forventning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et bestemt mulig utfall, ønsket om det og forventningen om at det skjer."
+      },
+      "editorial_subtype": "desire_expectation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Et ønsket utfall kan forventes eller ikke; forventning kan også gjelde uønskede utfall.",
+      "boundary_case": "En pasient håper på rask bedring, men forventer langsom bedring.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:mening_lykke",
+      "poles": [
+        "Mening",
+        "Lykke"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En persons liv eller aktivitet vurdert med hensyn til mening og lykke."
+      },
+      "editorial_subtype": "wellbeing_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Mening og lykke kan sameksistere eller divergere; begrepene varierer teoretisk.",
+      "boundary_case": "Frivillig arbeid kan gi både mening og glede.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:det_absurde_tvetydigheten",
+      "poles": [
+        "Det absurde",
+        "Eksistensiell tvetydighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Eksistensens meningsstatus i Beauvoirs teoretiske ramme."
+      },
+      "editorial_subtype": "theory_specific_contrast",
+      "strict_dichotomy": "not_established",
+      "rationale": "Skillet gjelder et bestemt filosofisk standpunkt, ikke en allmenn logisk negasjon; andre forfattere bruker det absurde annerledes.",
+      "boundary_case": "Et uavsluttet prosjekt har foreløpig mening uten endelig fastlagt mening.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:intensjon_konsekvens",
+      "poles": [
+        "Intensjon",
+        "Konsekvens"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En bestemt handlings formål og faktiske følger."
+      },
+      "editorial_subtype": "action_evaluation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hensikt og følger er separate vurderingsgrunnlag som ikke trenger å samsvare.",
+      "boundary_case": "En velment reparasjon skaper en ny feil.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:handling_karakter",
+      "poles": [
+        "Handling",
+        "Karakter"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En enkelthandling og aktørens mer varige egenskaper."
+      },
+      "editorial_subtype": "act_disposition",
+      "strict_dichotomy": "not_established",
+      "rationale": "Handling og karakter er ulike analyseenheter; ett tilfelle underbestemmer en disposisjon.",
+      "boundary_case": "En normalt pålitelig person glemmer en avtale.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:plikt_overplikt",
+      "poles": [
+        "Plikt",
+        "Handling utover plikten"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En handlings normative status i en bestemt teori med supererogasjon."
+      },
+      "editorial_subtype": "deontic_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Plikt og overplikt kan være adskilte kategorier innen teorien, men tillatte nøytrale og forbudte handlinger faller utenfor.",
+      "boundary_case": "En moralsk tillatt, men verken påkrevd eller prisverdig handling.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:sannhet_begrunnelse",
+      "poles": [
+        "Sannhet",
+        "Begrunnelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En påstands sannhetsstatus og grunnlaget for en persons tro på den."
+      },
+      "editorial_subtype": "epistemic_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Sannhet og begrunnelse kan variere uavhengig; velbegrunnet tro kan være falsk.",
+      "boundary_case": "Et korrekt gjett har svak begrunnelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:subjektiv_overbevisning_epistemisk_sikkerhet",
+      "poles": [
+        "Subjektiv overbevisning",
+        "Epistemisk sikkerhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En persons subjektive sikkerhet og oppfatningens epistemiske grunnlag."
+      },
+      "editorial_subtype": "confidence_warrant",
+      "strict_dichotomy": "not_established",
+      "rationale": "Opplevd visshet er ikke tilstrekkelig for epistemisk sikkerhet.",
+      "boundary_case": "To like sikre personer har belegg av ulik styrke.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bekreftelse_manglende_bekreftelse",
+      "poles": [
+        "Bekreftelse",
+        "Manglende bekreftelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én ferdig vurdert undersøkelse, hypotese og eksplisitt regel for hva som teller som bekreftelse."
+      },
+      "editorial_subtype": "conditional_complement",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Bekreftelse kontra ikke-bekreftelse kan bli en binær kode ved fast regel; uavklart evidens og aktiv motbevisning må ikke sammenblandes.",
+      "boundary_case": "Et underdimensjonert forsøk gir et uavklart resultat.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:avvisning_domssuspensjon",
+      "poles": [
+        "Avvisning",
+        "Suspensjon av dom"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En persons vurderingsholdning til én påstand på et bestemt tidspunkt."
+      },
+      "editorial_subtype": "doxastic_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Avvisning og domssuspensjon er ulike holdninger; tilslutning er minst ett ytterligere alternativ.",
+      "boundary_case": "En leser godtar påstanden etter ny dokumentasjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:observasjon_teori",
+      "poles": [
+        "Observasjon",
+        "Teori"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et empirisk funn og teorien som fortolker eller forklarer det."
+      },
+      "editorial_subtype": "evidence_framework",
+      "strict_dichotomy": "not_established",
+      "rationale": "Teori og observasjon har forskjellige epistemiske funksjoner og kan være gjensidig avhengige.",
+      "boundary_case": "Instrumentets registrering fortolkes med en målemodell.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:enighet_kunnskapsgrunnlag",
+      "poles": [
+        "Enighet",
+        "Kunnskapsgrunnlag"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Tilslutning til én påstand og kvaliteten på belegget."
+      },
+      "editorial_subtype": "agreement_evidence",
+      "strict_dichotomy": "not_established",
+      "rationale": "Enighet kan selv inngå i belegget, men antall enige må ikke forveksles med uavhengig evidens.",
+      "boundary_case": "Ti personer gjentar samme ubekreftede kilde.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:uenighet_feil",
+      "poles": [
+        "Uenighet",
+        "Feil"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Personers avvikende vurderinger og sannhetsstatusen til deres påstander."
+      },
+      "editorial_subtype": "disagreement_truth",
+      "strict_dichotomy": "not_established",
+      "rationale": "Uenighet er en relasjon mellom standpunkter; feil gjelder en vurderings riktighet.",
+      "boundary_case": "To estimater av en ukjent verdi avviker, uten at data avgjør hvilket som er best.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kunnskap_uvitenhet",
+      "poles": [
+        "Kunnskap",
+        "Uvitenhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En person, én presist angitt påstand eller ett spørsmål og et fast kunnskapskriterium."
+      },
+      "editorial_subtype": "conditional_complement",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Kunnskap kontra fravær av kunnskap kan formaliseres binært for en fast påstand; uvitenhet i vanlig språk er bredere.",
+      "boundary_case": "En person har delvis kunnskap om en hendelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:belegg_pastand",
+      "poles": [
+        "Belegg",
+        "Påstand"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En bestemt påstand og det materialet som taler for eller mot den."
+      },
+      "editorial_subtype": "evidential_roles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Belegg og påstand er ulike argumentasjonsroller, ikke eksklusive objekttyper.",
+      "boundary_case": "En påstand i et vitnesbyrd kan være belegg for en annen påstand.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fravaer_belegg_belegg_fravaer",
+      "poles": [
+        "Fravær av belegg",
+        "Belegg for fravær"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Resultatet av et søk og dets evidensverdi for fenomenets fravær."
+      },
+      "editorial_subtype": "negative_evidence",
+      "strict_dichotomy": "not_established",
+      "rationale": "Manglende funn kan være belegg for fravær under tilstrekkelig deteksjonsevne; uttrykkene er derfor ikke eksklusive.",
+      "boundary_case": "Et følsomt og korrekt gjennomført søk finner ingen spor.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:egenobservasjon_vitnesbyrd",
+      "poles": [
+        "Egenobservasjon",
+        "Vitnesbyrd"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Kilden til en persons oppfatning av én hendelse."
+      },
+      "editorial_subtype": "epistemic_source_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Disse er kildetyper blant flere, og en oppfatning kan bygge på begge.",
+      "boundary_case": "En person kombinerer egen observasjon, andres beretning og logisk slutning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:korrelasjon_kausalitet",
+      "poles": [
+        "Korrelasjon",
+        "Kausalitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En bestemt variabelrelasjon, statistisk samvariasjon og årsaksstruktur."
+      },
+      "editorial_subtype": "association_causation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Korrelasjon og kausalitet er forskjellige egenskaper som kan sameksistere; samvariasjon alene er ikke nok.",
+      "boundary_case": "En faktisk årsaksvirkning kan ledsages av statistisk samvariasjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:observasjon_intervensjon",
+      "poles": [
+        "Observasjon",
+        "Intervensjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én klart avgrenset studiefase og forskerens tildeling av eksponering."
+      },
+      "editorial_subtype": "design_assignment",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Tildeling kontra ingen tildeling kan formaliseres for en fast studiedesignregel; observasjon forekommer også under intervensjoner.",
+      "boundary_case": "En randomisert studie omfatter observasjon av utfall i begge grupper.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:induksjon_deduksjon",
+      "poles": [
+        "Induksjon",
+        "Deduksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én slutning i en uttrykkelig klassifikasjon av slutningsformer."
+      },
+      "editorial_subtype": "inference_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Induksjon og deduksjon er ikke en uttømmende inndeling når abduksjon behandles separat; en undersøkelse kan kombinere former.",
+      "boundary_case": "Et forskerlag foreslår en forklarende hypotese og utleder deretter en prediksjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:deduksjon_abduksjon",
+      "poles": [
+        "Deduksjon",
+        "Abduksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én slutning i en uttrykkelig klassifikasjon av slutningsformer."
+      },
+      "editorial_subtype": "inference_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Paret er del av en flerleddet modell; abduksjonens avgrensning er teorispesifikk.",
+      "boundary_case": "En induktiv generalisering kan være et tredje ledd i undersøkelsen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:forklaring_prediksjon",
+      "poles": [
+        "Forklaring",
+        "Prediksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En modells forklarende og prediktive funksjon."
+      },
+      "editorial_subtype": "scientific_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Funksjonene kan sameksistere eller skilles; prediksjonstreff beviser ikke mekanismen.",
+      "boundary_case": "En empirisk modell kan forutsi godt uten å angi en mekanisme.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:teori_modell",
+      "poles": [
+        "Teori",
+        "Modell"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En vitenskapelig fremstilling og dens rolle som rammeverk eller representasjon."
+      },
+      "editorial_subtype": "representation_framework",
+      "strict_dichotomy": "not_established",
+      "rationale": "Modeller kan inngå i eller utvikles uavhengig av teorier; grensene varierer mellom fag.",
+      "boundary_case": "En konkret modell realiserer bare noen av antakelsene i en teori.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:idealisering_beskrivelsespresisjon",
+      "poles": [
+        "Idealisering",
+        "Beskrivelsespresisjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En fremstilling, dens forenklinger og presisjon for relevante trekk."
+      },
+      "editorial_subtype": "representation_tradeoff",
+      "strict_dichotomy": "not_established",
+      "rationale": "Idealisering kan forbedre presisjonen om en avgrenset sammenheng; mer detalj gir ikke alltid bedre presisjon.",
+      "boundary_case": "En idealisert modell isolerer ett forhold presist, men utelater andre.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hypoteseprove_hypotesegenerering",
+      "poles": [
+        "Hypoteseprøving",
+        "Hypotesegenerering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En undersøkelses funksjon med hensyn til formulering og prøving av hypoteser."
+      },
+      "editorial_subtype": "research_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Funksjonene kan inngå i samme forskningsforløp; uavhengig bekreftelse krever adskilt evidensgrunnlag.",
+      "boundary_case": "Et eksplorativt datasett brukes til å foreslå en hypotese som prøves på nye data.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:reproduserbarhet_replikerbarhet",
+      "poles": [
+        "Reproduserbarhet",
+        "Replikerbarhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En undersøkelses beregningsmessige etterprøvbarhet og samsvar med en ny studie under NASEM-terminologien."
+      },
+      "editorial_subtype": "research_validation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Ulike former for etterprøving kan begge lykkes eller feile; begrepene varierer mellom fag.",
+      "boundary_case": "Originalkoden gjenskaper resultatet, mens nye data ikke gir samsvarende resultat.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:kvalitativ_kvantitativ",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:induksjon_deduksjon",
+        "general:deduksjon_abduksjon"
+      ],
+      "reason": "Sammenhengende flerleddet slutningsmodell; avgrens induksjon og abduksjon teorispesifikt."
+    },
+    {
+      "ids": [
+        "general:bekreftelse_manglende_bekreftelse",
+        "general:fravaer_belegg_belegg_fravaer"
+      ],
+      "reason": "Skill binær beslutningskode fra evidensverdi og usikkerhet."
+    },
+    {
+      "ids": [
+        "general:observasjon_teori",
+        "general:observasjon_intervensjon"
+      ],
+      "reason": "Observasjonens epistemiske funksjon kontra studiedesignets tildelingsregel."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
