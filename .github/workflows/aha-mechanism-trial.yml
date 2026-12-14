@@ -10,7 +10,8 @@ jobs:
       (github.event.label.name == 'aha-mechanism-trial-opt-in' ||
       github.event.label.name == 'aha-mechanism-hosted-trial-opt-in' ||
       github.event.label.name == 'aha-mechanism-d01-diagnostic' ||
-      github.event.label.name == 'aha-mechanism-three-diagnostic') &&
+      github.event.label.name == 'aha-mechanism-three-diagnostic' ||
+      github.event.label.name == 'aha-mechanism-final-two-diagnostic') &&
       github.event.pull_request.number == 1442 &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
@@ -38,7 +39,7 @@ jobs:
           AHA_PUBLIC_RESEARCH_OPT_IN: 'yes'
           AHA_MECHANISM_PROVIDER: ${{ github.event.label.name != 'aha-mechanism-trial-opt-in' && 'hosted' || 'direct' }}
           AHA_HOSTED_RESEARCH_OPT_IN: ${{ github.event.label.name != 'aha-mechanism-trial-opt-in' && 'yes' || 'no' }}
-          AHA_MECHANISM_DIAGNOSTIC_CASE: ${{ github.event.label.name == 'aha-mechanism-d01-diagnostic' && 'D01' || github.event.label.name == 'aha-mechanism-three-diagnostic' && 'D03-D05-D06' || '' }}
+          AHA_MECHANISM_DIAGNOSTIC_CASE: ${{ github.event.label.name == 'aha-mechanism-d01-diagnostic' && 'D01' || github.event.label.name == 'aha-mechanism-three-diagnostic' && 'D03-D05-D06' || github.event.label.name == 'aha-mechanism-final-two-diagnostic' && 'D05-D06' || '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/aha-mechanism"
           node experiments/insight-reasoning/run-mechanism-trial.mjs > "$RUNNER_TEMP/aha-mechanism/results.jsonl"
