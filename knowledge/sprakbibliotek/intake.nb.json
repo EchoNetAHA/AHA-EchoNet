@@ -28,7 +28,8 @@
     "ordskatt_16",
     "ordskatt_17",
     "ordskatt_18",
-    "ordskatt_19"
+    "ordskatt_19",
+    "ordskatt_20"
   ],
   "entries": [
     {
@@ -64646,6 +64647,1038 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01574",
+      "headword": "kornmo",
+      "original_forms": [
+        "kornmo"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lysning fra fjerne lyn i skyene uten at torden kan høres.",
+      "sources": [
+        {
+          "title": "NAOB – kornmo",
+          "url": "https://naob.no/ordbok/kornmo",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Grunnbetydningen er trolig den som får kornet til å modne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kornmo",
+            "url": "https://naob.no/ordbok/kornmo",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01575",
+      "headword": "iling",
+      "original_forms": [
+        "iling"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plutselig vindbyge som bringer regn, snø eller hagl.",
+      "sources": [
+        {
+          "title": "NAOB – iling",
+          "url": "https://naob.no/ordbok/iling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av norrønt él (byge) med suffikset -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – iling",
+            "url": "https://naob.no/ordbok/iling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01576",
+      "headword": "sno",
+      "original_forms": [
+        "sno"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bitende kaldt luftdrag, også når vinden er svak.",
+      "sources": [
+        {
+          "title": "NAOB – sno",
+          "url": "https://naob.no/ordbok/sno_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med snuse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sno",
+            "url": "https://naob.no/ordbok/sno_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01577",
+      "headword": "fokk",
+      "original_forms": [
+        "fokk"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Snø eller annet løst materiale som vinden driver av sted.",
+      "sources": [
+        {
+          "title": "NAOB – fokk",
+          "url": "https://naob.no/ordbok/fokk_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt fok, beslektet med fyke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fokk",
+            "url": "https://naob.no/ordbok/fokk_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01578",
+      "headword": "rokk",
+      "original_forms": [
+        "rokk"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tett drev av sjøsprøyt eller snø i storm.",
+      "sources": [
+        {
+          "title": "NAOB – rokk",
+          "url": "https://naob.no/ordbok/rokk_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til verbet ryke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rokk",
+            "url": "https://naob.no/ordbok/rokk_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01579",
+      "headword": "rim",
+      "original_forms": [
+        "rim"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Iskrystaller dannet på en overflate direkte fra vanndamp.",
+      "sources": [
+        {
+          "title": "NAOB – rim",
+          "url": "https://naob.no/ordbok/rim_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hrím.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rim",
+            "url": "https://naob.no/ordbok/rim_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01580",
+      "headword": "skare",
+      "original_forms": [
+        "skare"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hard snøskorpe etter omslag fra mildvær til frost.",
+      "sources": [
+        {
+          "title": "NAOB – skare",
+          "url": "https://naob.no/ordbok/skare_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skari; jf. skjære.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skare",
+            "url": "https://naob.no/ordbok/skare_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01581",
+      "headword": "tele",
+      "original_forms": [
+        "tele"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Frosset sjikt i den øvre delen av jorden.",
+      "sources": [
+        {
+          "title": "NAOB – tele",
+          "url": "https://naob.no/ordbok/tele_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þeli.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tele",
+            "url": "https://naob.no/ordbok/tele_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01582",
+      "headword": "hålke",
+      "original_forms": [
+        "hålke"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glatt isbelegg på bakken, særlig på veier.",
+      "sources": [
+        {
+          "title": "NAOB – hålke",
+          "url": "https://naob.no/ordbok/h%C3%A5lke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av hål.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hålke",
+            "url": "https://naob.no/ordbok/h%C3%A5lke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01583",
+      "headword": "slaps",
+      "original_forms": [
+        "slaps"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Våt, delvis smeltet snø på bakken; også føret den gir.",
+      "sources": [
+        {
+          "title": "NAOB – slaps",
+          "url": "https://naob.no/ordbok/slaps",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med slafse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – slaps",
+            "url": "https://naob.no/ordbok/slaps",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01584",
+      "headword": "sludd",
+      "original_forms": [
+        "sludd"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nedbør bestående av våt snø blandet med regn.",
+      "sources": [
+        {
+          "title": "NAOB – sludd",
+          "url": "https://naob.no/ordbok/sludd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med tyske dialektformer Schlott og Schlutt samt engelsk slud.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sludd",
+            "url": "https://naob.no/ordbok/sludd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01585",
+      "headword": "hagl",
+      "original_forms": [
+        "hagl"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nedbør i form av harde, små iskorn.",
+      "sources": [
+        {
+          "title": "NAOB – hagl",
+          "url": "https://naob.no/ordbok/hagl",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hagl.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hagl",
+            "url": "https://naob.no/ordbok/hagl",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01586",
+      "headword": "yr",
+      "original_forms": [
+        "yr"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Jevnt regn med svært små dråper; også lett, fin snønedbør.",
+      "sources": [
+        {
+          "title": "NAOB – yr",
+          "url": "https://naob.no/ordbok/yr_3",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt úr, med vokalen y fra verbet yre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – yr",
+            "url": "https://naob.no/ordbok/yr_3",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01587",
+      "headword": "byge",
+      "original_forms": [
+        "byge"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kortvarig, lokalt uvær med vind eller nedbør, eller begge deler.",
+      "sources": [
+        {
+          "title": "NAOB – byge",
+          "url": "https://naob.no/ordbok/byge",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk bui og nedertysk bö, böje; den videre opprinnelsen er uviss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – byge",
+            "url": "https://naob.no/ordbok/byge",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01588",
+      "headword": "bris",
+      "original_forms": [
+        "bris"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vind av svak til middels styrke, svakere enn kuling.",
+      "sources": [
+        {
+          "title": "NAOB – bris",
+          "url": "https://naob.no/ordbok/bris",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via nedertysk, nederlandsk eller engelsk, opprinnelig fra romanske språk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bris",
+            "url": "https://naob.no/ordbok/bris",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01589",
+      "headword": "kuling",
+      "original_forms": [
+        "kuling"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sterk vind som ikke når stormstyrke.",
+      "sources": [
+        {
+          "title": "NAOB – kuling",
+          "url": "https://naob.no/ordbok/kuling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk kuling, av kule (blåse friskt); muligens påvirket av nederlandsk koeling.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kuling",
+            "url": "https://naob.no/ordbok/kuling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01590",
+      "headword": "gufs",
+      "original_forms": [
+        "gufs"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et kort, gjerne skarpt vindpust.",
+      "sources": [
+        {
+          "title": "NAOB – gufs",
+          "url": "https://naob.no/ordbok/gufs",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med norrønt gufa (damp, røyk).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gufs",
+            "url": "https://naob.no/ordbok/gufs",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01591",
+      "headword": "blest",
+      "original_forms": [
+        "blest"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vind, særlig sterk vind; i overført bruk oppmerksomhet eller oppstyr.",
+      "sources": [
+        {
+          "title": "NAOB – blest",
+          "url": "https://naob.no/ordbok/blest",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk blæst, tilsvarende norrønt blástr; jf. blåst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blest",
+            "url": "https://naob.no/ordbok/blest",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01592",
+      "headword": "føn",
+      "original_forms": [
+        "føn"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Varm, tørr vind som strømmer ned på lesiden av et fjell.",
+      "sources": [
+        {
+          "title": "NAOB – føn",
+          "url": "https://naob.no/ordbok/f%C3%B8n",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Föhn fra latin favonius (vestavind).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – føn",
+            "url": "https://naob.no/ordbok/f%C3%B8n",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01593",
+      "headword": "eim",
+      "original_forms": [
+        "eim"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Damp eller dis; også dunst eller lukt.",
+      "sources": [
+        {
+          "title": "NAOB – eim",
+          "url": "https://naob.no/ordbok/eim",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt eimr (damp, røyk); jf. dansk em.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – eim",
+            "url": "https://naob.no/ordbok/eim",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01594",
+      "headword": "storm",
+      "original_forms": [
+        "storm"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Meget sterk vind, eller uvær preget av slik vind.",
+      "sources": [
+        {
+          "title": "NAOB – storm",
+          "url": "https://naob.no/ordbok/storm",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stormr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – storm",
+            "url": "https://naob.no/ordbok/storm",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01595",
+      "headword": "orkan",
+      "original_forms": [
+        "orkan"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vind på det høyeste trinnet av Beauforts vindskala.",
+      "sources": [
+        {
+          "title": "NAOB – orkan",
+          "url": "https://naob.no/ordbok/orkan",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk orkaan og spansk huracán; NAOB knytter ordet til navnet Hurakan.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – orkan",
+            "url": "https://naob.no/ordbok/orkan",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01596",
+      "headword": "lyn",
+      "original_forms": [
+        "lyn"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lysglimt som skyldes en elektrisk utladning i atmosfæren.",
+      "sources": [
+        {
+          "title": "NAOB – lyn",
+          "url": "https://naob.no/ordbok/lyn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. dansk lyn; beslektet med lue og lys.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lyn",
+            "url": "https://naob.no/ordbok/lyn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01597",
+      "headword": "frost",
+      "original_forms": [
+        "frost"
+      ],
+      "batches": [
+        "ordskatt_20"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kuldetilstand der vann kan fryse; også rim eller frossen jord.",
+      "sources": [
+        {
+          "title": "NAOB – frost",
+          "url": "https://naob.no/ordbok/frost",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt frost, avledet av fryse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – frost",
+            "url": "https://naob.no/ordbok/frost",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -64706,7 +65739,8 @@
     "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet",
     "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne",
     "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk",
-    "ordskatt_19": "Ordskatten – landskap og terreng"
+    "ordskatt_19": "Ordskatten – landskap og terreng",
+    "ordskatt_20": "Ordskatten – vær og naturfenomener"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
