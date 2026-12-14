@@ -1,0 +1,985 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-8",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "8cf66c77b23c7de0af409d266858f35174579fd4",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 233,
+    "new_assessed": 30,
+    "analytic_assessed_total": 263,
+    "analytic_remaining": 1061,
+    "all_assessed_records": 273,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 1,
+    "relation_distribution": {
+      "analytic_distinction": 23,
+      "other": 2,
+      "taxonomic_sisters": 2,
+      "functional_complement": 3
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:konsernlogikk_lokalavis",
+      "poles": [
+        "Konsernlogikk",
+        "Lokalavis"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En lokalavis i et mediekonsern, med felles styringshensyn og lokale oppgaver."
+      },
+      "editorial_subtype": "organizational_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konsernlogikk er et organisatorisk beslutningsgrunnlag, lokalavis en institusjon med lokal funksjon. Felles løsninger kan støtte eller svekke lokale prioriteringer.",
+      "boundary_case": "Felles teknisk drift frigjør ressurser til lokal journalistikk.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:pressefrihet_sensur",
+      "poles": [
+        "Pressefrihet",
+        "Sensur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En presseordning eller konkret formidlingshandling vurdert etter frihet og kontrollerende inngrep."
+      },
+      "editorial_subtype": "freedom_and_restriction",
+      "strict_dichotomy": "not_established",
+      "rationale": "Sensur kan begrense pressefrihet, men fravær av sensur alene etablerer ikke full pressefrihet; andre hindringer og grader av frihet finnes.",
+      "boundary_case": "En avis kan publisere kritikk, men møter økonomiske hindringer uten forhåndssensur.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ansvarlig_publisering_pressefrihet",
+      "poles": [
+        "Ansvarlig publisering",
+        "Pressefrihet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En redaksjonell beslutning vurdert etter etisk forsvarlighet og selvstendighet."
+      },
+      "editorial_subtype": "ethical_practice_and_autonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Ansvarlig publisering kan være utøvelse av pressefrihet. Etisk vurdering og ytre inngrep må skilles; ingen nødvendig motsetning.",
+      "boundary_case": "En fri redaksjon utsetter en sak for å kontrollere dokumentasjonen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bredde_elite",
+      "poles": [
+        "Bredde",
+        "Elite"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et idrettstilbud klassifisert etter deltakelsesformål og prestasjonsnivå."
+      },
+      "editorial_subtype": "sport_participation_models",
+      "strict_dichotomy": "not_established",
+      "rationale": "Bredde og elite er idealiserte tilbudsformer, ikke uttømmende eller nødvendigvis eksklusive klasser av utøvere eller klubber.",
+      "boundary_case": "En klubb tilbyr mosjonsaktivitet, utviklingslag og elitekonkurranse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:frivillighet_profesjonalisering",
+      "poles": [
+        "Frivillighet",
+        "Profesjonalisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En idrettsorganisasjons arbeidsroller, godtgjørelse, kompetanse og formalisering."
+      },
+      "editorial_subtype": "voluntariness_and_formalization",
+      "strict_dichotomy": "not_established",
+      "rationale": "Frivillig innsats og profesjonalisering kan sameksistere; formalisering og kompetanse innebærer ikke nødvendigvis lønn.",
+      "boundary_case": "En ulønnet trener har fagutdanning og arbeider etter formaliserte rutiner.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:institusjon_supporter",
+      "poles": [
+        "Institusjon",
+        "Supporter"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En idrettsinstitusjon og deltakerroller knyttet til den."
+      },
+      "editorial_subtype": "institution_actor_roles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Institusjon er organisert struktur, supporter en sosial rolle. En person kan samtidig være supporter og institusjonell beslutningstaker.",
+      "boundary_case": "En supporter er valgt inn i klubbens styre.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:individ_klubb",
+      "poles": [
+        "Individ",
+        "Klubb"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En utøver og klubben som kollektiv organisasjon."
+      },
+      "editorial_subtype": "individual_collective_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Individ og klubb er ulike analyseenheter. Individuelle behov og kollektive beslutninger kan samordnes eller komme i konflikt.",
+      "boundary_case": "Klubben tilpasser treningsopplegget til en enkelt utøver.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:tilgang_okonomiske_barrierer",
+      "poles": [
+        "Tilgang",
+        "Økonomiske barrierer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En konkret deltakelsesmulighet og kostnadenes innvirkning på den."
+      },
+      "editorial_subtype": "access_and_constraint",
+      "strict_dichotomy": "not_established",
+      "rationale": "Økonomiske barrierer er mulige begrensninger av tilgang, ikke tilgangens uttømmende motkategori. Andre barrierer og støtteordninger påvirker utfallet.",
+      "boundary_case": "Treningsavgiften dekkes, men transport hindrer fortsatt deltakelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eliteanlegg_lokalmiljo",
+      "poles": [
+        "Eliteanlegg",
+        "Lokalmiljø"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et idrettsanlegg og lokalsamfunnets bruk og interesser."
+      },
+      "editorial_subtype": "facility_and_community",
+      "strict_dichotomy": "not_established",
+      "rationale": "Anleggstype og lokalmiljø er ulike analyseenheter; lokal tilgang kan kombineres med elitefunksjon. Ressurskonflikt må dokumenteres.",
+      "boundary_case": "Et toppidrettsanlegg har avsatte åpne treningstider.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:idrett_fellesskap_marked",
+      "poles": [
+        "Idrett som fellesskap",
+        "Idrett som marked"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En idrettsvirksomhet vurdert etter fellesskapsfunksjoner og markedsaktivitet."
+      },
+      "editorial_subtype": "social_and_market_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fellesskap og marked beskriver ulike sider ved virksomheten; inntekter kan finansiere deltakelse, men også påvirke prioriteringer.",
+      "boundary_case": "Billettinntekter finansierer et åpent ungdomstilbud.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fair_play_resultatpress",
+      "poles": [
+        "Fair play",
+        "Resultatpress"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En konkurransesituasjon med etiske normer og forventninger til resultat."
+      },
+      "editorial_subtype": "ethical_norm_and_pressure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fair play er normativt handlingskriterium, resultatpress en situasjonsbetingelse. Press kan utfordre normetterlevelse, men konflikt er ikke nødvendig.",
+      "boundary_case": "Et lag under sterkt resultatpress følger likevel reglene.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lek_regel",
+      "poles": [
+        "Lek",
+        "Regel"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En lekaktivitet og regler som former handlingsrommet."
+      },
+      "editorial_subtype": "activity_and_enabling_structure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Regler kan konstituere eller muliggjøre lek, ikke bare begrense den. Uformell lek kan også utvikle regler underveis.",
+      "boundary_case": "Barn avtaler hvordan poeng skal telles for at leken skal fungere.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kroppslig_erfaring_prestasjonsdata",
+      "poles": [
+        "Kroppslig erfaring",
+        "Prestasjonsdata"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En utøvers erfarte aktivitet og registrerte prestasjonsindikatorer."
+      },
+      "editorial_subtype": "experience_and_representation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Erfaring og data er ulike tilgangsformer; selvrapport kan bli data, men målingen uttømmer ikke erfaringen.",
+      "boundary_case": "To økter har samme registrerte fart, men oppleves ulikt.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fellesskap_seleksjon",
+      "poles": [
+        "Fellesskap",
+        "Seleksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et idrettsfellesskap og utvelgelse til avgrensede oppgaver eller konkurranser."
+      },
+      "editorial_subtype": "membership_and_selection",
+      "strict_dichotomy": "not_established",
+      "rationale": "Seleksjon kan skje innenfor et inkluderende fellesskap; kriterier og konsekvenser avgjør om deltakelse begrenses.",
+      "boundary_case": "Alle får trene, mens en konkurransetropp velges etter avtalte kriterier.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konkurranse_lek",
+      "poles": [
+        "Konkurranse",
+        "Lek"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En aktivitet vurdert etter prestasjonssammenligning og lekende engasjement."
+      },
+      "editorial_subtype": "activity_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konkurranse og lek kan overlappe. Rangering er ikke nødvendig for lek, og konkurranse trenger ikke mangle lekende kvaliteter.",
+      "boundary_case": "En selvorganisert kamp har både poeng og improvisasjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konkurransens_alvor_lekens_frihet",
+      "poles": [
+        "Konkurransens alvor",
+        "Lekens frihet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En aktivitet vurdert etter forpliktelser, konsekvenser og selvvalgt handlingsrom."
+      },
+      "editorial_subtype": "commitment_and_agency",
+      "strict_dichotomy": "not_established",
+      "rationale": "Alvor og frihet er ulike dimensjoner; frivillig valgt konkurranse kan innebære strenge forpliktelser.",
+      "boundary_case": "En utøver velger selv å delta i en krevende turnering.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:arena_praksis",
+      "poles": [
+        "Arena",
+        "Praksis"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et fysisk eller sosialt sted og aktiviteter som utføres der."
+      },
+      "editorial_subtype": "setting_and_activity",
+      "strict_dichotomy": "not_established",
+      "rationale": "Arena og praksis er ulike analyseenheter, forbundet gjennom bruk. Samme arena kan romme flere praksiser.",
+      "boundary_case": "En bane brukes til både trening og uorganisert lek.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kroppslig_laering_teknologisk_maaling",
+      "poles": [
+        "Kroppslig læring",
+        "Teknologisk måling"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En læringsprosess og måleteknologi som kan gi tilbakemelding."
+      },
+      "editorial_subtype": "learning_and_feedback",
+      "strict_dichotomy": "not_established",
+      "rationale": "Måling kan understøtte kroppslig læring, men registrerte verdier er ikke identiske med utviklet ferdighet.",
+      "boundary_case": "Videoanalyse gir tilbakemelding som utøveren prøver ut i praksis.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:data_kropp",
+      "poles": [
+        "Data",
+        "Kropp"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En kropp og registrerte representasjoner av utvalgte kroppslige forhold."
+      },
+      "editorial_subtype": "representation_and_referent",
+      "strict_dichotomy": "not_established",
+      "rationale": "Data representerer kroppen selektivt; representasjon og referent er ikke alternative typer kropp. Erfaring kan også dokumenteres.",
+      "boundary_case": "En pulsserie viser hjertefrekvens, men ikke hele treningssituasjonen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kommersialisering_lokal_tilhorighet",
+      "poles": [
+        "Kommersialisering",
+        "Lokal tilhørighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En klubb vurdert etter markedsorientering og lokal sosial forankring."
+      },
+      "editorial_subtype": "marketization_and_attachment",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kommersialisering og tilhørighet kan øke eller avta uavhengig; virkninger av markedsendringer må undersøkes konkret.",
+      "boundary_case": "En lokal sponsor finansierer aktiviteter som styrker lokal deltakelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:feilinformasjon_tillit",
+      "poles": [
+        "Feilinformasjon",
+        "Tillit"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En opplysnings korrekthet og mottakerens tillit til informasjonskilden."
+      },
+      "editorial_subtype": "information_quality_and_trust",
+      "strict_dichotomy": "not_established",
+      "rationale": "Feilinformasjon er en informasjonskvalitet, tillit en relasjonell forventning. Tillit kan bidra til spredning av feil, men også til mottak av rettelser.",
+      "boundary_case": "En kilde som normalt er pålitelig, videreformidler en uriktig opplysning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:marked_offentlighet",
+      "poles": [
+        "Marked",
+        "Offentlighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En medieordning vurdert etter økonomisk utveksling og offentlig kommunikasjon."
+      },
+      "editorial_subtype": "economic_and_communicative_orders",
+      "strict_dichotomy": "not_established",
+      "rationale": "Marked og offentlighet er ulike organiseringsprinsipper som kan samvirke. Markedsfinansiering kan både støtte og begrense tilgang.",
+      "boundary_case": "Abonnement finansierer en offentlig relevant undersøkelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:moderering_publisering",
+      "poles": [
+        "Moderering",
+        "Publisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En innholdsprosess med tilgjengeliggjøring og regelbasert håndtering."
+      },
+      "editorial_subtype": "content_governance_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Publisering og moderering kan være funksjoner i samme arbeidsflyt; moderering kan foregå både før og etter publisering.",
+      "boundary_case": "En kommentar publiseres og vurderes senere etter fellesskapsreglene.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:journalistikk_pr",
+      "poles": [
+        "Journalistikk",
+        "PR"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En kommunikasjonsaktivitet vurdert etter mandat, formål og ansvar."
+      },
+      "editorial_subtype": "communication_role_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Journalistikk og PR har ulike idealtypiske mandater, men utgjør ikke alle kommunikasjonsformer. Materiale fra PR kan inngå som journalistisk kilde.",
+      "boundary_case": "En pressemelding brukes som utgangspunkt for uavhengig kildekontroll.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:arbeid_teknologi",
+      "poles": [
+        "Arbeid",
+        "Teknologi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En arbeidsprosess og tekniske verktøy eller systemer som inngår i den."
+      },
+      "editorial_subtype": "labor_and_technical_mediation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Arbeid og teknologi er ulike analyseobjekter; teknologi kan endre oppgaver, arbeidsdeling og kompetansekrav uten å oppheve alt arbeid.",
+      "boundary_case": "Automatisk transkripsjon etterfølges av menneskelig sitatkontroll.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:data_erfaring",
+      "poles": [
+        "Data",
+        "erfaring"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En erfaring og dokumentasjonen av utvalgte sider ved den."
+      },
+      "editorial_subtype": "documentation_and_experience",
+      "strict_dichotomy": "not_established",
+      "rationale": "Erfaring kan danne grunnlag for data, men registreringen uttømmer ikke det erfarte. Datatype og innsamlingsmetode må avgrenses.",
+      "boundary_case": "En dagbok gjør deler av en opplevelse tilgjengelig for analyse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:natur_som_data_natur_som_erfaring",
+      "poles": [
+        "Natur som data",
+        "natur som erfaring"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Samme naturområde undersøkt gjennom registrering og sanselig erfaring."
+      },
+      "editorial_subtype": "environmental_access_modes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tilgangsformene kan kombineres; data og levd erfaring gir ulike kunnskapsbidrag. Ingen todeling av naturen som sådan følger.",
+      "boundary_case": "En skogstur omfatter både artsregistrering og sanselige opplevelser.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ikke_malt_malt",
+      "poles": [
+        "Ikke-målt",
+        "målt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én bestemt egenskap, enhet, måleprosedyre og tidsavgrensning med fast kriterium for gjennomført måling."
+      },
+      "editorial_subtype": "conditional_measurement_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Målt kontra ikke målt kan kodes som en uttømmende todeling når kriteriet er entydig. Ukjent målehistorikk, mislykket måling og manglende data må skilles fra hverandre.",
+      "boundary_case": "En måling er forsøkt, men instrumentfeil gjør resultatet ugyldig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:helhetsforstaelse_indikatorer",
+      "poles": [
+        "Helhetsforståelse",
+        "indikatorer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En helhetlig vurdering og indikatorene som inngår i dens evidensgrunnlag."
+      },
+      "editorial_subtype": "synthesis_and_indicators",
+      "strict_dichotomy": "not_established",
+      "rationale": "Indikatorer kan støtte syntese, men representerer utvalgte aspekter. Helhetsforståelse og indikatorer er ikke alternative kunnskapsformer i alle sammenhenger.",
+      "boundary_case": "Ventetid vurderes sammen med behandlingsutfall og pasienterfaring.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:erfaring_maling",
+      "poles": [
+        "Erfaring",
+        "måling"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et fenomen erfart av en person og undersøkt med en definert måleprosedyre."
+      },
+      "editorial_subtype": "experience_and_measurement",
+      "strict_dichotomy": "not_established",
+      "rationale": "Erfaring og måling er ulike tilgangsformer og kan informere hverandre; også opplevelser kan måles gjennom operasjonalisering.",
+      "boundary_case": "Opplevd kulde sammenholdes med temperatur og selvrapport.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:standard_usikkerhet",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:konkurranse_lek",
+        "general:konkurransens_alvor_lekens_frihet",
+        "general:lek_regel"
+      ],
+      "reason": "Skill aktivitetstype, prestasjonssammenligning, forpliktelse, frivillighet og regelstruktur; vurder semantisk overlapp."
+    },
+    {
+      "ids": [
+        "general:data_kropp",
+        "general:data_erfaring",
+        "general:erfaring_maling",
+        "general:kroppslig_erfaring_prestasjonsdata",
+        "general:natur_som_data_natur_som_erfaring",
+        "general:helhetsforstaelse_indikatorer"
+      ],
+      "reason": "Rekonstruer representasjonsmodellen: fenomen, erfaring, måleoperasjon, data og helhetlig fortolkning. Vurder overlapp uten å slå sammen ID-er automatisk."
+    },
+    {
+      "ids": [
+        "general:idrett_fellesskap_marked",
+        "general:kommersialisering_lokal_tilhorighet",
+        "general:marked_offentlighet"
+      ],
+      "reason": "Skill sektorovergripende markedslogikk fra fagspesifikke sosiale funksjoner."
+    },
+    {
+      "ids": [
+        "general:pressefrihet_sensur",
+        "general:ansvarlig_publisering_pressefrihet",
+        "general:moderering_publisering"
+      ],
+      "reason": "Skill frihet, ytre restriksjon, redaksjonell etikk og arbeidsflyt; rettslige slutninger krever separat kildekontroll."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
