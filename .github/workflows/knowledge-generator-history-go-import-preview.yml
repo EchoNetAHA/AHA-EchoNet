@@ -7,6 +7,7 @@ on:
       - '.github/workflows/knowledge-generator-history-go-import-preview.yml'
       - 'scripts/knowledge-generator-history-go-import-preview.cjs'
       - 'scripts/knowledge-generator-history-go-preflight.cjs'
+      - 'scripts/knowledge-generator-history-go-extension.cjs'
       - 'data/kunnskapsgenerator/history-go-target-contract.v43.json'
 permissions:
   contents: read
@@ -36,10 +37,15 @@ jobs:
           node -e 'const {plan:p,capture:c}=require(process.argv[1]);if(p.summary.products!==17||p.summary.mappedProducts+p.summary.heldProducts!==17||p.summary.existingRecordsRemoved!==0||p.summary.canonicalWrites!==0||p.canonicalPatch!==null||p.publicationAllowed!==false||p.target.commit!==c.commit||p.registryProposals.claims.some(x=>x.status!=="proposed-review-not-verified"))process.exit(1);console.log(JSON.stringify({targetCommit:p.target.commit,summary:p.summary,appendChecks:p.appendChecks,held:p.held,importDigest:p.importDigest},null,2))' "$RUNNER_TEMP/kg-import-preview.json"
           node scripts/knowledge-generator-history-go-preflight.cjs "$D" > "$RUNNER_TEMP/kg-import-preflight.json"
           node -e 'const {preflight:p}=require(process.argv[1]);if(p.summary.products!==17||p.canonicalImportAllowed!==false||p.canonicalPatch!==null||p.summary.canonicalWrites!==0||p.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({targetCommit:p.target.commit,validatorMatches:p.observedContractMatches,counts:p.counts,checks:p.checks,summary:p.summary,preflightDigest:p.preflightDigest},null,2))' "$RUNNER_TEMP/kg-import-preflight.json"
+          node scripts/knowledge-generator-history-go-extension.cjs "$D" "$RUNNER_TEMP/kg-review-stage" > "$RUNNER_TEMP/kg-extension.json"
+          node scripts/knowledge-generator-history-go-extension.cjs "$D" "$RUNNER_TEMP/kg-review-stage" > "$RUNNER_TEMP/kg-extension-replay.json"
+          cmp "$RUNNER_TEMP/kg-extension.json" "$RUNNER_TEMP/kg-extension-replay.json"
+          node -e 'const {extension:e,staged:s}=require(process.argv[1]);if(e.summary.products!==17||e.summary.quizOptions!==24||e.summary.claims!==9||e.summary.sources!==4||e.canonicalImportAllowed!==false||e.runtimeAllowed!==false||s.extensionDigest!==e.extensionDigest||e.summary.canonicalWrites!==0)process.exit(1);console.log(JSON.stringify({extensionId:e.extensionId,summary:e.summary,targetCommit:e.base.commit,extensionDigest:e.extensionDigest},null,2))' "$RUNNER_TEMP/kg-extension.json"
       - uses: actions/upload-artifact@v4
         with:
           name: knowledge-generator-history-go-import-preview
           path: |
             ${{ runner.temp }}/kg-import-preview.json
             ${{ runner.temp }}/kg-import-preflight.json
+            ${{ runner.temp }}/kg-review-stage/*.json
           retention-days: 14

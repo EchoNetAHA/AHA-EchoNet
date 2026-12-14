@@ -35,3 +35,15 @@ assert.equal(pre.checks.find(c=>c.id==="new-claim-usage").status,"pass");
 const changed=structuredClone(observations);changed[0].blob="f".repeat(40);const drift=assessCompatibility(p,snapshot,changed);assert.equal(drift.observedContractMatches,false);assert.equal(drift.summary.unresolvedChecks,pre.checks.length);assert.equal(drift.canonicalImportAllowed,false);
 assert.throws(()=>assessCompatibility({...p,publicationAllowed:true},snapshot,observations),/Bound V42/);
 console.log("V43: observed target constraints, validator drift and nonruntime review package passed (synthetic)");
+
+const {buildExtension,validateExtension,stageExtension}=require("../scripts/knowledge-generator-history-go-extension.cjs");
+const {mkdtempSync,readFileSync,writeFileSync,rmSync}=require("node:fs"),{tmpdir}=require("node:os"),{join}=require("node:path");
+const extension=buildExtension(pre,d);
+assert.equal(extension.summary.products,17);assert.equal(extension.summary.quizOptions,24);assert.equal(extension.summary.claims,9);assert.equal(extension.summary.sources,4);assert.equal(extension.runtimeAllowed,false);
+assert.deepEqual(validateExtension(extension),extension);assert.deepEqual(buildExtension(pre,d),extension);
+assert.throws(()=>buildExtension(drift,d),/Current observed target contract/);
+const altered=structuredClone(extension);altered.products[0].content.text="Changed";assert.throws(()=>validateExtension(altered),/Invalid extension envelope/);
+const staging=mkdtempSync(join(tmpdir(),"kg-v44-"));
+try{const a=stageExtension(extension,staging);assert.deepEqual(stageExtension(extension,staging),a);assert.deepEqual(JSON.parse(readFileSync(a.filename,"utf8")),extension);writeFileSync(a.filename,"conflict");assert.throws(()=>stageExtension(extension,staging),/no overwrite/);}
+finally{rmSync(staging,{recursive:true,force:true});}
+console.log("V44: isolated complete extension, digest binding, idempotent staging and overwrite guard passed (synthetic)");
