@@ -23,7 +23,21 @@ function permitted(context){
 }
 // Explicit operator opt-in for external processing. A trusted caller supplies
 // a fresh context reader so edited/revoked sources cannot produce a new task.
-export async function delegateCognitiveResearch({readCurrent,delegate,publicResearchOptIn=false,now}={}){
+// Explicitly opted-in research context, scoped to the very same current
+// source pair. No new premise IDs, excerpts, reviewer identities or evidence.
+export function prepareCognitiveResearchContext(context){
+ const scoped=context.documents.filter(d=>context.opened_sources.some(r=>r.record_id===d.id&&r.revision===d.revision&&r.url===d.url&&r.text===d.text));
+ const view=deriveResearchMemory({agenda:context.agenda,documents:scoped,hypothesisHistories:context.hypothesisHistories});
+ const short=x=>x.slice(0,500);
+ const previous_work=view.entries.filter(r=>r.parent_task_id===context.task_id).slice(-4).map(r=>({
+  state:r.state,question:short(r.question),hypothesis:short(r.hypothesis_to_test),limitation:short(r.known_limitation),alternative:short(r.alternative_to_test)
+ }));
+ const previous_hypotheses=view.hypotheses.cases.slice(-3).map(h=>({
+  status:h.status,revisions:h.revisions.slice(-4).map(r=>({action:r.action,status:r.status,claim:short(r.claim)}))
+ }));
+ return {previous_work,previous_hypotheses,verification:"review_context_only_not_evidence"};
+}
+export async function delegateCognitiveResearch({readCurrent,delegate,publicResearchOptIn=false,researchMemoryOptIn=false,now}={}){
  if(publicResearchOptIn!==true)return blocked("explicit_opt_in_required");
  if(typeof readCurrent!=="function"||typeof delegate!=="function"||!Number.isSafeInteger(now)||now<0)return blocked("invalid_cycle_configuration");
  const before=await readCurrent();
@@ -31,12 +45,20 @@ export async function delegateCognitiveResearch({readCurrent,delegate,publicRese
  if(catalog.status!=="ready_for_proposal")return blocked(catalog.reason??catalog.status);
  if(!permitted(before))return blocked("public_editorial_sources_required");
  const frozen=JSON.stringify(catalog.input),task=before.task_id,agenda=JSON.stringify(before.agenda);
+ let researchContext=null;
+ try{if(researchMemoryOptIn===true)researchContext=prepareCognitiveResearchContext(before);}
+ catch{return blocked("research_memory_unavailable");}
+ const memoryIdentity=JSON.stringify(researchContext);
  let proposal;
- try{proposal=await delegate(structuredClone(catalog.input));}
+ try{proposal=await delegate(structuredClone(catalog.input),researchContext===null?undefined:structuredClone(researchContext));}
  catch{return blocked("aha_ai_failed",1);}
  const after=await readCurrent();
  const fresh=prepareInvestigationCatalog(after);
  if(fresh.status!=="ready_for_proposal"||!permitted(after)||task!==after.task_id||frozen!==JSON.stringify(fresh.input)||agenda!==JSON.stringify(after.agenda))return blocked("context_changed_during_reasoning",1);
+ if(researchMemoryOptIn===true){
+  try{if(JSON.stringify(prepareCognitiveResearchContext(after))!==memoryIdentity)return blocked("context_changed_during_reasoning",1);}
+  catch{return blocked("context_changed_during_reasoning",1);}
+ }
  const checked=checkInvestigationDraft({...after,proposal});
  if(checked.status!=="proposal")return blocked(checked.reason??checked.status,1);
  // Insufficient evidence is not a discovery. Retain the draft for review.
@@ -49,8 +71,8 @@ export async function delegateCognitiveResearch({readCurrent,delegate,publicRese
 // Real AHA AI route via the existing hosted adapter. Never called by the
 // local discovery cycle. The adapter enforces one request and model identity.
 export function delegateToHostedAha(options){
- return delegateCognitiveResearch({...options,delegate:async input=>{
-  const result=await runCatalogCase(input,options.fetcher?{fetcher:options.fetcher}:{});
+ return delegateCognitiveResearch({...options,delegate:async (input,researchContext)=>{
+  const result=await runCatalogCase(input,{...(options.fetcher?{fetcher:options.fetcher}:{}),researchContext});
   if(result.status!=="completed"||result.result?.status!=="proposal")throw Error("aha_proposal_unavailable");
   return result.result.research_proposal;
  }});
