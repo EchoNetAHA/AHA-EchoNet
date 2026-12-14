@@ -127,6 +127,10 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(replanned.currentReviewedLinks,1);assert.equal(replanned.editorialSynthesis[0].action,'reassess_hypothesis');
  assert.ok(!replanned.portfolio.reviews.some(r=>r.sourceId===selectedId));
  assert.equal(replanned.unresolvedResearch,1);assert.equal(requests,7);
+ const saved=await runV32ReviewHistory({directory:dir,readCurrent:async()=>adaptiveInput,decision:{expectedHead:null,action:'assess',review:observation,editorialApproval:true,editorReference:observation.reviewerReference,reason:'Synthetic contrary observation',now:4}});
+ const reopened=await runV32ReviewHistory({directory:dir,readCurrent:async()=>adaptiveInput});
+ assert.equal(reopened.head,saved.entryId);assert.equal(reopened.plan.editorialSynthesis[0].action,'reassess_hypothesis');assert.equal(requests,7);
+
 
  // Unchanged ordinary queue semantics continue the other job.
  await continueResearch({directory:cycle,maxRequests:1,acquisition});assert.equal(requests,8);
@@ -291,4 +295,59 @@ test('adaptive review requires explicit editorial declaration and exact source e
  assert.throws(()=>planV32AdaptiveResearch({...f,reviews:[{...review,excerptDigests:[]}]}),/adaptive_review_excerpt_required/);
  assert.throws(()=>planV32AdaptiveResearch({...f,reviews:[review,review]}),/adaptive_duplicate_current_review/);
  const stale=planV32AdaptiveResearch({...f,reviews:[{...review,excerptDigests:[hash('other')]}]});assert.equal(stale.staleReviewCount,1);
+});
+
+
+import {emptyV32ReviewHistory,appendV32ReviewHistory,validateV32ReviewHistory,deriveV32ReviewHistory,runV32ReviewHistory} from '../experiments/insight-reasoning/generator-v32-review-history.mjs';
+function historyFixture(){
+ const context=matchingFixture('Can RFC 6920 and RFC 8259 clarify integrity?');
+ const history=emptyV32ReviewHistory(context.report.checkpointDigest,context.report.planDigest);
+ const review=linkReview(context,'rfc6920','supports');
+ const decision={expectedHead:null,action:'assess',review,editorialApproval:true,editorReference:review.reviewerReference,reason:'Initial source assessment',now:4};
+ return {context,history,decision};
+}
+test('review history retains revisions, exposes changed assessment, and withdraws without losing history',()=>{
+ const {context,history,decision}=historyFixture();
+ const a=appendV32ReviewHistory({context,history,...decision});
+ const revised={...decision,expectedHead:a.entryId,review:{...decision.review,disposition:'contradicts',reason:'Counterevidence considered',reviewedAt:5},now:6,reason:'Reconsidered source'};
+ const b=appendV32ReviewHistory({context,history:a.history,...revised});
+ const v=deriveV32ReviewHistory({context,history:b.history});
+ assert.equal(v.currentReviews,1);assert.equal(v.recordedRevisions,2);assert.equal(v.plan.editorialSynthesis[0].action,'reassess_hypothesis');
+ assert.deepEqual(v.lineages[0].revisions.map(x=>x.disposition),['supports','contradicts']);
+ const c=appendV32ReviewHistory({context,history:b.history,expectedHead:b.entryId,action:'withdraw',linkKey:b.linkKey,editorialApproval:true,editorReference:decision.editorReference,reason:'Review withdrawn',now:7});
+ const w=deriveV32ReviewHistory({context,history:c.history});
+ assert.equal(w.currentReviews,0);assert.equal(w.recordedRevisions,3);assert.equal(w.lineages[0].status,'withdrawn');
+ assert.equal(w.plan.portfolio.reviews[0].sourceId,'rfc6920');assert.equal(w.plan.unresolvedResearch,1);
+ assert.equal(w.publicationAllowed,false);assert.equal(history.entries.length,0);
+});
+test('history rejects stale head, tampered chain, duplicate review and unapproved decisions',()=>{
+ const {context,history,decision}=historyFixture(),a=appendV32ReviewHistory({context,history,...decision});
+ assert.throws(()=>appendV32ReviewHistory({context,history:a.history,...decision}),/review_history_head_changed/);
+ assert.throws(()=>appendV32ReviewHistory({context,history:a.history,...decision,expectedHead:a.entryId}),/review_history_duplicate_assessment/);
+ assert.throws(()=>appendV32ReviewHistory({context,history,...decision,editorialApproval:false}),/review_history_decision_required/);
+ const corrupt=structuredClone(a.history);corrupt.entries[0].review.disposition='contradicts';
+ assert.throws(()=>validateV32ReviewHistory(corrupt),/review_history_chain_mismatch/);
+ assert.throws(()=>appendV32ReviewHistory({context,history,...decision,review:{...decision.review,requestDigest:hash('old')}}),/review_history_assessment_not_current/);
+});
+test('revocation suppresses prior reasons and decisions without rewriting the archive',()=>{
+ const {context,history,decision}=historyFixture(),a=appendV32ReviewHistory({context,history,...decision});
+ const revoked={...context,approvals:{...context.approvals,entries:[]}};
+ const v=deriveV32ReviewHistory({context:revoked,history:a.history});
+ assert.equal(v.recordedRevisions,1);assert.equal(v.currentReviews,0);assert.equal(v.withheldLineages,1);assert.deepEqual(v.lineages,[]);
+ assert.ok(!JSON.stringify(v).includes(decision.reason));assert.equal(a.history.entries.length,1);
+});
+test('persistent review history survives reopen and refuses changed inputs and parallel locks',async t=>{
+ const {mkdtemp,rm,readFile,writeFile}=await import('node:fs/promises');const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const directory=await mkdtemp(join(tmpdir(),'aha-v32-reviews-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const {context,decision}=historyFixture(),readCurrent=async()=>context;
+ const a=await runV32ReviewHistory({directory,readCurrent,decision});assert.equal(a.status,'review_history_committed');
+ const v=await runV32ReviewHistory({directory,readCurrent});assert.equal(v.head,a.entryId);assert.equal(v.currentReviews,1);
+ const lane=join(directory,'generator-v32-reviews',context.report.checkpointDigest),file=join(lane,'review-history.json'),before=await readFile(file,'utf8');
+ const revised={...decision,expectedHead:a.entryId,review:{...decision.review,disposition:'qualifies',reviewedAt:5},now:6};
+ let n=0;
+ await assert.rejects(()=>runV32ReviewHistory({directory,decision:revised,readCurrent:async()=>++n===1?context:{...context,approvals:{...context.approvals,entries:[]}}}),/review_history_assessment_not_current/);
+ assert.equal(await readFile(file,'utf8'),before);
+ await writeFile(join(lane,'review-history.lock'),'reserved');
+ await assert.rejects(()=>runV32ReviewHistory({directory,readCurrent}),/EEXIST/);
+ assert.equal(await readFile(file,'utf8'),before);
 });
