@@ -1,0 +1,338 @@
+[
+  {
+    "id": "D31",
+    "domain": "produktivitet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en virksomhet undersøke hvorfor produksjon per arbeidstime øker etter en investering?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/opub/hom/msp/calculation.htm",
+        "section": "Labor productivity calculation",
+        "text": "Arbeidsproduktivitet beregnes ved å dividere en indeks for realproduksjon med en indeks for arbeidstimer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bls.gov/productivity/glossary.htm",
+        "section": "Sources of labor productivity growth",
+        "text": "Endringer i arbeidsproduktivitet kan blant annet henge sammen med kapital per arbeidstime, arbeidsstyrkens sammensetning og total faktorproduktivitet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D32",
+    "domain": "produktivitet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser en økning i produksjon per arbeidstime at hver ansatt har økt sin personlige arbeidsinnsats?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/opub/hom/msp/calculation.htm",
+        "section": "Labor productivity calculation",
+        "text": "Arbeidsproduktivitet beregnes ved å dividere en indeks for realproduksjon med en indeks for arbeidstimer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bls.gov/productivity/glossary.htm",
+        "section": "Sources of labor productivity growth",
+        "text": "Endringer i arbeidsproduktivitet kan blant annet henge sammen med kapital per arbeidstime, arbeidsstyrkens sammensetning og total faktorproduktivitet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D33",
+    "domain": "nasjonalregnskap",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en analytiker bruke produksjons- og inntektssiden som to mål på innenlandsk økonomisk aktivitet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bea.gov/help/glossary/gross-domestic-product-gdp",
+        "section": "GDP",
+        "text": "Bruttonasjonalprodukt måler verdien av varer og tjenester produsert innenlands for endelig bruk.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bea.gov/help/glossary/gross-domestic-income-gdi",
+        "section": "GDI",
+        "text": "Bruttonasjonalinntekt fra innenlandsk produksjon, slik BEA bruker GDI, måles ved inntekter opptjent og kostnader påløpt i produksjonen. Avvik mellom GDP og GDI omtales som statistisk avvik.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D34",
+    "domain": "nasjonalregnskap",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Er summen av GDP og GDI et godt estimat for landets samlede produksjon?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bea.gov/help/glossary/gross-domestic-product-gdp",
+        "section": "GDP",
+        "text": "Bruttonasjonalprodukt måler verdien av varer og tjenester produsert innenlands for endelig bruk.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bea.gov/help/glossary/gross-domestic-income-gdi",
+        "section": "GDI",
+        "text": "Bruttonasjonalinntekt fra innenlandsk produksjon, slik BEA bruker GDI, måles ved inntekter opptjent og kostnader påløpt i produksjonen. Avvik mellom GDP og GDI omtales som statistisk avvik.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D35",
+    "domain": "luftforurensning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvorfor bør en plan for bedre byluft følge både bakkenært ozon og svevestøv?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.epa.gov/ozone-pollution-and-your-patients-health/what-ozone",
+        "section": "Ground-level ozone",
+        "text": "Bakkenært ozon dannes hovedsakelig ved fotokjemiske reaksjoner mellom nitrogenoksider og flyktige organiske forbindelser. Innånding kan ha negative helsevirkninger.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.epa.gov/pm-pollution/particulate-matter-pm-basics?itid=lk_inline_enhanced-template",
+        "section": "Particulate matter basics",
+        "text": "Svevestøv er en blanding av faste partikler og væskedråper i luften.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D36",
+    "domain": "luftforurensning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan vi ut fra disse kildene slutte at en halvering av målt svevestøv også halverer konsentrasjonen av bakkenært ozon?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.epa.gov/ozone-pollution-and-your-patients-health/what-ozone",
+        "section": "Ground-level ozone",
+        "text": "Bakkenært ozon dannes hovedsakelig ved fotokjemiske reaksjoner mellom nitrogenoksider og flyktige organiske forbindelser. Innånding kan ha negative helsevirkninger.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.epa.gov/pm-pollution/particulate-matter-pm-basics?itid=lk_inline_enhanced-template",
+        "section": "Particulate matter basics",
+        "text": "Svevestøv er en blanding av faste partikler og væskedråper i luften.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D37",
+    "domain": "hydrogeologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvilke ulike egenskaper må undersøkes ved vurdering av et grunnvannsmagasin for langsiktig vannforsyning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/gip/gw/glossary.html",
+        "section": "Porosity and permeability",
+        "text": "Porøsitet er andelen av berggrunnens eller jordas volum som består av hulrom. Permeabilitet beskriver hvor lett et porøst materiale kan transportere væske.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/glossary/glossary-water-cycle-terms",
+        "section": "Groundwater recharge",
+        "text": "Grunnvannsfornyelse skjer når vann fra overflaten infiltrerer jord og beveger seg ned til den mettede sonen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D38",
+    "domain": "hydrogeologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser en høy porøsitet at grunnvannsmagasinet fornyes raskt nok til et bestemt årlig uttak?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/gip/gw/glossary.html",
+        "section": "Porosity and permeability",
+        "text": "Porøsitet er andelen av berggrunnens eller jordas volum som består av hulrom. Permeabilitet beskriver hvor lett et porøst materiale kan transportere væske.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/glossary/glossary-water-cycle-terms",
+        "section": "Groundwater recharge",
+        "text": "Grunnvannsfornyelse skjer når vann fra overflaten infiltrerer jord og beveger seg ned til den mettede sonen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D39",
+    "domain": "internasjonale institusjoner",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvilke spørsmål bør en juridisk analyse stille før den vurderer virkningen av en FN-resolusjon om internasjonal fred og sikkerhet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.un.org/en/about-us/un-charter/chapter-4",
+        "section": "Article 10–12",
+        "text": "FNs generalforsamling kan diskutere saker innenfor FN-paktens rammer og gi anbefalinger, med begrensninger blant annet i artikkel 12.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://ask.un.org/faq/15010",
+        "section": "Binding nature of resolutions",
+        "text": "Om en FN-resolusjon binder statene avhenger av resolusjonens art. Sikkerhetsrådets vedtak under kapittel VII regnes generelt som bindende i samsvar med artikkel 25.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D40",
+    "domain": "internasjonale institusjoner",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Er enhver anbefaling fra Generalforsamlingen automatisk bindende på samme måte som et bindende vedtak fra Sikkerhetsrådet under kapittel VII?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.un.org/en/about-us/un-charter/chapter-4",
+        "section": "Article 10–12",
+        "text": "FNs generalforsamling kan diskutere saker innenfor FN-paktens rammer og gi anbefalinger, med begrensninger blant annet i artikkel 12.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://ask.un.org/faq/15010",
+        "section": "Binding nature of resolutions",
+        "text": "Om en FN-resolusjon binder statene avhenger av resolusjonens art. Sikkerhetsrådets vedtak under kapittel VII regnes generelt som bindende i samsvar med artikkel 25.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D41",
+    "domain": "kystberedskap",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør en kystkommune skille langsiktig havnivåendring fra vannstand under en konkret storm i sin beredskap?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://oceanservice.noaa.gov/facts/sealevel-global-local.html",
+        "section": "Local and global sea level",
+        "text": "Globalt havnivå og relativt lokalt havnivå er forskjellige mål. Lokalt nivå påvirkes blant annet av landbevegelser og havstrømmer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://vlab.noaa.gov/web/mdl/faq-storm-surge",
+        "section": "Storm tide",
+        "text": "Vannstanden under en storm kan skyldes kombinasjonen av stormdrevet vannstandsøkning og astronomisk tidevann.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D42",
+    "domain": "kystberedskap",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan kommunen beregne nøyaktig maksimal vannstand ved neste storm utelukkende fra global gjennomsnittlig havnivåstigning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://oceanservice.noaa.gov/facts/sealevel-global-local.html",
+        "section": "Local and global sea level",
+        "text": "Globalt havnivå og relativt lokalt havnivå er forskjellige mål. Lokalt nivå påvirkes blant annet av landbevegelser og havstrømmer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://vlab.noaa.gov/web/mdl/faq-storm-surge",
+        "section": "Storm tide",
+        "text": "Vannstanden under en storm kan skyldes kombinasjonen av stormdrevet vannstandsøkning og astronomisk tidevann.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D43",
+    "domain": "kunnskapsrettigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør en utvikler skille mellom beskyttelse av dokumentasjon og hemmelighold av kommersielt verdifull kunnskap?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.wipo.int/en/web/copyright/protection",
+        "section": "Idea and expression",
+        "text": "Opphavsrett beskytter konkrete uttrykk, ikke den underliggende ideen, fremgangsmåten eller matematiske begreper som sådanne.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.wipo.int/en/web/trade-secrets",
+        "section": "Conditions for protection",
+        "text": "Forretningshemmeligheter kan beskyttes når informasjon har kommersiell verdi fordi den er hemmelig, og innehaveren har tatt rimelige tiltak for å bevare hemmeligholdet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D44",
+    "domain": "kunnskapsrettigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser opphavsrett til en offentlig publisert beskrivelse at selve den offentlig kjente metoden automatisk er en beskyttet forretningshemmelighet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.wipo.int/en/web/copyright/protection",
+        "section": "Idea and expression",
+        "text": "Opphavsrett beskytter konkrete uttrykk, ikke den underliggende ideen, fremgangsmåten eller matematiske begreper som sådanne.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.wipo.int/en/web/trade-secrets",
+        "section": "Conditions for protection",
+        "text": "Forretningshemmeligheter kan beskyttes når informasjon har kommersiell verdi fordi den er hemmelig, og innehaveren har tatt rimelige tiltak for å bevare hemmeligholdet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  }
+]
