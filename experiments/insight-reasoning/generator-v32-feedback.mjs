@@ -40,7 +40,7 @@ export async function runV32Feedback({readInputs,continueTargeted,maxRequests=0,
   current=await verify();
   if(!current.pending.length)break;
   // The generator atomically reserves only this approved ID from its old plan.
-  await continueTargeted({maxRequests:1,candidateIds:[current.pending[0]],expectedPlanDigest:current.planDigest});
+  await continueTargeted({maxRequests:1,candidateIds:[current.pending[0]],expectedPlanDigest:current.planDigest,expectedCheckpointDigest:current.checkpointDigest});
   waves++;
   current=await verify();
  }
