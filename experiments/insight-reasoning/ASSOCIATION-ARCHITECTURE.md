@@ -306,3 +306,29 @@ same-assistant vurdering av kildetekst, ikke uavhengig faglig godkjenning.
 Ingen modellkall eller produksjonsskriving. En ny opt-in-jobb gjenbruker
 begge eksisterende artefakter og tester tilbakeføringen. Generatorens
 produksjonskontrakt og uavhengige kvalitetsport forblir uendret.
+
+## Mekanismerevisjoner og lokal historikk
+
+Reassessment bruker den opprinnelige, godkjente forskningsoppgaven og
+re-ekstraherer arkivet mot journalens kildekvittering. Eksplisitt redaksjonell
+mapping knytter vurderingen til én mekanismekontroll. Tidligere premisser
+overskrives ikke. Støtte og motbelegg kan endre kontrollstatus; uavklart
+materiale bevares uten å oppfylle et kunnskapskrav. Hele hypotesen er
+fortsatt uverifisert, og nye vurderinger krever uavhengig faglig gjennomgang.
+
+mechanism-history.mjs kan lagre inntil 128 revisjoner for én mekanismelinje
+på en betrodd lokal Node-vert, etter eksplisitt historikkgodkjenning.
+Hver oppføring inneholder før/etter-status, kontroll-ID, vurderingsretning,
+tidsstempel, kildehash og hash av gjennomgangs- og oppgaveidentitet.
+Hash av full katalog før og etter binder revisjonene sammen. Historikken
+lagrer ikke sitater, hypotesetekst, forskningsspørsmål eller vurderernavn.
+Det er derfor et revisjonsspor, ikke et komplett gjenopprettingsarkiv;
+de opprinnelige katalogene og kildearkivene må beholdes separat.
+
+Ny revisjon krever forventet gjeldende historikkhode og eksakt forrige
+kataloghash. Samtidige skrivere blokkeres av eksklusiv lokal lås;
+midlertidig fil synkroniseres før atomisk erstatning. Ugyldig historikk
+eller avbrutt lås repareres ikke automatisk. Hashkjeden avdekker avvik
+mot den lagrede kjeden, men er ikke en signatur eller manipulasjonssikker
+lagring. Ingen distribuert drift, varig serverdisk, automatisk publisering
+eller fakturerbare modellkall er innført.
