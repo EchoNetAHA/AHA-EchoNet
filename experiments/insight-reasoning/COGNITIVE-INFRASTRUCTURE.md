@@ -242,3 +242,26 @@ D61–D70: ti nye par, 86 spørsmål, 60 forskjellige URL-par og 106 forskjellig
 `node experiments/insight-reasoning/evaluation-preflight.mjs /private/holdout.json /private/rubric.json /private/attestation.json`
 
 Kun aggregert kvittering med SHA-256 for corpus, rubrikk og erklæring; ingen rå holdout i repo eller CI. Fem offline tester med syntetiske data. Eksisterende blind.mjs og review.mjs gjenbrukes i senere vurdering; denne pakken kjører verken modell, blind vurdering eller publiseringsport. Den eksisterende run.mjs sammenligner forskningskjernen, ikke hele V11-kretsløpet; rettferdig evaluering av forskningshukommelse og V11 må etableres særskilt. Ingen påstand om at ekte holdout er levert eller godkjent.
+
+## V20 – paret prøve av forskningshukommelsen
+
+Ny memory-comparison.mjs gjenbruker V11s prepareCognitiveResearchContext,
+prepareInvestigationCatalog, checkInvestigationDraft og runCatalogCase.
+To armer med samme modell, kilder, kuraterte premisser, instruksjoner og
+svarskjema; kontrollen får samme minnestruktur uten tidligere arbeid eller
+hypoteser. Kun minneinnholdet varierer. Krever eksisterende aktuelt,
+ikke-tomt forskningsminne, offentlig godkjente kilder, eksplisitt dobbelt
+opt-in, innsprøytet transport og privat nøkkel til kjørerekkefølge.
+Maks to modellforespørsler per sak, ingen omforsøk, ingen lagring av
+forslag. Kontekst kontrolleres før og etter hver arm; ved endring eller
+providerfeil returneres ingen delvis sammenligning. Blindet vurderingsark
+bindes til faktisk input-hash og viser kildegrunnlag og kuraterte premisser;
+armnøkkel holdes separat. Hash er integritetskontroll, ikke signatur.
+
+Dette måler inkrementell verdi av minnekontekst i en kuratert forskningsrute,
+ikke hele AHA AI eller verdien av å opparbeide minnet. Eksisterende minne
+må være fryst før svarinnhenting, uten kjennskap til fasit; en uavhengig
+evaluator må kontrollere eventuell lekkasje. Samme instruksjoner i begge
+armer er en kontrollert forsøksbeslutning, ikke sammenligning med helt
+ordinær chat. Fire offline regresjonstester bruker syntetiske modellsvar.
+Ingen ekte modellkall, holdout-resultater eller produksjonsaktivering.
