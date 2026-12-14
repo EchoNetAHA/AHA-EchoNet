@@ -154,3 +154,17 @@ premiss per kilde, mens API-et støtter opptil tolv. Ingen premisser lagres
 eller sendes. checkInvestigationDraft kontrollerer en manuelt levert
 slutning mot katalogen, uten faglig godkjenning. Egen avgrenset modellfri
 nettleserjobb kjører Tankekraft-testene på begge nettleserplattformene.
+
+## Automatisk premissforberedelse V10
+
+premise-discovery.mjs finner eksakte setninger fra gjeldende kildepar
+med tekstposisjon, og rangerer dem etter ordmessig overlapp med spørsmål
+og den andre kilden. Rangeringen er heuristisk, ikke en vurdering av
+sannhet eller semantisk støtte. Prøveflaten lar brukeren velge et utdrag;
+rekkevidde, påstandstype, begrunnelse og bekreftelse forblir uutfylt.
+Den valgfrie proposePremiseMappings-adapteren krever eksplisitt offentlig
+forskningsgodkjenning for begge kilder samt en tilført modellklient.
+Ett strukturert kall kan foreslå påstand og avgrensning, men får bare
+velge eksisterende utdrags-ID-er. Alle resultatene er ubekreftet,
+og ukjente felt beholdes som null. Adapteren er ikke koblet til nettleser,
+produksjon eller automatisk modellkjøring. Ingen ekte modellkall i V10.
