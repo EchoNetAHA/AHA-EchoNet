@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mkdtemp,rm,readFile} from "node:fs/promises";
+import {mkdtemp,rm,readFile,writeFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {reviewCollectedSource} from "./collected-source-review.mjs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
@@ -114,4 +116,46 @@ test("mechanism investigation traverses reviewed queue and approved source colle
  assert.equal(approved.agenda.rows.filter(row=>row.state==="proposed").length,3);
  assert.equal((await runSourceCollectionRound(await f.reopen(),[ready],options)).source_requests,0);
  assert.equal(calls,1);
+});
+
+const returnedText="Synthetic test: access to cooling spaces changes the number of residents reached. This is not a real source claim.";
+async function returnedFixture(t){
+ const f=await fixture(t),c={...await context(),sourcePlan:["epa-adapting-heat"],sourceBudget:1};
+ await f.journal.enqueue(c);
+ const result=await runSourceCollectionRound(f.journal,[c],{archiveDirectory:join(f.directory,"raw-sources"),networkApproved:true,fetcher:async()=>new Response("<html><main><h2>Test</h2><p>"+returnedText+"</p></main></html>",{status:200,headers:{"content-type":"text/html"}})});
+ assert.equal(result.archived,1);
+ const review={question:c.agenda.rows[0].question,reviewer_id:"test-editor",review_id:"test-review",statement:"Synthetic capacity claim.",reason:"Synthetic editorial assessment.",relation:"supports",strength:"observation",scope:{population:"test population",setting:"test setting",outcome:"test outcome",period:"test period",condition:"test condition"},locator:{block_id:"epa-adapting-heat:1",block_sha256:createHash("sha256").update(returnedText).digest("hex"),offset:0,length:returnedText.length,quote:returnedText}};
+ return {f,c,review,receipt:result.receipts[0],request:{archiveRoot:f.directory,context:c,source_id:"epa-adapting-heat",review,editorialApproval:true}};
+}
+test("collected archive returns exact editorial premise draft through existing attribution checker",async t=>{
+ const {request,receipt}=await returnedFixture(t),r=await reviewCollectedSource(request);
+ assert.equal(r.status,"editorial_assessment_ready_for_review");assert.equal(r.attribution.status,"supported");
+ assert.equal(r.source_revision,receipt.sha256);assert.equal(r.assessment.quotes[0],returnedText);
+ assert.equal(r.explanation_status,"not_reassessed");assert.equal(r.automatic_binding,false);assert.equal(r.requires_independent_review,true);assert.equal(r.canonical_write,false);
+ assert.equal(r.model_calls,0);assert.equal(r.source_requests,0);
+});
+test("returned source can contradict a premise or leave it unassessed",async t=>{
+ const {request,review}=await returnedFixture(t);
+ for(const [relation,status] of [["contradicts","contradicted"],["not_addressed","unsupported"],["uncertain","unknown"]]){
+  const r=await reviewCollectedSource({...request,review:{...review,relation,locator:relation==="contradicts"?review.locator:null}});
+  assert.equal(r.status,"editorial_assessment_ready_for_review");assert.equal(r.attribution.status,status);assert.equal(r.automatic_binding,false);
+ }
+});
+test("source review refuses missing approval, changed question and fabricated quote",async t=>{
+ const {request,review}=await returnedFixture(t);
+ for(const patch of [{editorialApproval:false},{review:{...review,question:"Different question"}},{review:{...review,locator:{...review.locator,quote:"Invented quote"}}},{review:{...review,locator:null}}]){
+  assert.equal((await reviewCollectedSource({...request,...patch})).status,"blocked");
+ }
+});
+test("source review refuses changed or revoked original sources",async t=>{
+ const {request,c}=await returnedFixture(t);
+ for(const patch of [{text:"Replaced excerpt."},{public_research_approved:false},{revision:"changed"}]){
+  const r=await reviewCollectedSource({...request,context:{...c,documents:[{...c.documents[0],...patch},c.documents[1]]}});
+  assert.equal(r.status,"blocked");
+ }
+});
+test("tampered archived bytes cannot generate a returned assessment",async t=>{
+ const {request,f,receipt}=await returnedFixture(t);
+ await writeFile(join(f.directory,"raw-sources",receipt.archive_ref),"Changed archive.");
+ assert.equal((await reviewCollectedSource(request)).status,"blocked");
 });
