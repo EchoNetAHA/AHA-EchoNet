@@ -1,0 +1,993 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-9",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "57e257324fd2d6c5b206d0bd9f173ba4bee74c04",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 263,
+    "new_assessed": 30,
+    "analytic_assessed_total": 293,
+    "analytic_remaining": 1031,
+    "all_assessed_records": 303,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 0,
+    "relation_distribution": {
+      "analytic_distinction": 21,
+      "taxonomic_sisters": 3,
+      "functional_complement": 1,
+      "other": 5
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:standard_usikkerhet",
+      "poles": [
+        "Standard",
+        "usikkerhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En måling med referansegrunnlag og tilhørende usikkerhet."
+      },
+      "editorial_subtype": "reference_and_uncertainty",
+      "strict_dichotomy": "not_established",
+      "rationale": "En standard etablerer et referansegrunnlag; usikkerhet karakteriserer spredningen av verdier som med rimelighet kan tilordnes målestørrelsen. Standardisering kan redusere enkelte usikkerhetsbidrag, men opphever dem ikke.",
+      "boundary_case": "Et kalibrert instrument har fortsatt endelig måleusikkerhet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fenomen_instrument",
+      "poles": [
+        "Fenomen",
+        "instrument"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et fenomen og instrumentet som registrerer utvalgte trekk ved det."
+      },
+      "editorial_subtype": "object_and_mediation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fenomen og instrument har forskjellige roller i kunnskapsprosessen; instrumentet kan påvirke hvilke trekk som registreres.",
+      "boundary_case": "En sensor registrerer temperatur, men ikke alle egenskaper ved miljøet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:presisjon_tolkning",
+      "poles": [
+        "Presisjon",
+        "tolkning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Måleresultaters presisjon under spesifiserte vilkår og deres fortolkning."
+      },
+      "editorial_subtype": "repeatability_and_interpretation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Presisjon gjelder samsvar mellom gjentatte målinger, mens fortolkning gjelder resultatets betydning. Høy presisjon etablerer ikke riktig fortolkning.",
+      "boundary_case": "Repeterte avlesninger ligger tett, men den observerte endringens årsak er uklar.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:teknologisk_presisjon_usynlige_foringer",
+      "poles": [
+        "Teknologisk presisjon",
+        "usynlige føringer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et teknologisk målesystem vurdert etter presisjon og implisitte designvalg."
+      },
+      "editorial_subtype": "measurement_and_design_assumptions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Presisjon og føringer er forskjellige egenskaper. Et instrument kan gi konsistente resultater innen en omstridt operasjonalisering.",
+      "boundary_case": "En aktivitetsmåler teller skritt presist, men utelater sykling.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lokale_forhold_standardisering",
+      "poles": [
+        "Lokale forhold",
+        "standardisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En undersøkelse med stedsspesifikke betingelser og felles prosedyrer."
+      },
+      "editorial_subtype": "context_and_protocol",
+      "strict_dichotomy": "not_established",
+      "rationale": "Standardisering muliggjør sammenligning, mens lokale forhold påvirker resultat og gyldighet. Felles prosedyre og lokal dokumentasjon kan kombineres.",
+      "boundary_case": "To elver undersøkes med samme protokoll, men har forskjellige strømforhold.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kvalitativ_kvantitativ_kunnskap",
+      "poles": [
+        "Kvalitativ",
+        "kvantitativ kunnskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et kunnskapsbidrag vurdert etter form, uttrykk og evidenstype."
+      },
+      "editorial_subtype": "knowledge_representation_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kvalitative og kvantitative bidrag kan inngå i samme undersøkelse. Skillet mellom kunnskapsformer er ikke identisk med skillet mellom forskningsmetoder, og typologien er ikke nødvendigvis uttømmende.",
+      "boundary_case": "En telling kombineres med en beskrivelse av deltakernes begrunnelser.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:usikkerhet_som_fortelling_usikkerhet_som_tall",
+      "poles": [
+        "Usikkerhet som fortelling",
+        "usikkerhet som tall"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "functional_complement",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Formidling av usikkerhet gjennom språklige forklaringer og numeriske uttrykk."
+      },
+      "editorial_subtype": "uncertainty_communication",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tall kan uttrykke avgrensede usikkerhetsmål, mens forklaringer kan klargjøre antakelser og ikke-kvantifiserte forhold. Formene kan utfylle hverandre.",
+      "boundary_case": "En prognose oppgir et intervall og forklarer hvilke betingelser det gjelder under.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:akkreditert_ekspertise_erfaringsbasert_kunnskap",
+      "poles": [
+        "Akkreditert ekspertise",
+        "erfaringsbasert kunnskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En aktørs formelle kvalifikasjonsstatus og praksisbaserte kunnskap."
+      },
+      "editorial_subtype": "credential_and_knowledge_basis",
+      "strict_dichotomy": "not_established",
+      "rationale": "Godkjenningsstatus og kunnskapsgrunnlag er forskjellige dimensjoner. Formelt kvalifiserte personer kan ha omfattende erfaringskunnskap.",
+      "boundary_case": "En sertifisert tekniker har også mange års praktisk erfaring.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ekspertkunnskap_lekfolkserfaring",
+      "poles": [
+        "Ekspertkunnskap",
+        "lekfolkserfaring"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Kunnskapsbidrag knyttet til en faglig rolle og erfaring utenfor denne rollen."
+      },
+      "editorial_subtype": "knowledge_sources_and_roles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Faglig kompetanse og situert erfaring kan kombineres. En ekspert på ett område kan opptre som lekperson på et annet.",
+      "boundary_case": "Lokale observasjoner bidrar til utforming av en faglig undersøkelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ekspertperspektiv_lekfolkperspektiv",
+      "poles": [
+        "Ekspertperspektiv",
+        "lekfolkperspektiv"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Perspektiver på ett problem relativt til en avgrenset ekspertrolle."
+      },
+      "editorial_subtype": "role_based_perspectives",
+      "strict_dichotomy": "not_established",
+      "rationale": "Perspektivtypene er analytiske idealiseringer, ikke homogene eller uttømmende aktørklasser. Samme person kan innta begge perspektiver.",
+      "boundary_case": "En transportforsker vurderer også sin egen erfaring som fotgjenger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:global_kunnskapsproduksjon_lokal_kunnskap",
+      "poles": [
+        "Global kunnskapsproduksjon",
+        "lokal kunnskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En kunnskapsprosess vurdert etter produksjonens geografiske rekkevidde og kunnskapens kontekst."
+      },
+      "editorial_subtype": "scale_and_context",
+      "strict_dichotomy": "not_established",
+      "rationale": "Produksjonsskala og lokal forankring er forskjellige forhold; internasjonalt samarbeid kan produsere lokalt situert kunnskap.",
+      "boundary_case": "Et internasjonalt prosjekt dokumenterer en lokal dyrkingspraksis.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lukket_ekspertise_offentlig_kunnskap",
+      "poles": [
+        "Lukket ekspertise",
+        "offentlig kunnskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et kunnskapsbidrags faglige spesialisering og tilgjengelighet for offentligheten."
+      },
+      "editorial_subtype": "expertise_and_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Ekspertise og offentlig tilgang er ikke logiske motpoler. Tilgang kan være gradert og avgrenset etter materiale, personvern og formål.",
+      "boundary_case": "En spesialisert analyse publiseres åpent med en forståelig metodebeskrivelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eksklusivitet_apenhet",
+      "poles": [
+        "Eksklusivitet",
+        "åpenhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Tilgang til en bestemt ressurs for en definert gruppe og under angitte vilkår."
+      },
+      "editorial_subtype": "access_degree",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tilgang kan være gradert, betinget eller forskjellig for ulike grupper. Eksklusivitet og åpenhet er ikke uttømmende uten en presis tilgangsregel.",
+      "boundary_case": "Et arkiv har åpen katalog, men begrenset tilgang til enkelte dokumenter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konsensus_uenighet",
+      "poles": [
+        "Konsensus",
+        "uenighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En bestemt påstand, definert faggruppe, tidspunkt og kriterium for enighet."
+      },
+      "editorial_subtype": "agreement_distribution",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konsensus krever ikke nødvendigvis enstemmighet. Utbredt enighet kan sameksistere med mindretallsuenighet; styrke og omfang må angis.",
+      "boundary_case": "Et stort flertall støtter en påstand, mens noen forskere bestrider den.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:skepsis_tillit",
+      "poles": [
+        "Skepsis",
+        "tillit"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En aktørs kritiske prøving og tillit til en bestemt kilde eller institusjon."
+      },
+      "editorial_subtype": "critical_trust",
+      "strict_dichotomy": "not_established",
+      "rationale": "Tillit og skepsis kan sameksistere. Kritisk prøving kan danne grunnlag for begrunnet tillit; graden av begge må vurderes kontekstuelt.",
+      "boundary_case": "En forsker stoler på en kollegas kompetanse, men etterprøver en beregning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kommunikasjon_kompleksitet",
+      "poles": [
+        "Kommunikasjon",
+        "kompleksitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Formidling av et fenomen og kompleksiteten i det som formidles."
+      },
+      "editorial_subtype": "communication_and_system_structure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kommunikasjon er en aktivitet, kompleksitet en egenskap ved fenomen eller modell. Tilgjengelig formidling kan bevare viktige avhengigheter.",
+      "boundary_case": "En oversiktsfigur suppleres med forklaring av tilbakekoblinger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:alternative_fortellinger_offisiell_vitenskapshistorie",
+      "poles": [
+        "Alternative fortellinger",
+        "offisiell vitenskapshistorie"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Historiske fremstillinger vurdert etter institusjonell status og innholdsmessig avvik."
+      },
+      "editorial_subtype": "historiographical_position_and_status",
+      "strict_dichotomy": "not_established",
+      "rationale": "Alternativ og offisiell betegner relasjonelle posisjoner, ikke automatisk sannhetsverdier. Flere fremstillinger kan overlappe og institusjonell status kan endres.",
+      "boundary_case": "Et museum innarbeider en tidligere marginalisert fortelling i sin utstilling.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:formelle_institusjoner_uformelle_kunnskapsrom",
+      "poles": [
+        "Formelle institusjoner",
+        "uformelle kunnskapsrom"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En læringspraksis og dens organisatoriske ramme."
+      },
+      "editorial_subtype": "institutional_and_informal_learning",
+      "strict_dichotomy": "not_established",
+      "rationale": "Formelle institusjoner kan inneholde uformelle læringsrom; organisasjonsstatus og samhandlingsform er ikke eksklusive.",
+      "boundary_case": "En student lærer en metode i en uformell samtale på universitetet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hverdagsliv_laboratorium",
+      "poles": [
+        "Hverdagsliv",
+        "laboratorium"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et fenomen undersøkt i ordinær praksis og i et tilrettelagt forskningsmiljø."
+      },
+      "editorial_subtype": "research_setting_and_practice",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hverdagsliv er et praksisfelt, laboratorium en undersøkelsesarena. Felt- og laboratoriemetoder kan kombineres og mellomformer finnes.",
+      "boundary_case": "En vane studeres i hjemmet og med et portabelt instrument under kontrollerte betingelser.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eliteinstitusjoner_hverdagsarenaer",
+      "poles": [
+        "Eliteinstitusjoner",
+        "hverdagsarenaer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Læringsarenaer vurdert etter institusjonell posisjon og situert praksis."
+      },
+      "editorial_subtype": "institutional_status_and_setting",
+      "strict_dichotomy": "not_established",
+      "rationale": "Eliteinstitusjoner og hverdagsarenaer viser til ulike kriterier, ikke to uttømmende arenaer. Hverdagspraksis kan foregå i eliteinstitusjoner.",
+      "boundary_case": "Et universitetsverksted brukes til uformell erfaringsutveksling.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:sentralisering_av_kompetanse_spredning_av_kunnskapsmiljoer",
+      "poles": [
+        "Sentralisering av kompetanse",
+        "spredning av kunnskapsmiljøer"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Fordeling av kompetanse og kunnskapsmiljøer innen et avgrenset organisatorisk nettverk."
+      },
+      "editorial_subtype": "spatial_organization",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konsentrasjon av en bestemt ekspertise kan sameksistere med geografisk spredning av andre miljøer. Fordeling krever presisering av ressurs, skala og tidspunkt.",
+      "boundary_case": "Et nasjonalt analysesenter samarbeider med regionale kunnskapsmiljøer.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:periferi_senter",
+      "poles": [
+        "Periferi",
+        "senter"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Relative posisjoner i et bestemt nettverk etter en eksplisitt sentralitets- eller ressursdimensjon."
+      },
+      "editorial_subtype": "network_centrality",
+      "strict_dichotomy": "not_established",
+      "rationale": "Senter og periferi er relasjonelle posisjoner; mellomposisjoner finnes, og en aktør kan være sentral i ett nettverk og perifer i et annet.",
+      "boundary_case": "En geografisk perifer forskningsgruppe er sentral i et faglig samarbeidsnettverk.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:akademisk_hierarki_tverrfaglige_nettverk",
+      "poles": [
+        "Akademisk hierarki",
+        "tverrfaglige nettverk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En akademisk organisasjon vurdert etter formell myndighet og tverrfaglige forbindelser."
+      },
+      "editorial_subtype": "authority_and_network_structure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hierarki og nettverk kan beskrive samtidige strukturer; samarbeid på tvers av nivåer opphever ikke nødvendigvis formell myndighet.",
+      "boundary_case": "Et prosjekt forbinder fagmiljøer på tvers av instituttgrenser under en felles ledelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lukket_prosess_apen_vitenskap",
+      "poles": [
+        "Lukket prosess",
+        "åpen vitenskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En forskningsprosess og dens praksiser for innsyn, deling og samarbeid."
+      },
+      "editorial_subtype": "research_access_and_openness",
+      "strict_dichotomy": "not_established",
+      "rationale": "Åpen vitenskap omfatter flere praksiser enn innsyn i en enkelt prosess. Delvis åpenhet og legitime tilgangsbegrensninger gjør en generell todeling utilstrekkelig.",
+      "boundary_case": "Metode og resultater deles, mens identifiserbare rådata beskyttes.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:demokrati_teknokrati",
+      "poles": [
+        "Demokrati",
+        "teknokrati"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En politisk beslutningsordning vurdert etter grunnlag og fordeling av myndighet."
+      },
+      "editorial_subtype": "governance_models",
+      "strict_dichotomy": "not_established",
+      "rationale": "Demokrati og teknokrati er idealiserte styringsformer med mulige blandinger; andre styringsformer finnes. Ekspertbistand er ikke i seg selv teknokratisk beslutningsmakt.",
+      "boundary_case": "Fagfolk utarbeider en anbefaling som folkevalgte vurderer offentlig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kontroll_trygghet",
+      "poles": [
+        "Kontroll",
+        "trygghet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En konkret kontrollpraksis og faktiske eller opplevde trygghetsvirkninger."
+      },
+      "editorial_subtype": "intervention_and_safety",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kontroll er en praksis eller et virkemiddel, trygghet et mål eller en tilstand. Virkning kan være positiv, negativ eller uavklart for ulike grupper.",
+      "boundary_case": "En adgangsregel reduserer én risiko, men gjør en brukergruppe mindre trygg.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:institusjon_subkultur",
+      "poles": [
+        "Institusjon",
+        "subkultur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et organisert miljø og dets særpregede kulturelle praksiser."
+      },
+      "editorial_subtype": "organization_and_cultural_practice",
+      "strict_dichotomy": "not_established",
+      "rationale": "Institusjoner og subkulturer er forskjellige analysenivåer; subkulturelle fellesskap kan være institusjonelt forankret.",
+      "boundary_case": "Et kulturhus rommer et selvorganisert musikkmiljø.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:gjennomgang_opphold",
+      "poles": [
+        "Gjennomgang",
+        "opphold"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En avgrenset persons bruksepisode på et sted, med tids- og formålskriterier."
+      },
+      "editorial_subtype": "spatial_use_pattern",
+      "strict_dichotomy": "not_established",
+      "rationale": "Gjennomgang og opphold er bruksmønstre som kan følge hverandre eller kombineres; en binær kode krever presise regler og håndtering av venting og overgangstilfeller.",
+      "boundary_case": "En fotgjenger stanser kort på vei gjennom et torg.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:faktisk_bruk_planintensjon",
+      "poles": [
+        "Faktisk bruk",
+        "planintensjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et planlagt sted vurdert etter dokumentert formål og faktisk bruk."
+      },
+      "editorial_subtype": "observed_use_and_intent",
+      "strict_dichotomy": "not_established",
+      "rationale": "Planintensjon og bruk er forskjellige undersøkelsesobjekter; avvik kan avdekkes, men årsaker og verdi må vurderes særskilt.",
+      "boundary_case": "En planlagt passasje brukes i tillegg som møteplass.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:flyt_stopp",
+      "poles": [
+        "Flyt",
+        "stopp"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En bevegelsesepisode med angitt tidsoppløsning, referent og kriterium for stans."
+      },
+      "editorial_subtype": "movement_state",
+      "strict_dichotomy": "not_established",
+      "rationale": "Flyt omfatter kontinuitet og eventuelt hastighet, mens stopp er en stans. Langsom eller ujevn bevegelse faller ikke uten videre i én av to kategorier. En binær bevegelseskode må defineres separat.",
+      "boundary_case": "En fotgjengergruppe beveger seg rykkvis gjennom et travelt område.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:dag_natt",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:standard_usikkerhet",
+        "general:fenomen_instrument",
+        "general:presisjon_tolkning",
+        "general:teknologisk_presisjon_usynlige_foringer",
+        "general:lokale_forhold_standardisering",
+        "general:usikkerhet_som_fortelling_usikkerhet_som_tall"
+      ],
+      "reason": "Utvid representasjonsmodellen med instrument, referanse, presisjon, usikkerhet, kontekst og fortolkning; skill presisjon fra riktighet og fra usikkerhet."
+    },
+    {
+      "ids": [
+        "general:kvalitativ_kvantitativ_kunnskap",
+        "general:kvalitativ_kvantitativ"
+      ],
+      "reason": "Avklar forskjellen mellom kunnskapsbidrag og metodevalg; vurder pedagogisk overlapp før eventuell samordning."
+    },
+    {
+      "ids": [
+        "general:akkreditert_ekspertise_erfaringsbasert_kunnskap",
+        "general:ekspertkunnskap_lekfolkserfaring",
+        "general:ekspertperspektiv_lekfolkperspektiv",
+        "general:lukket_ekspertise_offentlig_kunnskap"
+      ],
+      "reason": "Skill formell kvalifikasjon, kunnskapsgrunnlag, aktørperspektiv og offentlig tilgang som separate dimensjoner."
+    },
+    {
+      "ids": [
+        "general:eksklusivitet_apenhet",
+        "general:lukket_prosess_apen_vitenskap",
+        "general:lukket_ekspertise_offentlig_kunnskap"
+      ],
+      "reason": "Undersøk grader og vilkår for tilgang uten å gjøre åpenhet til en binær egenskap."
+    },
+    {
+      "ids": [
+        "general:gjennomgang_opphold",
+        "general:flyt_stopp",
+        "general:faktisk_bruk_planintensjon"
+      ],
+      "reason": "Skill bruksmønster, bevegelsestilstand og planlagt funksjon i en byromsmodell."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
