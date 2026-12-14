@@ -47,11 +47,12 @@ function report(p,rows){
  const result={version:32,mode:p.mode,checkpointDigest:p.checkpointDigest,planDigest:p.plan.planDigest,binding:p.binding,totalCandidates:rows.length,initialRetrieved:p.queue.retrieved,retrieved:documents.length,continuationRetrieved:documents.filter(d=>d.origin==="continuation").length,pending:rows.filter(r=>r.state==="pending").length,reserved:rows.filter(r=>r.state==="reserved").length,failed:rows.filter(r=>r.state==="failed").length,documents,items,jobs:rows.map(({receipt,...r})=>({...r,sha256:receipt?.sha256||null,byteCount:receipt?.byteCount||0})),reviewedItems:0,acceptedNewPremises:0,modelCalls:0,publicationAllowed:false,productionEnabled:false};
  return {...result,reportDigest:hash(result)};
 }
-async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate,candidateIds,expectedPlanDigest}){
+async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate,candidateIds,expectedPlanDigest,expectedCheckpointDigest}){
  if(!Number.isInteger(maxRequests)||maxRequests<0||maxRequests>MAX_PER_WAVE||typeof acquisition!=="function")throw Error("Wave limit must be 0–3");
  const p=prepare(directory,acquisition);
  if(expectedPlanDigest!==undefined&&expectedPlanDigest!==p.plan.planDigest)throw Error("Continuation plan changed");
- if(candidateIds!==undefined&&(!Array.isArray(candidateIds)||candidateIds.length>p.plan.candidates.length||new Set(candidateIds).size!==candidateIds.length||candidateIds.some(id=>!p.plan.candidates.some(c=>c.id===id))||expectedPlanDigest!==p.plan.planDigest))throw Error("Invalid targeted continuation selection");
+ if(expectedCheckpointDigest!==undefined&&expectedCheckpointDigest!==p.checkpointDigest)throw Error("Continuation checkpoint changed");
+ if(candidateIds!==undefined&&(!Array.isArray(candidateIds)||candidateIds.length>p.plan.candidates.length||new Set(candidateIds).size!==candidateIds.length||candidateIds.some(id=>!p.plan.candidates.some(c=>c.id===id))||expectedPlanDigest!==p.plan.planDigest||expectedCheckpointDigest!==p.checkpointDigest))throw Error("Invalid targeted continuation selection");
  const selected=candidateIds===undefined?null:new Set(candidateIds);
  const db=new DatabaseSync(join(directory,"continuation.sqlite"));
  const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v;}catch(e){db.exec("ROLLBACK");throw e;}};
