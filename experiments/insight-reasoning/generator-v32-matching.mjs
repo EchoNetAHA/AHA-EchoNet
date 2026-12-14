@@ -33,8 +33,10 @@ export function validateMatchingPlan(report,plan,discovery){
   if(!original||c.id!==report.jobs[i].id||c.priority!==report.jobs[i].priority||c.url!==original.url||JSON.stringify(c.gapIds)!==JSON.stringify(original.gapIds)||!Array.isArray(c.gapIds)||c.gapIds.some(id=>!discovery.gaps.some(g=>g.id===id))||!Array.isArray(c.signals))fail("matching_candidate_mismatch");
  }
 }
-export function suggestV32Matches({report,approvals,plan,discovery,agenda,routing,researchId,limit=6,allowTestReport=false}={}){
+export function suggestV32Matches({report,approvals,plan,discovery,agenda,routing,researchId,limit=6,allowTestReport=false,excludeSourceIds=[]}={}){
  if(typeof researchId!=="string"||!researchId||!Number.isInteger(limit)||limit<1||limit>24)fail("matching_configuration");
+ if(!Array.isArray(excludeSourceIds)||excludeSourceIds.length>40||new Set(excludeSourceIds).size!==excludeSourceIds.length||excludeSourceIds.some(id=>typeof id!=="string"))fail("matching_exclusion_invalid");
+ const excluded=new Set(excludeSourceIds);
  const snapshot=snapshotFromV32({report,approvals,allowTestReport});
  validateMatchingPlan(report,plan,discovery);
  const routed=prepareGeneratorRequest({...routing,agenda,documents:snapshot.documents,id:researchId,editorialApproval:true});
@@ -45,7 +47,7 @@ export function suggestV32Matches({report,approvals,plan,discovery,agenda,routin
  const parentUrls=new Set(request.source_refs.map(r=>r.url));
  const suggestions=[];
  for(const c of plan.candidates){
-  if(parentUrls.has(c.url))continue;
+  if(parentUrls.has(c.url)||excluded.has(c.id))continue;
   const job=report.jobs.find(j=>j.id===c.id);
   if(!["retrieved","pending"].includes(job.state))continue;
   const candidateTerms=terms(c.signals.flatMap(s=>Array.isArray(s.words)?s.words:[]).join(" "));

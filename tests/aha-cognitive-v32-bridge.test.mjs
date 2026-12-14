@@ -117,6 +117,17 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const result=await runV32Feedback(opts);assert.equal(result.retrieved,1);assert.equal(result.wavesInvoked,1);assert.equal(result.status,'feedback_awaiting_evidence_review');assert.equal(result.publicationAllowed,false);
  const after=await readReport();assert.equal(requests,7);assert.equal(after.jobs.find(j=>j.id===selectedId).state,'retrieved');assert.equal(after.jobs.find(j=>j.id===pending[0].id).state,'pending');
  const replay=await runV32Feedback(opts);assert.equal(replay.wavesInvoked,0);assert.equal(requests,7);
+ // A retrieved candidate now becomes a review action, not another acquisition.
+ const adaptiveInput={...matchingInput,discovery,report:after,allowTestReport:true,reviewBudget:1,acquisitionBudget:1};
+ const reviewedCandidate=planV32AdaptiveResearch(adaptiveInput);
+ assert.equal(reviewedCandidate.portfolio.reviews[0].sourceId,selectedId);
+ assert.equal(reviewedCandidate.portfolio.acquisitions.length,0);
+ const observation=linkReview(adaptiveInput,selectedId,'contradicts');
+ const replanned=planV32AdaptiveResearch({...adaptiveInput,reviews:[observation]});
+ assert.equal(replanned.currentReviewedLinks,1);assert.equal(replanned.editorialSynthesis[0].action,'reassess_hypothesis');
+ assert.ok(!replanned.portfolio.reviews.some(r=>r.sourceId===selectedId));
+ assert.equal(replanned.unresolvedResearch,1);assert.equal(requests,7);
+
  // Unchanged ordinary queue semantics continue the other job.
  await continueResearch({directory:cycle,maxRequests:1,acquisition});assert.equal(requests,8);
 });
@@ -237,4 +248,47 @@ test('portfolio fails closed on altered plan even with empty agenda; revoked sou
  assert.throws(()=>planV32Priorities({...f,discovery,agenda:emptyResearchAgenda()}),/matching_plan_mismatch/);
  const r=planV32Priorities({...f,approvals:{...f.approvals,entries:[]}});
  assert.equal(r.queuedResearch,0);assert.deepEqual(r.acquisitions,[]);
+});
+
+
+import {planV32AdaptiveResearch} from '../experiments/insight-reasoning/generator-v32-adaptive.mjs';
+function linkReview(f,sourceId,disposition='unrelated'){
+ const item=f.report.items.find(i=>i.sourceId===sourceId&&i.excerpts.length);
+ assert.ok(item);
+ const row=f.agenda.rows[0],documents=snapshotFromV32({report:f.report,approvals:f.approvals,allowTestReport:true}).documents;
+ const routed=prepareGeneratorRequest({...f.routing,agenda:f.agenda,documents,id:row.id,editorialApproval:true});
+ assert.equal(routed.status,'ready_for_generator_review');
+ return {schema:'aha_v32_link_review_v1',editorialAssessment:true,reviewerReference:'synthetic-editor',researchId:row.id,requestDigest:hash(routed.request),checkpointDigest:f.report.checkpointDigest,planDigest:f.report.planDigest,sourceId,sourceSha256:item.sourceSha256,itemDigest:item.itemDigest,excerptDigests:[item.excerpts[0].excerptDigest],disposition,reason:'Synthetic assessment only',limitation:'No independent review',reviewedAt:3};
+}
+test('adaptive plan moves to an alternative source when a previously selected link is reviewed',()=>{
+ const f=matchingFixture('Can RFC 6920 and RFC 8259 clarify integrity?');
+ const a=planV32AdaptiveResearch(f);
+ assert.equal(a.portfolio.reviews[0].sourceId,'rfc6920');
+ const review=linkReview(f,'rfc6920'),b=planV32AdaptiveResearch({...f,reviews:[review]});
+ assert.equal(b.currentReviewedLinks,1);assert.equal(b.reviewCounts.unrelated,1);
+ assert.equal(b.portfolio.reviews.length,0);assert.equal(b.portfolio.acquisitions[0].sourceId,'rfc8259');
+ assert.equal(b.unresolvedResearch,1);assert.equal(b.editorialSynthesis.length,0);
+ assert.equal(b.networkRequests,0);assert.equal(b.publicationAllowed,false);
+ assert.equal(f.agenda.rows[0].state,'queued');
+});
+test('contradictory and qualifying observations schedule synthesis but never establish truth',()=>{
+ const f=matchingFixture('Can RFC 6920 clarify the issue?'),review=linkReview(f,'rfc6920','contradicts');
+ const r=planV32AdaptiveResearch({...f,reviews:[review]});
+ assert.equal(r.editorialSynthesis[0].action,'reassess_hypothesis');assert.equal(r.editorialSynthesis[0].conclusion,'not_established');assert.equal(r.unresolvedResearch,1);
+ const q=planV32AdaptiveResearch({...f,reviews:[{...review,disposition:'qualifies'}]});
+ assert.equal(q.editorialSynthesis[0].action,'review_hypothesis_in_light_of_evidence');
+});
+test('stale assessment cannot suppress an active candidate or synthesize an obsolete hypothesis',()=>{
+ const f=matchingFixture('Can RFC 6920 clarify the issue?'),review=linkReview(f,'rfc6920','supports');
+ const r=planV32AdaptiveResearch({...f,reviews:[{...review,requestDigest:hash('obsolete')}]});
+ assert.equal(r.staleReviewCount,1);assert.equal(r.currentReviewedLinks,0);assert.equal(r.editorialSynthesis.length,0);assert.equal(r.portfolio.reviews[0].sourceId,'rfc6920');
+ const revoked=planV32AdaptiveResearch({...f,approvals:{...f.approvals,entries:[]},reviews:[review]});
+ assert.equal(revoked.staleReviewCount,1);assert.equal(revoked.unresolvedResearch,0);assert.equal(revoked.currentReviewedLinks,0);
+});
+test('adaptive review requires explicit editorial declaration and exact source excerpts',()=>{
+ const f=matchingFixture('Can RFC 6920 clarify the issue?'),review=linkReview(f,'rfc6920','supports');
+ assert.throws(()=>planV32AdaptiveResearch({...f,reviews:[{...review,editorialAssessment:false}]}),/adaptive_review_invalid/);
+ assert.throws(()=>planV32AdaptiveResearch({...f,reviews:[{...review,excerptDigests:[]}]}),/adaptive_review_excerpt_required/);
+ assert.throws(()=>planV32AdaptiveResearch({...f,reviews:[review,review]}),/adaptive_duplicate_current_review/);
+ const stale=planV32AdaptiveResearch({...f,reviews:[{...review,excerptDigests:[hash('other')]}]});assert.equal(stale.staleReviewCount,1);
 });
