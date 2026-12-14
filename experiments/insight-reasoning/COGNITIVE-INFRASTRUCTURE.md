@@ -105,3 +105,17 @@ og ha samme revisjon. Midlertidig fravær av signalet suspenderer oppgaven;
 endret revisjon eller tilbakekalling håndteres av eksisterende register.
 Grafrelasjoner er fortsatt ikke kildebelegg og gir ikke modelltilgang.
 Tre nye regresjonstester bruker en deterministisk grafdiagnostikk.
+
+## V7 – forskningshukommelse fra eksisterende agenda
+
+Den kognitive arbeideren gir nå en avledet forskningshukommelse fra
+aktuelle, offentlig godkjente kilder og eksisterende forskningsagenda.
+Åpne og avsluttede arbeidsstatuser telles separat; spørsmål, hypoteser,
+begrensninger, alternativer og gjeldende kildereferanser kan gjenfinnes.
+En uttrykkelig redaksjonell avvisning av et foreslått arbeid bruker
+agendaens eksisterende dismissed-status under samme lås og revisjonskrav.
+Avvisning betyr ikke faglig motbevis; lukking betyr ikke verifisert sannhet.
+Visningen lagres ikke separat, og tilbakekalte kilder fjernes av eksisterende
+avstemming. CLI rapporterer bare statustall. Tre regresjonstester dekker
+omstart, avvisning og tilbakekalling. Forskningsgrenens nyere hypotesehistorikk
+må samordnes før full faglig revisjonshistorikk kan kobles til denne visningen.
