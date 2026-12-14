@@ -32,7 +32,8 @@
     "ordskatt_20",
     "ordskatt_21",
     "ordskatt_22",
-    "ordskatt_23"
+    "ordskatt_23",
+    "ordskatt_24"
   ],
   "entries": [
     {
@@ -68867,6 +68868,1444 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01672",
+      "headword": "sodd",
+      "original_forms": [
+        "sodd"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell suppeaktig kjøttrett, gjerne med fårekjøtt, kjøttboller og gryn eller kål.",
+      "sources": [
+        {
+          "title": "NAOB – sodd",
+          "url": "https://naob.no/ordbok/sodd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt soð (avkok), til sjóða (koke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sodd",
+            "url": "https://naob.no/ordbok/sodd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01673",
+      "headword": "velling",
+      "original_forms": [
+        "velling"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tynn grøt eller suppe laget ved å koke mel eller gryn i vann eller melk.",
+      "sources": [
+        {
+          "title": "NAOB – velling",
+          "url": "https://naob.no/ordbok/velling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt vellingr, tilsvarende og muligens lånt fra middelnedertysk wellinge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – velling",
+            "url": "https://naob.no/ordbok/velling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01674",
+      "headword": "kumle",
+      "original_forms": [
+        "kumle",
+        "komle"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bolle av poteter og mel; dialektalt også en klump.",
+      "sources": [
+        {
+          "title": "NAOB – kumle",
+          "url": "https://naob.no/ordbok/komle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kumli.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kumle",
+            "url": "https://naob.no/ordbok/komle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01675",
+      "headword": "lefse",
+      "original_forms": [
+        "lefse"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mykt bakverk uten gjær, ofte av finmalt mel.",
+      "sources": [
+        {
+          "title": "NAOB – lefse",
+          "url": "https://naob.no/ordbok/lefse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. dansk levse og norsk leiv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lefse",
+            "url": "https://naob.no/ordbok/lefse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01676",
+      "headword": "lompe",
+      "original_forms": [
+        "lompe"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mykt, flatt bakverk av poteter og mel.",
+      "sources": [
+        {
+          "title": "NAOB – lompe",
+          "url": "https://naob.no/ordbok/lompe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av lump.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lompe",
+            "url": "https://naob.no/ordbok/lompe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01677",
+      "headword": "kavring",
+      "original_forms": [
+        "kavring"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tørket halvdel av en bolle av hvete eller rug.",
+      "sources": [
+        {
+          "title": "NAOB – kavring",
+          "url": "https://naob.no/ordbok/kavring",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse; muligens russisk kovríga, norrønt kǫgurr eller eldre dansk kagring.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kavring",
+            "url": "https://naob.no/ordbok/kavring",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01678",
+      "headword": "goro",
+      "original_forms": [
+        "goro"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tynn, flat kake som stekes i gorojern.",
+      "sources": [
+        {
+          "title": "NAOB – goro",
+          "url": "https://naob.no/ordbok/goro",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Opprinnelig gode råd, knyttet til uttrykket ha god råd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – goro",
+            "url": "https://naob.no/ordbok/goro",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01679",
+      "headword": "smult",
+      "original_forms": [
+        "smult"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mykt svinefett brukt blant annet til matlaging.",
+      "sources": [
+        {
+          "title": "NAOB – smult",
+          "url": "https://naob.no/ordbok/smult",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med smelte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – smult",
+            "url": "https://naob.no/ordbok/smult",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01680",
+      "headword": "ister",
+      "original_forms": [
+        "ister"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fettlaget omkring innvollene.",
+      "sources": [
+        {
+          "title": "NAOB – ister",
+          "url": "https://naob.no/ordbok/ister",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ístr (innvollsfett, fet kost).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ister",
+            "url": "https://naob.no/ordbok/ister",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01681",
+      "headword": "malt",
+      "original_forms": [
+        "malt"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spiret korn, særlig bygg, brukt blant annet til brygging.",
+      "sources": [
+        {
+          "title": "NAOB – malt",
+          "url": "https://naob.no/ordbok/malt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt malt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – malt",
+            "url": "https://naob.no/ordbok/malt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01682",
+      "headword": "svele",
+      "original_forms": [
+        "svele"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten rund pannekakelignende kake stekt på takke eller i panne.",
+      "sources": [
+        {
+          "title": "NAOB – svele",
+          "url": "https://naob.no/ordbok/svele_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig beslektet med dialektalt svæle (ose); jf. norrønt svæla (os, røyk).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svele",
+            "url": "https://naob.no/ordbok/svele_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01683",
+      "headword": "vørter",
+      "original_forms": [
+        "vørter"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vannbasert ekstrakt av malt som brukes ved ølbrygging.",
+      "sources": [
+        {
+          "title": "NAOB – vørter",
+          "url": "https://naob.no/ordbok/v%C3%B8rter_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt virtr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vørter",
+            "url": "https://naob.no/ordbok/v%C3%B8rter_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01684",
+      "headword": "myse",
+      "original_forms": [
+        "myse"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Væsken som skilles fra ostemassen under osteproduksjon.",
+      "sources": [
+        {
+          "title": "NAOB – myse",
+          "url": "https://naob.no/ordbok/myse_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mysa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – myse",
+            "url": "https://naob.no/ordbok/myse_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01685",
+      "headword": "dugurd",
+      "original_forms": [
+        "dugurd",
+        "dagverd"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonelt formiddagsmåltid, gjerne omkring klokken ti.",
+      "sources": [
+        {
+          "title": "NAOB – dugurd",
+          "url": "https://naob.no/ordbok/dugurd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt dagverðr eller dǫgurðr, av dagr og verðr (måltid).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dugurd",
+            "url": "https://naob.no/ordbok/dugurd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01686",
+      "headword": "åbit",
+      "original_forms": [
+        "åbit"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dagens første eller andre måltid; dialektal eller arkaiserende betegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – åbit",
+          "url": "https://naob.no/ordbok/%C3%A5bit",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet fra norrønt ár (tidlig), andreleddet bit; trolig samme ord som bitå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åbit",
+            "url": "https://naob.no/ordbok/%C3%A5bit",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01687",
+      "headword": "dørslag",
+      "original_forms": [
+        "dørslag"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjøkkensil med relativt store hull.",
+      "sources": [
+        {
+          "title": "NAOB – dørslag",
+          "url": "https://naob.no/ordbok/d%C3%B8rslag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk dörslag, der dör betyr gjennom; tilsvarer tysk Durchschlag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dørslag",
+            "url": "https://naob.no/ordbok/d%C3%B8rslag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01688",
+      "headword": "trau",
+      "original_forms": [
+        "trau"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avlangt, uthult trekar, blant annet til bearbeiding av deig.",
+      "sources": [
+        {
+          "title": "NAOB – trau",
+          "url": "https://naob.no/ordbok/trau",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt trog; jf. dansk trug.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trau",
+            "url": "https://naob.no/ordbok/trau",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01689",
+      "headword": "eftasverd",
+      "original_forms": [
+        "eftasverd"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonelt ettermiddagsmåltid, gjerne i 15–16-tiden.",
+      "sources": [
+        {
+          "title": "NAOB – eftasverd",
+          "url": "https://naob.no/ordbok/eftasverd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt aptansverðr, med verðr (måltid) som andreledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – eftasverd",
+            "url": "https://naob.no/ordbok/eftasverd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01690",
+      "headword": "skyr",
+      "original_forms": [
+        "skyr"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Islandsk syrnet meieriprodukt laget av skummet melk.",
+      "sources": [
+        {
+          "title": "NAOB – skyr",
+          "url": "https://naob.no/ordbok/skyr",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skyr; i moderne produktbetydning etter islandsk skyr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skyr",
+            "url": "https://naob.no/ordbok/skyr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01691",
+      "headword": "sylte",
+      "original_forms": [
+        "sylte"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Konservere mat i eddik, sukker eller lignende; eldre også ved salting.",
+      "sources": [
+        {
+          "title": "NAOB – sylte",
+          "url": "https://naob.no/ordbok/sylte_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk sulten, i avlydsforhold til salt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sylte",
+            "url": "https://naob.no/ordbok/sylte_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01692",
+      "headword": "forvelle",
+      "original_forms": [
+        "forvelle"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gi matvarer et kort oppkok før videre tilberedning eller lagring.",
+      "sources": [
+        {
+          "title": "NAOB – forvelle",
+          "url": "https://naob.no/ordbok/forvelle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av for- og velle; jf. gammeldansk forvælle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forvelle",
+            "url": "https://naob.no/ordbok/forvelle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01693",
+      "headword": "bardere",
+      "original_forms": [
+        "bardere"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dekke kjøtt med spekkskiver før steking for å motvirke uttørking.",
+      "sources": [
+        {
+          "title": "NAOB – bardere",
+          "url": "https://naob.no/ordbok/bardere",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk barder, av barde (spekkskive).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bardere",
+            "url": "https://naob.no/ordbok/bardere",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01694",
+      "headword": "meske",
+      "original_forms": [
+        "meske"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blande knust malt med varmt vann ved fremstilling av vørter.",
+      "sources": [
+        {
+          "title": "NAOB – meske",
+          "url": "https://naob.no/ordbok/meske",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk mēschen, meischen; jf. mesk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – meske",
+            "url": "https://naob.no/ordbok/meske",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01695",
+      "headword": "niste",
+      "original_forms": [
+        "niste"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I forbindelsen niste ut: forsyne noen med mat til tur eller reise.",
+      "sources": [
+        {
+          "title": "NAOB – niste",
+          "url": "https://naob.no/ordbok/niste_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt nista, beslektet med substantivet niste.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – niste",
+            "url": "https://naob.no/ordbok/niste_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01696",
+      "headword": "kjevle",
+      "original_forms": [
+        "kjevle"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rulle deig flat med en kjevle.",
+      "sources": [
+        {
+          "title": "NAOB – kjevle",
+          "url": "https://naob.no/ordbok/kjevle_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av substantivet kjevle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjevle",
+            "url": "https://naob.no/ordbok/kjevle_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01697",
+      "headword": "morter",
+      "original_forms": [
+        "morter"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hard beholder der krydder eller andre stoffer knuses med en støter.",
+      "sources": [
+        {
+          "title": "NAOB – morter",
+          "url": "https://naob.no/ordbok/morter_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk morter, mortér, fra latin mortarium, av uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – morter",
+            "url": "https://naob.no/ordbok/morter_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01698",
+      "headword": "elte",
+      "original_forms": [
+        "elte"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grøtaktig masse; også en utydelig blanding.",
+      "sources": [
+        {
+          "title": "NAOB – elte",
+          "url": "https://naob.no/ordbok/elte_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av verbet elte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – elte",
+            "url": "https://naob.no/ordbok/elte_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01699",
+      "headword": "nonsmat",
+      "original_forms": [
+        "nonsmat"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mat som spises ved non, det tradisjonelle ettermiddagsmåltidet.",
+      "sources": [
+        {
+          "title": "NAOB – nonsmat",
+          "url": "https://naob.no/ordbok/nonsmat",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01700",
+      "headword": "kli",
+      "original_forms": [
+        "kli"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ytre kornbestanddeler, særlig skall og kim, brukt i grove kornprodukter.",
+      "sources": [
+        {
+          "title": "NAOB – kli",
+          "url": "https://naob.no/ordbok/kli_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra middelnedertysk klie; jf. klebe og klister.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kli",
+            "url": "https://naob.no/ordbok/kli_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01701",
+      "headword": "non",
+      "original_forms": [
+        "non"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell tid for ettermiddagsmåltidet; også navnet på en katolsk tidebønn.",
+      "sources": [
+        {
+          "title": "NAOB – non",
+          "url": "https://naob.no/ordbok/non_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt nón, fra latin nona (hora), den niende timen, i middelalderen klokken 15.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – non",
+            "url": "https://naob.no/ordbok/non_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01702",
+      "headword": "raspeball",
+      "original_forms": [
+        "raspeball"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Matrett av revne poteter og mel, formet til boller.",
+      "sources": [
+        {
+          "title": "NAOB – raspeball",
+          "url": "https://naob.no/ordbok/raspeball",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er ball.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – raspeball",
+            "url": "https://naob.no/ordbok/raspeball",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01703",
+      "headword": "flatbrød",
+      "original_forms": [
+        "flatbrød"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ugjæret brød bakt ut i svært tynne leiver.",
+      "sources": [
+        {
+          "title": "NAOB – flatbrød",
+          "url": "https://naob.no/ordbok/flatbr%C3%B8d",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er flat.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flatbrød",
+            "url": "https://naob.no/ordbok/flatbr%C3%B8d",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01704",
+      "headword": "saltlake",
+      "original_forms": [
+        "saltlake"
+      ],
+      "batches": [
+        "ordskatt_24"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Saltholdig væske, blant annet til nedlegging av mat.",
+      "sources": [
+        {
+          "title": "NAOB – saltlake",
+          "url": "https://naob.no/ordbok/saltlake",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -68931,7 +70370,8 @@
     "ordskatt_20": "Ordskatten – vær og naturfenomener",
     "ordskatt_21": "Ordskatten – skog, trær og vegetasjon",
     "ordskatt_22": "Ordskatten – dyreliv, fugler og dyrelyder",
-    "ordskatt_23": "Ordskatten – fiske, sjøliv og fangsttradisjoner"
+    "ordskatt_23": "Ordskatten – fiske, sjøliv og fangsttradisjoner",
+    "ordskatt_24": "Ordskatten – norsk matkultur og matlaging"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
