@@ -1,0 +1,11 @@
+.aha-research-snapshot { min-width: 0; overflow-wrap: anywhere; }
+.aha-research-snapshot h2 { margin-top: 0; }
+.aha-research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.aha-research-actions input { max-width: 100%; min-width: 0; }
+.aha-research-meta { font-size: .88rem; opacity: .8; }
+.aha-research-collection { border-top: 1px solid currentColor; padding: .8rem 0; }
+.aha-research-question { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: .6rem; padding: .7rem; margin: .5rem 0; }
+.aha-research-question summary { cursor: pointer; font-weight: 600; }
+.aha-research-question p, .aha-research-trail { font-size: .9rem; }
+.aha-research-trail li { margin: .35rem 0; }
+.aha-research-sources { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding-left: 1.2rem; }

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "D19",
+    "domain": "epidemiologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør en helsetjeneste skille mellom forebyggingsarbeid og dimensjonering av oppfølging av en langvarig sykdom?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.cdc.gov/nchs/hus/sources-definitions/incidence.htm",
+        "section": "Incidence",
+        "text": "Insidens beskriver nye sykdomstilfeller med debut innenfor en bestemt tidsperiode.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.cdc.gov/nchs/hus/sources-definitions/prevalence.htm",
+        "section": "Prevalence",
+        "text": "Prevalens beskriver eksisterende sykdomstilfeller eller personer med en bestemt egenskap i et angitt tidsrom, ofte uttrykt relativt til befolkningen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D20",
+    "domain": "epidemiologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser høy prevalens av en sykdom at insidensen har økt det siste året?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.cdc.gov/nchs/hus/sources-definitions/incidence.htm",
+        "section": "Incidence",
+        "text": "Insidens beskriver nye sykdomstilfeller med debut innenfor en bestemt tidsperiode.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.cdc.gov/nchs/hus/sources-definitions/prevalence.htm",
+        "section": "Prevalence",
+        "text": "Prevalens beskriver eksisterende sykdomstilfeller eller personer med en bestemt egenskap i et angitt tidsrom, ofte uttrykt relativt til befolkningen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D21",
+    "domain": "internasjonal beskyttelse",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvorfor bør en humanitær kartlegging skille mellom behov for flyktningbeskyttelse og mangel på statsborgerskap?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.unhcr.org/what-is-a-refugee",
+        "section": "1951 Convention definition",
+        "text": "Flyktningkonvensjonens definisjon omfatter blant annet personer utenfor hjemlandet som på grunn av velbegrunnet frykt for forfølgelse på bestemte grunnlag ikke kan eller vil benytte landets beskyttelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.unhcr.org/what-we-do/protect-human-rights/ending-statelessness/about-statelessness",
+        "section": "Definition of statelessness",
+        "text": "En statsløs person regnes ikke som statsborger av noen stat etter dens lovgivning. Statsløshet kan blant annet skyldes diskriminering eller regler om erverv av statsborgerskap.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D22",
+    "domain": "internasjonal beskyttelse",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Følger det av disse definisjonene at alle statsløse personer automatisk er flyktninger?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.unhcr.org/what-is-a-refugee",
+        "section": "1951 Convention definition",
+        "text": "Flyktningkonvensjonens definisjon omfatter blant annet personer utenfor hjemlandet som på grunn av velbegrunnet frykt for forfølgelse på bestemte grunnlag ikke kan eller vil benytte landets beskyttelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.unhcr.org/what-we-do/protect-human-rights/ending-statelessness/about-statelessness",
+        "section": "Definition of statelessness",
+        "text": "En statsløs person regnes ikke som statsborger av noen stat etter dens lovgivning. Statsløshet kan blant annet skyldes diskriminering eller regler om erverv av statsborgerskap.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D23",
+    "domain": "immaterielle rettigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvorfor bør en produsent av et nytt apparat skille mellom vern av oppfinnelsen og vern av produktnavnet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.wipo.int/en/web/patents/",
+        "section": "Patents",
+        "text": "Et patent gir en enerett knyttet til en oppfinnelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.wipo.int/en/web/trademarks/index",
+        "section": "Trademarks",
+        "text": "Et varemerke er et kjennetegn som gjør det mulig å skille en virksomhets varer eller tjenester fra andres.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D24",
+    "domain": "immaterielle rettigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser det at et produktnavn er et registrert varemerke at apparatets tekniske løsning er patentert?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.wipo.int/en/web/patents/",
+        "section": "Patents",
+        "text": "Et patent gir en enerett knyttet til en oppfinnelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.wipo.int/en/web/trademarks/index",
+        "section": "Trademarks",
+        "text": "Et varemerke er et kjennetegn som gjør det mulig å skille en virksomhets varer eller tjenester fra andres.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D25",
+    "domain": "astronomi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en kalender for ulike planeter skille mellom rotasjonsperiode og omløpsperiode?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/earth/facts/",
+        "section": "Orbit and Rotation",
+        "text": "Jorden roterer om sin akse på omtrent 23,9 timer og bruker omtrent 365,25 døgn på én omløpsrunde rundt solen.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://science.nasa.gov/venus/venus-facts/",
+        "section": "Orbit and Rotation",
+        "text": "Venus bruker omtrent 243 jorddøgn på én rotasjon om egen akse, mens omløpet rundt solen tar omtrent 225 jorddøgn.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D26",
+    "domain": "astronomi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan vi slutte fra omløpsperioden på 225 jorddøgn at Venus roterer én gang rundt sin egen akse på 225 jorddøgn?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/earth/facts/",
+        "section": "Orbit and Rotation",
+        "text": "Jorden roterer om sin akse på omtrent 23,9 timer og bruker omtrent 365,25 døgn på én omløpsrunde rundt solen.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://science.nasa.gov/venus/venus-facts/",
+        "section": "Orbit and Rotation",
+        "text": "Venus bruker omtrent 243 jorddøgn på én rotasjon om egen akse, mens omløpet rundt solen tar omtrent 225 jorddøgn.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D27",
+    "domain": "naturvern",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør en naturvernmyndighet skille mellom vurdering av en arts globale utryddelsesrisiko og kontroll av internasjonal handel?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://nrl.iucnredlist.org/resources/categories-and-criteria",
+        "section": "Red List categories and criteria",
+        "text": "IUCNs rødlistekategorier og kriterier er et system for å klassifisere arters risiko for global utryddelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://cites.org/eng/disc/what.php",
+        "section": "What is CITES?",
+        "text": "CITES har som mål at internasjonal handel med ville dyr og planter ikke skal true artenes overlevelse i naturen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D28",
+    "domain": "naturvern",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser en truet kategori på IUCNs rødliste at enhver internasjonal handel med arten er forbudt etter CITES?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://nrl.iucnredlist.org/resources/categories-and-criteria",
+        "section": "Red List categories and criteria",
+        "text": "IUCNs rødlistekategorier og kriterier er et system for å klassifisere arters risiko for global utryddelse.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://cites.org/eng/disc/what.php",
+        "section": "What is CITES?",
+        "text": "CITES har som mål at internasjonal handel med ville dyr og planter ikke skal true artenes overlevelse i naturen.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D29",
+    "domain": "grunnvann",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvilke målinger bør inngå når en kommune undersøker om økt grunnvannsuttak kan påvirke nærliggende våtmarker?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+        "section": "Groundwater Flow and the Water Cycle",
+        "text": "Grunnvann beveger seg gjennom berggrunn og jord. Noe grunnvann bidrar til vannføringen i elver og våtmarker; vann kan også oppholde seg i dype grunnvannsmagasiner svært lenge.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/water-science-school/science/water-qa-why-do-water-levels-wells-rise-and-fall",
+        "section": "Why do water levels in wells rise and fall?",
+        "text": "Vannstanden i grunnvannsbrønner kan variere med pumping, tilførsel av nytt grunnvann og årstid. Kraftig pumping i én brønn kan senke vannstanden i brønner i nærheten.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D30",
+    "domain": "grunnvann",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser et fall i vannstanden i én brønn at uttaket allerede har redusert vannføringen i en bestemt våtmark?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+        "section": "Groundwater Flow and the Water Cycle",
+        "text": "Grunnvann beveger seg gjennom berggrunn og jord. Noe grunnvann bidrar til vannføringen i elver og våtmarker; vann kan også oppholde seg i dype grunnvannsmagasiner svært lenge.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/water-science-school/science/water-qa-why-do-water-levels-wells-rise-and-fall",
+        "section": "Why do water levels in wells rise and fall?",
+        "text": "Vannstanden i grunnvannsbrønner kan variere med pumping, tilførsel av nytt grunnvann og årstid. Kraftig pumping i én brønn kan senke vannstanden i brønner i nærheten.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+name: AHA archive premise return (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  premise-return:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-premise-return-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cf767bfcd94e28ab315c3187511e2cc95d50363
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test source mapping boundaries
+        run: node --test experiments/insight-reasoning/archive-premise-return.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-source-pilot-raw
+          run-id: 49246961749
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-source-original
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-archived-source-candidates
+          run-id: 49250528088
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-candidate-original
+      - name: Rebuild exact original archive blocks, compare and return reviewed premises
+        run: |
+          mkdir -p "$RUNNER_TEMP/aha-return"
+          python3 experiments/insight-reasoning/extract-archived-source.py "$RUNNER_TEMP/aha-source-original" "$RUNNER_TEMP/aha-return/blocks.json"
+          cmp "$RUNNER_TEMP/aha-return/blocks.json" "$RUNNER_TEMP/aha-candidate-original/blocks.json"
+          node experiments/insight-reasoning/archive-premise-return.mjs "$RUNNER_TEMP/aha-return/blocks.json" "$RUNNER_TEMP/aha-candidate-original/candidates.json" "$RUNNER_TEMP/aha-return/extended-catalog.json" generator-reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-archive-premise-return
+          path: ${{ runner.temp }}/aha-return/extended-catalog.json
+          retention-days: 7

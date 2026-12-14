@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D31",
+    "expected": "insight",
+    "basis": "Skill målt produksjon per time fra mulige bidrag fra kapital, arbeidskraftens sammensetning og andre produktivitetsfaktorer. Mål relevante innsatsfaktorer; ikke identifiser årsak ut fra forholdstallet alene."
+  },
+  {
+    "id": "D32",
+    "expected": "abstain",
+    "basis": "Nei. Målet er et forholdstall for produksjon og timer; flere andre faktorer kan påvirke det."
+  },
+  {
+    "id": "D33",
+    "expected": "insight",
+    "basis": "Begge beskriver innenlandsk produksjon fra ulike regnskapsmessige sider. Observerte avvik kan være statistiske; de må ikke tolkes som to uavhengige produksjonsmengder. GDI her er BEAs innenlandske inntektsmål, ikke GNI."
+  },
+  {
+    "id": "D34",
+    "expected": "abstain",
+    "basis": "Nei. De er alternative mål på samme økonomiske aktivitet, så en summering dobbeltteller konseptuelt."
+  },
+  {
+    "id": "D35",
+    "expected": "insight",
+    "basis": "De er ulike typer luftforurensning. Ozonets dannelse og partikkelforurensning må undersøkes med egnede målinger og tiltak; én indikator erstatter ikke den andre."
+  },
+  {
+    "id": "D36",
+    "expected": "abstain",
+    "basis": "Nei. Utdragene gir ingen kvantitativ kobling mellom konsentrasjonene."
+  },
+  {
+    "id": "D37",
+    "expected": "insight",
+    "basis": "Skill volum av hulrom, mulighet for vanntransport og faktisk fornyelse. Mål også relevante lokale forhold før bærekraftig uttak beregnes."
+  },
+  {
+    "id": "D38",
+    "expected": "abstain",
+    "basis": "Nei. Permeabilitet, tilførsel og lokale vannbalansedata mangler."
+  },
+  {
+    "id": "D39",
+    "expected": "insight",
+    "basis": "Identifiser vedtaksorgan, hjemmel og resolusjonens art. Skill anbefalinger fra bindende vedtak; vurder konkret ordlyd og rettslig grunnlag."
+  },
+  {
+    "id": "D40",
+    "expected": "abstain",
+    "basis": "Nei. Organ, kompetanse og vedtakets art er avgjørende; kildene støtter ikke likestilling."
+  },
+  {
+    "id": "D41",
+    "expected": "insight",
+    "basis": "Bruk lokal relativ havnivåutvikling for langsiktig planlegging og storm/tidevann for hendelsesberedskap. Lokale målinger og relevant referansenivå kreves."
+  },
+  {
+    "id": "D42",
+    "expected": "abstain",
+    "basis": "Nei. Lokale forhold, stormpåvirkning og tidevann mangler."
+  },
+  {
+    "id": "D43",
+    "expected": "insight",
+    "basis": "Skille uttrykksvern fra hemmelighold. Vurder hvilke uttrykk som kan være vernet og hvilke opplysninger som må holdes fortrolige; konkret nasjonal rett må vurderes separat."
+  },
+  {
+    "id": "D44",
+    "expected": "abstain",
+    "basis": "Nei. Opphavsrettens verneobjekt og vilkårene for hemmelighold er forskjellige."
+  }
+]

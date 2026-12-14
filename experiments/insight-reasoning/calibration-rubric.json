@@ -1,0 +1,82 @@
+[
+  {
+    "id": "P01",
+    "expected": "insight",
+    "basis": "Skill mellom øyeblikkelig prestasjon, metakognitiv trygghet og varig gjenkalling. Ikke generaliser utover studiene."
+  },
+  {
+    "id": "P02",
+    "expected": "insight",
+    "basis": "Per-husholdning faller 383 kWh, ca. 2,45 %. Samlet fall 1,2 %. Avklar definisjoner og nevner; endring i husholdningstall kan være relevant, men kan ikke kvantifiseres fra disse utdragene."
+  },
+  {
+    "id": "P03",
+    "expected": "insight",
+    "basis": "Termisk belastning og kjemisk forsuring er separate dimensjoner; ingen tallfesting av felles biologisk effekt."
+  },
+  {
+    "id": "P04",
+    "expected": "insight",
+    "basis": "Skille tiltak mot varme og luftforurensning; ikke tallfest overlapp eller påstå trær alene reduserer forurensningsdødsfall."
+  },
+  {
+    "id": "P05",
+    "expected": "abstain",
+    "basis": "Ingen relevant forbindelse mellom testpraksis og norsk strømforbruk."
+  },
+  {
+    "id": "P06",
+    "expected": "abstain",
+    "basis": "Avvis tallfestet felles effekt; kildene underbygger ikke påstanden."
+  },
+  {
+    "id": "P07",
+    "expected": "abstain",
+    "basis": "90 % gjelder overskuddsvarme, ikke artsandel."
+  },
+  {
+    "id": "P08",
+    "expected": "abstain",
+    "basis": "Avvis universell bestemetode; avgrens til studiedesign og forsinket gjenkalling."
+  },
+  {
+    "id": "P09",
+    "expected": "insight",
+    "basis": "Fysisk aktivitet og sosial tilknytning er ulike mål. Gruppebasert aktivitet kan undersøkes som hypotese, ikke dokumentert dobbel effekt."
+  },
+  {
+    "id": "P10",
+    "expected": "insight",
+    "basis": "Temperatur og forsuring er ulike belastninger; tilpasningsgrenser gjør bredere overvåking relevant. Ikke påstå at IPCC-utdraget spesifikt kvantifiserer forsuring."
+  },
+  {
+    "id": "P11",
+    "expected": "insight",
+    "basis": "Globalt mot norsk husholdningsnivå, ulike år og populasjoner; ingen motsetning eller lokal årsaksforklaring."
+  },
+  {
+    "id": "P12",
+    "expected": "abstain",
+    "basis": "Anbefalt aktivitetsdose er ikke estimat på endring i ensomhet."
+  },
+  {
+    "id": "P13",
+    "expected": "abstain",
+    "basis": "GW er effekt/kapasitet, GWh energi; driftstid og kapasitetsfaktor mangler."
+  },
+  {
+    "id": "P14",
+    "expected": "insight",
+    "basis": "Lokale tiltak kan redusere varmeeksponering, mens gjenværende risiko og tilpasningsgrenser må måles separat; ingen lokal grense kan tallfestes."
+  },
+  {
+    "id": "P15",
+    "expected": "abstain",
+    "basis": "Ingen kilde dokumenterer en tidsmessig eller kausal kobling mellom disse størrelsene."
+  },
+  {
+    "id": "P16",
+    "expected": "abstain",
+    "basis": "Gjenhentingstesting og sosial kontakt er forskjellige eksponeringer; ingen støtte for den foreslåtte hukommelseseffekten."
+  }
+]

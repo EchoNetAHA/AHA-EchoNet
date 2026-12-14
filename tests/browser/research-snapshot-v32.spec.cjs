@@ -1,0 +1,33 @@
+const {test,expect}=require('@playwright/test');
+const snapshot=()=>({schema:"aha_research_view_export_v1",exportedAt:1760000000000,live:false,publicationAllowed:false,collections:[{concept:"integritet",documents:[{id:"kg-v32:rfc1321",title:"RFC 1321",url:"https://www.rfc-editor.org/rfc/rfc1321.txt"}],questions:[{id:"a".repeat(64),question:"Kan <script>window.injected=true</script> påvirke integriteten?",state:"queued",membership:"partial_parent_sources",memberSourceIds:["kg-v32:rfc1321"],trail:[{id:"b".repeat(64),sourceId:"rfc6920",at:1760000000000,action:"assess",disposition:"contradicts",assessmentStatus:"current"}]}]}]});
+const upload=(panel,data)=>panel.locator('[data-research-file]').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+test('local research view imports, displays and clears a bounded snapshot',async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
+ await page.goto('/insights.html');
+ const panel=page.locator('[data-aha-research-snapshot]');
+ await expect(panel.getByRole('heading',{name:'Tankekraft · Forskning'})).toBeVisible();
+ await expect(panel.locator('[data-research-status]')).toHaveText('Ingen eksport åpnet.');
+ await upload(panel,snapshot());
+ await expect(panel.locator('[data-research-status]')).toContainText('Ikke live eller uavhengig verifisert');
+ await expect(panel.getByRole('link',{name:'RFC 1321'})).toHaveAttribute('href','https://www.rfc-editor.org/rfc/rfc1321.txt');
+ await panel.locator('summary').click();
+ await expect(panel.getByText('I kø · Ikke etablert kunnskap')).toBeVisible();
+ await expect(panel.getByText('Motsier',{exact:false})).toBeVisible();
+ expect(await page.evaluate(()=>window.injected)).toBeUndefined();
+ expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
+ await panel.getByRole('button',{name:'Fjern visning'}).click();
+ await expect(panel.locator('[data-research-output]')).toBeEmpty();
+ await upload(panel,snapshot());
+ await expect(panel.getByRole('heading',{name:'integritet'})).toBeVisible();
+ await page.reload();
+ await expect(panel.locator('[data-research-output]')).toBeEmpty();
+});
+test('malformed or unsafe file replaces rather than retains the old view',async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
+ await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
+ await upload(panel,snapshot());await expect(panel.getByRole('heading',{name:'integritet'})).toBeVisible();
+ const invalid=snapshot();invalid.collections[0].documents[0].url='javascript:alert(1)';
+ await upload(panel,invalid);await expect(panel.locator('[data-research-status]')).toContainText('Kunne ikke åpne forskningsfilen');
+ await expect(panel.locator('[data-research-output]')).toBeEmpty();
+ await expect(panel.getByRole('button',{name:'Fjern visning'})).toBeDisabled();
+});

@@ -1,0 +1,88 @@
+{
+  "schema": "aha_development_freeze_v1",
+  "revision": "1f04ad31fe3b9f87c666e3f10e3c563c6054a90f",
+  "questions": 86,
+  "pairs": 60,
+  "files": [
+    {
+      "name": "calibration-public.json",
+      "git_blob_sha1": "cb40313358cf00b3b55876b48d016589672b708a",
+      "rows": 16
+    },
+    {
+      "name": "calibration-rubric.json",
+      "git_blob_sha1": "3b1baeb74d7b3698b2c9386b27f45d3ef7e6e205",
+      "rows": 16
+    },
+    {
+      "name": "development-transfer-public.json",
+      "git_blob_sha1": "28f4d23b497edf10189d046ff0622fb3ac986ba4",
+      "rows": 6
+    },
+    {
+      "name": "development-transfer-rubric.json",
+      "git_blob_sha1": "a818f125345371bc92ecdc550fc53c57b4df520f",
+      "rows": 6
+    },
+    {
+      "name": "development-v13-public.json",
+      "git_blob_sha1": "bd774a4d4d6d25ee6d5f8336497a2a8077ab70fa",
+      "rows": 12
+    },
+    {
+      "name": "development-v13-rubric.json",
+      "git_blob_sha1": "b42679f538017f5704c6817e8166acbf3b862636",
+      "rows": 12
+    },
+    {
+      "name": "development-v14-public.json",
+      "git_blob_sha1": "847143f9f9c1a674673a9c8dd6a9ba96cd476975",
+      "rows": 12
+    },
+    {
+      "name": "development-v14-rubric.json",
+      "git_blob_sha1": "7fd2902a132f93dadc9a644f57c5dc677798527c",
+      "rows": 12
+    },
+    {
+      "name": "development-v15-public.json",
+      "git_blob_sha1": "02175e5811f59bddaf35ca0d95f263f57d089073",
+      "rows": 14
+    },
+    {
+      "name": "development-v15-rubric.json",
+      "git_blob_sha1": "14b6a4d0ba3f2b52a887e77db4301538c4e9cf88",
+      "rows": 14
+    },
+    {
+      "name": "development-v16-public.json",
+      "git_blob_sha1": "7ef8c6254fb061337be57b37e51438eb5f18f342",
+      "rows": 8
+    },
+    {
+      "name": "development-v16-rubric.json",
+      "git_blob_sha1": "248690012ceb08b52f94968fc0762b9cb35c32de",
+      "rows": 8
+    },
+    {
+      "name": "development-v17-public.json",
+      "git_blob_sha1": "c8c1ce36f33d97f84ed4487382b02e9274de264d",
+      "rows": 8
+    },
+    {
+      "name": "development-v17-rubric.json",
+      "git_blob_sha1": "c31d7d22bb08ceb525998b624a5bd7da925b30b8",
+      "rows": 8
+    },
+    {
+      "name": "development-v18-public.json",
+      "git_blob_sha1": "95d2a15989e43f899396b6c300f302febafbef1f",
+      "rows": 10
+    },
+    {
+      "name": "development-v18-rubric.json",
+      "git_blob_sha1": "a5af0e38428e167491e0dbaffb87cab77605300b",
+      "rows": 10
+    }
+  ]
+}

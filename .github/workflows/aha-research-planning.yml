@@ -1,0 +1,45 @@
+name: AHA research planning tests
+on:
+  pull_request:
+    paths:
+      - 'server/aha*Research*.js'
+      - 'server/ahaStructuralIntervention.js'
+      - 'server/ahaPairedSourceConflict.js'
+      - 'server/ahaCausalGraphReview.js'
+      - 'server/ahaStratificationReview.js'
+      - 'server/ahaStudyDesignReview.js'
+      - 'server/ahaScoped*.js'
+      - 'server/ahaReasoningCore.js'
+      - 'scripts/knowledge-generator-*.cjs'
+      - 'data/kunnskapsgenerator/**'
+      - 'tests/aha-*research*.test.mjs'
+      - 'tests/aha-adaptive-observation-planning.test.mjs'
+      - 'tests/fixtures/aha-research-product-snapshot.json'
+      - 'tests/fixtures/aha-research-fagverk-trace.json'
+      - 'tests/fixtures/aha-research-academy-snapshot.json'
+      - 'tests/fixtures/aha-research-atlas-snapshot.json'
+      - 'tests/fixtures/aha-research-lexicon-snapshot.json'
+      - 'tests/fixtures/aha-research-place-snapshot.json'
+      - 'tests/fixtures/aha-research-insight-snapshot.json'
+      - '.github/workflows/aha-research-planning.yml'
+  workflow_dispatch:
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs tests/aha-research-knowledge-revision.test.mjs tests/aha-research-workflow.test.mjs tests/aha-research-register.test.mjs tests/aha-research-gap-detector.test.mjs tests/aha-research-product-adapters.test.mjs tests/aha-research-fagverk-content.test.mjs tests/aha-research-academy-adapters.test.mjs tests/aha-research-atlas-adapters.test.mjs tests/aha-research-lexicon-adapters.test.mjs tests/aha-research-place-adapters.test.mjs tests/aha-research-insight-adapters.test.mjs tests/aha-research-queue.test.mjs tests/aha-research-portfolio.test.mjs tests/aha-research-dynamic-portfolio.test.mjs tests/aha-causal-graph-review.test.mjs tests/aha-reasoning-core.test.mjs tests/aha-scoped-hierarchy.test.mjs tests/aha-scoped-premises.test.mjs tests/aha-stratification-review.test.mjs tests/aha-structural-intervention.test.mjs tests/aha-study-design-review.test.mjs
+      - uses: actions/checkout@v5
+        with:
+          ref: e2cb1953a283c0b237a434d785adae3e497b6938
+          path: .kg-reference
+          persist-credentials: false
+      - run: node --test tests/aha-research-acquisition-bridge.test.mjs
+        env:
+          KG_REFERENCE_ROOT: ${{ github.workspace }}/.kg-reference
+      - run: node --test tests/aha-research-acquisition-bridge.test.mjs
+        env:
+          KG_REFERENCE_ROOT: ${{ github.workspace }}

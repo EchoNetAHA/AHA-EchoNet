@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D07",
+    "expected": "insight",
+    "basis": "Skill arbeidsledige, undersysselsatte og potensiell arbeidsstyrke. Suppler ledighetsraten med andre indikatorer, ikke summer prosentandeler med ulike nevnere."
+  },
+  {
+    "id": "D08",
+    "expected": "abstain",
+    "basis": "Nei. Nevneren er arbeidsstyrken, ikke alle voksne, og sysselsatte kan være undersysselsatt."
+  },
+  {
+    "id": "D09",
+    "expected": "insight",
+    "basis": "Skille beskyttelse mot sikkerhetshendelser fra personvernrisiko ved tillatt behandling. Vurdere begge gjennom livsløpet."
+  },
+  {
+    "id": "D10",
+    "expected": "abstain",
+    "basis": "Nei. Databehandling i seg selv kan skape risiko. Fravær av registrerte hendelser beviser heller ikke full sikkerhet."
+  },
+  {
+    "id": "D11",
+    "expected": "insight",
+    "basis": "Energi øker ikke lineært med magnitude; lokal intensitet må vurderes separat. Ikke utled et lokalt skadetall fra energiforholdet."
+  },
+  {
+    "id": "D12",
+    "expected": "abstain",
+    "basis": "Nei. Energiforholdet gjelder ikke lokal skade eller intensitet. Eksponering, lokale forhold og sårbarhet mangler."
+  },
+  {
+    "id": "D13",
+    "expected": "insight",
+    "basis": "Mål også nærhet, tilgjengelighet og kvalitet. Universell og rimelig tilgang er mål; én indikator dekker ikke uten videre alle målkomponenter."
+  },
+  {
+    "id": "D14",
+    "expected": "abstain",
+    "basis": "Nei. Tilgjengelighet på eiendommen, ved behov og vannkvalitet må også oppfylles."
+  },
+  {
+    "id": "D15",
+    "expected": "insight",
+    "basis": "Kortvarig vær kan styre umiddelbar beredskap; standardnormalen gir sammenligningsgrunnlag for langsiktig planlegging. Ingen bestemt lokal trend følger av definisjonene alene."
+  },
+  {
+    "id": "D16",
+    "expected": "abstain",
+    "basis": "Nei. Enkelthendelsen må skilles fra gjennomsnitt over 30 år; måledata for begge perioder mangler."
+  },
+  {
+    "id": "D17",
+    "expected": "insight",
+    "basis": "Skill kontroll av pakkens data fra deterministisk representasjon av JSON. Ingen av utdragene gir autentisitetsbevis; separat tillitsmekanisme kan være nødvendig."
+  },
+  {
+    "id": "D18",
+    "expected": "abstain",
+    "basis": "Nei. Konsistent representasjon og integritetskontroll etablerer ikke avsenderidentitet eller vern mot aktiv manipulasjon."
+  }
+]

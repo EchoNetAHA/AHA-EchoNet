@@ -1,0 +1,52 @@
+[
+  {
+    "id": "D61",
+    "expected": "insight",
+    "basis": "Undersøk vind, strøm, oppstrømning, næringsstoffer og planktonproduksjon, før eventuelle virkninger på fisk vurderes. Ingen bestemt effektstørrelse følger."
+  },
+  {
+    "id": "D62",
+    "expected": "abstain",
+    "basis": "Nei. Indeksene har ulik dekning og måleperspektiv; overvelting, tidsforsinkelse og andre priser må undersøkes empirisk."
+  },
+  {
+    "id": "D63",
+    "expected": "abstain",
+    "basis": "Nei. Skill erklæringen fra traktattilslutning. Statens traktatstatus må kontrolleres separat; dette utelukker ikke andre rettslige forpliktelser."
+  },
+  {
+    "id": "D64",
+    "expected": "insight",
+    "basis": "Bruk nasjonal grense for lokal kontekst og en konsistent internasjonal grense og PPP-årgang for sammenligning. Ikke sammenlign tall fra ulike definisjoner direkte."
+  },
+  {
+    "id": "D65",
+    "expected": "abstain",
+    "basis": "Nei. Netto er balanse mellom utslipp og fjerning. Skill brutto og netto, CO2 og øvrige klimagasser; ikke utled sektorvise utslipp."
+  },
+  {
+    "id": "D66",
+    "expected": "abstain",
+    "basis": "Nei. FIES måler erfaringer med tilgang, ikke laboratoriekontroll av forurensning. Hygienisk kvalitet og matbåren sykdom krever egne mål."
+  },
+  {
+    "id": "D67",
+    "expected": "abstain",
+    "basis": "Nei. Hashing og kryptering har forskjellige funksjoner; et hashavtrykk er ikke en reversibel kryptert kopi. Hashing gir heller ikke i seg selv konfidensialitet."
+  },
+  {
+    "id": "D68",
+    "expected": "insight",
+    "basis": "Bruk terrengets vannskiller som utgangspunkt, men kartlegg også grunnvannets faktiske strømning, eksempelvis med sporstoff og målinger. Ikke anta identiske grenser."
+  },
+  {
+    "id": "D69",
+    "expected": "insight",
+    "basis": "Anslå radius og masse med stjernedata og banegeometri; beregn masse dividert med volum (4/3 pi r^3) ved tilnærmet kuleform. Usikkerhet i begge mål må videreføres."
+  },
+  {
+    "id": "D70",
+    "expected": "insight",
+    "basis": "100 har tilstanden, 90 tester sant positivt; 9900 uten tilstanden gir 495 falske positive. 90/(90+495)=15,38 prosent. Hypotetisk gruppe, ikke individuell diagnose."
+  }
+]
