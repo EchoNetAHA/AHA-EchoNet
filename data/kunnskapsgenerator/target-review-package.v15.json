@@ -1,0 +1,116 @@
+{
+  "version": 15,
+  "mode": "target-review-package",
+  "target": {
+    "repository": "Paradispartiet/History-Go",
+    "commit": "0869d44b1a67da9da858f198cab839b10a601bab",
+    "module": {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/07-teknologi-data-infrastruktur.json",
+      "blob": "6f516a6ae85ce58d892dad15687087ed40ca34a0"
+    },
+    "claims": {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/claims.json",
+      "blob": "b30280d8f08d803d8cf29263a301e50e0866f328"
+    },
+    "chapterId": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap",
+    "sectionId": "vit1-digital-2"
+  },
+  "reviewedDraft": {
+    "commit": "c244ae8bf85c7b0eab7cb1a7124c1ce43622c3b8",
+    "blob": "e1763a55dd9c27970f851c862cd89eaa9fc6226b"
+  },
+  "independentReview": "not-reviewed",
+  "ownerApproval": false,
+  "publicationAllowed": false,
+  "sourceAdditions": [
+    {
+      "id": "vit1-58-rfc8493-bagit",
+      "label": "RFC 8493 – The BagIt File Packaging Format (V1.0)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8493.html",
+      "publisher": "RFC Editor",
+      "type": "informational-rfc",
+      "source_location": "§1.1, §2.4 og §5.4; October 2018"
+    },
+    {
+      "id": "vit1-59-rfc8785-jcs",
+      "label": "RFC 8785 – JSON Canonicalization Scheme (JCS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "publisher": "RFC Editor",
+      "type": "informational-rfc",
+      "source_location": "Abstract, §1 og §3.2; June 2020"
+    }
+  ],
+  "claimAdditions": [
+    {
+      "id": "vit1-101",
+      "claim": "BagIt benytter kontrollsummer for å oppdage datakorrupsjon, men kontrollsummanifestene er ikke alene utformet som vern mot aktive angrep; separat autentisering kan være nødvendig.",
+      "source_ids": [
+        "vit1-58-rfc8493-bagit"
+      ],
+      "classification": "metodebegrensning",
+      "status": "pending-independent-review",
+      "used_in": [
+        "vit1-digital-2"
+      ]
+    },
+    {
+      "id": "vit1-102",
+      "claim": "JSON Canonicalization Scheme (RFC 8785) definerer en deterministisk representasjon av avgrensede JSON-data gjennom regler for serialisering og egenskapssortering, slik at kryptografiske operasjoner kan gjentas på den kanoniske representasjonen.",
+      "source_ids": [
+        "vit1-59-rfc8785-jcs"
+      ],
+      "classification": "metodedefinisjon",
+      "status": "pending-independent-review",
+      "used_in": [
+        "vit1-digital-2"
+      ]
+    }
+  ],
+  "paragraphs": [
+    "Ved digital bevaring kan en kontrollsum brukes til å undersøke om en fil har endret seg sammenlignet med en betrodd referanse. BagIt beskriver bruk av kryptografiske kontrollsummer mot datakorrupsjon, men skiller dette fra beskyttelse mot aktive angrep. En samsvarende kontrollsum er derfor ikke alene bevis for opphav eller faglig korrekthet.",
+    "To JSON-filer kan representere samme data med forskjellig mellomrom eller rekkefølge på objektnøkler. RFC 8785 beskriver JCS, et informativt spesifikasjonsdokument med regler for kanonisering av avgrensede JSON-data. Den faste representasjonen gir et reproduserbart utgangspunkt for hashing; en ordinær JSON-serialisering er ikke nødvendigvis JCS."
+  ],
+  "paragraphClaimIds": [
+    [
+      "vit1-101"
+    ],
+    [
+      "vit1-102"
+    ]
+  ],
+  "keyPoints": [
+    "Skill kontroll av en datarepresentasjon fra autentisering av kildens opphav og vurdering av faglig sannhet.",
+    "Kanonisering kan gjøre kryptografiske operasjoner repeterbare innenfor definerte data- og serialiseringsregler."
+  ],
+  "keyPointClaimIds": [
+    [
+      "vit1-101"
+    ],
+    [
+      "vit1-102"
+    ]
+  ],
+  "methodLimits": [
+    "Kontrollsum krever et pålitelig sammenligningsgrunnlag; kollisjoner er mulige. Ingen av RFC-ene dokumenterer at en bestemt AHA-prosess gir sann kunnskap."
+  ],
+  "workedExample": {
+    "id": "vit1-digital-ex-kg-integritet",
+    "title": "En kontrollsum er ikke en avsenderkontroll",
+    "scenario": "Hypotetisk: en fil og dens kontrollsum kommer fra en ukjent avsender. En ny beregning gir samme verdi.",
+    "analysis": [
+      "Registrer filversjon og hvilken algoritme og representasjon kontrollen gjelder.",
+      "Kontroller om sammenligningsverdien har et uavhengig betrodd opphav.",
+      "Skill resultatet av filkontrollen fra spørsmålet om avsenderens identitet og innholdets faglige gyldighet."
+    ]
+  },
+  "selfCheck": [
+    {
+      "question": "Hvorfor kan ikke en samsvarende kontrollsum alene bekrefte opphavet til en fil?",
+      "answer": "Fordi en avsender kan levere både en endret fil og dens nye kontrollsum; autentisering krever et eget betrodd grunnlag."
+    },
+    {
+      "question": "Hva tilfører kanonisering før hashing av JSON-data?",
+      "answer": "En fast representasjon innenfor det valgte serialiseringsskjemaet, slik at kryptografiske beregninger kan gjentas."
+    }
+  ]
+}

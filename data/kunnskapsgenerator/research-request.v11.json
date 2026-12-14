@@ -1,0 +1,14 @@
+{
+  "version": 11,
+  "id": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+  "repository": "Paradispartiet/History-Go",
+  "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+  "scope": "public-editorial-read-only",
+  "manifest": "data/leksikon/manifest.json",
+  "loader": "js/leksikon/leksikon_loader.js",
+  "aggregate": "data/runtime/leksikon-all.json",
+  "shard": "data/runtime/leksikon-all/part-006.json",
+  "literal": "leksikon/places/oslo/by/leksikon_vaalerenga.json",
+  "canonical": "data/leksikon/places/oslo/by/leksikon_vaalerenga.json",
+  "placeId": "vaalerenga"
+}

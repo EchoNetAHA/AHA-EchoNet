@@ -1,0 +1,7 @@
+# V12 – avgrenset automatisk kildeinnhenting
+
+To offentlige RFC-tekster fra RFC Editor er undersøkt manuelt i webtekstvisning 14.12.2026. source-observations.v12.json lagrer presise lokatorer, korte tekstankere, to faglige kandidatpåstander og forbehold. Ikke rå HTTP-bytes; hash står derfor null. Ingen godkjent kunnskap, ingen målflate-skriving.
+
+Node-arbeideren tar kun en av to faste kilde-ID-er. Ingen vilkårlig URL, redirect, legitimasjon eller personlig data. Maks 256 KiB av responsstrømmen, 15 sekunders abort, text/plain, UTF-8 og kontroll av tittel/tekstanker. SHA-256 beregnes over responsbytes etter eventuell HTTP-dekoding, ikke rå nettverkspakker. Kun kort tekstbelegg, metadata og hash sendes til stdout, ikke hele dokumentet. Hash dokumenterer byteintegritet ved sammenligning med et betrodd tidligere hashgrunnlag, ikke sannhet eller utgiverautentisitet. Fast katalog er ikke generell SSRF-beskyttelse for en fremtidig vilkårlig URL-tjeneste. Vertsmiljø og DNS må være betrodd.
+
+Kjør eksplisitt node scripts/knowledge-generator-source-acquisition.cjs rfc8493 eller rfc8785. Ingen automatisk nettverkskjøring i CI. 13 transport-/valideringstester med syntetiske responser er lagt til, men ikke kjørt her. Faktisk Node-nettverkskjøring gjenstår; webobservasjonene er reelle, ikke Node-kvitteringer. Neste: faktisk kontrollert innhenting og modellbasert kandidatbearbeiding (V13), med separat fagkontroll.

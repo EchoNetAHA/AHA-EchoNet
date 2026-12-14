@@ -1,0 +1,36 @@
+{
+  "version": 15,
+  "mode": "noncanonical-preview",
+  "target": {
+    "repository": "Paradispartiet/History-Go",
+    "commit": "0869d44b1a67da9da858f198cab839b10a601bab",
+    "module": {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/07-teknologi-data-infrastruktur.json",
+      "blob": "6f516a6ae85ce58d892dad15687087ed40ca34a0"
+    },
+    "claims": {
+      "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/claims.json",
+      "blob": "b30280d8f08d803d8cf29263a301e50e0866f328"
+    },
+    "chapterId": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap",
+    "sectionId": "vit1-digital-2"
+  },
+  "counts": {
+    "sourcesBefore": 57,
+    "sourcesAfter": 59,
+    "claimsBefore": 100,
+    "claimsAfter": 102,
+    "addedParagraphs": 2,
+    "addedKeyPoints": 2,
+    "addedExamples": 1,
+    "addedQuestions": 2
+  },
+  "productionAllowed": false,
+  "writeEnabled": false,
+  "blockers": [
+    "independent-review-required",
+    "owner-approval-required",
+    "fresh-target-revision-check-required",
+    "target-required-ci-and-runtime-checks"
+  ]
+}
