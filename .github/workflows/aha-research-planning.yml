@@ -1,0 +1,19 @@
+name: AHA research planning tests
+on:
+  pull_request:
+    paths:
+      - 'server/aha*Research*.js'
+      - 'server/ahaStructuralIntervention.js'
+      - 'tests/aha-*research*.test.mjs'
+      - 'tests/aha-adaptive-observation-planning.test.mjs'
+      - '.github/workflows/aha-research-planning.yml'
+  workflow_dispatch:
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-adaptive-observation-planning.test.mjs tests/aha-resource-research-planning.test.mjs tests/aha-imperfect-research-planning.test.mjs tests/aha-research-source-lineage.test.mjs tests/aha-research-execution.test.mjs
