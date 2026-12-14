@@ -109,6 +109,11 @@ test("source-pair editor validates curated exact premises locally",async({page})
  await page.locator("#run").click();
  await page.locator(".task").filter({has:page.getByRole("heading",{name:"Semantisk forbindelse",exact:true})}).first().getByRole("button",{name:"Åpne undersøkelse"}).click();
  const editor=page.locator("#premise-editor");await expect(editor).toBeVisible();
+ await editor.getByRole("button",{name:"Finn mulige premisser"}).click();
+ await expect(page.locator("#premise-result")).toContainText("eksakte kildeutdrag funnet");
+ const first=editor.locator("fieldset").first();await first.getByLabel("Foreslåtte kildeutdrag").selectOption({index:1});
+ await expect(first.getByLabel("Eksakt kildeutdrag")).not.toHaveValue("");
+ await expect(first.getByLabel("Jeg har vurdert kildebelegg og avgrensning")).not.toBeChecked();
  const sources=(await page.locator("#detail > p").allTextContents()).slice(1,3);expect(sources.length).toBe(2);
  for(const [i,source] of sources.entries()){
   const group=editor.locator("fieldset").nth(i);
