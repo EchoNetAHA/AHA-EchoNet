@@ -97,7 +97,11 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    result={status:approved.status,reason:approved.reason??null,...(approved.request?{request:approved.request}:{})};
   }
   const organization=input.organizationRequested?deriveCognitiveOrganization({documents:input.documents,insights:input.insights,subscriptions:input.subscriptions,apis,previous:old.organization,pass:plan.associationPass}):null;
-  const next={schema:SCHEMA,revision:old.revision+1,updated_at:now,fingerprints,state,agenda,organization:organization?.checkpoint??old.organization??null};
+  // An unavailable organization snapshot is not a deletion. Retain the last
+  // known insight revision fingerprints until an authoritative full snapshot
+  // can replace them. Never use retained fingerprints to reconstruct a view.
+  const persistedFingerprints=input.organizationRequested?fingerprints:[...fingerprints,...old.fingerprints.filter(f=>f.kind==="insight")];
+  const next={schema:SCHEMA,revision:old.revision+1,updated_at:now,fingerprints:persistedFingerprints,state,agenda,organization:organization?.checkpoint??old.organization??null};
   // Detect a source change during the operation. No async external reasoning
   // happens under the lock. Snapshot authority is the caller's responsibility.
   const latest=publicSnapshot(await readSnapshot());
