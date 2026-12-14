@@ -1,0 +1,7 @@
+# V4 – første kildebaserte kandidatpilot
+
+Avgrenset metodepilot valgt av assistenten; de ti blokkerte V3-oppgavene er ikke aktivert. Kildene ble undersøkt manuelt i denne arbeidsøkten: W3C PROV-O §3.1 og Cochrane Handbook kapittel 4 §§4.2.3, 4.6.1–2. Ingen automatisk innhenting eller modellkall i programmet. Kildepakken inneholder tre manuelt formulerte påstander, to kilderegistreringer, lokatorer og begrensninger. Cochrane-webutgaven er ikke frosset; dato og lokator er registrert, ingen påstått innholds-hash.
+
+Den deterministiske kandidatbyggeren lager tre ulike kandidatformater fra samme påstandsregister: fagverksartikkel, læringskort med flervalgsoppgave og premisskandidat for Innsiktsmotoren. Dette er gjenbruk, ikke tre uavhengige kunnskapsoppdagelser. Kildebeskrivelse og foreslått AHA-anvendelse holdes adskilt. Kildeuavhengighet og faktisk nyhet i målflaten er ikke etablert. Validatoren kontrollerer struktur og referanser, ikke sannhet, autentisitet eller faglig kvalitet. Ingen ferdig artikkel, godkjent premiss, runtime, nettverk eller målrepo-skriving. Ingen privat data.
+
+24 direkte JS-kontroller bestått. Kjør node scripts/knowledge-generator-candidates.cjs og node tests/aha-kunnskapsgenerator-candidates-v4.test.cjs. Full CI gjenstår. Neste: V5 separat kilde-/påstandskontroll, duplikat- og målskjemakontroll, deretter avgrenset godkjenningsport. Automatisk innhenting og produksjon krever senere sikker runner og faktisk kilde-/modelltilgang.
