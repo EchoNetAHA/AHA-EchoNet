@@ -26,7 +26,7 @@ export async function runScheduledCognitiveRound({directory,readEnvelope,clock=D
   return envelope.snapshot;
  };
  const result=await runOfflineCognitiveDiscovery({directory,readSnapshot,now});
- return {status:"round_completed",snapshotGeneratedAt:generatedAt,...summarizeDiscovery(result),roundStatus:"completed",modelCalls:0,canonicalWrite:false};
+ return {...summarizeDiscovery(result),status:"round_completed",snapshotGeneratedAt:generatedAt,roundStatus:"completed",modelCalls:0,canonicalWrite:false};
 }
 export function safeScheduleError(error){
  if(error?.code==="EEXIST")return "worker_locked";
