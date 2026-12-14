@@ -1,7 +1,7 @@
 // One explicitly authorized hosted proposal per exact curated task/catalog.
 // Reservation survives crash; no automatic retry, no automatic approval.
 import {createHash} from "node:crypto";
-import {open,mkdir,stat,readFile,realpath} from "node:fs/promises";
+import {open,mkdir,stat,realpath} from "node:fs/promises";
 import {join,isAbsolute,relative,sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {readPersistentCognitiveCase,runPersistentCognitiveCycle} from "./cognitive-worker.mjs";
@@ -53,8 +53,9 @@ export async function runReservedCognitiveReasoning({directory,readSnapshot,task
      reviewIdentity=v.identity;
     }
     await writeNew(lane,attemptId+".attempt.json",{schema:"aha_reasoning_attempt_v1",attemptId,taskDigest:hash(taskId),catalogDigest:hash(input),workerRevision:expectedRevision,startedAt:now});
-    reserved=true;requests=1;
-    const run=await runCatalogCase(input,{...(fetcher?{fetcher}:{}),researchContext});
+    reserved=true;
+    const transport=fetcher??globalThis.fetch;
+    const run=await runCatalogCase(input,{fetcher:async(...args)=>{if(requests!==0)fail("reasoning_request_limit");requests++;return transport(...args);},researchContext});
     if(run.status!=="completed"||run.result?.status!=="proposal")fail("aha_proposal_unavailable");
     proposal=run.result.research_proposal;return proposal;
    }});
