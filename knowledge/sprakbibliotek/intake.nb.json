@@ -20,7 +20,8 @@
     "ordskatt_08",
     "ordskatt_09",
     "ordskatt_10",
-    "ordskatt_11"
+    "ordskatt_11",
+    "ordskatt_12"
   ],
   "entries": [
     {
@@ -56523,6 +56524,825 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-01384",
+      "headword": "never",
+      "original_forms": [
+        "never"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bjørkens ytterbark, også barkflak brukt til opptenning. Belagt hos Nicolai Ramm Østgaard i En Fjeldbygd (1852), s. 64.",
+      "sources": [
+        {
+          "title": "NAOB – never",
+          "url": "https://naob.no/ordbok/never_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt næfr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – never",
+            "url": "https://naob.no/ordbok/never_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01385",
+      "headword": "vidje",
+      "original_forms": [
+        "vidje"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vierplante; også en smidig, sterk kvist eller en flettet surring av slike kvister. Belagt hos Johan Bojer i Folk ved sjøen (1929), s. 14.",
+      "sources": [
+        {
+          "title": "NAOB – vidje",
+          "url": "https://naob.no/ordbok/vidje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt viðja, avledet av við; beslektet med vier.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vidje",
+            "url": "https://naob.no/ordbok/vidje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01386",
+      "headword": "ambar",
+      "original_forms": [
+        "ambar"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rundt trespann med lokk, bygd av staver. NAOB viser formen amben hos Asbjørnsen og Moe i Norske Folkeeventyr (1852), s. 368.",
+      "sources": [
+        {
+          "title": "NAOB – ambar",
+          "url": "https://naob.no/ordbok/ambar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk amber, ammer, ember, emmer fra latin amphora.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ambar",
+            "url": "https://naob.no/ordbok/ambar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01387",
+      "headword": "kagge",
+      "original_forms": [
+        "kagge"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten tønne eller dunk, særlig til drikke.",
+      "sources": [
+        {
+          "title": "NAOB – kagge",
+          "url": "https://naob.no/ordbok/kagge",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB sammenligner med norrønt kaggi, et tilnavn på en tykk mann, og oppgir slektskap med kakk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kagge",
+            "url": "https://naob.no/ordbok/kagge",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01388",
+      "headword": "ause",
+      "original_forms": [
+        "ause"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Øseredskap med skaft eller håndtak. NAOB fører formen under substantivet øse og dokumenterer ause hos Margit Harsson i Kongevegen over Krokskogen (1997).",
+      "sources": [
+        {
+          "title": "NAOB – øse (formen ause)",
+          "url": "https://naob.no/ordbok/%C3%B8se_4",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Tilsvarer norrønt ausa; NAOB oppgir øse som dansk form knyttet til verbet øse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – øse (formen ause)",
+            "url": "https://naob.no/ordbok/%C3%B8se_4",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01389",
+      "headword": "tvare",
+      "original_forms": [
+        "tvare"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonelt røredskap av en gren med avkortede sidekvister i enden, brukt ved matlaging. Belagt hos Asbjørnsen i Norske Folke-Eventyr (1866), s. 170–171.",
+      "sources": [
+        {
+          "title": "NAOB – tvare",
+          "url": "https://naob.no/ordbok/tvare",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þvara.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tvare",
+            "url": "https://naob.no/ordbok/tvare",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01390",
+      "headword": "vadmel",
+      "original_forms": [
+        "vadmel"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kraftig, slitesterkt vevd ullstoff som er tett valket. Belagt hos Sigrid Undset i Kransen (1920), s. 11.",
+      "sources": [
+        {
+          "title": "NAOB – vadmel",
+          "url": "https://naob.no/ordbok/vadmel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk vadmel fra gammeldansk wathmal, watmæl; tilsvarer norrønt vaðmál, opprinnelig et stoffmål. Stoffet ble brukt som verdimål.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vadmel",
+            "url": "https://naob.no/ordbok/vadmel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01391",
+      "headword": "dreiel",
+      "original_forms": [
+        "dreiel"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Linstoff i diagonalbinding, blant annet brukt til duker og håndklær.",
+      "sources": [
+        {
+          "title": "NAOB – dreiel",
+          "url": "https://naob.no/ordbok/dreiel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk drell, etter latin trilix (tretrådet); samme ord som drill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dreiel",
+            "url": "https://naob.no/ordbok/dreiel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01392",
+      "headword": "bolster",
+      "original_forms": [
+        "bolster"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre ord for pute eller dyne; også underdyne og tett vevd trekkstoff. Belagt hos Henrik Ibsen i Gildet på Solhaug (1883), s. 30.",
+      "sources": [
+        {
+          "title": "NAOB – bolster",
+          "url": "https://naob.no/ordbok/bolster",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt bolstr, med betydningen dyne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bolster",
+            "url": "https://naob.no/ordbok/bolster",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01393",
+      "headword": "kypert",
+      "original_forms": [
+        "kypert"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vevbinding som gir diagonale linjer, eller stoff fremstilt med slik binding. NAOB viser til kyper og dokumenterer formen hos Kari-Anne Pedersen i Bunad og folkedrakt (1998), s. 38.",
+      "sources": [
+        {
+          "title": "NAOB – kypert",
+          "url": "https://naob.no/ordbok/kypert",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig omdannelse av kyper med suffikset -ert; jf. svensk kypert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kypert",
+            "url": "https://naob.no/ordbok/kypert",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01394",
+      "headword": "åkle",
+      "original_forms": [
+        "åkle"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonelt vevd sengeteppe eller mønstret teppe til vegg, ofte med geometriske figurer og sterke farger. Belagt hos Sigrid Undset i Kransen (1920), s. 19.",
+      "sources": [
+        {
+          "title": "NAOB – åkle",
+          "url": "https://naob.no/ordbok/%C3%A5kle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt áklæði (sengeteppe), sammensatt av á og klæði.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åkle",
+            "url": "https://naob.no/ordbok/%C3%A5kle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01395",
+      "headword": "fillerye",
+      "original_forms": [
+        "fillerye"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gulvteppe eller løper laget av vevde eller heklede tekstilstrimler. Belagt hos Jens Bjørneboe i Blåmann (1959), s. 101.",
+      "sources": [
+        {
+          "title": "NAOB – fillerye",
+          "url": "https://naob.no/ordbok/fillerye",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01396",
+      "headword": "kipe",
+      "original_forms": [
+        "kipe"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kurv av vidjer, særlig beregnet til å bæres på ryggen. NAOB viser blant annet bruk hos Alexander L. Kielland i Garman og Worse (1899), s. 30.",
+      "sources": [
+        {
+          "title": "NAOB – kipe",
+          "url": "https://naob.no/ordbok/kipe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk kipe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kipe",
+            "url": "https://naob.no/ordbok/kipe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01397",
+      "headword": "skreppe",
+      "original_forms": [
+        "skreppe"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lærveske eller skinnsekk med bæreremmer; også brukt muntlig om en kvinne, til dels nedsettende. Vesken er belagt hos Nicolai Ramm Østgaard i Fra Skov og Fjeld (1858), s. 34.",
+      "sources": [
+        {
+          "title": "NAOB – skreppe",
+          "url": "https://naob.no/ordbok/skreppe_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skreppa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skreppe",
+            "url": "https://naob.no/ordbok/skreppe_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01398",
+      "headword": "malje",
+      "original_forms": [
+        "malje"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ring eller bøyle for en hektekrok, eller en metallring som forsterker et hull. Belagt hos Cora Sandel i Alberte og Jakob (1926), s. 11.",
+      "sources": [
+        {
+          "title": "NAOB – malje",
+          "url": "https://naob.no/ordbok/malje_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk mallie og fransk maille fra latin macula.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – malje",
+            "url": "https://naob.no/ordbok/malje_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01399",
+      "headword": "sikling",
+      "original_forms": [
+        "sikling"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skrapeplate med skarpe kanter, brukt til glatting av tre, skraping av lær eller fjerning av skismøring. Belagt hos Liv Hilde Boe og Ingrid Lowzow i Det gamle skomakeri (1989), s. 141.",
+      "sources": [
+        {
+          "title": "NAOB – sikling",
+          "url": "https://naob.no/ordbok/sikling_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk ziechling, ziekling og tysk Ziehklinge, Ziehkling; leddene viser til å trekke og et blad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sikling",
+            "url": "https://naob.no/ordbok/sikling_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01400",
+      "headword": "vevnad",
+      "original_forms": [
+        "vevnad"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vevd stoff; også veving eller måten stoffet er vevd på. Belagt hos Lars Mytting i Søsterklokkene (2018), s. 7.",
+      "sources": [
+        {
+          "title": "NAOB – vevnad",
+          "url": "https://naob.no/ordbok/vevnad",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt vefnaðr; jf. vev og -nad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vevnad",
+            "url": "https://naob.no/ordbok/vevnad",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01401",
+      "headword": "vevskje",
+      "original_forms": [
+        "vevskje"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kamformet del av en vevstol som fordeler renningstrådene og presser innslaget sammen. Belagt hos Sigrid Undset i Korset (1922), s. 141.",
+      "sources": [
+        {
+          "title": "NAOB – vevskje",
+          "url": "https://naob.no/ordbok/vevskje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB angir skje som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vevskje",
+            "url": "https://naob.no/ordbok/vevskje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01402",
+      "headword": "rennebom",
+      "original_forms": [
+        "rennebom"
+      ],
+      "batches": [
+        "ordskatt_12"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stativ til opplegging av renningen, eller bakre valse på en vevstol som renningstrådene vikles rundt. Belagt hos Liv Klakegg Dahlin i Sigrun Berg (2024), s. 195.",
+      "sources": [
+        {
+          "title": "NAOB – rennebom",
+          "url": "https://naob.no/ordbok/rennebom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB angir renne som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rennebom",
+            "url": "https://naob.no/ordbok/rennebom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -56575,7 +57395,8 @@
     "ordskatt_08": "Ordskatten – landskap, ferdsel og vinter",
     "ordskatt_09": "Ordskatten – lyd, stillhet og stemninger",
     "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag",
-    "ordskatt_11": "Ordskatten – karakter og væremåte"
+    "ordskatt_11": "Ordskatten – karakter og væremåte",
+    "ordskatt_12": "Ordskatten – håndverk og kulturarv"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
