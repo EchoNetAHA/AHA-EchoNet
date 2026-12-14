@@ -9,7 +9,7 @@ function renderStructured(s){
  for(const row of s.candidates){
   const c=row.candidate;
   if(row.status!=="exploratory_only"||!c||!["claim","boundary","alternative","next_check"].every(k=>nonempty(c[k]))||!Array.isArray(row.evidence))throw Error("invalid_mechanism_review_candidate");
-  sections.push(["Mulig forklaring: "+c.claim,"Avgrensning: "+c.boundary,"Alternativ: "+c.alternative,"Videre undersøkelse: "+c.next_check,...row.evidence.map(e=>"["+e.source_id+"] "+e.quote)].join("\n"));
+  sections.push(["Uprøvd mekanismehypotese: "+c.claim,"Avgrensning: "+c.boundary,"Alternativ: "+c.alternative,"Videre undersøkelse: "+c.next_check,...row.evidence.map(e=>"["+e.source_id+"] "+e.quote)].join("\n"));
  }
  sections.push("Uavklart: "+s.unresolved);
  return sections.join("\n\n");
