@@ -272,3 +272,20 @@ Avgrenset GitHub Actions-pilot krever særskilt etikett og beståtte offline-
 tester. Maks én kildeforespørsel; ingen modellkall eller produksjonsendringer.
 Workflow-artefakt lagres i sju dager i henhold til repoets tilgangsregler.
 Ingen kontinuerlig drift, fri kildesøking eller faglig innholdsproduksjon.
+
+## Arkivbaserte kunnskapskandidater V19
+
+Første reelle innhenting: run 49246961749, artefakt 16731053504,
+68 834 byte, SHA-256 64326b964b49a3106212d5be2353a7b6740a634e16cb7364d179de881ee332d1.
+En separat opt-in-jobb henter samme workflow-artefakt (ikke EPA-siden
+på nytt) og verifiserer eksakt hash. HTMLParser leser avgrensede tekstblokker
+fra main, utelater skript og navigasjon, normaliserer whitespace og gir
+overskriftslokator, blokknummer og hash. Dette er ikke en nettleser eller
+en full HTML-tolker. Sentence Segmenter rangerer eksakte normaliserte
+utdrag med ordmessig spørsmålsrelevans; ingen påstand eller rekkevidde
+fylles automatisk. Inntil åtte uavklarte utdrag går til Innsiktsmotorens
+registrerte premissprodukt. Generatorens V4-kontrakt krever manuell
+nettinnhenting og allerede inspiserte seksjoner. Vi omgår ikke denne
+kontrakten: en separat arkivkandidatform må avtales med generatoren før
+innsending til eksisterende kvalitetsport. Ingen automatisk godkjenning,
+publisering eller kontinuerlig drift. Artefakter har begrenset levetid.
