@@ -27,7 +27,8 @@
     "ordskatt_15",
     "ordskatt_16",
     "ordskatt_17",
-    "ordskatt_18"
+    "ordskatt_18",
+    "ordskatt_19"
   ],
   "entries": [
     {
@@ -63613,6 +63614,1038 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01550",
+      "headword": "knatt",
+      "original_forms": [
+        "knatt"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten bergknaus som rager opp, gjerne avrundet. Belagt hos Henrik Ibsen i Digte (1875).",
+      "sources": [
+        {
+          "title": "NAOB – knatt",
+          "url": "https://naob.no/ordbok/knatt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt knattr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – knatt",
+            "url": "https://naob.no/ordbok/knatt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01551",
+      "headword": "nut",
+      "original_forms": [
+        "nut"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mer eller mindre avrundet fjelltopp.",
+      "sources": [
+        {
+          "title": "NAOB – nut",
+          "url": "https://naob.no/ordbok/nut",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hnútr (kul, knute).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – nut",
+            "url": "https://naob.no/ordbok/nut",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01552",
+      "headword": "tind",
+      "original_forms": [
+        "tind"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spiss, gjerne høy fjelltopp; også tann på et redskap.",
+      "sources": [
+        {
+          "title": "NAOB – tind",
+          "url": "https://naob.no/ordbok/tind",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt tindr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tind",
+            "url": "https://naob.no/ordbok/tind",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01553",
+      "headword": "kleiv",
+      "original_forms": [
+        "kleiv"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bratt bergside der en sti eller vei går, ofte gjennom en kløft.",
+      "sources": [
+        {
+          "title": "NAOB – kleiv",
+          "url": "https://naob.no/ordbok/kleiv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kleif.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kleiv",
+            "url": "https://naob.no/ordbok/kleiv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01554",
+      "headword": "kolle",
+      "original_forms": [
+        "kolle"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten, avrundet bergtopp.",
+      "sources": [
+        {
+          "title": "NAOB – kolle",
+          "url": "https://naob.no/ordbok/kolle_3",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med koll.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kolle",
+            "url": "https://naob.no/ordbok/kolle_3",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01555",
+      "headword": "sva",
+      "original_forms": [
+        "sva"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blottlagt bergflate som gjerne skråner; mest dialektalt.",
+      "sources": [
+        {
+          "title": "NAOB – sva",
+          "url": "https://naob.no/ordbok/sva_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt svað (glatt sted).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sva",
+            "url": "https://naob.no/ordbok/sva_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01556",
+      "headword": "lende",
+      "original_forms": [
+        "lende"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Et stykke land betraktet som terreng.",
+      "sources": [
+        {
+          "title": "NAOB – lende",
+          "url": "https://naob.no/ordbok/lende_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av land.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lende",
+            "url": "https://naob.no/ordbok/lende_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01557",
+      "headword": "kjerr",
+      "original_forms": [
+        "kjerr"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Småbusker, ofte vier eller or på fuktig grunn; dialektalt også liten sump.",
+      "sources": [
+        {
+          "title": "NAOB – kjerr",
+          "url": "https://naob.no/ordbok/kjerr",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kjarr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjerr",
+            "url": "https://naob.no/ordbok/kjerr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01558",
+      "headword": "kratt",
+      "original_forms": [
+        "kratt"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tett vegetasjon av busker og lave trær.",
+      "sources": [
+        {
+          "title": "NAOB – kratt",
+          "url": "https://naob.no/ordbok/kratt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med krasse; grunnbetydningen viser til noe avskrapt, senere noe smått.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kratt",
+            "url": "https://naob.no/ordbok/kratt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01559",
+      "headword": "skrent",
+      "original_forms": [
+        "skrent"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bratt terrengside eller kanten der bakken faller bratt.",
+      "sources": [
+        {
+          "title": "NAOB – skrent",
+          "url": "https://naob.no/ordbok/skrent",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig beslektet med skred.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skrent",
+            "url": "https://naob.no/ordbok/skrent",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01560",
+      "headword": "kneik",
+      "original_forms": [
+        "kneik"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kort, bratt parti av en bakke eller vei.",
+      "sources": [
+        {
+          "title": "NAOB – kneik",
+          "url": "https://naob.no/ordbok/kneik",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig beslektet med norrønt kneikja (bøye bakover, klemme).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kneik",
+            "url": "https://naob.no/ordbok/kneik",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01561",
+      "headword": "vidde",
+      "original_forms": [
+        "vidde"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stor åpen flate, særlig et forholdsvis jevnt fjellområde over tregrensen.",
+      "sources": [
+        {
+          "title": "NAOB – vidde",
+          "url": "https://naob.no/ordbok/vidde",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra dansk vidde, gammeldansk vidhe, vidæ; jf. norrønt vídd. Avledet av vid.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vidde",
+            "url": "https://naob.no/ordbok/vidde",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01562",
+      "headword": "myr",
+      "original_forms": [
+        "myr"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vannmettet landområde hvor torv eller myrjord dannes.",
+      "sources": [
+        {
+          "title": "NAOB – myr",
+          "url": "https://naob.no/ordbok/myr",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mýrr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – myr",
+            "url": "https://naob.no/ordbok/myr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01563",
+      "headword": "tjern",
+      "original_forms": [
+        "tjern"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten innsjø, særlig i skog- eller myrterreng.",
+      "sources": [
+        {
+          "title": "NAOB – tjern",
+          "url": "https://naob.no/ordbok/tjern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt tjarn eller tjǫrn; jf. uttaleformen tjønn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tjern",
+            "url": "https://naob.no/ordbok/tjern",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01564",
+      "headword": "aur",
+      "original_forms": [
+        "aur"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blanding av sand, grus og stein, ofte brunlig; også fast grus under matjorden.",
+      "sources": [
+        {
+          "title": "NAOB – aur",
+          "url": "https://naob.no/ordbok/aur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt aurr; beslektet med ør.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – aur",
+            "url": "https://naob.no/ordbok/aur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01565",
+      "headword": "holt",
+      "original_forms": [
+        "holt"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lite område bevokst med trær, en liten skog.",
+      "sources": [
+        {
+          "title": "NAOB – holt",
+          "url": "https://naob.no/ordbok/holt_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt holt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – holt",
+            "url": "https://naob.no/ordbok/holt_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01566",
+      "headword": "haug",
+      "original_forms": [
+        "haug"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avrundet forhøyning i landskapet.",
+      "sources": [
+        {
+          "title": "NAOB – haug",
+          "url": "https://naob.no/ordbok/haug",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt haugr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – haug",
+            "url": "https://naob.no/ordbok/haug",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01567",
+      "headword": "kløft",
+      "original_forms": [
+        "kløft"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dyp, gjerne smal innskjæring i fjell eller berg med bratte sider.",
+      "sources": [
+        {
+          "title": "NAOB – kløft",
+          "url": "https://naob.no/ordbok/kl%C3%B8ft",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk kluft, til verbet kløve.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kløft",
+            "url": "https://naob.no/ordbok/kl%C3%B8ft",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01568",
+      "headword": "helling",
+      "original_forms": [
+        "helling"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flate som skråner, eller retningen den skråner i.",
+      "sources": [
+        {
+          "title": "NAOB – helling",
+          "url": "https://naob.no/ordbok/helling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv av helle med suffikset -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – helling",
+            "url": "https://naob.no/ordbok/helling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01569",
+      "headword": "brink",
+      "original_forms": [
+        "brink"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bratt bakke eller skrent; også bakkekam.",
+      "sources": [
+        {
+          "title": "NAOB – brink",
+          "url": "https://naob.no/ordbok/brink",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk brink, gammeldansk brink, tilsvarende norrønt brekka.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brink",
+            "url": "https://naob.no/ordbok/brink",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01570",
+      "headword": "teig",
+      "original_forms": [
+        "teig"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avgrenset jordstykke, for eksempel åker, eng eller skog.",
+      "sources": [
+        {
+          "title": "NAOB – teig",
+          "url": "https://naob.no/ordbok/teig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt teigr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – teig",
+            "url": "https://naob.no/ordbok/teig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01571",
+      "headword": "sump",
+      "original_forms": [
+        "sump"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Våtmark der grunnvannet når overflaten, uten at området er en innsjø.",
+      "sources": [
+        {
+          "title": "NAOB – sump",
+          "url": "https://naob.no/ordbok/sump",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk sump; jf. tysk Sumpf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sump",
+            "url": "https://naob.no/ordbok/sump",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01572",
+      "headword": "ra",
+      "original_forms": [
+        "ra"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langstrakt israndavsetning fra en stans i isens tilbaketrekning, gjerne en grus- eller jordrygg.",
+      "sources": [
+        {
+          "title": "NAOB – ra",
+          "url": "https://naob.no/ordbok/ra",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt rǫð, samme ord som rad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ra",
+            "url": "https://naob.no/ordbok/ra",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01573",
+      "headword": "røys",
+      "original_forms": [
+        "røys"
+      ],
+      "batches": [
+        "ordskatt_19"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Haug av steiner.",
+      "sources": [
+        {
+          "title": "NAOB – røys",
+          "url": "https://naob.no/ordbok/r%C3%B8ys",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hreysar (flertall); jf. dansk røse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – røys",
+            "url": "https://naob.no/ordbok/r%C3%B8ys",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -63672,7 +64705,8 @@
     "ordskatt_15": "Ordskatten – lynne, karakter og væremåte",
     "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet",
     "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne",
-    "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk"
+    "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk",
+    "ordskatt_19": "Ordskatten – landskap og terreng"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
