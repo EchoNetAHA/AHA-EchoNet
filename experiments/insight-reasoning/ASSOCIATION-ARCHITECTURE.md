@@ -421,3 +421,32 @@ produksjonslagring, personlig kunnskap eller publisering. En separat
 replay bruker tidligere artefakter og rekonstruerer fire versjoner:
 originalt modellforslag, utvidet modellforslag, vurdert utilstrekkelig
 belegg og redaksjonell erstatningshypotese. Ingen nye modellkall.
+
+## V26: samordning på tvers av trådene
+
+PR #1508 (feature/aha-cognitive-infrastructure-v1) er bygget på denne
+forsøksgrenen og eier AHA AI-delegering, kognitiv orkestrering og
+vedvarende kognitivt checkpoint. Gjenbruk den, ikke bygg en ny scheduler.
+PR #1495 (research/knowledge-revision-20261214) eier versjonert
+kunnskapsregister, eksakte avhengigheter og produktvarsler; PR #1498
+forvalter varige forskningssesjoner og gjenåpning av kunnskapshull.
+PR #1491 eier generatorens redaksjonelle QA-bro, ikke godkjent kunnskap.
+Tankekraft eier eksperimentell hypoteseforskning, kildegrunnlag og
+revisjonshistorie før eventuell faglig godkjenning. AHA AI eier
+resonnementet; vi utvikler ikke en konkurrerende KI.
+
+hypothesis-impact-preview.mjs gjenbruker eksisterende
+replayResearchKnowledge fra PR #1495 (pin 92a1a4f687b47cc0c05aafd0c851d17dea9bc0c9).
+Eksperimentell historikk er ikke det autoritative kunnskapsregisteret.
+Eksakt eksisterende claim/version/scope-binding kreves; utilstrekkelig
+belegg gir bare redaksjonell vurderingsforespørsel. Kun eksplisitt
+redaksjonell contest/withdraw som samsvarer med revisjonshistorien kan
+simuleres som en ledger-hendelse. Ingen automatisk godkjenning eller
+oppdatering av produkter, ingen nye produktkoblinger og ingen skriving.
+Tre integrasjonstester bruker den faktiske revisjonsmotoren fra den andre
+grenen, ikke en kopi. Endelig sammenslåing, autoritativt register,
+autorisasjon og leveranse av revisjonsvarsler må samordnes med eierne av
+PR #1508/#1495/#1498/#1491 før produksjon. Ikke merge eller aktiver disse
+stakkede PR-ene ukritisk. V25-replay 49267213784 besto 18 tester med fire
+historikkversjoner. Bred nettleserjobb 49267187874 feilet under installasjon
+av nettleseravhengigheter (exit 100), ikke i en påvist faglig test.
