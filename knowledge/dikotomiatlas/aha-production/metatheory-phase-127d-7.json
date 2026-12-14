@@ -1,0 +1,979 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-7",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "a9a91f621d84a02731b5ff5fc055ef6450399ec9",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 203,
+    "new_assessed": 30,
+    "analytic_assessed_total": 233,
+    "analytic_remaining": 1091,
+    "all_assessed_records": 243,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 3,
+    "relation_distribution": {
+      "other": 7,
+      "taxonomic_sisters": 5,
+      "analytic_distinction": 18
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:samarbeidende_overlapp_konkurrerende_avbrytelse",
+      "poles": [
+        "Samarbeidende overlapp",
+        "Konkurrerende avbrytelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "unknown",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En samtidig talehendelse med sekvens, talerett og deltakernes respons."
+      },
+      "editorial_subtype": "interactional_function",
+      "strict_dichotomy": "not_established",
+      "rationale": "Samtidighet alene fastslår ikke funksjon. Støtte og konkurranse kan være tvetydige eller skifte gjennom sekvensen; nøytrale tilfeller finnes.",
+      "boundary_case": "To deltakere begynner samtidig etter en pause og begge trekker seg.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:selvseleksjon_tildelt_tur",
+      "poles": [
+        "Selvseleksjon",
+        "Tildelt tur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En bestemt overgang mellom talere i et avgrenset turtakingssystem."
+      },
+      "editorial_subtype": "turn_allocation",
+      "strict_dichotomy": "not_established",
+      "rationale": "To mekanismer for valg av neste taler; den nåværende talerens videreføring er også mulig. En binær kode krever en avgrenset overgang og entydig allokering.",
+      "boundary_case": "Et spørsmål til hele gruppen etterfølges av to samtidige svar.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fortsettelsessignal_turovertakelse",
+      "poles": [
+        "Fortsettelsessignal",
+        "Turovertakelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En respons og dens sekvensielle funksjon for pågående taletur."
+      },
+      "editorial_subtype": "turn_management",
+      "strict_dichotomy": "not_established",
+      "rationale": "Et signal kan støtte en tur eller innlede overtakelse, og funksjonen kan endres i løpet av bidraget. Ingen uttømmende todeling er vist.",
+      "boundary_case": "Et kort ja etterfølges av et eget spørsmål før taleren fortsetter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:mottaksbekreftelse_standpunktsenighet",
+      "poles": [
+        "Mottaksbekreftelse",
+        "Standpunktsenighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En respons vurdert etter mottak eller forståelse og tilslutning til standpunkt."
+      },
+      "editorial_subtype": "receipt_vs_agreement",
+      "strict_dichotomy": "not_established",
+      "rationale": "Å registrere eller forstå en ytring innebærer ikke enighet; begge funksjoner kan opptre sammen.",
+      "boundary_case": "Jeg forstår begrunnelsen, men er uenig i konklusjonen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:svarpause_samtalestans",
+      "poles": [
+        "Svarpause",
+        "Samtalestans"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et opphold i samtalen og dets plass i sekvensen."
+      },
+      "editorial_subtype": "silence_sequence_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Opphold før forventet svar og stans uten entydig neste handling er typer sekvensiell stillhet. Andre typer opphold finnes, og grensene krever sekvensanalyse.",
+      "boundary_case": "En taler nøler midt i sin egen tur uten at det er forventet et svar.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:selvreparasjon_andrereparasjon",
+      "poles": [
+        "Selvreparasjon",
+        "Andrereparasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En enkelt entydig reparasjonshandling relativt til produsenten av problemytringen."
+      },
+      "editorial_subtype": "repair_executor_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Utfører kan kodes som selv eller annen når én utfører og én problemytring er fastlagt; samarbeidende eller uavsluttet reparasjon krever regler.",
+      "boundary_case": "En tilhører gir halve ordet og taleren fullfører reparasjonen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:selvinitiert_anneninitiert_reparasjon",
+      "poles": [
+        "Selvinitiert reparasjon",
+        "Anneninitiert reparasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én identifisert reparasjonsinitiering relativt til produsenten av problemytringen."
+      },
+      "editorial_subtype": "repair_initiator_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Initieringsrollen kan kodes binært under presise kriterier. Den må ikke sammenblandes med hvem som utfører reparasjonen.",
+      "boundary_case": "En tilhører ber om presisering, og den opprinnelige taleren retter seg selv.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:preferert_dispreferert_respons",
+      "poles": [
+        "Preferert respons",
+        "Dispreferert respons"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En respons til en avgrenset førstetur i samtaleanalytisk rammeverk."
+      },
+      "editorial_subtype": "sequence_preference",
+      "strict_dichotomy": "not_established",
+      "rationale": "Preferanse er strukturell organisering, ikke personlig ønske. En uttømmende inndeling krever en bestemt handlingstype og kodepraksis.",
+      "boundary_case": "Et avslag gis direkte i en kontekst der begrunnelse ellers er vanlig.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:epistemisk_deontisk_autoritet",
+      "poles": [
+        "Epistemisk autoritet",
+        "Deontisk autoritet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En deltakers kunnskapsrettigheter og rettigheter til å bestemme handling i samme situasjon."
+      },
+      "editorial_subtype": "authority_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kunnskapsautoritet og beslutningsautoritet kan være fordelt på ulike personer, men kan også sammenfalle.",
+      "boundary_case": "En fagperson anbefaler en løsning som en annen har mandat til å velge.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:anerkjennelse_stigma",
+      "poles": [
+        "Anerkjennelse",
+        "Stigma"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En persons sosiale status og behandling i angitt relasjon eller situasjon."
+      },
+      "editorial_subtype": "recognition_and_stigmatization",
+      "strict_dichotomy": "not_established",
+      "rationale": "Anerkjennelse på ett område kan sameksistere med stigmatisering på et annet; fravær av stigma er ikke tilstrekkelig for anerkjennelse.",
+      "boundary_case": "En kollega verdsettes faglig, men møtes med en stereotypi i en annen situasjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:anerkjennelse_omfordeling",
+      "poles": [
+        "Anerkjennelse",
+        "Omfordeling"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Institusjonelle vilkår for likeverdig deltakelse i Frasers rammeverk."
+      },
+      "editorial_subtype": "justice_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Status og ressursfordeling er forskjellige rettferdighetsdimensjoner som kan påvirke hverandre. Representasjon inngår også i den utvidede modellen.",
+      "boundary_case": "En lønnsreform forbedrer ressurstilgang, men endrer ikke diskriminerende statusnormer.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:symbolsk_anerkjennelse_substansiell_respons",
+      "poles": [
+        "Symbolsk anerkjennelse",
+        "Substansiell respons"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En institusjons respons på en konkret henvendelse vurdert etter bekreftelse og handling."
+      },
+      "editorial_subtype": "acknowledgment_and_action",
+      "strict_dichotomy": "not_established",
+      "rationale": "Symbolsk anerkjennelse og konkret respons kan opptre sammen eller hver for seg. Symbolsk handling kan selv ha substansielle følger.",
+      "boundary_case": "En offentlig beklagelse ledsages av endrede rutiner.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:symbolsk_anerkjennelse_usynliggjoring",
+      "poles": [
+        "Symbolsk anerkjennelse",
+        "Usynliggjøring"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Fremstilling av et bidrag vurdert etter synlighet og verdsetting."
+      },
+      "editorial_subtype": "visibility_and_valuation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Synlighet og positiv verdsetting er forskjellige kriterier; negativ omtale og nøytral synlighet faller utenfor en enkel todeling.",
+      "boundary_case": "Et bidrag omtales utførlig, men nedvurderes.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:rettslig_respekt_sosial_verdsetting",
+      "poles": [
+        "Rettslig respekt",
+        "Sosial verdsetting"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Former for anerkjennelse i Honneths teoretiske modell."
+      },
+      "editorial_subtype": "recognition_forms",
+      "strict_dichotomy": "not_established",
+      "rationale": "Rettslig respekt og sosial verdsetting er to former blant flere; omsorg eller kjærlighet inngår også. Formene kan sameksistere.",
+      "boundary_case": "En person har like rettigheter og verdsettes for særlige ferdigheter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:omsorg_rettslig_respekt",
+      "poles": [
+        "Omsorg",
+        "Rettslig respekt"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Former for anerkjennelse i Honneths teoretiske modell."
+      },
+      "editorial_subtype": "recognition_forms",
+      "strict_dichotomy": "not_established",
+      "rationale": "Omsorg og rettslig respekt er ulike former; sosial verdsetting er et ytterligere ledd. Ingen av formene erstatter de andre uten videre.",
+      "boundary_case": "En person får både nær støtte og institusjonell respekt for rettigheter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kjent_stigma_ikke_kjent_stigma",
+      "poles": [
+        "Kjent stigma",
+        "Ikke kjent stigma"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Én bestemt sosialt stigmatisert egenskap relativt til én bestemt deltaker og tidspunkt."
+      },
+      "editorial_subtype": "conditional_knowledge_partition",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Kjent kontra ikke kjent kan operasjonaliseres binært for fast referent og kunnskapskriterium. Antakelser, delvis kjennskap og heterogene publikum krever presisering.",
+      "boundary_case": "Én tilhører kjenner egenskapen, mens en annen bare har en ubekreftet antakelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:avvisning_ignorering",
+      "poles": [
+        "Avvisning",
+        "Ignorering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En sosial henvendelse, responsens form og eventuelt uttrykt avvisning."
+      },
+      "editorial_subtype": "response_forms",
+      "strict_dichotomy": "not_established",
+      "rationale": "Avvisning og ignorering kan være ulike eller overlappende reaksjoner; manglende respons alene viser ikke avvisningshensikt.",
+      "boundary_case": "En ubesvart henvendelse skyldes at mottakeren ikke har sett den.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:formell_adgang_likeverdig_deltakelse",
+      "poles": [
+        "Formell adgang",
+        "Likeverdig deltakelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En persons adgang etter regler og faktiske vilkår for deltakelse."
+      },
+      "editorial_subtype": "access_participation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Formell adgang kan være nødvendig i en bestemt ordning, men er ikke tilstrekkelig for likeverdig deltakelse. Dimensjonene må undersøkes separat.",
+      "boundary_case": "Et åpent møte har ingen tilgjengelig transport for enkelte deltakere.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:identitetsmodell_statusmodell",
+      "poles": [
+        "Identitetsmodell for anerkjennelse",
+        "Statusmodell for anerkjennelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Teoretiske modeller for anerkjennelse i Frasers diskusjon."
+      },
+      "editorial_subtype": "recognition_theories",
+      "strict_dichotomy": "not_established",
+      "rationale": "Modellene fremhever forskjellige normative kriterier; de utgjør ikke en uttømmende klassifikasjon av anerkjennelsesteorier.",
+      "boundary_case": "En analyse vurderer både gruppeidentitetens verdsetting og institusjonelle deltakelsesvilkår.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:statusunderordning_individuell_misaktelse",
+      "poles": [
+        "Statusunderordning",
+        "Individuell misaktelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et institusjonelt mønster og en bestemt mellommenneskelig handling."
+      },
+      "editorial_subtype": "institutional_interpersonal_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Individuell misaktelse kan uttrykke statusunderordning, men det ene kan ikke automatisk utledes fra det andre.",
+      "boundary_case": "En tilsynelatende nøytral regel begrenser deltakelse uten at noen ytrer en fornærmelse.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fordelingsrettferdighet_representasjonsrettferdighet",
+      "poles": [
+        "Fordelingsrettferdighet",
+        "Representasjonsrettferdighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ordning vurdert etter ressursfordeling og politisk representasjon i Frasers utvidede ramme."
+      },
+      "editorial_subtype": "justice_dimensions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fordeling og representasjon er selvstendige, samvirkende dimensjoner; anerkjennelse er også sentral.",
+      "boundary_case": "En gruppe får økonomisk støtte, men mangler stemme i beslutninger om ordningen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:offentlighet_propaganda",
+      "poles": [
+        "Offentlighet",
+        "Propaganda"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En offentlig kommunikasjonsarena og en påvirkningspraksis som kan opptre der."
+      },
+      "editorial_subtype": "arena_and_influence",
+      "strict_dichotomy": "not_established",
+      "rationale": "Offentlighet betegner arena eller kommunikasjonsstruktur; propaganda betegner praksis. Ingen av delene er den andres negasjon.",
+      "boundary_case": "En offentlig debatt inneholder også systematisk ensidig påvirkningsmateriale.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:framing_kilde",
+      "poles": [
+        "Framing",
+        "Kilde"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En fremstilling vurdert etter kildeopphav og utvalg eller vektlegging."
+      },
+      "editorial_subtype": "presentation_and_provenance",
+      "strict_dichotomy": "not_established",
+      "rationale": "Samme kilde kan danne grunnlag for ulike vinklinger; kilde og framing kan påvirke hverandre uten å være samme analyseenhet.",
+      "boundary_case": "To tekster bruker samme undersøkelse, men fremhever ulike funn.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:desinformasjon_faktasjekk",
+      "poles": [
+        "Desinformasjon",
+        "Faktasjekk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En informasjonsytring og en praksis for å undersøke dens etterprøvbare innhold."
+      },
+      "editorial_subtype": "information_and_verification",
+      "strict_dichotomy": "not_established",
+      "rationale": "Desinformasjon betegner en informasjonspraksis med villedningshensikt; faktasjekk er en kontrollpraksis. Feil alene viser ikke hensikt.",
+      "boundary_case": "En faktasjekk avdekker en feil som senere viser seg å være utilsiktet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:plattformmakt_apen_offentlighet",
+      "poles": [
+        "Plattformmakt",
+        "Åpen offentlighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En digital offentlig arena vurdert etter kontroll over distribusjon og vilkår for åpen deltakelse."
+      },
+      "editorial_subtype": "governance_and_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Plattformmakt kan muliggjøre eller begrense åpenhet; graden av kontroll og graden av åpenhet er forskjellige dimensjoner.",
+      "boundary_case": "En tjeneste senker publiseringsterskelen, men styrer synligheten gjennom rangering.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kildevern_offentlig_innsyn",
+      "poles": [
+        "Kildevern",
+        "Offentlig innsyn"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En konkret informasjonsforespørsel og hensyn til fortrolighet og offentlig tilgang."
+      },
+      "editorial_subtype": "contextual_principle_tension",
+      "strict_dichotomy": "not_established",
+      "rationale": "Prinsippene kan komme i konflikt under visse betingelser, men kan også støtte hverandre. Ingen generell rettslig konklusjon følger av paret.",
+      "boundary_case": "En sak dokumenteres offentlig uten å identifisere en fortrolig kilde.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kommersiell_logikk_nyhetsverdi",
+      "poles": [
+        "Kommersiell logikk",
+        "Nyhetsverdi"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En redaksjonell beslutning vurdert etter kommersielle hensyn og journalistisk relevans."
+      },
+      "editorial_subtype": "editorial_selection_criteria",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kriteriene kan sammenfalle eller trekke i forskjellige retninger; konflikt er ikke nødvendig.",
+      "boundary_case": "En samfunnsviktig lokal sak har samtidig høy betalingsvilje blant leserne.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eierskap_redaksjonell_uavhengighet",
+      "poles": [
+        "Eierskap",
+        "Redaksjonell uavhengighet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En medievirksomhets eierstyring og redaksjonelle beslutningsautonomi."
+      },
+      "editorial_subtype": "ownership_and_governance",
+      "strict_dichotomy": "not_established",
+      "rationale": "Eierskap og redaksjonell autonomi er ulike organisatoriske dimensjoner. Faktisk påvirkning må undersøkes, ikke utledes direkte fra eierforhold.",
+      "boundary_case": "En eier vedtar budsjett, mens redaksjonen selv avgjør dekningen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:plattform_redaksjon",
+      "poles": [
+        "Plattform",
+        "Redaksjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En medieaktørs distribusjonsfunksjon og redaksjonelle funksjon."
+      },
+      "editorial_subtype": "media_function_roles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Rollene kan ligge hos samme virksomhet; distribusjon og redaksjonelt utvalg er ikke uttømmende eller eksklusive aktørtyper.",
+      "boundary_case": "En nyhetstjeneste redigerer egne saker og distribuerer andres.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:algoritmisk_distribusjon_redaksjonell_kontroll",
+      "poles": [
+        "Algoritmisk distribusjon",
+        "Redaksjonell kontroll"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En publiseringsprosess vurdert etter automatisk distribusjon og redaksjonell styring."
+      },
+      "editorial_subtype": "automation_and_editorial_governance",
+      "strict_dichotomy": "not_established",
+      "rationale": "Automatisert rangering kan ligge under redaksjonell styring; teknisk metode og institusjonelt ansvar er forskjellige spørsmål.",
+      "boundary_case": "En redaksjon fastsetter kriterier for en automatisert anbefalingsmodell.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:konsernlogikk_lokalavis",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:selvreparasjon_andrereparasjon",
+        "general:selvinitiert_anneninitiert_reparasjon"
+      ],
+      "reason": "Rekonstruer en 2×2-matrise med initiativ og utførelse separat, og behold uavklarte eller samarbeidende tilfeller utenfor den idealiserte matrisen."
+    },
+    {
+      "ids": [
+        "general:rettslig_respekt_sosial_verdsetting",
+        "general:omsorg_rettslig_respekt"
+      ],
+      "reason": "Samordne Honneths tre anerkjennelsesformer i én teorimodell."
+    },
+    {
+      "ids": [
+        "general:anerkjennelse_omfordeling",
+        "general:fordelingsrettferdighet_representasjonsrettferdighet",
+        "general:identitetsmodell_statusmodell"
+      ],
+      "reason": "Skill Frasers rettferdighetsdimensjoner fra konkurrerende anerkjennelsesmodeller."
+    },
+    {
+      "ids": [
+        "general:plattform_redaksjon",
+        "general:algoritmisk_distribusjon_redaksjonell_kontroll",
+        "general:plattformmakt_apen_offentlighet"
+      ],
+      "reason": "Skill aktørroller, teknisk distribusjon og styringsmakt i en fleraksial modell."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
