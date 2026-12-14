@@ -78,3 +78,34 @@ export function appendHypothesisRevision({history,expectedHead=null,input,docume
  h.entries.push(entry);
  return {history:validateHypothesisHistory(h),entry,policy:{...policy}};
 }
+
+
+// Derived timeline from trusted editorial histories, never a second archive.
+// If any historical source is no longer current, withhold the entire lineage:
+// later reasons or claims may quote earlier, no-longer-approved material.
+export function deriveHypothesisMemory({histories,documents}={}){
+ const policy={derived_only:true,canonical_write:false,claim_verified:false,model_calls:0};
+ if(histories===undefined||histories===null)return {status:"unavailable",cases:[],withheld:0,policy};
+ if(!Array.isArray(histories)||histories.length>32||JSON.stringify(histories).length>4_000_000||!Array.isArray(documents)||documents.length>64||new Set(documents.map(d=>d?.id)).size!==documents.length)fail("invalid_hypothesis_memory_snapshot");
+ const index=new Map(documents.map(d=>[d.id,d])),ids=new Set(),cases=[];
+ let withheld=0;
+ const statuses=["draft","contested","counterevidence_requires_review","support_requires_review","not_established","withdrawn","replacement_hypothesis"];
+ for(const raw of histories){
+  const h=validateHypothesisHistory(raw);
+  if(ids.has(h.case_id))fail("duplicate_hypothesis_case");ids.add(h.case_id);
+  if(!h.entries.length)continue;
+  const current=h.entries.every(e=>{
+   if(!statuses.includes(e.status)||!str(e.proposal?.claim)||!str(e.reason)||!Array.isArray(e.source_refs)||e.source_refs.length<2||e.source_refs.length>8||new Set(e.source_refs.map(r=>r?.record_id)).size!==e.source_refs.length)fail("invalid_hypothesis_memory_entry");
+   return e.source_refs.every(r=>{
+    const d=index.get(r.record_id);
+    return d?.approved_for_local_analysis===true&&d.public_research_approved===true&&d.revision===r.revision&&d.url===r.url&&typeof d.text==="string"&&d.text.length<=8000&&[d,d.meta].every(x=>!x||!(x.private||x.private_psychology||x.sensitive||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)))&&createHash("sha256").update(d.text,"utf8").digest("hex")===r.excerpt_sha256;
+   });
+  });
+  if(!current){withheld++;continue;}
+  const last=h.entries.at(-1);
+  cases.push({case_id:h.case_id,head:last.id,status:last.status,claim:last.proposal.claim,
+   revisions:h.entries.map(e=>({index:e.index,action:e.action,status:e.status,created_at:e.created_at,claim:e.proposal.claim,reason:e.reason})),
+   requires_independent_review:true});
+ }
+ return {status:"derived_review_only",cases,withheld,policy};
+}
