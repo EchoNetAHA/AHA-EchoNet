@@ -332,3 +332,20 @@ eller avbrutt lås repareres ikke automatisk. Hashkjeden avdekker avvik
 mot den lagrede kjeden, men er ikke en signatur eller manipulasjonssikker
 lagring. Ingen distribuert drift, varig serverdisk, automatisk publisering
 eller fakturerbare modellkall er innført.
+
+## V21–V22: fornyet resonnement og effektpåstander
+
+Run 49255842234: samme spørsmål og modell som T01, fire premisser,
+begge nye premisser valgt. Modellen ble mer konkret om kjølesentre,
+men hevdet effektiv helsebeskyttelse uten dokumentert kombinert
+helseeffekt. Ingen uavhengig evaluering eller påvist generell forbedring.
+Rårespons og redaksjonell vurdering er bevart under results/.
+outcome-claim-review.mjs krever eksplisitt redaksjonell klassifisering
+av den eksakte hovedpåstanden. For observerte utfall og kausal effekt
+kreves direkte premisskoblinger med samsvarende kontekst og styrke;
+anbefaling alene kan ikke være effektbelegg. Ukjent omfang blokkerer
+slik effektvurdering. Også strukturelt støttede koblinger krever
+uavhengig vurdering. Dette er ikke automatisk semantisk klassifisering,
+full gjennomgang av alle svarsetninger eller en publiseringsport.
+En separat opt-in-replay vurderer den faktiske arkiverte responsen og
+en redaksjonelt avgrenset alternativ hypotese uten nye modellkall.
