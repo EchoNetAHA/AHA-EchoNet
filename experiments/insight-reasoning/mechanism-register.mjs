@@ -22,7 +22,7 @@ export function assessMechanismCandidate({proposal,catalog}={}){
  if(!proposal.roles||typeof proposal.roles!=="object"||Array.isArray(proposal.roles)||Object.keys(proposal.roles).length!==t.roles.length||!t.roles.every(k=>Object.hasOwn(proposal.roles,k)&&nonempty(proposal.roles[k])))return out("blocked","missing_or_invalid_roles");
  if(new Set(t.roles.map(k=>proposal.roles[k].trim().toLowerCase())).size!==t.roles.length)return out("blocked","indistinct_roles");
  const candidate={mechanism_id:proposal.mechanism_id,domain:proposal.domain,claim:proposal.claim,roles:Object.fromEntries(t.roles.map(k=>[k,proposal.roles[k]])),boundary:proposal.boundary,alternative:proposal.alternative,next_check:proposal.next_check,distinguishing_test:t.distinguish};
- if(!catalog)return out("exploratory_only","mechanism_template_not_evidence",{candidate,missing_checks:[...t.checks]});
+ if(!catalog)return out("exploratory_only","mechanism_template_not_evidence",{candidate,missing_checks:[...t.checks],explanatory_status:"unassessed",explanatory_requirements:mechanismEvidenceRequirements(proposal.mechanism_id)});
  if(catalog.domain!==proposal.domain||!Array.isArray(catalog.bindings)||catalog.bindings.length>t.checks.length)return out("blocked","invalid_mechanism_catalog",{candidate});
  try{
   const register=buildPremiseRegister({sources:catalog.sources,premises:catalog.premises,assessments:catalog.assessments});
@@ -39,4 +39,58 @@ export function assessMechanismCandidate({proposal,catalog}={}){
   if(missing.length||checks.some(c=>c.check.status!=="supported"))return out("unknown","mechanism_evidence_incomplete",details);
   return out("needs_semantic_review","all_curated_checks_supported_mechanism_unverified",details);
  }catch{return out("blocked","invalid_mechanism_catalog",{candidate});}
+}
+
+
+// Conservative research rubric, not a universal scientific standard.
+// These minima prevent definitions and temporal order alone from being
+// presented as explanatory evidence. Semantic mappings remain editorial.
+const explanatoryChecks=freeze({
+ feedback:{forward_link:"causal",return_link:"causal",time_order:"observation"},
+ reinforcement:{amplification:"causal",repeated_cycle:"observation",time_order:"observation"},
+ threshold:{below_boundary:"observation",above_boundary:"observation",boundary_stability:"association"},
+ bottleneck:{capacity_constraint:"observation",throughput_response:"causal",alternative_constraint:"observation"},
+ path_dependence:{historical_sequence:"observation",persistent_constraint:"causal",alternative_history:"association"},
+ emergence:{component_behavior:"observation",interaction_pattern:"observation",aggregate_property:"observation"},
+ unintended_consequence:{documented_intent:"observation",observed_other_outcome:"observation",action_link:"causal"},
+ systemic_tension:{first_process:"observation",second_process:"observation",tradeoff_under_constraint:"association"}
+});
+const rank={observation:0,association:1,causal:2};
+const fits=(actual,required)=>Object.hasOwn(rank,actual)&&Object.hasOwn(rank,required)&&rank[actual]>=rank[required];
+export function mechanismEvidenceRequirements(id){
+ if(!Object.hasOwn(explanatoryChecks,id))return null;
+ return {checks:Object.entries(explanatoryChecks[id]).map(([check_id,minimum_strength])=>({check_id,minimum_strength})),
+  alternative_check:{minimum_strength:"observation",distinct_premise:true},
+  common_scope_fields:["population","setting","period","condition"],
+  policy:"conservative_research_rubric_not_semantic_verification"};
+}
+export function assessExplanatoryBasis({proposal,catalog,alternative_binding}={}){
+ const structural=assessMechanismCandidate({proposal,catalog});
+ const result=(status,reason,extra={})=>out(status,reason,{structural_status:structural.status,explanatory_requirements:mechanismEvidenceRequirements(proposal?.mechanism_id),...extra});
+ if(structural.status==="blocked")return result("blocked",structural.reason);
+ if(structural.status==="exploratory_only")return result("association_or_hypothesis_only","no_curated_mechanism_evidence",{missing_checks:structural.missing_checks});
+ const requirements=mechanismEvidenceRequirements(proposal.mechanism_id);
+ if(structural.status!=="needs_semantic_review")return result("insufficient_explanatory_basis","mechanism_checks_incomplete",{missing_checks:structural.missing_checks??[],checks:structural.checks??[]});
+ const weak=requirements.checks.filter(q=>!fits(catalog.bindings.find(b=>b.check_id===q.check_id)?.strength,q.minimum_strength));
+ if(weak.length)return result("insufficient_explanatory_basis","mechanism_evidence_strength_too_low",{weak_checks:weak});
+ if(!alternative_binding)return result("insufficient_explanatory_basis","alternative_not_discriminated");
+ const a=alternative_binding;
+ if(!nonempty(a.premise_id,120)||catalog.bindings.some(b=>b.premise_id===a.premise_id)||!fits(a.strength,requirements.alternative_check.minimum_strength)||!nonempty(a.discrimination,2000))return result("blocked","invalid_alternative_binding");
+ const all=[...catalog.bindings,a];
+ if(!requirements.common_scope_fields.every(k=>nonempty(all[0].scope?.[k])&&all.every(b=>b.scope?.[k]===all[0].scope[k])))return result("insufficient_explanatory_basis","incompatible_mechanism_context");
+ try{
+  const register=buildPremiseRegister({sources:catalog.sources,premises:catalog.premises,assessments:catalog.assessments});
+  const alternative=checkAttribution({register,premise_id:a.premise_id,source_ids:a.source_ids,scope:a.scope,strength:a.strength});
+  if(alternative.status!=="supported")return result(alternative.status==="contradicted"||alternative.status==="invalid"?"blocked":"insufficient_explanatory_basis","alternative_evidence_not_supported",{alternative});
+  // Do not let an attribution omit a known, scope-compatible contradiction.
+  const contradictions=[];
+  for(const binding of all){
+   for(const id of register.source_ids){
+    const check=checkAttribution({register,premise_id:binding.premise_id,source_ids:[id],scope:binding.scope,strength:binding.strength});
+    if(check.status==="contradicted")contradictions.push({premise_id:binding.premise_id,source_id:id});
+   }
+  }
+  if(contradictions.length)return result("blocked","known_counterevidence",{contradictions});
+  return result("needs_independent_explanatory_review","curated_requirements_met_not_explanation_verified",{checks:structural.checks,alternative,discrimination:a.discrimination});
+ }catch{return result("blocked","invalid_explanatory_catalog");}
 }
