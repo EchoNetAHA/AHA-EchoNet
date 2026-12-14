@@ -24,7 +24,8 @@
     "ordskatt_12",
     "ordskatt_13",
     "ordskatt_14",
-    "ordskatt_15"
+    "ordskatt_15",
+    "ordskatt_16"
   ],
   "entries": [
     {
@@ -60165,6 +60166,1369 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01469",
+      "headword": "gjenskjær",
+      "original_forms": [
+        "gjenskjær"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Poetisk om reflektert lys, ikke direkte lys fra kilden. Belagt hos Herman Wildenvey i Fiken av Tistler (1925), s. 54.",
+      "sources": [
+        {
+          "title": "NAOB – gjenskjær",
+          "url": "https://naob.no/ordbok/gjenskj%C3%A6r",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til prefikset gjen-.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjenskjær",
+            "url": "https://naob.no/ordbok/gjenskj%C3%A6r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01470",
+      "headword": "flimmer",
+      "original_forms": [
+        "flimmer"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Urolig, vekslende lys; også medisinsk om flimmerarytmi.",
+      "sources": [
+        {
+          "title": "NAOB – flimmer",
+          "url": "https://naob.no/ordbok/flimmer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til flimre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flimmer",
+            "url": "https://naob.no/ordbok/flimmer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01471",
+      "headword": "henfaren",
+      "original_forms": [
+        "henfaren"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om noe som tilhører fortiden, eller om en avdød person. Belagt hos Bernhard Herre i En Jægers Erindringer (1850), s. 33.",
+      "sources": [
+        {
+          "title": "NAOB – henfaren",
+          "url": "https://naob.no/ordbok/henfaren",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Perfektum partisipp av henfare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – henfaren",
+            "url": "https://naob.no/ordbok/henfaren",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01472",
+      "headword": "hedenfaren",
+      "original_forms": [
+        "hedenfaren"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet eller arkaiserende betegnelse for avdød. Belagt hos J.S. Welhaven i Samlede Digterverker IV, s. 142.",
+      "sources": [
+        {
+          "title": "NAOB – hedenfaren",
+          "url": "https://naob.no/ordbok/hedenfaren",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av heden og perfektum partisipp av fare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hedenfaren",
+            "url": "https://naob.no/ordbok/hedenfaren",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01473",
+      "headword": "fordum",
+      "original_forms": [
+        "fordum"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I tidligere tider; nå sjeldent. Belagt i Ibsens Catilina (1875), s. 98.",
+      "sources": [
+        {
+          "title": "NAOB – fordum",
+          "url": "https://naob.no/ordbok/fordum",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adverb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt forðum, muligens en gammel dativform med betydning før dette.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fordum",
+            "url": "https://naob.no/ordbok/fordum",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01474",
+      "headword": "henvisne",
+      "original_forms": [
+        "henvisne"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet om å visne bort, også billedlig. Belagt hos J.S. Welhaven i Samlede Digterverker II, s. 200.",
+      "sources": [
+        {
+          "title": "NAOB – henvisne",
+          "url": "https://naob.no/ordbok/henvisne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01475",
+      "headword": "solefall",
+      "original_forms": [
+        "solefall"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Solens nedgang. Belagt hos Aksel Sandemose (1950), s. 23.",
+      "sources": [
+        {
+          "title": "NAOB – solefall",
+          "url": "https://naob.no/ordbok/solefall",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til fall som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – solefall",
+            "url": "https://naob.no/ordbok/solefall",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01476",
+      "headword": "morild",
+      "original_forms": [
+        "morild"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lys i havvann i bevegelse, dannet av plankton, særlig dinoflagellater. Også poetisk billedbruk, eksempelvis hos Hamsun i Det vilde Kor (1904), s. 95.",
+      "sources": [
+        {
+          "title": "NAOB – morild",
+          "url": "https://naob.no/ordbok/morild",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt mǫrueldr; førsteleddet er trolig beslektet med marr (hav).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – morild",
+            "url": "https://naob.no/ordbok/morild",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01477",
+      "headword": "soleris",
+      "original_forms": [
+        "soleris"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for soloppgang. Belagt hos Hans Aanrud i Jo-karerne i Skarvangen (1923), s. 50.",
+      "sources": [
+        {
+          "title": "NAOB – soleris",
+          "url": "https://naob.no/ordbok/soleris",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til ris som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – soleris",
+            "url": "https://naob.no/ordbok/soleris",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01478",
+      "headword": "månesigd",
+      "original_forms": [
+        "månesigd"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Månen når den har form som en sigd, eller en avbildning av denne formen. Belagt hos Jens Bjørneboe i Haiene (1974), s. 199.",
+      "sources": [
+        {
+          "title": "NAOB – månesigd",
+          "url": "https://naob.no/ordbok/m%C3%A5nesigd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01479",
+      "headword": "belgmørk",
+      "original_forms": [
+        "belgmørk"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Helt uten lys. Belagt hos Bernhard Herre i En Jægers Erindringer (1850), s. 7.",
+      "sources": [
+        {
+          "title": "NAOB – belgmørk",
+          "url": "https://naob.no/ordbok/belgm%C3%B8rk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Opprinnelig mørk som inni en belg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – belgmørk",
+            "url": "https://naob.no/ordbok/belgm%C3%B8rk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01480",
+      "headword": "stummørk",
+      "original_forms": [
+        "stummørk"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fullstendig mørk, særlig i dialekter. Belagt hos Arne Garborg i Trætte Mænd (1891), s. 231.",
+      "sources": [
+        {
+          "title": "NAOB – stummørk",
+          "url": "https://naob.no/ordbok/stumm%C3%B8rk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01481",
+      "headword": "tideverv",
+      "original_forms": [
+        "tideverv"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjennomgripende historisk omslag; også en epoke eller tidsalder.",
+      "sources": [
+        {
+          "title": "NAOB – tideverv",
+          "url": "https://naob.no/ordbok/tideverv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er beslektet med norrønt hvarf (forsvinning, vending).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tideverv",
+            "url": "https://naob.no/ordbok/tideverv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01482",
+      "headword": "æve",
+      "original_forms": [
+        "æve"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Levetid i arkaiserende eller dialektal bruk; også uendelig eller svært lang fremtid.",
+      "sources": [
+        {
+          "title": "NAOB – æve",
+          "url": "https://naob.no/ordbok/%C3%A6ve",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eller etter norrønt æfi, om tid, tidsalder eller levetid.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – æve",
+            "url": "https://naob.no/ordbok/%C3%A6ve",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01483",
+      "headword": "åremål",
+      "original_forms": [
+        "åremål"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I uttrykket på åremål: en avtale eller ansettelse med varighet fastsatt til et bestemt antall år.",
+      "sources": [
+        {
+          "title": "NAOB – åremål",
+          "url": "https://naob.no/ordbok/%C3%A5rem%C3%A5l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk to jārmālen, om et bestemt antall år eller årlige terminer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åremål",
+            "url": "https://naob.no/ordbok/%C3%A5rem%C3%A5l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01484",
+      "headword": "stundom",
+      "original_forms": [
+        "stundom"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om det som skjer av og til. Belagt hos Henrik Wergeland i Samlede Skrifter III, s. 407.",
+      "sources": [
+        {
+          "title": "NAOB – stundom",
+          "url": "https://naob.no/ordbok/stundom",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adverb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Opprinnelig dativ flertall av stund.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stundom",
+            "url": "https://naob.no/ordbok/stundom",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01485",
+      "headword": "stakket",
+      "original_forms": [
+        "stakket"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kortvarig; også foreldet om noe med kort fysisk utstrekning.",
+      "sources": [
+        {
+          "title": "NAOB – stakket",
+          "url": "https://naob.no/ordbok/stakket",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stǫkkóttr, avledet av rekonstruert *stakk (kort).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stakket",
+            "url": "https://naob.no/ordbok/stakket",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01486",
+      "headword": "vordende",
+      "original_forms": [
+        "vordende"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om noe som ennå ikke er blitt til, men er under utvikling eller på vei. Belagt hos Fridtjof Nansen i Fram over Polhavet I (1897), s. 50.",
+      "sources": [
+        {
+          "title": "NAOB – vordende",
+          "url": "https://naob.no/ordbok/vordende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Presens partisipp av vorde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vordende",
+            "url": "https://naob.no/ordbok/vordende",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01487",
+      "headword": "hinsidig",
+      "original_forms": [
+        "hinsidig"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I religiøst eller litterært språk: som tilhører tilværelsen etter døden.",
+      "sources": [
+        {
+          "title": "NAOB – hinsidig",
+          "url": "https://naob.no/ordbok/hinsidig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av hin og en avledning av side med -ig, etter tysk jenseitig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hinsidig",
+            "url": "https://naob.no/ordbok/hinsidig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01488",
+      "headword": "ettermæle",
+      "original_forms": [
+        "ettermæle"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omtalen eller vurderingen av en avdød i ettertiden.",
+      "sources": [
+        {
+          "title": "NAOB – ettermæle",
+          "url": "https://naob.no/ordbok/etterm%C3%A6le",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. norrønt eptirmæli; den moderne betydningen er muligens påvirket av tysk Nachruf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ettermæle",
+            "url": "https://naob.no/ordbok/etterm%C3%A6le",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01489",
+      "headword": "etterklang",
+      "original_forms": [
+        "etterklang"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svakere lyd som fortsetter etter en tidligere, sterkere klang; også ekko.",
+      "sources": [
+        {
+          "title": "NAOB – etterklang",
+          "url": "https://naob.no/ordbok/etterklang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. tysk Nachklang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – etterklang",
+            "url": "https://naob.no/ordbok/etterklang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01490",
+      "headword": "fordums",
+      "original_forms": [
+        "fordums"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fra en tidligere tid. Belagt i Ibsens Rosmersholm (1886), s. 66.",
+      "sources": [
+        {
+          "title": "NAOB – fordums",
+          "url": "https://naob.no/ordbok/fordums",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet som genitiv til fordum.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fordums",
+            "url": "https://naob.no/ordbok/fordums",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01491",
+      "headword": "forgangen",
+      "original_forms": [
+        "forgangen"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterært om noe som er over eller hører fortiden til.",
+      "sources": [
+        {
+          "title": "NAOB – forgangen",
+          "url": "https://naob.no/ordbok/forgangen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sterkt perfektum partisipp av forgå i den eldre betydningen forløpe (om tid).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forgangen",
+            "url": "https://naob.no/ordbok/forgangen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01492",
+      "headword": "evinnelig",
+      "original_forms": [
+        "evinnelig"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I bibelsk og litterært språk: uten tidsgrense.",
+      "sources": [
+        {
+          "title": "NAOB – evinnelig",
+          "url": "https://naob.no/ordbok/evinnelig",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk evindelig, fra gammeldansk ewinnelic; tilsvarer trolig norrønt æfinligr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – evinnelig",
+            "url": "https://naob.no/ordbok/evinnelig",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01493",
+      "headword": "henrulle",
+      "original_forms": [
+        "henrulle"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet om å rulle bort; i poetisk eller arkaiserende språk om tid som går.",
+      "sources": [
+        {
+          "title": "NAOB – henrulle",
+          "url": "https://naob.no/ordbok/henrulle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hen og rulle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – henrulle",
+            "url": "https://naob.no/ordbok/henrulle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01494",
+      "headword": "forvitre",
+      "original_forms": [
+        "forvitre"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gradvis brytes ned av fysiske eller kjemiske naturkrefter.",
+      "sources": [
+        {
+          "title": "NAOB – forvitre",
+          "url": "https://naob.no/ordbok/forvitre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk verwittern, avledet av Wetter (vær).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forvitre",
+            "url": "https://naob.no/ordbok/forvitre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01495",
+      "headword": "falme",
+      "original_forms": [
+        "falme"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gradvis miste farge og bli blek. Belagt hos Sigrid Undset i Jenny (1911), s. 117.",
+      "sources": [
+        {
+          "title": "NAOB – falme",
+          "url": "https://naob.no/ordbok/falme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk form via gammeldansk falne/falme; tilsvarer norrønt fǫlna, av fǫlr (blek).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – falme",
+            "url": "https://naob.no/ordbok/falme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01496",
+      "headword": "svinne",
+      "original_forms": [
+        "svinne"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litt etter litt bli borte, avta eller dø ut.",
+      "sources": [
+        {
+          "title": "NAOB – svinne",
+          "url": "https://naob.no/ordbok/svinne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk schwinden.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svinne",
+            "url": "https://naob.no/ordbok/svinne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01497",
+      "headword": "etterliv",
+      "original_forms": [
+        "etterliv"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liv etter døden; billedlig også fortsatt virkning etter at den viktigste funksjonsperioden er over.",
+      "sources": [
+        {
+          "title": "NAOB – etterliv",
+          "url": "https://naob.no/ordbok/etterliv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01498",
+      "headword": "ildskjær",
+      "original_forms": [
+        "ildskjær"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lys fra ild. Belagt hos Sigrid Undset i Fortællingen om Viga-Ljot og Vigdis (1909), s. 3.",
+      "sources": [
+        {
+          "title": "NAOB – ildskjær",
+          "url": "https://naob.no/ordbok/ildskj%C3%A6r",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01499",
+      "headword": "lysrand",
+      "original_forms": [
+        "lysrand"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En smal eller avgrenset rand av lys. Belagt hos Hans Aanrud i Fortællinger II (1923), s. 20.",
+      "sources": [
+        {
+          "title": "NAOB – lysrand",
+          "url": "https://naob.no/ordbok/lysrand",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01500",
+      "headword": "skyggerike",
+      "original_forms": [
+        "skyggerike"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Poetisk om dødsriket; billedlig om en innbilt eller uvirkelig verden.",
+      "sources": [
+        {
+          "title": "NAOB – skyggerike",
+          "url": "https://naob.no/ordbok/skyggerike",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "filosofi_og_psykologi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01501",
+      "headword": "etterskinn",
+      "original_forms": [
+        "etterskinn"
+      ],
+      "batches": [
+        "ordskatt_16"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Poetisk betegnelse for gjenskinn. Belagt hos J.S. Welhaven i Samlede Digterverker III, s. 236.",
+      "sources": [
+        {
+          "title": "NAOB – etterskinn",
+          "url": "https://naob.no/ordbok/etterskinn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til etter som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – etterskinn",
+            "url": "https://naob.no/ordbok/etterskinn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -60221,7 +61585,8 @@
     "ordskatt_12": "Ordskatten – håndverk og kulturarv",
     "ordskatt_13": "Ordskatten – kystkultur og sjøfart",
     "ordskatt_14": "Ordskatten – gårdsliv og seterdrift",
-    "ordskatt_15": "Ordskatten – lynne, karakter og væremåte"
+    "ordskatt_15": "Ordskatten – lynne, karakter og væremåte",
+    "ordskatt_16": "Ordskatten – lys, mørke, tid og forgjengelighet"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
