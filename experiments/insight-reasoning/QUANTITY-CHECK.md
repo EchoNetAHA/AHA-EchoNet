@@ -38,3 +38,23 @@ tallregister (eksakte utdrag, periode, populasjon, måleenhet). Før en modell
 foreslår uttrykk, må hver operand kunne kobles til et dokumentert input eller
 en tydelig merket hypotetisk verdi. Bruk ikke gamle diagnoseeksempler som bevis
 på generell språkforståelse. Ikke integrer i produksjon før denne porten er testet.
+
+## Kildebundet register – implementert som eget forsøkslag
+
+quantity-register.mjs krever redaksjonelt mappede observasjoner med eksakt
+utdrag, talltoken, enhetstoken og posisjon. Verdien leses fra tallet i teksten,
+ikke en separat modellgenerert verdi. Forkortede tall, tvetydige utdrag,
+feil kilde og enhetsbytte avvises. Metadata for mål, geografi, populasjon,
+definisjon, nevner, aggregering, statistikk og årsperiode er eksplisitte.
+Ulike eller ufullstendige kontekster stanser direkte nivå-/endringsberegning.
+Bare nivåobservasjoner støttes i sammenligningsfunksjonene; prosentvis
+endring avledes fra to kompatible nivåer. Et kildetall som sier «reduksjon
+på 1,2 prosent» lagres som den bokstavelige positive størrelsen 1,2, ikke
+som en automatisk tolket signert vekstrate.
+
+Dette er ikke en semantisk verifikasjon av redaksjonelle metadata. F.eks. kan
+feil år eller populasjon i en ellers gyldig mapping fortsatt passere
+registreringen. Registeret er heller ikke en full parser for tabeller,
+desimaltall i andre språk eller sammensatte enheter. Ingen produksjonsrute
+er endret, og ingen modellkall er utført. De tolv nye testene verifiserer
+kontrakten, ikke automatisk kunnskapsforståelse.
