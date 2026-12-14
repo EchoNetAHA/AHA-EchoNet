@@ -100,6 +100,9 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const discovery=discoverSources(readResearchCheckpoint(cycle).packet);
  const matchingInput=mappedFeedback({report:before,approvals,plan,candidateId:selectedId,question:'Can RFC '+selectedId.slice(3)+' clarify hash integrity?'});
  const match=suggestV32Matches({...matchingInput,discovery,researchId:matchingInput.mapping.researchId,allowTestReport:true});
+ const portfolio=planV32Priorities({...matchingInput,discovery,reviewBudget:0,acquisitionBudget:1,allowTestReport:true});
+ assert.equal(portfolio.acquisitions.length,1);assert.equal(portfolio.acquisitions[0].sourceId,selectedId);
+ assert.equal(portfolio.acquisitions[0].links[0].mappingDraft.editorialApproval,false);assert.equal(requests,6);
  assert.equal(match.suggestions[0].sourceId,selectedId);assert.equal(match.suggestions[0].signals.explicitRfcReference,true);assert.equal(match.suggestions[0].mappingDraft.editorialApproval,false);
  assert.equal(requests,6);
  assert.throws(()=>planV32Feedback({...matchingInput,mapping:match.suggestions[0].mappingDraft,allowTestReport:true}),/feedback_mapping_required/);
@@ -197,4 +200,41 @@ test('matching fails closed on unapproved or changed source and discovery plan',
  assert.throws(()=>suggestV32Matches({...f,discovery}),/matching_plan_mismatch/);
  const agenda=structuredClone(f.agenda);agenda.rows[0].state='proposed';
  assert.throws(()=>suggestV32Matches({...f,agenda}),/matching_current_queued_research_required/);
+});
+
+
+import {planV32Priorities} from '../experiments/insight-reasoning/generator-v32-priorities.mjs';
+function portfolioFixture(){
+ const f=matchingFixture('Can RFC 8259 clarify canonicalization?');
+ const add=(question,priority)=>{
+  const x=mappedFeedback({...f,candidateId:'rfc8259',question});
+  const row=x.agenda.rows[0];row.priority=priority;f.agenda.rows.push(row);return row.id;
+ };
+ const shared=add('Can RFC 8259 explain JSON?',3);
+ const review=add('Can RFC 6920 clarify the issue?',2);
+ const unrelated=add('How does photosynthesis regulate chlorophyll?',1);
+ return {f,shared,review,unrelated};
+}
+test('portfolio deduplicates sources across research and uses separate review and acquisition budgets',()=>{
+ const {f,shared,review,unrelated}=portfolioFixture(),before=JSON.stringify(f.agenda);
+ const r=planV32Priorities({...f,reviewBudget:1,acquisitionBudget:1});
+ assert.equal(r.queuedResearch,4);assert.equal(r.matchedResearch,3);
+ assert.equal(r.reviews.length,1);assert.equal(r.reviews[0].sourceId,'rfc6920');assert.equal(r.reviews[0].links[0].researchId,review);
+ assert.equal(r.acquisitions.length,1);assert.equal(r.acquisitions[0].sourceId,'rfc8259');assert.equal(r.acquisitions[0].linkedResearch,2);
+ assert.ok(r.acquisitions[0].links.some(l=>l.researchId===shared));
+ assert.deepEqual(r.unmatchedResearch,[unrelated]);assert.equal(r.coverage.totalLinked,3);assert.equal(r.coverage.weightedAdditionalCoverage,4);
+ assert.equal(r.networkRequests,0);assert.equal(r.informationGain,'not_estimated');assert.equal(r.publicationAllowed,false);
+ assert.equal(JSON.stringify(f.agenda),before);assert.ok(r.acquisitions[0].links.every(l=>l.mappingDraft.editorialApproval===false));
+ assert.deepEqual(planV32Priorities({...f,reviewBudget:1,acquisitionBudget:1}),r);
+});
+test('zero budgets preserve unmatched and deferred research without granting permissions',()=>{
+ const {f}=portfolioFixture(),r=planV32Priorities({...f,reviewBudget:0,acquisitionBudget:0});
+ assert.equal(r.reviews.length,0);assert.equal(r.acquisitions.length,0);assert.equal(r.coverage.totalLinked,0);assert.equal(r.notSelectedResearch.length,3);
+ assert.throws(()=>planV32Priorities({...f,acquisitionBudget:4}),/priority_budget_invalid/);
+});
+test('portfolio fails closed on altered plan even with empty agenda; revoked sources are not current',()=>{
+ const {f}=portfolioFixture(),discovery=structuredClone(f.discovery);discovery.gaps[0].question='Changed';
+ assert.throws(()=>planV32Priorities({...f,discovery,agenda:emptyResearchAgenda()}),/matching_plan_mismatch/);
+ const r=planV32Priorities({...f,approvals:{...f.approvals,entries:[]}});
+ assert.equal(r.queuedResearch,0);assert.deepEqual(r.acquisitions,[]);
 });
