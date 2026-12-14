@@ -10,6 +10,7 @@ test("Tankekraft demo uses real legacy modules without writes or remote requests
  await expect(page.locator("#tasks")).toContainText("Kunnskapshull");
  await expect(page.locator("#tasks")).toContainText("Semantisk forbindelse");
  await expect(page.locator("#previews")).toContainText("Lister");
+ await expect(page.locator("#meta-signals")).toContainText("Begreper som opptrer sammen");
  await expect(page.locator("#save")).toBeDisabled();
  await page.getByRole("button",{name:"Åpne undersøkelse"}).first().click();
  await expect(page.locator("#active")).toHaveText("1");
@@ -64,4 +65,12 @@ test("article-following mode reacts to actual same-origin storage changes and st
  await expect(page.locator("#pending")).toHaveText("0");
  await expect(page.locator("#save")).toBeDisabled();
  await other.close();
+});
+
+test("Meta Insights displays only explicit curated tension metadata from a local import",async({page})=>{
+ await page.goto("/tankekraft-research.html");
+ const meta_records=[{id:"a",revision:"1",concepts:["energi","effektivitet"],approved_for_local_analysis:true,semantic:{editorially_assessed:true,valence:"positiv",modality:"mulighet"}},{id:"b",revision:"1",concepts:["energi","effektivitet"],approved_for_local_analysis:true,semantic:{editorially_assessed:true,valence:"negativ",modality:"hindring"}}];
+ await page.locator("#snapshot").setInputFiles({name:"meta.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({documents:[],insights:[],graph:{nodes:[],edges:[]},meta_records}))});
+ await expect(page.locator("#meta-signals")).toContainText("Mulig spenning");
+ await expect(page.locator("#meta-signals")).toContainText("faglig ikke vurdert");
 });
