@@ -7,6 +7,7 @@ import {snapshotFromV32} from "./generator-v32-bridge.mjs";
 import {readV32LivingResearch} from "./generator-v32-living-research.mjs";
 import {runV32ReviewHistory} from "./generator-v32-review-history.mjs";
 import {writeOwnerResearchSnapshot} from "./generator-v32-owner-delivery.mjs";
+import {validateResearchWorkStatus} from "../../js/ahaResearchSnapshotContract.mjs";
 import {selectApprovedWork,summarizeWorkControl} from "./work-control.mjs";
 import {adaptGeneratorGraphReview} from "../../server/ahaResearchGraphAdapter.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -28,7 +29,7 @@ export async function runIntegratedResearchRound({directory,generatorRoot,cycleD
   if(first.checkpointDigest!==checkpoint.checkpointDigest||first.planDigest!==plan.planDigest)fail("integrated_checkpoint_changed");
   const local=await readCurrent();
   const context={...local,report:first,plan,discovery,allowTestReport};
-  snapshotFromV32(context);
+  const approvedSnapshot=snapshotFromV32(context);
   // Revalidate both the generator report and caller's current approved inputs.
   // The registry validation function remains supplied by trusted host code.
   const identity=x=>hash([x.approvals,x.agenda,x.routing?.registry,x.routing?.targets,x.routing?.sourceBudget,x.subscriptions,x.conceptBindings,x.scientificPlanning,x.workControl,x.continuation]);
@@ -59,9 +60,14 @@ export async function runIntegratedResearchRound({directory,generatorRoot,cycleD
   if(delivery!==undefined){
    if(first.mode!=="public-read-only-continuation")fail("integrated_test_delivery_forbidden");
    const now=clock();if(!Number.isSafeInteger(now)||now<0)fail("integrated_clock_invalid");
-   await writeOwnerResearchSnapshot({...delivery,directory,readCurrent:stable,subscriptions:local.subscriptions,conceptBindings:local.conceptBindings,now});
+   const workStatus=buildResearchWorkStatus({first,graph,workControl,history,approvedSources:approvedSnapshot.documents.length,now});
+   await writeOwnerResearchSnapshot({...delivery,directory,readCurrent:stable,subscriptions:local.subscriptions,conceptBindings:local.conceptBindings,now,workStatus,expectedHistoryHead:history.head});
    delivered=true;
   }
   return {status:"integrated_round_completed",workControl,mode:first.mode,firstLevel:{retrieved:first.retrieved,pending:first.pending,reserved:first.reserved,failed:first.failed},graph,currentReviews:history.currentReviews,queuedResearch:history.plan.unresolvedResearch,collections:view.collections.length,ownerSnapshotWritten:delivered,sourceFreshness:"not_assessed",sourceRequests:0,modelCalls:0,canonicalWrite:false,publicationAllowed:false};
  }finally{try{await lock.close();}finally{await unlink(lockPath);}}
+}
+
+export function buildResearchWorkStatus({first,graph,workControl,history,approvedSources,now}){
+ return validateResearchWorkStatus({schema:"aha_research_work_view_v1",observedAt:now,mode:first.mode,acquisitionMode:workControl.acquisitionMode,localDiscovery:workControl.localDiscovery,approvedSources,firstLevel:first,continuation:workControl.continuation,work:{...workControl,currentReviews:history.currentReviews,queuedResearch:history.plan.unresolvedResearch},graph,automaticModelCalls:0,publicationAllowed:false},now);
 }
