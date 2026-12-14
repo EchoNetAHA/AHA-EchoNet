@@ -20,3 +20,24 @@ test("paired trial uses the same model and sources with at most three requests",
 test("failed concept phase stops before third model call",async()=>{let count=0;const client={responses:{create:async()=>({status:"completed",output_text:++count===1?"Baseline":JSON.stringify({concepts:[{}],relations:[]})})}};const r=await runMechanismTrial({client,model:"mock",input,optIn:true});assert.equal(r.reason,"concept_stage_rejected");assert.equal(r.calls,2);});
 test("provider error is not treated as abstention or retried",async()=>{let count=0;const r=await runMechanismTrial({client:{responses:{create:async()=>{count++;throw Error("offline");}}},model:"mock",input,optIn:true});assert.equal(r.reason,"trial_incomplete");assert.equal(count,1);});
 test("non-public input fails before model call",async()=>{await assert.rejects(runMechanismTrial({input:{...input,public_sources:false},optIn:true}),/invalid_public_trial/);});
+
+test("concept rejection preserves bounded diagnostic code",async()=>{
+ const replies=["Baseline",JSON.stringify({concepts:[{}],relations:[]})];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true});
+ assert.deepEqual(r.diagnostic,{stage:"concept_discovery",code:"invalid_discovered_concept"});assert.equal(r.calls,2);
+});
+test("third-stage rejection retains exact structural failure",async()=>{
+ const p=make();p.candidates[0].roles[0].concept_id="missing";
+ const replies=["Baseline",JSON.stringify(concepts),JSON.stringify(p)];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true});
+ assert.deepEqual(r.diagnostic,{stage:"mechanism_validation",code:"invalid_concept_role_mapping"});assert.equal(r.calls,3);
+});
+test("third-stage malformed response has a safe diagnostic",async()=>{
+ const replies=["Baseline",JSON.stringify(concepts),"invalid JSON"];
+ const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true});
+ assert.deepEqual(r.diagnostic,{stage:"mechanism_validation",code:"invalid_model_json"});assert.equal(r.calls,3);
+});
+test("provider exception details are not exposed in diagnostic results",async()=>{
+ const r=await runMechanismTrial({client:{responses:{create:async()=>{throw Error("synthetic private detail");}}},model:"mock",input,optIn:true});
+ assert.deepEqual(r.diagnostic,{stage:"baseline_request",code:"provider_or_runtime_error"});assert.equal(JSON.stringify(r).includes("synthetic private detail"),false);
+});
