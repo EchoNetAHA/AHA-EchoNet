@@ -39,7 +39,10 @@ function candidateText(item){
  throw Error("Unknown item category");
 }
 function buildTargetPreview(packet,result,review,snapshot){
- const assessed=assessEvaluation(packet,result,review),s=readSnapshot(snapshot),corpus=[];
+ return previewAssessed(assessEvaluation(packet,result,review),snapshot);
+}
+function previewAssessed(assessed,snapshot){
+ const s=readSnapshot(snapshot),corpus=[];
  for(const f of s.files)flatten(f.parsed,"",corpus,f.path);
  const seen=[];
  const items=assessed.items.map(i=>{
@@ -60,4 +63,4 @@ function buildTargetPreview(packet,result,review,snapshot){
  const summary={items:items.length,possibleDuplicates:items.filter(i=>i.duplicateStatus==="possible-duplicate").length,overlap:items.filter(i=>i.duplicateStatus==="overlap-review-required").length,editorialRevision:items.filter(i=>i.duplicateStatus==="editorial-revision-required").length,noLexicalMatch:items.filter(i=>i.duplicateStatus==="no-lexical-match-not-semantic-clearance").length,corpusStrings:corpus.length};
  return {version:20,mode:"target-specific-read-only-preview",previewDigest:hash({evaluationDigest:assessed.evaluationDigest,reviewDigest:hash(assessed),target,items}),evaluationDigest:assessed.evaluationDigest,reviewDigest:hash(assessed),target,summary,items,canonicalPatch:null,independentApprovals:0,ownerApproval:false,publicationAllowed:false,writeEnabled:false,productionEnabled:false,blockers:["trusted-target-commit-and-blob-binding-required","fresh-target-revision-check-required","semantic-duplicate-and-factual-review-required","target-schema-mapping-and-owner-approval-required","target-ci-required"]};
 }
-module.exports={blobHash,readSnapshot,buildTargetPreview};
+module.exports={blobHash,readSnapshot,buildTargetPreview,previewAssessed};
