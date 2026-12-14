@@ -1,3 +1,4 @@
+import {stratificationCandidate} from "./ahaStratificationReview.js";
 import {studyDesignCandidate} from "./ahaStudyDesignReview.js";
 import {scopedHierarchyCandidate} from "./ahaScopedHierarchy.js";
 import {scopedPremiseCandidate} from "./ahaScopedPremises.js";
@@ -534,6 +535,8 @@ function networkCandidate(quotes) {
 export function pairedSourceConflict(pair) {
   const quotes = [pair.note.trim(),pair.article.trim()];
   if (quotes.some(q=>q.length>420)) return null;
+  const stratified = stratificationCandidate(pair);
+  if (stratified) return stratified;
   const study = studyDesignCandidate(pair);
   if (study) return study;
   const hierarchy = scopedHierarchyCandidate(pair);
