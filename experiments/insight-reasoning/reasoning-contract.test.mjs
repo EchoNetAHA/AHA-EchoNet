@@ -99,3 +99,22 @@ test("frozen P04: two valid premises support a qualitative hypothesis, not a com
  assert.equal(r.cross_source_basis,true);assert.equal(r.conclusion.status,"needs_semantic_review");
  assert.equal(r.conclusion_verified,false);
 });
+
+test("same-period numerical comparison distinguishes a true relation from a false one",()=>{
+ const sources=[{id:"A",url:"https://example.org/a",text:"Målt energibruk: 100 kWh i 2025."},{id:"B",url:"https://example.org/b",text:"Målt energibruk: 120 kWh i 2025."}];
+ const ctx={measure:"energy_consumption",geography:"test_area",population:"test_group",definition:"test_meter",denominator:"none",aggregation:"total",statistic:"level"};
+ const quantities=sources.map((s,i)=>({id:s.id,source_id:s.id,quote:s.text,number_token:i?"120":"100",token_offset:s.text.indexOf(i?"120":"100"),unit_token:"kWh",unit:"kWh",context:ctx,period:{start_year:2025,end_year:2025}}));
+ const step={id:"cmp",kind:"comparison",left:"A",right:"B",relation:"lt"};
+ const input={sources,quantities,steps:[step],conclusion_id:"cmp"};
+ const a=evaluateReasoning(input);assert.equal(a.conclusion.status,"comparison_holds");assert.equal(a.conclusion_verified,true);
+ const b=evaluateReasoning({...input,steps:[{...step,relation:"gt"}]});assert.equal(b.conclusion.status,"blocked");assert.equal(b.conclusion.check.status,"does_not_hold");
+});
+test("two IDs for the same source URL do not count as distinct source URLs",()=>{
+ const r=evaluateReasoning({...data,sources:p02.sources.map(s=>({...s,url:p02.sources[0].url}))});
+ assert.equal(r.conclusion.status,"needs_semantic_review");assert.equal(r.cross_source_basis,false);
+});
+test("contradictory curated evidence cannot enter a verified conjunction",()=>{
+ const r=evaluateReasoning({...data,assessments:[{...assessments[0],relation:"contradicts"}]});
+ assert.equal(r.steps.find(s=>s.id==="total").check.status,"contradicted");
+ assert.equal(r.conclusion.status,"blocked");assert.equal(r.conclusion_verified,false);
+});
