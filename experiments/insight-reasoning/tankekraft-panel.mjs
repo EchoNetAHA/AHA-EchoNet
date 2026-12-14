@@ -3,6 +3,8 @@ import {readApprovedArticles,createLocalChangeRunner} from "./tankekraft-local-e
 import {discoverMetaSignals} from "./meta-signals.mjs";
 import {compareOrganization} from "./organization-delta.mjs";
 import {emptyLiving,followConcept,unfollowConcept,buildLivingViews,loadLiving,saveLiving} from "./living-collections.mjs";
+import {prepareInvestigationCatalog} from "./investigation-catalog.mjs";
+import {renderPremiseEditor} from "./premise-editor.mjs";
 const $=id=>document.getElementById(id);
 const apis={retrieval:window.AHASemanticRetrieval,projection:window.AHASemanticProjectionsV2},graphApi=window.AHAKnowledgeGraphIntelligence;
 function example(){
@@ -37,7 +39,7 @@ function update(id,to){
  state=changeWorkStatus({state,id,to,now:now()});selected=null;render();notice("Arbeidsstatus oppdatert. Ingen innsikt er godkjent.");
 }
 function begin(id){
- const result=beginWork({...options(),state,id});state=result.state;selected=result.status==="blocked"?null:result;
+ const result=beginWork({...options(),state,id});state=result.state;selected=result.status==="blocked"?null:{...result,task_id:id};
  render();notice(result.status==="blocked"?"Undersøkelsen er ikke lenger tilgjengelig.":"Undersøkelsen er åpnet lokalt.");
 }
 function render(){
@@ -106,7 +108,7 @@ function render(){
  if(selected.work_kind==="source_pair"){
   detail.append(el("p",selected.handoff.question));
   for(const source of selected.handoff.sources)detail.append(el("h3","Kilde "+source.id),el("p",source.text));
-  detail.append(el("p","Neste steg: redaksjonell premissforberedelse. Ingen modellforespørsel sendt.","muted"));
+  renderPremiseEditor({mount:detail,sources:selected.handoff.sources,question:selected.handoff.question,check:(question,curation)=>prepareInvestigationCatalog({state,task_id:selected.task_id,documents:snapshot.documents,opened_sources:selected.handoff.sources,question,curation})});
  }else detail.textContent="Undersøk grafoppgaven: "+(kinds[selected.investigation.kind]??selected.investigation.kind)+". Nodereferanser er ikke kildebevis.";
 }
 const runner=createLocalChangeRunner({target:window,document,read:()=>readApprovedArticles({storage:localStorage}),onSnapshot(next){
