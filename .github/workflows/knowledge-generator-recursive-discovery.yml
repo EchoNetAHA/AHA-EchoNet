@@ -1,0 +1,40 @@
+name: Knowledge generator public recursive discovery
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-recursive-discovery.yml'
+      - 'scripts/knowledge-generator-recursive-discovery.cjs'
+      - 'scripts/knowledge-generator-research-continuation.cjs'
+permissions:
+  contents: read
+jobs:
+  recursive-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Discover second-level references from actual completed research
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-recursive"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 0 > "$RUNNER_TEMP/kg-depth2-plan.json"
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-depth2-wave.json"
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 0 > "$RUNNER_TEMP/kg-depth2-replay.json"
+          cmp "$RUNNER_TEMP/kg-depth2-wave.json" "$RUNNER_TEMP/kg-depth2-replay.json"
+          node -e 'const x=require(process.argv[1]),p=x.plan;if(p.depth!==2||p.discoveredCandidates<1||p.candidates.length>12||p.candidates.some(c=>p.knownSources.includes(c.id))||x.retrieved+x.failed>3||x.reserved!==0||x.modelCalls!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({knownSources:p.knownSources.length,knownLinks:p.knownLinks,discovered:p.discoveredCandidates,selected:p.candidates.length,deferred:p.deferredBeyondCap,retrieved:x.retrieved,failed:x.failed,pending:x.pending,jobs:x.jobs.filter(j=>j.state!=="pending"),reportDigest:x.reportDigest},null,2));if(x.failed||x.retrieved!==Math.min(3,p.candidates.length))process.exit(1)' "$RUNNER_TEMP/kg-depth2-wave.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-generator-recursive-discovery
+          path: ${{ runner.temp }}/kg-depth2-wave.json
+          retention-days: 14

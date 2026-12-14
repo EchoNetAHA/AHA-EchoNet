@@ -1,0 +1,7 @@
+# V33 – avgrenset rekursiv kildeoppdagelse
+
+V32-livekjøring 49320668436 innhentet 15/15 kandidater, 837 617 bytes, 18 vurderingspunkter og 89 utdrag, null feil. V33 leser komplett V32-ledger i read-only-transaksjon og validerer alle kvitteringer. Scanner eksplisitte RFC-referanser i disse originalene. Utelukker både de to baselinekildene og alle første-nivå-kandidatene. Bevarer forelder, hash, linjeposisjoner og arvede gapkoblinger. Arvet gap er et forskningsspor, ikke bevis for relevans.
+
+Maks dybde 2, 12 valgte nye kandidater, inntil tre forespørsler per kjøring. Resten telles som utsatt utenfor cap; ikke automatisk innhentet. Egen recursive.sqlite bindes til første-nivårapport og deterministisk plan. Reservasjon før I/O; feil og usikker reservasjon gjentas ikke automatisk. Samme RFC-ID hentes ikke to ganger i denne forskningskatalogen. Lokal kontrollsum er ikke ekstern autentisering. Ingen global kvote, nye kildeversjoner eller videre rekursjon til dybde 3.
+
+Kjør node scripts/knowledge-generator-recursive-discovery.cjs ABSOLUTE_CYCLE_DIRECTORY [0–3]. 0 viser plan/status; 1–3 reserverer nye jobber. V32 må være komplett og feilfri. CI henter faktiske første-nivå-kilder, oppdager neste nivå og prøver første pulje, deretter identisk statusreplay. Syntetiske tester verifiserer sykliske referanser, arv og unikhet. Andre-nivå-kilder lagres som originalbytes; utdrag, faglig aktualitet, premissintegrering og automatisk drift gjenstår. Ingen betalte kall eller publisering.

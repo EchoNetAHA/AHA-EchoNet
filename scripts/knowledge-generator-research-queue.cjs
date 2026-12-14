@@ -7,6 +7,7 @@ const {validatePacket}=require("./knowledge-generator-review-entry.cjs");
 const {discoverSources}=require("./knowledge-generator-source-discovery.cjs");
 const hash=x=>createHash("sha256").update(x).digest("hex");
 const LIMIT=3,MAX_BYTES=256*1024;
+const byteLimit=c=>c.depth===2?512*1024:MAX_BYTES;
 // Pilot-specific lexical cues, not a semantic relevance or reliability score.
 const cues={rfc8493:/\b(?:hash(?:es|ing)?|checksum(?:s)?|digest(?:s)?|integrity|authentication|signature(?:s)?|sha-?\d+)\b/gi,rfc8785:/\b(?:json|canonical(?:ization)?|serializ(?:ation|e)|unicode|number(?:s)?|sorting|signature(?:s)?|hash(?:es|ing)?)\b/gi};
 const boilerplate=new Set([2119,8174,7841]);
@@ -36,16 +37,16 @@ async function fetchCandidate(c,{transport=globalThis.fetch}={}){
  const signal=AbortSignal.timeout(15000),r=await transport(c.url,{method:"GET",redirect:"error",credentials:"omit",signal,headers:{Accept:"text/plain"}});
  if(!r||r.status!==200||r.redirected||r.url!==c.url||!/^text\/plain(?:\s*;|$)/i.test(r.headers.get("content-type")||"")||!r.body)throw Error("Source response rejected");
  const reader=r.body.getReader(),chunks=[];let size=0;
- try{while(true){signal.throwIfAborted();const {done,value}=await reader.read();if(done)break;if(!(value instanceof Uint8Array))throw Error("Invalid bytes");size+=value.byteLength;if(size>MAX_BYTES)throw Error("Source too large");chunks.push(Buffer.from(value));}}
+ try{while(true){signal.throwIfAborted();const {done,value}=await reader.read();if(done)break;if(!(value instanceof Uint8Array))throw Error("Invalid bytes");size+=value.byteLength;if(size>byteLimit(c))throw Error("Source too large");chunks.push(Buffer.from(value));}}
  catch(e){try{await reader.cancel();}catch{}throw e;}finally{reader.releaseLock();}
  const raw=Buffer.concat(chunks),text=new TextDecoder("utf-8",{fatal:true}).decode(raw);
  if(!text.trim()||text.includes("\0")||!new RegExp("(?:Request for Comments:\\s*|RFC\\s+)"+c.rfcNumber+"\\b","i").test(text.slice(0,4000)))throw Error("RFC identity marker missing");
  return {id:c.id,url:c.url,byteCount:raw.length,sha256:hash(raw),bytesBase64:raw.toString("base64"),status:"retrieved-awaiting-factual-review",relevance:"not-assessed",independence:"not-established",publicationAllowed:false};
 }
 function validateReceipt(c,r){
- if(r?.id!==c.id||r.url!==c.url||r.status!=="retrieved-awaiting-factual-review"||r.relevance!=="not-assessed"||r.independence!=="not-established"||r.publicationAllowed!==false||typeof r.bytesBase64!=="string"||r.bytesBase64.length>Math.ceil(MAX_BYTES/3)*4)throw Error("Invalid candidate receipt");
+ if(r?.id!==c.id||r.url!==c.url||r.status!=="retrieved-awaiting-factual-review"||r.relevance!=="not-assessed"||r.independence!=="not-established"||r.publicationAllowed!==false||typeof r.bytesBase64!=="string"||r.bytesBase64.length>Math.ceil(byteLimit(c)/3)*4)throw Error("Invalid candidate receipt");
  const raw=Buffer.from(r.bytesBase64,"base64");
- if(!raw.length||raw.length>MAX_BYTES||raw.toString("base64")!==r.bytesBase64||raw.length!==r.byteCount||hash(raw)!==r.sha256)throw Error("Invalid candidate bytes");
+ if(!raw.length||raw.length>byteLimit(c)||raw.toString("base64")!==r.bytesBase64||raw.length!==r.byteCount||hash(raw)!==r.sha256)throw Error("Invalid candidate bytes");
  const text=new TextDecoder("utf-8",{fatal:true}).decode(raw);
  if(!text.trim()||text.includes("\0")||!new RegExp("(?:Request for Comments:\\s*|RFC\\s+)"+c.rfcNumber+"\\b","i").test(text.slice(0,4000)))throw Error("Invalid candidate identity marker");
  return {id:r.id,url:r.url,byteCount:r.byteCount,sha256:r.sha256,bytesBase64:r.bytesBase64,status:r.status,relevance:r.relevance,independence:r.independence,publicationAllowed:false};

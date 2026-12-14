@@ -43,7 +43,7 @@ function discoverSources(packet,{result,review}={}){
  const report={version:22,mode:"bounded-reference-discovery",reviewPacketDigest:p.reviewPacketDigest,gaps,knownSources:[...known],distinctReferenceCandidates:ranked.length,candidates:selected,truncated:ranked.length>selected.length,ranking:"gap-link-count-then-source-document-count-then-rfc-number-not-relevance",newSourceDocumentsRetrieved:0,independentApprovals:0,modelCalls:0,publicationAllowed:false,writeEnabled:false,productionEnabled:false};
  return {...report,discoveryDigest:hash(report)};
 }
-module.exports={discoverSources};
+module.exports={discoverSources,scanReferences};
 if(require.main===module){
  try{const fs=require("node:fs");if(process.argv.length!==3)throw Error("Usage: node scripts/knowledge-generator-source-discovery.cjs REVIEW_PACKET");
  const stat=fs.statSync(process.argv[2]);if(!stat.isFile()||stat.size>4*1024*1024)throw Error("Invalid packet size");
