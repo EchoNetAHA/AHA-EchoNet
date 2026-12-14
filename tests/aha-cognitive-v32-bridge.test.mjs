@@ -163,11 +163,11 @@ test('feedback detects revoked source after a wave without claiming evidence acc
 
 
 import {suggestV32Matches} from '../experiments/insight-reasoning/generator-v32-matching.mjs';
-function matchingFixture(question='Hvordan kan hashverdier og integritet undersøkes?'){
+function matchingFixture(question='Hvordan kan hashverdier, integritet og kanonisering undersøkes?'){
  const f=fixture();
  const candidates=f.report.jobs.map(j=>({id:j.id,url:'https://www.rfc-editor.org/rfc/'+j.id+'.txt',gapIds:['fixture-gap']}));
  const discovery=seal({version:22,mode:'bounded-reference-discovery',reviewPacketDigest:hash('packet'),gaps:[{id:'fixture-gap',question:'Investigate hash integrity and signatures'}],candidates,modelCalls:0,publicationAllowed:false,productionEnabled:false,writeEnabled:false},'discoveryDigest');
- const plan=seal({version:23,mode:'bounded-rfc-research-queue',reviewPacketDigest:discovery.reviewPacketDigest,sourceDiscoveryDigest:discovery.discoveryDigest,candidates:candidates.map((c,i)=>({...c,priority:i+1,signals:[{words:i===4?['hash','integrity']:['signature']}]})),publicationAllowed:false,productionEnabled:false},'planDigest');
+ const plan=seal({version:23,mode:'bounded-rfc-research-queue',reviewPacketDigest:discovery.reviewPacketDigest,sourceDiscoveryDigest:discovery.discoveryDigest,candidates:candidates.map((c,i)=>({...c,priority:i+1,signals:[{words:i===4?['hash','integrity','canonicalization']:['signature']}]})),publicationAllowed:false,productionEnabled:false},'planDigest');
  f.report.planDigest=plan.planDigest;f.report=reseal(f.report);f.approvals.planDigest=plan.planDigest;
  const mapped=mappedFeedback({...f,plan,candidateId:'rfc8259',question});
  return {...mapped,discovery,researchId:mapped.mapping.researchId,allowTestReport:true};
@@ -175,10 +175,10 @@ function matchingFixture(question='Hvordan kan hashverdier og integritet unders�
 test('matching supports bounded Norwegian/English terms, excludes parent sources and emits only unapproved drafts',()=>{
  const f=matchingFixture(),r=suggestV32Matches(f);
  assert.equal(r.status,'matching_suggestions_ready');assert.equal(r.suggestions.length,1);
- assert.equal(r.suggestions[0].sourceId,'rfc8259');assert.deepEqual(r.suggestions[0].signals.referenceTerms,['hash','integrity']);
+ assert.equal(r.suggestions[0].sourceId,'rfc8259');assert.deepEqual(r.suggestions[0].signals.referenceTerms,['canonicalization','hash','integrity']);
  assert.equal(r.suggestions[0].action,'consider_targeted_retrieval');assert.equal(r.suggestions[0].mappingDraft.editorialApproval,false);
  assert.equal(r.networkRequests,0);assert.equal(r.modelCalls,0);
- assert.throws(()=>planV32Feedback({...f,mapping:r.suggestions[0].mappingDraft}),/v32_read_only_report_required/);
+ assert.throws(()=>planV32Feedback({...f,mapping:r.suggestions[0].mappingDraft,allowTestReport:false}),/v32_read_only_report_required/);
  assert.throws(()=>planV32Feedback({...f,mapping:r.suggestions[0].mappingDraft,allowTestReport:true}),/feedback_mapping_required/);
 });
 test('direct RFC reference can locate a retrieved candidate and reuse its existing material',()=>{
