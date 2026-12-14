@@ -136,3 +136,17 @@ export async function runSourceCollectionRound(journal,contexts,{archiveDirector
  }
  return {archived:receipts.length,receipts,held,source_requests:requests,model_calls:0,production_jobs:0,publication_allowed:false};
 }
+
+// Rebuild the original authorized request and compare its identity against
+// a collected receipt. The journal is local trusted-operator state, not a signature.
+export function verifyCollectedResearch({snapshot,context,source_id}={}){
+ try{
+  const s=validate(snapshot),expected=current(context);
+  const row=s.rows.find(r=>r.id===expected.id);
+  if(!row||row.state!=="collected"||row.requestHash!==expected.requestHash||row.sourceHash!==expected.sourceHash)return {status:"blocked",reason:"collection_not_current"};
+  const receipt=row.receipts.find(r=>r.source_id===source_id);
+  if(!receipt)return {status:"blocked",reason:"collection_receipt_missing"};
+  const request=prepareGeneratorRequest(context).request;
+  return {status:"collected_research_current",request,receipt:structuredClone(receipt),journal_id:row.id,model_calls:0};
+ }catch{return {status:"blocked",reason:"invalid_or_unapproved_collection"};}
+}
