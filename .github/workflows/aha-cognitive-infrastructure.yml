@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs tests/aha-cognitive-scheduled.test.mjs tests/aha-cognitive-corpus.test.mjs tests/aha-cognitive-evaluation-preflight.test.mjs
+      - run: node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs tests/aha-cognitive-scheduled.test.mjs tests/aha-cognitive-corpus.test.mjs tests/aha-cognitive-evaluation-preflight.test.mjs tests/aha-cognitive-memory-comparison.test.mjs
       - name: Verify integrated current generator compatibility (offline transport)
         env:
           AHA_GENERATOR_ROOT: .
