@@ -1,0 +1,69 @@
+name: AHA mechanism development comparison (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  mechanism-comparison:
+    if: >-
+      github.event.label.name == 'aha-mechanism-trial-opt-in' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: aha-mechanism-trial-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies and run offline research tests
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test experiments/insight-reasoning/*.test.mjs
+      - name: Run six public development cases, at most eighteen requests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AHA_RESEARCH_MODEL: ${{ vars.AHA_RESEARCH_MODEL || 'gpt-4.1-mini' }}
+          AHA_PUBLIC_RESEARCH_OPT_IN: 'yes'
+        run: |
+          mkdir -p "$RUNNER_TEMP/aha-mechanism"
+          node experiments/insight-reasoning/run-mechanism-trial.mjs > "$RUNNER_TEMP/aha-mechanism/results.jsonl"
+      - name: Prepare separate reviewer and coordinator material
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/aha-mechanism"
+          if [ ! -s "$dir/results.jsonl" ]; then exit 0; fi
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import {randomBytes} from "node:crypto";
+            import {packMechanismReview} from "./experiments/insight-reasoning/mechanism-review.mjs";
+            const dir=process.env.RUNNER_TEMP+"/aha-mechanism";
+            const rows=fs.readFileSync(dir+"/results.jsonl","utf8").split("\n").filter(Boolean).map(JSON.parse);
+            const corpus=JSON.parse(fs.readFileSync("experiments/insight-reasoning/development-transfer-public.json","utf8"));
+            const {sheet,key,errors}=packMechanismReview({rows,corpus,secret:randomBytes(32).toString("hex")});
+            fs.writeFileSync(dir+"/reviewer.json",JSON.stringify(sheet,null,2));
+            fs.writeFileSync(dir+"/coordinator.json",JSON.stringify({key,errors},null,2));
+            console.log(JSON.stringify({complete_pairs:sheet.length,incomplete_cases:errors.length,independent_review_required:true}));
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aha-mechanism-reviewer
+          path: ${{ runner.temp }}/aha-mechanism/reviewer.json
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aha-mechanism-coordinator
+          path: ${{ runner.temp }}/aha-mechanism/coordinator.json
+          if-no-files-found: ignore
+          retention-days: 3
