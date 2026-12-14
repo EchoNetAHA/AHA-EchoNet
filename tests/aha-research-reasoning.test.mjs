@@ -21,3 +21,4 @@ import "../experiments/insight-reasoning/tankekraft-queue.test.mjs";
 import "../experiments/insight-reasoning/graph-signals.test.mjs";
 import "../experiments/insight-reasoning/concept-discovery.test.mjs";
 import "../experiments/insight-reasoning/tankekraft-work-register.test.mjs";
+import "../experiments/insight-reasoning/concept-memory.test.mjs";
