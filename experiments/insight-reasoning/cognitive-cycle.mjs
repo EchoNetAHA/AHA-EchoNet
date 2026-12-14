@@ -9,9 +9,10 @@ import {runCatalogCase} from "./hosted-catalog-proposal.mjs";
 export function planCognitiveCycle({agenda,...options}){
  const work=discoverWork(options);
  const current=reconcileResearchAgenda({agenda,documents:options.documents,completeSnapshot:options.completeSnapshot??false});
- return {state:work.state,agenda:current,added:work.added,
-  tasks:selectWork({state:work.state,documents:options.documents,graph:options.graph,graphApi:options.graphApi,limit:6}),
-  research:currentResearch({agenda:current,documents:options.documents}),
+ const tasks=selectWork({state:work.state,documents:options.documents,graph:options.graph,graphApi:options.graphApi,limit:6});
+ const research=currentResearch({agenda:current,documents:options.documents});
+ return {state:work.state,agenda:current,added:work.added,tasks,research,
+  continuation:prioritizeContinuation({state:work.state,documents:options.documents,tasks,research}),
   policy:{model_calls:0,canonical_write:false,signals_are_evidence:false}};
 }
 const blocked=(reason,calls=0)=>({status:"blocked",reason,delegations:calls,canonical_write:false});
@@ -62,4 +63,23 @@ export function approveCognitiveResearch({agenda,documents,id,now,editorialAppro
  const handoff=prepareGeneratorRequest({...routing,agenda:next.agenda,documents,id,editorialApproval});
  if(handoff.status!=="ready_for_generator_review")return {...handoff,agenda};
  return {...handoff,agenda:next.agenda};
+}
+
+// A derived view of current work, not another queue. Open source tasks resume
+// before new discovery at equal age. Research proposals need human review;
+// queued/collecting work is only a hint to the existing generator worker.
+export function prioritizeContinuation({state,documents,tasks,research,limit=6}){
+ if(!Number.isInteger(limit)||limit<1||limit>24)throw Error("invalid_continuation_limit");
+ const active=research.filter(r=>["proposed","queued","collecting","review"].includes(r.state));
+ const parents=new Set(research.map(r=>r.parent_task_id));
+ const byId=new Map(documents.map(d=>[d.id,d]));
+ const visible=r=>r.refs.every(ref=>{const d=byId.get(ref.id);return d?.approved_for_local_analysis===true&&d.revision===ref.revision&&d.url===ref.url&&[d,d.meta].every(x=>!x||!(x.private||x.sensitive||x.private_psychology||x.deleted||x.deleted_at||x.deletedAt||x.archived||["deleted","archived","rejected"].includes(x.status)));});
+ const rows=[
+  ...active.map(r=>({id:r.id,kind:r.state==="proposed"?"review_hypothesis":r.state==="review"?"review_evidence":r.state==="queued"?"generator_collection":"check_generator_progress",priority:r.priority,created_at:r.created_at,resume:true})),
+  ...state.associations.rows.filter(r=>["curating","review"].includes(r.state)&&!parents.has(r.id)&&visible(r)).map(r=>({id:r.id,kind:r.state==="curating"?"resume_curation":"review_source_pair",priority:1,created_at:r.created_at,resume:true})),
+  ...tasks.filter(r=>!parents.has(r.id)).map(r=>({id:r.id,kind:r.work_kind==="graph_investigation"?"investigate_graph_signal":"open_source_pair",priority:r.priority,created_at:r.created_at,resume:false}))
+ ];
+ // Oldest work first prevents starvation. No similarity or priority score
+ // is interpreted as factual confidence or model permission.
+ return rows.sort((a,b)=>a.created_at-b.created_at||Number(b.resume)-Number(a.resume)||b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,limit);
 }
