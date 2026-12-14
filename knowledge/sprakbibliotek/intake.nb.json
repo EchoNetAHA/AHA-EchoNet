@@ -29,7 +29,8 @@
     "ordskatt_17",
     "ordskatt_18",
     "ordskatt_19",
-    "ordskatt_20"
+    "ordskatt_20",
+    "ordskatt_21"
   ],
   "entries": [
     {
@@ -65679,6 +65680,1041 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01598",
+      "headword": "gadd",
+      "original_forms": [
+        "gadd"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dødt tre som fremdeles står oppreist; dialektalt også tørr, harpiksholdig furu.",
+      "sources": [
+        {
+          "title": "NAOB – gadd",
+          "url": "https://naob.no/ordbok/gadd_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gaddr (spiss).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gadd",
+            "url": "https://naob.no/ordbok/gadd_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01599",
+      "headword": "kvae",
+      "original_forms": [
+        "kvae"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klebrig harpiksblanding som skilles ut fra nåletrær.",
+      "sources": [
+        {
+          "title": "NAOB – kvae",
+          "url": "https://naob.no/ordbok/kvae",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kvaða eller kváða; dialektalt kåe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kvae",
+            "url": "https://naob.no/ordbok/kvae",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01600",
+      "headword": "sevje",
+      "original_forms": [
+        "sevje"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plantesaft i trærnes og buskenes ytre vedlag, særlig om våren.",
+      "sources": [
+        {
+          "title": "NAOB – sevje",
+          "url": "https://naob.no/ordbok/sevje_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av norrønt safi; beslektet med saft.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sevje",
+            "url": "https://naob.no/ordbok/sevje_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01601",
+      "headword": "bast",
+      "original_forms": [
+        "bast"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiberholdig sjikt innenfor barken; også materiale til tau og fletting.",
+      "sources": [
+        {
+          "title": "NAOB – bast",
+          "url": "https://naob.no/ordbok/bast_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Germansk arveord fra norrønt bast.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bast",
+            "url": "https://naob.no/ordbok/bast_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01602",
+      "headword": "løv",
+      "original_forms": [
+        "løv",
+        "lauv"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bladverk på busker og trær, betraktet samlet.",
+      "sources": [
+        {
+          "title": "NAOB – løv",
+          "url": "https://naob.no/ordbok/l%C3%B8v",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk løv fra gammeldansk løff, tilsvarende norrønt lauf; jf. lauv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – løv",
+            "url": "https://naob.no/ordbok/l%C3%B8v",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01603",
+      "headword": "bark",
+      "original_forms": [
+        "bark",
+        "bork"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beskyttende ytre vev rundt vedlaget hos trær og busker.",
+      "sources": [
+        {
+          "title": "NAOB – bark",
+          "url": "https://naob.no/ordbok/bark_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt bǫrkr (genitiv barkar); jf. bork.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bark",
+            "url": "https://naob.no/ordbok/bark_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01604",
+      "headword": "kvist",
+      "original_forms": [
+        "kvist"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tynn avgrening på et tre eller en busk; også merket etter en gren i trevirke.",
+      "sources": [
+        {
+          "title": "NAOB – kvist",
+          "url": "https://naob.no/ordbok/kvist",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kvistr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kvist",
+            "url": "https://naob.no/ordbok/kvist",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01605",
+      "headword": "osp",
+      "original_forms": [
+        "osp",
+        "asp"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Løvtre i vierfamilien med runde, buktete blader (Populus tremula).",
+      "sources": [
+        {
+          "title": "NAOB – osp",
+          "url": "https://naob.no/ordbok/osp",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ǫsp; jf. asp.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – osp",
+            "url": "https://naob.no/ordbok/osp",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01606",
+      "headword": "hegg",
+      "original_forms": [
+        "hegg"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tre eller stor busk i rosefamilien med velduftende hvite blomsterklaser (Prunus padus).",
+      "sources": [
+        {
+          "title": "NAOB – hegg",
+          "url": "https://naob.no/ordbok/hegg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt heggr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hegg",
+            "url": "https://naob.no/ordbok/hegg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01607",
+      "headword": "rogn",
+      "original_forms": [
+        "rogn"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Løvtre med finnete blader og røde bærepler (Sorbus aucuparia).",
+      "sources": [
+        {
+          "title": "NAOB – rogn",
+          "url": "https://naob.no/ordbok/rogn_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt reynir; jf. raun.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rogn",
+            "url": "https://naob.no/ordbok/rogn_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01608",
+      "headword": "selje",
+      "original_forms": [
+        "selje"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tre eller busk i vierfamilien som blomstrer før bladene springer ut (Salix caprea).",
+      "sources": [
+        {
+          "title": "NAOB – selje",
+          "url": "https://naob.no/ordbok/selje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt selja, beslektet med latin salix.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – selje",
+            "url": "https://naob.no/ordbok/selje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01609",
+      "headword": "vier",
+      "original_forms": [
+        "vier"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for busker og mindre trær i slekten Salix.",
+      "sources": [
+        {
+          "title": "NAOB – vier",
+          "url": "https://naob.no/ordbok/vier",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt víðir, beslektet med vidje.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vier",
+            "url": "https://naob.no/ordbok/vier",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01610",
+      "headword": "einer",
+      "original_forms": [
+        "einer"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nålebærende busk eller lite tre med bærkongler (Juniperus communis).",
+      "sources": [
+        {
+          "title": "NAOB – einer",
+          "url": "https://naob.no/ordbok/einer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt einir; eldre opphav er uvisst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – einer",
+            "url": "https://naob.no/ordbok/einer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01611",
+      "headword": "hassel",
+      "original_forms": [
+        "hassel"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nøttebærende busk eller lite tre (Corylus avellana).",
+      "sources": [
+        {
+          "title": "NAOB – hassel",
+          "url": "https://naob.no/ordbok/hassel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hasl.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hassel",
+            "url": "https://naob.no/ordbok/hassel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01612",
+      "headword": "furu",
+      "original_forms": [
+        "furu"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bartre med nåler i par og rødbrun bark øverst på stammen (Pinus sylvestris).",
+      "sources": [
+        {
+          "title": "NAOB – furu",
+          "url": "https://naob.no/ordbok/furu",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt furu, oblik form av fura.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – furu",
+            "url": "https://naob.no/ordbok/furu",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01613",
+      "headword": "gran",
+      "original_forms": [
+        "gran"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bartre med enkeltsittende, spisse nåler og hengende kongler; også slekten Picea.",
+      "sources": [
+        {
+          "title": "NAOB – gran",
+          "url": "https://naob.no/ordbok/gran_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt grǫn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gran",
+            "url": "https://naob.no/ordbok/gran_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01614",
+      "headword": "kjuke",
+      "original_forms": [
+        "kjuke"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vedlevende poresopp, ofte med et fruktlegeme som sitter direkte på stammen.",
+      "sources": [
+        {
+          "title": "NAOB – kjuke",
+          "url": "https://naob.no/ordbok/kjuke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Grunnbetydningen er klump; jf. islandsk kjúka (knoke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjuke",
+            "url": "https://naob.no/ordbok/kjuke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01615",
+      "headword": "lyng",
+      "original_forms": [
+        "lyng"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dvergbusk i lyngfamilien eller en plante med tilsvarende vekstform.",
+      "sources": [
+        {
+          "title": "NAOB – lyng",
+          "url": "https://naob.no/ordbok/lyng",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt lyng.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lyng",
+            "url": "https://naob.no/ordbok/lyng",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01616",
+      "headword": "bregne",
+      "original_forms": [
+        "bregne"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Karsporeplante som hører til bregnene.",
+      "sources": [
+        {
+          "title": "NAOB – bregne",
+          "url": "https://naob.no/ordbok/bregne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med brake og burkne; jf. svensk bräken og engelsk brake.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bregne",
+            "url": "https://naob.no/ordbok/bregne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01617",
+      "headword": "starr",
+      "original_forms": [
+        "starr"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plante i starrslekten Carex, ofte med grasliknende blader.",
+      "sources": [
+        {
+          "title": "NAOB – starr",
+          "url": "https://naob.no/ordbok/starr",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stǫrr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – starr",
+            "url": "https://naob.no/ordbok/starr",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01618",
+      "headword": "turt",
+      "original_forms": [
+        "turt"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Høy flerårig urt med blå blomsterkurver og flikete blader (Cicerbita alpina).",
+      "sources": [
+        {
+          "title": "NAOB – turt",
+          "url": "https://naob.no/ordbok/turt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – turt",
+            "url": "https://naob.no/ordbok/turt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01619",
+      "headword": "kvann",
+      "original_forms": [
+        "kvann"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Aromatisk urt i skjermplantefamilien (Angelica archangelica).",
+      "sources": [
+        {
+          "title": "NAOB – kvann",
+          "url": "https://naob.no/ordbok/kvann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hvǫnn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kvann",
+            "url": "https://naob.no/ordbok/kvann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01620",
+      "headword": "mjødurt",
+      "original_forms": [
+        "mjødurt"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flerårig urt med velduftende, gulhvite blomster (Filipendula ulmaria).",
+      "sources": [
+        {
+          "title": "NAOB – mjødurt",
+          "url": "https://naob.no/ordbok/mj%C3%B8durt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Navnet viser til tidligere bruk ved brygging av mjød.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mjødurt",
+            "url": "https://naob.no/ordbok/mj%C3%B8durt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01621",
+      "headword": "burot",
+      "original_forms": [
+        "burot"
+      ],
+      "batches": [
+        "ordskatt_21"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flerårig urt i kurvplantefamilien med finnete blader (Artemisia vulgaris).",
+      "sources": [
+        {
+          "title": "NAOB – burot",
+          "url": "https://naob.no/ordbok/burot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er trolig beslektet med bunke; andreleddet er rot.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – burot",
+            "url": "https://naob.no/ordbok/burot",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -65740,7 +66776,8 @@
     "ordskatt_17": "Ordskatten – erkjennelse, tanke og forestillingsevne",
     "ordskatt_18": "Ordskatten – bevegelse, kroppsspråk og uttrykk",
     "ordskatt_19": "Ordskatten – landskap og terreng",
-    "ordskatt_20": "Ordskatten – vær og naturfenomener"
+    "ordskatt_20": "Ordskatten – vær og naturfenomener",
+    "ordskatt_21": "Ordskatten – skog, trær og vegetasjon"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
