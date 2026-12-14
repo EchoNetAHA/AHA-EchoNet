@@ -37,3 +37,4 @@ import "../experiments/insight-reasoning/investigation-followup.test.mjs";
 import "../experiments/insight-reasoning/research-agenda.test.mjs";
 import "../experiments/insight-reasoning/generator-research-handoff.test.mjs";
 import "../experiments/insight-reasoning/generator-review-bridge.test.mjs";
+import "../experiments/insight-reasoning/research-checkpoint.test.mjs";
