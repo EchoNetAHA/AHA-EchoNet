@@ -93,3 +93,15 @@ erstatter de beholdte fingeravtrykkene; tilbakekalte eller foreldede
 innsikter faller da ut. To regresjonstester dekker flere utilgjengelige
 kjøringer, endring uten revisjon, og tilbakekalt kilde ved gjenoppretting.
 Ingen nye modeller, lagringsregistre eller produksjonskoblinger.
+
+## V6 – videreføring av grafundersøkelser
+
+Åpnede grafundersøkelser inngår nå i den eksisterende avledede
+Tankekraft-prioriteringen, med egne handlinger for videre undersøkelse
+og gjennomgang. En pågående undersøkelse kan åpnes igjen uten å
+opprette en ny oppgave eller endre tidspunktet for siste statusendring.
+Signalet må fortsatt observeres og alle refererte noder må være godkjente
+og ha samme revisjon. Midlertidig fravær av signalet suspenderer oppgaven;
+endret revisjon eller tilbakekalling håndteres av eksisterende register.
+Grafrelasjoner er fortsatt ikke kildebelegg og gir ikke modelltilgang.
+Tre nye regresjonstester bruker en deterministisk grafdiagnostikk.
