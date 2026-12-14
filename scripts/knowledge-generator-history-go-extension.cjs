@@ -15,7 +15,7 @@ function validateExtension(x){
  const ids=new Set(x.products.map(p=>p.id)),ev=new Map(x.evidence.map(e=>[e.proposalId,e])),src=new Map(x.sources.map(s=>[s.id,s]));
  if(ids.size!==x.products.length||ev.size!==x.evidence.length||src.size!==x.sources.length||x.products.length!==x.summary.products||ev.size!==x.summary.claims||src.size!==x.summary.sources)throw Error("Extension membership mismatch");
  for(const e of x.evidence){
-  if(!src.has(e.sourceId)||src.get(e.sourceId).sha256!==e.sourceSha256||e.status!=="proposed-not-active"||e.modelEligible!==false||!sha(e.itemDigest)||!sha(e.evidence?.digest)||!sha(e.evidence?.context?.digest))throw Error("Evidence source binding mismatch");
+  if(typeof e.premiseId!=="string"||!e.premiseId||e.relation!=="qualifies"||!src.has(e.sourceId)||src.get(e.sourceId).sha256!==e.sourceSha256||e.status!=="proposed-not-active"||e.modelEligible!==false||!sha(e.itemDigest)||!sha(e.evidence?.digest)||!sha(e.evidence?.context?.digest))throw Error("Evidence source binding mismatch");
  }
  for(const p of x.products){
   if(p.reviewStatus!=="awaiting-independent-review"||!["proposed-extension","held-for-reconciliation"].includes(p.disposition)||p.runtimeAllowed!==false||!Array.isArray(p.content.proposalIds)||!p.content.proposalIds.length||!Array.isArray(p.provenance)||p.provenance.length!==p.content.proposalIds.length)throw Error("Invalid extension product");

@@ -5,9 +5,9 @@ const {blobHash}=require("../scripts/knowledge-generator-target-preview.cjs");
 const observed=require("../data/kunnskapsgenerator/target-observation.v20.json");
 const manifest=require("../data/kunnskapsgenerator/editorial-findings.v36.json");
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
-const proposals=manifest.findings.map(f=>({id:"kg-v36:"+f.id,sourceId:f.sourceId,sourceSha256:f.sha256,section:f.section,itemDigest:"a".repeat(64),evidence:{startLine:2,endLine:2,digest:"b".repeat(64),context:{digest:"c".repeat(64)}},text:f.text,limitation:f.limitation,status:"proposed-not-active",modelEligible:false}));
+const proposals=manifest.findings.map(f=>({id:"kg-v36:"+f.id,sourceId:f.sourceId,sourceSha256:f.sha256,section:f.section,itemDigest:"a".repeat(64),evidence:{startLine:2,endLine:2,digest:"b".repeat(64),context:{digest:"c".repeat(64)}},text:f.text,relation:f.relation,currencyStatus:"not-fully-reviewed",limitation:f.limitation,status:"proposed-not-active",modelEligible:false}));
 const sources=[...new Set(proposals.map(p=>p.sourceId))].map(id=>({id,sha256:proposals.find(p=>p.sourceId===id).sourceSha256,proposalIds:proposals.filter(p=>p.sourceId===id).map(p=>p.id)}));
-const body={version:39,mode:"revised-dossier-review-candidate",groups:[{proposals}],sources,acceptedRevisions:0,modelEligible:false,publicationAllowed:false};
+const body={version:39,mode:"revised-dossier-review-candidate",groups:[...new Set(manifest.findings.map(f=>f.gapId))].map(gapId=>({premiseId:gapId.slice("kg-v22:".length),proposals:proposals.filter(p=>manifest.findings.find(f=>"kg-v36:"+f.id===p.id).gapId===gapId)})),sources,acceptedRevisions:0,modelEligible:false,publicationAllowed:false};
 const d={...body,dossierDigest:hash(body)};
 const snapshot={repository:observed.repository,chapterId:observed.chapterId,commit:"1".repeat(40),files:observed.files.map((f,i)=>{
  const obj={chapter_id:observed.chapterId};
