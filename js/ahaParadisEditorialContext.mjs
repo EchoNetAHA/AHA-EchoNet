@@ -27,6 +27,7 @@ export function selectEditorialAtlas(context,atlasId){ensure(ids.has(atlasId)&&(
 export async function sha256(text){const bytes=new TextEncoder().encode(text);return [...new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes))].map(n=>n.toString(16).padStart(2,"0")).join("");}
 export async function prepareEditorialAnalysis(context,input){
  const selected=selectEditorialAtlas(context,input.atlas_id);
+ const focus=input.analysis_focus??"general";ensure(["general","ideological_premises"].includes(focus),"invalid_analysis_focus");
  ensure(input.rights_confirmed===true&&input.public_editorial_only===true,"explicit_source_attestation_required");
  ensure(str(input.title,240)&&url(input.url)&&date(input.published_at)&&str(input.text,SEMANTIC_MODEL_MAX_SOURCE_CHARS),"invalid_primary_source");
  const keys=input.reference_ids||[];ensure(limited(keys,8)&&unique(keys),"invalid_reference_selection");
@@ -35,8 +36,8 @@ export async function prepareEditorialAnalysis(context,input){
  const source={schema:"paradisavisa.editorial-source.v1",atlas_id:input.atlas_id,title:input.title,url:new URL(input.url).href,published_at:input.published_at,text:input.text,rights_confirmed:true,public_editorial_only:true};
  const hash=await sha256(source.text);
  // Reference material is deliberately not injected into source text. The canonical model instruction permits evidence only from SOURCE_TEXT.
- const payload={format:SEMANTIC_MODEL_SCHEMA,text:source.text,context:{source_app:"Paradisavisa",scope:"public_editorial",atlas_id:source.atlas_id,source_url:source.url,source_sha256:hash,reference_policy:"untrusted_reference_context_only_not_evidence",atlas_references:keys.map(k=>({id:k,...available.get(k)}))}};
- return {source,source_sha256:hash,payload};
+ const payload={format:SEMANTIC_MODEL_SCHEMA,text:source.text,context:{source_app:"Paradisavisa",scope:"public_editorial",atlas_id:source.atlas_id,source_url:source.url,source_sha256:hash,reference_policy:"untrusted_reference_context_only_not_evidence",...(focus==="ideological_premises"?{analysis_focus:focus}:{}),atlas_references:keys.map(k=>({id:k,...available.get(k)}))}};
+ return {source,source_sha256:hash,payload,analysis_focus:focus};
 }
 export async function analyzeEditorialContext(context,input,{baseUrl,allowPaidRequest=false,fetchImpl=globalThis.fetch,timeoutMs=45000}={}){
  ensure(allowPaidRequest===true,"explicit_paid_request_required");
@@ -48,5 +49,5 @@ export async function analyzeEditorialContext(context,input,{baseUrl,allowPaidRe
  const env=await response.json();
  ensure(env?.ok===true&&env.schema===SEMANTIC_MODEL_CONTRACT&&str(env.model,240)&&str(env.response_id,240)&&["source_text_returned","canonical_write","persistent_write","meta_write","synthesis_allowed"].every(k=>env.policy?.[k]===false)&&!Object.hasOwn(env,"source_text")&&!Object.hasOwn(env,"raw_model_output"),"invalid_aha_envelope");
  const analysis=requireValidSemanticModelPayload(env.analysis,prepared.source.text);
- return {schema:"aha.paradisavisa.editorial-result.v1",status:"pending_editorial_review",source:{atlas_id:prepared.source.atlas_id,title:prepared.source.title,url:prepared.source.url,published_at:prepared.source.published_at,sha256:prepared.source_sha256},reference_ids:[...(input.reference_ids||[])],response:{ok:true,schema:SEMANTIC_MODEL_CONTRACT,analysis,model:env.model,response_id:env.response_id,policy:{source_text_returned:false,canonical_write:false,persistent_write:false,meta_write:false,synthesis_allowed:false}}};
+ return {schema:"aha.paradisavisa.editorial-result.v1",status:"pending_editorial_review",...(prepared.analysis_focus==="ideological_premises"?{analysis_focus:prepared.analysis_focus}:{}),source:{atlas_id:prepared.source.atlas_id,title:prepared.source.title,url:prepared.source.url,published_at:prepared.source.published_at,sha256:prepared.source_sha256},reference_ids:[...(input.reference_ids||[])],response:{ok:true,schema:SEMANTIC_MODEL_CONTRACT,analysis,model:env.model,response_id:env.response_id,policy:{source_text_returned:false,canonical_write:false,persistent_write:false,meta_write:false,synthesis_allowed:false}}};
 }
