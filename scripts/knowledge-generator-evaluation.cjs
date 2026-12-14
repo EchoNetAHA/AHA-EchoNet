@@ -12,6 +12,10 @@ function buildEvaluation(packet,result){
  if(result?.version!==17||result.stage!=="candidate-awaiting-independent-review"||result.independentReview!=="not-reviewed"||result.publicationAllowed!==false||result.productionEnabled!==false||result.evidenceDigest!==p.evidenceDigest||result.dossierDigest!==p.dossierDigest||!equal(result.evidence,e.evidence)||execution?.modelCalls!==1||!text(execution.model,100)||!text(execution.budgetId,96)||!(execution.providerResponseId===null||text(execution.providerResponseId,256)))throw Error("Model result does not match review packet");
  const original=envelope(dossier,result.draft?.content,"provider-response");
  if(!equal(original,result.draft))throw Error("Model draft envelope mismatch");
+ return buildContentEvaluation(p,original.content,result);
+}
+function buildContentEvaluation(packet,content,result){
+ const p=validatePacket(packet),e=prepare(p.report);
  const sourceById=new Map(e.evidence.map(s=>[s.id,s])),premiseById=new Map(dossier.premises.map(s=>[s.id,s]));
  const items=[];
  function add(key,content,premiseIds){
@@ -19,13 +23,16 @@ function buildEvaluation(packet,result){
   const sources=[...new Set(premises.flatMap(x=>x.sourceIds))].map(id=>sourceById.get(id));
   items.push({key,itemDigest:hash({key,content,premiseIds}),content,premiseIds,premises,sources,status:"pending-review"});
  }
- add("title",original.content.title,[]);
- for(const field of ["article","terms","quiz","limitations"])original.content[field].forEach((item,i)=>add(field+":"+i,item,field==="limitations"?[]:item.premiseIds));
+ add("title",content.title,[]);
+ for(const field of ["article","terms","quiz","limitations"])content[field].forEach((item,i)=>add(field+":"+i,item,field==="limitations"?[]:item.premiseIds));
  const evaluationDigest=hash({reviewPacketDigest:p.reviewPacketDigest,resultDigest:hash(result),items});
  return {version:19,mode:"editorial-evaluation-queue",evaluationDigest,reviewPacketDigest:p.reviewPacketDigest,resultDigest:hash(result),items,reviewedItems:0,independentApprovals:0,publicationAllowed:false,writeEnabled:false,productionEnabled:false};
 }
 function assessEvaluation(packet,result,review){
- const q=buildEvaluation(packet,result),p=validatePacket(packet);
+ return assessContentEvaluation(packet,buildEvaluation(packet,result),review);
+}
+function assessContentEvaluation(packet,q,review){
+ const p=validatePacket(packet);
  if(review?.version!==19||review.evaluationDigest!==q.evaluationDigest||!text(review.reviewerId,96)||review.method!=="editorial-attestation-not-independently-authenticated"||!Array.isArray(review.checks)||review.checks.length!==q.items.length)throw Error("Complete bound review required");
  const sourceText=new Map(p.sources.map(s=>[s.id,s.text])),checks=new Map();
  for(const c of review.checks){
@@ -49,4 +56,4 @@ function assessEvaluation(packet,result,review){
  const summary={supported:assessed.filter(i=>i.status==="supported-for-draft").length,needsRevision:assessed.filter(i=>i.status==="needs-revision").length,unsupported:assessed.filter(i=>i.status==="unsupported").length};
  return {version:19,mode:"editorial-qa-only",evaluationDigest:q.evaluationDigest,reviewPacketDigest:p.reviewPacketDigest,resultDigest:q.resultDigest,reviewerId:review.reviewerId,reviewedItems:assessed.length,summary,items:assessed,insightBridge:{mode:"editorial-qa-only",gapOrigin:"model-draft-editorial-review-not-live-insight",gaps,qaReferences,approvedInsights:0,productionJobs:0,writeEnabled:false},independentApprovals:0,publicationAllowed:false,writeEnabled:false,productionEnabled:false,blockers:["independent-semantic-review-required","fresh-target-duplicate-check-required","owner-approval-required","target-ci-required"]};
 }
-module.exports={buildEvaluation,assessEvaluation};
+module.exports={buildEvaluation,assessEvaluation,buildContentEvaluation,assessContentEvaluation};

@@ -53,7 +53,7 @@ function assessSourceReview(packet,queue,review,options={}){
  const proposedPremises=items.filter(i=>["supports","qualifies","contradicts"].includes(i.assessment.status)).map(i=>({id:"kg-v24:"+i.itemDigest,sourceId:i.sourceId,sourceSha256:i.sourceSha256,gapId:i.gapId,relation:i.assessment.status,proposedInterpretation:i.assessment.reason,limitation:i.assessment.limitation,excerptDigests:i.assessment.excerptDigests,status:"pending-independent-factual-and-currency-review",publicationAllowed:false}));
  return {version:24,mode:"editorial-source-assessment",reviewDigest:q.reviewDigest,reviewerId:review.reviewerId,items,reviewedItems:items.length,proposedPremises,acceptedNewPremises:0,independentApprovals:0,publicationAllowed:false,writeEnabled:false,productionEnabled:false};
 }
-module.exports={buildSourceReview,assessSourceReview};
+module.exports={buildSourceReview,assessSourceReview,passages};
 if(require.main===module){
  try{const fs=require("node:fs");if(process.argv.length!==4)throw Error("Usage: node scripts/knowledge-generator-source-review.cjs PACKET QUEUE");
  const load=f=>{const s=fs.statSync(f);if(!s.isFile()||s.size<1||s.size>8*1024*1024)throw Error("Invalid input size");return JSON.parse(fs.readFileSync(f,"utf8"));};
