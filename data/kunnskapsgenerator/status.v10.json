@@ -1,0 +1,334 @@
+{
+  "version": 10,
+  "mode": "versioned-offline-status",
+  "snapshotDate": "2026-12-14",
+  "liveStatus": "not-connected",
+  "productionEnabled": false,
+  "coverageKnown": false,
+  "summary": {
+    "registered": 18,
+    "observed": 18,
+    "blocked": 10,
+    "overlap": 5,
+    "candidates": 3,
+    "approved": 0,
+    "published": 0,
+    "simulated": 10,
+    "peakSimulated": 3,
+    "proposedGaps": 2,
+    "qaReferences": 3,
+    "activeWorkers": null
+  },
+  "surfaces": [
+    {
+      "id": "fagverk",
+      "label": "Fagverkene",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "akademi-skrivekunst",
+      "label": "Skrivekunstakademiet",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "atlas-dikotomi",
+      "label": "Dikotomiatlas",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "hg-place",
+      "label": "History Go – PlaceCard",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "hg-stories",
+      "label": "History Go – historier",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "hg-people",
+      "label": "History Go – personer",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "hg-quiz",
+      "label": "History Go – quiz",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "hg-knowledge",
+      "label": "History Go – Knowledge",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "hg-nature",
+      "label": "History Go – natur",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "hg-culture",
+      "label": "History Go – kulturarv",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "leksikon",
+      "label": "History Go – leksikon",
+      "owner": "Paradispartiet/History-Go",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "sprakbibliotek",
+      "label": "Språkbiblioteket",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "klisjebibliotek",
+      "label": "Klisjébiblioteket",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 2
+    },
+    {
+      "id": "paradisavisa",
+      "label": "Paradisavisa",
+      "owner": "Paradispartiet/Paradisavisa",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "nyhetsstats",
+      "label": "Nyhetsstats",
+      "owner": "Paradispartiet/Paradisavisa",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "regjeringsbibliotek",
+      "label": "Regjeringsbiblioteket",
+      "owner": "Paradispartiet/Paradispartiet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 1
+    },
+    {
+      "id": "innsiktsmotor",
+      "label": "Innsiktsmotoren",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    },
+    {
+      "id": "aha-ai",
+      "label": "AHA AI",
+      "owner": "EchoNetAHA/AHA-EchoNet",
+      "observed": true,
+      "coverage": null,
+      "taskCount": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "kg-review:fagverk:empty:religion",
+      "surface": "Fagverkene",
+      "priority": 1,
+      "detail": "religion: no registered chapters; reconcile existing content before production.",
+      "workStatus": "overlap-found",
+      "source": "data/fagverk/fagverk_registry.json",
+      "revision": "98799260a5e27873bf2a04d27b126d39deec9591",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:hg-knowledge:emne-review",
+      "surface": "History Go – Knowledge",
+      "priority": 1,
+      "detail": "Existing emne-link review queue must be reconciled; do not generate replacement knowledge.",
+      "workStatus": "overlap-found",
+      "source": "data/knowledge/knowledge_emne_review_queue.generated.json",
+      "revision": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:hg-stories:entity-reference",
+      "surface": "History Go – historier",
+      "priority": 1,
+      "detail": "Some references have no entity_id; determine whether batch references are intentional.",
+      "workStatus": "unknown",
+      "source": "data/stories/stories_manifest.json",
+      "revision": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+      "surface": "History Go – leksikon",
+      "priority": 1,
+      "detail": "Nonstandard manifest path: leksikon/places/oslo/by/leksikon_vaalerenga.json; verify resolution without automatic changes.",
+      "workStatus": "unknown",
+      "source": "data/leksikon/manifest.json",
+      "revision": "98799260a5e27873bf2a04d27b126d39deec9591",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:akademi-skrivekunst:import-review",
+      "surface": "Skrivekunstakademiet",
+      "priority": 2,
+      "detail": "Import manifest is explicitly unreviewed. Reconcile against current course content and course standard before planning.",
+      "workStatus": "unknown",
+      "source": "akademi/skrivekunst/AHA_IMPORT_MANIFEST.json",
+      "revision": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:regjeringsbibliotek:measurement-review",
+      "surface": "Regjeringsbiblioteket",
+      "priority": 2,
+      "detail": "Historical measurement plan has null result fields; check newer completed work before scheduling measurements.",
+      "workStatus": "unknown",
+      "source": "docs/REGJERING-MAALEREGISTER-R091.json",
+      "revision": "b3bd814fc324c98b579d3e3f9cd999ceeefab4c3",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:klisjebibliotek:source-review",
+      "surface": "Klisjébiblioteket",
+      "priority": 3,
+      "detail": "Some entries have no source marked verified; review before proposing new content.",
+      "workStatus": "overlap-found",
+      "source": "knowledge/klisjebibliotek/nb.json",
+      "revision": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:sprakbibliotek:candidates",
+      "surface": "Språkbiblioteket",
+      "priority": 3,
+      "detail": "Registered lexical candidates require review; source availability does not establish definition or etymology.",
+      "workStatus": "overlap-found",
+      "source": "knowledge/sprakbibliotek/intake.nb.json",
+      "revision": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:atlas-dikotomi:editorial-review",
+      "surface": "Dikotomiatlas",
+      "priority": 4,
+      "detail": "Draft articles require full-text and source review before production approval.",
+      "workStatus": "unknown",
+      "source": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "revision": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+      "blocked": true
+    },
+    {
+      "id": "kg-review:klisjebibliotek:draft-review",
+      "surface": "Klisjébiblioteket",
+      "priority": 4,
+      "detail": "Draft status is preserved independently of recorded source verification.",
+      "workStatus": "overlap-found",
+      "source": "knowledge/klisjebibliotek/nb.json",
+      "revision": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+      "blocked": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "kg-pilot:source-provenance-v1:fagverk",
+      "target": "Fagverkene",
+      "title": "Kildeproveniens: fra dokument til kunnskapsgrunnlag",
+      "structure": "passed",
+      "strategy": "resolve-canonical-chapter-before-proposal",
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    },
+    {
+      "id": "kg-pilot:source-provenance-v1:akademi-skrivekunst",
+      "target": "Skrivekunstakademiet",
+      "title": "Tre tekster er ikke nødvendigvis tre undersøkelser",
+      "structure": "passed",
+      "strategy": "review-supplement-to-existing-teaching",
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    },
+    {
+      "id": "kg-pilot:source-provenance-v1:innsiktsmotor",
+      "target": "Innsiktsmotoren",
+      "title": "Skille dokumentantall fra underliggende undersøkelser",
+      "structure": "passed",
+      "strategy": "qa-reference-only",
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "kg-gap:kg-pilot:source-provenance-v1:aha-source-rule:origin",
+      "question": "Representerer dokumentene uavhengige undersøkelser for denne konkrete påstanden?"
+    },
+    {
+      "id": "kg-gap:kg-pilot:source-provenance-v1:aha-source-rule:validation",
+      "question": "Hvilke syntetiske kontrolltilfeller kan vise når den foreslåtte regelen virker eller feiler?"
+    }
+  ],
+  "activationRequirements": [
+    "Verifisert varig kø og faktisk arbeiderkjøring",
+    "Godkjent kilde- og modelltilgang med kostnadsgrenser",
+    "Full målkorpus- og duplikatkontroll",
+    "Uavhengig faglig vurdering og måleiergodkjenning",
+    "Sikker integreringsadapter, driftsovervåking og rollback"
+  ]
+}
