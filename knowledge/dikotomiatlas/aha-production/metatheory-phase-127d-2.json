@@ -1,0 +1,970 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-2",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "1a2348f2f0759c6de2d4e7b2b70803429fcca278",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 53,
+    "new_assessed": 30,
+    "analytic_assessed_total": 83,
+    "analytic_remaining": 1241,
+    "all_assessed_records": 93,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 1,
+    "relation_distribution": {
+      "other": 6,
+      "analytic_distinction": 18,
+      "taxonomic_sisters": 6
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:klart_tilfelle_grensetilfelle",
+      "poles": [
+        "Klart tilfelle",
+        "Grensetilfelle"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Anvendelse av én vag kategori i en fast kontekst."
+      },
+      "editorial_subtype": "category_boundary",
+      "strict_dichotomy": "not_established",
+      "rationale": "Klare positive og klare negative tilfeller må skilles fra grensetilfeller. Et todelt kart krever kriterier for hva som teller som klart.",
+      "boundary_case": "En person kan være klart ikke-høy, klart høy eller et grensetilfelle.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:betydningsstabilitet_betydningsskifte",
+      "poles": [
+        "Betydningsstabilitet",
+        "Betydningsskifte"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "unknown",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Samme uttrykk i to posisjoner i ett argument."
+      },
+      "editorial_subtype": "semantic_change",
+      "strict_dichotomy": "conditional_partition_candidate",
+      "rationale": "Identisk tolkning kontra ulik tolkning kan formaliseres binært, men delvis betydningsforskyvning og usikkerhet krever avgrensning.",
+      "boundary_case": "Frihet betyr fravær av tvang i første premiss, men handlingsmulighet i neste.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:gyldighet_holdbarhet",
+      "poles": [
+        "Gyldighet",
+        "Holdbarhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "categorical",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et deduktivt argument og sannhetsverdien til premissene."
+      },
+      "editorial_subtype": "logical_entailment",
+      "strict_dichotomy": "not_established",
+      "rationale": "Holdbarhet i deduktiv betydning innebærer gyldighet og sanne premisser. Gyldighet er nødvendig, men ikke tilstrekkelig.",
+      "boundary_case": "Et gyldig argument med et usant premiss er ikke holdbart.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:sak_person",
+      "poles": [
+        "Sak",
+        "Person"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En påstand og egenskaper ved den som fremmer den."
+      },
+      "editorial_subtype": "argument_evaluation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Saksbegrunnelse og personinformasjon er ulike vurderingsgrunnlag. Relevansen av personopplysninger avhenger blant annet av om påstanden bygger på vitnesbyrd.",
+      "boundary_case": "En eksperts interessekonflikt vurderes samtidig som påstandens belegg undersøkes.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:gruppeegenskap_medlemsegenskap",
+      "poles": [
+        "Gruppeegenskap",
+        "Medlemsegenskap"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En gruppe og et bestemt medlem."
+      },
+      "editorial_subtype": "aggregation_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Egenskaper ved aggregatet trenger ikke gjelde hvert medlem, og omvendt.",
+      "boundary_case": "Et kor synger flerstemt uten at én sanger synger alle stemmene.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ordlyd_samtalekontekst",
+      "poles": [
+        "Ordlyd",
+        "Samtalekontekst"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En ytring i en konkret kommunikasjonssituasjon."
+      },
+      "editorial_subtype": "interpretation_layers",
+      "strict_dichotomy": "not_established",
+      "rationale": "Ordlyd og kontekst bidrar til tolkning på forskjellige nivåer og kan ikke behandles som gjensidig utelukkende.",
+      "boundary_case": "«Du kan gå» får ulik betydning avhengig av situasjonen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kjerne_periferi",
+      "poles": [
+        "Kjernebegrep",
+        "Periferibegrep"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Begrepsfunksjoner i en bestemt ideologisk morfologi."
+      },
+      "editorial_subtype": "theory_specific_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Den beskrevne modellen har også tilgrensende begreper; to kategorier uttømmer derfor ikke modellen. Grensene avhenger av teoriens kriterier.",
+      "boundary_case": "Et tilgrensende begrep kan knytte en kjerneverdi til et mer situasjonsbundet forslag.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:begrep_begrepskonstellasjon",
+      "poles": [
+        "Begrep",
+        "Begrepskonstellasjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et politisk begrep og nettverket det inngår i."
+      },
+      "editorial_subtype": "part_structure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Enkeltbegrep og konstellasjon er forskjellige analyseenheter; meningen kan avhenge av relasjonene.",
+      "boundary_case": "Frihetsbegrepets mening formes av forbindelser til likhet og rettigheter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:begrepsstrid_begrepsavklaring",
+      "poles": [
+        "Begrepsstrid",
+        "Begrepsavklaring"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En begrepsdiskusjon innenfor og mellom ideologier."
+      },
+      "editorial_subtype": "interpretive_processes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Avklaring innen én posisjon kan sameksistere med strid mellom posisjoner.",
+      "boundary_case": "To debattanter definerer begrepet presist, men forsvarer forskjellige definisjoner.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:verdi_verdiprioritet",
+      "poles": [
+        "Verdi",
+        "Verdiprioritet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et verdisett og rangeringen av verdier i en beslutning."
+      },
+      "editorial_subtype": "value_ordering",
+      "strict_dichotomy": "not_established",
+      "rationale": "Å anerkjenne en verdi fastsetter ikke dens prioritet i forhold til andre.",
+      "boundary_case": "To planer verdsetter trygghet, men avveier den ulikt mot tilgjengelighet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:hendelse_fortolkningsramme",
+      "poles": [
+        "Hendelse",
+        "Fortolkningsramme"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En hendelse og fortolkningen av den."
+      },
+      "editorial_subtype": "event_representation",
+      "strict_dichotomy": "not_established",
+      "rationale": "En ramme velger og fremhever aspekter ved hendelsen. Hendelsen er ikke rammens logiske negasjon.",
+      "boundary_case": "Samme ruteendring beskrives som effektivisering eller redusert tilbud.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:problemdefinisjon_losningsvalg",
+      "poles": [
+        "Problemdefinisjon",
+        "Løsningsvalg"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En beslutningsprosess, problemavgrensning og valgte tiltak."
+      },
+      "editorial_subtype": "decision_process",
+      "strict_dichotomy": "not_established",
+      "rationale": "Problemdefinisjon og løsningsvalg er ulike funksjoner som kan påvirke hverandre. En definisjon bestemmer ikke nødvendigvis ett tiltak.",
+      "boundary_case": "Kapasitetsproblemer kan møtes med enten flere avganger eller endret ruting.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:historisk_naturliggjort",
+      "poles": [
+        "Historisk ordning",
+        "Naturliggjort ordning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En institusjons historiske opprinnelse og fremstillingen av dens nødvendighet."
+      },
+      "editorial_subtype": "origin_representation",
+      "strict_dichotomy": "not_established",
+      "rationale": "En historisk frembrakt ordning kan samtidig bli fremstilt som naturgitt. Naturalisering er en representasjonsprosess, ikke en alternativ opprinnelse.",
+      "boundary_case": "En nylig innført regel omtales som en tidløs tradisjon.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:saerinteresse_allmenninteresse",
+      "poles": [
+        "Særinteresse",
+        "Allmenninteresse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Konsekvenser for en bestemt gruppe og en større offentlighet."
+      },
+      "editorial_subtype": "interest_scope",
+      "strict_dichotomy": "not_established",
+      "rationale": "Interesser kan overlappe uten å være identiske. Allmenninteresse krever avgrensning av hvem og hva som berøres.",
+      "boundary_case": "Et tiltak kan gagne en bransje og samtidig redusere forurensning for befolkningen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:ideologibeskrivelse_ideologikritikk",
+      "poles": [
+        "Ideologibeskrivelse",
+        "Ideologikritikk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Analyse av et ideologisk system og vurdering av dets samfunnsvirkninger."
+      },
+      "editorial_subtype": "research_aims",
+      "strict_dichotomy": "not_established",
+      "rationale": "Beskrivelse og kritikk er forskjellige analytiske formål som kan kombineres.",
+      "boundary_case": "En studie kartlegger først argumentene og undersøker deretter deres maktvirkninger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:erkjennelsesposisjon_sosial_posisjon",
+      "poles": [
+        "Erkjennelsesposisjon",
+        "Sosial posisjon"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En aktørs kunnskapsstandpunkt og sosiale plassering."
+      },
+      "editorial_subtype": "epistemic_social_levels",
+      "strict_dichotomy": "not_established",
+      "rationale": "Sosial plassering kan forme erfaring og tilgang til informasjon, men avgjør ikke automatisk sannheten.",
+      "boundary_case": "To ansatte med samme stilling har ulike kunnskapsstandpunkter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:eufemisme_dysfemisme",
+      "poles": [
+        "Eufemisme",
+        "Dysfemisme"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Ordvalg om samme referent i en angitt kontekst."
+      },
+      "editorial_subtype": "evaluative_wording",
+      "strict_dichotomy": "not_established",
+      "rationale": "Dempende og skjerpende omtale kan kontrasteres langs en evalueringsdimensjon, men nøytral omtale finnes også.",
+      "boundary_case": "En budsjettendring omtales som tilpasning, endring eller rasering.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:metafor_bokstavelig_beskrivelse",
+      "poles": [
+        "Metafor",
+        "Bokstavelig beskrivelse"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "unknown",
+        "scale": "categorical",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En konkret bruk av et uttrykk og en bestemt tolkning."
+      },
+      "editorial_subtype": "figurative_language",
+      "strict_dichotomy": "not_established",
+      "rationale": "Metaforisk og bokstavelig lesning kan skilles, men kontekst, konvensjonalisering og blandede uttrykk hindrer automatisk binær klassifikasjon.",
+      "boundary_case": "«En bro mellom fagene» kan i ulike sammenhenger vise til en metafor eller en fysisk bro.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:konflikt_samarbeidsmetafor",
+      "poles": [
+        "Konfliktmetafor",
+        "Samarbeidsmetafor"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Metaforiske rammer i en bestemt kommunikasjon."
+      },
+      "editorial_subtype": "metaphorical_frames",
+      "strict_dichotomy": "not_established",
+      "rationale": "Konflikt og samarbeid er to rammer blant flere. En tekst kan anvende begge.",
+      "boundary_case": "En forhandling beskrives som kamp om ressurser og bygging av en felles avtale.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:betegnelse_egenskapstilskrivning",
+      "poles": [
+        "Betegnelse",
+        "Egenskapstilskrivning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Navngivning av en aktør og tilskrivning av egenskaper."
+      },
+      "editorial_subtype": "discourse_functions",
+      "strict_dichotomy": "not_established",
+      "rationale": "Betegnelser kan selv være evaluerende; funksjonene overlapper uten å være identiske.",
+      "boundary_case": "«Veteranen» navngir en person og antyder erfaring.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:motpart_fiendebilde",
+      "poles": [
+        "Motpart",
+        "Fiendebilde"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En aktør i en interessekonflikt og representasjonen av aktøren."
+      },
+      "editorial_subtype": "actor_representation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Motpart er en relasjonell rolle, fiendebilde en representasjon; de kan ikke klassifiseres som alternative aktørtyper.",
+      "boundary_case": "En forhandlingsmotpart fremstilles som truende uten belegg i forhandlingen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:slagord_utredning",
+      "poles": [
+        "Slagord",
+        "Utredning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En kommunikativ formulering og dens eventuelle analytiske dokumentasjon."
+      },
+      "editorial_subtype": "communication_genres",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kort budskap og utredning kan ha komplementære funksjoner. Slagordets sannhet følger ikke av lengden.",
+      "boundary_case": "Et kort budskap oppsummerer en rapport med tall og alternativer.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:etos_logos",
+      "poles": [
+        "Etos",
+        "Logos"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Overbevisningsmidler i aristotelisk retorikk."
+      },
+      "editorial_subtype": "rhetorical_modes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Etos og logos er to analytiske former blant flere, inkludert patos, og kan brukes i samme tale.",
+      "boundary_case": "En taler viser kompetanse og begrunner samtidig et forslag.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:patos_logos",
+      "poles": [
+        "Patos",
+        "Logos"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Overbevisningsmidler i aristotelisk retorikk."
+      },
+      "editorial_subtype": "rhetorical_modes",
+      "strict_dichotomy": "not_established",
+      "rationale": "Patos og logos er ikke uttømmende eller gjensidig utelukkende; etos er også relevant.",
+      "boundary_case": "En tale kombinerer fortelling med dokumenterte argumenter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:legitimering_delegitimering",
+      "poles": [
+        "Legitimering",
+        "Delegitimering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En bestemt begrunnelse av samme ordning i en kontekst."
+      },
+      "editorial_subtype": "evaluative_direction",
+      "strict_dichotomy": "not_established",
+      "rationale": "Begrunnelsesfunksjonene kan ha motsatt retning, men nøytral omtale og sammensatte vurderinger forekommer.",
+      "boundary_case": "En analyse forsvarer ordningens formål og kritiserer dens gjennomføring.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:autorisasjon_rasjonalisering",
+      "poles": [
+        "Autorisering",
+        "Rasjonalisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Legitimeringsstrategier i den beskrevne modellen."
+      },
+      "editorial_subtype": "legitimation_types",
+      "strict_dichotomy": "not_established",
+      "rationale": "Strategiene kan kombineres og uttømmer ikke modellen, som også omfatter moralske og narrative former.",
+      "boundary_case": "En regel begrunnes med forskrift og redusert ventetid.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:moralsk_narrativ_legitimering",
+      "poles": [
+        "Moralsk legitimering",
+        "Narrativ legitimering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Legitimeringsstrategier i den beskrevne modellen."
+      },
+      "editorial_subtype": "legitimation_types",
+      "strict_dichotomy": "not_established",
+      "rationale": "Moralsk og narrativ legitimering kan overlappe; de er ikke uttømmende.",
+      "boundary_case": "En fortelling fremhever en handlings rettferdighet gjennom dens konsekvenser.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:intensivering_demping",
+      "poles": [
+        "Intensivering",
+        "Demping"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "graded",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En uttrykt vurdering sammenlignet med et fast språklig referansepunkt."
+      },
+      "editorial_subtype": "direction_of_degree_change",
+      "strict_dichotomy": "not_established",
+      "rationale": "Økt og redusert styrke kan skilles, men uendret styrke er et tredje utfall. Målegrunnlag og kontekst må fastsettes.",
+      "boundary_case": "«Svært alvorlig», «alvorlig» og «noe alvorlig».",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:levd_kropp_objektivert_kropp",
+      "poles": [
+        "Levd kropp",
+        "Objektivert kropp"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Samme kropp erfart fra første- og tredjepersonsperspektiv."
+      },
+      "editorial_subtype": "phenomenological_perspectives",
+      "strict_dichotomy": "not_established",
+      "rationale": "To tilganger til kroppen, ikke to gjensidig utelukkende kropper.",
+      "boundary_case": "Opplevd anstrengelse og målt puls beskriver samme aktivitet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:levd_rom_geometrisk_rom",
+      "poles": [
+        "Levd rom",
+        "Geometrisk rom"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Samme rom undersøkt som erfaring og geometrisk struktur."
+      },
+      "editorial_subtype": "spatial_perspectives",
+      "strict_dichotomy": "not_established",
+      "rationale": "Erfart rom og målt rom er ulike analyseperspektiver som kan kombineres.",
+      "boundary_case": "To like lange veier oppleves ulikt på grunn av stigning og trygghet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:forrefleksiv_refleksiv",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:gruppe_individ",
+        "general:gruppeegenskap_medlemsegenskap"
+      ],
+      "reason": "Nivåskille kontra egenskapsattribusjon; sammenlign betydning og pedagogisk funksjon."
+    },
+    {
+      "ids": [
+        "general:etos_logos",
+        "general:patos_logos"
+      ],
+      "reason": "Treleddede teorier bør vises som relaterte akser, ikke uttømmende binære kategorier."
+    },
+    {
+      "ids": [
+        "general:autorisasjon_rasjonalisering",
+        "general:moralsk_narrativ_legitimering"
+      ],
+      "reason": "Par fra flerleddet legitimeringsmodell, ikke fullstendige inndelinger."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
