@@ -69,11 +69,11 @@ async function loadHost(configFile,checkout){
  const config=validateConfig(await privateJson(configFile,1_000_000));
  const directory=await privateDirectory(config.stateDirectory,root,true);
  const cycleDirectory=await privateDirectory(config.cycleDirectory,root);
- if(directory===cycleDirectory)fail("host_private_path_required");
+ if(!outside(directory,cycleDirectory)||!outside(cycleDirectory,directory))fail("host_private_path_required");
  const generatorRoot=await realpath(config.generatorRoot);
  if(config.delivery){
   const d=await privateDirectory(dirname(config.delivery.file),root);
-  if(d===directory||d===cycleDirectory||!outside(directory,d)&&d!==directory||!outside(cycleDirectory,d)&&d!==cycleDirectory)fail("host_private_path_required");
+  if(!outside(directory,d)||!outside(cycleDirectory,d)||resolve(config.delivery.file)===resolve(configFile))fail("host_private_path_required");
  }
  return {config,directory,cycleDirectory,generatorRoot,root};
 }
@@ -128,7 +128,8 @@ export async function runResearchHost({configFile,checkout=process.cwd(),network
     return {approvals:c.approvals,agenda:s.agenda,routing,subscriptions:c.subscriptions,conceptBindings:c.conceptBindings};
    };
    const round=await runIntegratedResearchRound({directory,generatorRoot,cycleDirectory,readCurrent,delivery:config.delivery?{...config.delivery,checkout:root}:undefined,clock,testAcquisition,allowTestReport});
-   result={...round,mode:report.mode,workerRevision:discovery.revision,pendingTasks:discovery.pendingTasks,approvedSources:discovery.approvedSources,acquisitionWavesInvoked:waves};
+   const {sourceRequests,...inventory}=round;
+   result={...inventory,mode:report.mode,workerRevision:discovery.revision,pendingTasks:discovery.pendingTasks,approvedSources:discovery.approvedSources,inventorySourceRequests:sourceRequests,acquisitionWavesInvoked:waves,acquisitionRequestUpperBound:waves};
   }catch(e){error=e;}
   const finishedAt=clock();if(!time(finishedAt)||finishedAt<startedAt)fail("host_clock_invalid");
   if(error){
