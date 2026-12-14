@@ -130,6 +130,12 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const saved=await runV32ReviewHistory({directory:dir,readCurrent:async()=>adaptiveInput,decision:{expectedHead:null,action:'assess',review:observation,editorialApproval:true,editorReference:observation.reviewerReference,reason:'Synthetic contrary observation',now:4}});
  const reopened=await runV32ReviewHistory({directory:dir,readCurrent:async()=>adaptiveInput});
  assert.equal(reopened.head,saved.entryId);assert.equal(reopened.plan.editorialSynthesis[0].action,'reassess_hypothesis');assert.equal(requests,7);
+ const {subscriptions,conceptBindings}=livingBindings(adaptiveInput);
+ const living=await readV32LivingResearch({directory:dir,readCurrent:async()=>adaptiveInput,subscriptions,conceptBindings});
+ assert.equal(living.collections[0].research.questions.length,1);
+ assert.equal(living.collections[0].research.researchTrail[0].disposition,'contradicts');
+ assert.equal(living.historyHead,saved.entryId);assert.equal(requests,7);
+
 
 
  // Unchanged ordinary queue semantics continue the other job.
@@ -350,4 +356,56 @@ test('persistent review history survives reopen and refuses changed inputs and p
  await writeFile(join(lane,'review-history.lock'),'reserved');
  await assert.rejects(()=>runV32ReviewHistory({directory,readCurrent}),/EEXIST/);
  assert.equal(await readFile(file,'utf8'),before);
+});
+
+
+import {deriveV32LivingResearch,readV32LivingResearch} from '../experiments/insight-reasoning/generator-v32-living-research.mjs';
+import {loadOfflineCognitiveApis} from '../experiments/insight-reasoning/run-cognitive-cycle.mjs';
+import {emptyLiving,followConcept} from '../experiments/insight-reasoning/living-collections.mjs';
+function livingBindings(context){
+ const documents=snapshotFromV32(context).documents;
+ const subscriptions=followConcept({state:emptyLiving(),concept_key:'integrity',now:1});
+ const conceptBindings=documents.slice(0,2).map(d=>({schema:'aha_v32_concept_binding_v1',editorialApproval:true,recordId:d.id,revision:d.revision,url:d.url,concept:'integrity'}));
+ return {subscriptions,conceptBindings};
+}
+test('living views reuse actual projection engine without promoting research into insights',async()=>{
+ const {context,history,decision}=historyFixture(),{apis}=await loadOfflineCognitiveApis();
+ const a=appendV32ReviewHistory({context,history,...decision});
+ const args={context,history:a.history,...livingBindings(context),apis},before=JSON.stringify(context);
+ const r=deriveV32LivingResearch(args),c=r.collections[0];
+ assert.equal(c.status,'current');assert.equal(c.documents.length,2);assert.equal(c.insights.length,0);assert.equal(c.path,null);
+ assert.equal(c.map.nodes.length,3);assert.equal(c.research.questions.length,1);
+ assert.equal(c.research.questions[0].membership,'all_parent_sources');assert.equal(c.research.questions[0].truthStatus,'not_established');
+ assert.equal(c.research.researchTrail[0].disposition,'supports');
+ assert.equal(c.research.network.nodes.length,2);assert.equal(c.research.network.edges.length,3);
+ assert.ok(c.research.network.edges.every(e=>c.research.network.nodes.some(n=>n.id===e.from)&&[...c.map.nodes,...c.research.network.nodes].some(n=>n.id===e.to)));
+ assert.equal(r.policy.canonicalWrite,false);assert.equal(JSON.stringify(context),before);
+ assert.ok(!JSON.stringify(r).includes(decision.review.reviewerReference));
+});
+test('living research distinguishes partial memberships and does not infer concept labels',async()=>{
+ const {context,history}=historyFixture(),{apis}=await loadOfflineCognitiveApis(),bindings=livingBindings(context);
+ const partial=deriveV32LivingResearch({context,history,...bindings,conceptBindings:bindings.conceptBindings.slice(0,1),apis});
+ assert.equal(partial.collections[0].research.questions[0].membership,'partial_parent_sources');
+ const empty=deriveV32LivingResearch({context,history,...bindings,conceptBindings:[],apis});
+ assert.equal(empty.collections[0].status,'no_current_members');assert.deepEqual(empty.collections[0].research.questions,[]);
+ assert.throws(()=>deriveV32LivingResearch({context,history,...bindings,conceptBindings:[{...bindings.conceptBindings[0],editorialApproval:false}],apis}),/living_research_binding_invalid/);
+});
+test('revocation removes research overlays and stale memberships without deleting history',async()=>{
+ const {context,history,decision}=historyFixture(),{apis}=await loadOfflineCognitiveApis(),bindings=livingBindings(context);
+ const a=appendV32ReviewHistory({context,history,...decision});
+ const revoked={...context,approvals:{...context.approvals,entries:[]}};
+ const r=deriveV32LivingResearch({context:revoked,history:a.history,...bindings,apis});
+ assert.equal(r.staleBindings,2);assert.equal(r.withheldLineages,1);assert.equal(r.collections[0].documents.length,0);
+ assert.deepEqual(r.collections[0].research.questions,[]);assert.deepEqual(r.collections[0].research.network.nodes,[]);
+ assert.equal(a.history.entries.length,1);
+});
+test('persistent living reader refuses changing context and uses current history only',async t=>{
+ const {mkdtemp,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+ const directory=await mkdtemp(join(tmpdir(),'aha-living-research-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const {context,decision}=historyFixture(),bindings=livingBindings(context),readCurrent=async()=>context;
+ const saved=await runV32ReviewHistory({directory,readCurrent,decision});
+ const view=await readV32LivingResearch({directory,readCurrent,...bindings});
+ assert.equal(view.historyHead,saved.entryId);assert.equal(view.collections[0].research.researchTrail.length,1);
+ let n=0;
+ await assert.rejects(()=>readV32LivingResearch({directory,...bindings,readCurrent:async()=>++n===1?context:{...context,approvals:{...context.approvals,entries:[]}}}),/living_research_context_changed/);
 });
