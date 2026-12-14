@@ -2,7 +2,7 @@
 // research queue. No registry write, acquisition, assessment or truth inference.
 import {createHash} from "node:crypto";
 import {buildResearchQueue} from "./ahaResearchQueue.js";
-import {replanResearchPortfolio} from "./ahaResearchDynamicPortfolio.js";
+import {replanResearchPortfolio,replayResearchBudget} from "./ahaResearchDynamicPortfolio.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const id=x=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=160;
@@ -64,7 +64,7 @@ const unique=(a,max)=>Array.isArray(a)&&a.length<=max&&new Set(a).size===a.lengt
 export function validateScientificPlanning(p){
  if(p?.schema!=="aha_scientific_graph_planning_v1"||p.editorialPlanningApproved!==true||!vector(p.budgets)||!p.units||!keys.every(k=>id(p.units[k]))||
  !bounded(p.assessments,1000)||!unique(p.assessments.map(a=>a?.gapId),1000)||!bounded(p.investigations,16)||!unique(p.investigations.map(o=>o?.id),16)||
- !bounded(p.events,2000)||!unique(p.previousSelectedIds,16)||!p.previousSelectedIds.every(id))fail();
+ !bounded(p.events,2000)||!replayResearchBudget(p.budgets,p.events)||!unique(p.previousSelectedIds,16)||!p.previousSelectedIds.every(id))fail();
  for(const a of p.assessments){
   if(!id(a?.gapId)||!hex(a.reviewBindingDigest)||!id(a.evidenceRef)||!id(a.reviewerRef)||![a.consequence,a.knowledgeValue,a.sourceReadiness].every(n=>Number.isInteger(n)&&n>=0&&n<=4)||!vector(a.resources))fail();
  }
