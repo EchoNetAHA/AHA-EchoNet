@@ -409,3 +409,25 @@ test('persistent living reader refuses changing context and uses current history
  let n=0;
  await assert.rejects(()=>readV32LivingResearch({directory,...bindings,readCurrent:async()=>++n===1?context:{...context,approvals:{...context.approvals,entries:[]}}}),/living_research_context_changed/);
 });
+
+
+import {exportV32ResearchSnapshot} from '../experiments/insight-reasoning/generator-v32-research-export.mjs';
+import {validateResearchSnapshot} from '../js/ahaResearchSnapshotContract.mjs';
+test('explicit research export uses the durable view and strips private archive fields',async t=>{
+ const {mkdtemp,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+ const directory=await mkdtemp(join(tmpdir(),'aha-research-export-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const {context,decision}=historyFixture(),bindings=livingBindings(context),readCurrent=async()=>context;
+ await runV32ReviewHistory({directory,readCurrent,decision});
+ const args={directory,readCurrent,...bindings,now:5};
+ await assert.rejects(()=>exportV32ResearchSnapshot(args),/explicit_research_export_approval_required/);
+ const snapshot=await exportV32ResearchSnapshot({...args,exportApproved:true});
+ assert.equal(snapshot.live,false);assert.equal(snapshot.exportedAt,5);assert.equal(snapshot.collections[0].questions[0].trail[0].disposition,'supports');
+ assert.deepEqual(validateResearchSnapshot(snapshot),snapshot);
+ const raw=JSON.stringify(snapshot);
+ for(const text of [decision.review.reviewerReference,decision.reason,decision.review.reason,decision.review.limitation,'requestDigest','sourceSha256','excerptDigests','hypothesis_to_test'])assert.ok(!raw.includes(text));
+ const revoked=await exportV32ResearchSnapshot({...args,readCurrent:async()=>({...context,approvals:{...context.approvals,entries:[]}}),exportApproved:true});
+ assert.deepEqual(revoked.collections[0].questions,[]);
+ assert.deepEqual(revoked.collections[0].documents,[]);
+ const altered=structuredClone(snapshot);altered.collections[0].documents[0].url='javascript:alert(1)';
+ assert.throws(()=>validateResearchSnapshot(altered),/invalid_research_snapshot/);
+});
