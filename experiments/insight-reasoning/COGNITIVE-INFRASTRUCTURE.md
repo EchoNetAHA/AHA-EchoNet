@@ -214,3 +214,7 @@ snapshot-leveranse og verifisert operatørstyrt kjøring.
 ## V13 – faglig utviklingsprøvebank
 
 Tolv nye utviklingssaker D07–D18, seks forskjellige kildesett med positive synteseoppgaver og negative kontrollspørsmål. Offentlige kildesider gjennomgått 14. desember 2026; norske parafraser, ikke ordrette originalsitater. Separat vurderingsrubrikk. Korpus utvidet fra 22 til 34 problemstillinger, ikke 34 uavhengige kildesett. Ingen av de nye sakene er urørt holdout; kontrastpar må holdes i samme datasplitt. Faglig uavhengig vurdering og live sammenligning gjenstår. Ingen modellkall. CI kontrollerer datastruktur og case-kontrakt, ikke semantisk kvalitet.
+
+## V14 – videre faglig prøvebank
+
+Tolv nye utviklingsspørsmål D19–D30 fra seks nye kildesett: epidemiologi, internasjonal beskyttelse, immaterielle rettigheter, astronomi, naturvern og grunnvann. Offentlige nettbaserte kildetekster kontrollert 14. desember 2026 og representert som norske parafraser. Separate vurderingsrubrikker; kontrastspørsmål deler kilder og skal holdes i samme datasplitt. Samlet 46 utviklingsspørsmål, ikke 46 uavhengige kildesett. Maks 60 utviklingsspørsmål ved målet 100 spørsmål, minst 40 urørte holdout-saker. Hvis publiseringsporten tolkes bokstavelig som 100 forskjellige kildepar, må unike sett telles særskilt. Ingen modellkall, uavhengig fagvurdering eller holdout-resultater i denne pakken.
