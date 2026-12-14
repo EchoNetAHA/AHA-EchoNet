@@ -1,0 +1,38 @@
+name: Knowledge generator public premise revision
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-premise-revision.yml'
+      - 'scripts/knowledge-generator-premise-revision.cjs'
+      - 'data/kunnskapsgenerator/source-currency.v26.json'
+permissions:
+  contents: read
+jobs:
+  premise-revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build revision agenda from actual public evidence
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-revision"
+          mkdir -p "$D"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-premise-revision.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/agenda.json"
+          node scripts/knowledge-generator-premise-revision.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/resume.json"
+          cmp "$D/agenda.json" "$D/resume.json"
+          node -e 'const x=require(process.argv[1]);const o=x.items.flatMap(i=>i.observations);if(x.items.length!==2||o.length!==3||o.some(i=>i.currency.allowedScope==="none")||x.acceptedRevisions!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({premises:x.items.length,observations:o.map(i=>({sourceId:i.sourceId,scope:i.currency.allowedScope})),agendaDigest:x.agendaDigest,acceptedRevisions:x.acceptedRevisions},null,2))' "$D/agenda.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-premise-revision
+          path: ${{ runner.temp }}/kg-revision/agenda.json
+          retention-days: 14
