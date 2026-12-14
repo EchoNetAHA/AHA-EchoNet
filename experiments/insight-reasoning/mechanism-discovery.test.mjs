@@ -116,3 +116,14 @@ test("recovery mode does not alter fully valid trial semantics",async()=>{
  const r=await runMechanismTrial({client:{responses:{create:async()=>({status:"completed",output_text:replies.shift()})}},model:"mock",input,optIn:true,anchorMode:"span_ids",recoveryMode:"quarantine"});
  assert.equal(r.status,"paired_trial_ready");assert.equal(r.structured.complete,true);assert.equal(r.calls,3);
 });
+
+test("each discovered mechanism carries unresolved evidence tasks without automatic execution",()=>{
+ const r=check(make());
+ assert.equal(r.status,"exploratory_candidates");
+ const plan=r.candidates[0].investigation_plan;
+ assert.equal(plan.status,"research_gaps_identified");
+ assert.equal(plan.tasks.length,4);
+ assert.ok(plan.tasks.some(t=>t.check_id==="return_link"));
+ assert.ok(plan.tasks.some(t=>t.check_id==="rival_explanation"));
+ assert.equal(plan.automatic_enqueue,false);assert.equal(plan.source_retrieval,false);
+});
