@@ -50,3 +50,13 @@ export async function analyzeEditorialContext(context,input,{baseUrl,allowPaidRe
  const analysis=requireValidSemanticModelPayload(env.analysis,prepared.source.text);
  return {schema:"aha.paradisavisa.editorial-result.v1",status:"pending_editorial_review",source:{atlas_id:prepared.source.atlas_id,title:prepared.source.title,url:prepared.source.url,published_at:prepared.source.published_at,sha256:prepared.source_sha256},reference_ids:[...(input.reference_ids||[])],response:{ok:true,schema:SEMANTIC_MODEL_CONTRACT,analysis,model:env.model,response_id:env.response_id,policy:{source_text_returned:false,canonical_write:false,persistent_write:false,meta_write:false,synthesis_allowed:false}}};
 }
+
+
+export async function buildEditorialSourceHandoff(input,result){
+ ensure(input?.rights_confirmed===true&&input.public_editorial_only===true,"explicit_source_attestation_required");
+ ensure(ids.has(input.atlas_id)&&str(input.title,240)&&url(input.url)&&date(input.published_at)&&str(input.text,SEMANTIC_MODEL_MAX_SOURCE_CHARS),"invalid_primary_source");
+ const source={schema:"paradisavisa.editorial-source.v1",atlas_id:input.atlas_id,title:input.title,url:new URL(input.url).href,published_at:input.published_at,text:input.text,rights_confirmed:true,public_editorial_only:true};
+ const hash=await sha256(source.text);
+ ensure(result?.schema==="aha.paradisavisa.editorial-result.v1"&&result.status==="pending_editorial_review"&&result.source?.sha256===hash&&["atlas_id","title","url","published_at"].every(k=>source[k]===result.source[k]),"handoff_source_mismatch");
+ return source;
+}
