@@ -210,3 +210,7 @@ og sammenligning med baseline og eksisterende V2. Eksisterende korpus har
 Ingen påstand om faglig merverdi, ingen merge til main eller deploy. Før
 kontinuerlig drift trengs også en betrodd persistent vert, aktuell autoritativ
 snapshot-leveranse og verifisert operatørstyrt kjøring.
+
+## V13 – faglig utviklingsprøvebank
+
+Tolv nye utviklingssaker D07–D18, seks forskjellige kildesett med positive synteseoppgaver og negative kontrollspørsmål. Offentlige kildesider gjennomgått 14. desember 2026; norske parafraser, ikke ordrette originalsitater. Separat vurderingsrubrikk. Korpus utvidet fra 22 til 34 problemstillinger, ikke 34 uavhengige kildesett. Ingen av de nye sakene er urørt holdout; kontrastpar må holdes i samme datasplitt. Faglig uavhengig vurdering og live sammenligning gjenstår. Ingen modellkall. CI kontrollerer datastruktur og case-kontrakt, ikke semantisk kvalitet.

@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {validateCase} from "../experiments/insight-reasoning/core.mjs";
+const read=async name=>JSON.parse(await readFile(new URL("../experiments/insight-reasoning/"+name,import.meta.url),"utf8"));
+test("V13 development corpus has valid unique cases and paired contrast controls",async()=>{
+ const [corpus,rubric,calibration,transfer]=await Promise.all(["development-v13-public.json","development-v13-rubric.json","calibration-public.json","development-transfer-public.json"].map(read));
+ assert.equal(corpus.length,12);assert.equal(rubric.length,12);
+ const ids=[...calibration,...transfer,...corpus].map(c=>c.id);assert.equal(new Set(ids).size,34);
+ assert.deepEqual(corpus.map(c=>c.id),rubric.map(r=>r.id));
+ assert.equal(rubric.filter(r=>r.expected==="insight").length,6);
+ assert.equal(rubric.filter(r=>r.expected==="abstain").length,6);
+ const pairs=new Set();
+ for(let i=0;i<corpus.length;i+=2){
+  const a=corpus[i],b=corpus[i+1];
+  assert.deepEqual(a.sources,b.sources);assert.notEqual(a.question,b.question);
+  assert.equal(a.domain,b.domain);assert.equal(rubric[i].expected,"insight");assert.equal(rubric[i+1].expected,"abstain");
+  assert.ok(a.sources.every(s=>s.url.startsWith("https://")&&s.verified_on==="2026-12-14"&&s.section));
+  pairs.add(a.sources.map(s=>s.url).sort().join("|"));
+ }
+ assert.equal(pairs.size,6);
+ for(const c of corpus){assert.equal(c.public_sources,true);assert.ok(c.source_representation.includes("parafrase"));validateCase(c);}
+});
