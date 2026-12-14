@@ -6,9 +6,11 @@ const text=x=>typeof x==="string"?x.slice(0,200):"";
 const arr=x=>Array.isArray(x)?x:[];
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const list=x=>arr(x).filter(nonempty).slice(0,30).map(text);
-export function discoverGraphSignals({graph,api,limit=12}={}){
+export function discoverGraphSignals({graph,api,limit=12,excludeSignalIds=[]}={}){
  if(!api?.detectKnowledgeGaps||!api?.suggestMissingLinks)throw Error("missing_graph_api");
  if(!graph||!Array.isArray(graph.nodes)||!Array.isArray(graph.edges)||graph.nodes.length>64||graph.edges.length>512||!Number.isInteger(limit)||limit<1||limit>24)throw Error("invalid_graph_budget");
+ if(!Array.isArray(excludeSignalIds)||excludeSignalIds.length>4096||excludeSignalIds.some(id=>!nonempty(id)))throw Error("invalid_graph_exclusion_budget");
+ const excluded=new Set(excludeSignalIds);
  const nodes=[],ids=new Set(),revisions=new Map();
  for(const n of graph.nodes){
   if(!allowed(n))continue;
@@ -33,5 +35,6 @@ export function discoverGraphSignals({graph,api,limit=12}={}){
  for(const g of gaps)add("knowledge_gap",g.gapType,g.relatedNodeIds,g.severity==="high"?3:g.severity==="medium"?2:1);
  for(const l of links)add("possible_link",l.relationType,[l.from,l.to],1);
  signals.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id));
- return {schema:"aha_tankekraft_graph_signals_v1",signals:signals.slice(0,limit),deferred:Math.max(0,signals.length-limit),approved_nodes:nodes.length,approved_edges:edges.length,policy:{local_only:true,candidate_only:true,model_calls:0,canonical_write:false,graph_write:false,persistent_write:false}};
+ const fresh=signals.filter(s=>!excluded.has(s.id));
+ return {schema:"aha_tankekraft_graph_signals_v1",signals:fresh.slice(0,limit),deferred:Math.max(0,fresh.length-limit),known_signal_count:signals.length-fresh.length,observed_signal_ids:signals.map(s=>s.id),approved_nodes:nodes.length,approved_edges:edges.length,policy:{local_only:true,candidate_only:true,model_calls:0,canonical_write:false,graph_write:false,persistent_write:false}};
 }
