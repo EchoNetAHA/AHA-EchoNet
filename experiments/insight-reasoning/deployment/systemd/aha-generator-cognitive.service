@@ -6,7 +6,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 Environment=AHA_PUBLIC_ACQUISITION_OPT_IN=yes
-ExecStart=/usr/bin/node %h/aha-checkout/experiments/insight-reasoning/run-fresh-generator-round.mjs %h/.local/state/aha-generator-cognitive %h/.local/share/aha-cognitive/approved-hashes.json %h/aha-checkout
+ExecStart=/usr/bin/node %h/aha-checkout/experiments/insight-reasoning/generator-operations.mjs run %h/.local/state/aha-generator-cognitive %h/.local/share/aha-cognitive/approved-hashes.json %h/aha-checkout
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
