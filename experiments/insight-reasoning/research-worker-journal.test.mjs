@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,rm,readFile,writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {reviewCollectedSource} from "./collected-source-review.mjs";
+import {reassessCollectedMechanism} from "./mechanism-reassessment.mjs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {prepareHeatCase} from "./hosted-tankekraft-heat.mjs";
@@ -158,4 +159,71 @@ test("tampered archived bytes cannot generate a returned assessment",async t=>{
  const {request,f,receipt}=await returnedFixture(t);
  await writeFile(join(f.directory,"raw-sources",receipt.archive_ref),"Changed archive.");
  assert.equal((await reviewCollectedSource(request)).status,"blocked");
+});
+
+async function reassessmentFixture(t,{existing=false}={}){
+ const f=await fixture(t),base=await context(),c={...(await prepareHeatCase()).context,curation:heatCase.reference,proposal};
+ const mechanism={mechanism_id:"bottleneck",domain:"urban heat",claim:proposal.claim,roles:{system:"Urban cooling",limiting_resource:"Cooling access",throughput:"Residents reached"},boundary:proposal.limitation,alternative:proposal.alternative,next_check:proposal.next_check};
+ const a=enqueueMechanismResearch({...c,agenda:emptyResearchAgenda(),mechanism,editorialApproval:true,now:3});
+ const task=a.agenda.rows.find(row=>row.question.includes("Kontroll: capacity_constraint."));
+ const approved=changeResearch({agenda:a.agenda,documents:c.documents,id:task.id,to:"queued",now:4});
+ const request={...base,agenda:approved.agenda,documents:c.documents,id:task.id,sourcePlan:["epa-adapting-heat"],sourceBudget:1};
+ await f.journal.enqueue(request);
+ const result=await runSourceCollectionRound(f.journal,[request],{archiveDirectory:join(f.directory,"raw-sources"),networkApproved:true,fetcher:async()=>new Response("<html><main><h2>Test</h2><p>"+returnedText+"</p></main></html>",{status:200,headers:{"content-type":"text/html"}})});
+ assert.equal(result.archived,1);
+ const scope={population:"test population",setting:"test setting",outcome:"test outcome",period:"test period",condition:"test condition"};
+ const statement="Synthetic capacity claim.";
+ const review={question:task.question,reviewer_id:"test-editor",review_id:"test-reassessment",statement,reason:"Synthetic editorial assessment.",relation:"supports",strength:"observation",scope,locator:{block_id:"epa-adapting-heat:1",block_sha256:createHash("sha256").update(returnedText).digest("hex"),offset:0,length:returnedText.length,quote:returnedText}};
+ const catalog={domain:mechanism.domain,sources:c.documents.map((d,i)=>({id:"original-"+i,url:d.url,text:d.text})),premises:[],assessments:[],bindings:[]};
+ if(existing){
+  catalog.premises.push({id:"capacity",statement,scope,strength:"observation"});
+  catalog.assessments.push({premise_id:"capacity",source_id:catalog.sources[0].id,relation:"supports",reason:"Synthetic prior mapping.",quotes:[catalog.sources[0].text],scope,strength:"observation"});
+  catalog.bindings.push({check_id:"capacity_constraint",premise_id:"capacity",source_ids:[catalog.sources[0].id],scope,strength:"observation"});
+ }
+ return {proposal:mechanism,catalog,check_id:"capacity_constraint",collection:{archiveRoot:f.directory,context:request,source_id:"epa-adapting-heat",review,editorialApproval:true},mappingApproval:true};
+}
+test("new collected evidence updates one hypothesis check without mutating the original catalog",async t=>{
+ const c=await reassessmentFixture(t),original=JSON.stringify(c.catalog);
+ const r=await reassessCollectedMechanism(c);
+ assert.equal(r.status,"reassessment_ready_for_review");assert.equal(r.previous_state,"not_assessed");assert.equal(r.current_state,"curated_support");
+ assert.equal(r.change,"curated_support_added");assert.equal(JSON.stringify(c.catalog),original);
+ assert.equal(r.catalog.bindings.length,1);assert.equal(r.after.plan.tasks.length,3);
+ assert.notEqual(r.revision.previous_digest,r.revision.next_digest);
+ assert.equal(r.requires_independent_review,true);assert.equal(r.publication_allowed,false);assert.equal(r.model_calls,0);
+});
+test("new contradictory evidence changes prior support into an unresolved counterevidence task",async t=>{
+ const c=await reassessmentFixture(t,{existing:true});
+ c.collection.review.relation="contradicts";
+ const r=await reassessCollectedMechanism(c);
+ assert.equal(r.status,"reassessment_ready_for_review");assert.equal(r.previous_state,"curated_support");assert.equal(r.current_state,"contradicted");
+ assert.equal(r.change,"counterevidence_added");
+ assert.equal(r.after.plan.tasks.find(x=>x.check_id==="capacity_constraint").task_type,"resolve_counterevidence");
+ assert.equal(r.catalog.assessments.length,2);assert.equal(c.catalog.assessments.length,1);
+});
+test("irrelevant and uncertain collected excerpts cannot satisfy a missing check",async t=>{
+ const c=await reassessmentFixture(t);
+ for(const relation of ["not_addressed","uncertain"]){
+  const r=await reassessCollectedMechanism({...c,collection:{...c.collection,review:{...c.collection.review,relation,locator:null}}});
+  assert.equal(r.status,"reassessment_ready_for_review");assert.equal(r.current_state,"not_assessed");assert.equal(r.change,"unchanged");
+  assert.equal(r.catalog.bindings.length,0);assert.equal(r.catalog.assessments.length,1);
+ }
+});
+test("returned review cannot be attached to another mechanism check or changed hypothesis",async t=>{
+ const c=await reassessmentFixture(t);
+ for(const patch of [{check_id:"throughput_response"},{proposal:{...c.proposal,claim:"Changed claim"}},{mappingApproval:false}]){
+  assert.equal((await reassessCollectedMechanism({...c,...patch})).status,"blocked");
+ }
+});
+test("existing premise mapping must preserve exact statement, strength and scope",async t=>{
+ const c=await reassessmentFixture(t,{existing:true});
+ for(const patch of [{statement:"Other premise."},{strength:"causal"},{scope:{...c.collection.review.scope,period:"Other period"}}]){
+  assert.equal((await reassessCollectedMechanism({...c,collection:{...c.collection,review:{...c.collection.review,...patch}}})).reason,"premise_mapping_mismatch");
+ }
+});
+test("reassessment rejects changed original catalog and duplicate evidence",async t=>{
+ const c=await reassessmentFixture(t),r=await reassessCollectedMechanism(c);
+ assert.equal(r.status,"reassessment_ready_for_review");
+ assert.equal((await reassessCollectedMechanism({...c,catalog:r.catalog})).reason,"duplicate_source_assessment");
+ const stale=structuredClone(c.catalog);stale.sources[0].text+=" Changed.";
+ assert.equal((await reassessCollectedMechanism({...c,catalog:stale})).reason,"original_catalog_snapshot_mismatch");
 });
