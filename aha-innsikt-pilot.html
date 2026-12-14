@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHA · Innsikt fra to kilder</title>
+<link rel="stylesheet" href="css/aha-paired-pilot.css">
+<script defer src="js/ahaConfig.js"></script>
+<script defer src="js/ahaPairedPilot.js"></script>
+</head>
+<body>
+<main class="pilot">
+<header><a href="insights.html">← Innsikter</a><span class="tag" id="mode">Lokal demonstrasjon</span></header>
+<h1>Hva ser du når du legger to kilder sammen?</h1>
+<p class="intro">Ett notat, én artikkel. AHA skal finne en kobling som ikke allerede står i noen av dem.</p>
+<form id="sources">
+<div class="grid">
+<label>Notat<textarea id="note" rows="4" maxlength="7998" required placeholder="En observasjon, et spørsmål eller et feltnotat"></textarea></label>
+<label>Artikkel<textarea id="article" rows="4" maxlength="7998" required placeholder="Lim inn et relevant utdrag, ikke bare en lenke"></textarea></label>
+</div>
+<p id="privacy">Demonstrasjonen bruker ferdige eksempeltekster. Den sender ingenting.</p>
+<div class="actions">
+<button type="button" id="example">Vis et eksempel</button>
+<button type="submit" id="analyze" hidden>Send begge og finn innsikt</button>
+</div>
+</form>
+<p role="status" id="status" aria-live="polite"></p>
+<section id="result" aria-labelledby="result-title" hidden>
+<p class="tag" id="result-origin"></p><h2 id="result-title">Én mulig innsikt</h2>
+<p id="insight" class="finding"></p>
+<h3>Slik underbygges den</h3>
+<div class="grid" id="evidence"></div>
+<h3 id="limit-title">Hva kildene ikke viser</h3><p id="limit"></p>
+<h3 id="next-title">Hva du kan bruke innsikten til</h3><p id="next"></p>
+<button type="button" id="discard">Forkast</button>
+</section>
+</main>
+</body>
+</html>

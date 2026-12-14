@@ -417,11 +417,11 @@
       return detectTextType(String(text || "")) === "academic_article";
     }
 
-    function buildAutoOutputs(userText, ahaReply) {
+    function buildAutoOutputs(userText, ahaReply, options = {}) {
       const raw = String(userText || "").trim();
       const linkInfo = getUrlDominanceInfo(raw);
-      const latestArticleAnalysis = global.AHALinkReader?.getLatestArticleAnalysis?.();
-      if (linkInfo.isSourceAction && latestArticleAnalysis) return buildArticleAutoOutputsFromAnalysis(latestArticleAnalysis);
+      const article = options.articleAnalysis;
+      if (linkInfo.isSourceAction && article?.access_status === "full") return buildArticleAutoOutputsFromAnalysis(article);
       const reply = String(ahaReply || "").trim();
       const textType = detectTextType(raw);
       if (textType === "academic_article" && !AHA_RUNTIME_KNOWLEDGE_POLICY.legacyArticleTemplatesEnabled) {

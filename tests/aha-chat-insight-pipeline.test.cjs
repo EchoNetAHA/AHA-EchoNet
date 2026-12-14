@@ -342,3 +342,39 @@ Promise.all([
   verifyQuotaDoesNotRetryContract(),
   verifyLegacyWrappedQuotaDoesNotRetryContract()
 ]).then(() => console.log("aha-chat-insight-pipeline passed"));
+
+(async function verifyRunScopedSourceValidationTrace() {
+ const runtime={
+   analysis_contract:"aha_active_analysis_contract_v3",
+   synthesis_contract:"aha_insight_synthesis_contract_v2",
+   synthesis_output_schema:"aha_insight_synthesis_output_v2",
+   prompt_version:"aha_insight_synthesis_prompt_v3",
+   quality_gate_schema:"aha_insight_quality_gate_v2",
+   semantic_document_schema:"aha_semantic_document_v2"
+ };
+ let posts=0;
+ const scope={window:null,console,AHA_AGENT_API:"https://fixture.invalid/api/aha-agent",
+   fetch:async (url)=>{
+    if(String(url).endsWith("/health")) return {ok:true,json:async()=>({runtime})};
+    const blocked=++posts===1;
+    return {ok:true,json:async()=>({
+     ok:true,schema:"aha_insight_synthesis_contract_v2",runtime,
+     synthesis:{schema:"aha_insight_synthesis_output_v2",candidates:blocked?[{insight:"INTERN_UTKAST_SOM_IKKE_SKAL_BEHOLDES"}]:[]},
+     validation_status:blocked?"blocked":"passed",
+     validation_errors:blocked?["candidate:0:evidence:0:quote_not_in_source","INTERN_LEVERANDØRTEKST","candidate:0:causal_claim_contradicts_source_limitation"]:[]
+    })};
+   }};
+ scope.window=scope;vm.runInNewContext(source,scope);
+ const p=scope.AHAChatInsightPipeline.create(dependencies);
+ for(const run of ["source-blocked","next-run"]) {
+   const candidates=await p.generateAIInsightCandidates("Vi har en observasjon. Materialet beskriver ikke en årsak.",{analysis_run_id:run});
+   assert.equal(candidates.length,0);
+ }
+ const blocked=scope.AHAChatInsightPipeline.getRuntimeTraceForRun("source-blocked");
+ const next=scope.AHAChatInsightPipeline.getRuntimeTraceForRun("next-run");
+ assert.equal(blocked.status,"blocked_source_validation");
+ assert.deepEqual(Array.from(blocked.source_validation_categories),["quote_mismatch","causal_overreach"]);
+ assert.doesNotMatch(JSON.stringify(blocked),/INTERN_|quote_not_in_source|causal_claim_contradicts/);
+ assert.notEqual(next.status,"blocked_source_validation");
+ assert.equal(next.source_validation_categories,undefined);
+})().catch(error=>{console.error(error);process.exitCode=1;});

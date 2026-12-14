@@ -111,6 +111,8 @@ const runtime = api.create({
 assert.equal(Object.isFrozen(runtime), true);
 assert.deepEqual(calls.export.buildMetaProfile({}), { profile: "meta" });
 assert.equal(calls.auto.defaultConversationId, "default_thread");
+assert.equal(typeof calls.submission.memory.createMemoryUseGuard, "function");
+assert.strictEqual(calls.submission.memory.createMemoryUseGuard, capabilities.memory.createAhaMemoryUseGuard);
 assert.strictEqual(calls.submission.analysis.renderAutoOutputs, auto.renderAutoOutputs);
 assert.strictEqual(calls.submission.analysis.maybeHandleMetaAiAgentReply, meta.maybeHandleMetaAiAgentReply);
 assert.strictEqual(calls.submission.analysis.stripFagkoblingerSections, reply.stripFagkoblingerSections);

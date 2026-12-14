@@ -12,6 +12,10 @@ import {
 import { SYNTHESIS_OUTPUT_SCHEMA } from "./ahaInsightSynthesisContractV2.js";
 import { createInsightSynthesisHandlerV2 } from "./ahaInsightSynthesisEndpointV2.js";
 import { classifyOpenAIError } from "./ahaOpenAIError.js";
+import { evaluateProseCapacityPair } from "./ahaProseCapacityPilot.js";
+
+const CAPACITY_DECISION_FORMAT = "aha_capacity_decision_pilot_v1";
+const CAPACITY_SOURCE_LIMIT = 2000;
 
 function failurePolicy() {
   return {
@@ -45,11 +49,37 @@ function semanticModelErrorBody(error, extra = {}) {
   }, extra);
 }
 
-function createSemanticModelHandler({ openai, model, hasOpenAIKey } = {}) {
+// An explicit offline experiment. It cannot be enabled by request content.
+function sendCapacityDecision(res, body, enabled) {
+  const policy = {...failurePolicy(), production_gate_authority:false};
+  if (!enabled) {
+    return sendJson(res, 404, {ok:false,error:"capacity_decision_pilot_disabled",policy});
+  }
+  const pair = body.source_pair;
+  if (Object.keys(body).length !== 2 || !Object.hasOwn(body,"source_pair") ||
+      !pair || typeof pair !== "object" || Array.isArray(pair) ||
+      Object.keys(pair).length !== 2 || !Object.hasOwn(pair,"note") || !Object.hasOwn(pair,"article") ||
+      [pair.note,pair.article].some(value=>typeof value !== "string" || value.length > CAPACITY_SOURCE_LIMIT)) {
+    return sendJson(res, 400, {ok:false,error:"invalid_capacity_decision_input",policy});
+  }
+  const {status,...result} = evaluateProseCapacityPair(pair);
+  if (status !== "derived") {
+    return sendJson(res, 200, {ok:true,schema:CAPACITY_DECISION_FORMAT,status,
+      reason:result.reason,unresolved:result.unresolved??[],policy});
+  }
+  return sendJson(res, 200, {ok:true,schema:CAPACITY_DECISION_FORMAT,status,decision:result,
+    policy:{...policy,source_text_returned:true}});
+}
+
+function createSemanticModelHandler({ openai, model, hasOpenAIKey, enableCapacityDecisionPilot = false } = {}) {
   const synthesisHandler = createInsightSynthesisHandlerV2({ openai, model, hasOpenAIKey });
 
   return async function semanticModelHandler(req, res) {
     const body = req?.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+
+    if (body.format === CAPACITY_DECISION_FORMAT) {
+      return sendCapacityDecision(res, body, enableCapacityDecisionPilot === true);
+    }
 
     // V2 is a separate model step behind the same already-deployed source-direct
     // semantic route. The explicit format value is the dispatch boundary.

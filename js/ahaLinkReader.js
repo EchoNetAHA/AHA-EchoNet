@@ -6,6 +6,7 @@
   const MAX_URLS = 3;
   let lastLinkReadResults = [];
   let latestArticleAnalysis = null;
+  let presentedRead = 0;
 
   function normalizeUrlCandidate(raw) {
     const cleaned = String(raw || "").trim().replace(/[),.;!?]+$/g, "");
@@ -115,9 +116,10 @@
   function buildSafeArticleAnalysis(result, url, candidates) {
     const data = result && typeof result === "object" ? result : {};
     const source = data.source && typeof data.source === "object" ? data.source : {};
-    const analysis = data.analysis && typeof data.analysis === "object" ? data.analysis : {};
-    const policy = data.policy && typeof data.policy === "object" ? data.policy : {};
     const accessStatus = compact(data.access_status, "metadata_only");
+    const full = accessStatus === "full";
+    // Never copy apparently extracted content from a denied source.
+    const analysis = full && data.analysis && typeof data.analysis === "object" ? data.analysis : {};
     return {
       source_id: compact(source.source_id || source.id || source.canonical_url || url, url),
       source_type: "web_article",
@@ -132,9 +134,9 @@
       claims: safeList(analysis.claims, 8, 260),
       concepts: safeList(analysis.concepts, 12, 80),
       conflict_lines: safeList(analysis.conflict_lines, 8, 220),
-      candidates: safeCandidates(candidates || data.candidates).slice(0, 5),
+      candidates: full ? safeCandidates(candidates).slice(0, 5) : [],
       raw_article_stored: false,
-      transient_fulltext_read: policy.transient_fulltext_read === true || accessStatus === "full"
+      transient_fulltext_read: full
     };
   }
 
@@ -144,6 +146,8 @@
   }
 
   function clearLatestArticleAnalysis() {
+    presentedRead++;
+    lastLinkReadResults = [];
     latestArticleAnalysis = null;
     return latestArticleAnalysis;
   }
@@ -173,6 +177,17 @@
       .filter((item) => item.text);
   }
 
+  function confirmedLocalSourceSave(sourceEvent) {
+    if (!sourceEvent?.id) return false;
+    const sources = global.AHAModuleApi?.resolve?.("sources", "AHASources", { version: 1 }) || global.AHASources;
+    try {
+      const events = sources?.loadSourceEvents?.();
+      return Array.isArray(events) && events.some(event => event?.id === sourceEvent.id);
+    } catch {
+      return false;
+    }
+  }
+
   async function analyzeSingleUrl(url, context) {
     const endpoint = buildAhaAgentUrl("analyze-url");
     if (!endpoint) throw new Error("AHA_AGENT_API mangler");
@@ -192,17 +207,24 @@
     const full = compact(data.access_status, "metadata_only") === "full";
     const candidates = full && context?.reference_only !== true ? safeCandidates(data.candidates) : [];
     const safeAnalysis = buildSafeArticleAnalysis(data, url, candidates);
-    setLatestArticleAnalysis(safeAnalysis);
-    const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
-    const ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
-    global.refreshAhaExplorer?.();
-    return { url, data, sourcePayload, analysis: safeAnalysis, candidate_count: candidates.length, ingestResult };
+    // A current opt-in is needed after the asynchronous article read, not
+    // merely at submission time. Keep transient analysis available either way.
+    let savingStatus = "not_requested";
+    if (context?.mayPersist?.() === true) {
+      const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
+      const ingestResult = ingest?.ingestWithCandidates?.(sourcePayload, candidates);
+      // Candidate generation and cloud sync cannot attest to a local save.
+      savingStatus = confirmedLocalSourceSave(ingestResult?.sourceEvent) ? "local_confirmed" : "local_unconfirmed";
+      global.refreshAhaExplorer?.();
+    }
+    return { url, data, sourcePayload, analysis: safeAnalysis, candidate_count: candidates.length, savingStatus };
   }
 
   async function processUrlsFromMessage(text, context) {
     const urls = detectUrls(text);
     if (!urls.length) return [];
     clearLatestArticleAnalysis();
+    const readId = presentedRead;
     renderLinkStatus("Lenke oppdaget – AHA leser kilden …");
     const results = [];
     for (const url of urls) {
@@ -212,21 +234,39 @@
         results.push({ url, error: err?.message || "lenkeanalyse_feilet" });
       }
     }
-    lastLinkReadResults = results.map((item) => ({
+    const readResults = results.map((item) => ({
       url: item.url,
       ok: !item.error,
       access_status: item.data?.access_status || "error",
       source: item.data?.source || null,
       candidate_count: item.candidate_count || 0,
+      persisted: item.savingStatus === "local_confirmed",
+      saving_status: item.savingStatus || "not_requested",
       analysis: item.analysis || null,
       policy: item.data?.policy || { raw_article_stored: false, raw_article_returned: false }
     }));
-    const first = lastLinkReadResults.find((item) => item.ok) || lastLinkReadResults[0];
-    if (!first || !first.ok) renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
-    else if (first.access_status === "full") renderLinkStatus(`Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}. Full tekst ble brukt midlertidig til analyse, men rå artikkeltekst er ikke lagret. ${first.candidate_count} innsikter lagt i Utforsk det AHA fant.`);
-    else if (first.access_status === "paywall" || first.access_status === "blocked") renderLinkStatus("Kilden krever innlogging eller er blokkert.");
-    else renderLinkStatus("Kun metadata tilgjengelig – full artikkel kunne ikke leses.");
-    return lastLinkReadResults;
+    // Each caller gets its own results, but only the current submission
+    // may change what Chat reports as the current source.
+    if (readId !== presentedRead) return readResults;
+    lastLinkReadResults = readResults;
+    const first = (context?.reference_only ? readResults.find(item=>item.ok) : null) || readResults[0];
+    setLatestArticleAnalysis(first?.analysis);
+    if (!first || !first.ok) {
+      renderLinkStatus("Lenkeanalyse feilet – AHA lagret ikke rå artikkeltekst.");
+    } else {
+      const storageNote = first.saving_status === "local_confirmed"
+        ? "Kildeopplysninger ble lagret lokalt."
+        : first.saving_status === "local_unconfirmed"
+          ? "AHA kunne ikke bekrefte lokal lagring av kildeopplysningene."
+          : "Kildeopplysninger fra lenkelesingen ble ikke lagret lokalt.";
+      const readStatus = first.access_status === "full"
+        ? `Kilde lest: ${first.source?.publisher || first.source?.domain || "kilde"}.`
+        : ["paywall", "blocked"].includes(first.access_status)
+          ? "Kilden krever innlogging eller er blokkert."
+          : "Kun metadata tilgjengelig. Full artikkel kunne ikke leses.";
+      renderLinkStatus(`${readStatus} ${storageNote}`);
+    }
+    return readResults;
   }
 
   function getLastLinkReadResults() {

@@ -1,0 +1,130 @@
+{
+  "version": "2.0",
+  "class": "dataset",
+  "label": "13929: Energiforbruk i husholdninger og fritidshus, etter år",
+  "source": "Statistisk sentralbyrå",
+  "updated": "2026-06-12T06:00:00Z",
+  "role": {
+    "time": [
+      "Tid"
+    ],
+    "metric": [
+      "ContentsCode"
+    ]
+  },
+  "id": [
+    "ContentsCode",
+    "Tid"
+  ],
+  "size": [
+    3,
+    3
+  ],
+  "dimension": {
+    "ContentsCode": {
+      "label": "statistikkvariabel",
+      "category": {
+        "index": {
+          "ForbElBolig": 0,
+          "ForbElPers": 1,
+          "ForbEnBolig": 2
+        },
+        "label": {
+          "ForbElBolig": "Forbruk av elektrisitet i boliger og fritidsboliger, per husholdning (kWh)",
+          "ForbElPers": "Forbruk av elektrisitet i boliger og fritidsboliger, per person (kWh)",
+          "ForbEnBolig": "Forbruk av energi i boliger og fritidsboliger, per husholdning (kWh)"
+        },
+        "unit": {
+          "ForbElBolig": {
+            "base": "kWh",
+            "decimals": 0
+          },
+          "ForbElPers": {
+            "base": "kWh",
+            "decimals": 0
+          },
+          "ForbEnBolig": {
+            "base": "kWh",
+            "decimals": 0
+          }
+        }
+      },
+      "extension": {
+        "elimination": false,
+        "refperiod": {
+          "ForbElBolig": "31.12.",
+          "ForbElPers": "31.12.",
+          "ForbEnBolig": "31.12."
+        },
+        "show": "value",
+        "measuringType": {
+          "ForbElBolig": "Average",
+          "ForbElPers": "Average",
+          "ForbEnBolig": "Stock"
+        },
+        "priceType": {
+          "ForbElBolig": "NotApplicable",
+          "ForbElPers": "NotApplicable",
+          "ForbEnBolig": "NotApplicable"
+        },
+        "adjustment": {
+          "ForbElBolig": "None",
+          "ForbElPers": "None",
+          "ForbEnBolig": "None"
+        }
+      }
+    },
+    "Tid": {
+      "label": "år",
+      "category": {
+        "index": {
+          "2023": 0,
+          "2024": 1,
+          "2025": 2
+        },
+        "label": {
+          "2023": "2023",
+          "2024": "2024",
+          "2025": "2025"
+        }
+      },
+      "extension": {
+        "elimination": false,
+        "show": "code"
+      }
+    }
+  },
+  "extension": {
+    "px": {
+      "infofile": "None",
+      "tableid": "13929",
+      "decimals": 0,
+      "official-statistics": true,
+      "aggregallowed": false,
+      "copyright": false,
+      "language": "no",
+      "contents": "13929: Energiforbruk i husholdninger og fritidshus,",
+      "descriptiondefault": false,
+      "heading": [
+        "ContentsCode",
+        "Tid"
+      ],
+      "stub": [],
+      "matrix": "13929",
+      "subject-code": "ei",
+      "subject-area": "Energi og industri"
+    },
+    "discontinued": null
+  },
+  "value": [
+    15716,
+    15660,
+    15277,
+    7392,
+    7385,
+    7235,
+    18713,
+    18538,
+    17962
+  ]
+}

@@ -120,3 +120,70 @@ function createHarness(options = {}) {
   console.error(error);
   process.exitCode = 1;
 });
+
+const {test: policyTest}=require("node:test");
+policyTest("the real chat request omits synthetic personal memory when that turn has not retained permission", async()=>{
+  const secret="Synthetic approved context: Fjordlykt-874.";
+  for(const [start,toggles,allowed] of [
+    [false,[],false],[true,[false],false],[true,[false,true],false],[false,[true],false],[true,[],true]
+  ]){
+    const data=new Map();
+    const body=[];
+    const sandbox={console,localStorage:{getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)}};
+    sandbox.window=sandbox;
+    sandbox.AHAMetaInsightsMemory={summarizeMemory:()=>({confirmedClaims:[{claimText:secret}]})};
+    vm.createContext(sandbox);
+    for(const name of ["ahaChatMemoryControls","ahaChatPersonalContext","ahaChatRunContext","ahaChatAgentRuntime"]){
+      vm.runInContext(fs.readFileSync(`js/${name}.js`,"utf8"),sandbox);
+    }
+    const memoryControls=sandbox.AHAChatMemoryControls.create();
+    memoryControls.setAhaMemoryControl("saveNewInsights",false);
+    memoryControls.setAhaMemoryControl("useExistingMemory",start);
+    const agent=sandbox.AHAChatAgentRuntime.create({getApiBase:()=>"https://synthetic.invalid/api",
+      fetchImpl:async(_url,config)=>{body.push(JSON.parse(config.body));return {ok:true,json:async()=>({reply:"Synthetic reply"})};},
+      loadChamber:()=>({}),getCurrentInsights:()=>[],buildUserMetaProfile:()=>({})});
+    const noop=()=>{}, run={analysisId:"test"};
+    const contextBuilder=sandbox.AHAChatPersonalContext;
+    const sub=sandbox.AHAChatRunContext.createSubmissionRuntime({
+      input:{getUrlDominanceInfo:()=>({isSourceAction:false}),isTransientAnalysisDocument:()=>false,isAhaSavingEnabled:()=>false,generateAnalysisInsightCandidates:()=>[]},
+      memory:{isMemoryUseEnabled:memoryControls.isAhaMemoryUseEnabled,createMemoryUseGuard:memoryControls.createAhaMemoryUseGuard,
+        buildMemoryOffContext:()=>({used:false}),buildMemoryContext:async()=>({used:false}),filterMemoryContextForActiveSource:v=>v,updateMemoryStatus:noop,suggestCategoryChips:()=>[]},
+      retrieval:{filterForActiveSource:v=>v,buildPersonalMessageContext:contextBuilder.buildMessageContext,
+        buildAnswerPackage:()=>({prompt:secret}),renderPersonalRetrieval:noop,renderAnswerComposer:noop,renderPersonalContextStatus:noop,renderPersonalAiLoopStatus:noop},
+      analysis:{createAnalysisRun:()=>run,setActiveAnalysisRun:noop,clearActiveAnalysisState:noop,isActiveAnalysisRun:()=>true,
+        askAgent:agent.askAhaAgent,cleanArticleText:v=>v,enrichSubjectMatchesForClimateConflict:(_a,b)=>b,enrichSubjectMatchesForPublicAdministration:(_a,b)=>b,
+        detectAutoAnalysisDomain:()=>"",forceLiteraryFagkoblingerInReply:v=>v,forceInstitutionalMediaHistoryFagkoblingerInReply:v=>v,
+        normalizeVisibleReply:v=>v,evaluateAnswerForChat:noop,maybeHandleMetaAiAgentReply:noop,renderAutoOutputs:noop},
+      ui:{renderChatMemoryStatus:noop,appendChat:noop,setProcessing:noop,setStatusNote:noop}
+    });
+    const prepared=await sub.prepareRetrieval(sub.prepareSubmission("Spørsmål om Fjordlykt-874."));
+    for(const action of toggles) memoryControls.setAhaMemoryControl("useExistingMemory",action);
+    const reply=await sub.executeAnalysis(prepared);
+    assert.equal(reply.type,"agent_reply");
+    assert.equal(body.length,1);
+    assert.equal(JSON.stringify(body[0]).includes(secret),allowed,JSON.stringify({start,toggles,body}));
+    if(!allowed) {
+      assert.equal(body[0].personal_context,null);
+      assert.equal(body[0].memory_context,null);
+    }
+  }
+});
+
+policyTest("revoking memory during asynchronous request preparation strips cached context before the mocked POST",async()=>{
+  const {runtime,calls}=createHarness();
+  let allowed=true;
+  const secret="Test context not present in the current prompt";
+  const pending=runtime.askAhaAgent("Only the current prompt",{
+    memoryContext:{used:true,semanticMatches:[{summary:secret}]},
+    personalContext:{prompt:secret},semanticContextV2:{test:secret},
+    mayUseMemory:()=>allowed
+  });
+  allowed=false;
+  await pending;
+  assert.equal(calls.fetch.length,1);
+  const payload=calls.fetch[0].body;
+  assert.equal(JSON.stringify(payload).includes(secret),false);
+  assert.equal(payload.memory_context,null);
+  assert.equal(payload.personal_context,null);
+  assert.deepEqual(payload.profile,{});
+});

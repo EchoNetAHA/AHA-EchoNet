@@ -299,7 +299,7 @@
       !insightsApi() ||
       typeof insightsApi().createSignalFromMessage !== "function"
     ) {
-      return { ok: false, reason: "insights_engine_unavailable", items: [] };
+      return { ok: false, reason: "insights_engine_unavailable", sourceEvent: sourceOnly.sourceEvent, items: [] };
     }
 
     const sourceEvent = sourceOnly.sourceEvent || input || {};

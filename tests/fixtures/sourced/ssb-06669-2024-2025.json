@@ -1,0 +1,152 @@
+{
+  "version": "2.0",
+  "class": "dataset",
+  "label": "06669: Kollektivtransport med buss. Fylkeskommunale ruter. Nøkkeltall, etter region og år",
+  "source": "Statistisk sentralbyrå",
+  "updated": "2026-05-12T06:00:00Z",
+  "note": [
+    "På grunn av endret beregningsmetode for reiselengde for bussreiser i Oslo byområde og Viken er det et brudd i passasjerkilometertallene mellom statistikkårene 2021 og 2022.",
+    "Tall for årene 2018-2022 ble revidert 31. august 2023.",
+    "Billettene som er betalt av Stavanger kommunes tilbud om gratis kollektivtransport i andre halvår 2023 er regnet med som billettinntekter.",
+    "Tall for årene 2021-2022 for Oslo og Viken ble revidert 14. mai 2024.",
+    "[Se liste over endringer i de regionale inndelingene](https://www.ssb.no/offentlig-sektor/kommunekatalog/endringer-i-de-regionale-inndelingene)."
+  ],
+  "role": {
+    "time": [
+      "Tid"
+    ],
+    "geo": [
+      "Region"
+    ],
+    "metric": [
+      "ContentsCode"
+    ]
+  },
+  "id": [
+    "Region",
+    "ContentsCode",
+    "Tid"
+  ],
+  "size": [
+    2,
+    2,
+    2
+  ],
+  "dimension": {
+    "Region": {
+      "label": "region",
+      "category": {
+        "index": {
+          "03": 0,
+          "56": 1
+        },
+        "label": {
+          "03": "Oslo - Oslove",
+          "56": "Finnmark - Finnmárku - Finmarkku"
+        }
+      },
+      "extension": {
+        "elimination": false,
+        "show": "code_value"
+      }
+    },
+    "ContentsCode": {
+      "label": "statistikkvariabel",
+      "category": {
+        "index": {
+          "ReiserInnb": 0,
+          "PassKMInnb": 1
+        },
+        "label": {
+          "ReiserInnb": "Reiser per innbygger (påstigning)",
+          "PassKMInnb": "Passasjerkilometer per innbygger (km)"
+        },
+        "unit": {
+          "ReiserInnb": {
+            "base": "påstigninger",
+            "decimals": 0
+          },
+          "PassKMInnb": {
+            "base": "km",
+            "decimals": 0
+          }
+        }
+      },
+      "extension": {
+        "elimination": false,
+        "refperiod": {
+          "ReiserInnb": "31.12.",
+          "PassKMInnb": "31.12."
+        },
+        "show": "value",
+        "measuringType": {
+          "ReiserInnb": "Average",
+          "PassKMInnb": "Average"
+        },
+        "priceType": {
+          "ReiserInnb": "NotApplicable",
+          "PassKMInnb": "NotApplicable"
+        },
+        "adjustment": {
+          "ReiserInnb": "None",
+          "PassKMInnb": "None"
+        },
+        "alternativeText": {
+          "ReiserInnb": "Reiser per innbygger (påstigning)",
+          "PassKMInnb": "Passasjerkilometer per innbygger (km)"
+        }
+      }
+    },
+    "Tid": {
+      "label": "år",
+      "category": {
+        "index": {
+          "2024": 0,
+          "2025": 1
+        },
+        "label": {
+          "2024": "2024",
+          "2025": "2025"
+        }
+      },
+      "extension": {
+        "elimination": false,
+        "show": "code"
+      }
+    }
+  },
+  "extension": {
+    "px": {
+      "infofile": "None",
+      "tableid": "06669",
+      "decimals": 0,
+      "official-statistics": true,
+      "aggregallowed": false,
+      "copyright": false,
+      "language": "no",
+      "contents": "06669: Kollektivtransport med buss. Fylkeskommunale ruter. Nøkkeltall,",
+      "descriptiondefault": false,
+      "heading": [
+        "ContentsCode",
+        "Tid"
+      ],
+      "stub": [
+        "Region"
+      ],
+      "matrix": "06669",
+      "subject-code": "tr",
+      "subject-area": "Transport og reiseliv"
+    },
+    "discontinued": null
+  },
+  "value": [
+    157,
+    165,
+    516,
+    561,
+    20,
+    22,
+    439,
+    662
+  ]
+}

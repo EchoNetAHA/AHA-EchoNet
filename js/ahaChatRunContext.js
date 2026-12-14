@@ -231,8 +231,23 @@
       if (!cleanText) return null;
       const urlInfo = input.getUrlDominanceInfo(cleanText);
       const transientAnalysisDocument = input.isTransientAnalysisDocument(cleanText, urlInfo);
-      const savingEnabled = input.isAhaSavingEnabled();
-      const persistedUserMessage = savingEnabled
+      // The concrete memory-controls provider can revoke a submission
+      // immediately; the local latch also supports simple embedding callers.
+      const savingGuard = input.createAhaSavingGuard?.();
+      let savingAllowed = input.isAhaSavingEnabled() === true;
+      const mayPersist = () => {
+        savingAllowed = savingAllowed && input.isAhaSavingEnabled() === true && (!savingGuard || savingGuard() === true);
+        return savingAllowed;
+      };
+      // Authorization is latched for this submission, not re-granted while
+      // a linked source or retrieval step is still loading.
+      const memoryGuard = memory.createMemoryUseGuard?.();
+      let memoryUseAllowed = memory.isMemoryUseEnabled?.() === true;
+      const mayUseMemory = () => {
+        memoryUseAllowed = memoryUseAllowed && memory.isMemoryUseEnabled?.() === true && (!memoryGuard || memoryGuard() === true);
+        return memoryUseAllowed;
+      };
+      const persistedUserMessage = mayPersist()
         ? global.AHAChatPersistence?.appendUserMessage?.(cleanText, {
           source: "aha_chat",
           threadId: config.threadId,
@@ -252,12 +267,17 @@
           theme_id: input.getThemeId(),
           field_id: input.getFieldId(),
           reference_only: !urlInfo.isSourceAction,
+          mayPersist,
           primary_source_kind: urlInfo.isSourceAction ? "url" : "pasted_text"
         }).catch((err) => {
           global.console.warn("AHA Link Reader feilet", err?.message || err);
         });
+      } else {
+        // A new plain-text turn must not inherit status from a delayed link.
+        global.AHALinkReader?.clearLatestArticleAnalysis?.();
+        global.AHALinkReader?.renderLinkStatus?.("");
       }
-      if (urlInfo.isSourceAction) {
+      if (mayPersist() && urlInfo.isSourceAction) {
         const ingest = global.AHAModuleApi?.resolve?.("ingest", "AHAIngest", { version: 1 }) || global.AHAIngest;
         ingest?.ingest?.({
           source_type: "chat_source_action",
@@ -272,7 +292,7 @@
           meta: { skip_insight: true, url_only: urlInfo.urlOnly, url_dominated: urlInfo.urlDominated }
         });
       }
-      return { cleanText, urlInfo, transientAnalysisDocument, savingEnabled, persistedUserMessage, linkReadPromise };
+      return { cleanText, urlInfo, transientAnalysisDocument, savingEnabled: savingAllowed, mayPersist, mayUseMemory, persistedUserMessage, linkReadPromise };
     }
 
     async function handleMemoryQuestion(submission, textarea) {
@@ -282,7 +302,7 @@
         const memoryStatus = await memory.buildMemoryStatus();
         memory.renderMemoryStatus(memoryStatus);
         const learningReply = memory.buildLearningContractReply(memoryStatus);
-        if (submission.savingEnabled) {
+        if (submission.mayPersist()) {
           global.AHAChatPersistence?.appendAssistantMessage?.(learningReply, {
             source: "aha_chat",
             threadId: config.threadId,
@@ -294,7 +314,7 @@
         return { type: "learning_contract", memoryStatus };
       } catch (err) {
         global.console.warn("AHA Learning Contract kunne ikke lese status", err);
-        if (submission.savingEnabled) {
+        if (submission.mayPersist()) {
           global.AHAChatPersistence?.appendAssistantMessage?.("Minnestatus kunne ikke leses akkurat nå.", {
             source: "aha_chat",
             threadId: config.threadId,
@@ -310,8 +330,14 @@
       }
     }
 
+    function isUsableArticleResult(result) {
+      const article = result?.analysis;
+      return result?.ok === true && article?.access_status === "full"
+        && Boolean(article.short_summary || article.main_points?.length);
+    }
+
     async function prepareRetrieval(submission, textarea) {
-      const { cleanText, urlInfo, transientAnalysisDocument, savingEnabled, persistedUserMessage, linkReadPromise } = submission;
+      const { cleanText, urlInfo, transientAnalysisDocument, mayPersist, mayUseMemory, persistedUserMessage, linkReadPromise } = submission;
       const sourceKind = urlInfo.isSourceAction ? "url" : "pasted_text";
       const analysisRun = analysis.createAnalysisRun(cleanText, {
         sourceId: persistedUserMessage?.id ? `chat_message_${persistedUserMessage.id}` : undefined,
@@ -319,7 +345,7 @@
       });
       analysis.setActiveAnalysisRun(analysisRun);
       analysis.clearActiveAnalysisState(analysisRun);
-      const memoryUseEnabled = memory.isMemoryUseEnabled();
+      const memoryUseEnabled = mayUseMemory();
       analysis.updateAnalysisRun?.({
         sourceText: cleanText,
         sourceType: sourceKind,
@@ -327,20 +353,49 @@
         memoryMode: memoryUseEnabled ? "allowed" : "off"
       }, analysisRun);
       ui.setProcessing(true, memoryUseEnabled ? "AHA vurderer relevant minne …" : "AHA svarer uten tidligere minne …");
-      if (urlInfo.isSourceAction && linkReadPromise) {
+      let articleAnalysis = null;
+      let analysisInputText = cleanText;
+      if (urlInfo.isSourceAction) {
         ui.setProcessing(true, "AHA leser artikkelen …");
-        await linkReadPromise;
+        const results = await linkReadPromise;
+        if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
+        // Use the result belonging to this submission, not mutable last-read
+        // state. The first URL remains the primary source, even on denial.
+        const primary = results?.[0];
+        const article = primary?.analysis;
+        if (!isUsableArticleResult(primary)) {
+          const unavailable = ["blocked", "paywall"].includes(primary?.access_status);
+          const otherReadable = Array.isArray(results) && results.slice(1).some(isUsableArticleResult);
+          const reason = unavailable
+            ? (otherReadable ? "Jeg fikk ikke tilgang til teksten i den første lenken." : "Jeg fikk ikke tilgang til artikkelteksten.")
+            : (otherReadable ? "Jeg fant ikke nok av teksten i den første lenken." : "Jeg fant ikke nok av artikkelteksten til å analysere den.");
+          const next = otherReadable
+            ? "En annen lenke kunne leses, men er ikke brukt som erstatning. Lim inn et utdrag fra den første, eller send en lesbar lenke alene."
+            : "Lim inn et utdrag du har tilgang til, så kan jeg analysere det.";
+          const message = `${reason} ${next}`;
+          if (textarea) textarea.value = "";
+          analysis.clearActiveAnalysisState(analysisRun, reason);
+          ui.appendChat("aha", message);
+          ui.setStatusNote(reason);
+          ui.setProcessing(false);
+          return { type: "source_unavailable", accessStatus: primary?.access_status || "error" };
+        }
+        articleAnalysis = article;
+        analysisInputText = analysis.buildArticleSourceTextFromAnalysis(article);
       }
-      const analysisInputText = urlInfo.isSourceAction
-        ? (analysis.buildArticleSourceTextFromAnalysis(global.AHALinkReader?.getLatestArticleAnalysis?.() || {}) || cleanText)
-        : cleanText;
-      const rawMemoryContext = memoryUseEnabled
+      const rawMemoryContext = mayUseMemory()
         ? await memory.buildMemoryContext(analysisInputText)
         : memory.buildMemoryOffContext();
       if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
-      const memoryContext = memory.filterMemoryContextForActiveSource(rawMemoryContext, analysisInputText, analysisRun);
-      const personalContext = retrieval.filterForActiveSource(retrieval.buildPersonalMessageContext(analysisInputText), analysisInputText, analysisRun);
-      const answerPackage = retrieval.filterForActiveSource(retrieval.buildAnswerPackage(analysisInputText), analysisInputText, analysisRun);
+      const memoryContext = mayUseMemory()
+        ? memory.filterMemoryContextForActiveSource(rawMemoryContext, analysisInputText, analysisRun)
+        : memory.buildMemoryOffContext();
+      const personalContext = mayUseMemory()
+        ? retrieval.filterForActiveSource(retrieval.buildPersonalMessageContext(analysisInputText), analysisInputText, analysisRun)
+        : null;
+      const answerPackage = mayUseMemory()
+        ? retrieval.filterForActiveSource(retrieval.buildAnswerPackage(analysisInputText), analysisInputText, analysisRun)
+        : null;
       if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
       if (personalContext && answerPackage) personalContext.answerPackage = answerPackage;
       retrieval.renderPersonalRetrieval(personalContext?.retrieval);
@@ -362,11 +417,11 @@
         return [];
       });
       let count = 0;
-      if (savingEnabled && !urlInfo.isSourceAction && !transientAnalysisDocument) {
+      if (mayPersist() && !urlInfo.isSourceAction && !transientAnalysisDocument) {
         count = input.handleUserMessage(cleanText);
         void analysisInsightCandidatesPromise
           .then((candidates) => {
-            if (!analysis.isActiveAnalysisRun(analysisRun) || !Array.isArray(candidates) || !candidates.length) return 0;
+            if (!mayPersist() || !analysis.isActiveAnalysisRun(analysisRun) || !Array.isArray(candidates) || !candidates.length) return 0;
             return input.ingestUserMessageWithCandidates(cleanText, candidates);
           })
           .then((aiCount) => {
@@ -377,19 +432,23 @@
           });
       }
       if (textarea) textarea.value = "";
-      if (savingEnabled && count > 0) ui.setStatusNote(`Lagret ${count} signal${count === 1 ? "" : "er"} i bakgrunnen.`);
-      if (!savingEnabled) ui.setStatusNote("Lagring av nye innsikter er slått av.");
+      if (mayPersist() && count > 0) ui.setStatusNote(`Lagret ${count} signal${count === 1 ? "" : "er"} i bakgrunnen.`);
+      if (!mayPersist()) ui.setStatusNote("Lagring av nye innsikter er slått av.");
       if (memoryContext.used) ui.setStatusNote("Bruker relevant AHA-minne.");
       void memory.updateMemoryStatus();
       ui.setProcessing(true, "AHA analyserer teksten …");
-      return { ...submission, analysisRun, analysisInputText, memoryContext, personalContext, answerPackage, memoryUseEnabled, analysisInsightCandidatesPromise };
+      return { ...submission, analysisRun, analysisInputText, articleAnalysis, memoryContext, personalContext, answerPackage, memoryUseEnabled, analysisInsightCandidatesPromise };
     }
 
     async function executeAnalysis(context) {
-      const { cleanText, urlInfo, savingEnabled, analysisRun, analysisInputText, memoryContext, personalContext, answerPackage, memoryUseEnabled, analysisInsightCandidatesPromise } = context;
+      const { cleanText, urlInfo, mayPersist, mayUseMemory, analysisRun, analysisInputText, articleAnalysis, analysisInsightCandidatesPromise } = context;
+      const memoryUseEnabled = mayUseMemory?.() === true;
+      const memoryContext = memoryUseEnabled ? context.memoryContext : (memory.buildMemoryOffContext?.() || {used:false});
+      const personalContext = memoryUseEnabled ? context.personalContext : null;
+      const answerPackage = memoryUseEnabled ? context.answerPackage : null;
       try {
-        ui.setProcessing(true, savingEnabled ? "AHA lager svar og etterarbeid …" : "AHA lager svar uten å lagre nye innsikter …");
-        const agent = await analysis.askAgent(analysisInputText, { memoryContext, personalContext });
+        ui.setProcessing(true, mayPersist() ? "AHA lager svar og etterarbeid …" : "AHA lager svar uten å lagre nye innsikter …");
+        const agent = await analysis.askAgent(analysisInputText, { memoryContext, personalContext, mayUseMemory });
         if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
         const reply = String(agent?.reply || "").trim() || "AHA-agenten returnerte tomt svar.";
         const analysisText = analysis.cleanArticleText(analysisInputText);
@@ -425,7 +484,7 @@
         if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
         analysis.updateAnalysisRun?.({ ahaReply: visibleReply, subjectMatches }, analysisRun);
         const categoryChips = memoryUseEnabled ? memory.suggestCategoryChips() : [];
-        const persistedAssistantMessage = savingEnabled
+        const persistedAssistantMessage = mayPersist()
           ? global.AHAChatPersistence?.appendAssistantMessage?.(visibleReply, {
             source: "aha_chat",
             threadId: config.threadId,
@@ -441,7 +500,7 @@
         }
         ui.renderChatMemoryStatus();
         const ahaRow = ui.appendChat("aha", visibleReply, { categoryChips, subjectMatches, memoryContext });
-        const answerEvaluation = analysis.evaluateAnswerForChat(cleanText, visibleReply, answerPackage, ahaRow);
+        const answerEvaluation = analysis.evaluateAnswerForChat(cleanText, visibleReply, answerPackage, ahaRow, { mayPersist });
         if (persistedAssistantMessage?.id && answerEvaluation) {
           global.AHAChatPersistence?.attachAnswerEvaluation?.(persistedAssistantMessage.id, answerEvaluation);
         }
@@ -457,7 +516,7 @@
           if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
           await analysis.renderAutoOutputs(cleanText, safeReply, {
             subjectMatches: urlInfo.isSourceAction ? [] : subjectMatches,
-            persist: savingEnabled,
+            persist: mayPersist(), mayPersist, articleAnalysis,
             analysisRun,
             insightCandidatesV2: Array.isArray(insightCandidatesV2) ? insightCandidatesV2 : []
           });
@@ -465,7 +524,7 @@
           global.console.warn("Auto-output feilet", autoErr);
         }
         if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
-        if (savingEnabled) {
+        if (mayPersist()) {
           try {
             const afterworkResult = analysis.ensureAfterworkForLatestAnalysis(cleanText, {
               subjectMatches: urlInfo.isSourceAction ? [] : subjectMatches,
@@ -499,11 +558,11 @@
             }
           });
         }
-        return { type: "agent_reply", agent, memoryContext, personalContext, answerPackage, savingEnabled, memoryUseEnabled };
+        return { type: "agent_reply", agent, memoryContext, personalContext, answerPackage, savingEnabled: mayPersist(), memoryUseEnabled };
       } catch (err) {
         global.console.warn("AHA-agent utilgjengelig", err);
         if (!analysis.isActiveAnalysisRun(analysisRun)) return null;
-        if (savingEnabled) {
+        if (mayPersist()) {
           global.AHAChatPersistence?.appendAssistantMessage?.("AHA-agenten er ikke tilgjengelig akkurat nå.", {
             source: "aha_chat",
             threadId: config.threadId,
@@ -513,11 +572,11 @@
         ui.renderChatMemoryStatus();
         ui.appendChat("aha", "AHA-agenten er ikke tilgjengelig akkurat nå.");
         try {
-          await analysis.renderAutoOutputs(cleanText, "", { subjectMatches: [], persist: savingEnabled, analysisRun });
+          await analysis.renderAutoOutputs(cleanText, "", { subjectMatches: [], persist: mayPersist(), mayPersist, articleAnalysis, analysisRun });
         } catch (autoErr) {
           global.console.warn("Auto-output feilet", autoErr);
         }
-        if (savingEnabled && analysis.isActiveAnalysisRun(analysisRun)) {
+        if (mayPersist() && analysis.isActiveAnalysisRun(analysisRun)) {
           try {
             const afterworkResult = analysis.ensureAfterworkForLatestAnalysis(cleanText, { subjectMatches: [], ...analysisRun });
             if (afterworkResult?.entry) analysis.updateAnalysisRun?.({ afterwork: afterworkResult.entry }, analysisRun);
@@ -525,7 +584,7 @@
             global.console.warn("Auto-etterarbeid feilet", afterErr);
           }
         }
-        return { type: "agent_error", error: err, memoryContext, personalContext, answerPackage, savingEnabled, memoryUseEnabled };
+        return { type: "agent_error", error: err, memoryContext, personalContext, answerPackage, savingEnabled: mayPersist(), memoryUseEnabled };
       } finally {
         if (analysis.isActiveAnalysisRun(analysisRun)) {
           ui.setProcessing(false);
@@ -539,7 +598,8 @@
       if (!submission) return null;
       if (memory.isMemoryQuestion(submission.cleanText)) return handleMemoryQuestion(submission, textarea);
       const context = await prepareRetrieval(submission, textarea);
-      return context ? executeAnalysis(context) : null;
+      if (!context || context.type === "source_unavailable") return context;
+      return executeAnalysis(context);
     }
 
     return Object.freeze({

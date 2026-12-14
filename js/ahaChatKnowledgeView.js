@@ -547,8 +547,9 @@
     const activeClaims = (Array.isArray(activePayload?.analysisQuality?.claims) ? activePayload.analysisQuality.claims : [])
       .filter((claim) => claim?.kind === "interpretation");
     const activeQualityWithheld = activePayload?.qualityGate?.suppressClaims === true;
+    const activeEvidenceDerived = activePayload?.articleEvidenceDerived === true;
     const activeEvidenceMarkup = activeClaims.length ? `<details class="aha-claim-evidence"><summary>Se belegg og usikkerhet</summary>
-      ${activeClaims.map((claim) => `<div class="aha-claim-evidence-item"><p class="knowledge-sub"><strong>${escHtml(claim.label || "Tolkning")}:</strong> ${escHtml(claim.text || "")}</p><p class="knowledge-sub"><strong>Belegg:</strong> ${claim.evidenceText ? `«${escHtml(claim.evidenceText)}»` : "Mangler direkte kildebelegg."}</p><p class="knowledge-sub"><strong>Usikkerhet:</strong> ${escHtml(claim.uncertainty || "Tolkningen må prøves mot kilden.")}</p></div>`).join("")}
+      ${activeClaims.map((claim) => `<div class="aha-claim-evidence-item"><p class="knowledge-sub"><strong>${escHtml(claim.label || "Tolkning")}:</strong> ${escHtml(claim.text || "")}</p><p class="knowledge-sub"><strong>${activeEvidenceDerived ? "Bearbeidet kildegrunnlag (ikke ordrett sitat)" : "Belegg"}:</strong> ${claim.evidenceText ? (activeEvidenceDerived ? escHtml(claim.evidenceText) : `«${escHtml(claim.evidenceText)}»`) : "Mangler direkte kildebelegg."}</p><p class="knowledge-sub"><strong>Usikkerhet:</strong> ${escHtml(claim.uncertainty || "Tolkningen må prøves mot kilden.")}</p></div>`).join("")}
     </details>` : "";
     const latestContextSource = String(latestAcademicContext?.sourceText || "").toLowerCase();
     const institutionalMediaSource = isInstitutionalMediaHistorySource(latestContextSource, latestAcademicContext?.payload || {});

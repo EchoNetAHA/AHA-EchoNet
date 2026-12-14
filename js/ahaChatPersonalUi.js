@@ -79,7 +79,7 @@
   }
 
 
-  function renderAhaAnswerEvaluation(row, evaluation) {
+  function renderAhaAnswerEvaluation(row, evaluation, mayPersist = () => false) {
     const panelStatus = document.getElementById("aha-answer-evaluation-status");
     if (panelStatus && evaluation) {
       panelStatus.textContent = `Svar-evaluering aktiv · score ${Number(evaluation.score) || 0}/100 · status ${evaluation.status || "unknown"} · training suggestion: ${evaluation.trainingSuggestion?.shouldCreateExample ? "ja" : "nei"}.`;
@@ -97,13 +97,13 @@
         <div>Dimensjoner: intent ${Number(dims.intentAlignment?.score) || 0}, kilder ${Number(dims.sourceGrounding?.score) || 0}, personlig relevans ${Number(dims.personalRelevance?.score) || 0}, transparens ${Number(dims.transparency?.score) || 0}, neste steg ${Number(dims.nextStep?.score) || 0}.</div>
         <div>Kilder brukt: ${used.length ? used.map((s) => escHtml(s.title || s.sourceId || s.source)).join(" · ") : "Ingen tydelig kildebruk funnet."}</div>
         <ul>${suggestions.slice(0,5).map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>
-        ${evaluation.trainingSuggestion?.shouldCreateExample ? `<button type="button" data-save-training-example="1">Lagre som training example</button> <a href="training.html">Åpne training.html</a>` : `<small>${escHtml(evaluation.trainingSuggestion?.reason || "Ingen training suggestion.")}</small>`}
+        ${evaluation.trainingSuggestion?.shouldCreateExample && mayPersist() ? `<button type="button" data-save-training-example="1">Lagre som training example</button> <a href="training.html">Åpne training.html</a>` : `<small>${escHtml(evaluation.trainingSuggestion?.reason || "Ingen training suggestion.")}</small>`}
       </details>`;
     const btn = wrap.querySelector('[data-save-training-example="1"]');
     btn?.addEventListener("click", () => {
       const api = global.AHATrainingExamples;
       const draft = evaluation.trainingSuggestion?.draftExample;
-      if (api?.addExample && draft) {
+      if (mayPersist() && api?.addExample && draft) {
         api.addExample({ ...draft, status: "needs_review" });
         btn.textContent = "Lagret som training example";
         btn.disabled = true;
@@ -112,14 +112,15 @@
     row.appendChild(wrap);
   }
 
-  function evaluateAhaAnswerForChat(userMessage, answerText, answerPackage, row) {
+  function evaluateAhaAnswerForChat(userMessage, answerText, answerPackage, row, options = {}) {
     const api = global.AHAPersonalAnswerEvaluation;
     if (!api?.evaluateAnswer) return null;
     try {
       const activeRun = getActiveAnalysisRun();
       const evaluation = bindAnalysisArtifact(api.evaluateAnswer(userMessage, answerText, answerPackage), activeRun, "answerEvaluation", { producer: "current_analysis_run" });
-      const saved = api.saveEvaluation ? bindAnalysisArtifact(api.saveEvaluation(evaluation), activeRun, "answerEvaluation", { producer: "current_analysis_run" }) : evaluation;
-      renderAhaAnswerEvaluation(row, saved);
+      const mayPersist = () => options.mayPersist?.() === true;
+      const saved = api.saveEvaluation && mayPersist() ? bindAnalysisArtifact(api.saveEvaluation(evaluation), activeRun, "answerEvaluation", { producer: "current_analysis_run" }) : evaluation;
+      renderAhaAnswerEvaluation(row, saved, mayPersist);
       return saved;
     } catch (err) {
       console.warn("AHA svar-evaluering feilet", err);
@@ -459,6 +460,7 @@
           <div class="aha-memory-controls-status" aria-live="polite">
             <span><strong>Lagring:</strong> ${current.saveNewInsights ? "på" : "av"}</span>
             <span><strong>Minnebruk:</strong> ${current.useExistingMemory ? "på" : "av"}</span>
+            ${controls?.storageConfirmed === false ? "<p>Kunne ikke lagre innstillingen i nettleseren. Av-valg gjelder bare i denne fanen frem til den lastes på nytt.</p>" : ""}
             <span><strong>Ekskluderte innsikter:</strong> ${escHtml(String(exclusionCount))}</span>
           </div>
           <details class="aha-memory-exclusions">
@@ -485,7 +487,9 @@
       if (!key) return;
       const next = setAhaMemoryControl(key, Boolean(input.checked));
       renderAhaMemoryControls(next);
-      setStatusNote(`Minnestyring oppdatert: lagring ${next.saveNewInsights ? "på" : "av"}, minnebruk ${next.useExistingMemory ? "på" : "av"}.`);
+      setStatusNote(next.storageConfirmed === false
+        ? "Innstillingen ble ikke lagret. Av-valg gjelder foreløpig bare i denne fanen."
+        : `Minnestyring oppdatert: lagring ${next.saveNewInsights ? "på" : "av"}, minnebruk ${next.useExistingMemory ? "på" : "av"}.`);
     });
     host.addEventListener("click", (event) => {
       const button = event?.target?.closest?.("[data-aha-memory-exclusion-action]") || event?.target;
