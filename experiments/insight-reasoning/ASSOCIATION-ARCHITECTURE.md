@@ -111,3 +111,17 @@ Prøveflaten viser signalene separat fra arbeidskøen. De er ikke
 modellklare kildepakker. Import kan inneholde et eksplisitt meta_records
 utdrag; automatisk artikkelmodus bruker kun eksisterende begrepsmetadata.
 Ingen produktdata endres, og ingen modellkall er introdusert.
+
+## Dynamisk organisering
+
+organization-delta.mjs sammenligner to påfølgende, godkjente
+projeksjonsforhåndsvisninger. Tematiske lister identifiseres via stabilt
+begrep, stier via sin liste og steg, og tankekart via semantiske noder og
+relasjoner. En endret projeksjons-ID er ikke i seg selv en endring.
+Medlemsgrupper kan endres ved ekvivalensgruppering; tallene gjelder
+projiserte enheter, ikke antall rå innsikter. Bortfalte forslag er ikke
+sletting av lagret kunnskap. En blokkert projeksjon gir ukjent status.
+Tidligere bortfalte titler vises ikke. Sammenligningen er sesjonslokal;
+ved bytte av arbeidsgrunnlag nullstilles den. Eksisterende lister,
+stier og tankekart endres ikke. Neste port: godkjente, dynamiske
+samlinger som separat lokalt lag, med kildevalidering før visning.
