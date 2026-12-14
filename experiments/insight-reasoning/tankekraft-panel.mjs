@@ -1,5 +1,6 @@
 import {emptyWorkRegister,discoverWork,selectWork,beginWork,changeWorkStatus,loadWorkRegister,saveWorkRegister} from "./tankekraft-work-register.mjs";
 import {readApprovedArticles,createLocalChangeRunner} from "./tankekraft-local-events.mjs";
+import {discoverMetaSignals} from "./meta-signals.mjs";
 const $=id=>document.getElementById(id);
 const apis={retrieval:window.AHASemanticRetrieval,projection:window.AHASemanticProjectionsV2},graphApi=window.AHAKnowledgeGraphIntelligence;
 function example(){
@@ -62,6 +63,10 @@ function render(){
   }
   preview.append(el("p","Tankekart: "+(previews.mindmap?.nodes?.length??0)+" noder · "+(previews.mindmap?.edges?.length??0)+" forbindelser."));
  }else preview.append(el("p","Ingen godkjente projeksjonsforhåndsvisninger.","muted"));
+ const meta=$("meta-signals");meta.replaceChildren();
+ const metaResult=discoverMetaSignals({records:snapshot.meta_records??snapshot.documents,api:window.MetaInsightsEngine,limit:6});
+ for(const signal of metaResult.signals){const item=el("div",undefined,"task");item.append(el("p",(signal.type==="possible_tension"?"Mulig spenning: ":"Begreper som opptrer sammen: ")+signal.concepts.join(" · ")),el("small",signal.record_refs.length+" registrerte poster · faglig ikke vurdert"));meta.append(item);}
+ if(!meta.children.length)meta.append(el("p","Ingen gjentakende begreper eller vurderte spenninger i arbeidsgrunnlaget.","muted"));
  const detail=$("detail");detail.replaceChildren();
  if(!selected){detail.textContent="Ingen undersøkelse åpnet.";return;}
  if(selected.work_kind==="source_pair"){
@@ -90,7 +95,8 @@ $("snapshot").addEventListener("change",async event=>{
   if(file.size>2000000)throw Error("Utdraget er for stort.");
   const candidate=JSON.parse(await file.text());
   if(!Array.isArray(candidate?.documents)||!Array.isArray(candidate?.insights)||!Array.isArray(candidate?.graph?.nodes)||!Array.isArray(candidate?.graph?.edges))throw Error("Ugyldig JSON-struktur.");
-  const next={documents:candidate.documents,insights:candidate.insights,graph:candidate.graph};
+  const next={documents:candidate.documents,insights:candidate.insights,graph:candidate.graph,...(candidate.meta_records===undefined?{}:{meta_records:candidate.meta_records})};
+  discoverMetaSignals({records:next.meta_records??next.documents,api:window.MetaInsightsEngine});
   discoverWork({...next,apis,graphApi,now:now(),state:emptyWorkRegister()});
   stopLive();snapshot=next;state=emptyWorkRegister();mode="local";previews=null;selected=null;$("mode").textContent="Lokalt importert utdrag – ingen nettverksoverføring.";render();notice("Utdrag kontrollert. Velg arbeidsrunde eller hent lokal kø.");
  }catch(e){notice("Import avvist: "+e.message)}finally{event.target.value=""}
