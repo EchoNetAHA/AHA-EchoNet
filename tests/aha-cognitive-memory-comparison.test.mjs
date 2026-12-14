@@ -25,8 +25,10 @@ test("paired research route changes only memory content, not prompt or evidence"
  delete a.data.research_context_not_evidence;delete b.data.research_context_not_evidence;assert.deepEqual(a.data,b.data);
  assert.deepEqual(f.requests.map(x=>x.memory_context),[null,null]);
  const catalog=prepareInvestigationCatalog(f.current);
- const blind=blindMemoryComparison({comparison:r,question:catalog.input.question,sources:catalog.input.sources,secret:"review-private-test-key"});
- assert.deepEqual(Object.keys(blind.sheet).sort(),["answers","id","question","sources"]);assert.deepEqual(blind.sheet.answers.map(x=>x.label),["X","Y"]);assert.deepEqual([blind.key.X,blind.key.Y].sort(),["control","memory"]);
+ const blind=blindMemoryComparison({comparison:r,secret:"review-private-test-key"});
+ assert.equal(blind.sheet.question,catalog.input.question);assert.deepEqual(blind.sheet.sources,catalog.input.sources);
+ assert.deepEqual(Object.keys(blind.sheet).sort(),["answers","catalog","id","question","sources"]);
+ assert.throws(()=>blindMemoryComparison({comparison:{...r,review_input:{...r.review_input,question:"Changed"}},secret:"review-private-test-key"}),/invalid_memory_review_input/);assert.deepEqual(blind.sheet.answers.map(x=>x.label),["X","Y"]);assert.deepEqual([blind.key.X,blind.key.Y].sort(),["control","memory"]);
 });
 test("opt-in and nonempty current memory are required before any model call",async()=>{
  const f=await fixture();assert.equal((await compareResearchMemory({...f.args,comparisonOptIn:false})).requests,0);
