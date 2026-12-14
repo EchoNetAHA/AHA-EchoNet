@@ -24,7 +24,7 @@ function terms(text){
  return new Set((String(text??"").normalize("NFKC").toLowerCase().match(/[\p{L}][\p{L}\p{N}-]{2,}/gu)??[]).filter(x=>!stop.has(x)).map(x=>aliases.get(x)??x));
 }
 const overlap=(a,b)=>[...a].filter(x=>b.has(x)).sort();
-function validatePlan(report,plan,discovery){
+export function validateMatchingPlan(report,plan,discovery){
  if(plan?.version!==23||plan.mode!=="bounded-rfc-research-queue"||plan.publicationAllowed!==false||plan.productionEnabled!==false||!Array.isArray(plan.candidates)||discovery?.version!==22||discovery.mode!=="bounded-reference-discovery"||discovery.publicationAllowed!==false||discovery.productionEnabled!==false||discovery.writeEnabled!==false||discovery.modelCalls!==0||!Array.isArray(discovery.gaps)||!Array.isArray(discovery.candidates))fail("matching_plan_required");
  const {planDigest,...p}=plan,{discoveryDigest,...d}=discovery;
  if(hash(p)!==planDigest||hash(d)!==discoveryDigest||planDigest!==report.planDigest||plan.sourceDiscoveryDigest!==discoveryDigest||plan.reviewPacketDigest!==discovery.reviewPacketDigest||plan.candidates.length!==report.jobs.length||plan.candidates.length!==discovery.candidates.length||new Set(discovery.gaps.map(g=>g.id)).size!==discovery.gaps.length)fail("matching_plan_mismatch");
@@ -36,7 +36,7 @@ function validatePlan(report,plan,discovery){
 export function suggestV32Matches({report,approvals,plan,discovery,agenda,routing,researchId,limit=6,allowTestReport=false}={}){
  if(typeof researchId!=="string"||!researchId||!Number.isInteger(limit)||limit<1||limit>24)fail("matching_configuration");
  const snapshot=snapshotFromV32({report,approvals,allowTestReport});
- validatePlan(report,plan,discovery);
+ validateMatchingPlan(report,plan,discovery);
  const routed=prepareGeneratorRequest({...routing,agenda,documents:snapshot.documents,id:researchId,editorialApproval:true});
  if(routed.status!=="ready_for_generator_review")fail("matching_current_queued_research_required");
  const request=routed.request,requestDigest=hash(request);
