@@ -1,0 +1,104 @@
+{
+  "version": 11,
+  "mode": "completed-read-only-investigation",
+  "requestId": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+  "repository": "Paradispartiet/History-Go",
+  "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+  "observations": {
+    "manifestReference": "leksikon/places/oslo/by/leksikon_vaalerenga.json",
+    "literalPathPresent": false,
+    "canonicalPath": "data/leksikon/places/oslo/by/leksikon_vaalerenga.json",
+    "canonicalArticleIds": [
+      "vaalerenga_hovedartikkel"
+    ],
+    "runtimeShard": "data/runtime/leksikon-all/part-006.json",
+    "runtimeRowsForPlace": 1,
+    "aggregateShardCount": 9,
+    "loaderAnchors": [
+      {
+        "text": "const MANIFEST_URL = \"data/leksikon/manifest.json\";",
+        "line": 8
+      },
+      {
+        "text": "return `${basePath()}${clean}`",
+        "line": 44
+      },
+      {
+        "text": "fetch(urlFor(path),",
+        "line": 48
+      },
+      {
+        "text": "const aggregate = await fetchJSON(\"data/runtime/leksikon-all.json\")",
+        "line": 1073
+      },
+      {
+        "text": "if (aggregate?.schema === \"history-go-runtime-shards-v1\")",
+        "line": 1074
+      },
+      {
+        "text": "const manifest = await fetchJSON(MANIFEST_URL)",
+        "line": 1083
+      },
+      {
+        "text": "for (const file of files)",
+        "line": 1085
+      },
+      {
+        "text": "const data = await fetchJSON(file)",
+        "line": 1086
+      },
+      {
+        "text": "(byPlace[id] ||= []).push(row)",
+        "line": 1068
+      }
+    ]
+  },
+  "finding": "Manifestets reserveinnlasting bruker den avvikende stien direkte. Den finnes ikke ved den undersøkte revisjonen, mens data/-stien finnes. Aggregatets registrerte shard inneholder en Vålerenga-rad.",
+  "candidate": {
+    "type": "manifest-reference-correction",
+    "from": "leksikon/places/oslo/by/leksikon_vaalerenga.json",
+    "to": "data/leksikon/places/oslo/by/leksikon_vaalerenga.json",
+    "status": "requires-owner-review",
+    "runtimeTestRequired": true,
+    "publicationAllowed": false
+  },
+  "limitations": [
+    "Statisk kildeundersøkelse, ikke nettleser- eller produksjonstest.",
+    "Ingen full sammenligning av runtime-rad og hovedartikkel.",
+    "Ingen avstemming av samtidige PR-er i denne undersøkelsen."
+  ],
+  "evidence": [
+    {
+      "path": "data/leksikon/manifest.json",
+      "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+      "blob": "d521cd3a51fe057252571777062b332c046cf506"
+    },
+    {
+      "path": "js/leksikon/leksikon_loader.js",
+      "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+      "blob": "d155d5d8f87d46a03bb856fe46633f59f54e2f26"
+    },
+    {
+      "path": "data/runtime/leksikon-all.json",
+      "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+      "blob": "5eb16fca5d1634b9e975d19dcd64499c71b944ae"
+    },
+    {
+      "path": "data/runtime/leksikon-all/part-006.json",
+      "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+      "blob": "94d4ee6ab89d3f769bd76b7b58269f46b6d52c39"
+    },
+    {
+      "path": "data/leksikon/places/oslo/by/leksikon_vaalerenga.json",
+      "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+      "blob": "08e31ed5c4749e7a85b3b122d9600f0798ef46a6"
+    }
+  ],
+  "absence": {
+    "path": "leksikon/places/oslo/by/leksikon_vaalerenga.json",
+    "commit": "ecd9eccf8d783525280a1a80a2f723967f7c61e5",
+    "status": "not-found-at-revision"
+  },
+  "productionJobsStarted": 0,
+  "writeEnabled": false
+}
