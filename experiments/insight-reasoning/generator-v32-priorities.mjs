@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 import {resolve,isAbsolute} from "node:path";
 import {snapshotFromV32} from "./generator-v32-bridge.mjs";
-import {suggestV32Matches} from "./generator-v32-matching.mjs";
+import {suggestV32Matches,validateMatchingPlan} from "./generator-v32-matching.mjs";
 import {currentResearch} from "./research-agenda.mjs";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const fail=r=>{throw Error(r);};
@@ -29,6 +29,8 @@ function choose(items,budget,utility){
 export function planV32Priorities({report,approvals,plan,discovery,agenda,routing,reviewBudget=6,acquisitionBudget=3,allowTestReport=false}={}){
  if(!bounded(reviewBudget,24)||!bounded(acquisitionBudget,3))fail("priority_budget_invalid");
  const snapshot=snapshotFromV32({report,approvals,allowTestReport});
+ validateMatchingPlan(report,plan,discovery);
+ if(plan.candidates.length>40)fail("priority_candidate_budget");
  const rows=currentResearch({agenda,documents:snapshot.documents});
  const queued=rows.filter(r=>r.state==="queued").sort(older);
  const matches=[],unmatched=[];
@@ -50,7 +52,8 @@ export function planV32Priorities({report,approvals,plan,discovery,agenda,routin
  const reviews=[];
  // Reuse first: greedily maximize additional weighted agenda coverage
  // among existing receipts, up to a separate human review budget.
- const weight=id=>queued.find(r=>r.id===id).priority;
+ const weights=new Map(queued.map(r=>[r.id,r.priority]));
+ const weight=id=>weights.get(id);
  const marginal=c=>c.links.filter(l=>!covered.has(l.researchId)).reduce((n,l)=>n+weight(l.researchId),0);
  const existing=items.filter(c=>c.jobState==="retrieved");
  while(reviews.length<reviewBudget){
