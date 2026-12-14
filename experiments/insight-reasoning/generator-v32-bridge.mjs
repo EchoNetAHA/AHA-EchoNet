@@ -80,7 +80,8 @@ export async function runV32Discovery({directory, readReport, readApprovals, run
   // Different V31 checkpoint identities cannot overwrite one another's work.
   const state=join(directory,'generator-v32',checkpoint);
   const result=await runDiscovery({directory:state,readSnapshot,now});
-  return {status:'v32_discovery_completed', revision:result.revision, acquiredSources:firstReport.retrieved, approvedSources:approvedCount, pendingSources:firstReport.pending, failedSources:firstReport.failed, reservedSources:firstReport.reserved, added:result.added, pendingTasks:result.tasks?.length??0, freshness:'not_assessed', semanticConclusion:'not_verified', mode:firstReport.mode, modelCalls:0, canonicalWrite:false, publicationAllowed:false};
+  const continuation={};for(const row of result.continuation??[])continuation[row.kind]=(continuation[row.kind]??0)+1;
+  return {continuation,status:'v32_discovery_completed', revision:result.revision, acquiredSources:firstReport.retrieved, approvedSources:approvedCount, pendingSources:firstReport.pending, failedSources:firstReport.failed, reservedSources:firstReport.reserved, added:result.added, pendingTasks:result.tasks?.length??0, freshness:'not_assessed', semanticConclusion:'not_verified', mode:firstReport.mode, modelCalls:0, canonicalWrite:false, publicationAllowed:false};
 }
 
 export async function runGeneratorV32Bridge({directory,approvalFile,generatorRoot,cycleDirectory,publicAcquisitionOptIn=false,maxRequests=0}={}) {
