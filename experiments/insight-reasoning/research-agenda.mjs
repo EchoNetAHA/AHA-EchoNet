@@ -1,0 +1,62 @@
+// Separate session-local research agenda. No new source retrieval or model calls.
+// Admission must pass the current investigation catalog. Research questions
+// are hypotheses to investigate, never new evidence or approved insights.
+import {prepareFollowup} from "./investigation-followup.mjs";
+const SCHEMA="aha_research_agenda_v1",MAX=128;
+const time=x=>Number.isSafeInteger(x)&&x>=0;
+const str=x=>typeof x==="string"&&x.trim().length>0&&x.length<=3000;
+const fail=s=>{throw Error(s)};
+const norm=s=>s.normalize("NFC").toLocaleLowerCase("nb").trim().replace(/\s+/gu," ").replace(/[.!?]+$/u,"").trim();
+const allowed=d=>d?.approved_for_local_analysis===true&&[d,d.meta].every(x=>!x||!(x.private===true||x.private_psychology===true||x.sensitive===true||x.deleted===true||x.deleted_at||x.deletedAt||x.archived===true||["deleted","archived","rejected"].includes(x.status)));
+const idOf=(refs,question)=>JSON.stringify(["research_followup_v1",...refs.map(r=>[r.record_id,r.revision,r.url]),norm(question)]);
+const states=["proposed","queued","collecting","review","closed","dismissed"];
+const transitions={proposed:["queued","dismissed"],queued:["collecting","dismissed"],collecting:["queued","review","dismissed"],review:["collecting","closed","dismissed"],closed:[],dismissed:[]};
+export function emptyResearchAgenda(){return {schema:SCHEMA,rows:[]};}
+export function validateResearchAgenda(agenda){
+ if(agenda?.schema!==SCHEMA||!Array.isArray(agenda.rows)||agenda.rows.length>MAX)fail("invalid_research_agenda");
+ const rows=agenda.rows.map(r=>{
+  if(!r||!str(r.parent_task_id)||!str(r.question)||!str(r.hypothesis_to_test)||!str(r.known_limitation)||!str(r.alternative_to_test)||!Array.isArray(r.source_refs)||r.source_refs.length!==2||r.source_refs.some(s=>!str(s?.record_id)||!str(s.revision)||!str(s.url))||new Set(r.source_refs.map(s=>s.record_id)).size!==2||new Set(r.source_refs.map(s=>s.url)).size!==2||!states.includes(r.state)||!time(r.created_at)||!time(r.updated_at)||r.updated_at<r.created_at||![1,2,3].includes(r.priority))fail("invalid_research_row");
+  const source_refs=r.source_refs.map(({record_id,revision,url})=>({record_id,revision,url})).sort((a,b)=>a.record_id.localeCompare(b.record_id));
+  if(r.id!==idOf(source_refs,r.question))fail("invalid_research_id");
+  return {id:r.id,parent_task_id:r.parent_task_id,source_refs,question:r.question,hypothesis_to_test:r.hypothesis_to_test,known_limitation:r.known_limitation,alternative_to_test:r.alternative_to_test,state:r.state,priority:r.priority,created_at:r.created_at,updated_at:r.updated_at};
+ });
+ if(new Set(rows.map(r=>r.id)).size!==rows.length)fail("duplicate_research_id");
+ return {schema:SCHEMA,rows};
+}
+function indexOf(documents){
+ if(!Array.isArray(documents)||documents.length>64)fail("research_snapshot_budget");
+ const index=new Map();
+ for(const d of documents){if(!str(d?.id)||index.has(d.id))fail("invalid_research_snapshot");index.set(d.id,d);}
+ return index;
+}
+function matches(ref,d){return allowed(d)&&d.id===ref.record_id&&d.revision===ref.revision&&d.url===ref.url;}
+export function reconcileResearchAgenda({agenda,documents,completeSnapshot=false}){
+ const q=validateResearchAgenda(agenda),index=indexOf(documents);
+ // Remove metadata and hypothesis text when parent approval is revoked or
+ // revision changes. Missing partial batches merely suspend visibility.
+ q.rows=q.rows.filter(r=>!r.source_refs.some(ref=>index.has(ref.record_id)?!matches(ref,index.get(ref.record_id)):completeSnapshot));
+ return q;
+}
+export function enqueueResearch({agenda,now,priority=1,proposal,...context}){
+ if(!time(now)||![1,2,3].includes(priority))fail("invalid_research_options");
+ const q=reconcileResearchAgenda({agenda,documents:context.documents});
+ const result=prepareFollowup({...context,proposal});
+ if(result.status!=="proposed_research")return {status:"blocked",reason:result.reason,agenda:q};
+ const source_refs=result.source_refs.slice().sort((a,b)=>a.record_id.localeCompare(b.record_id));
+ const id=idOf(source_refs,result.question);
+ if(q.rows.some(r=>r.id===id))return {status:"already_registered",agenda:q,id};
+ if(q.rows.length>=MAX)return {status:"capacity_reached",agenda:q};
+ q.rows.push({id,parent_task_id:result.parent_task_id,source_refs,question:result.question,hypothesis_to_test:result.hypothesis_to_test,known_limitation:result.known_limitation,alternative_to_test:result.alternative_to_test,state:"proposed",priority,created_at:now,updated_at:now});
+ return {status:"registered",agenda:validateResearchAgenda(q),id};
+}
+export function currentResearch({agenda,documents}){
+ const index=indexOf(documents);
+ return validateResearchAgenda(agenda).rows.filter(r=>r.source_refs.every(ref=>matches(ref,index.get(ref.record_id)))).sort((a,b)=>a.created_at-b.created_at||b.priority-a.priority||a.id.localeCompare(b.id));
+}
+export function changeResearch({agenda,documents,id,to,now,priority}){
+ if(!time(now)||priority!==undefined&&![1,2,3].includes(priority))fail("invalid_research_options");
+ const q=reconcileResearchAgenda({agenda,documents}),r=q.rows.find(r=>r.id===id);
+ if(!r||!currentResearch({agenda:q,documents}).some(x=>x.id===id)||now<r.updated_at||!transitions[r.state].includes(to))return {status:"blocked",reason:"research_transition_unavailable",agenda:q};
+ r.state=to;r.updated_at=now;if(priority!==undefined)r.priority=priority;
+ return {status:"updated",agenda:validateResearchAgenda(q)};
+}
