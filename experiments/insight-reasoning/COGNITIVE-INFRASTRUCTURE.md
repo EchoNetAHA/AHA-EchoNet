@@ -269,3 +269,22 @@ Ingen ekte modellkall, holdout-resultater eller produksjonsaktivering.
 ## V21 – blind vurdering av forskningshukommelsens merverdi
 
 memory-review.mjs pakker planlagte saker til blind vurdering ved hjelp av eksisterende blindMemoryComparison, og bruker score fra blind.mjs med kontroll som baseline og minnearm som reasoning. Fem eksisterende kriterier, 0–2 per kriterium, alvorlige feil og faglig begrunnet avståelse. Hele saklisten må registreres før svarinnhenting; pakkens planhash beskytter mot utilsiktede endringer etter pakking, ikke mot etterfølgende valg av plan før pakking. Manglende eller blokkerte sammenligninger beholdes som manglende, og ufullstendige vurderinger gir ingen forbedringsrater. To ulike vurdererreferanser med erklært uavhengighet og blindhet; dette er ikke autentisert identitet. Vurderingsark og privat nøkkel holdes adskilt. Begge vurderernes resultater og uenighet rapporteres separat; ingen automatisk faglig godkjenning, gjennomsnitt som skjuler alvorlige feil eller publisering. Fire syntetiske offline tester. Faktiske holdout-data, uavhengige fagvurderere og reelle modellresultater gjenstår.
+
+## V22 – registrert lokal evalueringsløype
+
+registered-memory-trial.mjs kobler V19, V20 og V21 sammen. En privat POSIX-mappe utenfor repo (0700) inneholder corpus.json, rubric.json, attestation.json og contexts.json (array med {id,context}, eksisterende V11-kontekst for alle 40 saker). Hver kontekst må ha nøyaktig samme spørsmål og to kilder som holdout-saken, gyldig kuratering og eksisterende aktuelt ikke-tomt forskningsminne. Attestasjonen må også erklære memoryFrozenBeforeResponses og memoryCuratedWithoutRubric. Dette er erklæringer, ikke uavhengighetsbevis. Registrering låser innhold, katalog, minne og begge randomiseringsnøklene før svarinnhenting. Koordinatoren må oppbevare registreringshash separat.
+
+Fra en betrodd checkout, med privat mappe etablert av operatøren:
+
+```sh
+node experiments/insight-reasoning/registered-memory-trial.mjs register /private/trial
+AHA_PUBLIC_RESEARCH_OPT_IN=yes AHA_MEMORY_TRIAL_OPT_IN=yes node experiments/insight-reasoning/registered-memory-trial.mjs run-one /private/trial REGISTRATION_SHA256 H01
+node experiments/insight-reasoning/registered-memory-trial.mjs finalize /private/trial REGISTRATION_SHA256
+node experiments/insight-reasoning/registered-memory-trial.mjs report /private/trial REGISTRATION_SHA256
+```
+
+run-one er en potensielt fakturerbar operasjon, maks to forespørsler per sak og 80 for 40 saker i én registrering. Ingen automatiske omforsøk. Eksklusiv forsøksfil reserveres før transport; en prosess som avbrytes med reservasjon kan ikke kjøres om i samme mappe. Eksklusiv mappelås hindrer parallell kjøring/finalisering. Etter prosesskrasj må operatør verifisere at ingen kjøring pågår før eventuell manuell fjerning av låsen; ikke slett forsøksfilene. Filskriving er ikke en garanti mot strømbrudd eller ondartet lokal administrator. Ikke start ny mappe for å omgå prøveplanen.
+
+Finalisering er bevisst irreversibel i programmet; manglende saker beholdes som manglende. Den skriver reviewer-sheet.json og separat privat reviewer-key.json. Bare arket og arkhashen sendes til fagvurdererne. review-a.json og review-b.json følger V21-formatet; report skriver evaluation-report.json uten automatisk publiseringsgodkjenning. Logg viser aggregater, ikke råtekst eller nøkler. Ved feil under filskriving kreves manuell kontroll, ikke automatisk omforsøk.
+
+Tre offline integrasjonstester med 40 syntetiske kontekster, én gjennomført toarmsprøve med injisert transport, 39 manglende saker i rapport, omkjøringsvern og endringsvern. Ingen ekte holdout eller vurderere levert; ingen reelle modellkall. Kjøringen bruker et frosset, eksternlevert datagrunnlag, ikke en live autoritativ produksjonssnapshot. Den måler V11s minnebidrag innen kuratert forskningsrute, ikke hele AHA AI. Ingen produksjonsaktivering.
