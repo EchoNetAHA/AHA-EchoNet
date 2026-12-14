@@ -105,6 +105,7 @@ const negation=new RegExp("^"+label+" er aktiv hvis og bare hvis "+label+" er in
 const root=new RegExp("^Bakgrunnsvariabel "+label+" er (aktiv|inaktiv|uavklart)\\.$","u");
 const observed=new RegExp("^Observert "+label+" er (aktiv|inaktiv)\\.$","u");
 const intervention=new RegExp("^Sett "+label+" til (aktiv|inaktiv) uavhengig av modellregelen\\.$","u");
+const proposedObservation=new RegExp("^Mulig ny observasjon er "+label+"\\.$","u");
 const target=new RegExp("^Vurder "+label+" med samme bakgrunnsverdier\\.$","u");
 const tokens=new RegExp(label,"gu");
 function parseInputs(text){
@@ -126,7 +127,7 @@ function read(text,source){
   }
   if(text.slice(start).trim()||spans.length<2||spans.length>15)return null;
   const [h,...body]=spans,m=header.exec(h.quote);if(!m)return null;
-  const d={role:m[1],id:m[2],header:h,equations:[],background:[],observed:[],interventions:[],targets:[]};
+  const d={role:m[1],id:m[2],header:h,equations:[],background:[],observed:[],interventions:[],targets:[],candidates:[]};
   for(const evidence of body){
     let a;
     if(d.role==="Intervensjonsmodell"){
@@ -139,6 +140,7 @@ function read(text,source){
       else if((a=observed.exec(evidence.quote)))d.observed.push({node:a[1],value:a[2]==="aktiv",evidence});
       else if((a=intervention.exec(evidence.quote)))d.interventions.push({node:a[1],value:a[2]==="aktiv",evidence});
       else if((a=target.exec(evidence.quote)))d.targets.push({node:a[1],evidence});
+      else if((a=proposedObservation.exec(evidence.quote)))d.candidates.push({node:a[1],evidence});
       else return null;
     }
   }
@@ -148,7 +150,7 @@ export function reviewScopedIntervention(pair){
   const docs=["note","article"].map(source=>read(pair?.[source],source));
   if(docs.some(d=>!d)||docs[0].role===docs[1].role||docs[0].id!==docs[1].id)return null;
   const model=docs.find(d=>d.role==="Intervensjonsmodell"),scenario=docs.find(d=>d.role==="Intervensjonsscenario");
-  if(scenario.interventions.length!==1||scenario.targets.length!==1)return null;
+  if(scenario.interventions.length!==1||scenario.targets.length!==1||scenario.candidates.length)return null;
   const uncertain=scenario.background.some(f=>f.value===null);
   const evaluate=uncertain?evaluateInterventionSensitivity:evaluateStructuralIntervention;
   const r=evaluate(model.equations,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed);
@@ -158,7 +160,49 @@ export function reviewScopedIntervention(pair){
 // Compare explicitly competing deterministic models on the same background
 // assignments, retaining observational exclusions and matched-world witnesses.
 // Neither model counts nor assignment counts are probabilities.
-export function compareInterventionModels(models,background,action,target,observed=[]){
+// Set-based information value: no priors, sampling probabilities or costs
+// are invented. All branches represent possible exact baseline measurements.
+// Score single observations and pairs separately for three explicit objectives.
+function reviewObservationValue(reviews,candidates){
+  const worlds=reviews.flatMap(r=>r.worlds.map(w=>({...w,model:r.id})));
+  const distinct=(items,key)=>[...new Set(items.map(w=>w[key]))].sort((a,b)=>typeof a==="string"?(a<b?-1:a>b?1:0):Number(a)-Number(b));
+  const summarize=items=>({models:distinct(items,"model"),outcomes:distinct(items,"counterfactual"),deltas:distinct(items,"delta"),worldCount:items.length});
+  const initial=summarize(worlds),sets=candidates.map(x=>[x]);
+  for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++)sets.push([candidates[i],candidates[j]]);
+  const plans=sets.map(nodes=>{
+    const partitions=new Map();
+    for(const w of worlds){
+      const values=nodes.map(n=>w.measurements.find(f=>f.node===n).value);
+      const key=values.map(Number).join("");
+      if(!partitions.has(key))partitions.set(key,{values,worlds:[]});
+      partitions.get(key).worlds.push(w);
+    }
+    const branches=[...partitions].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,p])=>({values:p.values,...summarize(p.worlds)}));
+    const worst={},best={},guaranteedReduction={},possibleReduction={};
+    for(const objective of ["models","outcomes","deltas"]){
+      const counts=branches.map(b=>b[objective].length);
+      worst[objective]=Math.max(...counts);best[objective]=Math.min(...counts);
+      guaranteedReduction[objective]=initial[objective].length-worst[objective];
+      possibleReduction[objective]=initial[objective].length-best[objective];
+    }
+    return {nodes,branches,worst,best,guaranteedReduction,possibleReduction};
+  });
+  const recommendations={};
+  for(const objective of ["models","outcomes","deltas"]){
+    // Prefer the largest guaranteed reduction, then fewer measurements.
+    // No guaranteed improvement is reported as such, even if some outcomes
+    // of the observation would be informative.
+    const bestReduction=Math.max(0,...plans.map(p=>p.guaranteedReduction[objective]));
+    const improving=plans.filter(p=>bestReduction>0&&p.guaranteedReduction[objective]===bestReduction);
+    const minSize=Math.min(Infinity,...improving.map(p=>p.nodes.length));
+    recommendations[objective]={guaranteedReduction:bestReduction,
+      plans:improving.filter(p=>p.nodes.length===minSize).map(p=>p.nodes),
+      possibleReduction:Math.max(0,...plans.map(p=>p.possibleReduction[objective]))};
+  }
+  return {initial,plans,recommendations};
+}
+
+export function compareInterventionModels(models,background,action,target,observed=[],candidates=[]){
   if(!Array.isArray(models)||models.length<2||models.length>4||
     models.some(m=>!m||!valid(m.id)||!Array.isArray(m.equations))||
     new Set(models.map(m=>m.id)).size!==models.length||
@@ -167,6 +211,9 @@ export function compareInterventionModels(models,background,action,target,observ
     new Set(background.map(f=>f.node)).size!==background.length||
     !Array.isArray(observed)||observed.some(f=>!f||!valid(f.node)||typeof f.value!=="boolean")||
     new Set(observed.map(f=>f.node)).size!==observed.length)return null;
+  if(!Array.isArray(candidates)||candidates.length>8||candidates.some(n=>!valid(n))||
+    new Set(candidates).size!==candidates.length||candidates.some(n=>observed.some(f=>f.node===n)||background.some(f=>f.node===n&&f.value!==null)))return null;
+  candidates=[...candidates].sort();
   const unknown=background.filter(f=>f.value===null).map(f=>f.node).sort();
   if(unknown.length>8)return null;
   const count=2**unknown.length;
@@ -179,10 +226,11 @@ export function compareInterventionModels(models,background,action,target,observ
       const result=evaluateStructuralIntervention(model.equations,assignment,action,target);
       if(!result)return null;
       const facts=new Map([...result.background,...result.baselineTrace].map(f=>[f.node,f.value]));
-      if(observed.some(f=>!facts.has(f.node)))return null;
+      if(observed.some(f=>!facts.has(f.node))||candidates.some(n=>!facts.has(n)))return null;
       if(observed.some(f=>facts.get(f.node)!==f.value)){review.excludedAssignments++;continue;}
       review.worlds.push({mask,background:result.background,baseline:result.baseline,
-        counterfactual:result.counterfactual,delta:Number(result.counterfactual)-Number(result.baseline)});
+        counterfactual:result.counterfactual,delta:Number(result.counterfactual)-Number(result.baseline),
+        ...(candidates.length?{measurements:candidates.map(node=>({node,value:facts.get(node)}))}:{})});
     }
   }
   const values=(worlds,key)=>[...new Set(worlds.map(w=>w[key]))].sort((a,b)=>Number(a)-Number(b));
@@ -210,7 +258,7 @@ export function compareInterventionModels(models,background,action,target,observ
   return {target,intervention:{...action},unknown,totalAssignments:count,models:reviews,
     compatibleModels:compatible.map(r=>r.id),excludedModels:reviews.filter(r=>!r.compatible).map(r=>r.id),
     counterfactualValues,deltas,outcomeRobust:counterfactualValues.length===1,effectRobust:deltas.length===1,
-    comparisons};
+    comparisons,...(candidates.length?{informationValue:reviewObservationValue(compatible,candidates)}:{})};
 }
 const competingHeader=/^Konkurrerende intervensjonsmodeller for sak ([A-ZÆØÅ][A-ZÆØÅ0-9-]{2,39})\.$/u;
 const competingRule=/^Modell ([A-Z][A-Z0-9-]{0,15}): (.+)$/u;
@@ -244,8 +292,8 @@ export function reviewCompetingIntervention(pair){
     const scenario=read(pair?.[scenarioSource],scenarioSource);
     if(!scenario||scenario.role!=="Intervensjonsscenario"||scenario.id!==model.id||
       scenario.interventions.length!==1||scenario.targets.length!==1)return null;
-    const r=compareInterventionModels(model.models,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed);
-    return r?{...r,id:model.id,modelEvidence:model.models,backgroundEvidence:scenario.background,
+    const r=compareInterventionModels(model.models,scenario.background,scenario.interventions[0],scenario.targets[0].node,scenario.observed,scenario.candidates.map(c=>c.node));
+    return r?{...r,id:model.id,candidateEvidence:scenario.candidates,modelEvidence:model.models,backgroundEvidence:scenario.background,
       observed:scenario.observed,targetEvidence:scenario.targets[0].evidence,scopeEvidence:[model.header,scenario.header]}:null;
   }
   return null;
@@ -256,9 +304,12 @@ export function competingInterventionCandidate(pair){
   const sameBackground=r.comparisons.some(x=>x.outcomeWitness||x.effectWitness);
   const insight="I sak "+r.id+" er "+r.compatibleModels.length+" av "+r.models.length+" oppgitte modeller forenlige med minst én bakgrunnstildeling og observasjonene. Med «"+r.intervention.node+"» satt til "+state(r.intervention.value)+" er «"+r.target+"» "+r.counterfactualValues.map(state).join(" eller ")+". "+(r.outcomeRobust?"Utfallet er likt i alle forenlige modellscenarioer.":"Utfallet varierer mellom forenlige modellscenarioer.")+" "+(r.effectRobust?"Endringen fra utgangspunktet er lik.":"Endringen fra utgangspunktet varierer.")+(sameBackground?" Minst to modeller har ulike beregninger med identiske bakgrunnsverdier.":"");
   if(insight.length>600)return null;
+  const info=r.informationValue?.recommendations;
+  const describe=key=>info[key].plans[0]?.map(n=>"«"+n+"»").join(" og ");
+  const recommendation=info?(info.outcomes.plans.length?"Observasjon av "+describe("outcomes")+" reduserer utfallsusikkerheten i alle mulige måleresultater.":info.deltas.plans.length?"Observasjon av "+describe("deltas")+" reduserer usikkerheten om endringen i alle mulige måleresultater.":info.models.plans.length?"Observasjon av "+describe("models")+" utelukker minst én modell ved alle mulige måleresultater.":"Ingen av de undersøkte enkeltobservasjonene eller parene garanterer mindre usikkerhet."):"";
   return {type:r.outcomeRobust&&r.effectRobust?"pattern":"tension",confidence:"medium",causal_status:"not_causal",insight,
     abstraction:"Robusthet må undersøkes både over uavklarte bakgrunnsverdier og konkurrerende modellregler. Samme bakgrunnsverdier kan brukes til å isolere modelluenighet.",
-    why_it_matters:"Undersøk hvilke modellregler som har selvstendig belegg, og hvilke nye observasjoner som kan skille de gjenværende modellene.",
+    why_it_matters:recommendation&&recommendation.length<=400?recommendation:"Undersøk hvilke modellregler som har selvstendig belegg, og hvilke nye observasjoner som kan skille de gjenværende modellene.",
     uncertainty:"Dette gjelder bare de eksplisitte modellene og oppgitte observasjonene. Forenlighet er ikke bekreftelse; antall modeller eller scenarioer er ikke sannsynligheter.",
     evidence:[pair.note.trim(),pair.article.trim()].map(quote=>({quote,role:"supports"}))};
 }
