@@ -64,7 +64,7 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
   invalidate(old,snapshot);
   const {fingerprints,...input}=snapshot;
   const plan=planCognitiveCycle({...input,state:old.state,agenda:old.agenda,apis,graphApi,now});
-  let state=plan.state,agenda=plan.agenda,result={status:"discovered",added:plan.added,tasks:plan.tasks,research:plan.research};
+  let state=plan.state,agenda=plan.agenda,result={status:"discovered",added:plan.added,tasks:plan.tasks,research:plan.research,continuation:plan.continuation};
   if(operation==="begin"){
    const opened=beginWork({state,id:taskId,documents:input.documents,graph:input.graph,graphApi,now});
    state=opened.state;
