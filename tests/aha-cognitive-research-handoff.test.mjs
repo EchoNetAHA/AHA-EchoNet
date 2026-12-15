@@ -633,3 +633,61 @@ test("browser export is derived from actual revalidated map and omits review pay
  assert.ok(x.nodes.every(n=>Object.keys(n).sort().join(",")==="id,label,nodeType,revision"));assert.ok(x.edges.every(e=>Object.keys(e).sort().join(",")==="from,id,relationType,to"));
  assert.equal(exportResearchMap({...input,editorialApproval:false}).status,"blocked");
 });
+
+import {previewResearchCycle,runResearchCycleRound,setResearchCyclePaused,inspectResearchCycle} from "../server/ahaResearchCycleRunner.js";
+async function cycleFixture(t,{maxRequests=2}={}){
+ const a=await discoveryFixture(t),b=await discoveryFixture(t);
+ // Explicit distinct search terms, same reviewed scientific question.
+ b.input={...b.input,query:"cooling interventions exposure"};
+ const v=previewResearchSourceDiscovery(b.input);b.approval={...v.preview,executionReviewRef:"synthetic-execution"};
+ const jobs=[a,b].map(f=>({kind:"discovery",approvalDigest:f.approval.approvalDigest,executionReviewRef:f.approval.executionReviewRef,filename:f.filename}));
+ const plan={jobs,maxRequests,reviewRef:"synthetic-cycle-approval",editorialApproval:true},p=previewResearchCycle(plan);
+ assert.equal(p.status,"awaiting_cycle_approval");
+ const contexts=new Map(p.jobs.map((j,i)=>[j.jobId,[a,b][i].input]));
+ return {filename:a.filename+".cycle",plan,approvalDigest:p.approvalDigest,operatorApproved:true,readCurrent:async job=>contexts.get(job),contexts,jobIds:p.jobs.map(j=>j.jobId)};
+}
+test("cycle persists request budget across separate rounds without repeating completed jobs",async t=>{
+ const f=await cycleFixture(t);let calls=0;
+ const args={...f,maxJobs:1,fetcher:async url=>{calls++;return crossrefResponse(url,[{DOI:"10.1234/abc",title:["Synthetic"]}]);}};
+ const a=await runResearchCycleRound(args),b=await runResearchCycleRound(args),c=await runResearchCycleRound(args);
+ assert.equal(a.processed,1);assert.equal(b.processed,1);assert.equal(c.processed,0);assert.equal(calls,2);
+ assert.deepEqual(c.budget,{limit:2,charged:2,reserved:0,available:0});assert.ok(c.attempts.every(x=>x.state==="completed"));assert.equal(c.publicationAllowed,false);
+});
+test("cycle budget prevents starting a second job",async t=>{
+ const f=await cycleFixture(t,{maxRequests:1});let calls=0;
+ const a=await runResearchCycleRound({...f,fetcher:async url=>{calls++;return crossrefResponse(url,[]);}});
+ assert.equal(a.attempts.length,1);assert.equal(a.budget.available,0);assert.equal(calls,1);
+});
+test("pause persists across rounds and explicit resume preserves prior work",async t=>{
+ const f=await cycleFixture(t);let calls=0;
+ const args={...f,maxJobs:1,fetcher:async url=>{calls++;return crossrefResponse(url,[]);}};
+ await runResearchCycleRound(args);
+ assert.equal(setResearchCyclePaused({...f,paused:true}).status,"paused");
+ assert.equal((await runResearchCycleRound(args)).processed,0);
+ assert.equal(inspectResearchCycle(f).status,"paused");assert.equal(calls,1);
+ assert.equal(setResearchCyclePaused({...f,paused:false}).status,"ready");
+ assert.equal((await runResearchCycleRound(args)).processed,1);assert.equal(calls,2);
+});
+test("pause during transport suppresses return and holds conservative request charge",async t=>{
+ const f=await cycleFixture(t);let calls=0;
+ const a=await runResearchCycleRound({...f,fetcher:async url=>{calls++;setResearchCyclePaused({...f,paused:true});return crossrefResponse(url,[]);}});
+ assert.equal(a.status,"paused");assert.equal(a.attempts[0].state,"held");assert.equal(a.budget.charged,1);assert.equal(calls,1);
+ setResearchCyclePaused({...f,paused:false});
+ const b=await runResearchCycleRound({...f,fetcher:async url=>{calls++;return crossrefResponse(url,[]);}});
+ assert.equal(b.attempts.length,2);assert.equal(calls,2);
+});
+test("an interrupted reservation stops further rounds without blind retry",async t=>{
+ const f=await cycleFixture(t);
+ const args={...f,maxJobs:1,fetcher:async url=>crossrefResponse(url,[])};
+ await runResearchCycleRound(args);
+ const db=new DatabaseSync(f.filename);try{db.prepare("UPDATE aha_cycle_attempt_v1 SET state='reserved'").run();}finally{db.close();}
+ let calls=0;const out=await runResearchCycleRound({...args,fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(out.status,"in_progress_or_interrupted");assert.equal(out.processed,0);assert.equal(out.budget.reserved,1);assert.equal(calls,0);
+});
+test("stale context and edited approved plan never start a provider call",async t=>{
+ const f=await cycleFixture(t);let calls=0;
+ const fetcher=async()=>{calls++;throw Error("unexpected");};
+ assert.equal((await runResearchCycleRound({...f,plan:{...f.plan,maxRequests:10},fetcher})).status,"blocked");
+ assert.equal((await runResearchCycleRound({...f,readCurrent:async job=>({...f.contexts.get(job),publicQueryApproved:false}),fetcher})).status,"blocked");
+ assert.equal(calls,0);
+});
