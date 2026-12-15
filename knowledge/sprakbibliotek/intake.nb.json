@@ -49,7 +49,8 @@
     "ordskatt_37",
     "ordskatt_38",
     "ordskatt_39",
-    "ordskatt_40"
+    "ordskatt_40",
+    "ordskatt_41"
   ],
   "entries": [
     {
@@ -94801,6 +94802,748 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-02281",
+      "headword": "seter",
+      "original_forms": [
+        "seter"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beiteområde med hus der folk og husdyr oppholder seg i beitesesongen.",
+      "sources": [
+        {
+          "title": "NAOB – seter",
+          "url": "https://naob.no/ordbok/seter",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt setr, sætr, om tilholdssted.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seter",
+            "url": "https://naob.no/ordbok/seter",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02282",
+      "headword": "støl",
+      "original_forms": [
+        "støl"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seter; også eldre betegnelse for samlingsplass for husdyr.",
+      "sources": [
+        {
+          "title": "NAOB – støl",
+          "url": "https://naob.no/ordbok/st%C3%B8l_1",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stǫðull, beslektet med stå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – støl",
+            "url": "https://naob.no/ordbok/st%C3%B8l_1",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02283",
+      "headword": "setre",
+      "original_forms": [
+        "setre"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drive seterbruk eller oppholde seg på setra med husdyrene.",
+      "sources": [
+        {
+          "title": "NAOB – setre",
+          "url": "https://naob.no/ordbok/setre",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av seter.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – setre",
+            "url": "https://naob.no/ordbok/setre",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02284",
+      "headword": "støle",
+      "original_forms": [
+        "støle"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drive seterbruk; om husdyr også samle seg på hvile- eller melkeplass.",
+      "sources": [
+        {
+          "title": "NAOB – støle",
+          "url": "https://naob.no/ordbok/st%C3%B8le",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av støl.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – støle",
+            "url": "https://naob.no/ordbok/st%C3%B8le",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02285",
+      "headword": "deie",
+      "original_forms": [
+        "deie"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for kvinne med bestemte arbeidsoppgaver på gård eller seter.",
+      "sources": [
+        {
+          "title": "NAOB – deie",
+          "url": "https://naob.no/ordbok/deie",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt deigja, tjenestekvinne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – deie",
+            "url": "https://naob.no/ordbok/deie",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02286",
+      "headword": "seterdeie",
+      "original_forms": [
+        "seterdeie"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinne som arbeider som budeie på setra.",
+      "sources": [
+        {
+          "title": "NAOB – seterdeie",
+          "url": "https://naob.no/ordbok/seterdeie",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er deie.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seterdeie",
+            "url": "https://naob.no/ordbok/seterdeie",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02287",
+      "headword": "seterbu",
+      "original_forms": [
+        "seterbu"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hus eller stue på setra.",
+      "sources": [
+        {
+          "title": "NAOB – seterbu",
+          "url": "https://naob.no/ordbok/seterbu",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02288",
+      "headword": "seterbruk",
+      "original_forms": [
+        "seterbruk"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drift av seter som del av gårdens husdyrhold.",
+      "sources": [
+        {
+          "title": "NAOB – seterbruk",
+          "url": "https://naob.no/ordbok/seterbruk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02289",
+      "headword": "kinne",
+      "original_forms": [
+        "kinne"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Redskap for å skille ut smør ved kjerning.",
+      "sources": [
+        {
+          "title": "NAOB – kinne",
+          "url": "https://naob.no/ordbok/kinna",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra rekonstruert norrøn form *kirna.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kinne",
+            "url": "https://naob.no/ordbok/kinna",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02290",
+      "headword": "smørkjerne",
+      "original_forms": [
+        "smørkjerne"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Redskap til smørkjerning.",
+      "sources": [
+        {
+          "title": "NAOB – smørkjerne",
+          "url": "https://naob.no/ordbok/sm%C3%B8rkjerne",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er kjerne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – smørkjerne",
+            "url": "https://naob.no/ordbok/sm%C3%B8rkjerne",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02291",
+      "headword": "kjese",
+      "original_forms": [
+        "kjese"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Løpe til osteproduksjon; også fjerde mage hos drøvtyggere.",
+      "sources": [
+        {
+          "title": "NAOB – kjese",
+          "url": "https://naob.no/ordbok/kjese_1",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin caseus, ost; beslektet med engelsk cheese og tysk Käse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjese",
+            "url": "https://naob.no/ordbok/kjese_1",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02292",
+      "headword": "smørvalle",
+      "original_forms": [
+        "smørvalle"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjernemelk, væsken som skilles fra smøret.",
+      "sources": [
+        {
+          "title": "NAOB – smørvalle",
+          "url": "https://naob.no/ordbok/sm%C3%B8rvalle",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av smør og valle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – smørvalle",
+            "url": "https://naob.no/ordbok/sm%C3%B8rvalle",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02293",
+      "headword": "prim",
+      "original_forms": [
+        "prim"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mysost laget ved å koke inn søt eller sur myse.",
+      "sources": [
+        {
+          "title": "NAOB – prim",
+          "url": "https://naob.no/ordbok/prim_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med tysk Brei, grøt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – prim",
+            "url": "https://naob.no/ordbok/prim_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02294",
+      "headword": "myseprim",
+      "original_forms": [
+        "myseprim"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Prim laget av myse.",
+      "sources": [
+        {
+          "title": "NAOB – myseprim",
+          "url": "https://naob.no/ordbok/myseprim",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er myse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – myseprim",
+            "url": "https://naob.no/ordbok/myseprim",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02295",
+      "headword": "myssmør",
+      "original_forms": [
+        "myssmør"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Pålegg fremstilt ved innkoking av myse, melk eller kjernemelk.",
+      "sources": [
+        {
+          "title": "NAOB – myssmør",
+          "url": "https://naob.no/ordbok/myssm%C3%B8r",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av myse og smør.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – myssmør",
+            "url": "https://naob.no/ordbok/myssm%C3%B8r",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02296",
+      "headword": "pultost",
+      "original_forms": [
+        "pultost"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ost med skarp smak laget av syrnet, skummet melk.",
+      "sources": [
+        {
+          "title": "NAOB – pultost",
+          "url": "https://naob.no/ordbok/pultost",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet fra middelalderlatin pulta, grøt eller velling.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pultost",
+            "url": "https://naob.no/ordbok/pultost",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02297",
+      "headword": "tykkmelk",
+      "original_forms": [
+        "tykkmelk",
+        "tjukkmelk"
+      ],
+      "batches": [
+        "ordskatt_41"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Surmelk som kan ha en særlig seig konsistens.",
+      "sources": [
+        {
+          "title": "NAOB – tykkmelk",
+          "url": "https://naob.no/ordbok/tjukkmelk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -94882,7 +95625,8 @@
     "ordskatt_37": "Ordskatten – sjøfart, seilskuter, navigasjon og kystkultur",
     "ordskatt_38": "Ordskatten – fiske, fangst, fiskeredskaper og kystens næringsliv",
     "ordskatt_39": "Ordskatten – skogbruk, tømmerfløting, sagbruk og trelast",
-    "ordskatt_40": "Ordskatten – mølledrift, kornbehandling og bakerhåndverk"
+    "ordskatt_40": "Ordskatten – mølledrift, kornbehandling og bakerhåndverk",
+    "ordskatt_41": "Ordskatten – seterdrift, ysting og smørproduksjon"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
