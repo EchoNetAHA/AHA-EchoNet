@@ -400,9 +400,9 @@ test("missing network approval and transport never invoke provider",async t=>{
 });
 
 import {previewOpenFullText,runOpenFullText} from "../server/ahaResearchOpenFullText.js";
-async function fulltextFixture(t){
+async function fulltextFixture(t,doi="10.1234/abc"){
  const d=await discoveryFixture(t);
- const discovered=await runResearchSourceDiscovery({...d,readCurrent:async()=>d.input,networkApproved:true,fetcher:async url=>crossrefResponse(url,[{DOI:"10.1234/abc",title:["Synthetic OA article"]}])});
+ const discovered=await runResearchSourceDiscovery({...d,readCurrent:async()=>d.input,networkApproved:true,fetcher:async url=>crossrefResponse(url,[{DOI:doi,title:["Synthetic OA article"]}])});
  assert.equal(discovered.status,"awaiting_source_review");
  const input={discoveryContext:d.input,discoveryFilename:d.filename,candidateId:discovered.candidates[0].id,reviewRef:"synthetic-source-approval",editorialApproval:true};
  const p=previewOpenFullText(input);assert.equal(p.status,"awaiting_fulltext_approval");
@@ -452,10 +452,11 @@ test("revocation after lookup prevents XML request",async t=>{
 import {readOpenFullTextBlocks} from "../server/ahaResearchOpenFullText.js";
 import {reviewOpenFullText} from "../server/ahaResearchFullTextReview.js";
 import {DatabaseSync} from "node:sqlite";
-async function fulltextReviewFixture(t){
- const f=await fulltextFixture(t);let calls=0;
- const xml=jats().replace("<p>Synthetic article body only.</p>","<sec><title>Results</title><p>Synthetic article body only.</p><fig><caption><p>Excluded figure caption evidence.</p></caption></fig></sec>");
- const a=await runOpenFullText({...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async url=>++calls===1?epmcResponse(url,oaMetadata,"application/json"):epmcResponse(url,xml,"application/xml")});
+async function fulltextReviewFixture(t,doi="10.1234/abc",pmc="123"){
+ const f=await fulltextFixture(t,doi);let calls=0;
+ const xml=jats(undefined,doi,pmc).replace("<p>Synthetic article body only.</p>","<sec><title>Results</title><p>Synthetic article body only.</p><fig><caption><p>Excluded figure caption evidence.</p></caption></fig></sec>");
+ const meta=JSON.stringify({resultList:{result:[{doi,pmcid:"PMC"+pmc,isOpenAccess:"Y"}]}});
+ const a=await runOpenFullText({...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async url=>++calls===1?epmcResponse(url,meta,"application/json"):epmcResponse(url,xml,"application/xml")});
  assert.equal(a.status,"awaiting_factual_review");
  const archiveContext={context:f.input,approval:f.approval,filename:f.filename},b=readOpenFullTextBlocks({...archiveContext,editorialApproval:true});
  assert.equal(b.status,"archive_blocks_ready");
@@ -535,4 +536,41 @@ test("library requires explicit filtered search and never treats old review as c
  assert.equal(searchResearchLibrary({filename:f.filename,doi:"10.1234/abc"}).status,"blocked");
  assert.equal(searchResearchLibrary({filename:f.filename,claim:"different",localReadApproved:true}).matches.length,0);
  assert.equal(searchResearchLibrary({filename:f.filename,requestDigest:f.approval.evidence.requestDigest,localReadApproved:true}).matches.length,1);
+});
+
+import {previewResearchSynthesis} from "../server/ahaResearchSynthesis.js";
+async function synthesisFixture(t,{sameArticle=false}={}){
+ const a=await fulltextReviewFixture(t),b=sameArticle?a:await fulltextReviewFixture(t,"10.1234/def","456");
+ const second={...b,review:{...b.review,reviewerRef:"second-curator",assessment:{...b.review.assessment,relation:"supports"}}};
+ const filename=a.filename+".synthesis-library";
+ for(const receiptContext of [a,second]){
+  const input={receiptContext,reviewRef:"synthetic-library-review",editorialApproval:true},approval=previewResearchLibraryEntry(input);
+  assert.equal((await commitResearchLibraryEntry({filename,readCurrent:async()=>input,approval,localCommitApproved:true})).status,"registered");
+ }
+ return {filename,receiptContexts:[a,second],reviewRef:"synthetic-synthesis-review",editorialApproval:true};
+}
+test("synthesis compares revalidated distinct articles, not counts of independent studies",async t=>{
+ const f=await synthesisFixture(t),r=previewResearchSynthesis(f);
+ assert.equal(r.status,"synthesis_pending_independent_review");assert.equal(r.disposition,"contested");
+ assert.deepEqual(r.counts,{reviews:2,articles:2,support:1,counter:1,disagreements:0});
+ assert.equal(r.audit.pairs[0].status,"unresolved");assert.equal(r.audit.documentedDisjointCount,0);
+ assert.equal(r.statisticalIndependence,"not-established");assert.equal(r.verifiedObservations,0);
+ assert.equal(previewResearchSynthesis({...f,receiptContexts:[...f.receiptContexts].reverse()}).synthesisDigest,r.synthesisDigest);
+});
+test("shared study root is counted once by existing lineage audit",async t=>{
+ const f=await synthesisFixture(t),r=previewResearchSynthesis(f);
+ const records=[{claim:r.claimId,id:"study-root",kind:"primary",parents:[],risks:[],lineageComplete:true,risksComplete:true,evidence:"synthetic-root"},...r.articles.map(a=>({claim:r.claimId,id:a.articleId,kind:"derived",parents:["study-root"],risks:[],lineageComplete:true,risksComplete:true,evidence:"synthetic-lineage"}))];
+ const s=previewResearchSynthesis({...f,lineageRecords:records});
+ assert.equal(s.audit.pairs[0].status,"shared-lineage");assert.equal(s.audit.documentedDisjointCount,1);assert.deepEqual(s.audit.knownRootIds,["study-root"]);assert.equal(s.statisticalIndependence,"not-established");
+});
+test("different reviews of same article are not counted as two independent articles",async t=>{
+ const f=await synthesisFixture(t,{sameArticle:true}),r=previewResearchSynthesis(f);
+ assert.equal(r.counts.articles,1);assert.equal(r.counts.reviews,2);assert.equal(r.counts.disagreements,1);assert.equal(r.counts.support,0);assert.equal(r.counts.counter,0);assert.equal(r.disposition,"article_review_conflict_requires_review");
+});
+test("missing library registration, revoked permission and duplicate review block synthesis",async t=>{
+ const f=await synthesisFixture(t),[a,b]=f.receiptContexts;
+ assert.equal(previewResearchSynthesis({...f,receiptContexts:[a,a]}).reason,"duplicate_review");
+ assert.equal(previewResearchSynthesis({...f,receiptContexts:[a,{...b,editorialApproval:false}]}).reason,"current_article_reviews_required");
+ assert.equal(previewResearchSynthesis({...f,receiptContexts:[a,{...b,review:{...b.review,reviewerRef:"unregistered"}}]}).reason,"review_not_in_library");
+ assert.equal(previewResearchSynthesis({...f,editorialApproval:false}).status,"blocked");
 });
