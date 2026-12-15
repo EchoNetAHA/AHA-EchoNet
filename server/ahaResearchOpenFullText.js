@@ -73,9 +73,11 @@ function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
      const names=new Set(["id","content-type","specific-use","start_date","applies_to","end_date","xml:base","other"]);
      const values=new Set(["vor","am","tdm","open-access","open","cc-by","CC-BY","CC-BY-4.0"]);
      const reasons=new Set(["license_conflict_or_absence","uri_not_allowed","ali_child_elements","ali_duplicate_attribute","ali_start_date","ali_attribute_not_allowed"]);
-     const cleanAttr=a=>names.has(a?.name)?typeof a.value==="string"&&(values.has(a.value)||/^\d{4}-\d{2}-\d{2}$/.test(a.value))?{name:a.name,value:a.value}:typeof a.sha256==="string"&&/^[0-9a-f]{64}$/.test(a.sha256)?{name:a.name,sha256:a.sha256}:null:null;
+     const observed={"content-type":"4c4204b972a322b2f3d3566f15f26da4be11b51b40630224371fd08cd7b935b1","specific-use":"4bf0649ac5343ebf44d461747ba9549a14203b1910eebf0902a825f931758a58"};
+     const exactPublic=a=>provider==="ncbi-pmc-oai"&&doi==="10.1186/s12889-024-17973-5"&&pmcid==="PMC10865713"&&typeof a?.value==="string"&&/^[\x20-\x7e]{1,160}$/.test(a.value)&&observed[a.name]===a.sha256&&byteHash(a.value)===a.sha256;
+     const cleanAttr=a=>exactPublic(a)?{name:a.name,value:a.value,sha256:a.sha256}:names.has(a?.name)?typeof a.value==="string"&&(values.has(a.value)||/^\d{4}-\d{2}-\d{2}$/.test(a.value))?{name:a.name,value:a.value}:typeof a.sha256==="string"&&/^[0-9a-f]{64}$/.test(a.sha256)?{name:a.name,sha256:a.sha256}:null:null;
      const cleanDetail=x=>Number.isInteger(x?.childCount)&&x.childCount>=0&&x.childCount<=9&&Array.isArray(x.attributes)&&x.attributes.length<=12?{childCount:x.childCount,attributes:x.attributes.map(cleanAttr).filter(Boolean)}:null;
-     const entries=diagnostic.entries.map(x=>({href:cleanRef(x.href),ali:Array.isArray(x.ali)?x.ali.slice(0,4).map(cleanRef):[],links:Array.isArray(x.links)?x.links.slice(0,8).map(cleanRef):[],aliDetails:Array.isArray(x.aliDetails)?x.aliDetails.slice(0,4).map(cleanDetail).filter(Boolean):[]}));
+     const entries=diagnostic.entries.map(x=>({href:cleanRef(x.href),dataWaiverScoped:x.dataWaiverScoped===true,ali:Array.isArray(x.ali)?x.ali.slice(0,4).map(cleanRef):[],links:Array.isArray(x.links)?x.links.slice(0,8).map(cleanRef):[],aliDetails:Array.isArray(x.aliDetails)?x.aliDetails.slice(0,4).map(cleanDetail).filter(Boolean):[]}));
      if(entries.every(x=>x.href&&x.ali.every(Boolean)&&x.links.every(Boolean)))error.licenseDiagnostic={count:diagnostic.count,entries,reason:reasons.has(diagnostic.reason)?diagnostic.reason:"unknown"};
     }
    }catch{}

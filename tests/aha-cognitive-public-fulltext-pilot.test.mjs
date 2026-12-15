@@ -133,3 +133,11 @@ test("ALI diagnostics name rejected attributes without disclosing arbitrary valu
  assert.deepEqual(attrs[1],{name:"start_date",value:"2024-02-01"});
  assert.ok(!JSON.stringify(a).includes("private-value"));
 });
+
+test("license diagnostics identify scoped data waiver without allowing arbitrary ALI attributes",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-ali-scope-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const article='<article xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ali="http://www.niso.org/schemas/ali/1.0/"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license><ali:license_ref content-type="synthetic-unknown">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>Public Domain Dedication waiver (<ext-link xlink:href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</ext-link>) applies to the data.</license-p></license></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>';
+ const a=await runPublicFulltextPilot({directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>response(url,article,"application/xml")});
+ assert.equal(a.status,"fulltext_held");assert.equal(a.publicationAllowed,false);assert.equal(a.licenseDiagnostic.reason,"ali_attribute_not_allowed");assert.equal(a.licenseDiagnostic.entries[0].dataWaiverScoped,true);
+ assert.equal(a.licenseDiagnostic.entries[0].aliDetails[0].attributes[0].name,"content-type");assert.ok(!JSON.stringify(a).includes("synthetic-unknown"));
+});

@@ -89,14 +89,32 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
             if name not in known:
                 name = "xml:base" if key == "{http://www.w3.org/XML/1998/namespace}base" else "other"
             safe = value in {"vor", "am", "tdm", "open-access", "open", "cc-by", "CC-BY", "CC-BY-4.0"} or bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value))
-            attrs.append({"name": name, **({"value": value} if safe else {"sha256": hashlib.sha256(value.encode()).hexdigest()})})
+            digest = hashlib.sha256(value.encode()).hexdigest()
+            # Disclose only the two exact previously observed public metadata
+            # values of this pinned article; never general source attributes.
+            reviewed = {"content-type": "4c4204b972a322b2f3d3566f15f26da4be11b51b40630224371fd08cd7b935b1",
+                        "specific-use": "4bf0649ac5343ebf44d461747ba9549a14203b1910eebf0902a825f931758a58"}
+            pinned = (provider == "ncbi-pmc-oai" and doi == "10.1186/s12889-024-17973-5"
+                      and pmcid == "PMC10865713" and reviewed.get(name) == digest
+                      and len(value) <= 160 and all(32 <= ord(c) <= 126 for c in value))
+            attrs.append({"name": name, **({"value": value, "sha256": digest} if pinned else {"value": value} if safe else {"sha256": digest})})
         return {"childCount": min(len(item), 9), "attributes": attrs}
+    def data_waiver_scoped(entry):
+        for paragraph in entry.findall("./license-p"):
+            prose = re.sub(r"\s+", " ", "".join(paragraph.itertext())).strip()
+            for item in paragraph.iter("ext-link"):
+                href = item.get(xlink, "").strip().rstrip("/")
+                label = "".join(item.itertext()).strip()
+                if href in {"https://creativecommons.org/publicdomain/zero/1.0", "http://creativecommons.org/publicdomain/zero/1.0"} and label and re.search(r"Public Domain Dedication waiver\s*\(\s*" + re.escape(label) + r"\s*\)\s*applies to the data\b", prose, re.I):
+                    return True
+        return False
     def license_diagnostic(reason):
         return {
             "reason": reason,
             "count": min(len(entries), 9),
             "entries": [{
                 "href": describe_ref(entry.get(xlink)),
+                "dataWaiverScoped": data_waiver_scoped(entry),
                 "ali": [describe_ref(item.text) for item in entry.findall(ali + "license_ref")[:4]],
                 "aliDetails": [describe_attrs(item) for item in entry.findall(ali + "license_ref")[:4]],
                 "links": [describe_ref(item.get(xlink)) for item in entry.findall("./license-p//ext-link")[:8]],
