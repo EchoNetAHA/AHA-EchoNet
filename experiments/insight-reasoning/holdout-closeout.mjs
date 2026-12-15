@@ -1,7 +1,7 @@
 // Offline closeout of the original four-arm experiment. No provider transport,
 // no self-assigned expert verdicts, no production or merge authority.
 import {createHash,randomBytes} from "node:crypto";
-import {readFile,writeFile,realpath,stat,open} from "node:fs/promises";
+import {writeFile,realpath,stat,open} from "node:fs/promises";
 import {constants} from "node:fs";
 import {isAbsolute,relative,resolve,sep,join} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -26,12 +26,12 @@ export function prepareHoldoutReview({development,corpus,labels,attestation,regi
  const pack=blindPack(rows,publicCorpus,secret,{includePreReview:true,includeLegacy:true});
  if(pack.errors.length||pack.sheet.length!==40||pack.key.length!==40||pack.key.some(k=>new Set(labels4.map(l=>k[l])).size!==4||arms.some(a=>!labels4.some(l=>k[l]===a))))fail("complete_four_arm_results_required");
  const sheet={schema:"aha_holdout_blind_sheet_v1",cases:pack.sheet};
- const identity={schema:"aha_holdout_closeout_binding_v1",preflightSha256:hash(preflight),resultsSha256:hash(rows),sheetSha256:hash(sheet),armKeySha256:hash(pack.key),model,V2Revision:V2_REVISION,declaredModelCalls:rows.reduce((n,r)=>n+r.calls+r.legacy_v2.calls,0),cases:40,arms:4};
+ const identity={schema:"aha_holdout_closeout_binding_v1",preflightSha256:hash(preflight),rubricSha256:hash(labels),resultsSha256:hash(rows),sheetSha256:hash(sheet),armKeySha256:hash(pack.key),model,V2Revision:V2_REVISION,declaredModelCalls:rows.reduce((n,r)=>n+r.calls+r.legacy_v2.calls,0),cases:40,arms:4};
  return {sheet,identity,pack};
 }
 export function assessHoldoutCloseout({prepared,reviews,labels}={}){
  const {identity,pack,sheet}=prepared??{};
- if(identity?.schema!=="aha_holdout_closeout_binding_v1"||identity.sheetSha256!==hash(sheet)||identity.armKeySha256!==hash(pack?.key)||pack.key.length!==40||pack.errors.length||!Array.isArray(labels)||labels.length!==40)fail("invalid_closeout_binding");
+ if(identity?.schema!=="aha_holdout_closeout_binding_v1"||identity.sheetSha256!==hash(sheet)||identity.armKeySha256!==hash(pack?.key)||pack.key.length!==40||pack.errors.length||!Array.isArray(labels)||labels.length!==40||identity.rubricSha256!==hash(labels))fail("invalid_closeout_binding");
  if(!Array.isArray(reviews)||reviews.length!==2||new Set(reviews.map(r=>r?.reviewerReference?.trim().toLowerCase())).size!==2)fail("two_distinct_review_declarations_required");
  const reports=reviews.map(r=>{
   if(r?.schema!=="aha_independent_holdout_review_v1"||typeof r.reviewerReference!=="string"||!r.reviewerReference.trim()||r.reviewerReference.length>200||r.sheetSha256!==identity.sheetSha256||r.independentReview!==true||r.armKeyUnseen!==true||r.rubricUnseen!==true||!Array.isArray(r.ratings)||r.ratings.length!==160)fail("complete_blind_review_required");
