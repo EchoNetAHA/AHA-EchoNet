@@ -1,0 +1,39 @@
+name: AHA heat outcome editorial replay (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-outcome-review-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test scope and strength review
+        run: node --test experiments/insight-reasoning/outcome-claim-review.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-archive-premise-return
+          run-id: 49254220250
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-return
+      - name: Recheck actual archived follow-up response without provider calls
+        run: node experiments/insight-reasoning/heat-outcome-review.mjs "$RUNNER_TEMP/aha-return/extended-catalog.json" "$RUNNER_TEMP/aha-outcome.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-heat-outcome-editorial-replay
+          path: ${{ runner.temp }}/aha-outcome.json
+          retention-days: 7

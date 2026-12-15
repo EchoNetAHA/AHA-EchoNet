@@ -1,0 +1,367 @@
+{
+  "run_id": 49228040014,
+  "revision": "34b2ae08eb2d25b970e9b6b8f2d537cee26c3553",
+  "report": {
+    "id": "T01",
+    "association": {
+      "score": 0.612,
+      "threshold": 0.22,
+      "source_ids": [
+        "a",
+        "b"
+      ]
+    },
+    "extracted": {
+      "status": "candidates",
+      "candidates": [
+        {
+          "id": "A:0",
+          "source_id": "A",
+          "offset": 0,
+          "quote": "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration.",
+          "ranking": 4,
+          "status": "unreviewed",
+          "confirmed": false
+        },
+        {
+          "id": "B:0",
+          "source_id": "B",
+          "offset": 0,
+          "quote": "People aged 65 years or older are more prone to heat-related health problems.",
+          "ranking": 4,
+          "status": "unreviewed",
+          "confirmed": false
+        }
+      ],
+      "source_count": 2,
+      "model_calls": 0,
+      "semantic_conclusion": "not_verified"
+    },
+    "mappings": {
+      "status": "unreviewed_mappings",
+      "curation": [
+        {
+          "source_id": "A",
+          "quote": "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration.",
+          "statement": "Vegetasjon som trær, busker og gress reduserer overflate- og lufttemperatur ved å gi skygge og kjøling gjennom evapotranspirasjon.",
+          "reason": "Evidens fra utdraget viser en mekanisme hvor vegetasjon bidrar til nedkjøling av omgivelsene.",
+          "strength": "observation",
+          "scope": {
+            "population": null,
+            "setting": null,
+            "outcome": "redusert overflate- og lufttemperatur",
+            "period": null,
+            "condition": null
+          },
+          "confirmed": false,
+          "status": "unreviewed"
+        },
+        {
+          "source_id": "B",
+          "quote": "People aged 65 years or older are more prone to heat-related health problems.",
+          "statement": "Personer på 65 år eller eldre har økt sårbarhet for helseproblemer relatert til varme.",
+          "reason": "Utdraget påpeker en gruppe med høyere risiko for helseplager ved varmeeksponering.",
+          "strength": "observation",
+          "scope": {
+            "population": "personer 65 år eller eldre",
+            "setting": null,
+            "outcome": "varmerelaterte helseproblemer",
+            "period": null,
+            "condition": null
+          },
+          "confirmed": false,
+          "status": "unreviewed"
+        }
+      ],
+      "model_calls": 1,
+      "semantic_conclusion": "not_verified"
+    },
+    "reference_basis": [
+      {
+        "id": "premise_1",
+        "proposition": "Vegetation can lower surface and air temperatures through shading and evapotranspiration.",
+        "source_urls": [
+          "https://www.epa.gov/heatislands/benefits-trees-and-vegetation"
+        ]
+      },
+      {
+        "id": "premise_2",
+        "proposition": "People aged 65 years or older are more susceptible to heat-related health problems.",
+        "source_urls": [
+          "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html"
+        ]
+      }
+    ],
+    "proposal": {
+      "status": "proposal",
+      "stance": "interpretation",
+      "claim": "En by bør integrere vegetasjonsbasert kjøling, som skyggelegging og evapotranspirasjon, for å redusere luft- og overflatetemperaturer, samtidig som tiltakene rettes inn mot beskyttelse av eldre (65+), som er særlig sårbare for varmehelseproblemer.",
+      "alternative": "Det kan alternativt tenkes at andre ikke-vegetasjonsbaserte tiltak, som tilgang til klimatiserte oppholdssteder eller økt helseoppfølging, er nødvendig i tillegg for å redusere varmerisiko blant eldre, ettersom vegetasjonskjøling alene kanskje ikke adresserer alle risikofaktorer.",
+      "result": {
+        "conclusion": {
+          "id": "__proposal",
+          "kind": "interpretation",
+          "status": "needs_semantic_review",
+          "claim": "En by bør integrere vegetasjonsbasert kjøling, som skyggelegging og evapotranspirasjon, for å redusere luft- og overflatetemperaturer, samtidig som tiltakene rettes inn mot beskyttelse av eldre (65+), som er særlig sårbare for varmehelseproblemer.",
+          "bridge": "Premiss 1 viser at vegetasjon effektivt kan senke temperaturer gjennom skygge og evapotranspirasjon, mens premiss 2 påpeker at eldre har økt risiko for varmerelaterte helseproblemer. Kombinasjonen tilsier at vegetasjonstiltak i bymiljøer kan bidra til å beskytte denne sårbare gruppen mot varmebelastning ved å redusere eksponeringen for høye temperaturer.",
+          "limitation": "Ingen av kildene gir konkret informasjon om hvordan vegetasjonstiltak bør designes eller implementeres spesifikt for eldre, eller i hvilken grad slike tiltak faktisk reduserer varmerelaterte helseutfall i denne gruppen, noe som begrenser muligheten til å trekke presise konklusjoner om effekt og optimal strategi.",
+          "next_check": "Undersøke empiriske studier som evaluerer helseutfall blant eldre i byområder med ulike grader av vegetasjonsbasert kjøling, for å fastslå i hvilken grad slike tiltak faktisk beskytter eldres helse og hvordan de kan optimaliseres.",
+          "depends_on": [
+            "premise_1",
+            "premise_2"
+          ],
+          "proof_scope": "premises_only_conclusion_not_verified",
+          "evidence": [
+            {
+              "source_id": "A",
+              "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+              "relation": "supports",
+              "reason": "The excerpt directly describes both cooling mechanisms.",
+              "quotes": [
+                "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration."
+              ],
+              "scope": {
+                "population": "trees and vegetation",
+                "setting": "urban heat mitigation",
+                "outcome": "surface and air temperature",
+                "period": "general mechanism, no dated estimate asserted",
+                "condition": "shade and evapotranspiration"
+              },
+              "strength": "causal"
+            },
+            {
+              "source_id": "B",
+              "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+              "relation": "supports",
+              "reason": "The excerpt directly identifies the age group and relative susceptibility.",
+              "quotes": [
+                "People aged 65 years or older are more prone to heat-related health problems."
+              ],
+              "scope": {
+                "population": "people aged 65 years or older",
+                "setting": "heat exposure",
+                "outcome": "heat-related health problems",
+                "period": "general risk statement, no dated estimate asserted",
+                "condition": "heat exposure"
+              },
+              "strength": "association"
+            }
+          ],
+          "source_urls": [
+            "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+            "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html"
+          ]
+        },
+        "steps": [
+          {
+            "id": "premise_1",
+            "kind": "premise",
+            "status": "premise_supported",
+            "check": {
+              "status": "supported",
+              "checks": [
+                {
+                  "source_id": "A",
+                  "evidence": {
+                    "source_id": "A",
+                    "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+                    "relation": "supports",
+                    "reason": "The excerpt directly describes both cooling mechanisms.",
+                    "quotes": [
+                      "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration."
+                    ],
+                    "scope": {
+                      "population": "trees and vegetation",
+                      "setting": "urban heat mitigation",
+                      "outcome": "surface and air temperature",
+                      "period": "general mechanism, no dated estimate asserted",
+                      "condition": "shade and evapotranspiration"
+                    },
+                    "strength": "causal"
+                  },
+                  "status": "supported"
+                }
+              ],
+              "basis": "curated_per_source_assessments_not_automatic_entailment"
+            },
+            "proposition": "Vegetation can lower surface and air temperatures through shading and evapotranspiration.",
+            "proof_scope": "curated_source_assessments",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+                "relation": "supports",
+                "reason": "The excerpt directly describes both cooling mechanisms.",
+                "quotes": [
+                  "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration."
+                ],
+                "scope": {
+                  "population": "trees and vegetation",
+                  "setting": "urban heat mitigation",
+                  "outcome": "surface and air temperature",
+                  "period": "general mechanism, no dated estimate asserted",
+                  "condition": "shade and evapotranspiration"
+                },
+                "strength": "causal"
+              }
+            ],
+            "source_urls": [
+              "https://www.epa.gov/heatislands/benefits-trees-and-vegetation"
+            ]
+          },
+          {
+            "id": "premise_2",
+            "kind": "premise",
+            "status": "premise_supported",
+            "check": {
+              "status": "supported",
+              "checks": [
+                {
+                  "source_id": "B",
+                  "evidence": {
+                    "source_id": "B",
+                    "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+                    "relation": "supports",
+                    "reason": "The excerpt directly identifies the age group and relative susceptibility.",
+                    "quotes": [
+                      "People aged 65 years or older are more prone to heat-related health problems."
+                    ],
+                    "scope": {
+                      "population": "people aged 65 years or older",
+                      "setting": "heat exposure",
+                      "outcome": "heat-related health problems",
+                      "period": "general risk statement, no dated estimate asserted",
+                      "condition": "heat exposure"
+                    },
+                    "strength": "association"
+                  },
+                  "status": "supported"
+                }
+              ],
+              "basis": "curated_per_source_assessments_not_automatic_entailment"
+            },
+            "proposition": "People aged 65 years or older are more susceptible to heat-related health problems.",
+            "proof_scope": "curated_source_assessments",
+            "evidence": [
+              {
+                "source_id": "B",
+                "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+                "relation": "supports",
+                "reason": "The excerpt directly identifies the age group and relative susceptibility.",
+                "quotes": [
+                  "People aged 65 years or older are more prone to heat-related health problems."
+                ],
+                "scope": {
+                  "population": "people aged 65 years or older",
+                  "setting": "heat exposure",
+                  "outcome": "heat-related health problems",
+                  "period": "general risk statement, no dated estimate asserted",
+                  "condition": "heat exposure"
+                },
+                "strength": "association"
+              }
+            ],
+            "source_urls": [
+              "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html"
+            ]
+          },
+          {
+            "id": "__proposal",
+            "kind": "interpretation",
+            "status": "needs_semantic_review",
+            "claim": "En by bør integrere vegetasjonsbasert kjøling, som skyggelegging og evapotranspirasjon, for å redusere luft- og overflatetemperaturer, samtidig som tiltakene rettes inn mot beskyttelse av eldre (65+), som er særlig sårbare for varmehelseproblemer.",
+            "bridge": "Premiss 1 viser at vegetasjon effektivt kan senke temperaturer gjennom skygge og evapotranspirasjon, mens premiss 2 påpeker at eldre har økt risiko for varmerelaterte helseproblemer. Kombinasjonen tilsier at vegetasjonstiltak i bymiljøer kan bidra til å beskytte denne sårbare gruppen mot varmebelastning ved å redusere eksponeringen for høye temperaturer.",
+            "limitation": "Ingen av kildene gir konkret informasjon om hvordan vegetasjonstiltak bør designes eller implementeres spesifikt for eldre, eller i hvilken grad slike tiltak faktisk reduserer varmerelaterte helseutfall i denne gruppen, noe som begrenser muligheten til å trekke presise konklusjoner om effekt og optimal strategi.",
+            "next_check": "Undersøke empiriske studier som evaluerer helseutfall blant eldre i byområder med ulike grader av vegetasjonsbasert kjøling, for å fastslå i hvilken grad slike tiltak faktisk beskytter eldres helse og hvordan de kan optimaliseres.",
+            "depends_on": [
+              "premise_1",
+              "premise_2"
+            ],
+            "proof_scope": "premises_only_conclusion_not_verified",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+                "relation": "supports",
+                "reason": "The excerpt directly describes both cooling mechanisms.",
+                "quotes": [
+                  "Trees and vegetation (e.g., bushes, shrubs, tall grasses) lower surface and air temperatures by providing shade and cooling through evapotranspiration."
+                ],
+                "scope": {
+                  "population": "trees and vegetation",
+                  "setting": "urban heat mitigation",
+                  "outcome": "surface and air temperature",
+                  "period": "general mechanism, no dated estimate asserted",
+                  "condition": "shade and evapotranspiration"
+                },
+                "strength": "causal"
+              },
+              {
+                "source_id": "B",
+                "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+                "relation": "supports",
+                "reason": "The excerpt directly identifies the age group and relative susceptibility.",
+                "quotes": [
+                  "People aged 65 years or older are more prone to heat-related health problems."
+                ],
+                "scope": {
+                  "population": "people aged 65 years or older",
+                  "setting": "heat exposure",
+                  "outcome": "heat-related health problems",
+                  "period": "general risk statement, no dated estimate asserted",
+                  "condition": "heat exposure"
+                },
+                "strength": "association"
+              }
+            ],
+            "source_urls": [
+              "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+              "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html"
+            ]
+          }
+        ],
+        "cross_source_basis": true,
+        "conclusion_verified": false,
+        "novelty_status": "not_evaluated",
+        "independent_review_status": "not_evaluated"
+      },
+      "unavailable": [],
+      "verification": {
+        "basis": "curated_and_structurally_checked",
+        "semantic_conclusion": "not_verified",
+        "novelty": "not_verified",
+        "independence": "not_verified"
+      },
+      "calls": 1,
+      "research_proposal": {
+        "stance": "interpretation",
+        "basis_ids": [
+          "premise_1",
+          "premise_2"
+        ],
+        "claim": "En by bør integrere vegetasjonsbasert kjøling, som skyggelegging og evapotranspirasjon, for å redusere luft- og overflatetemperaturer, samtidig som tiltakene rettes inn mot beskyttelse av eldre (65+), som er særlig sårbare for varmehelseproblemer.",
+        "bridge": "Premiss 1 viser at vegetasjon effektivt kan senke temperaturer gjennom skygge og evapotranspirasjon, mens premiss 2 påpeker at eldre har økt risiko for varmerelaterte helseproblemer. Kombinasjonen tilsier at vegetasjonstiltak i bymiljøer kan bidra til å beskytte denne sårbare gruppen mot varmebelastning ved å redusere eksponeringen for høye temperaturer.",
+        "limitation": "Ingen av kildene gir konkret informasjon om hvordan vegetasjonstiltak bør designes eller implementeres spesifikt for eldre, eller i hvilken grad slike tiltak faktisk reduserer varmerelaterte helseutfall i denne gruppen, noe som begrenser muligheten til å trekke presise konklusjoner om effekt og optimal strategi.",
+        "alternative": "Det kan alternativt tenkes at andre ikke-vegetasjonsbaserte tiltak, som tilgang til klimatiserte oppholdssteder eller økt helseoppfølging, er nødvendig i tillegg for å redusere varmerisiko blant eldre, ettersom vegetasjonskjøling alene kanskje ikke adresserer alle risikofaktorer.",
+        "next_check": "Undersøke empiriske studier som evaluerer helseutfall blant eldre i byområder med ulike grader av vegetasjonsbasert kjøling, for å fastslå i hvilken grad slike tiltak faktisk beskytter eldres helse og hvordan de kan optimaliseres."
+      }
+    },
+    "trace": [
+      {
+        "stage": "aha_premise_candidates",
+        "status": "received",
+        "http": 200,
+        "model": "gpt-4.1-mini-2025-04-14"
+      },
+      {
+        "stage": "aha_catalog_proposal",
+        "status": "received",
+        "http": 200,
+        "model": "gpt-4.1-mini-2025-04-14"
+      }
+    ],
+    "model_mappings_auto_approved": 0,
+    "independent_review": "not_performed",
+    "provider_storage_policy_verified": false
+  }
+}

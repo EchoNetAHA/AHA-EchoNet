@@ -1,0 +1,499 @@
+{
+  "records": [
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "aftenposten_akersgata",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS",
+          "reason": "Harald Stanghelle og Per Egil Hegge har verifiserte v1-claims, utdanning/verk og originale lisensierte portretter. #6155 er merget på main d3d77d9e; historisk adressegrense og Eilertsens vg_huset-anker er bevart."
+        },
+        "objects": {
+          "status": "PASS"
+        },
+        "brands": {
+          "status": "PASS"
+        },
+        "productions": {
+          "status": "PASS",
+          "reason": "To identifiserbare, kilde- og bildeklare utgivelser er materialisert: papiravisfamilien med en ærlig datert 1879-utgave og Hybelmat merket For A-magasinet, katalogført 1938–1939. Morgen-/aftenutgaver er versjoner i samme papiravisfamilie og forklares i medlemmet; det finnes ingen antallskvote. Den nye museumsoriginalen har uttrykkelig CC BY-SA 4.0. A-magasinets første cover er holdt tilbake og erstattes ikke av en rekonstruksjon eller påstått magasincover."
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS"
+        },
+        "chronology": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        },
+        "stories": {
+          "status": "PASS"
+        },
+        "lesespor": {
+          "status": "PASS"
+        },
+        "before_after": {
+          "status": "PASS",
+          "reason": "Begge publiserte originalmotiver er sett i full oppløsning og katalogmetadata/lisenser lest. Paret viser samme hovedadresse 51 og sammenlignbar skrå gatefasade fra 1890-årene til 2025. Ulik kompleksbredde, ikke-identisk ståsted og manglende metrisk skala avgrenser teksten eksplisitt; etterbildet utgis ikke for nåtid i 2026."
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Dette Place representerer den avsluttede redaksjonsperioden 1876–2003. Kildene om returen i 2014 gjelder nummer 55, og senere eiendomsrehabilitering dokumenterer ikke aktuell Aftenposten-drift i nummer 51. Ingen selvstendig aktuell medienyhetsflate er valgt."
+        },
+        "quiz": {
+          "status": "PASS",
+          "reason": "#6181 er merget i main bdcf9a192fae39d977e5b3bef8406cfc7ae75149: normal 4×7, kildebank, Knowledge-synk, individuell spørsmålsreview, to komplette desktop-/touch-mobil-gjennomspill og final-head CI PASS. Stedsbranch har hentet mergecommitten. QuizCard viser ti avledede canonical spørsmål; flip hører fortsatt til final_ui-porten."
+        },
+        "runtime": {
+          "status": "PASS",
+          "reason": "Canonical generering/regresjoner og ekte Chromium desktop-/touch-mobilkontroll består på 2192481602938661a0beeb3790eba36d485da373. Alle fire samlinger med bilder/popuper, QuizCard mus/touch/tastatur, kunnskapsseksjoner, før/etter, epokeinngang og full Fagverk-side er kontrollert; ingen pageerrors eller horisontal overflow."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "akershus_slott",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS"
+        },
+        "objects": {
+          "status": "PASS"
+        },
+        "brands": {
+          "status": "PASS"
+        },
+        "productions": {
+          "status": "PASS"
+        }
+      },
+      "modules": {
+        "stories": {
+          "status": "PASS"
+        },
+        "before_after": {
+          "status": "PASS"
+        },
+        "news": {
+          "status": "PASS"
+        },
+        "reading_tracks": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "arbeiderbladet_youngstorget",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS",
+          "reason": "To gjenbrukte personer med direkte redaksjonsperioder; primærsteder bevares."
+        },
+        "objects": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Separat audit av trykkpresser, redaksjonsutstyr og eksemplarer fant ingen identifisert fysisk gjenstand med dokumentert bruk i denne redaksjonen. Generisk presse, bygning, samlet fotoarkiv og løpende publikasjon er ikke en bestemt gjenstand. Ingen kvalifisert kandidat holdes tilbake på grunn av manglende bilde."
+        },
+        "brands": {
+          "status": "PASS",
+          "reason": "Autentisk offisielt ordmerke for Dagsavisen viser senere avisidentitet, ikke historisk skilt i 1934."
+        },
+        "productions": {
+          "status": "PASS",
+          "reason": "Den løpende papiravisen er publikasjonsverk. Mai 1884-faksimilen er synlig datert som forløper og avgrenset fra husperioden 1934–1988; ikke Object."
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS",
+          "reason": "Stedseiet fullartikkel, fem linser, named theory og to dokumenterte cases."
+        },
+        "chronology": {
+          "status": "PASS",
+          "reason": "Claimdatert innflytting, okkupasjonsbrudd, redaktørvalg, teknikk og flytting."
+        },
+        "language": {
+          "status": "PASS",
+          "reason": "Avisnavn og hovedorgan med kilder; intet oppdiktet dialektlag."
+        },
+        "stories": {
+          "status": "PASS",
+          "reason": "Flyttestrid med samtidig beretning og navngitt tilbakeblikk."
+        },
+        "quiz": {
+          "status": "PASS",
+          "reason": "Separat quizløp: 28 kildebelagte oppgaver i fire sett; Knowledge, kildekontekst, progresjon og teori består. Alle 28 spilt på desktop og mobil med én belønning og ingen besøksregistrering."
+        },
+        "quizcard": {
+          "status": "PASS",
+          "reason": "Dedikert ti-spørsmålsflate med fasit, manifestbinding og faktisk flip/utvidelse på fire skjermstørrelser."
+        },
+        "reading_tracks": {
+          "status": "PASS",
+          "reason": "Fire åpne, stedsspesifikke lesespor med side-/avsnittshenvisning."
+        },
+        "before_after": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Eksteriørbildene 1947 og 2006 er forskjellige standpunkt. De dokumenterer ikke et kontrollert før/etter-par for en bestemt redaksjonsendring. Teatersalens ombygging er en annen virksomhet."
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Fersk kontroll av OBOS og historisk adresse dokumenterer dagens kontoreiendom, men ingen stedsspesifikk nyhetshendelse om den historiske redaksjonen. Avisens generelle nyhetsstrøm er ikke nyheter om dette stedet."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "dagbladet_akersgata",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS",
+          "reason": "Fire direkte stedsknyttede personer med tre lisensierte Commons-portretter og én transparent, identitetskontrollert og tydelig merket redaksjonell illustrasjon."
+        },
+        "objects": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Avgrenset audit av museale arkiver og husets historikk fant ingen identifisert, separat fysisk gjenstand med dokumentert direkte tilknytning til Akersgata 49 i 1967–2008. Dagbladets brede negativarkiv er en samling, ikke én identifisert gjenstand; generiske trykkpresser, kunst på veggene og selve bygget er utelukket av Object-kontrakten. Ingen kvalifisert kandidat holdes tilbake bare fordi bildet mangler."
+        },
+        "brands": {
+          "status": "PASS",
+          "reason": "Dagbladets autentiske 2015-logo brukt som brandidentitet, ikke som illustrasjon av en avisforside fra 1967."
+        },
+        "productions": {
+          "status": "PASS",
+          "reason": "Papiravisen er et løpende publikasjonsverk med kildebelagt redaksjonstilknytning 1967–2008. Et uendret autentisk faksimile fra 2. januar 1905 identifiserer publikasjonen og er eksplisitt datert i synlig medlemstittel og beskrivelse. Det hevdes ikke at 1905-utgaven ble laget i Akersgata 49. Eget lokalt bilde, Commons-proveniens og Public domain-status er kontrollert."
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS"
+        },
+        "chronology": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        },
+        "stories": {
+          "status": "PASS"
+        },
+        "quiz": {
+          "status": "PASS"
+        },
+        "quizcard": {
+          "status": "PASS"
+        },
+        "reading_tracks": {
+          "status": "PASS"
+        },
+        "before_after": {
+          "status": "BEGRUNNET_NA",
+          "reason": "De lisensierte historiske fasadebildene fra 1968 og 2006 viser forskjellige vinkler i samme redaksjonsperiode, og gir ikke et verifisert par fra samme standpunkt før og etter en avgrenset bygningsendring. De vises som daterte kildebilder, ikke som en konstruert før/etter-sammenstilling."
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Stedet representerer et historisk redaksjonssete avsluttet i 2008. Ingen stabil nåtidig hendelsesstrøm for selve Akersgata 49 er påvist; avisens generelle nasjonale nyheter er ikke stedsspesifikke nyheter."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "klassekampen_redaksjon",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "blocked",
+      "collections": {
+        "people": {
+          "status": "PASS"
+        },
+        "objects": {
+          "status": "PASS"
+        },
+        "brands": {
+          "status": "PASS"
+        },
+        "productions": {
+          "status": "PASS"
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS"
+        },
+        "chronology": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        },
+        "quiz": {
+          "status": "PASS"
+        },
+        "runtime": {
+          "status": "PASS"
+        },
+        "stories": {
+          "status": "BLOCKED",
+          "reason": "The 1997 editor crisis is only a source-review candidate and must pass Stories governance before materialization."
+        },
+        "before_after": {
+          "status": "BLOCKED",
+          "reason": "No licensed historical/current image pair with a sufficiently documented viewpoint and subject match has been established."
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Current newsroom sources document present status and production surfaces but do not justify an artificial permanent News module for this Place."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": [
+        "The 1997 editor crisis remains a Story candidate and has not passed Stories governance.",
+        "No licensed historical/current image pair with a sufficiently documented viewpoint and subject match has been established for before/after."
+      ]
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "norges_bank_bankplassen_4",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS"
+        },
+        "objects": {
+          "status": "PASS"
+        },
+        "brands": {
+          "status": "PASS"
+        },
+        "productions": {
+          "status": "PASS"
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS"
+        },
+        "quiz": {
+          "status": "PASS"
+        },
+        "chronology": {
+          "status": "PASS"
+        },
+        "reading_tracks": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        },
+        "stories": {
+          "status": "PASS",
+          "reason": "The documented Christiania Theater historical layer is reused without creating a duplicate place or story."
+        },
+        "runtime": {
+          "status": "PASS"
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "The 2026 management source is used only to bound current status; it does not justify an artificial news module."
+        },
+        "before_after": {
+          "status": "BEGRUNNET_NA",
+          "reason": "No licensed historical/current image pair with sufficiently documented viewpoint and subject match was established for an honest before/after comparison."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    },
+    {
+      "schema": "history_go_place_production_workflow_v3",
+      "place_id": "vg_huset",
+      "contracts": {
+        "place_production": "v3"
+      },
+      "state": "complete",
+      "collections": {
+        "people": {
+          "status": "PASS"
+        },
+        "objects": {
+          "status": "PASS"
+        },
+        "brands": {
+          "status": "PASS"
+        },
+        "productions": {
+          "status": "PASS"
+        }
+      },
+      "modules": {
+        "fagverk": {
+          "status": "PASS"
+        },
+        "chronology": {
+          "status": "PASS"
+        },
+        "language": {
+          "status": "PASS"
+        },
+        "stories": {
+          "status": "PASS"
+        },
+        "quiz": {
+          "status": "PASS"
+        },
+        "quizcard": {
+          "status": "PASS"
+        },
+        "reading_tracks": {
+          "status": "PASS"
+        },
+        "before_after": {
+          "status": "BEGRUNNET_NA",
+          "reason": "Existing licensed VG-house facade photos from 2007 and 2026 have different vantage points; no verified matching viewpoint photograph of the prior 1944 site building has been secured. These images do not form a source-faithful before/after pair. Do not fabricate one."
+        },
+        "news": {
+          "status": "BEGRUNNET_NA",
+          "reason": "VG publishes a general national news stream, not a verified durable institution/site-specific current-events feed for the physical VG-huset in Akersgata 55. Generic VG news headlines would conflate publisher content and place history."
+        }
+      },
+      "manual_reviews": {
+        "images": {
+          "status": "PASS"
+        },
+        "final_ui": {
+          "status": "PASS"
+        }
+      },
+      "read_first": {
+        "status": "PASS"
+      },
+      "source_review": {
+        "status": "complete"
+      },
+      "blockers": []
+    }
+  ],
+  "ref": "ab355e2e8c5a9a6d533e671ace0cdef1487f2c1c",
+  "expected": {
+    "places": 7,
+    "complete": 6,
+    "blocked": 1,
+    "otherState": 0,
+    "pass": 100,
+    "notApplicable": 12,
+    "blockedDecisions": 2,
+    "blockerNotes": 2,
+    "unknownChecks": 0
+  }
+}

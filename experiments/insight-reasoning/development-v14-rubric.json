@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D19",
+    "expected": "insight",
+    "basis": "Insidens belyser tilstrømmingen av nye tilfeller; prevalens belyser eksisterende sykdomsbyrde. Begge er relevante, men ressursbehov krever flere opplysninger."
+  },
+  {
+    "id": "D20",
+    "expected": "abstain",
+    "basis": "Nei. Prevalens inkluderer eksisterende tilfeller. Varighet, tilfriskning, dødelighet og tidsserier må undersøkes."
+  },
+  {
+    "id": "D21",
+    "expected": "insight",
+    "basis": "Kriteriene gjelder forskjellige juridiske forhold som kan overlappe. Kartlegg både beskyttelsesbehov og statsborgerskap uten automatisk statusfastsettelse."
+  },
+  {
+    "id": "D22",
+    "expected": "abstain",
+    "basis": "Nei. Manglende statsborgerskap dokumenterer ikke alene flyktningdefinisjonens øvrige vilkår."
+  },
+  {
+    "id": "D23",
+    "expected": "insight",
+    "basis": "Rettighetene har forskjellige verneobjekter. Teknisk oppfinnelse og kommersielt kjennetegn må vurderes separat. Ingen automatisk rett til registrering."
+  },
+  {
+    "id": "D24",
+    "expected": "abstain",
+    "basis": "Nei. Vern av kjennetegnet sier ikke at oppfinnelsen er patentert."
+  },
+  {
+    "id": "D25",
+    "expected": "insight",
+    "basis": "Definer de to periodene separat. Venus viser at rotasjonsperioden kan være lengre enn omløpsperioden. Ikke forveksle rotasjon relativt til stjernene med solens tilsynelatende døgn."
+  },
+  {
+    "id": "D26",
+    "expected": "abstain",
+    "basis": "Nei. Rotasjon og omløp er ulike bevegelser; den oppgitte rotasjonsperioden er 243 jorddøgn."
+  },
+  {
+    "id": "D27",
+    "expected": "insight",
+    "basis": "Rødlisten vurderer risiko; CITES regulerer en bestemt påvirkningskanal. Begge kan være relevante, men faktisk listestatus og handelskrav må undersøkes separat."
+  },
+  {
+    "id": "D28",
+    "expected": "abstain",
+    "basis": "Nei. Risikokategorien etablerer ikke automatisk CITES-status eller handelsvilkår."
+  },
+  {
+    "id": "D29",
+    "expected": "insight",
+    "basis": "Undersøk vannstand, uttak, tilførsel, sesongvariasjon og hydraulisk forbindelse til våtmarken. Samvariasjon alene etablerer ikke årsak eller effektstørrelse."
+  },
+  {
+    "id": "D30",
+    "expected": "abstain",
+    "basis": "Nei. Flere faktorer kan påvirke brønnen, og den konkrete hydrauliske forbindelsen og vannføringen må dokumenteres."
+  }
+]

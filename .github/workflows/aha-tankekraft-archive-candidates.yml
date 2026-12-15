@@ -1,0 +1,55 @@
+name: AHA archived source candidate pilot (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-candidates:
+    if: >-
+      github.event.label.name == 'aha-tankekraft-archive-candidates-once' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: aha-tankekraft-archive-candidates-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cf767bfcd94e28ab315c3187511e2cc95d50363
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify extractor and candidate selection on synthetic fixtures
+        run: |
+          python3 experiments/insight-reasoning/test-extract-archived-source.py
+          node --test experiments/insight-reasoning/archived-source-candidates.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: aha-source-pilot-raw
+          run-id: 49246961749
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aha-source-original
+      - name: Verify exact archived EPA revision and extract candidate excerpts
+        run: |
+          mkdir -p "$RUNNER_TEMP/aha-candidates"
+          cd "$RUNNER_TEMP/aha-source-original"
+          echo '64326b964b49a3106212d5be2353a7b6740a634e16cb7364d179de881ee332d1  raw-sources/64326b964b49a3106212d5be2353a7b6740a634e16cb7364d179de881ee332d1.source' | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          python3 experiments/insight-reasoning/extract-archived-source.py "$RUNNER_TEMP/aha-source-original" "$RUNNER_TEMP/aha-candidates/blocks.json"
+          node experiments/insight-reasoning/archived-source-candidates.mjs "$RUNNER_TEMP/aha-candidates/blocks.json" "$RUNNER_TEMP/aha-candidates/candidates.json" generator-reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-archived-source-candidates
+          path: ${{ runner.temp }}/aha-candidates/
+          retention-days: 7

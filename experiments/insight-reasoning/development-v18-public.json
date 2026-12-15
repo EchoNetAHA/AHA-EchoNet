@@ -1,0 +1,262 @@
+[
+  {
+    "id": "D61",
+    "domain": "havøkologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en fiskeriforsker undersøke forbindelsen mellom endret vindmønster og produksjon i et kystøkosystem?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://oceanservice.noaa.gov/facts/current.html",
+        "section": "Drivers of currents",
+        "text": "Havstrømmer drives blant annet av vind, tidevann og forskjeller i vannets tetthet. Vind kan gi lokal oppstrømning langs kysten.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/upwelling/",
+        "section": "Upwelling",
+        "text": "Når vind fortrenger overflatevann, kan kaldere og næringsrikt vann stige opp og fremme vekst av planteplankton, som inngår i marine næringskjeder.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D62",
+    "domain": "prisstatistikk",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvis PPI stiger 5 prosent, er det da dokumentert at CPI vil stige nøyaktig 5 prosent neste periode?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+        "section": "Definition of CPI",
+        "text": "Konsumprisindeksen måler gjennomsnittlig prisendring for en kurv av varer og tjenester kjøpt av forbrukere.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bls.gov/ppi/faqs/questions-and-answers.htm",
+        "section": "Differences from CPI",
+        "text": "Produsentprisindeksen måler prisendring fra innenlandske produsenters salgsside. Import inngår ikke i PPI, mens den kan inngå i CPI.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D63",
+    "domain": "menneskerettigheter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Er det tilstrekkelig å vise til Verdenserklæringen for å dokumentere at en bestemt stat har ratifisert en bestemt senere menneskerettighetskonvensjon?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+        "section": "Preamble",
+        "text": "Verdenserklæringen om menneskerettighetene ble proklamert som en felles målestokk for folk og nasjoner, og har inspirert senere menneskerettighetstraktater.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.un.org/en/node/26804",
+        "section": "Charter and treaty systems",
+        "text": "Det traktatbaserte menneskerettighetssystemet omfatter forpliktelser knyttet til traktater som den enkelte stat har ratifisert eller tiltrådt.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D64",
+    "domain": "fattigdomsmåling",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en rapport samtidig vurdere fattigdom i ett land og sammenligne fattigdom mellom land uten å forveksle grensene?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/193309-should-i-use-national-or-global-poverty-lines",
+        "section": "National and global lines",
+        "text": "Nasjonale fattigdomsgrenser er tilpasset nasjonale økonomiske og sosiale forhold. Globale grenser søker å representere sammenlignbar realverdi på tvers av land.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines",
+        "section": "PPP and global poverty lines",
+        "text": "Internasjonale fattigdomsgrenser bruker kjøpekraftspariteter beregnet fra sammenlignbare prisdata. Oppdatering av kjøpekraftspariteter påvirker omregningen.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D65",
+    "domain": "klimagassregnskap",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Betyr globalt netto null CO2 nødvendigvis at alle sektorer har null brutto CO2-utslipp?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.ipcc.ch/sr15/chapter/glossary/",
+        "section": "Net-zero CO2 emissions",
+        "text": "Globale netto null CO2-utslipp innebærer balanse mellom menneskeskapte CO2-utslipp og menneskeskapte CO2-fjerninger over et angitt tidsrom.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+        "section": "B.6.3",
+        "text": "I baner mot netto null inngår dype utslippsreduksjoner. Gjenværende utslipp som er vanskelige å fjerne kan balanseres med CO2-fjerning.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D66",
+    "domain": "matforsyning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser fravær av rapportert vanskelig tilgang til mat at maten i husholdningen er fri for sykdomsfremkallende forurensning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.fao.org/measuring-hunger/access-to-food/about-the-food-insecurity-experience-scale-%28fies%29/en",
+        "section": "Food security and FIES",
+        "text": "FIES bygger på svar om menneskers erfaringer med begrenset tilgang til mat. Mattrygghet i bred forstand omfatter flere dimensjoner enn tilgang alene.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.who.int/en/news-room/fact-sheets/detail/food-safety",
+        "section": "Overview",
+        "text": "Mat som er forurenset av blant annet mikroorganismer eller kjemiske stoffer kan forårsake sykdom. Sikker og næringsrik mat er viktig for helse.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D67",
+    "domain": "informasjonssikkerhet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan man anta at et lagret hashavtrykk kan dekrypteres på samme måte som en kryptert kopi av originaldokumentet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://csrc.nist.gov/glossary/term/encryption",
+        "section": "Encryption",
+        "text": "Kryptering omformer klartekst til chiffertekst for å hindre at uvedkommende leser innholdet.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://csrc.nist.gov/glossary/term/hashing",
+        "section": "Hashing",
+        "text": "Hashing beregner et hashavtrykk fra data ved hjelp av en kryptografisk hashfunksjon.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D68",
+    "domain": "hydrologisk forvaltning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en kommune avgrense et overvåkingsområde for en forurensningskilde i karstterreng?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+        "section": "Drainage divide",
+        "text": "Et nedbørfelt avgrenses av vannskiller i landskapet og omfatter overflatevann og underliggende grunnvann.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://pubs.usgs.gov/circ/circ1139/htdocs/natural_processes_of_ground.htm",
+        "section": "Karst terrain",
+        "text": "I karstområder kan kompliserte strømningsmønstre føre til at vannskiller for overflatevann og grunnvann ikke sammenfaller.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D69",
+    "domain": "eksoplaneter",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en astronom bruke transitt- og radialhastighetsdata sammen til å undersøke en planets gjennomsnittstetthet?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/exoplanets/whats-a-transit/",
+        "section": "Transit method",
+        "text": "Periodiske fall i stjernens lysstyrke kan brukes til å anslå omløpsperiode og planetens størrelse, med kunnskap om stjernen.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://science.nasa.gov/resource/the-search-for-other-earths-fact-sheet/",
+        "section": "Radial velocity method",
+        "text": "Måling av en stjernes bevegelse langs synslinjen kan bidra til å bekrefte transittkandidater og estimere planetens masse.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  },
+  {
+    "id": "D70",
+    "domain": "diagnostisk statistikk",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst tilgjengelig via nettindeks; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "I en hypotetisk gruppe på 10 000 med prevalens 1 prosent, sensitivitet 90 prosent og spesifisitet 95 prosent, hvor stor andel av positive tester er sanne positive?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8156826/",
+        "section": "Abstract and summary",
+        "text": "Sensitivitet gjelder andelen med tilstanden som tester positivt, og spesifisitet andelen uten tilstanden som tester negativt. Prediktive verdier avhenger av forekomst.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK98249/table/appendix.t1/",
+        "section": "Test performance metrics",
+        "text": "Positiv prediktiv verdi er antall sanne positive delt på alle positive resultater; den kan beregnes fra sensitivitet, spesifisitet og prevalens.",
+        "verified_on": "2026-12-14",
+        "verification_scope": "indexed_source_excerpt"
+      }
+    ]
+  }
+]
