@@ -81,24 +81,36 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
             return {"kind": "cc_uri", "uri": value}
         return {"kind": "other", "sha256": hashlib.sha256(value.encode()).hexdigest()}
     entries = meta.findall("./permissions/license")
-    def license_diagnostic():
+    def describe_attrs(item):
+        attrs = []
+        known = {"id", "content-type", "specific-use", "start_date", "applies_to", "end_date"}
+        for key, value in sorted(item.attrib.items())[:12]:
+            name = key.removeprefix(ali)
+            if name not in known:
+                name = "xml:base" if key == "{http://www.w3.org/XML/1998/namespace}base" else "other"
+            safe = value in {"vor", "am", "tdm", "open-access", "open", "cc-by", "CC-BY", "CC-BY-4.0"} or bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value))
+            attrs.append({"name": name, **({"value": value} if safe else {"sha256": hashlib.sha256(value.encode()).hexdigest()})})
+        return {"childCount": min(len(item), 9), "attributes": attrs}
+    def license_diagnostic(reason):
         return {
+            "reason": reason,
             "count": min(len(entries), 9),
             "entries": [{
                 "href": describe_ref(entry.get(xlink)),
                 "ali": [describe_ref(item.text) for item in entry.findall(ali + "license_ref")[:4]],
+                "aliDetails": [describe_attrs(item) for item in entry.findall(ali + "license_ref")[:4]],
                 "links": [describe_ref(item.get(xlink)) for item in entry.findall("./license-p//ext-link")[:8]],
             } for entry in entries[:8]]
         }
-    def reject_license(code):
-        print("AHA_LICENSE_DIAGNOSTIC " + json.dumps(license_diagnostic(), separators=(",", ":")), file=sys.stderr)
+    def reject_license(code, reason="license_conflict_or_absence"):
+        print("AHA_LICENSE_DIAGNOSTIC " + json.dumps(license_diagnostic(reason), separators=(",", ":")), file=sys.stderr)
         raise ValueError(code)
     def canonical(value):
         value = value.strip().rstrip("/")
         if value.startswith("http://creativecommons.org/"):
             value = "https://" + value[len("http://"):]
         if value not in allowed:
-            reject_license("unsupported_license")
+            reject_license("unsupported_license", "uri_not_allowed")
         return allowed[value]
     licences = []
     for licence in meta.findall("./permissions/license"):
@@ -112,23 +124,23 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
         for item in ali_refs:
             # Allow only an already-effective grant for the article version.
             if len(item):
-                reject_license("unsupported_license")
+                reject_license("unsupported_license", "ali_child_elements")
             seen = set()
             for key, value in item.attrib.items():
                 name = key.removeprefix(ali)
                 if name in seen:
-                    reject_license("unsupported_license")
+                    reject_license("unsupported_license", "ali_duplicate_attribute")
                 seen.add(name)
                 if name == "start_date":
                     try:
                         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) or date.fromisoformat(value) > datetime.now(timezone.utc).date():
-                            reject_license("unsupported_license")
+                            reject_license("unsupported_license", "ali_start_date")
                     except ValueError:
-                        reject_license("unsupported_license")
+                        reject_license("unsupported_license", "ali_start_date")
                 elif name == "applies_to" and value == "vor":
                     pass
                 else:
-                    reject_license("unsupported_license")
+                    reject_license("unsupported_license", "ali_attribute_not_allowed")
             refs.append(canonical(item.text or ""))
         # A structured CC BY grant can coexist with a separate CC0 data
         # waiver. Only ignore that link when its own clause scopes it to data.

@@ -121,3 +121,15 @@ test("article CC BY grant and explicitly scoped CC0 data waiver remain distinct"
   const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
  }
 });
+
+test("ALI diagnostics name rejected attributes without disclosing arbitrary values",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-ali-attr-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const article='<article xmlns:ali="http://www.niso.org/schemas/ali/1.0/"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license><ali:license_ref specific-use="private-value" start_date="2024-02-01">https://creativecommons.org/licenses/by/4.0/</ali:license_ref></license></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>';
+ const a=await runPublicFulltextPilot({directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>response(url,article,"application/xml")});
+ assert.equal(a.status,"fulltext_held");assert.equal(a.publicationAllowed,false);
+ assert.equal(a.licenseDiagnostic.reason,"ali_attribute_not_allowed");
+ const attrs=a.licenseDiagnostic.entries[0].aliDetails[0].attributes;
+ assert.equal(attrs[0].name,"specific-use");assert.match(attrs[0].sha256,/^[a-f0-9]{64}$/);
+ assert.deepEqual(attrs[1],{name:"start_date",value:"2024-02-01"});
+ assert.ok(!JSON.stringify(a).includes("private-value"));
+});

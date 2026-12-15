@@ -60,7 +60,7 @@ async function download(url,fetcher,{maxBytes,mime}){
 }
 function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
  const script=fileURLToPath(new URL("./ahaResearchInspectJats.py",import.meta.url));
- const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:["inspect"]),provider],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
+ const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:["inspect"]),provider],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:65536});
  if(p.error||p.status!==0){
   const match=/ValueError: (size|unsafe_xml|oai_envelope|article_root|missing_body|doi_identity|pmc_identity|unsupported_license|missing_or_conflicting_license)\s*$/.exec(p.stderr??"");
   const error=Error(match?"jats_"+match[1]:"xml_identity_or_license_rejected");
@@ -70,8 +70,13 @@ function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
     const diagnostic=JSON.parse(line?.slice("AHA_LICENSE_DIAGNOSTIC ".length)??"null");
     const cleanRef=x=>x?.kind==="empty"?{kind:"empty"}:x?.kind==="cc_uri"&&typeof x.uri==="string"&&/^https?:\/\/creativecommons\.org\/[A-Za-z0-9._/-]{1,120}$/.test(x.uri)?{kind:"cc_uri",uri:x.uri}:x?.kind==="other"&&typeof x.sha256==="string"&&/^[0-9a-f]{64}$/.test(x.sha256)?{kind:"other",sha256:x.sha256}:null;
     if(Number.isInteger(diagnostic?.count)&&diagnostic.count>=0&&diagnostic.count<=9&&Array.isArray(diagnostic.entries)&&diagnostic.entries.length<=8){
-     const entries=diagnostic.entries.map(x=>({href:cleanRef(x.href),ali:Array.isArray(x.ali)?x.ali.slice(0,4).map(cleanRef):[],links:Array.isArray(x.links)?x.links.slice(0,8).map(cleanRef):[]}));
-     if(entries.every(x=>x.href&&x.ali.every(Boolean)&&x.links.every(Boolean)))error.licenseDiagnostic={count:diagnostic.count,entries};
+     const names=new Set(["id","content-type","specific-use","start_date","applies_to","end_date","xml:base","other"]);
+     const values=new Set(["vor","am","tdm","open-access","open","cc-by","CC-BY","CC-BY-4.0"]);
+     const reasons=new Set(["license_conflict_or_absence","uri_not_allowed","ali_child_elements","ali_duplicate_attribute","ali_start_date","ali_attribute_not_allowed"]);
+     const cleanAttr=a=>names.has(a?.name)?typeof a.value==="string"&&(values.has(a.value)||/^\d{4}-\d{2}-\d{2}$/.test(a.value))?{name:a.name,value:a.value}:typeof a.sha256==="string"&&/^[0-9a-f]{64}$/.test(a.sha256)?{name:a.name,sha256:a.sha256}:null:null;
+     const cleanDetail=x=>Number.isInteger(x?.childCount)&&x.childCount>=0&&x.childCount<=9&&Array.isArray(x.attributes)&&x.attributes.length<=12?{childCount:x.childCount,attributes:x.attributes.map(cleanAttr).filter(Boolean)}:null;
+     const entries=diagnostic.entries.map(x=>({href:cleanRef(x.href),ali:Array.isArray(x.ali)?x.ali.slice(0,4).map(cleanRef):[],links:Array.isArray(x.links)?x.links.slice(0,8).map(cleanRef):[],aliDetails:Array.isArray(x.aliDetails)?x.aliDetails.slice(0,4).map(cleanDetail).filter(Boolean):[]}));
+     if(entries.every(x=>x.href&&x.ali.every(Boolean)&&x.links.every(Boolean)))error.licenseDiagnostic={count:diagnostic.count,entries,reason:reasons.has(diagnostic.reason)?diagnostic.reason:"unknown"};
     }
    }catch{}
   }
