@@ -1,0 +1,65 @@
+{
+  "run_id": 49255842234,
+  "revision": "28147070eae630bfd1582b49c6acedb60eca53e5",
+  "report": {
+    "schema": "aha_heat_followup_comparison_v1",
+    "baseline_run": 49228040014,
+    "archive_source_revision": "64326b964b49a3106212d5be2353a7b6740a634e16cb7364d179de881ee332d1",
+    "original": {
+      "stance": "interpretation",
+      "basis_ids": [
+        "premise_1",
+        "premise_2"
+      ],
+      "claim": "En by bør integrere vegetasjonsbasert kjøling, som skyggelegging og evapotranspirasjon, for å redusere luft- og overflatetemperaturer, samtidig som tiltakene rettes inn mot beskyttelse av eldre (65+), som er særlig sårbare for varmehelseproblemer.",
+      "bridge": "Premiss 1 viser at vegetasjon effektivt kan senke temperaturer gjennom skygge og evapotranspirasjon, mens premiss 2 påpeker at eldre har økt risiko for varmerelaterte helseproblemer. Kombinasjonen tilsier at vegetasjonstiltak i bymiljøer kan bidra til å beskytte denne sårbare gruppen mot varmebelastning ved å redusere eksponeringen for høye temperaturer.",
+      "limitation": "Ingen av kildene gir konkret informasjon om hvordan vegetasjonstiltak bør designes eller implementeres spesifikt for eldre, eller i hvilken grad slike tiltak faktisk reduserer varmerelaterte helseutfall i denne gruppen, noe som begrenser muligheten til å trekke presise konklusjoner om effekt og optimal strategi.",
+      "alternative": "Det kan alternativt tenkes at andre ikke-vegetasjonsbaserte tiltak, som tilgang til klimatiserte oppholdssteder eller økt helseoppfølging, er nødvendig i tillegg for å redusere varmerisiko blant eldre, ettersom vegetasjonskjøling alene kanskje ikke adresserer alle risikofaktorer.",
+      "next_check": "Undersøke empiriske studier som evaluerer helseutfall blant eldre i byområder med ulike grader av vegetasjonsbasert kjøling, for å fastslå i hvilken grad slike tiltak faktisk beskytter eldres helse og hvordan de kan optimaliseres."
+    },
+    "updated": {
+      "stance": "interpretation",
+      "basis_ids": [
+        "premise_1",
+        "premise_2",
+        "archive_1",
+        "archive_2"
+      ],
+      "claim": "By integrating vegetation-based cooling methods with targeted support like community cooling centers for older adults, cities can effectively reduce urban heat and protect vulnerable elderly populations from heat-related health risks.",
+      "bridge": "The established premise that vegetation lowers surface and air temperatures (premise_1) combined with the known increased susceptibility of people aged 65 and older to heat-related health problems (premise_2) underpins the rationale. EPA's recommendations to employ green infrastructure in urban planning (archive_1) and provide community cooling centers especially in areas with elderly residents (archive_2) link the physical cooling benefits to direct health protection measures.",
+      "limitation": "While these sources support the overall strategy of combining urban green infrastructure and social interventions, none quantify the precise effectiveness of these interventions specifically for older adults, nor do they provide comparative data on cooling types or health outcomes.",
+      "alternative": "An alternative explanation might emphasize individual behavioral adaptations or medical interventions as critical for older adults' heat protection, rather than primarily urban vegetation and cooling centers, which these sources do not address directly.",
+      "next_check": "Conduct studies measuring the direct impact of vegetation-based cooling combined with community cooling centers on heat-related health outcomes specifically in the elderly population to validate and refine integration strategies."
+    },
+    "comparison": {
+      "baseline_status": "proposal",
+      "updated_status": "proposal",
+      "available_before": [
+        "premise_1",
+        "premise_2"
+      ],
+      "available_after": [
+        "premise_1",
+        "premise_2",
+        "archive_1",
+        "archive_2"
+      ],
+      "new_basis_selected": [
+        "archive_1",
+        "archive_2"
+      ],
+      "semantic_improvement": "not_evaluated",
+      "independent_review": "not_performed",
+      "novelty": "not_evaluated"
+    },
+    "trace": [
+      {
+        "status": "received",
+        "http": 200,
+        "model": "gpt-4.1-mini-2025-04-14"
+      }
+    ],
+    "provider_storage_policy_verified": false,
+    "canonical_write": false
+  }
+}

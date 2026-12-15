@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+import {mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+import {fileURLToPath} from "node:url";
+import {bindResearchAcquisition,loadResearchAcquisition} from "../server/ahaResearchAcquisitionBridge.js";
+import {buildResearchQueue} from "../server/ahaResearchQueue.js";
+import {planResearchPortfolio} from "../server/ahaResearchPortfolio.js";
+const pin="e2cb1953a283c0b237a434d785adae3e497b6938";
+test("actual generator V23 SQLite worker, exact portfolio binding and durable replay",async()=>{
+ const localRoot=fileURLToPath(new URL("../",import.meta.url));
+ const root=process.env.KG_REFERENCE_ROOT??localRoot;
+ assert.ok(root,"Generator checkout required");
+ const require=createRequire(resolve(root,"package.json"));
+ const worker=require("./scripts/knowledge-generator-research-queue.cjs");
+ const {catalog,acquire}=require("./scripts/knowledge-generator-source-acquisition.cjs");
+ const {createReviewPacket}=require("./scripts/knowledge-generator-review-entry.cjs");
+ const response=(url,body)=>{const r=new Response(body,{headers:{"content-type":"text/plain"}});Object.defineProperty(r,"url",{value:url});return r;};
+ const transport=async url=>{const s=catalog.find(x=>x.url===url);return response(url,s.title+"\n"+s.anchor+"\nRFC 2119\n\n\n\n"+(s.id==="rfc8493"?"SHA hash integrity RFC 6234 and RFC 3174":"JSON canonicalization RFC 8259 and RFC 7493"));};
+ const acquisition=(id,o)=>acquire(id,{...o,transport});
+ const report={version:16,mode:"fixed-catalog-live",stage:"source-receipts-ready-for-review",sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+ for(const s of catalog)report.sources.push({id:s.id,status:"done",attempts:1,receipt:await acquisition(s.id)});
+ const packet=await createReviewPacket(report,{acquisition}),plan=worker.planQueue(packet);
+ const batches=[{batchId:"b",adapter:"insight",sourceRef:pin,items:[{claim:"public-pilot",scope:"public-editorial-qa",question:"Review source origins",products:["AHA"],rules:[{id:"q",kind:"question",policyRef:"p",observed:{snapshotRef:"s",state:"unanswered"}}]}]}];
+ const raw=buildResearchQueue(batches,"2026-12-14"),gapId=raw.unassessed[0].id;
+ const resources={cost:3,time:3,effort:3};
+ const queue=buildResearchQueue(batches,"2026-12-14",[{gapId,consequence:3,knowledgeValue:2,sourceReadiness:2,resources,evidenceRef:"assessment",reviewerRef:"review"}]);
+ const portfolio=planResearchPortfolio(queue,[{id:"pilot-batch",covers:[gapId],resources,evidenceRef:"assessment",reviewerRef:"review"}],resources,{cost:"credits",time:"minutes",effort:"points"});
+ const input={queue,portfolio,packet,workerRef:pin,bindings:plan.candidates.slice(0,3).map(c=>({candidateId:c.id,generatorGapId:c.gapIds[0],researchGapId:gapId,optionId:"pilot-batch",evidenceRef:"mapping",reviewerRef:"review"}))};
+ const api=resolve(root)===resolve(localRoot)?await loadResearchAcquisition():bindResearchAcquisition(worker),preview=api.prepare(input);
+ assert.equal(preview.maxRequests,3);
+ assert.equal(api.prepare({...input,bindings:input.bindings.slice(0,2)}),null);
+ const approval={approvalDigest:preview.approvalDigest,candidateIds:preview.candidateIds,maxRequests:3,reviewRef:"approved"};
+ const dir=await mkdtemp(join(tmpdir(),"aha-research-bridge-"));let calls=0;
+ const fetch=async c=>{calls++;return worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic RFC fixture only.")});};
+ const args={input,approval,filename:join(dir,"queue.sqlite"),acquisition:fetch};
+ try{
+  assert.equal(await api.run({...args,approval:{...approval,approvalDigest:"0".repeat(64)}}),null);assert.equal(calls,0);
+  const first=await api.run(args);assert.equal(calls,3);assert.equal(first.receipts.length,3);
+  assert.equal(first.verifiedObservations,0);assert.equal(first.resolvedGaps,0);assert.equal(first.publicationAllowed,false);
+  assert.deepEqual(await api.run(args),first);assert.equal(calls,3);
+  assert.equal(first.receipts.every(r=>r.evidenceRef==="sha256:"+r.sha256),true);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
