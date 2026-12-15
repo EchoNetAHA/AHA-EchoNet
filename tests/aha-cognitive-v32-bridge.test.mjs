@@ -240,8 +240,8 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const preflightArgs={...hostArgs,checkout:root};
  await assert.rejects(()=>preflightResearchHost(preflightArgs),/ENOENT/);
  const initial=await readResearchHostHealth({configFile,now:ticks});assert.equal(initial.health,'not_started');
- const before=await preflightResearchHost(preflightArgs);
- assert.equal(before.health,'test_only');assert.equal(before.workerInitialized,false);assert.equal(before.sources.retrieved,8);assert.equal(before.sources.approved,approvals.entries.length);assert.equal(before.sourceRequests,0);assert.equal(before.modelCalls,0);assert.equal(requests,8);
+ const preflight=await preflightResearchHost(preflightArgs);
+ assert.equal(preflight.health,'test_only');assert.equal(preflight.workerInitialized,false);assert.equal(preflight.sources.retrieved,8);assert.equal(preflight.sources.approved,approvals.entries.length);assert.equal(preflight.sourceRequests,0);assert.equal(preflight.modelCalls,0);assert.equal(requests,8);
  await assert.rejects(()=>stat(join(hostState,'host-status.json')),/ENOENT/);
  const originalBindings=config.conceptBindings;
  config.conceptBindings=[{...originalBindings[0],editorialApproval:false}];await save();
