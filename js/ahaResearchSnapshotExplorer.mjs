@@ -1,4 +1,4 @@
-import {projectResearchFocus} from "./ahaResearchSnapshotFocus.mjs";
+import {projectResearchFocus,projectResearchNetwork,researchNeighbors} from "./ahaResearchSnapshotFocus.mjs";
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn)=>{const b=el("button",text);b.type="button";b.addEventListener("click",fn);return b;};
 const outcomes={supports:"Støtter",qualifies:"Nyanserer",contradicts:"Motsier",unrelated:"Urelatert",insufficient:"Utilstrekkelig"};
@@ -8,7 +8,8 @@ const option=(value,label)=>{const n=el("option",label);n.value=value;return n;}
 export function renderResearchExplorer(collections){
  const section=el("section",undefined,"aha-research-explorer");
  section.setAttribute("aria-label","Utforsk tankekart og tankestier");
- let expanded=false,topic=0,sourceId="",questionId="",eventIndex=0;
+ const network=projectResearchNetwork(collections);
+ let expanded=false,topic=0,sourceId="",questionId="",eventIndex=0,networkOpen=false;
  const content=el("div",undefined,"aha-research-explorer-content");content.hidden=true;
  const toggle=button("Utforsk tankekart og tankestier",()=>{
   expanded=!expanded;content.hidden=!expanded;toggle.setAttribute("aria-expanded",String(expanded));
@@ -32,6 +33,24 @@ export function renderResearchExplorer(collections){
   select("Filtrer på foreldrekilde","source",[["","Alle kilder"],...c.documents.map(d=>[d.id,d.title])],sourceId,v=>{sourceId=v;questionId="";eventIndex=0;});
   select("Forskningsspørsmål","question",view.matching.length?view.matching.map(q=>[q.id,q.question]):[["","Ingen tilknyttede spørsmål"]],questionId,v=>{questionId=v;eventIndex=0;});
   fragment.append(controls);
+  const overview=el("details",undefined,"aha-research-network");overview.open=networkOpen;overview.addEventListener("toggle",()=>{networkOpen=overview.open;});
+  overview.append(el("summary","Kunnskapsnettverk · "+network.topics.length+" temaer · "+network.edges.length+" temakoblinger"),el("p","Kun delte kilder og identiske registrerte forskningsspørsmål i dette øyeblikksbildet. Ingen slutninger om faglig likhet eller årsak.","aha-research-meta"));
+  const neighbors=researchNeighbors(network,topic);
+  overview.append(el("strong",c.concept));
+  if(!neighbors.length)overview.append(el("p","Ingen dokumenterte temakoblinger."));
+  const cards=el("div",undefined,"aha-research-network-neighbors");
+  for(const edge of neighbors){
+   const card=el("div",undefined,"aha-research-network-neighbor");
+   const visit=button(collections[edge.index].concept,()=>{topic=edge.index;sourceId="";questionId="";eventIndex=0;networkOpen=true;render();content.querySelector('[data-research-focus="topic"]')?.focus();});
+   visit.dataset.researchFocus="neighbor:"+edge.index;
+   card.append(visit,el("p",edge.sources.length+" delte kilder · "+edge.questions.length+" delte spørsmål","aha-research-meta"));
+   const evidence=el("details");evidence.append(el("summary","Se forbindelsene"));
+   const list=el("ul");
+   for(const d of edge.sources)list.append(el("li",d.title));
+   for(const q of edge.questions)list.append(el("li",q.question));
+   evidence.append(list);card.append(evidence);cards.append(card);
+  }
+  overview.append(cards);fragment.append(overview);
   const map=el("section",undefined,"aha-research-focus-map");map.setAttribute("aria-label","Tankekart");
   map.append(el("h4","Tankekart"));
   if(!view.question){
