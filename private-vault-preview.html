@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Mitt AHA – privat hvelv, test</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10131a;color:#f3f5fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:850px;padding:24px clamp(16px,4vw,40px);margin:auto}
+header{border-bottom:1px solid #343d4d;padding-bottom:16px;margin-bottom:20px}small,.muted{color:#b8c2d1}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:12px 0}
+h2{font-size:1.15rem;margin:0 0 8px}p{margin:0 0 12px}
+.panel{background:#191e29;border:1px solid #343d4d;border-radius:14px;padding:20px;margin-bottom:14px;min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:#f3f5fa;background:#202a3b;border:1px solid #627c9d;border-radius:9px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid #a4ccff;outline-offset:3px}
+#vault-state{font-weight:650;color:#a4ccff}#vault-content{border-top:1px solid #343d4d;padding-top:12px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:540px){.actions button{flex:1 1 100%}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>AHA · PRIVACY CORE · SYNTETISK DEMONSTRASJON</small><h1>Mitt private hvelv</h1><p class="muted">Se hvordan kryptering, låsing og gjenoppretting kan fungere.</p></header>
+<section class="panel"><h2>Kun testdata</h2><p>Ingen konto, ekte stemmer, personopplysninger eller skylagring. Demonstrasjonen bruker en fast, fiktiv historikk og genererer tilfeldige testnøkler i minnet. Ikke bruk den til lagring av egne data.</p><p class="muted">En testgjenopprettingsnøkkel holdes i minnet kun for å demonstrere gjenåpning. Dette er ikke en ferdig nøkkelmodell. Alt nullstilles når siden skjules, forlates eller lastes på nytt.</p></section>
+<section class="panel" aria-labelledby="vault-title"><h2 id="vault-title">Hvelvstatus</h2><p id="vault-state" role="status" aria-live="polite">Ikke opprettet</p>
+<div class="actions">
+<button type="button" id="vault-create" disabled>Opprett testhvelv</button>
+<button type="button" id="vault-lock" disabled>Lås hvelvet</button>
+<button type="button" id="vault-restore" disabled>Gjenopprett med testnøkkel</button>
+<button type="button" id="vault-wrong" disabled>Prøv feil testnøkkel</button>
+<button type="button" id="vault-reset" disabled>Nullstill alt</button>
+</div>
+<div id="vault-content" hidden><h2>Åpen testhistorikk</h2><p id="vault-fixture"></p></div>
+<p class="muted" id="vault-backup">Ingen kryptert testkopi.</p>
+</section>
+<noscript><p>JavaScript er avslått. Ingen testhandlinger er tilgjengelige.</p></noscript>
+</main>
+<script src="js/ahaPrivateVaultPreview.js" defer></script>
+</body>
+</html>

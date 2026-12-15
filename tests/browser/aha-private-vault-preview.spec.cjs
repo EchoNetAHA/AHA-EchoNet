@@ -1,0 +1,42 @@
+const { test, expect } = require("@playwright/test");
+test("Synthetic private vault encrypts, locks, rejects wrong key, recovers and resets", async ({ page }) => {
+  const requests=[];
+  page.on("request",r=>requests.push({url:r.url(),method:r.method()}));
+  await page.goto("/private-vault-preview.html");
+  const state=page.locator("#vault-state");
+  const fixture=page.locator("#vault-fixture");
+  const before=await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}));
+  await expect(state).toHaveText("Ikke opprettet");
+  await expect(fixture).toHaveText("");
+  await page.locator("#vault-create").click();
+  await expect(state).toHaveText("Testhvelvet er opprettet og åpent.");
+  await expect(fixture).toContainText("Teststemme A");
+  await expect(page.locator("#vault-backup")).toContainText("Kryptert testkopi finnes");
+  await page.locator("#vault-lock").click();
+  await expect(state).toHaveText("Hvelvet er låst.");
+  await expect(fixture).toHaveText("");
+  await expect(page.locator("#vault-content")).toBeHidden();
+  await page.locator("#vault-wrong").click();
+  await expect(state).toHaveText("Feil testnøkkel avvist. Hvelvet er fortsatt låst.");
+  await expect(fixture).toHaveText("");
+  await page.locator("#vault-restore").click();
+  await expect(state).toHaveText("Testhvelvet er gjenopprettet og åpent.");
+  await expect(fixture).toContainText("Testsak B");
+  await page.locator("#vault-reset").click();
+  await expect(state).toHaveText("Ikke opprettet");
+  await expect(fixture).toHaveText("");
+  await expect(page.locator("#vault-restore")).toBeDisabled();
+  await page.locator("#vault-create").click();
+  await expect(state).toHaveText("Testhvelvet er opprettet og åpent.");
+  await page.evaluate(()=>window.dispatchEvent(new Event("pagehide")));
+  await expect(state).toHaveText("Ikke opprettet");
+  await expect(fixture).toHaveText("");
+  await expect(page.locator("#vault-restore")).toBeDisabled();
+  expect(await page.evaluate(()=>({local:{...localStorage},session:{...sessionStorage}}))).toEqual(before);
+  for(const r of requests){
+    const url=new URL(r.url);
+    expect(url.origin).toBe(new URL(page.url()).origin);
+    expect(r.method).toBe("GET");
+    expect(["/private-vault-preview.html","/js/ahaPrivateVaultPreview.js","/favicon.ico"]).toContain(url.pathname);
+  }
+});
