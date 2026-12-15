@@ -41,7 +41,8 @@
     "ordskatt_29",
     "ordskatt_30",
     "ordskatt_31",
-    "ordskatt_32"
+    "ordskatt_32",
+    "ordskatt_33"
   ],
   "entries": [
     {
@@ -81191,6 +81192,1877 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-01960",
+      "headword": "skyss-stasjon",
+      "original_forms": [
+        "skyss-stasjon",
+        "skysstasjon"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk stoppested der hester ble holdt klare til videre transport av reisende.",
+      "sources": [
+        {
+          "title": "NAOB – skyss-stasjon",
+          "url": "https://naob.no/ordbok/skysstasjon",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er stasjon.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skyss-stasjon",
+            "url": "https://naob.no/ordbok/skysstasjon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01961",
+      "headword": "skyssbonde",
+      "original_forms": [
+        "skyssbonde"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bonde som var pålagt skyssplikt, eller som arbeidet med skyssing.",
+      "sources": [
+        {
+          "title": "NAOB – skyssbonde",
+          "url": "https://naob.no/ordbok/skyssbonde",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01962",
+      "headword": "skyssplikt",
+      "original_forms": [
+        "skyssplikt"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk plikt for bønder til å sørge for transport; fra 1648 mot fastsatt betaling for hest eller båt.",
+      "sources": [
+        {
+          "title": "NAOB – skyssplikt",
+          "url": "https://naob.no/ordbok/skyssplikt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01963",
+      "headword": "skysshest",
+      "original_forms": [
+        "skysshest"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hest som ble brukt til transport av reisende.",
+      "sources": [
+        {
+          "title": "NAOB – skysshest",
+          "url": "https://naob.no/ordbok/skysshest",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er skyss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skysshest",
+            "url": "https://naob.no/ordbok/skysshest",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01964",
+      "headword": "skyssvesen",
+      "original_forms": [
+        "skyssvesen"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Det historiske systemet for organisering og administrasjon av offentlig skyss.",
+      "sources": [
+        {
+          "title": "NAOB – skyssvesen",
+          "url": "https://naob.no/ordbok/skyssvesen",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er vesen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skyssvesen",
+            "url": "https://naob.no/ordbok/skyssvesen",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01965",
+      "headword": "postskyss",
+      "original_forms": [
+        "postskyss"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Reise med postvogn.",
+      "sources": [
+        {
+          "title": "NAOB – postskyss",
+          "url": "https://naob.no/ordbok/postskyss",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01966",
+      "headword": "postvogn",
+      "original_forms": [
+        "postvogn"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hestevogn som fraktet post og eventuelt passasjerer; også jernbanevogn for post.",
+      "sources": [
+        {
+          "title": "NAOB – postvogn",
+          "url": "https://naob.no/ordbok/postvogn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01967",
+      "headword": "postrytter",
+      "original_forms": [
+        "postrytter"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Postbud som red til hest.",
+      "sources": [
+        {
+          "title": "NAOB – postrytter",
+          "url": "https://naob.no/ordbok/postrytter",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er rytter.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – postrytter",
+            "url": "https://naob.no/ordbok/postrytter",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01968",
+      "headword": "postvei",
+      "original_forms": [
+        "postvei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre offentlig hovedvei som blant annet ble brukt til posttransport.",
+      "sources": [
+        {
+          "title": "NAOB – postvei",
+          "url": "https://naob.no/ordbok/postvei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01969",
+      "headword": "kongevei",
+      "original_forms": [
+        "kongevei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre hovedvei for kjørende, særlig mellom landsdelene i Norge.",
+      "sources": [
+        {
+          "title": "NAOB – kongevei",
+          "url": "https://naob.no/ordbok/kongevei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01970",
+      "headword": "ridevei",
+      "original_forms": [
+        "ridevei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Veistrekning eller eget veifelt med sanddekke beregnet på ryttere.",
+      "sources": [
+        {
+          "title": "NAOB – ridevei",
+          "url": "https://naob.no/ordbok/ridevei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er ride, jf. ri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ridevei",
+            "url": "https://naob.no/ordbok/ridevei",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01971",
+      "headword": "kløvvei",
+      "original_forms": [
+        "kløvvei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vei som kan brukes av hester med last på ryggen.",
+      "sources": [
+        {
+          "title": "NAOB – kløvvei",
+          "url": "https://naob.no/ordbok/kl%C3%B8vvei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01972",
+      "headword": "kjerrevei",
+      "original_forms": [
+        "kjerrevei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Enkel, smal vei, gjerne i skog, uten ordinær biltrafikk.",
+      "sources": [
+        {
+          "title": "NAOB – kjerrevei",
+          "url": "https://naob.no/ordbok/kjerrevei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er kjerre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjerrevei",
+            "url": "https://naob.no/ordbok/kjerrevei",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01973",
+      "headword": "hulvei",
+      "original_forms": [
+        "hulvei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nedsenket vei med høye skråninger langs sidene.",
+      "sources": [
+        {
+          "title": "NAOB – hulvei",
+          "url": "https://naob.no/ordbok/hulvei",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01974",
+      "headword": "gutu",
+      "original_forms": [
+        "gutu"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for en smal, inngjerdet gangvei, blant annet brukt av buskap.",
+      "sources": [
+        {
+          "title": "NAOB – gutu",
+          "url": "https://naob.no/ordbok/gutu",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dialektal form av norrønt gǫtu, en bøyningsform av gata.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gutu",
+            "url": "https://naob.no/ordbok/gutu",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01975",
+      "headword": "vadested",
+      "original_forms": [
+        "vadested"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grunt parti i en elv eller lignende der man kan gå over.",
+      "sources": [
+        {
+          "title": "NAOB – vadested",
+          "url": "https://naob.no/ordbok/vadested",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01976",
+      "headword": "sundmann",
+      "original_forms": [
+        "sundmann"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk fergemann som fraktet folk over et sund.",
+      "sources": [
+        {
+          "title": "NAOB – sundmann",
+          "url": "https://naob.no/ordbok/sundmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01977",
+      "headword": "sundsted",
+      "original_forms": [
+        "sundsted"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted for fergetransport over et sund.",
+      "sources": [
+        {
+          "title": "NAOB – sundsted",
+          "url": "https://naob.no/ordbok/sundsted",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er sund.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sundsted",
+            "url": "https://naob.no/ordbok/sundsted",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01978",
+      "headword": "skåk",
+      "original_forms": [
+        "skåk"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En av stengene som forbinder en vogn eller kjerre med hestens seletøy.",
+      "sources": [
+        {
+          "title": "NAOB – skåk",
+          "url": "https://naob.no/ordbok/sk%C3%A5k",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med norrønt skǫkull, stang eller skåk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skåk",
+            "url": "https://naob.no/ordbok/sk%C3%A5k",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01979",
+      "headword": "seletøy",
+      "original_forms": [
+        "seletøy"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samling av remmer, spenner og andre deler som styrer et trekkdyr og fester det til lasten.",
+      "sources": [
+        {
+          "title": "NAOB – seletøy",
+          "url": "https://naob.no/ordbok/selet%C3%B8y",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av sele og tøy.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seletøy",
+            "url": "https://naob.no/ordbok/selet%C3%B8y",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01980",
+      "headword": "bringesele",
+      "original_forms": [
+        "bringesele"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sele som ligger over trekkdyrets bryst.",
+      "sources": [
+        {
+          "title": "NAOB – bringesele",
+          "url": "https://naob.no/ordbok/bringesele",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er bringe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bringesele",
+            "url": "https://naob.no/ordbok/bringesele",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01981",
+      "headword": "bogtre",
+      "original_forms": [
+        "bogtre"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "To formede trestykker i seletøyet omkring hestens hals.",
+      "sources": [
+        {
+          "title": "NAOB – bogtre",
+          "url": "https://naob.no/ordbok/bogtre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01982",
+      "headword": "hodelag",
+      "original_forms": [
+        "hodelag"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Den delen av seletøyet som sitter omkring hestens hode.",
+      "sources": [
+        {
+          "title": "NAOB – hodelag",
+          "url": "https://naob.no/ordbok/hodelag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er avledet av legge, jf. lag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hodelag",
+            "url": "https://naob.no/ordbok/hodelag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01983",
+      "headword": "bissel",
+      "original_forms": [
+        "bissel"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leddelt metallstykke i hestens munn, festet til hodelaget.",
+      "sources": [
+        {
+          "title": "NAOB – bissel",
+          "url": "https://naob.no/ordbok/bissel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt beizl, avledet av stammen i bite; jf. dansk bidsel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bissel",
+            "url": "https://naob.no/ordbok/bissel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01984",
+      "headword": "stigbøyle",
+      "original_forms": [
+        "stigbøyle"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bøyle på ridesal der rytteren setter foten.",
+      "sources": [
+        {
+          "title": "NAOB – stigbøyle",
+          "url": "https://naob.no/ordbok/stigb%C3%B8yle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Steigbügel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stigbøyle",
+            "url": "https://naob.no/ordbok/stigb%C3%B8yle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01985",
+      "headword": "stigrem",
+      "original_forms": [
+        "stigrem"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rem som stigbøylen er festet i.",
+      "sources": [
+        {
+          "title": "NAOB – stigrem",
+          "url": "https://naob.no/ordbok/stigrem",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Steigriemen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stigrem",
+            "url": "https://naob.no/ordbok/stigrem",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01986",
+      "headword": "kløvsal",
+      "original_forms": [
+        "kløvsal",
+        "kløvsadel"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sal som holder en todelt last på ryggen av et lastedyr.",
+      "sources": [
+        {
+          "title": "NAOB – kløvsal",
+          "url": "https://naob.no/ordbok/kl%C3%B8vsal",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er kløv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kløvsal",
+            "url": "https://naob.no/ordbok/kl%C3%B8vsal",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01987",
+      "headword": "kløvmeis",
+      "original_forms": [
+        "kløvmeis"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kurv eller meis til frakt på kløvsal, gjerne én på hver side.",
+      "sources": [
+        {
+          "title": "NAOB – kløvmeis",
+          "url": "https://naob.no/ordbok/kl%C3%B8vmeis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01988",
+      "headword": "kalesje",
+      "original_forms": [
+        "kalesje"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lett firehjuls hestevogn med oppslåbart dekke; også slikt dekke.",
+      "sources": [
+        {
+          "title": "NAOB – kalesje",
+          "url": "https://naob.no/ordbok/kalesje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Kalesche fra slavisk, med grunnbetydningen hjul; jf. fransk calèche.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kalesje",
+            "url": "https://naob.no/ordbok/kalesje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01989",
+      "headword": "stolkjerre",
+      "original_forms": [
+        "stolkjerre"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjerre utstyrt med et sete.",
+      "sources": [
+        {
+          "title": "NAOB – stolkjerre",
+          "url": "https://naob.no/ordbok/stolkjerre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01990",
+      "headword": "kjerre",
+      "original_forms": [
+        "kjerre"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Enkel vogn, blant annet til transport med hest.",
+      "sources": [
+        {
+          "title": "NAOB – kjerre",
+          "url": "https://naob.no/ordbok/kjerre",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kerra, via latin carrus, en arbeidsvogn; opprinnelig gallisk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjerre",
+            "url": "https://naob.no/ordbok/kjerre",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01991",
+      "headword": "kabriolet",
+      "original_forms": [
+        "kabriolet",
+        "cabriolet"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre lett tohjuls hestevogn med kalesje; senere også åpen bil med sammenleggbart tak.",
+      "sources": [
+        {
+          "title": "NAOB – kabriolet",
+          "url": "https://naob.no/ordbok/kabriolet",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk cabriolet, til cabriole, hopp, via italiensk capriola og latin capra, geit.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kabriolet",
+            "url": "https://naob.no/ordbok/kabriolet",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01992",
+      "headword": "landauer",
+      "original_forms": [
+        "landauer"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Herskapelig firehjuls hestevogn med to dobbeltseter vendt mot hverandre.",
+      "sources": [
+        {
+          "title": "NAOB – landauer",
+          "url": "https://naob.no/ordbok/landauer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Landauer, etter byen Landau i Pfalz.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landauer",
+            "url": "https://naob.no/ordbok/landauer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01993",
+      "headword": "omnibus",
+      "original_forms": [
+        "omnibus"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre stor, lukket passasjervogn; buss.",
+      "sources": [
+        {
+          "title": "NAOB – omnibus",
+          "url": "https://naob.no/ordbok/omnibus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin omnibus, for alle; i vognbetydningen via fransk voiture omnibus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – omnibus",
+            "url": "https://naob.no/ordbok/omnibus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01994",
+      "headword": "sulky",
+      "original_forms": [
+        "sulky"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lett tohjuls hestevogn beregnet på én person.",
+      "sources": [
+        {
+          "title": "NAOB – sulky",
+          "url": "https://naob.no/ordbok/sulky",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk sulky, opprinnelig et adjektiv med betydningen mutt; viser til at vognen har plass til én.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sulky",
+            "url": "https://naob.no/ordbok/sulky",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01995",
+      "headword": "sledemeie",
+      "original_forms": [
+        "sledemeie",
+        "sledemei"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Meie som en slede glir på.",
+      "sources": [
+        {
+          "title": "NAOB – sledemeie",
+          "url": "https://naob.no/ordbok/sledemeie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01996",
+      "headword": "slede",
+      "original_forms": [
+        "slede"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Transportmiddel med to meier til bruk på vinterføre.",
+      "sources": [
+        {
+          "title": "NAOB – slede",
+          "url": "https://naob.no/ordbok/slede",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sleði.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – slede",
+            "url": "https://naob.no/ordbok/slede",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01997",
+      "headword": "sluffe",
+      "original_forms": [
+        "sluffe"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lav kjerre.",
+      "sources": [
+        {
+          "title": "NAOB – sluffe",
+          "url": "https://naob.no/ordbok/sluffe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra nedertysk sluffe, nedtrådt sko, påvirket av tysk Schleife i betydningen kjelke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sluffe",
+            "url": "https://naob.no/ordbok/sluffe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01998",
+      "headword": "pulk",
+      "original_forms": [
+        "pulk"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Båtformet slede uten meier, tradisjonelt trukket av rein.",
+      "sources": [
+        {
+          "title": "NAOB – pulk",
+          "url": "https://naob.no/ordbok/pulk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nordsamisk bulkor.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pulk",
+            "url": "https://naob.no/ordbok/pulk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01999",
+      "headword": "sparkstøtting",
+      "original_forms": [
+        "sparkstøtting"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjelkelignende kjøretøy med sete og håndtak, drevet frem ved fraspark.",
+      "sources": [
+        {
+          "title": "NAOB – sparkstøtting",
+          "url": "https://naob.no/ordbok/sparkst%C3%B8tting",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra svensk sparkstötting; siste ledd trolig avledet av stött, kort, beslektet med stutt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sparkstøtting",
+            "url": "https://naob.no/ordbok/sparkst%C3%B8tting",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02000",
+      "headword": "støtting",
+      "original_forms": [
+        "støtting"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektal betegnelse på en kort kjelke; også kortform av sparkstøtting.",
+      "sources": [
+        {
+          "title": "NAOB – støtting",
+          "url": "https://naob.no/ordbok/st%C3%B8tting",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til stutting eller stytting; i sparkbetydningen forkortet fra sparkstøtting.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – støtting",
+            "url": "https://naob.no/ordbok/st%C3%B8tting",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02001",
+      "headword": "kusk",
+      "original_forms": [
+        "kusk"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som fører et hestekjøretøy.",
+      "sources": [
+        {
+          "title": "NAOB – kusk",
+          "url": "https://naob.no/ordbok/kusk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Kutscher, til Kutsche, av ungarsk kocsi, vogn fra byen Kocs.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kusk",
+            "url": "https://naob.no/ordbok/kusk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02002",
+      "headword": "vognmann",
+      "original_forms": [
+        "vognmann"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk yrkesutøver som fraktet folk eller gods med hest og vogn, eller leide ut vogner.",
+      "sources": [
+        {
+          "title": "NAOB – vognmann",
+          "url": "https://naob.no/ordbok/vognmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er mann.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vognmann",
+            "url": "https://naob.no/ordbok/vognmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02003",
+      "headword": "losji",
+      "original_forms": [
+        "losji"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Midlertidig husrom, særlig til overnatting.",
+      "sources": [
+        {
+          "title": "NAOB – losji",
+          "url": "https://naob.no/ordbok/losji",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk logis, avledet av loger, å bo eller innkvartere.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – losji",
+            "url": "https://naob.no/ordbok/losji",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02004",
+      "headword": "vertshus",
+      "original_forms": [
+        "vertshus"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjestgiversted, særlig i eldre tid.",
+      "sources": [
+        {
+          "title": "NAOB – vertshus",
+          "url": "https://naob.no/ordbok/vertshus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. tysk Wirtshaus og ordet vert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vertshus",
+            "url": "https://naob.no/ordbok/vertshus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02005",
+      "headword": "milestein",
+      "original_forms": [
+        "milestein",
+        "milesten"
+      ],
+      "batches": [
+        "ordskatt_33"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stein langs veien som angir avstander i mil.",
+      "sources": [
+        {
+          "title": "NAOB – milestein",
+          "url": "https://naob.no/ordbok/milestein",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er mil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – milestein",
+            "url": "https://naob.no/ordbok/milestein",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -81264,7 +83136,8 @@
     "ordskatt_29": "Ordskatten – fortellerkunst, kvad, sagaer og muntlig tradisjon",
     "ordskatt_30": "Ordskatten – norsk folkemusikk, instrumenter og dans",
     "ordskatt_31": "Ordskatten – folkemedisin, gammel legekunst og sykdomsnavn",
-    "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur"
+    "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur",
+    "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
