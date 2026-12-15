@@ -4,6 +4,7 @@ import {createRequire} from "node:module";
 import {readFile,mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {reviewCognitiveReceipts} from "../server/ahaResearchCognitiveReview.js";
 import {previewCognitiveAcquisition,runCognitiveAcquisition} from "../server/ahaResearchCognitiveAcquisition.js";
 import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
@@ -164,4 +165,46 @@ test("revocation during acquisition suppresses return to the cognitive agenda",a
   }});
   assert.equal(r.reason,"context_changed_during_acquisition");assert.deepEqual(r.receipts,[]);assert.equal(r.resolvedGaps,0);
  }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+const reviewScope={population:"older residents",setting:"urban heat",outcome:"exposure",period:"heat waves",condition:"cooling measures"};
+async function reviewedFixture(t){
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f),dir=await mkdtemp(join(tmpdir(),"aha-cognitive-review-"));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const approval={...p.preview,reviewRef:"synthetic-execution"},filename=join(dir,"queue.sqlite");
+ const result=await runCognitiveAcquisition({...f,readCurrent:async()=>f.context,approval,filename,acquisition:async c=>worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic review excerpt only.")})});
+ assert.equal(result.status,"awaiting-factual-review");
+ const researchId=f.context.selections[0].id,requestDigest=p.preview.requestBindings[0].requestDigest;
+ const assessment=(i,relation,strength="causal",scope=reviewScope)=>({sourceId:result.reviewItems[i].sourceId,sha256:result.reviewItems[i].sha256,relation,strength,scope,reason:"Synthetic classification only.",quotes:["Synthetic review excerpt only."]});
+ const review={claim:f.context.agenda.rows[0].hypothesis_to_test,requestDigest,scope:reviewScope,minimumStrength:"causal",reviewerRef:"synthetic-reviewer",assessments:[assessment(0,"supports"),assessment(1,"contradicts")]};
+ return {...f,approval,filename,researchId,review,editorialApproval:true,assessment};
+}
+test("real SQLite source receipts feed existing premise register; mixed evidence is contested",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts(f);
+ assert.equal(r.status,"reviewed_pending_independent_decision");assert.equal(r.disposition,"contested");
+ assert.equal(r.counts.support,1);assert.equal(r.counts.counter,1);assert.equal(r.counts.unassessed,1);
+ assert.equal(r.verifiedObservations,0);assert.equal(r.resolvedGaps,0);assert.equal(r.publicationAllowed,false);
+ assert.deepEqual(await reviewCognitiveReceipts(f),r);
+});
+test("weak counterevidence and scope mismatch cannot count as comparable evidence",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts({...f,review:{...f.review,assessments:[f.assessment(0,"contradicts","observation"),f.assessment(1,"supports","causal",{...reviewScope,setting:"different"})]}});
+ assert.equal(r.disposition,"evidence_not_established");assert.equal(r.counts.counter,0);assert.equal(r.counts.support,0);
+ assert.equal(r.matrix[0].status,"insufficient_strength");assert.equal(r.matrix[1].status,"scope_unresolved");
+});
+test("absence of coverage and uncertainty are not counterevidence",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts({...f,review:{...f.review,assessments:[f.assessment(0,"not_addressed"),f.assessment(1,"uncertain")]}});
+ assert.equal(r.disposition,"evidence_not_established");assert.equal(r.counts.counter,0);
+});
+test("invented quote, incorrect receipt hash and wrong claim or approval are blocked",async t=>{
+ const f=await reviewedFixture(t);
+ for(const review of [{...f.review,claim:"another claim"},{...f.review,assessments:[{...f.review.assessments[0],quotes:["invented quotation not in source"]}]},{...f.review,assessments:[{...f.review.assessments[0],sha256:"0".repeat(64)}]}]){
+  assert.equal((await reviewCognitiveReceipts({...f,review})).status,"blocked");
+ }
+ assert.equal((await reviewCognitiveReceipts({...f,editorialApproval:false})).status,"blocked");
+ assert.equal((await reviewCognitiveReceipts({...f,approval:{...f.approval,approvalDigest:"0".repeat(64)}})).status,"blocked");
+});
+test("source revocation invalidates old receipt review without removing stored receipt",async t=>{
+ const f=await reviewedFixture(t),context={...f.context,documents:f.context.documents.map(d=>({...d,public_research_approved:false}))};
+ assert.equal((await reviewCognitiveReceipts({...f,context})).status,"blocked");
+ assert.equal((await reviewCognitiveReceipts(f)).status,"reviewed_pending_independent_decision");
 });
