@@ -1,6 +1,7 @@
 // Persistent, operator-approved time gate for the existing finite round.
 // No timers or background process here. A trusted host invokes tick.
 import {DatabaseSync} from "node:sqlite";
+import {parseResearchOperation} from "../experiments/insight-reasoning/research-operation-contract.mjs";
 import {createHash} from "node:crypto";
 import {isAbsolute,resolve} from "node:path";
 import {previewResearchCycle,runResearchCycleRound,inspectResearchCycle,setResearchCyclePaused} from "./ahaResearchCycleRunner.js";
@@ -20,7 +21,7 @@ function openLedger(filename){
  if(!isAbsolute(filename??""))throw Error("absolute_schedule_path_required");
  const db=new DatabaseSync(filename);
  try{
-  db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS aha_schedule_v1(id INTEGER PRIMARY KEY CHECK(id=1),digest TEXT NOT NULL,paused INTEGER NOT NULL,next_due INTEGER NOT NULL,last_start INTEGER,last_finish INTEGER,state TEXT NOT NULL,rounds INTEGER NOT NULL,last_result TEXT)");
+  db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS aha_schedule_v1(id INTEGER PRIMARY KEY CHECK(id=1),digest TEXT NOT NULL,paused INTEGER NOT NULL,next_due INTEGER NOT NULL,last_start INTEGER,last_finish INTEGER,state TEXT NOT NULL,rounds INTEGER NOT NULL,last_result TEXT); CREATE TABLE IF NOT EXISTS aha_schedule_history_v1(round INTEGER PRIMARY KEY, started INTEGER NOT NULL, state TEXT NOT NULL, result TEXT NOT NULL)");
   return db;
  }catch(e){db.close();throw e;}
 }
@@ -103,10 +104,24 @@ export async function tickResearchSchedule(args={}){
    const s=row(db,p);
    const state=held||outcome.status==="blocked"||outcome.status==="in_progress_or_interrupted"?"review_required":!pending.length||outcome.budget&&outcome.budget.available<pending[0]?.cap?"finished":outcome.status==="paused"&&!s.paused?"review_required":"ready";
    db.prepare("UPDATE aha_schedule_v1 SET state=?,last_finish=?,last_result=? WHERE id=1 AND state='reserved'").run(state,args.now,JSON.stringify(summary));
+   db.prepare("INSERT INTO aha_schedule_history_v1 VALUES(?,?,?,?)").run(s.rounds,s.last_start,state,JSON.stringify(summary));
    reserved=false;return {...view(row(db,p)),executed:true};
   });
  }catch{
   if(db&&reserved)try{db.prepare("UPDATE aha_schedule_v1 SET state='review_required',last_result=? WHERE id=1 AND state='reserved'").run(JSON.stringify({cycleStatus:"uncertain"}));}catch{}
   return blocked("schedule_failed_or_state_uncertain");
  }finally{db?.close();}
+}
+
+export function exportResearchOperation(args={}){
+ const p=validate(args);
+ if(!p||!clock(args.now))return blocked("explicit_operation_export_required");
+ let db;
+ try{
+  db=openLedger(args.filename);
+  return tx(db,()=>{
+   const s=view(row(db,p)),history=db.prepare("SELECT round,started,state,result FROM aha_schedule_history_v1 ORDER BY round DESC LIMIT 12").all().map(h=>({...h,result:JSON.parse(h.result)}));
+   return parseResearchOperation({schema:"aha_research_operation_v1",status:s.status,observedAt:args.now,intervalMinutes:p.intervalMinutes,rounds:s.rounds,nextDue:s.nextDue,lastStart:s.lastStart,lastResult:s.lastResult,history,publicationAllowed:false});
+  });
+ }catch{return blocked("operation_export_unavailable");}finally{db?.close();}
 }

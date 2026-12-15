@@ -23,3 +23,14 @@ test("browser client sends current token only to fixed HTTPS endpoint",async()=>
  assert.deepEqual(await fetchHostedResearchMap({sessionProvider:async()=>({access_token:token}),fetchImpl}),map);
  await assert.rejects(()=>fetchHostedResearchMap({sessionProvider:async()=>null,fetchImpl}));assert.equal(calls,1);
 });
+
+import {createResearchOperationReadHandler} from "../server/ahaResearchOperationReadEndpoint.mjs";
+import {fetchHostedResearchOperation} from "../experiments/insight-reasoning/research-map-remote.mjs";
+const operation={schema:"aha_research_operation_v1",status:"paused",observedAt:1000,intervalMinutes:30,rounds:0,nextDue:1000,lastStart:null,lastResult:null,history:[],publicationAllowed:false};
+test("operation read endpoint verifies operator and strips unrelated payload",async t=>{
+ const dir=await mkdtemp(join(tmpdir(),"aha-op-read-"));t.after(()=>rm(dir,{recursive:true,force:true}));const filename=join(dir,"op.json");await writeFile(filename,JSON.stringify({...operation,privatePath:"secret"}));
+ const h=createResearchOperationReadHandler({filename,operatorId,publicKey:"sb_publishable_fixture",fetchImpl:async()=>new Response(JSON.stringify({id:operatorId,role:"authenticated",is_anonymous:false}))});
+ assert.equal((await invoke(h)).status,401);assert.deepEqual((await invoke(h,"Bearer "+token)).body,operation);
+ const got=await fetchHostedResearchOperation({sessionProvider:async()=>({access_token:token}),fetchImpl:async(url,opts)=>{assert.equal(url,"https://aha-agent-7a3y.onrender.com/api/aha-agent/research-operation");assert.equal(opts.redirect,"error");const r=new Response(JSON.stringify(operation),{headers:{"content-type":"application/json"}});Object.defineProperty(r,"url",{value:url});return r;}});
+ assert.deepEqual(got,operation);
+});

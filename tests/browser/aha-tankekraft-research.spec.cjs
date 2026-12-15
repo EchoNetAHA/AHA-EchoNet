@@ -207,3 +207,15 @@ test("research workspace imports an inert graph, navigates, filters and clears w
  await panel.locator("#research-map-consent").uncheck();await expect(panel.locator("#research-map-counts")).toContainText("Ingen forskningskart åpnet");
  expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);expect(remote).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
+
+test("operation status displays actual export fields and clears without remote calls or writes",async({page})=>{
+ const external=[];await page.route("**/*",r=>{if(!r.request().url().startsWith("http://127.0.0.1:4177/")){external.push(r.request().url());return r.abort();}return r.continue();});
+ await page.goto("/tankekraft-research.html");const p=page.locator("#research-operation"),before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ const result={cycleStatus:"ready",processed:1,completed:1,held:0,pending:1,budget:{limit:2,charged:1,reserved:0,available:1}};
+ const x={schema:"aha_research_operation_v1",status:"ready",observedAt:1000000,intervalMinutes:30,rounds:1,nextDue:2800000,lastStart:1000000,lastResult:result,history:[{round:1,started:1000000,state:"ready",result}],publicationAllowed:false};
+ const load=raw=>p.locator("#operation-file").setInputFiles({name:"status.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(raw))});
+ await load(x);await expect(p.locator("#operation-budget")).toHaveText("1 / 2");await expect(p.locator("#operation-history")).toContainText("Runde 1");await expect(p.locator("#operation-observed")).toContainText("ikke live-bekreftelse");
+ await load({...x,lastResult:{...result,budget:{...result.budget,charged:3}}});await expect(p.locator("#operation-status")).toContainText("ugyldig");await expect(p.locator("#operation-data")).toBeHidden();
+ await load(x);await expect(p.locator("#operation-data")).toBeVisible();await p.locator("#operation-clear").click();await expect(p.locator("#operation-data")).toBeHidden();
+ expect(external).toEqual([]);expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
