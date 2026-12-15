@@ -1,0 +1,985 @@
+{
+  "schema": "aha_atlas_metatheory_batch_v1",
+  "phase": "127D-13",
+  "status": "editorial_assessments_not_activated",
+  "baseline_atlas_blob": "2eec3dca8401a2b2bdb2618f74575b481b870040",
+  "method_blob": "0f416d37cf7cf77b7f5de4f97fd2f17a6fef97d4",
+  "scope_refinement_blob": "a3dbf62e1ad7d0a56a38ee5cb7970675184b9aa9",
+  "prior_batch_blob": "d166fe6e1b665cb5386aab88d5bb507e7dd726a1",
+  "queue_policy": "Registerrekkefølge; analytisk_skille; ekskluder alle tidligere vurderte ID-er.",
+  "counts": {
+    "analytic_total": 1324,
+    "prior_analytic_assessed": 383,
+    "new_assessed": 30,
+    "analytic_assessed_total": 413,
+    "analytic_remaining": 911,
+    "all_assessed_records": 423,
+    "dimension_values_checked": 240,
+    "scope_values_checked": 60,
+    "strict_dichotomy_approved": 0,
+    "conditional_partition_candidates": 0,
+    "relation_distribution": {
+      "analytic_distinction": 26,
+      "taxonomic_sisters": 3,
+      "other": 1
+    }
+  },
+  "checks": {
+    "baseline_blob_matches": true,
+    "method_blob_matches": true,
+    "scope_blob_matches": true,
+    "new_ids_unique": true,
+    "no_overlap_prior": true,
+    "exact_queue_order": true,
+    "dimension_values_valid": true,
+    "scope_values_valid": true,
+    "remaining_reconciled": true,
+    "prior_queue_pointer": true
+  },
+  "assessments": [
+    {
+      "article_id": "general:eiersamfunn_sterk_leiesektor",
+      "poles": [
+        "Eiersamfunn",
+        "sterk leiesektor"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et boligsystem vurdert etter eierandel og leiesektorens omfang, stabilitet og vilkår."
+      },
+      "editorial_subtype": "tenure_system_composition",
+      "strict_dichotomy": "not_established",
+      "rationale": "Eierandel og en velfungerende leiesektor er ikke logiske motpoler. Leiesektorens kvalitet kan variere uavhengig av dens størrelse.",
+      "boundary_case": "En by med mange boligeiere har også en stabil sektor for langsiktige leieforhold.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:markedslosning_offentlig_ansvar",
+      "poles": [
+        "Markedsløsning",
+        "offentlig ansvar"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En tjenesteordning vurdert etter fordelingsmekanisme, finansiering, drift og ansvar."
+      },
+      "editorial_subtype": "allocation_and_responsibility",
+      "strict_dichotomy": "not_established",
+      "rationale": "Markedsmekanismer beskriver hvordan ressurser fordeles; offentlig ansvar beskriver en institusjonell oppgave. De kan kombineres.",
+      "boundary_case": "En kommune finansierer et tilbud som drives av flere leverandører under felles krav.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:markedsstyrt_by_planlagt_by",
+      "poles": [
+        "Markedsstyrt by",
+        "planlagt by"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En byutviklingsprosess og forholdet mellom investeringsbeslutninger og offentlig koordinering."
+      },
+      "editorial_subtype": "urban_governance_drivers",
+      "strict_dichotomy": "not_established",
+      "rationale": "Markedsorientering og planlegging kan være samtidige styringsformer. Graden av offentlig kontroll og markedsinnflytelse må undersøkes separat.",
+      "boundary_case": "Private utbyggere investerer innenfor en offentlig vedtatt arealplan.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:markedstilpasning_omfordelende_bypolitikk",
+      "poles": [
+        "Markedstilpasning",
+        "omfordelende bypolitikk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et bypolitisk tiltak vurdert etter respons på etterspørsel og fordelingsvirkninger."
+      },
+      "editorial_subtype": "market_response_and_distribution",
+      "strict_dichotomy": "not_established",
+      "rationale": "Markedstilpasning er et handlingsprinsipp, omfordeling et politisk mål eller en virkning. Tiltak kan ivareta begge.",
+      "boundary_case": "En arealplan åpner for etterspurt boligbygging og stiller samtidig krav om rimeligere boliger.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:byen_som_marked_byen_som_offentlig_fellesrom",
+      "poles": [
+        "Byen som marked",
+        "byen som offentlig fellesrom"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En by eller byrom vurdert etter kommersiell utveksling og allmenn bruk."
+      },
+      "editorial_subtype": "urban_exchange_and_common_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Perspektivene fremhever forskjellige funksjoner, ikke to eksklusive bytyper. Økonomisk aktivitet må skilles fra adgangsvilkår.",
+      "boundary_case": "Et torg rommer både handel og områder der det ikke kreves kjøp for å oppholde seg.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:handel_som_byliv_handel_som_homogenisering",
+      "poles": [
+        "Handel som byliv",
+        "handel som homogenisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et handelsmiljø vurdert etter aktivitetsnivå og variasjon i tilbudet."
+      },
+      "editorial_subtype": "activity_and_diversity_effects",
+      "strict_dichotomy": "not_established",
+      "rationale": "Byliv og homogenisering er mulige samtidige konsekvenser. Høy besøksaktivitet beviser ikke et variert handelstilbud.",
+      "boundary_case": "En travel gate får flere butikker med nesten identiske konsepter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:klimatilpasset_by_universell_by",
+      "poles": [
+        "Klimatilpasset by",
+        "universell by"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En byutforming vurdert etter klimatilpasning og brukbarhet for ulike mennesker."
+      },
+      "editorial_subtype": "climate_and_access_design",
+      "strict_dichotomy": "not_established",
+      "rationale": "Klimatilpasning og universell utforming er selvstendige designmål som kan støtte hverandre eller kreve avveininger.",
+      "boundary_case": "Et regnbed håndterer overvann mens en sammenhengende trinnfri ganglinje sikrer ferdsel.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:behovsbasert_klimatilpasning_lik_standard",
+      "poles": [
+        "Behovsbasert klimatilpasning",
+        "lik standard"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et klimatiltak vurdert etter lokale sårbarheter og felles minimumskrav."
+      },
+      "editorial_subtype": "risk_based_and_common_requirements",
+      "strict_dichotomy": "not_established",
+      "rationale": "Felles standarder og behovsbasert prioritering er forenlige. Lik prosedyre innebærer ikke nødvendigvis lik tiltaksintensitet.",
+      "boundary_case": "Alle områder får et minstekrav, mens særlig flomutsatte områder får større kapasitet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:attraktiv_gronn_oppgradering_gronn_gentrifisering",
+      "poles": [
+        "Attraktiv grønn oppgradering",
+        "grønn gentrifisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et område over tid, grønttiltak og observerte endringer i befolknings- og boligmarkedssammensetning."
+      },
+      "editorial_subtype": "environmental_improvement_and_social_change",
+      "strict_dichotomy": "not_established",
+      "rationale": "Grønn oppgradering er et tiltak eller en fysisk endring; gentrifisering er en sosial og økonomisk prosess. Kausal forbindelse og eventuell fordrivelse krever evidens.",
+      "boundary_case": "En park oppgraderes uten dokumentert utskifting av beboere.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:overoppheting_varmekomfort",
+      "poles": [
+        "Overoppheting",
+        "varmekomfort"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "Et termisk miljø vurdert etter varmebelastning og komfort for en bestemt brukergruppe."
+      },
+      "editorial_subtype": "thermal_load_and_comfort",
+      "strict_dichotomy": "not_established",
+      "rationale": "Overoppheting og komfort henger sammen, men er ikke nødvendigvis én skala. Fysiologisk risiko, opplevd komfort og måleterskler må skilles.",
+      "boundary_case": "To personer vurderer samme varme miljø forskjellig på grunn av aktivitet og bekledning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:blagronn_infrastruktur_gra",
+      "poles": [
+        "Blågrønn infrastruktur",
+        "grå"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et infrastrukturelement klassifisert etter funksjon og teknisk eller økologisk virkemåte."
+      },
+      "editorial_subtype": "infrastructure_strategy_taxonomy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Blågrønne og grå løsninger er brede strategityper. Hybrider og ulike definisjoner hindrer en generell eksklusiv todeling.",
+      "boundary_case": "Et overvannssystem kombinerer vegeterte forsenkninger med rør og magasin.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:helarsbruk_sesongbasert_aktivitet",
+      "poles": [
+        "Helårsbruk",
+        "sesongbasert aktivitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et steds samlede bruk over året og tidsmønsteret for bestemte aktiviteter."
+      },
+      "editorial_subtype": "annual_availability_and_activity_rhythm",
+      "strict_dichotomy": "not_established",
+      "rationale": "Helårsbruk er en egenskap ved stedets samlede bruk; en enkelt aktivitet kan være sesongavhengig. De kan sameksistere.",
+      "boundary_case": "Et område brukes til bading om sommeren og skigåing om vinteren.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:klimafolsom_design_teknisk_kontroll",
+      "poles": [
+        "Klimafølsom design",
+        "teknisk kontroll"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En miljøregulerende løsning med stedstilpasset formgivning og tekniske installasjoner."
+      },
+      "editorial_subtype": "passive_active_environmental_strategy",
+      "strict_dichotomy": "not_established",
+      "rationale": "Klimafølsom formgivning og teknisk kontroll kan inngå i samme system. Paret er ikke en uttømmende klassifikasjon av passive og aktive tiltak.",
+      "boundary_case": "Solskjerming reduserer behovet for kjøling som også reguleres mekanisk.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:klimatilpasning_som_investering_klimatilpasning_som_kostnad",
+      "poles": [
+        "Klimatilpasning som investering",
+        "klimatilpasning som kostnad"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et klimatilpasningstiltak vurdert etter ressursinnsats, tidshorisont og forventede gevinster."
+      },
+      "editorial_subtype": "financial_time_horizons",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kostnad og investering beskriver forskjellige økonomiske sider ved samme tiltak. Forventede gevinster er ikke garanterte.",
+      "boundary_case": "En overvannsutbedring har anleggskostnad nå og kan redusere senere skadeutgifter.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:effektiv_materialbruk_kroppslig_komfort",
+      "poles": [
+        "Effektiv materialbruk",
+        "kroppslig komfort"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et produkt eller bygg vurdert etter materialinnsats og brukernes kroppslige komfort."
+      },
+      "editorial_subtype": "resource_efficiency_and_user_quality",
+      "strict_dichotomy": "not_established",
+      "rationale": "Materialeffektivitet og komfort er selvstendige kvalitetskriterier. Sammenheng må vurderes med hensyn til holdbarhet og funksjon.",
+      "boundary_case": "En lett konstruksjon gir god støtte med mindre materialbruk enn en tyngre løsning.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fortetting_klimatilpasningsareal",
+      "poles": [
+        "Fortetting",
+        "klimatilpasningsareal"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et planområde vurdert etter bebyggelsestetthet og tilgjengelig areal med klimatilpasningsfunksjon."
+      },
+      "editorial_subtype": "development_intensity_and_adaptation_space",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fortetting er en utviklingsprosess, klimatilpasningsareal en romlig ressurs. Arealbehov og faktisk ytelse avhenger av utformingen.",
+      "boundary_case": "Kompakt bebyggelse frigjør et sammenhengende område for overvannshåndtering.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:tilrettelegging_som_tillegg_universell_utforming_som_grunnprinsipp",
+      "poles": [
+        "Tilrettelegging som tillegg",
+        "universell utforming som grunnprinsipp"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En utformingsprosess vurdert etter tidspunkt og omfang for innarbeiding av tilgjengelighet."
+      },
+      "editorial_subtype": "design_integration_and_accommodation",
+      "strict_dichotomy": "not_established",
+      "rationale": "Grunnprinsipp og tillegg beskriver ulike tilnærminger, men kan kombineres. Universell utforming utelukker ikke individuelle tilpasninger.",
+      "boundary_case": "Et bygg planlegges trinnfritt fra starten og får senere et individuelt hjelpemiddel.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lineaer_sirkulaer_ressursbruk",
+      "poles": [
+        "Lineær",
+        "sirkulær ressursbruk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "Et ressursforløp med avgrenset systemgrense og dokumenterte materialstrømmer."
+      },
+      "editorial_subtype": "material_flow_models",
+      "strict_dichotomy": "not_established",
+      "rationale": "Lineære og sirkulære modeller er idealiserte strømningsformer. Reelle forløp har både kretsløp og tap; sirkularitet er ikke i seg selv bevis for lav miljøbelastning.",
+      "boundary_case": "En produsent ombruker komponenter, men må fortsatt tilføre nye materialer.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kollektivnaer_by_lokal_overbelastning",
+      "poles": [
+        "Kollektivnær by",
+        "lokal overbelastning"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et byområde vurdert etter nærhet til kollektivtilbud og belastning relativt til kapasitet."
+      },
+      "editorial_subtype": "proximity_and_capacity_pressure",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kollektivnærhet og overbelastning er ulike egenskaper. Kort avstand til en stasjon garanterer ikke tilstrekkelig kapasitet.",
+      "boundary_case": "Et knutepunkt har korte gangavstander, men fulle avganger i rushtiden.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:kroppslig_og_situert_bevegelse_standardisert_mobilitet",
+      "poles": [
+        "Kroppslig og situert bevegelse",
+        "standardisert mobilitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En reiseepisode, brukerens situerte erfaring og standardiserte mål på reisen."
+      },
+      "editorial_subtype": "embodied_practice_and_measurement",
+      "strict_dichotomy": "not_established",
+      "rationale": "Kroppslig bevegelse er fenomenet som erfares; standardiserte mobilitetsmål er selektive representasjoner. De kan supplere hverandre.",
+      "boundary_case": "To reiser har lik lengde, men ulik belastning på grunn av trapper og underlag.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:levd_hverdagsmobilitet_teknisk_optimalisering",
+      "poles": [
+        "Levd hverdagsmobilitet",
+        "teknisk optimalisering"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et transportsystem vurdert etter hverdagsreiser og definerte optimaliseringsmål."
+      },
+      "editorial_subtype": "everyday_mobility_and_system_objectives",
+      "strict_dichotomy": "not_established",
+      "rationale": "Hverdagsmobilitet beskriver praksis og behov; optimalisering er en metode for å forbedre valgte mål. Målvalg avgjør hvilke behov som dekkes.",
+      "boundary_case": "En raskere bussrute gir kortere kjøretid, men lengre gangavstand for enkelte reisende.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bilseparasjon_som_fremskritt_tap_av_gateliv",
+      "poles": [
+        "Bilseparasjon som fremskritt",
+        "tap av gateliv"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et trafikkseparasjonstiltak med begrunnelse, sikkerhetsmål og observerte endringer i gatebruk."
+      },
+      "editorial_subtype": "evaluative_frame_and_social_outcome",
+      "strict_dichotomy": "not_established",
+      "rationale": "Fremskritt er en evaluativ ramme, tap av gateliv en mulig virkning. De er ikke eksklusive og må vurderes med separate kriterier.",
+      "boundary_case": "Biltrafikken skilles ut og en tidligere kjørebane blir aktivt oppholdsareal.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:byen_som_sosialt_nettverk_byen_som_transportstruktur",
+      "poles": [
+        "Byen som sosialt nettverk",
+        "byen som transportstruktur"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En by vurdert etter sosiale forbindelser og transportinfrastrukturens nettverk."
+      },
+      "editorial_subtype": "social_and_transport_networks",
+      "strict_dichotomy": "not_established",
+      "rationale": "Sosiale relasjoner og transportforbindelser er forskjellige nettverk med mulige gjensidige påvirkninger. Fysisk forbindelse innebærer ikke nødvendigvis sosial kontakt.",
+      "boundary_case": "To nabolag knyttes sammen av en ny rute uten at kontakten mellom beboerne er undersøkt.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:fotgjenger_syklist",
+      "poles": [
+        "Fotgjenger",
+        "syklist"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "unknown",
+        "exhaustiveness": "non_exhaustive",
+        "scale": "categorical",
+        "relational_structure": "taxonomic_sisters",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "same_domain_if_fixed",
+        "dimension_alignment": "same_dimension_if_fixed",
+        "unit_of_analysis": "En persons transportrolle i en avgrenset ferdselsepisode."
+      },
+      "editorial_subtype": "traffic_roles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Rollene er situasjonsbestemte og inngår i en større taksonomi over transportmåter. En person kan skifte rolle i løpet av en reise.",
+      "boundary_case": "En person sykler til et område og triller deretter sykkelen til fots.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lokal_luft_og_stoybelastning_mobilitet",
+      "poles": [
+        "Lokal luft- og støybelastning",
+        "mobilitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et område vurdert etter transportmuligheter og lokal luft- og støyeksponering."
+      },
+      "editorial_subtype": "environmental_exposure_and_mobility",
+      "strict_dichotomy": "not_established",
+      "rationale": "Mobilitet og miljøbelastning er forskjellige dimensjoner; sammenheng varierer med transportmiddel, infrastruktur og kontekst.",
+      "boundary_case": "Et gang- og sykkeltilbud forbedrer tilgjengelighet uten tilsvarende økning i motortrafikk.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:boligvekst_transportkapasitet",
+      "poles": [
+        "Boligvekst",
+        "transportkapasitet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "Et område over en definert periode, boligtilvekst og kapasitet i transportsystemet."
+      },
+      "editorial_subtype": "development_and_network_capacity",
+      "strict_dichotomy": "not_established",
+      "rationale": "Boligvekst er en demografisk og fysisk utviklingsindikator; kapasitet er en systemegenskap. Etterspørsel og kapasitetsutnyttelse må måles separat.",
+      "boundary_case": "Nye boliger etableres ved et knutepunkt med ledig transportkapasitet.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:bilprioritering_fotgjengerlogikk",
+      "poles": [
+        "Bilprioritering",
+        "fotgjengerlogikk"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En konkret gate eller trafikkordning vurdert etter prioritering av biler og gående."
+      },
+      "editorial_subtype": "mode_priority_and_design_principles",
+      "strict_dichotomy": "not_established",
+      "rationale": "Prioritering er relativ til areal, tid og beslutningskriterier. Forskjellige gater eller tidsrom kan bruke ulike prioriteringer; andre trafikantbehov finnes.",
+      "boundary_case": "Et kryss har fotgjengerprioritet i én signalfase og bilprioritet i en annen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:trygg_utrygg_ganglinje",
+      "poles": [
+        "Trygg",
+        "utrygg ganglinje"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "unknown",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "unknown",
+        "scale": "multidimensional",
+        "relational_structure": "other",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions_possible",
+        "unit_of_analysis": "En ganglinje vurdert for angitte brukere, tidspunkt og kriterier for opplevd og dokumentert risiko."
+      },
+      "editorial_subtype": "perceived_and_observed_safety",
+      "strict_dichotomy": "not_established",
+      "rationale": "Trygghet kan variere etter risikotype og opplevelse. En streng todeling krever eksplisitte terskler; lav ulykkesrisiko innebærer ikke nødvendigvis opplevd trygghet.",
+      "boundary_case": "En gangvei har få registrerte ulykker, men oppleves som utrygg i mørket.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:lang_pendling_lokal_naerhet",
+      "poles": [
+        "Lang pendling",
+        "lokal nærhet"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En persons arbeidsreise og tilgang til andre relevante hverdagsmål."
+      },
+      "editorial_subtype": "commuting_and_destination_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Pendlingslengde og lokal nærhet gjelder ulike destinasjoner og mål. Samme person kan ha lang arbeidsreise og kort vei til tjenester.",
+      "boundary_case": "En beboer pendler langt, men har dagligvare og skole i gangavstand.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    },
+    {
+      "article_id": "general:mobilitetsvekst_naerhetsby",
+      "poles": [
+        "Mobilitetsvekst",
+        "nærhetsby"
+      ],
+      "legacy_relation_type": "analytisk_skille",
+      "assessment": {
+        "scope": "different",
+        "mutual_exclusion": "possible",
+        "exhaustiveness": "not_applicable",
+        "scale": "multidimensional",
+        "relational_structure": "analytic_distinction",
+        "contextual_dependency": "possible",
+        "argumentative_status": "not_demonstrated",
+        "evidence_status": "editorial_example"
+      },
+      "scope_refinement": {
+        "domain_scope": "shared_domain",
+        "dimension_alignment": "different_dimensions",
+        "unit_of_analysis": "En by over tid vurdert etter reiseaktivitet og geografisk tilgjengelighet til tjenester."
+      },
+      "editorial_subtype": "travel_volume_and_spatial_access",
+      "strict_dichotomy": "not_established",
+      "rationale": "Mobilitetsvekst er en endring i reiseaktivitet, nærhetsby et organiseringsprinsipp. Nærhet kan endre reisemønstre uten å redusere alle reiser.",
+      "boundary_case": "Kortere lokale handlereiser sammenfaller med flere fritidsreiser i regionen.",
+      "boundary_case_origin": "constructed_or_formal_illustration",
+      "status": "editorial_assessment_not_activated",
+      "source_review_status": "no_new_source_review"
+    }
+  ],
+  "next_article_id": "general:aktivitetsflate_rolig_sone",
+  "semantic_followup": [
+    {
+      "ids": [
+        "general:byen_som_marked_byen_som_offentlig_fellesrom",
+        "general:byen_som_fellesrom_byen_som_marked"
+      ],
+      "reason": "Kontroller nær semantisk overlapp og reversert polrekkefølge; behold begge ID-er inntil redaksjonell samordning."
+    },
+    {
+      "ids": [
+        "general:markedslosning_offentlig_ansvar",
+        "general:markedsstyrt_by_planlagt_by",
+        "general:markedstilpasning_omfordelende_bypolitikk",
+        "general:eiersamfunn_sterk_leiesektor"
+      ],
+      "reason": "Skill eierstruktur, fordelingsmekanisme, ansvar, planlegging og fordelingsmål."
+    },
+    {
+      "ids": [
+        "general:klimatilpasset_by_universell_by",
+        "general:behovsbasert_klimatilpasning_lik_standard",
+        "general:attraktiv_gronn_oppgradering_gronn_gentrifisering",
+        "general:fortetting_klimatilpasningsareal",
+        "general:tilrettelegging_som_tillegg_universell_utforming_som_grunnprinsipp"
+      ],
+      "reason": "Skill klimatilpasningsmål, universell utforming, utformingstiltak og fordelingskonsekvenser."
+    },
+    {
+      "ids": [
+        "general:kroppslig_og_situert_bevegelse_standardisert_mobilitet",
+        "general:levd_hverdagsmobilitet_teknisk_optimalisering",
+        "general:boligvekst_transportkapasitet",
+        "general:mobilitetsvekst_naerhetsby",
+        "general:trygg_utrygg_ganglinje"
+      ],
+      "reason": "Skill reisebehov, erfart ferdsel, systemkapasitet, tilgjengelighet og sikkerhet. Ikke avled opplevd trygghet fra kapasitetsmål."
+    }
+  ],
+  "limitations": [
+    "Redaksjonell klassifikasjon basert på eksisterende artikler; ingen ny ekstern kilde- eller fulltekstkontroll.",
+    "Konstruerte eksempler er ikke empirisk dokumentasjon.",
+    "Ingen endring i V19, artikkel-ID-er, quiz eller runtime."
+  ]
+}
