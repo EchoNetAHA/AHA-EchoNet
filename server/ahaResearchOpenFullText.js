@@ -44,13 +44,32 @@ async function download(url,fetcher,{maxBytes,mime}){
  catch(e){await reader.cancel().catch(()=>{});throw e;}finally{reader.releaseLock();}
  if(!n)throw Error("empty_response");return Buffer.concat(chunks);
 }
-function inspectXml(raw,doi,pmcid){
+function inspectXml(raw,doi,pmcid,extract=false){
  const script=fileURLToPath(new URL("./ahaResearchInspectJats.py",import.meta.url));
- const p=spawnSync("python3",["-I",script,doi,pmcid],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:8192});
+ const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:[])],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
  if(p.error||p.status!==0)throw Error("xml_identity_or_license_rejected");
  const m=JSON.parse(p.stdout);
  if(m.doi!==doi||m.pmcid!==pmcid||!["CC-BY-4.0","CC0-1.0"].includes(m.license))throw Error("invalid_inspection");
  return m;
+}
+// Read-only reopen of an exact approved archive; no implicit download.
+export function readOpenFullTextBlocks({context,approval,filename,editorialApproval=false}={}){
+ if(editorialApproval!==true||!id(approval?.executionReviewRef)||!isAbsolute(filename??""))return blocked("explicit_archive_review_required");
+ let db;
+ try{
+  const p=previewOpenFullText(context);
+  if(p.status!=="awaiting_fulltext_approval"||p.preview.approvalDigest!==approval.approvalDigest)return blocked("current_fulltext_approval_required");
+  const v=p.preview;
+  db=new DatabaseSync(filename,{readOnly:true});
+  const row=db.prepare("SELECT * FROM aha_fulltext_v1 WHERE digest=? AND request_digest=? AND doi=?").get(v.approvalDigest,v.requestDigest,v.doi);
+  if(row?.state!=="completed"||typeof row.receipt!=="string"||row.receipt.length>8192||!(row.raw instanceof Uint8Array)||row.raw.length>4000000)return blocked("completed_archive_required");
+  const receipt=JSON.parse(row.receipt),raw=Buffer.from(row.raw);
+  if(!pmcOk(receipt.pmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==v.doi||receipt.url!==root+receipt.pmcid+"/fullTextXML"||receipt.provider!==v.provider||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false)return blocked("archive_integrity");
+  const m=inspectXml(raw,v.doi,receipt.pmcid,true);
+  if(receipt.license!==m.license||!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==receipt.pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))return blocked("invalid_archive_blocks");
+  return {status:"archive_blocks_ready",researchId:v.researchId,requestDigest:v.requestDigest,archiveDigest:v.approvalDigest,receipt,blocks:m.blocks,omittedParagraphs:m.omittedParagraphs,coverage:m.coverage,publicationAllowed:false,productionEnabled:false};
+ }catch{return blocked("archive_read_failed");}
+ finally{if(db)db.close();}
 }
 export async function runOpenFullText({readCurrent,approval,filename,fetcher,networkApproved=false}={}){
  if(networkApproved!==true||typeof readCurrent!=="function"||typeof fetcher!=="function"||!isAbsolute(filename??"")||!id(approval?.executionReviewRef))return blocked("explicit_fulltext_execution_required");
