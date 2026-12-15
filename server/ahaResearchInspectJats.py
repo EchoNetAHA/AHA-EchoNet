@@ -143,6 +143,21 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
             # Allow only an already-effective grant for the article version.
             if len(item):
                 reject_license("unsupported_license", "ali_child_elements")
+            # PMC supplies these two classification attributes for text
+            # mining. They are not sufficient to establish reuse rights.
+            # The explicitly reviewed pilot requires the exact CC BY URI,
+            # a corroborating CC BY link and the scoped CC0 data clause.
+            pmc_annotation = (
+                provider == "ncbi-pmc-oai"
+                and doi == "10.1186/s12889-024-17973-5"
+                and pmcid == "PMC10865713"
+                and item.attrib.get("content-type") == "ccbylicense"
+                and item.attrib.get("specific-use") == "textmining"
+                and (item.text or "").strip().rstrip("/") == "https://creativecommons.org/licenses/by/4.0"
+                and any(link.get(xlink, "").strip().rstrip("/") == "https://creativecommons.org/licenses/by/4.0"
+                        for link in licence.findall("./license-p//ext-link"))
+                and data_waiver_scoped(licence)
+            )
             seen = set()
             for key, value in item.attrib.items():
                 name = key.removeprefix(ali)
@@ -156,6 +171,8 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
                     except ValueError:
                         reject_license("unsupported_license", "ali_start_date")
                 elif name == "applies_to" and value == "vor":
+                    pass
+                elif pmc_annotation and key in {"content-type", "specific-use"}:
                     pass
                 else:
                     reject_license("unsupported_license", "ali_attribute_not_allowed")

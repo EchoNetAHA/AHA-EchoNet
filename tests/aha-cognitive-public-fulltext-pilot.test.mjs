@@ -141,3 +141,17 @@ test("license diagnostics identify scoped data waiver without allowing arbitrary
  assert.equal(a.status,"fulltext_held");assert.equal(a.publicationAllowed,false);assert.equal(a.licenseDiagnostic.reason,"ali_attribute_not_allowed");assert.equal(a.licenseDiagnostic.entries[0].dataWaiverScoped,true);
  assert.equal(a.licenseDiagnostic.entries[0].aliDetails[0].attributes[0].name,"content-type");assert.ok(!JSON.stringify(a).includes("synthetic-unknown"));
 });
+
+test("observed PMC text-mining annotations require corroborated CC BY and scoped data waiver",async t=>{
+ const base='<article xmlns="https://jats.nlm.nih.gov/ns/archiving/1.2/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ali="http://www.niso.org/schemas/ali/1.0/"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license><ali:license_ref content-type="ccbylicense" specific-use="textmining">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p><ext-link xlink:href="https://creativecommons.org/licenses/by/4.0/">Article license</ext-link>. Public Domain Dedication waiver (<ext-link xlink:href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</ext-link>) applies to the data.</license-p></license></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>';
+ const wrap=xml=>'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><GetRecord><record><header><identifier>oai:pubmedcentral.nih.gov:10865713</identifier></header><metadata>'+xml+'</metadata></record></GetRecord></OAI-PMH>';
+ for(const [xml,expected] of [[base,null],[base.replace('specific-use="textmining"','specific-use="restricted"'),'jats_unsupported_license'],[base.replace('content-type="ccbylicense"','content-type="unknown"'),'jats_unsupported_license'],[base.replace('applies to the data','applies to the article'),'jats_unsupported_license'],[base.replace('<ext-link xlink:href="https://creativecommons.org/licenses/by/4.0/">Article license</ext-link>','Article license'),'jats_unsupported_license'],[base.replace('specific-use="textmining"','specific-use="textmining" end_date="2024-02-01"'),'jats_unsupported_license'],[base.replace('Article license</ext-link>','Article license</ext-link><ext-link xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">Restriction</ext-link>'),'jats_unsupported_license']]){
+  const directory=await mkdtemp(join(tmpdir(),"aha-pmc-annotation-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+  let calls=0;
+  const opts={directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,provider:"ncbi-pmc-oai",fetcher:async url=>{calls++;return response(url,wrap(xml),"text/xml");}};
+  const a=await runPublicFulltextPilot(opts);assert.equal(a.publicationAllowed,false);assert.equal(a.sourceRequests,1);
+  if(expected){assert.equal(a.status,"fulltext_held");assert.equal(a.failureCode,expected);}
+  else {assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.receipt.license,"CC-BY-4.0");assert.equal(a.blockCount,1);}
+  const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
+ }
+});
