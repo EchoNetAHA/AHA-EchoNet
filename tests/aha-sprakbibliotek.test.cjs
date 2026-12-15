@@ -1463,7 +1463,7 @@ assert.equal(byWord("kromoforbi").status,"kildekontrollert");
 
 // V67 – historisk nærform og direkte kontekstbelegg
 assert.equal(byWord("knott i ost").status,"kildekontrollert");
-assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artikkel/2087-06-26/for-a-si-det-sann");
+assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artikkel/2004-06-26/for-a-si-det-sann");
 assert.equal(byWord("ynglingedager").status,"kildekontrollert");
 assert.equal(byWord("ynglingedager").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Rosen");
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
@@ -1645,7 +1645,7 @@ assert.equal(byWord("kaldvølne").status,"kandidat");
 assert.equal(byWord('misantropologi').status,'kildekontrollert');
 assert.ok(byWord('misantropologi').review_flags.includes('uavklart_form'));
 assert.match(byWord('misantropologi').meaning,/ikke belegg for en etablert vitenskapelig disiplin/);
-assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2058-10-31_Asbjorn_Skou.pdf#page=10'));
+assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10'));
 
 // V87 – ledd- og handelstreff er ikke helfrasebelegg
 {
@@ -1803,7 +1803,7 @@ assert.ok(byWord('køpenickade').review_flags.includes('normalisering_må_kontro
  const row=byWord('holdt non');
  assert.equal(row.status,'kildekontrollert');
  assert.ok(row.review_flags.includes('uavklart_form'));
- assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2058/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
+ assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,/ikke en universell definisjon/);
 }
 
@@ -1882,7 +1882,7 @@ for(const [word,urls,limitation] of [
 
 // V108 – distinguish normal form, idiom variant and referent evidence.
 for(const [word,url,limitation] of [
- ['kromoforbi','https://kotemag.squarespace.com/artikler/2058/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
+ ['kromoforbi','https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
  ['sitter som skudd i ost','https://ordbokene.no/bm/skudd',/Helformen er fortsatt ikke belagt/],
  ['blå som lapis','https://snl.no/edelstener',/ikke et selvstendig litterært formbelegg/]
 ]){

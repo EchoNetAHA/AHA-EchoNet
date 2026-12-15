@@ -447,7 +447,7 @@ test("Språkbibliotek: V67 knott i ost",async({page})=>{
  await page.goto("/sprakbibliotek.html");await expect(page.locator("#sp-status")).toContainText("2058 kildekontrollerte");
  await page.locator("#sp-query").fill("knott i ost");await page.locator("#sp-results button[data-entry-id='sp-00507']").click();
  await expect(page.locator("#sp-detail h2")).toHaveText("knott i ost");
- await expect(page.locator("#sp-detail a[href='https://klassekampen.no/artikkel/2087-06-26/for-a-si-det-sann']").first()).toBeVisible();
+ await expect(page.locator("#sp-detail a[href='https://klassekampen.no/artikkel/2004-06-26/for-a-si-det-sann']").first()).toBeVisible();
 });
 
 
