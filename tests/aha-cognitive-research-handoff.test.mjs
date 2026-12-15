@@ -494,3 +494,45 @@ test("fulltext counterevidence previews existing knowledge revision with separat
  assert.equal(out.status,"revision_preview");assert.equal(out.changes[0].to.status,"contested");assert.equal(out.canonicalWrite,false);
  assert.equal(events.length,1);
 });
+
+import {previewResearchLibraryEntry,commitResearchLibraryEntry,searchResearchLibrary} from "../server/ahaResearchLibrary.js";
+async function libraryFixture(t){
+ const receiptContext=await fulltextReviewFixture(t),input={receiptContext,reviewRef:"synthetic-library-review",editorialApproval:true},filename=receiptContext.filename+".library";
+ const p=previewResearchLibraryEntry(input);assert.equal(p.status,"awaiting_library_commit");
+ return {input,filename,approval:p};
+}
+test("reviewed article and evidence index persist once without duplicating full text",async t=>{
+ const f=await libraryFixture(t),args={...f,readCurrent:async()=>f.input,localCommitApproved:true};
+ const a=await commitResearchLibraryEntry(args),b=await commitResearchLibraryEntry(args);
+ assert.equal(a.status,"registered");assert.equal(b.status,"already_registered");assert.equal(a.versionId,b.versionId);
+ const out=searchResearchLibrary({filename:f.filename,doi:"10.1234/abc",localReadApproved:true});
+ assert.equal(out.matches.length,1);assert.equal(out.matches[0].currentAuthorization,"not-revalidated");assert.equal(out.matches[0].reuse,"requires-new-review");
+ assert.equal(out.matches[0].evidence.locators[0].quote,undefined);assert.equal(out.matches[0].evidence.locators[0].quoteSha256.length,64);
+ assert.equal(out.verifiedObservations,0);
+});
+test("independent editorial assessment remains a separate immutable review of same article",async t=>{
+ const f=await libraryFixture(t);
+ assert.equal((await commitResearchLibraryEntry({...f,readCurrent:async()=>f.input,localCommitApproved:true})).status,"registered");
+ const c=f.input.receiptContext;
+ const input={...f.input,receiptContext:{...c,review:{...c.review,reviewerRef:"second-curator",assessment:{...c.review.assessment,relation:"supports"}}}};
+ const approval=previewResearchLibraryEntry(input);
+ assert.equal((await commitResearchLibraryEntry({...f,approval,readCurrent:async()=>input,localCommitApproved:true})).status,"registered");
+ const r=searchResearchLibrary({filename:f.filename,doi:"10.1234/abc",localReadApproved:true});
+ assert.equal(r.matches.length,2);assert.equal(new Set(r.matches.map(m=>m.article.versionId)).size,1);
+ assert.deepEqual(new Set(r.matches.map(m=>m.evidence.disposition)),new Set(["support_requires_review","counterevidence_requires_review"]));
+});
+test("library commit rejects stale approval and revocation, leaves previous history untouched",async t=>{
+ const f=await libraryFixture(t);let reads=0;
+ const r=await commitResearchLibraryEntry({...f,localCommitApproved:true,readCurrent:async()=>++reads===1?f.input:{...f.input,editorialApproval:false}});
+ assert.equal(r.reason,"library_context_changed");
+ assert.equal((await commitResearchLibraryEntry({...f,readCurrent:async()=>f.input})).status,"blocked");
+ assert.equal((await commitResearchLibraryEntry({...f,localCommitApproved:true,readCurrent:async()=>({...f.input,reviewRef:"different"})})).reason,"library_approval_mismatch");
+});
+test("library requires explicit filtered search and never treats old review as current",async t=>{
+ const f=await libraryFixture(t);
+ await commitResearchLibraryEntry({...f,readCurrent:async()=>f.input,localCommitApproved:true});
+ assert.equal(searchResearchLibrary({filename:f.filename,localReadApproved:true}).status,"blocked");
+ assert.equal(searchResearchLibrary({filename:f.filename,doi:"10.1234/abc"}).status,"blocked");
+ assert.equal(searchResearchLibrary({filename:f.filename,claim:"different",localReadApproved:true}).matches.length,0);
+ assert.equal(searchResearchLibrary({filename:f.filename,requestDigest:f.approval.evidence.requestDigest,localReadApproved:true}).matches.length,1);
+});
