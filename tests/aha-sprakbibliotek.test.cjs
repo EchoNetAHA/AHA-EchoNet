@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1391);
+assert.equal(api.stats(entries).checked,1674);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,861);
+assert.equal(api.stats(entries).etymologies,1131);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1420);
+assert.equal(entries.length,1703);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1391);
+assert.equal(api.stats(entries).checked,1674);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2143,4 +2143,153 @@ for(const [word,urls,limitation] of [
  assert.equal(byWord("råseil").lexical.etymology,null);
  assert.ok(byWord("keip").sources.some(s=>s.url==="https://naob.no/ordbok/keip_1"));
  assert.ok(api.search(entries,{batch:"ordskatt_13",query:"andøve"}).some(e=>e.headword==="andøve"));
+}
+
+// V130 – farm and dairy heritage, with variant and homonym distinctions.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_14"));
+ assert.equal(added.length,23);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,21);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("skjørost").lexical.etymology,null);
+ assert.equal(byWord("hesjestaur").lexical.etymology,null);
+ assert.match(byWord("gomme").lexical.etymology,/Uviss/);
+ assert.match(byWord("orv").lexical.etymology,/orf/);
+ assert.ok(byWord("kjørel").original_forms.includes("kjerald"));
+ assert.ok(byWord("sel").sources.some(s=>s.url==="https://naob.no/ordbok/sel_2"));
+ assert.ok(api.search(entries,{batch:"ordskatt_14",query:"kjerald"}).some(e=>e.headword==="kjørel"));
+}
+
+// V131 – source-checked descriptions of disposition, including less common senses.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_15"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,23);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("livsfrisk").lexical.etymology,null);
+ assert.match(byWord("lettlynt").meaning,/lettsindig/);
+ assert.match(byWord("tekkelig").lexical.etymology,/þekkiligr/);
+ assert.ok(byWord("staut").sources.some(s=>s.url==="https://naob.no/ordbok/staut_2"));
+ assert.ok(api.search(entries,{batch:"ordskatt_15",query:"blidvoren"}).some(e=>e.headword==="blidvoren"));
+}
+
+// V132 – literary vocabulary for light, time and transience.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_16"));
+ assert.equal(added.length,33);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,26);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("månesigd").lexical.etymology,null);
+ assert.equal(byWord("henvisne").lexical.etymology,null);
+ assert.match(byWord("morild").lexical.etymology,/mǫrueldr/);
+ assert.match(byWord("æve").lexical.etymology,/æfi/);
+ assert.ok(api.search(entries,{batch:"ordskatt_16",query:"æve"}).some(e=>e.headword==="æve"));
+}
+
+// V133 – thought and imagination, including historical tvisyn and the variant tvesyn.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_17"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,23);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("tankefoster").lexical.etymology,null);
+ assert.match(byWord("tvisyn").lexical.etymology,/Ferdaminne/);
+ assert.match(byWord("apori").lexical.etymology,/aporia/);
+ assert.ok(byWord("tvisyn").original_forms.includes("tvesyn"));
+ assert.ok(api.search(entries,{batch:"ordskatt_17",query:"tvesyn"}).some(e=>e.headword==="tvisyn"));
+}
+
+// V134 – movement and expression, with precise homonyms and uncertain origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_18"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.word_classes.includes("verb")));
+ assert.match(byWord("lufse").meaning,/hår/);
+ assert.match(byWord("vralte").lexical.etymology,/Uviss/);
+ assert.match(byWord("plire").lexical.etymology,/muligens/);
+ assert.ok(byWord("skotte").sources.some(s=>s.url==="https://naob.no/ordbok/skotte_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_18",query:"plire"}).some(e=>e.headword==="plire"));
+}
+
+// V135 – landscape and terrain.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_19"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.word_classes.includes("substantiv")&&e.lexical.domains.includes("natur_og_geografi")));
+ assert.match(byWord("knatt").lexical.etymology,/knattr/);
+ assert.match(byWord("sva").lexical.etymology,/svað/);
+ assert.ok(byWord("kolle").sources.some(s=>s.url==="https://naob.no/ordbok/kolle_3"));
+ assert.ok(api.search(entries,{batch:"ordskatt_19",query:"knatt"}).some(e=>e.headword==="knatt"));
+}
+
+// V136 – weather and winter conditions.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_20"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.word_classes.includes("substantiv")&&e.lexical.domains.includes("natur_og_geografi")));
+ assert.match(byWord("kornmo").meaning,/torden/);
+ assert.match(byWord("kornmo").lexical.etymology,/trolig/);
+ assert.match(byWord("byge").lexical.etymology,/uviss/);
+ assert.ok(byWord("rim").sources.some(s=>s.url==="https://naob.no/ordbok/rim_2"));
+ assert.ok(byWord("fokk").sources.some(s=>s.url==="https://naob.no/ordbok/fokk_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_20",query:"kornmo"}).some(e=>e.headword==="kornmo"));
+}
+
+// V137 – woodland vocabulary and botanical meanings.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_21"));
+ assert.equal(added.length,24);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.word_classes.includes("substantiv")&&e.lexical.domains.includes("natur_og_geografi")));
+ assert.match(byWord("gadd").meaning,/oppreist/);
+ assert.ok(byWord("gadd").sources.some(s=>s.url==="https://naob.no/ordbok/gadd_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_21",query:"gadd"}).some(e=>e.headword==="gadd"));
+ assert.match(byWord("turt").lexical.etymology,/Uviss/);
+ assert.ok(byWord("bark").original_forms.includes("bork"));
+}
+
+// V138 – source-checked wildlife terms and animal sounds.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_22"));
+ assert.equal(added.length,25);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.domains.includes("natur_og_geografi")));
+ assert.match(byWord("rugde").lexical.etymology,/Trolig/);
+ assert.ok(byWord("tjeld").sources.some(s=>s.url==="https://naob.no/ordbok/tjeld_2"));
+ assert.match(byWord("krykkje").lexical.etymology,/Uviss/);
+ assert.ok(byWord("breke").lexical.word_classes.includes("verb"));
+ assert.ok(api.search(entries,{batch:"ordskatt_22",query:"rugde"}).some(e=>e.headword==="rugde"));
+}
+
+// V139 – documented fish names, marine life and fisheries vocabulary.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_23"));
+ assert.equal(added.length,25);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>e.lexical.etymology&&e.lexical.etymology_sources.length&&e.lexical.domains.includes("natur_og_geografi")));
+ assert.ok(byWord("skrei").sources.some(s=>s.url==="https://naob.no/ordbok/skrei_1"));
+ assert.ok(byWord("sik").sources.some(s=>s.url==="https://naob.no/ordbok/sik_2"));
+ assert.match(byWord("smolt").lexical.etymology,/uviss/);
+ assert.ok(byWord("gyte").lexical.word_classes.includes("verb"));
+ assert.ok(api.search(entries,{batch:"ordskatt_23",query:"skrei"}).some(e=>e.headword==="skrei"));
+}
+
+// V140 – food heritage and cooking terms.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_24"));
+ assert.equal(added.length,33);
+ assert.equal(added.filter(e=>e.lexical.etymology).length,31);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)&&e.lexical.domains.includes("mat")));
+ assert.match(byWord("goro").lexical.etymology,/gode råd/);
+ assert.match(byWord("kavring").lexical.etymology,/Uviss/);
+ assert.equal(byWord("nonsmat").lexical.etymology,null);
+ assert.ok(api.search(entries,{batch:"ordskatt_24",query:"goro"}).some(e=>e.headword==="goro"));
 }
