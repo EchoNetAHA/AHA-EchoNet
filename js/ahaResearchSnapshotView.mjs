@@ -50,6 +50,32 @@ function renderWorkStatus(s){
  section.append(detail);return section;
 }
 
+
+function renderNetworkHistory(history){
+ const details=el("details",undefined,"aha-research-revisions");
+ details.setAttribute("aria-label","Registrert nettverksutvikling");
+ details.append(el("summary","Registrert nettverksutvikling · "+history.observations.length+" observasjoner"),el("p",(history.mode==="injected-test"?"Testdata · ":"")+"Automatisk registrerte, daterte utvalg. Samme omfang er ikke bekreftet. Ingen faglig godkjenning.","aha-research-meta"));
+ const latest=history.observations.at(-1),metrics=el("dl",undefined,"aha-research-metrics");
+ for(const [label,n] of [["Temaer",latest.counts.topics],["Temakoblinger",latest.counts.edges],["Kildemedlemskap",latest.counts.sources],["Spørsmålsmedlemskap",latest.counts.questions]]){
+  const cell=el("div");cell.append(el("dt",label),el("dd",String(n)));metrics.append(cell);
+ }
+ details.append(metrics);
+ const list=el("ol",undefined,"aha-research-trail");
+ for(const row of history.observations.slice(-12).reverse()){
+  const item=el("li");
+  item.append(el("strong",date(row.at)),el("p",row.counts.topics+" temaer · "+row.counts.edges+" koblinger · "+row.counts.reviewEvents+" synlige vurderingshendelser","aha-research-meta"));
+  if(row.baselineReset)item.append(el("p","Nytt sammenligningsgrunnlag."));
+  else{
+   const d=row.changes;
+   item.append(el("p","Temakoblinger: "+d.edges.added+" nye, "+d.edges.absent+" ikke lenger synlige. Kildemedlemskap: "+d.sources.added+" nye, "+d.sources.absent+" ikke lenger synlige."));
+   item.append(el("p","Vurderingshendelser: "+d.reviewEvents.added+" nye synlige, "+d.reviewEvents.absent+" ikke lenger synlige.","aha-research-meta"));
+  }
+  list.append(item);
+ }
+ details.append(el("p","Viser de siste "+Math.min(12,history.observations.length)+" registreringene. Fravær betyr ikke sletting eller motbevis.","aha-research-meta"),list);
+ return details;
+}
+
 export function mountResearchSnapshot(root){
  const input=root.querySelector("[data-research-file]"),status=root.querySelector("[data-research-status]"),output=root.querySelector("[data-research-output]"),clear=root.querySelector("[data-research-clear]");
  let generation=0,remote=false,expiry=null;
@@ -70,6 +96,7 @@ export function mountResearchSnapshot(root){
  function render(snapshot,fromServer){
    const fragment=document.createDocumentFragment();
    if(snapshot.workStatus)fragment.append(renderWorkStatus(snapshot.workStatus));
+   if(snapshot.networkHistory)fragment.append(renderNetworkHistory(snapshot.networkHistory));
    if(snapshot.collections.length)fragment.append(renderResearchExplorer(snapshot.collections));
    fragment.append(renderResearchRevisionComparison(snapshot));
    for(const c of snapshot.collections){
