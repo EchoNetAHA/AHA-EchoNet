@@ -44,7 +44,8 @@
     "ordskatt_32",
     "ordskatt_33",
     "ordskatt_34",
-    "ordskatt_35"
+    "ordskatt_35",
+    "ordskatt_36"
   ],
   "entries": [
     {
@@ -86616,6 +86617,1569 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02089",
+      "headword": "leidang",
+      "original_forms": [
+        "leidang"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kongelig ordning der særlig kystbefolkningen stilte skip, utrustning og mannskap til sjøforsvar.",
+      "sources": [
+        {
+          "title": "NAOB – leidang",
+          "url": "https://naob.no/ordbok/leidang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt leiðangr, med førsteledd leið, ferd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – leidang",
+            "url": "https://naob.no/ordbok/leidang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02090",
+      "headword": "skipreide",
+      "original_forms": [
+        "skipreide"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kystdistrikt med felles plikt til å utruste et krigsskip.",
+      "sources": [
+        {
+          "title": "NAOB – skipreide",
+          "url": "https://naob.no/ordbok/skipreide",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt skipreiða; sisteleddet er beslektet med rede.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skipreide",
+            "url": "https://naob.no/ordbok/skipreide",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02091",
+      "headword": "hird",
+      "original_forms": [
+        "hird"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Den nordiske middelalderkongens hoff og væpnede følge.",
+      "sources": [
+        {
+          "title": "NAOB – hird",
+          "url": "https://naob.no/ordbok/hird",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via norrønt hirð fra gammelengelsk hired, med betydning husstand.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hird",
+            "url": "https://naob.no/ordbok/hird",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02092",
+      "headword": "hirdmann",
+      "original_forms": [
+        "hirdmann"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som tilhørte kongens hird i middelalderen.",
+      "sources": [
+        {
+          "title": "NAOB – hirdmann",
+          "url": "https://naob.no/ordbok/hirdmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hirðmaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hirdmann",
+            "url": "https://naob.no/ordbok/hirdmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02093",
+      "headword": "vete",
+      "original_forms": [
+        "vete"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vedstabel på en høyde som i eldre tid ble antent som varselsignal.",
+      "sources": [
+        {
+          "title": "NAOB – vete",
+          "url": "https://naob.no/ordbok/vete",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt viti, beslektet med vite.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vete",
+            "url": "https://naob.no/ordbok/vete",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02094",
+      "headword": "legd",
+      "original_forms": [
+        "legd"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I eldre militærvesen: gruppe gårder som sammen hadde skatteplikt eller ansvar for å stille en soldat.",
+      "sources": [
+        {
+          "title": "NAOB – legd",
+          "url": "https://naob.no/ordbok/legd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av legge, med betydningen å legge sammen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – legd",
+            "url": "https://naob.no/ordbok/legd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02095",
+      "headword": "soldatlegd",
+      "original_forms": [
+        "soldatlegd",
+        "soldaterlegd"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk gårdsfellesskap med plikt til å stille en soldat.",
+      "sources": [
+        {
+          "title": "NAOB – soldatlegd",
+          "url": "https://naob.no/ordbok/soldatlegd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02096",
+      "headword": "legdemann",
+      "original_forms": [
+        "legdemann",
+        "legdmann",
+        "legdsmann"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I eldre militærvesen: ansvarlig mann for en soldatlegd eller dens utstyr.",
+      "sources": [
+        {
+          "title": "NAOB – legdemann",
+          "url": "https://naob.no/ordbok/legdemann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02097",
+      "headword": "landvern",
+      "original_forms": [
+        "landvern"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse på landsforsvar eller folkelig forsvarsoppbud.",
+      "sources": [
+        {
+          "title": "NAOB – landvern",
+          "url": "https://naob.no/ordbok/landvern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. norrønt landvǫrn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landvern",
+            "url": "https://naob.no/ordbok/landvern",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02098",
+      "headword": "landstorm",
+      "original_forms": [
+        "landstorm"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk reserve av mannskap utenfor de regulære troppene, innkalt til regionalt forsvar.",
+      "sources": [
+        {
+          "title": "NAOB – landstorm",
+          "url": "https://naob.no/ordbok/landstorm",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02099",
+      "headword": "bastion",
+      "original_forms": [
+        "bastion"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremskutt, kantet del av et eldre festningsanlegg.",
+      "sources": [
+        {
+          "title": "NAOB – bastion",
+          "url": "https://naob.no/ordbok/bastion",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk bastion fra italiensk bastione, forstørrende avledning av bastia.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bastion",
+            "url": "https://naob.no/ordbok/bastion",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02100",
+      "headword": "redutt",
+      "original_forms": [
+        "redutt"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avgrenset og lukket skanse.",
+      "sources": [
+        {
+          "title": "NAOB – redutt",
+          "url": "https://naob.no/ordbok/redutt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk redoute fra italiensk ridotta, opprinnelig et tilfluktssted.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – redutt",
+            "url": "https://naob.no/ordbok/redutt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02101",
+      "headword": "ravelin",
+      "original_forms": [
+        "ravelin"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk utenverk i en festningsgrav, ofte trekantet eller halvmåneformet.",
+      "sources": [
+        {
+          "title": "NAOB – ravelin",
+          "url": "https://naob.no/ordbok/ravelin",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig via tysk Ravelin fra eldre fransk ravelin; videre opphav uvisst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ravelin",
+            "url": "https://naob.no/ordbok/ravelin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02102",
+      "headword": "kurtine",
+      "original_forms": [
+        "kurtine"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mur- eller vollstrekning mellom bastioner i eldre festninger.",
+      "sources": [
+        {
+          "title": "NAOB – kurtine",
+          "url": "https://naob.no/ordbok/kurtine",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk courtine fra middelalderlatin cortina, blant annet forheng.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kurtine",
+            "url": "https://naob.no/ordbok/kurtine",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02103",
+      "headword": "glacis",
+      "original_forms": [
+        "glacis"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Slakt skrånende jordvoll ved et eldre festningsanlegg.",
+      "sources": [
+        {
+          "title": "NAOB – glacis",
+          "url": "https://naob.no/ordbok/glacis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk glacis, til glacer og glace, is.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glacis",
+            "url": "https://naob.no/ordbok/glacis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02104",
+      "headword": "kasematt",
+      "original_forms": [
+        "kasematt"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beskyttet, overdekket rom i et festningsanlegg.",
+      "sources": [
+        {
+          "title": "NAOB – kasematt",
+          "url": "https://naob.no/ordbok/kasematt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk casemate fra italiensk casamatta; den videre opprinnelsen er usikker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kasematt",
+            "url": "https://naob.no/ordbok/kasematt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02105",
+      "headword": "palisade",
+      "original_forms": [
+        "palisade"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spisset skansepel eller et forsvarsgjerde av slike peler.",
+      "sources": [
+        {
+          "title": "NAOB – palisade",
+          "url": "https://naob.no/ordbok/palisade",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk palissade, med forbindelse til latin palus, pel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – palisade",
+            "url": "https://naob.no/ordbok/palisade",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02106",
+      "headword": "vollgrav",
+      "original_forms": [
+        "vollgrav"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grav omkring eller foran en borg eller festning; kan være tørr eller vannfylt.",
+      "sources": [
+        {
+          "title": "NAOB – vollgrav",
+          "url": "https://naob.no/ordbok/vollgrav",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er voll.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vollgrav",
+            "url": "https://naob.no/ordbok/vollgrav",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02107",
+      "headword": "lynett",
+      "original_forms": [
+        "lynett"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En plogformet skanse i et historisk festningsverk.",
+      "sources": [
+        {
+          "title": "NAOB – lynett",
+          "url": "https://naob.no/ordbok/lynett",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk lunette, diminutiv av lune, måne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lynett",
+            "url": "https://naob.no/ordbok/lynett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02108",
+      "headword": "rundell",
+      "original_forms": [
+        "rundell"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lavt, sirkelformet tårn som stikker frem fra en eldre borgmur.",
+      "sources": [
+        {
+          "title": "NAOB – rundell",
+          "url": "https://naob.no/ordbok/rundell",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk rundel; jf. rondell.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rundell",
+            "url": "https://naob.no/ordbok/rundell",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02109",
+      "headword": "fenrik",
+      "original_forms": [
+        "fenrik"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Offisersgrad; historisk også betegnelse på en fanebærer.",
+      "sources": [
+        {
+          "title": "NAOB – fenrik",
+          "url": "https://naob.no/ordbok/fenrik",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Fähnrich, beslektet med middelhøytyske ord for fanebærer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fenrik",
+            "url": "https://naob.no/ordbok/fenrik",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02110",
+      "headword": "musketer",
+      "original_forms": [
+        "musketer"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse på en infanterisoldat.",
+      "sources": [
+        {
+          "title": "NAOB – musketer",
+          "url": "https://naob.no/ordbok/musketer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk mousquetaire, knyttet til muskett.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – musketer",
+            "url": "https://naob.no/ordbok/musketer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02111",
+      "headword": "grenader",
+      "original_forms": [
+        "grenader"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk soldat i et utvalgt korps; også betegnelse på vervet soldat i Norge.",
+      "sources": [
+        {
+          "title": "NAOB – grenader",
+          "url": "https://naob.no/ordbok/grenader",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Grenadier fra fransk grenadier, av grenade.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – grenader",
+            "url": "https://naob.no/ordbok/grenader",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02112",
+      "headword": "dragon",
+      "original_forms": [
+        "dragon"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk soldat som kunne kjempe både til fots og på hesteryggen.",
+      "sources": [
+        {
+          "title": "NAOB – dragon",
+          "url": "https://naob.no/ordbok/dragon",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk dragon, av latin draconarius, knyttet til draco, drage.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dragon",
+            "url": "https://naob.no/ordbok/dragon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02113",
+      "headword": "korporal",
+      "original_forms": [
+        "korporal"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Betegnelse på en lavere militær grad.",
+      "sources": [
+        {
+          "title": "NAOB – korporal",
+          "url": "https://naob.no/ordbok/korporal",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Låneord, trolig omdannet fra fransk caporal, fra italiensk caporale, til capo.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – korporal",
+            "url": "https://naob.no/ordbok/korporal",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02114",
+      "headword": "sersjant",
+      "original_forms": [
+        "sersjant"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Militær grad i befals- eller spesialistkorpset.",
+      "sources": [
+        {
+          "title": "NAOB – sersjant",
+          "url": "https://naob.no/ordbok/sersjant",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk sergent, av latin serviens, av servire, tjene.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sersjant",
+            "url": "https://naob.no/ordbok/sersjant",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02115",
+      "headword": "kommandant",
+      "original_forms": [
+        "kommandant"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Offiser med overordnet kommando ved en festning eller garnison.",
+      "sources": [
+        {
+          "title": "NAOB – kommandant",
+          "url": "https://naob.no/ordbok/kommandant",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk commandant, partisipp av commander.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kommandant",
+            "url": "https://naob.no/ordbok/kommandant",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02116",
+      "headword": "oberst",
+      "original_forms": [
+        "oberst"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Offisersgrad under brigader i Hæren og Luftforsvaret.",
+      "sources": [
+        {
+          "title": "NAOB – oberst",
+          "url": "https://naob.no/ordbok/oberst",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Oberst, med grunnbetydning den øverste.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – oberst",
+            "url": "https://naob.no/ordbok/oberst",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02117",
+      "headword": "tøyhus",
+      "original_forms": [
+        "tøyhus"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk lagerbygning for militært materiell.",
+      "sources": [
+        {
+          "title": "NAOB – tøyhus",
+          "url": "https://naob.no/ordbok/t%C3%B8yhus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Zeughaus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tøyhus",
+            "url": "https://naob.no/ordbok/t%C3%B8yhus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02118",
+      "headword": "arsenal",
+      "original_forms": [
+        "arsenal"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk militært depot eller orlogsverft med materiellager.",
+      "sources": [
+        {
+          "title": "NAOB – arsenal",
+          "url": "https://naob.no/ordbok/arsenal",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via italiensk arsenale fra arabisk, med betydning verksted.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – arsenal",
+            "url": "https://naob.no/ordbok/arsenal",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02119",
+      "headword": "garnison",
+      "original_forms": [
+        "garnison"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Militær styrke fast stasjonert på et bestemt sted.",
+      "sources": [
+        {
+          "title": "NAOB – garnison",
+          "url": "https://naob.no/ordbok/garnison",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk garnison, avledet av garnir.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – garnison",
+            "url": "https://naob.no/ordbok/garnison",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02120",
+      "headword": "tambur",
+      "original_forms": [
+        "tambur"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trommeslager; i eldre militær terminologi også en liten forskansning.",
+      "sources": [
+        {
+          "title": "NAOB – tambur",
+          "url": "https://naob.no/ordbok/tambur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk tambour fra arabisk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tambur",
+            "url": "https://naob.no/ordbok/tambur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02121",
+      "headword": "eksersis",
+      "original_forms": [
+        "eksersis"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Militær utdanning eller øvelse, særlig brukt om eldre forhold.",
+      "sources": [
+        {
+          "title": "NAOB – eksersis",
+          "url": "https://naob.no/ordbok/eksersis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk exercise, av latin exercitium.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – eksersis",
+            "url": "https://naob.no/ordbok/eksersis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02122",
+      "headword": "budstikke",
+      "original_forms": [
+        "budstikke"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjenstand som tidligere ble sendt mellom gårder eller steder med melding om sammenkalling.",
+      "sources": [
+        {
+          "title": "NAOB – budstikke",
+          "url": "https://naob.no/ordbok/budstikke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av bud og stikke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – budstikke",
+            "url": "https://naob.no/ordbok/budstikke",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02123",
+      "headword": "hærpil",
+      "original_forms": [
+        "hærpil"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk pil brukt som symbolsk bud om militært oppbud.",
+      "sources": [
+        {
+          "title": "NAOB – hærpil",
+          "url": "https://naob.no/ordbok/h%C3%A6rpil",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt herǫr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hærpil",
+            "url": "https://naob.no/ordbok/h%C3%A6rpil",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02124",
+      "headword": "væpner",
+      "original_forms": [
+        "væpner"
+      ],
+      "batches": [
+        "ordskatt_36"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk våpendrager eller riddersvenn.",
+      "sources": [
+        {
+          "title": "NAOB – væpner",
+          "url": "https://naob.no/ordbok/v%C3%A6pner",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "militaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av væpne med endelsen -er; jf. middelnedertysk wēpener.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – væpner",
+            "url": "https://naob.no/ordbok/v%C3%A6pner",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -86692,7 +88256,8 @@
     "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur",
     "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport",
     "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie",
-    "ordskatt_35": "Ordskatten – kirkeliv, klostervesen og middelalderens trosliv"
+    "ordskatt_35": "Ordskatten – kirkeliv, klostervesen og middelalderens trosliv",
+    "ordskatt_36": "Ordskatten – forsvar, festningsverk og militærhistorie"
   },
   "collections": {
     "status": "redaksjonelt_utkast",

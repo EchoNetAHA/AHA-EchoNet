@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2058);
+assert.equal(api.stats(entries).checked,2094);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,1439);
+assert.equal(api.stats(entries).etymologies,1472);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,2087);
+assert.equal(entries.length,2123);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2058);
+assert.equal(api.stats(entries).checked,2094);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2444,4 +2444,16 @@ for(const [word,urls,limitation] of [
  assert.equal(byWord("prestegjeld").lexical.etymology,null);
  assert.ok(byWord("breviarium").original_forms.includes("breviar"));
  assert.ok(api.search(entries,{batch:"ordskatt_35",domain:"historie_og_samfunn",query:"breviar"}).some(e=>e.headword==="breviarium"));
+}
+
+// V152 – historical defence and fortification vocabulary.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_36"));
+ assert.equal(added.length,36);
+ assert.equal(added.filter(e=>e.lexical.etymology).length,33);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)&&e.lexical.domains.includes("militaer")));
+ assert.match(byWord("leidang").lexical.etymology,/leiðangr/);
+ assert.equal(byWord("soldatlegd").lexical.etymology,null);
+ assert.ok(api.search(entries,{batch:"ordskatt_36",domain:"militaer",query:"leidang"}).some(e=>e.headword==="leidang"));
 }
