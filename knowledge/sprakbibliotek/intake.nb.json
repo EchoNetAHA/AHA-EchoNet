@@ -38,7 +38,8 @@
     "ordskatt_26",
     "ordskatt_27",
     "ordskatt_28",
-    "ordskatt_29"
+    "ordskatt_29",
+    "ordskatt_30"
   ],
   "entries": [
     {
@@ -76933,6 +76934,1282 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01858",
+      "headword": "hardingfele",
+      "original_forms": [
+        "hardingfele"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Norsk type fele med medklingende understrenger og ofte dekorert kropp.",
+      "sources": [
+        {
+          "title": "NAOB – hardingfele",
+          "url": "https://naob.no/ordbok/hardingfele",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av harding og fele.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hardingfele",
+            "url": "https://naob.no/ordbok/hardingfele",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01859",
+      "headword": "fele",
+      "original_forms": [
+        "fele"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiolin brukt i folkemusikken.",
+      "sources": [
+        {
+          "title": "NAOB – fele",
+          "url": "https://naob.no/ordbok/fele",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt fiðla, muligens med opphav i middelalderlatin vitula.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fele",
+            "url": "https://naob.no/ordbok/fele",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01860",
+      "headword": "springar",
+      "original_forms": [
+        "springar"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell norsk pardans i rask tredelt takt.",
+      "sources": [
+        {
+          "title": "NAOB – springar",
+          "url": "https://naob.no/ordbok/springar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av springe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – springar",
+            "url": "https://naob.no/ordbok/springar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01861",
+      "headword": "gangar",
+      "original_forms": [
+        "gangar"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Norsk bygdepardans i todelt takt med gangsteg.",
+      "sources": [
+        {
+          "title": "NAOB – gangar",
+          "url": "https://naob.no/ordbok/gangar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dialektalt gange, å gå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gangar",
+            "url": "https://naob.no/ordbok/gangar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01862",
+      "headword": "halling",
+      "original_forms": [
+        "halling"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Folkedans i todelt takt; også solodans med akrobatiske sprang og musikken til dansen.",
+      "sources": [
+        {
+          "title": "NAOB – halling",
+          "url": "https://naob.no/ordbok/halling_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av stedsnavnet Hallingdal.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – halling",
+            "url": "https://naob.no/ordbok/halling_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01863",
+      "headword": "pols",
+      "original_forms": [
+        "pols"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bygdepardans i tredelt takt.",
+      "sources": [
+        {
+          "title": "NAOB – pols",
+          "url": "https://naob.no/ordbok/pols",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dialektform av polsk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pols",
+            "url": "https://naob.no/ordbok/pols",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01864",
+      "headword": "reinlender",
+      "original_forms": [
+        "reinlender"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gammeldans for par i todelt takt.",
+      "sources": [
+        {
+          "title": "NAOB – reinlender",
+          "url": "https://naob.no/ordbok/reinlender",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Rheinländer, dans fra Rhinland.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – reinlender",
+            "url": "https://naob.no/ordbok/reinlender",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01865",
+      "headword": "langeleik",
+      "original_forms": [
+        "langeleik"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsmalt norsk strengeinstrument med melodistreng og flere akkompagnerende strenger.",
+      "sources": [
+        {
+          "title": "NAOB – langeleik",
+          "url": "https://naob.no/ordbok/langeleik",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av lang og leik.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – langeleik",
+            "url": "https://naob.no/ordbok/langeleik",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01866",
+      "headword": "munnharpe",
+      "original_forms": [
+        "munnharpe"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Instrument med vibrerende metalltunge der munnhulen gir resonans.",
+      "sources": [
+        {
+          "title": "NAOB – munnharpe",
+          "url": "https://naob.no/ordbok/munnharpe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er harpe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – munnharpe",
+            "url": "https://naob.no/ordbok/munnharpe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01867",
+      "headword": "bukkehorn",
+      "original_forms": [
+        "bukkehorn"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Horn fra en bukk, også brukt som blåseinstrument.",
+      "sources": [
+        {
+          "title": "NAOB – bukkehorn",
+          "url": "https://naob.no/ordbok/bukkehorn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01868",
+      "headword": "seljefløyte",
+      "original_forms": [
+        "seljefløyte"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fløyte laget av en kvist med bark som lar seg løsne, gjerne fra selje.",
+      "sources": [
+        {
+          "title": "NAOB – seljefløyte",
+          "url": "https://naob.no/ordbok/seljefl%C3%B8yte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01869",
+      "headword": "bygdedans",
+      "original_forms": [
+        "bygdedans"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell norsk folkedans som springar eller gangar; også lokal dansetilstelning.",
+      "sources": [
+        {
+          "title": "NAOB – bygdedans",
+          "url": "https://naob.no/ordbok/bygdedans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01870",
+      "headword": "runddans",
+      "original_forms": [
+        "runddans"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dans der danserne beveger seg i sirkler.",
+      "sources": [
+        {
+          "title": "NAOB – runddans",
+          "url": "https://naob.no/ordbok/runddans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01871",
+      "headword": "lausdans",
+      "original_forms": [
+        "lausdans"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre solodans, også brukt som del av pardans; dessuten betegnelse på halling.",
+      "sources": [
+        {
+          "title": "NAOB – lausdans",
+          "url": "https://naob.no/ordbok/lausdans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er laus, variant av løs.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lausdans",
+            "url": "https://naob.no/ordbok/lausdans",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01872",
+      "headword": "hallingkast",
+      "original_forms": [
+        "hallingkast"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Akrobatisk sprang i halling der danseren blant annet kan sparke ned en høyt holdt lue.",
+      "sources": [
+        {
+          "title": "NAOB – hallingkast",
+          "url": "https://naob.no/ordbok/hallingkast",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01873",
+      "headword": "turdans",
+      "original_forms": [
+        "turdans"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre dans for par eller grupper med flere avtalte turer.",
+      "sources": [
+        {
+          "title": "NAOB – turdans",
+          "url": "https://naob.no/ordbok/turdans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01874",
+      "headword": "neverlur",
+      "original_forms": [
+        "neverlur"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blåseinstrument laget av never.",
+      "sources": [
+        {
+          "title": "NAOB – neverlur",
+          "url": "https://naob.no/ordbok/neverlur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01875",
+      "headword": "sjøfløyte",
+      "original_forms": [
+        "sjøfløyte"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Større variant av tussefløyte.",
+      "sources": [
+        {
+          "title": "NAOB – sjøfløyte",
+          "url": "https://naob.no/ordbok/sj%C3%B8fl%C3%B8yte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er sjø, trolig fordi fløytetypen kom sjøveien fra kontinentet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjøfløyte",
+            "url": "https://naob.no/ordbok/sj%C3%B8fl%C3%B8yte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01876",
+      "headword": "rammeslått",
+      "original_forms": [
+        "rammeslått"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Norsk slått med sterkt, ekstatisk eller demonisk preg.",
+      "sources": [
+        {
+          "title": "NAOB – rammeslått",
+          "url": "https://naob.no/ordbok/rammesl%C3%A5tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er adjektivet ram.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rammeslått",
+            "url": "https://naob.no/ordbok/rammesl%C3%A5tt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01877",
+      "headword": "lydarslått",
+      "original_forms": [
+        "lydarslått"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Slått beregnet på lytting snarere enn dans.",
+      "sources": [
+        {
+          "title": "NAOB – lydarslått",
+          "url": "https://naob.no/ordbok/lydarsl%C3%A5tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd fra nynorsk lyde, å lytte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lydarslått",
+            "url": "https://naob.no/ordbok/lydarsl%C3%A5tt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01878",
+      "headword": "brudemarsj",
+      "original_forms": [
+        "brudemarsj"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Marsjmusikk til bryllup.",
+      "sources": [
+        {
+          "title": "NAOB – brudemarsj",
+          "url": "https://naob.no/ordbok/brudemarsj",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01879",
+      "headword": "slåttestev",
+      "original_forms": [
+        "slåttestev"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Strofe til en slått, med rytme som nystev og vanligvis parrim.",
+      "sources": [
+        {
+          "title": "NAOB – slåttestev",
+          "url": "https://naob.no/ordbok/sl%C3%A5ttestev",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01880",
+      "headword": "kulokk",
+      "original_forms": [
+        "kulokk"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lokkerop eller lokkemelodi brukt for å kalle på kyr.",
+      "sources": [
+        {
+          "title": "NAOB – kulokk",
+          "url": "https://naob.no/ordbok/kulokk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er lokk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kulokk",
+            "url": "https://naob.no/ordbok/kulokk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01881",
+      "headword": "felemaker",
+      "original_forms": [
+        "felemaker"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som lager feler.",
+      "sources": [
+        {
+          "title": "NAOB – felemaker",
+          "url": "https://naob.no/ordbok/felemaker",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er -maker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – felemaker",
+            "url": "https://naob.no/ordbok/felemaker",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01882",
+      "headword": "understreng",
+      "original_forms": [
+        "understreng"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Medklingende streng under spillestrengene, særlig på hardingfele.",
+      "sources": [
+        {
+          "title": "NAOB – understreng",
+          "url": "https://naob.no/ordbok/understreng",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01883",
+      "headword": "resonansstreng",
+      "original_forms": [
+        "resonansstreng"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Streng som klinger med på visse strykeinstrumenter.",
+      "sources": [
+        {
+          "title": "NAOB – resonansstreng",
+          "url": "https://naob.no/ordbok/resonansstreng",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01884",
+      "headword": "bordun",
+      "original_forms": [
+        "bordun"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vedvarende dyp tone med fast tonehøyde; også streng eller pipe som gir en slik tone.",
+      "sources": [
+        {
+          "title": "NAOB – bordun",
+          "url": "https://naob.no/ordbok/bordun",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. tysk Bordun og italiensk bordone; trolig lydord.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bordun",
+            "url": "https://naob.no/ordbok/bordun",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01885",
+      "headword": "masurka",
+      "original_forms": [
+        "masurka"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Livlig gammeldans i tredelt takt med polsk opphav.",
+      "sources": [
+        {
+          "title": "NAOB – masurka",
+          "url": "https://naob.no/ordbok/masurka",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra polsk mazurka, av mazurek, dans fra Masovia.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – masurka",
+            "url": "https://naob.no/ordbok/masurka",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01886",
+      "headword": "polka",
+      "original_forms": [
+        "polka"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rask pardans i todelt takt med tsjekkisk opphav.",
+      "sources": [
+        {
+          "title": "NAOB – polka",
+          "url": "https://naob.no/ordbok/polka",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk eller fransk, fra tsjekkisk polka eller pulka; opphavet er ikke entydig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – polka",
+            "url": "https://naob.no/ordbok/polka",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01887",
+      "headword": "tussefløyte",
+      "original_forms": [
+        "tussefløyte"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Folkemusikkinstrument som ligner en blokkfløyte.",
+      "sources": [
+        {
+          "title": "NAOB – tussefløyte",
+          "url": "https://naob.no/ordbok/tussefl%C3%B8yte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens omdanning av tyskfløyte under påvirkning av tuss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tussefløyte",
+            "url": "https://naob.no/ordbok/tussefl%C3%B8yte",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01888",
+      "headword": "slått",
+      "original_forms": [
+        "slått"
+      ],
+      "batches": [
+        "ordskatt_30"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Melodi i norsk folkemusikk, ofte til dans; også høyslått eller det å slå mynt.",
+      "sources": [
+        {
+          "title": "NAOB – slått",
+          "url": "https://naob.no/ordbok/sl%C3%A5tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "musikk_og_dans",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sláttr, avledet av slå.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – slått",
+            "url": "https://naob.no/ordbok/sl%C3%A5tt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -77003,7 +78280,8 @@
     "ordskatt_26": "Ordskatten – handel, pengevesen og markedsplasser",
     "ordskatt_27": "Ordskatten – rettsvesen, tingordninger og samfunnsstyring",
     "ordskatt_28": "Ordskatten – folketro, mytologi og forestillingsverden",
-    "ordskatt_29": "Ordskatten – fortellerkunst, kvad, sagaer og muntlig tradisjon"
+    "ordskatt_29": "Ordskatten – fortellerkunst, kvad, sagaer og muntlig tradisjon",
+    "ordskatt_30": "Ordskatten – norsk folkemusikk, instrumenter og dans"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
