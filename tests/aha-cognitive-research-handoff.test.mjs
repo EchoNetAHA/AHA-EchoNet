@@ -306,3 +306,45 @@ test("register rejects incomplete followup transaction and stale revision withou
  assert.equal((await f.register.appendReviewedContestWithFollowups(p.event,p.followups,p.revision-1)).status,"conflict");
  assert.equal((await f.register.snapshot()).events.length,3);
 });
+
+import {previewPublicResearchCollection,runPublicResearchCollection} from "../server/ahaResearchPublicCollection.js";
+async function publicCollectionFixture(t){
+ const context=await planFixture(),p=planCognitiveResearchPortfolio(context),directory=await mkdtemp(join(tmpdir(),"aha-public-collection-"));
+ t.after(()=>rm(directory,{recursive:true,force:true}));
+ const input={context,researchId:p.bindings[0].researchId,optionId:p.portfolio.plan.selected[0].id,sourcePlan:["epa-adapting-heat"],reviewRef:"synthetic-source-plan"};
+ const preview=previewPublicResearchCollection(input);
+ assert.equal(preview.status,"awaiting_collection_review");
+ return {input,directory,approval:{...preview.preview,executionReviewRef:"synthetic-execution"}};
+}
+test("selected non-RFC public source archives once through existing journal and replays",async t=>{
+ const f=await publicCollectionFixture(t);let calls=0;
+ const args={...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async(url,opts)=>{
+  calls++;assert.equal(url,"https://www.epa.gov/heatislands/adapting-heat");assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");
+  return new Response("<html><main><p>Synthetic public research fixture only.</p></main></html>",{headers:{"content-type":"text/html"}});
+ }};
+ const a=await runPublicResearchCollection(args),b=await runPublicResearchCollection(args);
+ assert.equal(a.status,"awaiting_factual_review");assert.equal(a.receipts.length,1);assert.equal(a.sourceRequests,1);assert.equal(b.sourceRequests,0);assert.deepEqual(b.receipts,a.receipts);assert.equal(calls,1);
+ assert.equal(a.verifiedObservations,0);assert.equal(a.publicationAllowed,false);
+});
+test("unselected options, arbitrary URLs and missing approval cannot collect",async t=>{
+ const f=await publicCollectionFixture(t);
+ assert.equal(previewPublicResearchCollection({...f.input,optionId:"unknown"}).status,"blocked");
+ assert.equal(previewPublicResearchCollection({...f.input,sourcePlan:["https://example.org/"]}).status,"blocked");
+ assert.equal((await runPublicResearchCollection({...f,readCurrent:async()=>f.input,fetcher:()=>{throw Error("unexpected");}})).status,"blocked");
+});
+test("revocation before transport prevents source request and holds reservation",async t=>{
+ const f=await publicCollectionFixture(t);let reads=0,calls=0;
+ const result=await runPublicResearchCollection({...f,networkApproved:true,readCurrent:async()=>{
+  if(++reads===1)return f.input;
+  return {...f.input,context:{...f.input.context,documents:f.input.context.documents.map(d=>({...d,public_research_approved:false}))}};
+ },fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(result.status,"blocked");assert.equal(calls,0);
+});
+test("revocation during transport suppresses return without deleting archive",async t=>{
+ const f=await publicCollectionFixture(t);let input=f.input;
+ const result=await runPublicResearchCollection({...f,networkApproved:true,readCurrent:async()=>input,fetcher:async()=>{
+  input={...f.input,context:{...f.input.context,documents:f.input.context.documents.map(d=>({...d,public_research_approved:false}))}};
+  return new Response("<html><main><p>Synthetic archive only.</p></main></html>",{headers:{"content-type":"text/html"}});
+ }});
+ assert.equal(result.status,"blocked");assert.equal(result.sourceRequests,1);assert.deepEqual(result.receipts,[]);
+});
