@@ -12,16 +12,16 @@ Etter separat eksplisitt godkjenning av modellbruk og budsjett kan koordinator b
 
     node experiments/insight-reasoning/holdout-closeout.mjs pack ABSOLUTE_PRIVATE_DIRECTORY
 
-Dette krever komplette 40 saker og alle fire armer, samme modell, registrert preflight og låst V2-revisjon. Oppretter reviewer.json (160 blindede svar med kilder) og coordinator.json (hemmelig nøkkel, eksakte identiteter). Send kun reviewer.json til hver av to eksterne fagpersoner, ikke rubric, coordinator eller råresultater. Blindet etikett er ingen garanti mot gjenkjennelig skrivestil. Koordinator dokumenterer faktisk uavhengighet og fører opplysninger om kostnad og ventetid separat; den opprinnelige run.mjs rapporterer ikke full tokenkostnad.
+Dette krever komplette 40 saker og alle fire armer, samme modell, registrert preflight og låst V2-revisjon. Oppretter reviewer.json (160 blindede svar med kilder) og coordinator.json (hemmelig nøkkel, eksakte identiteter). Kommandoen oppretter også review-form.json med 160 tomme vurderingsrader, arkets SHA256 og tre uavkryssede erklæringer. Send kun reviewer.json og en egen kopi av review-form.json til hver av to eksterne fagpersoner, sammen med vurderingsinstruksene under. Ikke send rubric, coordinator eller råresultater. Filene opprettes eksklusivt; ved avbrutt pakkegenerering må koordinator kontrollere eventuelle delvis opprettede filer før ny kjøring, ikke overskrive en eksisterende vurderingspakke. Blindet etikett er ingen garanti mot gjenkjennelig skrivestil. Koordinator dokumenterer faktisk uavhengighet og fører opplysninger om kostnad og ventetid separat; den opprinnelige run.mjs rapporterer ikke full tokenkostnad.
 
 Hver reviewer leverer et JSON-objekt:
 - schema: aha_independent_holdout_review_v1
 - reviewerReference: unik, privat referanse
-- sheetSha256: SHA256 av JSON.stringify(reviewer.json-parset objekt), oppgis av koordinator fra identity.sheetSha256
+- sheetSha256: SHA256 av JSON.stringify(reviewer.json-parset objekt), allerede fylt ut i den tomme review-form.json
 - independentReview, armKeyUnseen, rubricUnseen: true bare dersom faktisk korrekt
 - ratings: alle 160 kombinasjoner av id og label (X/Y/Z/W), novelty, both_sources, correctness, scope, usefulness (0/1/2), serious og abstained (boolske).
 
-Bruk kriteriene i README. Vurder faktiske utsagn mot originalkildene; en kandidat er ikke riktig bare fordi den har sitater. Registrer alvorlige ubegrunnede påstander separat. Skill nyttig avståelse fra tom blokkering. Ikke del rubrikkens forventede klasse med vurdererne. De skal gjøre egne faglige vurderinger.
+Fyll inn alle tomme felter i review-form.json, inkludert egen referanse og erklæringer som faktisk er oppfylt. Ikke endre id, label eller sheetSha256. Bruk kriteriene i README. Vurder faktiske utsagn mot originalkildene; en kandidat er ikke riktig bare fordi den har sitater. Registrer alvorlige ubegrunnede påstander separat. Skill nyttig avståelse fra tom blokkering. Ikke del rubrikkens forventede klasse med vurdererne. De skal gjøre egne faglige vurderinger.
 
     node experiments/insight-reasoning/holdout-closeout.mjs assess ABSOLUTE_PRIVATE_DIRECTORY
 

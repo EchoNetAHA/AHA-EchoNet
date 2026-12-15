@@ -29,6 +29,12 @@ export function prepareHoldoutReview({development,corpus,labels,attestation,regi
  const identity={schema:"aha_holdout_closeout_binding_v1",preflightSha256:hash(preflight),rubricSha256:hash(labels),resultsSha256:hash(rows),sheetSha256:hash(sheet),armKeySha256:hash(pack.key),model,V2Revision:V2_REVISION,declaredModelCalls:rows.reduce((n,r)=>n+r.calls+r.legacy_v2.calls,0),cases:40,arms:4};
  return {sheet,identity,pack};
 }
+// The reviewer receives only the blinded sheet and an empty form. No arm
+// mapping, expected class, reviewer identity, or assent is prefilled.
+export function buildBlankHoldoutReview(sheet){
+ if(sheet?.schema!=="aha_holdout_blind_sheet_v1"||!Array.isArray(sheet.cases)||sheet.cases.length!==40||new Set(sheet.cases.map(c=>c?.id)).size!==40||sheet.cases.some(c=>typeof c?.id!=="string"||!/^H[0-9]{2}$/.test(c.id)||!Array.isArray(c.answers)||c.answers.length!==4||c.answers.some((a,i)=>a?.label!==labels4[i]||typeof a.text!=="string")))fail("invalid_blind_sheet");
+ return {schema:"aha_independent_holdout_review_v1",reviewerReference:"",sheetSha256:hash(sheet),independentReview:false,armKeyUnseen:false,rubricUnseen:false,ratings:sheet.cases.flatMap(c=>c.answers.map(a=>({id:c.id,label:a.label,novelty:null,both_sources:null,correctness:null,scope:null,usefulness:null,serious:null,abstained:null})))};
+}
 export function assessHoldoutCloseout({prepared,reviews,labels}={}){
  const {identity,pack,sheet}=prepared??{};
  if(identity?.schema!=="aha_holdout_closeout_binding_v1"||identity.sheetSha256!==hash(sheet)||identity.armKeySha256!==hash(pack?.key)||pack.key.length!==40||pack.errors.length||!Array.isArray(labels)||labels.length!==40||identity.rubricSha256!==hash(labels))fail("invalid_closeout_binding");
@@ -81,7 +87,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   if(mode==="pack"){
    await writeNew(join(dir,"coordinator.json"),{secret,identity:prepared.identity});
    await writeNew(join(dir,"reviewer.json"),prepared.sheet);
-   console.log(JSON.stringify({status:"blind_sheet_created",cases:40,answers:160,publicationAllowed:false}));
+   await writeNew(join(dir,"review-form.json"),buildBlankHoldoutReview(prepared.sheet));
+   console.log(JSON.stringify({status:"blind_sheet_created",cases:40,answers:160,blankReviewFormCreated:true,publicationAllowed:false}));
   }else{
    if(hash(saved.identity)!==hash(prepared.identity)||hash(await json("reviewer.json"))!==prepared.identity.sheetSha256)fail("review_inputs_changed");
    const reviews=await Promise.all([json("reviewer-1.json"),json("reviewer-2.json")]);

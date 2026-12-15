@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {loadFrozenDevelopment,preflightHoldout} from "../experiments/insight-reasoning/evaluation-preflight.mjs";
-import {prepareHoldoutReview,assessHoldoutCloseout} from "../experiments/insight-reasoning/holdout-closeout.mjs";
+import {prepareHoldoutReview,assessHoldoutCloseout,buildBlankHoldoutReview} from "../experiments/insight-reasoning/holdout-closeout.mjs";
 import {V2_REVISION} from "../experiments/insight-reasoning/legacy-v2.mjs";
 async function fixture(){
  const development=await loadFrozenDevelopment();
@@ -49,4 +49,17 @@ test("positive blocked output cannot be counted as a useful candidate",async()=>
  for(const r of f.reviews)r.sheetSha256=prepared.identity.sheetSha256;
  const result=assessHoldoutCloseout({...f,prepared});
  assert.equal(result.reports[0].noncandidateUsefulRatings,1);assert.equal(result.reports[0].eligibleReasoningUseful,15);assert.equal(result.proposedThresholdsMet,false);
+});
+
+test("reviewer handoff contains exactly 160 unanswered ratings, no arm key or expected classes",async()=>{
+ const f=await fixture(),form=buildBlankHoldoutReview(f.prepared.sheet);
+ assert.equal(form.sheetSha256,f.prepared.identity.sheetSha256);
+ assert.equal(form.ratings.length,160);
+ assert.equal(new Set(form.ratings.map(r=>r.id+":"+r.label)).size,160);
+ assert.equal(form.reviewerReference,"");assert.equal(form.independentReview,false);
+ assert.equal(form.armKeyUnseen,false);assert.equal(form.rubricUnseen,false);
+ assert.ok(form.ratings.every(r=>["novelty","both_sources","correctness","scope","usefulness","serious","abstained"].every(k=>r[k]===null)));
+ for(const forbidden of ["Synthetic expected answer","Synthetic reviewer","pre_review","legacy_v2","armKeySha256","rubricSha256","baseline","privateRubricMarker"])assert.ok(!JSON.stringify(form).includes(forbidden));
+ assert.throws(()=>assessHoldoutCloseout({...f,reviews:[{...form,reviewerReference:"A"},{...form,reviewerReference:"B"}]}),/complete_blind_review_required/);
+ assert.throws(()=>buildBlankHoldoutReview({...f.prepared.sheet,cases:f.prepared.sheet.cases.slice(1)}),/invalid_blind_sheet/);
 });
