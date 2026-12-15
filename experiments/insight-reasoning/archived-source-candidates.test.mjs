@@ -24,3 +24,9 @@ test("unsafe registry and invalid limit refused",()=>{
  assert.throws(()=>buildArchivedCandidates(packet,{...options,validateRegistry:()=>false}),/invalid_registry/);
  assert.throws(()=>buildArchivedCandidates(packet,{...options,limit:13}),/invalid_candidate_options/);
 });
+
+test("second catalog publisher uses same candidate contract",()=>{
+ const p={...packet,source:{...packet.source,id:"cdc-heat-older-adults",url:"https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html"},blocks:[{...packet.blocks[0],id:"cdc-heat-older-adults:1"}]};
+ assert.equal(buildArchivedCandidates(p,options).counts.candidates,1);
+ assert.throws(()=>buildArchivedCandidates({...p,source:{...p.source,url:packet.source.url}},options),/invalid_archived_packet/);
+});

@@ -3,6 +3,7 @@
 import {createHash} from "node:crypto";
 import {readFile,writeFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
+import {publicSourceEntry} from "./public-source-collector.mjs";
 const hash=x=>createHash("sha256").update(x).digest("hex");
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const fail=s=>{throw Error(s)};
@@ -11,7 +12,7 @@ export function buildArchivedCandidates(packet,{registry,validateRegistry,limit=
  if(typeof validateRegistry!=="function"||validateRegistry(registry)!==true||registry.mode!=="inventory-only"||registry.policy?.writeEnabled!==false)fail("invalid_registry");
  const target=registry.surfaces.find(s=>s.id==="innsiktsmotor"&&s.products.includes("premisser")&&s.writeEnabled===false);
  if(!target||!Number.isInteger(limit)||limit<1||limit>12||typeof question!=="string"||!question.trim()||question.length>1000)fail("invalid_candidate_options");
- if(packet?.schema!=="aha_archived_source_blocks_v1"||packet.semantic_status!=="not_reviewed"||packet.publication_allowed!==false||packet.source?.id!=="epa-adapting-heat"||packet.source?.url!=="https://www.epa.gov/heatislands/adapting-heat"||!sha(packet.source.sha256)||!Array.isArray(packet.blocks)||packet.blocks.length<1||packet.blocks.length>128)fail("invalid_archived_packet");
+ if(packet?.schema!=="aha_archived_source_blocks_v1"||packet.semantic_status!=="not_reviewed"||packet.publication_allowed!==false||!publicSourceEntry(packet.source?.id)||packet.source?.url!==publicSourceEntry(packet.source.id).url||!sha(packet.source.sha256)||!Array.isArray(packet.blocks)||packet.blocks.length<1||packet.blocks.length>128)fail("invalid_archived_packet");
  const terms=words(question),seen=new Set(),all=[];
  for(const [i,b] of packet.blocks.entries()){
   if(b.id!==packet.source.id+":"+(i+1)||b.locator?.block_index!==i+1||typeof b.locator.heading!=="string"||b.locator.heading.length>200||typeof b.text!=="string"||b.text.length<30||b.text.length>2000||!sha(b.text_sha256)||hash(b.text)!==b.text_sha256)fail("invalid_source_block");
