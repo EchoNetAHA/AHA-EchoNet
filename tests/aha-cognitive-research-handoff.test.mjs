@@ -732,3 +732,13 @@ test("schedule rejects edited approval and missing network authorization",async 
  assert.equal((await tickResearchSchedule({...args,schedule:{...f.schedule,intervalMinutes:5}})).status,"blocked");
  assert.equal((await tickResearchSchedule({...args,networkApproved:false})).status,"blocked");assert.equal(calls,0);
 });
+
+import {exportResearchOperation} from "../server/ahaResearchSchedule.js";
+test("status export contains actual durable round history and bounded budget only",async t=>{
+ const f=await scheduleFixture(t),args={...f,fetcher:async url=>crossrefResponse(url,[])};
+ await tickResearchSchedule(args);await tickResearchSchedule({...args,now:f.now+1800000});
+ const x=exportResearchOperation({...f,now:f.now+1800001});
+ assert.equal(x.schema,"aha_research_operation_v1");assert.equal(x.status,"finished");assert.equal(x.rounds,2);assert.deepEqual(x.history.map(h=>h.round),[2,1]);assert.equal(x.lastResult.budget.charged,2);
+ assert.ok(!JSON.stringify(x).includes(f.filename));assert.ok(!JSON.stringify(x).includes("synthetic-schedule"));
+ assert.equal(exportResearchOperation({...f,operatorApproved:false}).status,"blocked");
+});
