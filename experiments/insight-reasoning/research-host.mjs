@@ -93,10 +93,10 @@ export async function preflightResearchHost({configFile,checkout=process.cwd(),n
  if(generatorRoot!==root)fail("host_generator_checkout_mismatch");
  if(config.maxSourceRequests>0&&networkOptIn!==true)fail("host_network_opt_in_required");
  if(testAcquisition!==undefined&&config.delivery)fail("host_test_delivery_forbidden");
- const lockNames=["research-host.lock","integrated-research.lock","network-history/history.lock"];
- for(const name of lockNames){
+ const checkLocks=async names=>{for(const name of names){
   try{await lstat(join(directory,name));fail("host_operator_lock_review_required");}catch(e){if(e.code!=="ENOENT")throw e;}
- }
+ }};
+ await checkLocks(["research-host.lock","integrated-research.lock","network-history/history.lock"]);
  for(const name of ["orchestration.sqlite","continuation.sqlite"]){
   const f=await lstat(join(cycleDirectory,name));
   if(!f.isFile()||f.isSymbolicLink())fail("host_private_path_required");
@@ -109,6 +109,13 @@ export async function preflightResearchHost({configFile,checkout=process.cwd(),n
  const context={report,approvals:config.approvals,allowTestReport};
  const binding=validateV32ConceptBindings({context,subscriptions:config.subscriptions,conceptBindings:config.conceptBindings});
  const lane=join(directory,"generator-v32",report.checkpointDigest);
+ await checkLocks([join("generator-v32",report.checkpointDigest,"cognitive.lock"),join("generator-v32-reviews",report.checkpointDigest,"review-history.lock")]);
+ let recursive=null;
+ if(!report.pending&&!report.reserved&&!report.failed){
+  let exists=false;
+  try{const f=await lstat(join(cycleDirectory,"recursive.sqlite"));if(!f.isFile()||f.isSymbolicLink())fail("host_private_path_required");exists=true;}catch(e){if(e.code!=="ENOENT")throw e;}
+  if(exists){const {rows}=get("recursive-discovery").readRecursive(cycleDirectory,testAcquisition);recursive=Object.fromEntries(["pending","reserved","retrieved","failed"].map(state=>[state,rows.filter(r=>r.state===state).length]));}
+ }
  let worker=null;
  try{worker=await readPersistentResearchAgenda({directory:lane});}catch(e){if(e.code!=="ENOENT")throw e;}
  const policy=config.workControl??{schema:"aha_work_control_v1",acquisitionMode:"ordinary",mappings:[]};
@@ -120,7 +127,8 @@ export async function preflightResearchHost({configFile,checkout=process.cwd(),n
  const status=await readStatus(directory);
  const current=validateConfig(await privateJson(configFile,1_000_000));
  if(hash(current)!==hash(config))fail("host_input_changed");
- return {health:report.mode==="injected-test"?"test_only":"preflight_ready",mode:report.mode,workerInitialized:worker!==null,hostStatus:status?.status??"not_started",sources:{retrieved:report.retrieved,pending:report.pending,reserved:report.reserved,failed:report.failed,approved:binding.approvedDocuments},staleBindings:binding.staleBindings,staleMappings:selected?.staleMappings??0,acquisitionMode:policy.acquisitionMode,maxSourceRequests:config.maxSourceRequests,historyEnabled:config.networkHistory!==undefined,deliveryConfigured:config.delivery!==undefined,operatorReviewRequired:report.reserved>0||report.failed>0||status?.status==="running",sourceRequests:0,modelCalls:0,publicationAllowed:false};
+ const operatorReviewRequired=report.reserved>0||report.failed>0||(recursive?.reserved??0)>0||(recursive?.failed??0)>0||status?.status==="running";
+ return {health:operatorReviewRequired?"operator_review_required":report.mode==="injected-test"?"test_only":"preflight_ready",mode:report.mode,workerInitialized:worker!==null,hostStatus:status?.status??"not_started",sources:{retrieved:report.retrieved,pending:report.pending,reserved:report.reserved,failed:report.failed,approved:binding.approvedDocuments},staleBindings:binding.staleBindings,staleMappings:selected?.staleMappings??0,acquisitionMode:policy.acquisitionMode,maxSourceRequests:config.maxSourceRequests,historyEnabled:config.networkHistory!==undefined,deliveryConfigured:config.delivery!==undefined,recursive,operatorReviewRequired,sourceRequests:0,modelCalls:0,publicationAllowed:false};
 }
 export async function readResearchHostHealth({configFile,checkout=process.cwd(),now=Date.now()}={}){
  const {directory}=await loadHost(configFile,checkout);return assessResearchHost(await readStatus(directory),now);
