@@ -7,3 +7,7 @@
 Motorens standardadresse hentes fra eksisterende ahaConfig.js. Ingen analysekall skjer ved innlasting. Etter vellykket analyse kan redaksjonen eksportere resultatet og den eksakte originalkildefilen separat. Originalen holdes i arbeidsrommets minne, hashkontrolleres mot resultatet og lastes bare ned ved eksplisitt klikk. Ingen automatisk lagring. Filimport har sekvensvern slik at en treg gammel import ikke overskriver en nyere. Live helse og betalt analyse er ikke verifisert.
 
 Samordnet med analysefokus for ideologiske premisser i main; ingen av de to arbeidsflytene fjernes.
+
+## Tidsoppløsning
+
+Importen godtar eksisterende årspunkter `{year,value}` uendret, og eksplisitte `frequency: monthly` / `quarterly` med `{period,value}` i format YYYY-MM / YYYY-Qn. Streng kronologisk rekkefølge og unike perioder; negative verdier krever `value_domain: signed`. Ingen konvertering til årsgjennomsnitt. Referansestatus og krav om primærkilde, eksplisitt analysekall og redaksjonell godkjenning er uendret.
