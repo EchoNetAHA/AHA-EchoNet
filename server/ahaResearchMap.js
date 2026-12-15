@@ -86,3 +86,10 @@ export async function stageResearchMapFollowups({register,readCurrent,approval,e
   return {status:"staging_report",...result,publicationAllowed:false,canonicalWrite:false,graphWrite:false,automaticExecution:false};
  }catch{return blocked("followup_staging_failed");}
 }
+
+// Minimal, inert browser projection; never exports archive bytes or approvals.
+export function exportResearchMap(args){
+ const p=previewResearchMap(args);
+ if(p.status!=="research_map_ready_for_review")return p;
+ return {schema:"aha_research_map_export_v1",mapDigest:p.mapDigest,publicationAllowed:false,graphWrite:false,nodes:p.graph.nodes.map(({id,nodeType,label,revision})=>({id,nodeType,label,revision})),edges:p.graph.edges.map(({id,from,to,relationType})=>({id,from,to,relationType}))};
+}

@@ -625,3 +625,11 @@ test("explicit map gap staging uses existing durable register and is idempotent"
  const changed={...f,cases:f.cases.map(c=>({...c,followupQuestion:"Changed question"}))};
  assert.equal((await stageResearchMapFollowups({...args,readCurrent:async()=>changed})).reason,"map_approval_mismatch");
 });
+
+import {exportResearchMap} from "../server/ahaResearchMap.js";
+test("browser export is derived from actual revalidated map and omits review payloads",async t=>{
+ const input=await mapFixture(t),p=previewResearchMap(input),x=exportResearchMap(input);
+ assert.equal(x.schema,"aha_research_map_export_v1");assert.equal(x.mapDigest,p.mapDigest);assert.equal(x.nodes.length,p.graph.nodes.length);
+ assert.ok(x.nodes.every(n=>Object.keys(n).sort().join(",")==="id,label,nodeType,revision"));assert.ok(x.edges.every(e=>Object.keys(e).sort().join(",")==="from,id,relationType,to"));
+ assert.equal(exportResearchMap({...input,editorialApproval:false}).status,"blocked");
+});
