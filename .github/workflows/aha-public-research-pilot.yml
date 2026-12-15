@@ -1,0 +1,60 @@
+name: AHA public research pilot
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/aha-public-research-pilot.yml'
+      - 'scripts/run-aha-public-research-pilot.mjs'
+      - 'tests/aha-cognitive-public-pilot.test.mjs'
+  workflow_dispatch:
+    inputs:
+      acknowledgement:
+        description: 'RUN_ONE_PUBLIC_CROSSREF_REQUEST'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: aha-public-research-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-cognitive-public-pilot.test.mjs
+  live-pilot:
+    # One fixed public query for this same-repository pilot branch only.
+    # No automatic cron, no private data, no model keys or repository writes.
+    if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/public-live-pilot-20261215') || (github.event_name == 'workflow_dispatch' && inputs.acknowledgement == 'RUN_ONE_PUBLIC_CROSSREF_REQUEST') }}
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Run one actual metadata request through the approved scheduler
+        env:
+          AHA_PUBLIC_RESEARCH_PILOT: RUN_ONE_PUBLIC_CROSSREF_REQUEST
+        run: |
+          set -euo pipefail
+          umask 077
+          node scripts/run-aha-public-research-pilot.mjs "$RUNNER_TEMP/aha-public-pilot" | tee "$RUNNER_TEMP/aha-public-pilot-report.json"
+          node scripts/run-aha-public-research-pilot.mjs "$RUNNER_TEMP/aha-public-pilot" | tee "$RUNNER_TEMP/aha-public-pilot-replay.json"
+          node -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));if(a.sourceRequests!==1||b.sourceRequests!==0||a.candidateCount<1||a.modelCalls!==0||a.publicationAllowed!==false||JSON.stringify(a.candidateDois)!==JSON.stringify(b.candidateDois))process.exit(1)' "$RUNNER_TEMP/aha-public-pilot-report.json" "$RUNNER_TEMP/aha-public-pilot-replay.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aha-public-research-pilot-summary
+          path: |
+            ${{ runner.temp }}/aha-public-pilot-report.json
+            ${{ runner.temp }}/aha-public-pilot-replay.json
+          if-no-files-found: warn
+          retention-days: 14
