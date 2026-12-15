@@ -1,0 +1,128 @@
+{
+  "schema": "atlas_v17_claim_review_part_02",
+  "status": "bounded_review_not_activation_approval",
+  "checked_on": "2026-12-15",
+  "reviewed_patch_head": "5f298c5bbea88c3fa879606ae11276f1af7bd267",
+  "baseline_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+  "records": [
+    {
+      "id": "general:ekspertmakt_offentlighet",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/04/scientific-advice-for-policy-making_g17a262a/5js33l1jcpwb-en.pdf",
+      "note": "OECD 2015 report printed pp. 5 and 20, rendered page images inspected. Scientific advice is not the sole decision input; uncertainty and legitimate disagreement must be communicated.",
+      "result": "direct_report_page"
+    },
+    {
+      "id": "general:globale_effekter_lokale_konsekvenser",
+      "url": "https://digitallibrary.un.org/record/4008074/files/IPCC_AR6_SYR_LongerReport.pdf#page=76",
+      "note": "Direct IPCC and UN PDF requests failed. Official IPCC indexed full-volume §4.6 excerpt supports context and scale dependent trade-offs; not a new direct reading of the PDF.",
+      "result": "indexed_excerpt_only"
+    },
+    {
+      "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "url": "https://www.brookings.edu/articles/measuring-neighborhood-change-investment-equity-risk/",
+      "note": "Khan, 8 Dec 2026, definitions of gentrification, displacement and equity: investment does not entail either gentrification or displacement. Gentrification specifically includes investment and higher-income in-migration in historically lower-income areas; candidate definition could be more precise.",
+      "result": "direct_passage_revision_recommended"
+    },
+    {
+      "id": "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "url": "https://www.brookings.edu/articles/rise-of-innovation-districts/",
+      "note": "Katz and Wagner introduction defines innovation districts via anchor institutions and companies connected to start-ups. Historical labels in candidate are editorial, not established terms.",
+      "result": "direct_passage"
+    },
+    {
+      "id": "general:distribuert_robusthet_sentralisert",
+      "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+      "note": "OECD critical infrastructure chapter distinguishes robustness and redundancy; reserve systems must sustain function after failure. Separate communications report accessed only as abstract, not full report.",
+      "result": "direct_passage_plus_abstract"
+    },
+    {
+      "id": "general:overvaking_tillit",
+      "url": "https://www.datatilsynet.no/personvern-pa-ulike-omrader/overvaking-og-sporing/kameraovervaking/informasjon-og-sletting/",
+      "note": "Datatilsynet 19 Jan 2026, Informasjon, paragraphs on signage, purpose and controller. Private home/garden exception noted; candidate should qualify scope as organizational surveillance. Source not evidence of effect on trust.",
+      "result": "direct_passage_revision_recommended"
+    },
+    {
+      "id": "general:kunstig_lys_naturlig",
+      "url": "https://www.energy.gov/cmei/buildings/zeb-technologies-lighting-daylighting",
+      "note": "US DOE 29 Aug 2022: integrated electric lighting and daylight, balancing adequate illumination against glare and heat.",
+      "result": "direct_passage"
+    },
+    {
+      "id": "general:offentlig_ansvar_privat_leveranse",
+      "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/risk-allocation-and-pricing-approaches-guidance-note-html",
+      "note": "UK guidance updated 5 Nov 2026 §4.1.8: public accountability despite contractual allocation of risk. Not a Norwegian legal finding.",
+      "result": "direct_passage"
+    },
+    {
+      "id": "general:beredskapsmargin_effektivisering",
+      "url": "https://www.oecd.org/en/publications/good-governance-for-critical-infrastructure-resilience_02f0e5a0-en/full-report/component-6.html",
+      "note": "OECD chapter on redundancy and reserve capacity; Green Book 2026 overview and ch.7 on costs, risks and distribution. No guaranteed net benefits.",
+      "result": "direct_passage"
+    },
+    {
+      "id": "general:lov_sosial_toleranse",
+      "url": "https://plato.stanford.edu/entries/social-norms/",
+      "note": "SEP Social Norms introduction distinguishes informal and legal rules. Candidate applies that analytical distinction, not specific legal advice.",
+      "result": "direct_passage"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "soc108-q5",
+      "url": "https://iep.utm.edu/schutz/",
+      "section": "2, second-level constructs",
+      "assessment": "Correct answer and constructed scenario consistent with first-level actor understanding."
+    },
+    {
+      "id": "soc113-q08",
+      "url": "https://iep.utm.edu/schutz/",
+      "section": "2, subjective meaning and adequacy",
+      "assessment": "Correct answer and constructed scenario consistent with second-level scholarly model."
+    },
+    {
+      "id": "soc108-q10",
+      "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+      "section": "Origins of Institutionalization",
+      "assessment": "Repeated activity becomes routine; distractors concern other processes. Correct answer supported."
+    }
+  ],
+  "metadata": [
+    {
+      "id": "meta:ideal_vs_drift",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:faglig_integritet_vs_systempress",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:synlighet_vs_substans",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:autonomi_vs_lojalitet",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:menneske_vs_organisasjon",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:mening_vs_reproduksjon",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    },
+    {
+      "id": "meta:utvikling_vs_stabilitet",
+      "assessment": "New interpretive metadata consistent with the existing poles and nuance; not recovered original wording. Provenance must remain unchanged."
+    }
+  ],
+  "limitations": [
+    "Two article precision recommendations above are not yet applied to patch.",
+    "IPCC direct page access failed this round; previous evidence retained, no fresh visual verification.",
+    "No blanket full-text or independent human signoff. Existing candidate remains inactive."
+  ]
+}
