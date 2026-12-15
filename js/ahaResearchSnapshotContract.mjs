@@ -33,7 +33,10 @@ export function validateResearchSnapshot(input){
  if(questions>512||events>2048)fail();
  const workStatus=input.workStatus===undefined?undefined:validateResearchWorkStatus(input.workStatus,input.exportedAt);
  const networkHistory=input.networkHistory===undefined?undefined:validateNetworkHistory(input.networkHistory,input.exportedAt);
- if(networkHistory&&(!workStatus||networkHistory.mode!==workStatus.mode||networkHistory.observations.at(-1).at!==workStatus.observedAt))fail();
+ if(networkHistory){
+  const latest=networkHistory.observations.at(-1);
+  if(!workStatus||networkHistory.mode!==workStatus.mode||latest.at!==workStatus.observedAt||latest.counts.topics!==collections.length||latest.counts.sources!==collections.reduce((n,c)=>n+c.documents.length,0)||latest.counts.questions!==questions||latest.counts.reviewEvents!==events)fail();
+ }
  return {schema:input.schema,exportedAt:input.exportedAt,live:false,publicationAllowed:false,collections,...(workStatus===undefined?{}:{workStatus}),...(networkHistory===undefined?{}:{networkHistory})};
 }
 
@@ -68,8 +71,8 @@ export function validateResearchWorkStatus(s,exportedAt){
 }
 
 
-const historyKeys=["topics","sources","questions","edges","questionStates","parentSets","reviewEvents","reviewStates"];
-const historyLimits={topics:64,sources:4096,questions:512,edges:2016,questionStates:512,parentSets:512,reviewEvents:2048,reviewStates:2048};
+const historyKeys=["topics","sources","questions","edges","edgeSets","questionStates","parentSets","reviewEvents","reviewStates"];
+const historyLimits={topics:64,sources:4096,questions:512,edges:2016,edgeSets:2016,questionStates:512,parentSets:512,reviewEvents:2048,reviewStates:2048};
 // A bounded aggregate observation series, not an authenticated event ledger.
 export function validateNetworkHistory(h,exportedAt){
  if(h?.schema!=="aha_network_history_view_v1"||!["public-read-only-continuation","injected-test"].includes(h.mode)||h.publicationAllowed!==false||!time(exportedAt)||!Array.isArray(h.observations)||h.observations.length<1||h.observations.length>64)fail();
@@ -77,7 +80,7 @@ export function validateNetworkHistory(h,exportedAt){
  const observations=h.observations.map(o=>{
   if(!time(o?.at)||o.at>exportedAt||previous&&o.at<=previous.at||typeof o.baselineReset!=="boolean")fail();
   const c=counts(o.counts,historyKeys);
-  if(historyKeys.some(k=>c[k]>historyLimits[k])||c.questions!==c.questionStates||c.questions!==c.parentSets||c.reviewEvents!==c.reviewStates||c.edges>c.topics*(c.topics-1)/2)fail();
+  if(historyKeys.some(k=>c[k]>historyLimits[k])||c.edges!==c.edgeSets||c.questions!==c.questionStates||c.questions!==c.parentSets||c.reviewEvents!==c.reviewStates||c.edges>c.topics*(c.topics-1)/2)fail();
   let changes=null;
   if(o.baselineReset){if(o.changes!==null)fail();}
   else{
