@@ -1,0 +1,254 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {reviewCognitiveReceipts} from "../server/ahaResearchCognitiveReview.js";
+import {previewCognitiveAcquisition,runCognitiveAcquisition} from "../server/ahaResearchCognitiveAcquisition.js";
+import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
+import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
+import {emptyResearchAgenda,enqueueResearch,changeResearch} from "../experiments/insight-reasoning/research-agenda.mjs";
+import {previewCognitiveResearchQueue,planCognitiveResearchPortfolio} from "../server/ahaResearchCognitiveHandoff.js";
+const require=createRequire(import.meta.url);
+const {validateRegistry}=require("../scripts/knowledge-generator-registry.cjs");
+const registry=JSON.parse(await readFile(new URL("../data/kunnskapsgenerator/registry.v1.json",import.meta.url),"utf8"));
+const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce older residents' exposure.",bridge:"The two sources describe cooling and vulnerability.",limitation:"No measured local health outcome.",alternative:"Indoor cooling may be more accessible.",next_check:"Compare exposure and health outcomes for different cooling measures."};
+const targets=[{surface_id:"innsiktsmotor",product:"premisser"},{surface_id:"regjeringsbibliotek",product:"forskning"}];
+async function fixture(){
+ const c={...(await prepareHeatCase()).context,curation:heatCase.reference,proposal};
+ const a=enqueueResearch({...c,agenda:emptyResearchAgenda(),now:3});
+ assert.equal(a.status,"registered");
+ const b=changeResearch({agenda:a.agenda,documents:c.documents,id:a.id,to:"queued",now:4});
+ assert.equal(b.status,"updated");
+ return {agenda:b.agenda,documents:c.documents,registry,validateRegistry,selections:[{id:a.id,targets}],asOf:"2026-12-15",editorialApproval:true};
+}
+test("approved cognitive question reaches real shared queue and actual registry, without evidence or writes",async()=>{
+ const c=await fixture(),before=JSON.stringify(c.agenda),r=previewCognitiveResearchQueue(c);
+ assert.equal(r.status,"awaiting_resource_assessment");assert.equal(r.queue.unassessed.length,1);assert.equal(r.queue.assessed.length,0);
+ assert.equal(r.queue.unassessed[0].question,proposal.next_check);assert.equal(r.queue.unassessed[0].products.length,2);
+ assert.equal(r.bindings[0].gapId,r.queue.unassessed[0].id);assert.equal(r.bindings[0].researchId,c.selections[0].id);
+ assert.equal(r.verifiedObservations,0);assert.equal(r.modelCalls,0);assert.equal(r.sourceRequests,0);assert.equal(r.writeEnabled,false);assert.equal(r.publicationAllowed,false);
+ assert.equal(JSON.stringify(c.agenda),before);
+});
+test("exact repeated request and reordered routes preserve identities",async()=>{
+ const c=await fixture(),a=previewCognitiveResearchQueue(c),b=previewCognitiveResearchQueue({...c,selections:[{...c.selections[0],targets:[...targets].reverse()}]});
+ assert.deepEqual(a,b);
+});
+test("changed budget keeps gap identity but changes request digest",async()=>{
+ const c=await fixture(),a=previewCognitiveResearchQueue(c),b=previewCognitiveResearchQueue({...c,selections:[{...c.selections[0],sourceBudget:5}]});
+ assert.equal(a.bindings[0].gapId,b.bindings[0].gapId);assert.notEqual(a.bindings[0].requestDigest,b.bindings[0].requestDigest);
+});
+test("private, revoked, edited or incomplete source inventory cannot project a gap",async()=>{
+ const c=await fixture();
+ for(const patch of [{public_research_approved:false},{revision:"different"},{meta:{private:true}}]){
+  const r=previewCognitiveResearchQueue({...c,documents:[{...c.documents[0],...patch},c.documents[1]]});
+  assert.equal(r.status,"blocked");assert.equal(r.queue,null);
+ }
+ assert.equal(previewCognitiveResearchQueue({...c,documents:c.documents.slice(0,1)}).status,"blocked");
+});
+test("unapproved and nonqueued tasks never reach shared queue",async()=>{
+ const c=await fixture();
+ assert.equal(previewCognitiveResearchQueue({...c,editorialApproval:false}).status,"blocked");
+ assert.equal(previewCognitiveResearchQueue({...c,agenda:{...c.agenda,rows:c.agenda.rows.map(r=>({...r,state:"proposed"}))}}).status,"blocked");
+});
+test("unknown destination, repeated or unknown task and invalid date fail closed",async()=>{
+ const c=await fixture();
+ for(const patch of [{selections:[{...c.selections[0],targets:[{surface_id:"missing",product:"premisser"}]}]},{selections:[...c.selections,...c.selections]},{selections:[{...c.selections[0],id:"unknown"}]},{asOf:"bad"}]){
+  const r=previewCognitiveResearchQueue({...c,...patch});assert.equal(r.status,"blocked");assert.equal(r.queue,null);assert.deepEqual(r.bindings,[]);
+ }
+});
+
+const resources={cost:2,time:3,effort:1};
+const units={cost:"credits",time:"minutes",effort:"points"};
+async function planFixture(){
+ const c=await fixture(),p=previewCognitiveResearchQueue(c),{gapId,requestDigest}=p.bindings[0];
+ const refs={gapId,requestDigest};
+ return {...c,assessments:[{...refs,consequence:4,knowledgeValue:3,sourceReadiness:2,resources,evidenceRef:"explicit-estimate",reviewerRef:"synthetic-editor"}],investigations:[{id:"pilot",covers:[refs],resources,evidenceRef:"estimated-option",reviewerRef:"synthetic-editor"}],budgets:resources,units};
+}
+test("reviewed cognitive request uses existing assessed queue and portfolio planner",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio(c);
+ assert.equal(r.status,"awaiting_execution_review");assert.equal(r.queue.assessed.length,1);assert.equal(r.portfolio.plan.selected.length,1);
+ assert.equal(r.portfolio.plan.coveredGapIds[0],r.bindings[0].gapId);
+ assert.deepEqual(r.portfolio.plan.remaining,{cost:0,time:0,effort:0});
+ assert.equal(r.options[0].id,r.portfolio.plan.selected[0].id);
+ assert.equal(r.verifiedObservations,0);assert.equal(r.resolvedGaps,0);assert.equal(r.sourceRequests,0);assert.equal(r.writeEnabled,false);
+});
+test("no invented assessments and no options for unassessed gaps",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio({...c,assessments:[],investigations:[]});
+ assert.equal(r.queue.unassessed.length,1);assert.equal(r.portfolio.plan.selected.length,0);
+ assert.equal(planCognitiveResearchPortfolio({...c,assessments:[]}).reason,"invalid_or_stale_investigation");
+});
+test("changed request invalidates prior assessment and coverage binding",async()=>{
+ const c=await planFixture(),changed={...c,selections:[{...c.selections[0],sourceBudget:5}]};
+ assert.equal(planCognitiveResearchPortfolio(changed).reason,"invalid_or_stale_assessment");
+ const fresh=previewCognitiveResearchQueue(changed).bindings[0];
+ assert.equal(planCognitiveResearchPortfolio({...changed,assessments:[{...c.assessments[0],requestDigest:fresh.requestDigest}]}).reason,"invalid_or_stale_investigation");
+});
+test("budget caps prevent selection and invalid values fail closed",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio({...c,budgets:{cost:1,time:3,effort:1}});
+ assert.equal(r.portfolio.plan.selected.length,0);
+ assert.equal(planCognitiveResearchPortfolio({...c,budgets:{cost:-1,time:3,effort:1}}).status,"blocked");
+ assert.equal(planCognitiveResearchPortfolio({...c,assessments:[{...c.assessments[0],consequence:5}]}).status,"blocked");
+});
+test("existing running reservation prevents duplicate work and preserves budget",async()=>{
+ const c=await planFixture(),a=planCognitiveResearchPortfolio(c),option=a.portfolio.plan.selected[0];
+ const events=[{id:"e1",action:"start",runId:"run1",reviewRef:"synthetic-approval",option}];
+ const b=planCognitiveResearchPortfolio({...c,events,previousSelectedIds:[option.id]});
+ assert.equal(b.portfolio.plan.selected.length,0);assert.deepEqual(b.portfolio.ledger.reserved,resources);
+ assert.deepEqual(b.portfolio.deferredGapIds,[a.bindings[0].gapId]);assert.deepEqual(b.portfolio.changes.startedSincePrevious,[option.id]);
+});
+test("changed option terms have distinct identity; replay remains deterministic",async()=>{
+ const c=await planFixture(),a=planCognitiveResearchPortfolio(c);
+ assert.deepEqual(planCognitiveResearchPortfolio(c),a);
+ const b=planCognitiveResearchPortfolio({...c,investigations:[{...c.investigations[0],resources:{...resources,cost:1}}]});
+ assert.notEqual(a.options[0].id,b.options[0].id);
+ assert.equal(planCognitiveResearchPortfolio({...c,investigations:[...c.investigations,...c.investigations]}).status,"blocked");
+});
+
+test("source text change under unchanged revision invalidates the resource assessment",async()=>{
+ const c=await planFixture(),changed={...c,documents:c.documents.map((d,i)=>i?d:{...d,text:d.text+" Changed."})};
+ assert.equal(planCognitiveResearchPortfolio(changed).reason,"invalid_or_stale_assessment");
+});
+
+const worker=require("../scripts/knowledge-generator-research-queue.cjs");
+const {catalog,acquire}=require("../scripts/knowledge-generator-source-acquisition.cjs");
+const {createReviewPacket}=require("../scripts/knowledge-generator-review-entry.cjs");
+const response=(url,body)=>{const r=new Response(body,{headers:{"content-type":"text/plain"}});Object.defineProperty(r,"url",{value:url});return r;};
+async function acquisitionFixture(){
+ const context=await planFixture(),p=planCognitiveResearchPortfolio(context),b=p.bindings[0],o=p.portfolio.plan.selected[0];
+ // Synthetic mapping exercises plumbing only; not a claim that RFCs answer the heat hypothesis.
+ const transport=async url=>{const s=catalog.find(x=>x.url===url);return response(url,s.title+"\n"+s.anchor+"\nRFC 2119\n\n\n\n"+(s.id==="rfc8493"?"SHA hash integrity RFC 6234 and RFC 3174":"JSON canonicalization RFC 8259 and RFC 7493"));};
+ const acquisition=(id,options)=>acquire(id,{...options,transport});
+ const report={version:16,mode:"fixed-catalog-live",stage:"source-receipts-ready-for-review",sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+ for(const s of catalog)report.sources.push({id:s.id,status:"done",attempts:1,receipt:await acquisition(s.id)});
+ const packet=await createReviewPacket(report,{acquisition});
+ const mappings=worker.planQueue(packet).candidates.slice(0,3).map(c=>({candidateId:c.id,generatorGapId:c.gapIds[0],researchGapId:b.gapId,requestDigest:b.requestDigest,optionId:o.id,evidenceRef:"synthetic-mapping",reviewerRef:"synthetic-editor"}));
+ return {context,packet,mappings,workerRef:"ef71f4a236c988005480c85afddf9744f54b1221"};
+}
+test("actual V23 worker returns three review items and replays without refetch",async()=>{
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f);
+ assert.equal(p.status,"awaiting_execution_review");assert.equal(p.preview.maxRequests,3);
+ const dir=await mkdtemp(join(tmpdir(),"aha-cognitive-acq-"));let calls=0;
+ const acquisition=async c=>{calls++;return worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic test only.")});};
+ const args={...f,readCurrent:async()=>f.context,approval:{...p.preview,reviewRef:"synthetic-execution"},filename:join(dir,"queue.sqlite"),acquisition};
+ try{
+  assert.equal((await runCognitiveAcquisition({...args,approval:{...args.approval,approvalDigest:"0".repeat(64)}})).status,"blocked");assert.equal(calls,0);
+  const a=await runCognitiveAcquisition(args);
+  assert.equal(a.status,"awaiting-factual-review");assert.equal(a.reviewItems.length,3);assert.equal(calls,3);
+  assert.ok(a.reviewItems.every(i=>i.researchId===f.context.selections[0].id&&i.status==="retrieved-awaiting-factual-review"&&i.independence==="not-established"));
+  assert.equal(a.verifiedObservations,0);assert.equal(a.resolvedGaps,0);assert.equal(a.publicationAllowed,false);
+  assert.deepEqual(await runCognitiveAcquisition(args),a);assert.equal(calls,3);
+  assert.equal((await runCognitiveAcquisition({...args,acquisition:undefined})).reason,"explicit_injected_execution_required");
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test("stale mapping, missing candidate, unselected option and duplicate linkage are rejected",async()=>{
+ const f=await acquisitionFixture();
+ for(const mappings of [f.mappings.slice(0,2),[...f.mappings,f.mappings[0]],f.mappings.map(m=>({...m,requestDigest:"0".repeat(64)})),f.mappings.map(m=>({...m,optionId:"missing"}))]){
+  assert.equal((await previewCognitiveAcquisition({...f,mappings})).status,"blocked");
+ }
+});
+test("source budget is enforced even when the worker allows more requests",async()=>{
+ const f=await acquisitionFixture(),context={...f.context,selections:[{...f.context.selections[0],sourceBudget:2}]};
+ const b=previewCognitiveResearchQueue(context).bindings[0];
+ context.assessments=context.assessments.map(a=>({...a,requestDigest:b.requestDigest}));
+ context.investigations=context.investigations.map(i=>({...i,covers:i.covers.map(c=>({...c,requestDigest:b.requestDigest}))}));
+ const p=planCognitiveResearchPortfolio(context),mappings=f.mappings.map(m=>({...m,requestDigest:b.requestDigest,optionId:p.portfolio.plan.selected[0].id}));
+ assert.equal((await previewCognitiveAcquisition({...f,context,mappings})).reason,"research_source_budget_exceeded");
+});
+test("revocation during acquisition suppresses return to the cognitive agenda",async()=>{
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f),dir=await mkdtemp(join(tmpdir(),"aha-cognitive-revoke-"));let context=f.context;
+ try{
+  const r=await runCognitiveAcquisition({...f,readCurrent:async()=>context,approval:{...p.preview,reviewRef:"synthetic"},filename:join(dir,"queue.sqlite"),acquisition:async c=>{
+   context={...f.context,documents:f.context.documents.map(d=>({...d,public_research_approved:false}))};
+   return worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic test.")});
+  }});
+  assert.equal(r.reason,"context_changed_during_acquisition");assert.deepEqual(r.receipts,[]);assert.equal(r.resolvedGaps,0);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+const reviewScope={population:"older residents",setting:"urban heat",outcome:"exposure",period:"heat waves",condition:"cooling measures"};
+async function reviewedFixture(t){
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f),dir=await mkdtemp(join(tmpdir(),"aha-cognitive-review-"));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const approval={...p.preview,reviewRef:"synthetic-execution"},filename=join(dir,"queue.sqlite");
+ const result=await runCognitiveAcquisition({...f,readCurrent:async()=>f.context,approval,filename,acquisition:async c=>worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic review excerpt only.")})});
+ assert.equal(result.status,"awaiting-factual-review");
+ const researchId=f.context.selections[0].id,requestDigest=p.preview.requestBindings[0].requestDigest;
+ const assessment=(i,relation,strength="causal",scope=reviewScope)=>({sourceId:result.reviewItems[i].sourceId,sha256:result.reviewItems[i].sha256,relation,strength,scope,reason:"Synthetic classification only.",quotes:["Synthetic review excerpt only."]});
+ const review={claim:f.context.agenda.rows[0].hypothesis_to_test,requestDigest,scope:reviewScope,minimumStrength:"causal",reviewerRef:"synthetic-reviewer",assessments:[assessment(0,"supports"),assessment(1,"contradicts")]};
+ return {...f,approval,filename,researchId,review,editorialApproval:true,assessment};
+}
+test("real SQLite source receipts feed existing premise register; mixed evidence is contested",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts(f);
+ assert.equal(r.status,"reviewed_pending_independent_decision");assert.equal(r.disposition,"contested");
+ assert.equal(r.counts.support,1);assert.equal(r.counts.counter,1);assert.equal(r.counts.unassessed,1);
+ assert.equal(r.verifiedObservations,0);assert.equal(r.resolvedGaps,0);assert.equal(r.publicationAllowed,false);
+ assert.deepEqual(await reviewCognitiveReceipts(f),r);
+});
+test("weak counterevidence and scope mismatch cannot count as comparable evidence",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts({...f,review:{...f.review,assessments:[f.assessment(0,"contradicts","observation"),f.assessment(1,"supports","causal",{...reviewScope,setting:"different"})]}});
+ assert.equal(r.disposition,"evidence_not_established");assert.equal(r.counts.counter,0);assert.equal(r.counts.support,0);
+ assert.equal(r.matrix[0].status,"insufficient_strength");assert.equal(r.matrix[1].status,"scope_unresolved");
+});
+test("absence of coverage and uncertainty are not counterevidence",async t=>{
+ const f=await reviewedFixture(t),r=await reviewCognitiveReceipts({...f,review:{...f.review,assessments:[f.assessment(0,"not_addressed"),f.assessment(1,"uncertain")]}});
+ assert.equal(r.disposition,"evidence_not_established");assert.equal(r.counts.counter,0);
+});
+test("invented quote, incorrect receipt hash and wrong claim or approval are blocked",async t=>{
+ const f=await reviewedFixture(t);
+ for(const review of [{...f.review,claim:"another claim"},{...f.review,assessments:[{...f.review.assessments[0],quotes:["invented quotation not in source"]}]},{...f.review,assessments:[{...f.review.assessments[0],sha256:"0".repeat(64)}]}]){
+  assert.equal((await reviewCognitiveReceipts({...f,review})).status,"blocked");
+ }
+ assert.equal((await reviewCognitiveReceipts({...f,editorialApproval:false})).status,"blocked");
+ assert.equal((await reviewCognitiveReceipts({...f,approval:{...f.approval,approvalDigest:"0".repeat(64)}})).status,"blocked");
+});
+test("source revocation invalidates old receipt review without removing stored receipt",async t=>{
+ const f=await reviewedFixture(t),context={...f.context,documents:f.context.documents.map(d=>({...d,public_research_approved:false}))};
+ assert.equal((await reviewCognitiveReceipts({...f,context})).status,"blocked");
+ assert.equal((await reviewCognitiveReceipts(f)).status,"reviewed_pending_independent_decision");
+});
+
+import {previewCognitiveKnowledgeRevision} from "../server/ahaResearchCognitiveRevision.js";
+async function revisionFixture(t){
+ const receiptContext=await reviewedFixture(t),review=await reviewCognitiveReceipts(receiptContext);
+ assert.equal(review.disposition,"contested");
+ const events=[
+  {id:"v1",claim:"claim1",scope:"heat",action:"register",expected:null,statement:review.claim,dependsOn:[],evidenceRef:"original",reviewRef:"original-review",reason:"original"},
+  {id:"v2",claim:"claim2",scope:"heat",action:"register",expected:null,statement:"Derived planning claim",dependsOn:["v1"],evidenceRef:"original2",reviewRef:"original-review",reason:"derived"},
+  {id:"v3",claim:"claim3",scope:"heat",action:"register",expected:null,statement:"Downstream claim",dependsOn:["v2"],evidenceRef:"original3",reviewRef:"original-review",reason:"derived"}
+ ];
+ const subscriptions=events.map(e=>({claim:e.claim,product:"AHA",item:e.id}));
+ const binding={claim:"claim1",version:"v1",scope:"heat",reviewDigest:review.reviewDigest};
+ const decision={action:"contest",id:"v4",reviewRef:"independent-decision",reviewerRef:"another-editor",reason:"Comparable counterevidence requires review",reviewDigest:review.reviewDigest};
+ return {receiptContext,events,subscriptions,binding,decision,editorialApproval:true};
+}
+test("receipt review previews contested claim and transitive dependent knowledge",async t=>{
+ const f=await revisionFixture(t),before=JSON.stringify(f.events),r=await previewCognitiveKnowledgeRevision(f);
+ assert.equal(r.status,"revision_preview");assert.equal(r.event.action,"contest");
+ assert.deepEqual(r.changes.map(x=>[x.claim,x.to.status]),[["claim1","contested"],["claim2","stale"],["claim3","stale"]]);
+ assert.equal(r.notices.length,3);assert.equal(r.reopened.length,3);assert.equal(r.canonicalWrite,false);assert.equal(JSON.stringify(f.events),before);
+ assert.deepEqual(await previewCognitiveKnowledgeRevision(f),r);
+});
+test("no decision yields review request without changing the ledger",async t=>{
+ const f=await revisionFixture(t),r=await previewCognitiveKnowledgeRevision({...f,decision:undefined});
+ assert.equal(r.status,"review_required");assert.deepEqual(r.notices,[]);assert.equal(r.event,undefined);
+});
+test("stale receipt digest, mismatched claim and same reviewer are refused",async t=>{
+ const f=await revisionFixture(t);
+ for(const patch of [{binding:{...f.binding,reviewDigest:"0".repeat(64)}},{binding:{...f.binding,version:"v2"}},{decision:{...f.decision,reviewerRef:f.receiptContext.review.reviewerRef}},{decision:{...f.decision,action:"withdraw"}},{editorialApproval:false}]){
+  assert.equal((await previewCognitiveKnowledgeRevision({...f,...patch})).status,"blocked");
+ }
+});
+test("support alone cannot contest or withdraw knowledge",async t=>{
+ const f=await revisionFixture(t);
+ const receiptContext={...f.receiptContext,review:{...f.receiptContext.review,assessments:[f.receiptContext.assessment(0,"supports")]}};
+ const review=await reviewCognitiveReceipts(receiptContext);
+ const r=await previewCognitiveKnowledgeRevision({...f,receiptContext,binding:{...f.binding,reviewDigest:review.reviewDigest},decision:{...f.decision,reviewDigest:review.reviewDigest}});
+ assert.equal(r.reason,"comparable_counterevidence_required");
+});
+test("revoked source prevents even a previously prepared impact preview",async t=>{
+ const f=await revisionFixture(t),c=f.receiptContext.context;
+ const receiptContext={...f.receiptContext,context:{...c,documents:c.documents.map(d=>({...d,public_research_approved:false}))}};
+ assert.equal((await previewCognitiveKnowledgeRevision({...f,receiptContext})).reason,"current_receipt_review_required");
+});

@@ -1,0 +1,7 @@
+# Resource-constrained adaptive research planning
+
+Opt-in seventh argument to compareInterventionModels: {candidates:[{node,cost,time,effort}],budgets:{cost,time,effort},maxDepth:3}. Each dimension uses explicit nonnegative integer quantities in consistent caller-defined units (e.g. currency minor units, minutes, person-minutes). Missing quantities are rejected; zero is allowed only when supplied. Each observation is charged once per path. Hard caps apply to every possible branch, not the sum across mutually exclusive branches.
+
+For models, counterfactual outcomes and deltas separately, optimize the maximum remaining distinct possibilities, then worst-case cost, time, effort and observation count, in that order. Resource caps are tightened at the root to guarantee global lexicographic optimality inside the search limits (8 candidates, 1024 worlds, depth 1–4). No probabilities or expected values. Early stopping is permitted; zero guaranteed gain yields no observation. Guarantees are conditional on complete enumerated worlds, exact binary observations and fixed known per-observation resource consumption. No scheduling concurrency, source retrieval, UI, noisy observations or real-world validation is claimed. The existing strategy is unchanged when no resource configuration is supplied.
+
+Run node --test tests/aha-resource-research-planning.test.mjs. Exhaustive oracle enumerates all feasible policies for all 256 binary truth tables on three inputs and three resource budgets.
