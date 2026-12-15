@@ -1,0 +1,429 @@
+{
+  "schema": "atlas_v17_editorial_review_02",
+  "status": "draft_not_activated",
+  "baseline": {
+    "commit": "72a5c2fbb26ca27d5f154949876053cc1daee7a6",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+  },
+  "science": [
+    {
+      "id": "general:modell_virkelighet",
+      "original": {
+        "meaning": "Modeller representerer utvalgte trekk ved virkeligheten gjennom forenklinger.",
+        "nuance": "En forenkling kan være hensiktsmessig for ett formål og misvisende for et annet.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Vitenskapelige representasjonsmodeller fremstiller utvalgte egenskaper ved et fenomen, ofte med idealiseringer.",
+        "nuance": "Modellens egnethet må vurderes for spørsmålet den skal besvare; den er ikke en fullstendig kopi av fenomenet.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/models-science/",
+            "section": "§1, representasjon og skalamodeller",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "Et klimamodellscenario utelater enkelte lokale prosesser.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:objektivitet_situert_kunnskap",
+      "original": {
+        "meaning": "Objektivitet gjelder kunnskapens begrunnelse; situert kunnskap fremhever betingelsene for kunnskapsproduksjon.",
+        "nuance": "Å synliggjøre posisjon kan styrke kritisk etterprøving uten å gjøre alle påstander like gyldige.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Objektivitet er et omdiskutert vitenskapsideal. Situert kunnskap understreker at kunnskapsproduksjon skjer fra bestemte ståsteder.",
+        "nuance": "Sandra Harding argumenterer for at kritisk undersøkelse av forskerens egen posisjon og marginaliserte gruppers perspektiver kan styrke objektivitet. Dette er et bestemt filosofisk standpunkt, ikke en garanti for gyldighet.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/",
+            "section": "§3.1 Strong Objectivity",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          },
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "section": "§5.2",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En feltforsker dokumenterer sin rolle i intervjusituasjonen.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:objektivitet_perspektiv",
+      "original": {
+        "meaning": "Perspektiv betegner et analytisk ståsted, mens objektivitet gjelder blant annet kontroll av skjevheter.",
+        "nuance": "Ulike perspektiver kan avdekke hverandres blindsoner.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Perspektiv viser til et ståsted; objektivitet kan blant annet forstås som å begrense skjevhet i undersøkelsen.",
+        "nuance": "Helen Longino fremhever kritisk dialog, delte vurderingsstandarder og reell respons på kritikk. Perspektivmangfold alene er ikke tilstrekkelig.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+            "section": "§5.2, Longino",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "To forskere undersøker samme arbeidsplass med ulike faglige spørsmål.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:evidens_hypotese",
+      "original": {
+        "meaning": "En hypotese er en foreløpig antakelse; evidens er materiale som kan støtte eller svekke den.",
+        "nuance": "Evidens vurderes i lys av metode og alternative forklaringer.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "En hypotese er en antakelse som kan undersøkes. Evidens er det som gir grunn til å støtte eller svekke en antakelse.",
+        "nuance": "Forholdet mellom evidens og hypotese kan avhenge av bakgrunnsteori; alternative forklaringer og prøvingsmåte må derfor vurderes.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/evidence/",
+            "section": "drøfting av evidens relativt til bakgrunnsteori",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          },
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-method/",
+            "section": "innledning og §3",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En studie sammenligner plantevekst under ulike lysforhold.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:metodekritikk_vitenskapelig_autoritet",
+      "original": {
+        "meaning": "Vitenskapelig autoritet bygger på faglig kompetanse og praksis; metodekritikk undersøker grunnlaget for konklusjoner.",
+        "nuance": "Begrunnet kritikk kan styrke autoritetens legitimitet.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Metodekritikk undersøker fremgangsmåter og grunnlaget for resultater; vitenskapelig autoritet har blant annet sammenheng med spesialisert ekspertise.",
+        "nuance": "Kritisk vurdering er en del av vitenskapelig praksis. Autoritet alene erstatter ikke vurdering av metode og belegg.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-method/",
+            "section": "innledning",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          },
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "section": "innledning, §1–2",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En fagfelle påpeker skjev utvelgelse i en studie.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:konsensus_kontrovers",
+      "original": {
+        "meaning": "Konsensus er bred faglig tilslutning; kontrovers er vedvarende faglig uenighet.",
+        "nuance": "Konsensus kan være avgrenset og reviderbar; uenighet betyr ikke like sterk evidens på begge sider.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Konsensus betegner faglig enighet om et avgrenset spørsmål; kontrovers betegner uenighet.",
+        "nuance": "Felles evidens kan bidra til enighet, men bakgrunnsantakelser kan gi ulike vurderinger. Uenighet er ikke i seg selv bevis for likeverdig evidens.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/evidence/",
+            "section": "drøfting av evidens som grunnlag for faglig konvergens og bakgrunnsteori",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "Forskere er enige om et fenomen, men uenige om mekanismen.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:finansiering_forskning",
+      "original": {
+        "meaning": "Finansiering gir ressurser til forskning og kan påvirke hvilke spørsmål som prioriteres.",
+        "nuance": "Finansiering alene avgjør ikke resultatets gyldighet; interessekonflikter og uavhengighet må vurderes.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Finansiering muliggjør forskning og kan påvirke forskningsretning og belønningsstrukturer.",
+        "nuance": "Vurder finansieringens betydning for uavhengighet, ikke som automatisk bevis på at et forskningsresultat er feil.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "section": "§2 og §6, finansiering og forskningsretning",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En oppdragsgiver finansierer en evaluering med avtalt publiseringsfrihet.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:makt_sannhet",
+      "original": {
+        "meaning": "Makt kan påvirke hvilke utsagn som får autoritet; sannhet gjelder hvorvidt utsagn er sanne.",
+        "nuance": "Sosiale betingelser for kunnskap er ikke i seg selv bevis for at en påstand er falsk.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Maktforhold kan forme kunnskapspraksis og hvilke perspektiver som får gjennomslag. Sannhetsvurdering gjelder ikke bare hvem som har autoritet.",
+        "nuance": "Sosial epistemologi omfatter normative vurderinger av bedre og dårligere kunnskapspraksis; påstandens sosiale opphav avgjør ikke alene dens gyldighet.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/",
+            "section": "innledning, avsnitt om makt og normativ epistemologi",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En institusjon prioriterer bestemte forskningsspørsmål.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:data_modell",
+      "original": {
+        "meaning": "Data er registrerte observasjoner eller målinger; modeller organiserer og representerer sammenhenger.",
+        "nuance": "Data kan være modellavhengige, og modeller kan prøves mot nye data.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Data kan fungere som evidensmateriale; en datamodell bearbeider og organiserer materiale som grunnlag for analyse.",
+        "nuance": "Patrick Suppes' datamodellbegrep viser at valg om feilretting og kurvetilpasning krever metodisk begrunnelse. Modeller av data og rådata må skilles.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/models-science/",
+            "section": "§1, Models of data",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En regresjonsmodell tilpasses målinger av temperatur.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:ekspertmakt_offentlighet",
+      "original": {
+        "meaning": "Ekspertmakt bygger på spesialisert kunnskap og institusjonell innflytelse; offentligheten er arenaen for samfunnsmessig meningsutveksling.",
+        "nuance": "Faglig kompetanse og demokratisk deltakelse har ulike, forenlige funksjoner.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Spesialisert kunnskap gir fagfolk en rolle i samfunnets beslutningsprosesser; offentlig meningsutveksling omfatter også andre hensyn.",
+        "nuance": "Vitenskapelige råd er innspill til politiske valg. Usikkerhet, kommunikasjon og andre interesser må synliggjøres.",
+        "external_sources": [
+          {
+            "url": "https://www.oecd.org/en/publications/scientific-advice-for-policy-making_5js33l1jcpwb-en.html",
+            "section": "Abstract (kun sammendrag)",
+            "evidence": "abstract",
+            "accessed": "2026-12-13"
+          },
+          {
+            "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+            "section": "innledning, ekspertise og autoritet",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "Et fagutvalg forklarer usikkerhet i en offentlig høring.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:institusjon_praksis",
+      "original": {
+        "meaning": "Institusjoner organiserer regler og forventninger; praksis er hvordan arbeidet faktisk utføres.",
+        "nuance": "Formelle regler og faktisk praksis kan avvike uten at alle avvik er uforsvarlige.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Institusjoner kan analyseres gjennom regler, roller, forventninger og etablerte handlingsmønstre; praksis gjelder konkret handling.",
+        "nuance": "Regler bestemmer ikke enhver handling fullt ut. Skjønnsutøvelse og tilpasning kan være legitime, men må vurderes i konteksten.",
+        "external_sources": [
+          {
+            "url": "https://plato.stanford.edu/entries/social-institutions/",
+            "section": "§2 og §6, Institutions and Agency",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "Et laboratorium har en protokoll som forskerne tilpasser dokumentert.",
+      "example_origin": "constructed"
+    },
+    {
+      "id": "general:ansvar_innovasjon",
+      "original": {
+        "meaning": "Innovasjon innebærer utvikling eller innføring av nye løsninger; ansvar gjelder vurdering av konsekvenser og forpliktelser.",
+        "nuance": "Ansvarlig vurdering kan inngå i innovasjon fremfor å være dens motsetning.",
+        "external_sources": []
+      },
+      "candidate": {
+        "meaning": "Innovasjon gjelder utvikling og innføring av nye løsninger; ansvarlig innovasjon innarbeider vurdering av verdier, risiko og berørte grupper.",
+        "nuance": "OECDs rammeverk vektlegger tidlig vurdering, inkludering og tilpasning gjennom utviklingsprosessen; ansvar er ikke et løfte om risikofri teknologi.",
+        "external_sources": [
+          {
+            "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2023_0b55736e-en/full-report/component-10.html",
+            "section": "Design criteria for emerging technology governance",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-13"
+          }
+        ]
+      },
+      "status": "editorial_revision_candidate",
+      "example_unchanged": "En ny målemetode testes for skjevheter før innføring.",
+      "example_origin": "constructed"
+    }
+  ],
+  "meta": [
+    {
+      "id": "meta:ideal_vs_drift",
+      "proposed": {
+        "relation_type": "praktisk_konflikt",
+        "analysis_question": "Hvilke driftsoppgaver er nødvendige for idealet, og hvilke fortrenger det?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:faglig_integritet_vs_systempress",
+      "proposed": {
+        "relation_type": "institusjonell_spenning",
+        "analysis_question": "Hvilket organisatorisk krav støter mot hvilken faglig begrunnelse, og finnes det en forsvarlig løsning?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "proposed": {
+        "relation_type": "praktisk_konflikt",
+        "analysis_question": "Hvilken kvalitetsdimensjon påvirkes av tempoet, under hvilke arbeidsvilkår?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:synlighet_vs_substans",
+      "proposed": {
+        "relation_type": "analytisk_skille",
+        "analysis_question": "Hvilket belegg skiller oppmerksomheten et tiltak får fra virkningen det har?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:autonomi_vs_lojalitet",
+      "proposed": {
+        "relation_type": "normativ_spenning",
+        "analysis_question": "Hvilket felles formål kan begrunne både selvstendig kritikk og lojalitet?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:menneske_vs_organisasjon",
+      "proposed": {
+        "relation_type": "institusjonell_spenning",
+        "analysis_question": "Hvilken organisatorisk regel berører hvilket individuelt behov, og hvordan kan regelen tilpasses?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:mening_vs_reproduksjon",
+      "proposed": {
+        "relation_type": "analytisk_skille",
+        "analysis_question": "Når opprettholder gjentakelse formålet, og når fortsetter praksisen uten det?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    },
+    {
+      "id": "meta:utvikling_vs_stabilitet",
+      "proposed": {
+        "relation_type": "temporal_spenning",
+        "analysis_question": "Hva bør bevares på kort sikt for at en langsiktig endring skal lykkes?"
+      },
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_metadata_candidate",
+      "note": "Nyskrevet redaksjonell klassifisering, ikke gjenfunnet originaltekst."
+    }
+  ],
+  "limitations": [
+    "Kildeavsnitt lest direkte; ikke komplett gjennomlesning av alle kildeverk. OECD rådgivningsrapport kun sammendrag; NCBI sponsorrapport blokkert av CAPTCHA, alternativ SEP-avsnitt brukt. Påstander om sponsorvirkning i enkeltstudier ikke godkjent.",
+    "Ingen runtime, ID-, quiz- eller kildeoriginalendring. 13 øvrige artikler gjenstår i denne kildebolken. Meta-proveniens uendret. Ingen CI på redaksjonell sidegren."
+  ]
+}
