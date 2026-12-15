@@ -252,3 +252,57 @@ test("revoked source prevents even a previously prepared impact preview",async t
  const receiptContext={...f.receiptContext,context:{...c,documents:c.documents.map(d=>({...d,public_research_approved:false}))}};
  assert.equal((await previewCognitiveKnowledgeRevision({...f,receiptContext})).reason,"current_receipt_review_required");
 });
+
+import {createResearchRegister} from "../server/ahaResearchRegister.js";
+import {previewResearchContinuation,commitResearchContinuation} from "../server/ahaResearchCognitiveContinuation.js";
+async function continuationFixture(t){
+ const f=await revisionFixture(t),dir=await mkdtemp(join(tmpdir(),"aha-continuation-"));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const file=join(dir,"register.json"),register=createResearchRegister(file);
+ for(const event of f.events)assert.equal((await register.appendReviewedEvent(event,(await register.snapshot()).revision)).status,"appended");
+ assert.equal((await register.setSubscriptions(f.subscriptions,(await register.snapshot()).revision)).status,"updated");
+ assert.equal((await register.registerGap({id:"existing",claim:"claim2",scope:"heat",question:"Existing question",products:["AHA"]})).status,"registered");
+ const followups=[{claim:"claim1",scope:"heat",version:"v4",question:"Reassess disputed claim",products:["AHA"]},{claim:"claim3",scope:"heat",version:"v3",question:"Reassess downstream conclusion",products:["AHA"]}];
+ return {file,register,context:{receiptContext:f.receiptContext,binding:f.binding,decision:f.decision,editorialApproval:true,followups}};
+}
+test("reviewed contest and missing followups persist atomically in existing register",async t=>{
+ const f=await continuationFixture(t),p=await previewResearchContinuation({...f.context,register:f.register});
+ assert.equal(p.status,"awaiting_local_commit_review");assert.equal((await f.register.snapshot()).events.length,3);
+ const result=await commitResearchContinuation({register:f.register,readCurrent:async()=>f.context,approval:p,localCommitApproved:true});
+ assert.equal(result.status,"appended");assert.equal(result.registered.length,2);assert.equal(result.notices.length,3);
+ const s=await createResearchRegister(f.file).snapshot();
+ assert.equal(s.events.length,4);assert.equal(s.gaps.length,3);assert.equal(s.revision,p.revision+1);
+ assert.ok(s.gaps.every(g=>g.status==="open"));assert.equal(s.gaps.find(g=>g.id==="existing").question,"Existing question");
+ assert.equal(s.projection.heads.find(h=>h.claim==="claim3").status,"stale");
+ assert.equal((await commitResearchContinuation({register:f.register,readCurrent:async()=>f.context,approval:p,localCommitApproved:true})).status,"blocked");
+ assert.equal((await f.register.snapshot()).events.length,4);
+});
+test("incomplete and unrelated followups do not commit any ledger changes",async t=>{
+ const f=await continuationFixture(t),before=await f.register.snapshot();
+ for(const followups of [[],f.context.followups.slice(0,1),[...f.context.followups,{claim:"unrelated",scope:"heat",version:"v9",question:"Other",products:["AHA"]}]]){
+  const r=await previewResearchContinuation({...f.context,register:f.register,followups});assert.equal(r.reason,"explicit_followups_required");
+ }
+ assert.deepEqual(await f.register.snapshot(),before);
+});
+test("explicit approval and current register revision are required",async t=>{
+ const f=await continuationFixture(t),p=await previewResearchContinuation({...f.context,register:f.register});
+ assert.equal((await commitResearchContinuation({register:f.register,readCurrent:async()=>f.context,approval:p})).status,"blocked");
+ await f.register.registerGap({id:"unrelated",claim:"unrelated",scope:"other",question:"Other question",products:["AHA"]});
+ assert.equal((await commitResearchContinuation({register:f.register,readCurrent:async()=>f.context,approval:p,localCommitApproved:true})).reason,"continuation_approval_mismatch");
+ assert.equal((await f.register.snapshot()).events.length,3);
+});
+test("changed receipt permission before commit prevents durable revision",async t=>{
+ const f=await continuationFixture(t),p=await previewResearchContinuation({...f.context,register:f.register});let calls=0;
+ const receiptContext=f.context.receiptContext;
+ const r=await commitResearchContinuation({register:f.register,approval:p,localCommitApproved:true,readCurrent:async()=>{
+  if(++calls===1)return f.context;
+  return {...f.context,receiptContext:{...receiptContext,context:{...receiptContext.context,documents:receiptContext.context.documents.map(d=>({...d,public_research_approved:false}))}}};
+ }});
+ assert.equal(r.reason,"continuation_context_changed");assert.equal((await f.register.snapshot()).events.length,3);
+});
+test("register rejects incomplete followup transaction and stale revision without partial append",async t=>{
+ const f=await continuationFixture(t),p=await previewResearchContinuation({...f.context,register:f.register});
+ assert.equal((await f.register.appendReviewedContestWithFollowups(p.event,p.followups.slice(0,1),p.revision)).status,"followup_coverage_mismatch");
+ assert.equal((await f.register.appendReviewedContestWithFollowups(p.event,p.followups,p.revision-1)).status,"conflict");
+ assert.equal((await f.register.snapshot()).events.length,3);
+});
