@@ -42,7 +42,8 @@
     "ordskatt_30",
     "ordskatt_31",
     "ordskatt_32",
-    "ordskatt_33"
+    "ordskatt_33",
+    "ordskatt_34"
   ],
   "entries": [
     {
@@ -83063,6 +83064,1686 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-02006",
+      "headword": "bergverk",
+      "original_forms": [
+        "bergverk"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utvinning og bearbeiding av mineraler, malm og stein fra fast fjell; også selve virksomheten.",
+      "sources": [
+        {
+          "title": "NAOB – bergverk",
+          "url": "https://naob.no/ordbok/bergverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Bergwerk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bergverk",
+            "url": "https://naob.no/ordbok/bergverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02007",
+      "headword": "bergmester",
+      "original_forms": [
+        "bergmester"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk embetsmann med ansvar for tilsyn med bergverksdrift og forvaltning av bergverkslovgivningen.",
+      "sources": [
+        {
+          "title": "NAOB – bergmester",
+          "url": "https://naob.no/ordbok/bergmester",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Bergmeister.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bergmester",
+            "url": "https://naob.no/ordbok/bergmester",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02008",
+      "headword": "bergamt",
+      "original_forms": [
+        "bergamt"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk overordnet styringsorgan for bergverkene.",
+      "sources": [
+        {
+          "title": "NAOB – bergamt",
+          "url": "https://naob.no/ordbok/bergamt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er amt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bergamt",
+            "url": "https://naob.no/ordbok/bergamt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02009",
+      "headword": "bergstad",
+      "original_forms": [
+        "bergstad"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "By hvor bergverksdriften er den viktigste næringsveien, som Røros.",
+      "sources": [
+        {
+          "title": "NAOB – bergstad",
+          "url": "https://naob.no/ordbok/bergstad",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. dansk bjergstad; siste ledd er stad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bergstad",
+            "url": "https://naob.no/ordbok/bergstad",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02010",
+      "headword": "gruve",
+      "original_forms": [
+        "gruve"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Anlegg med underjordiske ganger for utvinning av mineraler og metaller; også en grop eller fordypning.",
+      "sources": [
+        {
+          "title": "NAOB – gruve",
+          "url": "https://naob.no/ordbok/gruve_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Grube, samme ord som grue.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gruve",
+            "url": "https://naob.no/ordbok/gruve_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02011",
+      "headword": "stoll",
+      "original_forms": [
+        "stoll"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Horisontal tunnel fra terrenget inn til en gruve.",
+      "sources": [
+        {
+          "title": "NAOB – stoll",
+          "url": "https://naob.no/ordbok/stoll",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Stollen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stoll",
+            "url": "https://naob.no/ordbok/stoll",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02012",
+      "headword": "tverrslag",
+      "original_forms": [
+        "tverrslag"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gruvegang eller innslag som går på tvers av hovedretningen.",
+      "sources": [
+        {
+          "title": "NAOB – tverrslag",
+          "url": "https://naob.no/ordbok/tverrslag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er tverr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tverrslag",
+            "url": "https://naob.no/ordbok/tverrslag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02013",
+      "headword": "sjakt",
+      "original_forms": [
+        "sjakt"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Loddrett gruvegang fra overflaten; også andre vertikale åpninger.",
+      "sources": [
+        {
+          "title": "NAOB – sjakt",
+          "url": "https://naob.no/ordbok/sjakt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Schacht fra middelnedertysk schacht, schaft, opprinnelig målestang i gruve; samme ord som skaft.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjakt",
+            "url": "https://naob.no/ordbok/sjakt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02014",
+      "headword": "malm",
+      "original_forms": [
+        "malm"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bergart med mineraler eller grunnstoffer i utvinnbare mengder; også eldre betegnelse på metall.",
+      "sources": [
+        {
+          "title": "NAOB – malm",
+          "url": "https://naob.no/ordbok/malm_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt malmr, malm eller metall.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – malm",
+            "url": "https://naob.no/ordbok/malm_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02015",
+      "headword": "erts",
+      "original_forms": [
+        "erts"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mineral eller bergart som inneholder tungt metall.",
+      "sources": [
+        {
+          "title": "NAOB – erts",
+          "url": "https://naob.no/ordbok/erts",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Erz, malm.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – erts",
+            "url": "https://naob.no/ordbok/erts",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02016",
+      "headword": "gråberg",
+      "original_forms": [
+        "gråberg"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grått fjell; i bergverk den verdiløse delen av malmen.",
+      "sources": [
+        {
+          "title": "NAOB – gråberg",
+          "url": "https://naob.no/ordbok/gr%C3%A5berg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02017",
+      "headword": "skjerp",
+      "original_forms": [
+        "skjerp"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted der det letes eller tidligere er lett etter malm.",
+      "sources": [
+        {
+          "title": "NAOB – skjerp",
+          "url": "https://naob.no/ordbok/skjerp",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Schurf, til schürfen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skjerp",
+            "url": "https://naob.no/ordbok/skjerp",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02018",
+      "headword": "mute",
+      "original_forms": [
+        "mute"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Søke om rett til å drive et malmfunn.",
+      "sources": [
+        {
+          "title": "NAOB – mute",
+          "url": "https://naob.no/ordbok/mute_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk muten, søke om, avledet av Mut, mot eller stemning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mute",
+            "url": "https://naob.no/ordbok/mute_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02019",
+      "headword": "utmål",
+      "original_forms": [
+        "utmål"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppmålt område der noen har enerett til bergverksdrift eller tilsvarende virksomhet.",
+      "sources": [
+        {
+          "title": "NAOB – utmål",
+          "url": "https://naob.no/ordbok/utm%C3%A5l",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er mål.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – utmål",
+            "url": "https://naob.no/ordbok/utm%C3%A5l",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02020",
+      "headword": "masovn",
+      "original_forms": [
+        "masovn"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Høy sjaktovn for framstilling av råjern av jernmalm.",
+      "sources": [
+        {
+          "title": "NAOB – masovn",
+          "url": "https://naob.no/ordbok/masovn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd muligens fra tysk Mass, mål, eller Masse, masse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – masovn",
+            "url": "https://naob.no/ordbok/masovn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02021",
+      "headword": "blåsebelg",
+      "original_forms": [
+        "blåsebelg"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Belg som tilfører luft til et ildsted.",
+      "sources": [
+        {
+          "title": "NAOB – blåsebelg",
+          "url": "https://naob.no/ordbok/bl%C3%A5sebelg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02022",
+      "headword": "jernvinne",
+      "original_forms": [
+        "jernvinne"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utvinning av jern fra myrmalm; også stedet eller årstiden for slikt arbeid.",
+      "sources": [
+        {
+          "title": "NAOB – jernvinne",
+          "url": "https://naob.no/ordbok/jernvinne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt jarnvinna; siste ledd avledet av vinne, arbeide.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jernvinne",
+            "url": "https://naob.no/ordbok/jernvinne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02023",
+      "headword": "myrmalm",
+      "original_forms": [
+        "myrmalm"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utfelling av vannholdige jernoksider på bunnen av myrer og innsjøer, ofte blandet med andre stoffer.",
+      "sources": [
+        {
+          "title": "NAOB – myrmalm",
+          "url": "https://naob.no/ordbok/myrmalm",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02024",
+      "headword": "sjømalm",
+      "original_forms": [
+        "sjømalm"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rustrød utfelling av jernhydroksid på innsjøbunn.",
+      "sources": [
+        {
+          "title": "NAOB – sjømalm",
+          "url": "https://naob.no/ordbok/sj%C3%B8malm",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er malm.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjømalm",
+            "url": "https://naob.no/ordbok/sj%C3%B8malm",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02025",
+      "headword": "kobberkis",
+      "original_forms": [
+        "kobberkis"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mineralnavn for chalkopyritt.",
+      "sources": [
+        {
+          "title": "NAOB – kobberkis",
+          "url": "https://naob.no/ordbok/kobberkis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er kis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kobberkis",
+            "url": "https://naob.no/ordbok/kobberkis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02026",
+      "headword": "svovelkis",
+      "original_forms": [
+        "svovelkis"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mineralnavn for pyritt, det vanligste kismineralet.",
+      "sources": [
+        {
+          "title": "NAOB – svovelkis",
+          "url": "https://naob.no/ordbok/svovelkis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er kis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svovelkis",
+            "url": "https://naob.no/ordbok/svovelkis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02027",
+      "headword": "magnetkis",
+      "original_forms": [
+        "magnetkis"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mineralnavn for pyrrhotitt.",
+      "sources": [
+        {
+          "title": "NAOB – magnetkis",
+          "url": "https://naob.no/ordbok/magnetkis",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er kis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – magnetkis",
+            "url": "https://naob.no/ordbok/magnetkis",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02028",
+      "headword": "sinkblende",
+      "original_forms": [
+        "sinkblende"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet mineralnavn for sfaleritt.",
+      "sources": [
+        {
+          "title": "NAOB – sinkblende",
+          "url": "https://naob.no/ordbok/sinkblende",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av sink og blende.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sinkblende",
+            "url": "https://naob.no/ordbok/sinkblende",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02029",
+      "headword": "blyglans",
+      "original_forms": [
+        "blyglans"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mineralnavn for galenitt; også blyfarget glans.",
+      "sources": [
+        {
+          "title": "NAOB – blyglans",
+          "url": "https://naob.no/ordbok/blyglans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02030",
+      "headword": "slagg",
+      "original_forms": [
+        "slagg"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Produkt av metallurgiske reaksjoner, hovedsakelig oksider og silikater.",
+      "sources": [
+        {
+          "title": "NAOB – slagg",
+          "url": "https://naob.no/ordbok/slagg",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk slagge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – slagg",
+            "url": "https://naob.no/ordbok/slagg",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02031",
+      "headword": "råjern",
+      "original_forms": [
+        "råjern"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sprø jernlegering fra malmsmelting som ikke lar seg smi.",
+      "sources": [
+        {
+          "title": "NAOB – råjern",
+          "url": "https://naob.no/ordbok/r%C3%A5jern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02032",
+      "headword": "støpejern",
+      "original_forms": [
+        "støpejern"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Jernlegering med relativt høyt karboninnhold som er egnet for støping, men ikke smiing.",
+      "sources": [
+        {
+          "title": "NAOB – støpejern",
+          "url": "https://naob.no/ordbok/st%C3%B8pejern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av støpe og jern.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – støpejern",
+            "url": "https://naob.no/ordbok/st%C3%B8pejern",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02033",
+      "headword": "smijern",
+      "original_forms": [
+        "smijern"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mykt stål med lavt karboninnhold som kan smis, men ikke herdes på vanlig måte.",
+      "sources": [
+        {
+          "title": "NAOB – smijern",
+          "url": "https://naob.no/ordbok/smijern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02034",
+      "headword": "stangjern",
+      "original_forms": [
+        "stangjern"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Jern i stangform som er mykere enn stål og kan hamres og sveises.",
+      "sources": [
+        {
+          "title": "NAOB – stangjern",
+          "url": "https://naob.no/ordbok/stangjern",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02035",
+      "headword": "digel",
+      "original_forms": [
+        "digel"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ildfast beholder til oppvarming eller smelting av stoffer, særlig metall.",
+      "sources": [
+        {
+          "title": "NAOB – digel",
+          "url": "https://naob.no/ordbok/digel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt digull, trolig via middelnedertysk dēgel og latin tegula, til gresk teganon, panne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – digel",
+            "url": "https://naob.no/ordbok/digel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02036",
+      "headword": "ambolt",
+      "original_forms": [
+        "ambolt"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tung blokk av stål eller støpejern som underlag ved hamring av metall.",
+      "sources": [
+        {
+          "title": "NAOB – ambolt",
+          "url": "https://naob.no/ordbok/ambolt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk ambolt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ambolt",
+            "url": "https://naob.no/ordbok/ambolt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02037",
+      "headword": "smie",
+      "original_forms": [
+        "smie"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Verksted eller bygning for en smed.",
+      "sources": [
+        {
+          "title": "NAOB – smie",
+          "url": "https://naob.no/ordbok/smie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt smiðja; jf. dansk smedje.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – smie",
+            "url": "https://naob.no/ordbok/smie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02038",
+      "headword": "valseverk",
+      "original_forms": [
+        "valseverk"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Industrianlegg eller maskineri for valsing av stål.",
+      "sources": [
+        {
+          "title": "NAOB – valseverk",
+          "url": "https://naob.no/ordbok/valseverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – valseverk",
+            "url": "https://naob.no/ordbok/valseverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02039",
+      "headword": "pukkverk",
+      "original_forms": [
+        "pukkverk"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Anlegg der stein eller malm knuses.",
+      "sources": [
+        {
+          "title": "NAOB – pukkverk",
+          "url": "https://naob.no/ordbok/pukkverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av pukk og verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pukkverk",
+            "url": "https://naob.no/ordbok/pukkverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02040",
+      "headword": "sjeide",
+      "original_forms": [
+        "sjeide"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skille malm fra stein uten utvinnbart mineralinnhold ved sortering og knusing.",
+      "sources": [
+        {
+          "title": "NAOB – sjeide",
+          "url": "https://naob.no/ordbok/sjeide",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk scheiden, skille.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjeide",
+            "url": "https://naob.no/ordbok/sjeide",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02041",
+      "headword": "kunsthjul",
+      "original_forms": [
+        "kunsthjul"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk hjul brukt til å drive vannpumping i gruver.",
+      "sources": [
+        {
+          "title": "NAOB – kunsthjul",
+          "url": "https://naob.no/ordbok/kunsthjul",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. tysk Kunstrad; første ledd er kunst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kunsthjul",
+            "url": "https://naob.no/ordbok/kunsthjul",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02042",
+      "headword": "bergbor",
+      "original_forms": [
+        "bergbor"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bor til bruk i bergverk; navar.",
+      "sources": [
+        {
+          "title": "NAOB – bergbor",
+          "url": "https://naob.no/ordbok/bergbor",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02043",
+      "headword": "feisel",
+      "original_forms": [
+        "feisel"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kort hammer med slagflate i begge ender, brukt ved berg- og steinarbeid.",
+      "sources": [
+        {
+          "title": "NAOB – feisel",
+          "url": "https://naob.no/ordbok/feisel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Fäustel, avledet av Faust, knyttneve.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – feisel",
+            "url": "https://naob.no/ordbok/feisel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02044",
+      "headword": "bergmann",
+      "original_forms": [
+        "bergmann"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gruvearbeider eller historisk bergverkskyndig person; i folketro også et vesen som bor i fjellet.",
+      "sources": [
+        {
+          "title": "NAOB – bergmann",
+          "url": "https://naob.no/ordbok/bergmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02045",
+      "headword": "berggesell",
+      "original_forms": [
+        "berggesell"
+      ],
+      "batches": [
+        "ordskatt_34"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet betegnelse på bergverksarbeider, med historiske lønnsklasser for unge og fulle geseller.",
+      "sources": [
+        {
+          "title": "NAOB – berggesell",
+          "url": "https://naob.no/ordbok/berggesell",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -83137,7 +84818,8 @@
     "ordskatt_30": "Ordskatten – norsk folkemusikk, instrumenter og dans",
     "ordskatt_31": "Ordskatten – folkemedisin, gammel legekunst og sykdomsnavn",
     "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur",
-    "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport"
+    "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport",
+    "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
