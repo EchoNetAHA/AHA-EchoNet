@@ -574,3 +574,54 @@ test("missing library registration, revoked permission and duplicate review bloc
  assert.equal(previewResearchSynthesis({...f,receiptContexts:[a,{...b,review:{...b.review,reviewerRef:"unregistered"}}]}).reason,"review_not_in_library");
  assert.equal(previewResearchSynthesis({...f,editorialApproval:false}).status,"blocked");
 });
+
+import {previewResearchMap,stageResearchMapFollowups} from "../server/ahaResearchMap.js";
+async function mapFixture(t,{multiple=false}={}){
+ const synthesisContext=await synthesisFixture(t);
+ const one={synthesisContext,domains:["urban planning"],products:["AHA"],domainReviewRef:"synthetic-domain-review",followupQuestion:"Reassess conflicting cooling evidence"};
+ const cases=[one];
+ if(multiple){
+  const receiptContexts=synthesisContext.receiptContexts.map(c=>{
+   const scope={...c.review.scope,setting:"different synthetic setting"};
+   return {...c,review:{...c.review,scope,assessment:{...c.review.assessment,scope}}};
+  });
+  for(const receiptContext of receiptContexts){
+   const input={receiptContext,reviewRef:"synthetic-library-review",editorialApproval:true},approval=previewResearchLibraryEntry(input);
+   assert.equal((await commitResearchLibraryEntry({filename:synthesisContext.filename,readCurrent:async()=>input,approval,localCommitApproved:true})).status,"registered");
+  }
+  cases.push({...one,synthesisContext:{...synthesisContext,receiptContexts},domains:["public health"],followupQuestion:"Reassess scope of public health evidence"});
+ }
+ return {cases,asOf:"2026-12-15",editorialApproval:true};
+}
+test("research map projects verified current review links without canonical graph write",async t=>{
+ const f=await mapFixture(t),r=previewResearchMap(f);
+ assert.equal(r.status,"research_map_ready_for_review");assert.equal(r.counts.hypotheses,1);assert.equal(r.counts.articles,2);assert.equal(r.counts.followups,1);
+ assert.equal(r.graph.nodes.filter(n=>n.nodeType==="research_review").length,2);
+ assert.ok(r.graph.edges.some(e=>e.relationType==="curated_counterevidence"));
+ assert.ok(r.graph.nodes.every(n=>n.truth_status==="not_evaluated"));
+ assert.equal(r.graphWrite,false);assert.equal(r.verifiedObservations,0);
+});
+test("shared publications across explicitly different scopes are investigation candidates only",async t=>{
+ const f=await mapFixture(t,{multiple:true}),r=previewResearchMap(f);
+ assert.equal(r.status,"research_map_ready_for_review");assert.equal(r.counts.hypotheses,2);assert.equal(r.counts.articles,2);assert.equal(r.counts.crossDomainCandidates,2);
+ assert.ok(r.sharedPublications.every(p=>p.transferability==="not-evaluated"));
+ assert.equal(previewResearchMap({...f,cases:[...f.cases].reverse()}).mapDigest,r.mapDigest);
+});
+test("duplicate scope and revoked source review cannot produce map",async t=>{
+ const f=await mapFixture(t),c=f.cases[0];
+ assert.equal(previewResearchMap({...f,cases:[c,c]}).reason,"duplicate_research_scope");
+ const synthesisContext={...c.synthesisContext,receiptContexts:c.synthesisContext.receiptContexts.map(x=>({...x,editorialApproval:false}))};
+ assert.equal(previewResearchMap({...f,cases:[{...c,synthesisContext}]}).reason,"current_synthesis_required");
+ assert.equal(previewResearchMap({...f,editorialApproval:false}).status,"blocked");
+});
+test("explicit map gap staging uses existing durable register and is idempotent",async t=>{
+ const f=await mapFixture(t),p=previewResearchMap(f),dir=await mkdtemp(join(tmpdir(),"aha-map-register-"));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const register=createResearchRegister(join(dir,"register.json")),approval={mapDigest:p.mapDigest,gapIds:[p.scan.gaps[0].id]};
+ const args={register,readCurrent:async()=>f,approval,editorialApproval:true};
+ assert.equal((await stageResearchMapFollowups(args)).results[0].status,"registered");
+ assert.equal((await stageResearchMapFollowups(args)).results[0].status,"existing");
+ assert.equal((await register.snapshot()).gaps.length,1);assert.equal((await register.snapshot()).sessions.length,0);
+ const changed={...f,cases:f.cases.map(c=>({...c,followupQuestion:"Changed question"}))};
+ assert.equal((await stageResearchMapFollowups({...args,readCurrent:async()=>changed})).reason,"map_approval_mismatch");
+});
