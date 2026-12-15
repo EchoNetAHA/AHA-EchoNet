@@ -22,7 +22,8 @@
     "ordskatt_10",
     "ordskatt_11",
     "ordskatt_12",
-    "ordskatt_13"
+    "ordskatt_13",
+    "ordskatt_14"
   ],
   "entries": [
     {
@@ -58147,6 +58148,990 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-01422",
+      "headword": "budeie",
+      "original_forms": [
+        "budeie"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinne som arbeider med stell av kyr.",
+      "sources": [
+        {
+          "title": "NAOB – budeie",
+          "url": "https://naob.no/ordbok/budeie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av bu og deie.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – budeie",
+            "url": "https://naob.no/ordbok/budeie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01423",
+      "headword": "flor",
+      "original_forms": [
+        "flor"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fjøs; dialektalt også gulvet eller gjødselrenna bak båsene. Belagt hos Hans E. Kinck i Fra Fonneland til Svabergssveen (1922), s. 42.",
+      "sources": [
+        {
+          "title": "NAOB – flor",
+          "url": "https://naob.no/ordbok/flor_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt flórr, om fjøs eller gulv mellom båseradene.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flor",
+            "url": "https://naob.no/ordbok/flor_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01424",
+      "headword": "eldhus",
+      "original_forms": [
+        "eldhus"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre hus med åpent ildsted; også særskilt gårds- eller seterbygning brukt til blant annet baking, brygging og vask.",
+      "sources": [
+        {
+          "title": "NAOB – eldhus",
+          "url": "https://naob.no/ordbok/eldhus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt eldhús; førsteleddet er eldr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – eldhus",
+            "url": "https://naob.no/ordbok/eldhus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01425",
+      "headword": "skigard",
+      "original_forms": [
+        "skigard"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjerde bygd av skråstilte treskier som er festet mellom staur.",
+      "sources": [
+        {
+          "title": "NAOB – skigard",
+          "url": "https://naob.no/ordbok/skigard",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skíðgarðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skigard",
+            "url": "https://naob.no/ordbok/skigard",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01426",
+      "headword": "kjørel",
+      "original_forms": [
+        "kjørel",
+        "kjerald"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kar, særlig av tre, til oppbevaring. Kjerald er en nynorsk og dialektal form.",
+      "sources": [
+        {
+          "title": "NAOB – kjørel",
+          "url": "https://naob.no/ordbok/kjerald",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kerald.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjørel",
+            "url": "https://naob.no/ordbok/kjerald",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01427",
+      "headword": "trev",
+      "original_forms": [
+        "trev"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rom under taket, særlig i uthus.",
+      "sources": [
+        {
+          "title": "NAOB – trev",
+          "url": "https://naob.no/ordbok/trev",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þref.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trev",
+            "url": "https://naob.no/ordbok/trev",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01428",
+      "headword": "orv",
+      "original_forms": [
+        "orv"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skaftet på en ljå. Belagt hos Herman Wildenvey i Fiken av Tistler (1925), s. 86.",
+      "sources": [
+        {
+          "title": "NAOB – orv",
+          "url": "https://naob.no/ordbok/orv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt orf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – orv",
+            "url": "https://naob.no/ordbok/orv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01429",
+      "headword": "bryne",
+      "original_forms": [
+        "bryne"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stein eller lignende redskap til å kvesse eggen på eksempelvis ljå og øks.",
+      "sources": [
+        {
+          "title": "NAOB – bryne",
+          "url": "https://naob.no/ordbok/bryne_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av verbet bryne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bryne",
+            "url": "https://naob.no/ordbok/bryne_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01430",
+      "headword": "onn",
+      "original_forms": [
+        "onn"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Større jordbruksarbeid som gjentar seg hvert år, for eksempel slåttonn.",
+      "sources": [
+        {
+          "title": "NAOB – onn",
+          "url": "https://naob.no/ordbok/onn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ǫnn, om krevende arbeid eller arbeidstid.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – onn",
+            "url": "https://naob.no/ordbok/onn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01431",
+      "headword": "vårvinne",
+      "original_forms": [
+        "vårvinne"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for våronna. Belagt hos Gabriel Scott i Jernbyrden (1919), s. 120.",
+      "sources": [
+        {
+          "title": "NAOB – vårvinne",
+          "url": "https://naob.no/ordbok/v%C3%A5rvinne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til vinne som sisteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vårvinne",
+            "url": "https://naob.no/ordbok/v%C3%A5rvinne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01432",
+      "headword": "saup",
+      "original_forms": [
+        "saup"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for kjernemelk. Belagt hos Sigrid Undset i Kransen (1920), s. 59.",
+      "sources": [
+        {
+          "title": "NAOB – saup",
+          "url": "https://naob.no/ordbok/saup",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt saup.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – saup",
+            "url": "https://naob.no/ordbok/saup",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01433",
+      "headword": "gomme",
+      "original_forms": [
+        "gomme"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Melkerett der ostemassen skilles fra mysen ved oppvarming og tilsetting av for eksempel surmelk eller løype.",
+      "sources": [
+        {
+          "title": "NAOB – gomme",
+          "url": "https://naob.no/ordbok/gomme_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uviss opprinnelse ifølge NAOB.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gomme",
+            "url": "https://naob.no/ordbok/gomme_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01434",
+      "headword": "skjørost",
+      "original_forms": [
+        "skjørost"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ost av surmelk (skjør) etter at mysen er fjernet. Belagt hos Nicolai Ramm Østgaard i En Fjeldbygd (1852), s. 87–88.",
+      "sources": [
+        {
+          "title": "NAOB – skjørost",
+          "url": "https://naob.no/ordbok/skj%C3%B8rost",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01435",
+      "headword": "føderåd",
+      "original_forms": [
+        "føderåd"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avtale om livsvarige ytelser som kost eller bolig fra ny gårdseier til tidligere eier.",
+      "sources": [
+        {
+          "title": "NAOB – føderåd",
+          "url": "https://naob.no/ordbok/f%C3%B8der%C3%A5d",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av føde og råd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – føderåd",
+            "url": "https://naob.no/ordbok/f%C3%B8der%C3%A5d",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01436",
+      "headword": "stabbur",
+      "original_forms": [
+        "stabbur"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Forrådsbygning som står på stolper.",
+      "sources": [
+        {
+          "title": "NAOB – stabbur",
+          "url": "https://naob.no/ordbok/stabbur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig opprinnelig stavbur.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stabbur",
+            "url": "https://naob.no/ordbok/stabbur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01437",
+      "headword": "yste",
+      "original_forms": [
+        "yste"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lage ost ved å varme melk slik at ostemasse og myse skilles.",
+      "sources": [
+        {
+          "title": "NAOB – yste",
+          "url": "https://naob.no/ordbok/yste",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. norrønt ystast; samme germanske rot som ost.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – yste",
+            "url": "https://naob.no/ordbok/yste",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01438",
+      "headword": "hein",
+      "original_forms": [
+        "hein"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten, fin stein til bryning av egger.",
+      "sources": [
+        {
+          "title": "NAOB – hein",
+          "url": "https://naob.no/ordbok/hein",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hein.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hein",
+            "url": "https://naob.no/ordbok/hein",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01439",
+      "headword": "dravle",
+      "original_forms": [
+        "dravle"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Melkerett av hvit ostemasse som dannes når sur melk varmes til kokepunktet; også samlebetegnelse for flere innkokte melkeretter.",
+      "sources": [
+        {
+          "title": "NAOB – dravle",
+          "url": "https://naob.no/ordbok/dravle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt drafli, avledet av drav.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dravle",
+            "url": "https://naob.no/ordbok/dravle",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01440",
+      "headword": "avtekt",
+      "original_forms": [
+        "avtekt"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Foreldet betegnelse for føderåd.",
+      "sources": [
+        {
+          "title": "NAOB – avtekt",
+          "url": "https://naob.no/ordbok/avtekt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "foreldet"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk aftægt, avledet av aftage; opprinnelig en andel av gårdens avkastning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – avtekt",
+            "url": "https://naob.no/ordbok/avtekt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01441",
+      "headword": "avdrått",
+      "original_forms": [
+        "avdrått"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utbytte av husdyrhold, særlig melk, smør og ost.",
+      "sources": [
+        {
+          "title": "NAOB – avdrått",
+          "url": "https://naob.no/ordbok/avdr%C3%A5tt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt afdráttr, med betydningene fradrag og skade.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – avdrått",
+            "url": "https://naob.no/ordbok/avdr%C3%A5tt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01442",
+      "headword": "bufe",
+      "original_forms": [
+        "bufe"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kollektiv betegnelse for kyr eller storfebesetning. Belagt hos Lars Mytting i Søsterklokkene (2018), s. 40.",
+      "sources": [
+        {
+          "title": "NAOB – bufe",
+          "url": "https://naob.no/ordbok/bufe",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av eller etter norrønt búfé; tilsvarer bofe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bufe",
+            "url": "https://naob.no/ordbok/bufe",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01443",
+      "headword": "hesjestaur",
+      "original_forms": [
+        "hesjestaur"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stolpe som inngår i en hesje til tørking av gras. Belagt hos Roy Jacobsen i De usynlige (2013).",
+      "sources": [
+        {
+          "title": "NAOB – hesjestaur",
+          "url": "https://naob.no/ordbok/hesjestaur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01444",
+      "headword": "sel",
+      "original_forms": [
+        "sel"
+      ],
+      "batches": [
+        "ordskatt_14"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seterhus, som regel med rom til opphold og melkestell. Belagt hos Henrik Ibsen i Peer Gynt (1874-utgaven), s. 62.",
+      "sources": [
+        {
+          "title": "NAOB – sel",
+          "url": "https://naob.no/ordbok/sel_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-14"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sel, beslektet med sal.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sel",
+            "url": "https://naob.no/ordbok/sel_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-14"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -58201,7 +59186,8 @@
     "ordskatt_10": "Ordskatten – lengsel, livsmot og sinnelag",
     "ordskatt_11": "Ordskatten – karakter og væremåte",
     "ordskatt_12": "Ordskatten – håndverk og kulturarv",
-    "ordskatt_13": "Ordskatten – kystkultur og sjøfart"
+    "ordskatt_13": "Ordskatten – kystkultur og sjøfart",
+    "ordskatt_14": "Ordskatten – gårdsliv og seterdrift"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
