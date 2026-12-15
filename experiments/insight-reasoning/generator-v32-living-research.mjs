@@ -26,6 +26,10 @@ function organizationInputs(context,subscriptions,conceptBindings){
  const documents=snapshot.documents.map(d=>({...d,concepts:[...(byDoc.get(d.id)??[])].sort()}));
  return {documents,state,staleBindings:stale.length};
 }
+export function validateV32ConceptBindings({context,subscriptions,conceptBindings=[]}={}){
+ const {documents,staleBindings}=organizationInputs(context,subscriptions,conceptBindings);
+ return {approvedDocuments:documents.length,staleBindings};
+}
 function buildView({context,historyView,subscriptions,conceptBindings=[],apis}){
  const {documents,state,staleBindings}=organizationInputs(context,subscriptions,conceptBindings);
  if(historyView?.status!=="review_history_derived"||historyView.plan?.reportDigest!==context.report.reportDigest||historyView.plan.agendaDigest!==hash(context.agenda))fail("living_research_history_not_current");
