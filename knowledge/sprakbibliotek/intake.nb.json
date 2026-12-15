@@ -35,7 +35,8 @@
     "ordskatt_23",
     "ordskatt_24",
     "ordskatt_25",
-    "ordskatt_26"
+    "ordskatt_26",
+    "ordskatt_27"
   ],
   "entries": [
     {
@@ -72756,6 +72757,1364 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01762",
+      "headword": "lagting",
+      "original_forms": [
+        "lagting"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I middelalderen: den øverste retts- og lovgivende forsamlingen i en større rettskrets.",
+      "sources": [
+        {
+          "title": "NAOB – lagting",
+          "url": "https://naob.no/ordbok/lagting",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt lǫgþing (lovting).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lagting",
+            "url": "https://naob.no/ordbok/lagting",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01763",
+      "headword": "tingvoll",
+      "original_forms": [
+        "tingvoll"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpen slette eller voll der tingforsamlinger ble holdt.",
+      "sources": [
+        {
+          "title": "NAOB – tingvoll",
+          "url": "https://naob.no/ordbok/tingvoll",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þingvǫllr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tingvoll",
+            "url": "https://naob.no/ordbok/tingvoll",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01764",
+      "headword": "tinglag",
+      "original_forms": [
+        "tinglag"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Område som hører til samme ting eller rettskrets.",
+      "sources": [
+        {
+          "title": "NAOB – tinglag",
+          "url": "https://naob.no/ordbok/tinglag",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er lag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tinglag",
+            "url": "https://naob.no/ordbok/tinglag",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01765",
+      "headword": "lagmann",
+      "original_forms": [
+        "lagmann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk rettskyndig veileder som fra Sverres tid fikk dømmende myndighet på kongens vegne.",
+      "sources": [
+        {
+          "title": "NAOB – lagmann",
+          "url": "https://naob.no/ordbok/lagmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt lǫgmaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lagmann",
+            "url": "https://naob.no/ordbok/lagmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01766",
+      "headword": "lagrett",
+      "original_forms": [
+        "lagrett",
+        "lagrette",
+        "lavrette"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utvalg ved et middelalderlig lagting som forklarte og fortolket gjeldende lov.",
+      "sources": [
+        {
+          "title": "NAOB – lagrett",
+          "url": "https://naob.no/ordbok/lagrett",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eller etter norrønt lǫgrétta, med lǫg (lov) som førsteledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lagrett",
+            "url": "https://naob.no/ordbok/lagrett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01767",
+      "headword": "lagrettemann",
+      "original_forms": [
+        "lagrettemann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Medlem av lagretten ved et middelalderlig lagting.",
+      "sources": [
+        {
+          "title": "NAOB – lagrettemann",
+          "url": "https://naob.no/ordbok/lagrettemann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eller etter norrønt lǫgréttumaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lagrettemann",
+            "url": "https://naob.no/ordbok/lagrettemann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01768",
+      "headword": "lendmann",
+      "original_forms": [
+        "lendmann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mann av høy ætt med myndighet over et distrikt i norrøn tid.",
+      "sources": [
+        {
+          "title": "NAOB – lendmann",
+          "url": "https://naob.no/ordbok/lendmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt lendr maðr, om en mann som er tildelt land.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lendmann",
+            "url": "https://naob.no/ordbok/lendmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01769",
+      "headword": "sysselmann",
+      "original_forms": [
+        "sysselmann",
+        "syslemann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kongelig tjenestemann med forvaltnings-, straffe- og tilsynsmyndighet i et syssel i middelalderen.",
+      "sources": [
+        {
+          "title": "NAOB – sysselmann",
+          "url": "https://naob.no/ordbok/sysselmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt sýslumaðr, av sýsla (gjøremål eller distrikt).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sysselmann",
+            "url": "https://naob.no/ordbok/sysselmann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01770",
+      "headword": "fogd",
+      "original_forms": [
+        "fogd",
+        "fut"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk lokal embetsmann med ansvar blant annet for politioppgaver og innkreving av offentlige inntekter.",
+      "sources": [
+        {
+          "title": "NAOB – fogd",
+          "url": "https://naob.no/ordbok/fogd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        },
+        {
+          "title": "NAOB – fut",
+          "url": "https://naob.no/ordbok/fut",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk foged og norsk fut har felles opphav via middelnedertysk voget fra latin advocatus. Fut går via norrønt fógutr, fuguti.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fogd",
+            "url": "https://naob.no/ordbok/fogd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          },
+          {
+            "title": "NAOB – fut",
+            "url": "https://naob.no/ordbok/fut",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01771",
+      "headword": "sorenskriver",
+      "original_forms": [
+        "sorenskriver"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tittel på dommer som historisk ledet en lokal førsteinstansdomstol, og fra 2002 på lederen av en tingrett.",
+      "sources": [
+        {
+          "title": "NAOB – sorenskriver",
+          "url": "https://naob.no/ordbok/sorenskriver",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk form, opprinnelig edsvoren skriver; førsteleddet er partisipp av dansk sværge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sorenskriver",
+            "url": "https://naob.no/ordbok/sorenskriver",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01772",
+      "headword": "lovsigemann",
+      "original_forms": [
+        "lovsigemann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I norrøn tid, særlig på Island: embetsmann som ledet tingforhandlinger og fremførte loven.",
+      "sources": [
+        {
+          "title": "NAOB – lovsigemann",
+          "url": "https://naob.no/ordbok/lovsigemann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt lǫgsǫgumaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lovsigemann",
+            "url": "https://naob.no/ordbok/lovsigemann",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01773",
+      "headword": "retterbot",
+      "original_forms": [
+        "retterbot"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Middelalderlig forordning fra kongen eller unntaksvis kirken, som endret eller supplerte gjeldende lov med tingets samtykke.",
+      "sources": [
+        {
+          "title": "NAOB – retterbot",
+          "url": "https://naob.no/ordbok/rettarbot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt réttarbót, av réttr (rett) og bót (bot).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – retterbot",
+            "url": "https://naob.no/ordbok/rettarbot",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01774",
+      "headword": "odel",
+      "original_forms": [
+        "odel"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eiendom, særlig jord, som det knytter seg odelsrett til.",
+      "sources": [
+        {
+          "title": "NAOB – odel",
+          "url": "https://naob.no/ordbok/odel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt óðal.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – odel",
+            "url": "https://naob.no/ordbok/odel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01775",
+      "headword": "åsete",
+      "original_forms": [
+        "åsete"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gård eller jordeiendom under åsetesrett, eller det å eie og bo på en slik eiendom.",
+      "sources": [
+        {
+          "title": "NAOB – åsete",
+          "url": "https://naob.no/ordbok/%C3%A5sete_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt áseta, om sete på jordeiendom.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åsete",
+            "url": "https://naob.no/ordbok/%C3%A5sete_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01776",
+      "headword": "hevd",
+      "original_forms": [
+        "hevd"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rett som opparbeides ved langvarig, uimotsagt utøvelse under bestemte vilkår; også anerkjennelse gjennom tradisjon.",
+      "sources": [
+        {
+          "title": "NAOB – hevd",
+          "url": "https://naob.no/ordbok/hevd_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hefð, til hafa (ha).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hevd",
+            "url": "https://naob.no/ordbok/hevd_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01777",
+      "headword": "sedvane",
+      "original_forms": [
+        "sedvane"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Innarbeidet skikk eller praksis, også i rettslig sammenheng.",
+      "sources": [
+        {
+          "title": "NAOB – sedvane",
+          "url": "https://naob.no/ordbok/sedvane",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt siðvani.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sedvane",
+            "url": "https://naob.no/ordbok/sedvane",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01778",
+      "headword": "niding",
+      "original_forms": [
+        "niding"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Æreløs person som har begått skammelige handlinger.",
+      "sources": [
+        {
+          "title": "NAOB – niding",
+          "url": "https://naob.no/ordbok/niding",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt níðingr, av níð (nid).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – niding",
+            "url": "https://naob.no/ordbok/niding",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01779",
+      "headword": "edshjelper",
+      "original_forms": [
+        "edshjelper"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som i eldre rettspleie avla ed for å støtte troverdigheten til en annens ed.",
+      "sources": [
+        {
+          "title": "NAOB – edshjelper",
+          "url": "https://naob.no/ordbok/edshjelper",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er hjelper.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – edshjelper",
+            "url": "https://naob.no/ordbok/edshjelper",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01780",
+      "headword": "tingfred",
+      "original_forms": [
+        "tingfred"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Særskilt fred som skal gjelde under et ting, særlig i norrøn tid.",
+      "sources": [
+        {
+          "title": "NAOB – tingfred",
+          "url": "https://naob.no/ordbok/tingfred",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01781",
+      "headword": "rådstue",
+      "original_forms": [
+        "rådstue"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse for rådhus eller rom der byrådet møttes.",
+      "sources": [
+        {
+          "title": "NAOB – rådstue",
+          "url": "https://naob.no/ordbok/r%C3%A5dstue",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ráðstofa; jf. tysk Ratsstube.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rådstue",
+            "url": "https://naob.no/ordbok/r%C3%A5dstue",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01782",
+      "headword": "tingsted",
+      "original_forms": [
+        "tingsted"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted der en tingforsamling møttes, særlig i eldre tid.",
+      "sources": [
+        {
+          "title": "NAOB – tingsted",
+          "url": "https://naob.no/ordbok/tingsted",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þingstaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tingsted",
+            "url": "https://naob.no/ordbok/tingsted",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01783",
+      "headword": "tingmann",
+      "original_forms": [
+        "tingmann"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I norrøn tid: mann som deltok i en tingforsamling.",
+      "sources": [
+        {
+          "title": "NAOB – tingmann",
+          "url": "https://naob.no/ordbok/tingmann",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01784",
+      "headword": "tingsvitne",
+      "original_forms": [
+        "tingsvitne"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I eldre rettspleie: vitneforklaring avgitt for retten utenfor hovedforhandlingen.",
+      "sources": [
+        {
+          "title": "NAOB – tingsvitne",
+          "url": "https://naob.no/ordbok/tingsvitne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av ting og vitne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tingsvitne",
+            "url": "https://naob.no/ordbok/tingsvitne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01785",
+      "headword": "landslov",
+      "original_forms": [
+        "landslov"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lov som gjelder et helt land, særlig brukt om de middelalderlige lovbøkene som erstattet regionale lover.",
+      "sources": [
+        {
+          "title": "NAOB – landslov",
+          "url": "https://naob.no/ordbok/landslov",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01786",
+      "headword": "odelsrett",
+      "original_forms": [
+        "odelsrett"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rett for medlemmer av en slekt til å løse inn jord som oppfyller vilkårene for odel.",
+      "sources": [
+        {
+          "title": "NAOB – odelsrett",
+          "url": "https://naob.no/ordbok/odelsrett",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av odel og rett.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – odelsrett",
+            "url": "https://naob.no/ordbok/odelsrett",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01787",
+      "headword": "magistrat",
+      "original_forms": [
+        "magistrat"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidligere statlig myndighet for forvaltningen av en by.",
+      "sources": [
+        {
+          "title": "NAOB – magistrat",
+          "url": "https://naob.no/ordbok/magistrat",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin magistratus (offentlig embete), av magister.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – magistrat",
+            "url": "https://naob.no/ordbok/magistrat",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01788",
+      "headword": "herred",
+      "original_forms": [
+        "herred"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk minste område med tilknytning til et ting; senere også betegnelse for landkommune.",
+      "sources": [
+        {
+          "title": "NAOB – herred",
+          "url": "https://naob.no/ordbok/herred",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk herred, fra gammeldansk hæræth, tilsvarende norrønt herað. Andreleddets opphav er uviss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – herred",
+            "url": "https://naob.no/ordbok/herred",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01789",
+      "headword": "lagdømme",
+      "original_forms": [
+        "lagdømme"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk område av fylker under samme lagting; også myndighetsområdet for en lagmannsrett.",
+      "sources": [
+        {
+          "title": "NAOB – lagdømme",
+          "url": "https://naob.no/ordbok/lagd%C3%B8mme",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av lag og -dømme.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lagdømme",
+            "url": "https://naob.no/ordbok/lagd%C3%B8mme",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01790",
+      "headword": "tingbok",
+      "original_forms": [
+        "tingbok"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Protokoll fra et ting med blant annet sammendrag av dokumenter som ble lest opp der.",
+      "sources": [
+        {
+          "title": "NAOB – tingbok",
+          "url": "https://naob.no/ordbok/tingbok",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er bok.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tingbok",
+            "url": "https://naob.no/ordbok/tingbok",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01791",
+      "headword": "lovbud",
+      "original_forms": [
+        "lovbud"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lovbestemmelse, særlig i litterær språkbruk.",
+      "sources": [
+        {
+          "title": "NAOB – lovbud",
+          "url": "https://naob.no/ordbok/lovbud",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er bud.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lovbud",
+            "url": "https://naob.no/ordbok/lovbud",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01792",
+      "headword": "edsvoren",
+      "original_forms": [
+        "edsvoren"
+      ],
+      "batches": [
+        "ordskatt_27"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som er bundet ved en ed, blant annet en embets- eller tjenesteed.",
+      "sources": [
+        {
+          "title": "NAOB – edsvoren",
+          "url": "https://naob.no/ordbok/edsvoren",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk edsvoren; andreleddet er svoren.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – edsvoren",
+            "url": "https://naob.no/ordbok/edsvoren",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -72823,7 +74182,8 @@
     "ordskatt_23": "Ordskatten – fiske, sjøliv og fangsttradisjoner",
     "ordskatt_24": "Ordskatten – norsk matkultur og matlaging",
     "ordskatt_25": "Ordskatten – klær, tekstiler, søm og veving",
-    "ordskatt_26": "Ordskatten – handel, pengevesen og markedsplasser"
+    "ordskatt_26": "Ordskatten – handel, pengevesen og markedsplasser",
+    "ordskatt_27": "Ordskatten – rettsvesen, tingordninger og samfunnsstyring"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
