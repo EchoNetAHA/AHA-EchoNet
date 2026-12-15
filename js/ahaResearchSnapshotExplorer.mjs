@@ -59,7 +59,7 @@ export function renderResearchExplorer(collections){
   else{
    const e=view.trail[eventIndex],step=el("div",undefined,"aha-research-focus-event");
    step.setAttribute("aria-live","polite");
-   step.append(el("p","Hendelse "+(eventIndex+1)+" av "+view.trail.length+" · "+date(e.at),"aha-research-meta"),el("strong",e.sourceId.toUpperCase()+" · "+(e.action==="withdraw"?"Trukket tilbake":outcomes[e.disposition])),el("p",e.assessmentStatus==="withdrawn"?"Tilhører en tilbaketrukket vurdering.":"Registrert vurderingshistorikk, ikke faglig godkjenning.","aha-research-meta"));
+   step.append(el("p","Hendelse "+(eventIndex+1)+" av "+view.trail.length+" · "+date(e.at),"aha-research-meta"),el("strong",e.sourceId.replace(/^rfc/,"RFC ")+" · "+(e.action==="withdraw"?"Trukket tilbake":outcomes[e.disposition])),el("p",e.assessmentStatus==="withdrawn"?"Tilhører en tilbaketrukket vurdering.":"Registrert vurderingshistorikk, ikke faglig godkjenning.","aha-research-meta"));
    if(!view.parents.some(d=>d.id==="kg-v32:"+e.sourceId))step.append(el("p","Vurdert kilde er ikke en foreldrekilde i dette kartet.","aha-research-meta"));
    path.append(step);
    const nav=el("div",undefined,"aha-research-focus-nav");
