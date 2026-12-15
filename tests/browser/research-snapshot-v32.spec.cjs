@@ -92,3 +92,30 @@ test('research explorer filters actual parent links and navigates review events 
  expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
  await panel.getByRole('button',{name:'Fjern visning'}).click();await expect(explorer).toHaveCount(0);
 });
+
+
+test('topic network shows only shared source and question memberships and supports topic navigation',async({page})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
+ await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
+ const data=snapshot(),base=data.collections[0],d=n=>({id:'kg-v32:rfc'+n,title:'RFC '+n,url:'https://www.rfc-editor.org/rfc/rfc'+n+'.txt'});
+ data.collections.push({concept:'delt kilde',documents:[d(1321)],questions:[]},{concept:'delt spørsmål',documents:[d(8259)],questions:[{...base.questions[0],memberSourceIds:['kg-v32:rfc8259']}]},{concept:'kun vurderingskilde',documents:[d(6920)],questions:[]});
+ await upload(panel,data);
+ const explorer=panel.getByRole('region',{name:'Utforsk tankekart og tankestier'});
+ await explorer.getByRole('button',{name:'Utforsk tankekart og tankestier'}).click();
+ const network=explorer.locator('.aha-research-network');
+ await expect(network.locator(':scope > summary')).toHaveText('Kunnskapsnettverk · 4 temaer · 2 temakoblinger');
+ await network.locator(':scope > summary').click();
+ const shared=network.locator('.aha-research-network-neighbor').filter({has:network.getByRole('button',{name:'delt kilde',exact:true})});
+ await expect(shared.getByText('1 delte kilder · 0 delte spørsmål')).toBeVisible();
+ await shared.getByText('Se forbindelsene',{exact:true}).click();
+ await expect(shared.getByText('RFC 1321',{exact:true})).toBeVisible();
+ await expect(network.getByText('0 delte kilder · 1 delte spørsmål')).toBeVisible();
+ await expect(network.getByRole('button',{name:'kun vurderingskilde'})).toHaveCount(0);
+ await shared.getByRole('button',{name:'delt kilde',exact:true}).click();
+ await expect(explorer.getByLabel('Tema',{exact:true})).toHaveValue('1');
+ await expect(network).toHaveAttribute('open','');
+ await expect(network.getByRole('button',{name:'integritet',exact:true})).toBeVisible();
+ await explorer.getByLabel('Tema',{exact:true}).selectOption('3');
+ await expect(network.getByText('Ingen dokumenterte temakoblinger.')).toBeVisible();
+ expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
+});
