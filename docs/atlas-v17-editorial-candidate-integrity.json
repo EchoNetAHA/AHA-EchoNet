@@ -1,5 +1,5 @@
 {
-  "status": "candidate_updated_awaiting_new_CI",
+  "status": "precision_revision_pending_ci",
   "tests": {
     "deterministic": true,
     "negative_cases": [
@@ -25,10 +25,9 @@
     "metadata_missing_in_candidate": 0
   },
   "limitations": [
-    "Independent claim-level signoff across all revised articles and questions remains pending.",
-    "IPCC adopted report text read directly from UN archive; page-image retrieval failed, not visually verified.",
-    "Original secondary evidence labels on other entries remain as recorded; no blanket full-text verification.",
-    "No live activation; preserve V17 snapshot and source originals."
+    "No human editorial signoff or approval for runtime activation. All 25 source-less articles reviewed in two recorded passes; one IPCC recheck was excerpt-only.",
+    "IPCC adopted report text previously retrieved; fresh direct retrieval and page-image verification not completed.",
+    "Source labels describe limited evidence, not blanket full-text verification. No live activation; preserve V17 snapshot and source originals."
   ],
-  "execution": "Prior exact head 70a68f8 passed all 5 CI; current revision checked for exact baseline, before-field parity, 37 unique article edits, 3 protected quiz edits and stable ID order in JS. Full regression/negative suite pending new CI."
+  "execution": "Previous head 393114f passed 5/5 CI. Two textual precision changes checked against direct source passages and baseline in JS; new CI required."
 }
