@@ -12,6 +12,7 @@ import dns from "node:dns/promises";
 import net from "node:net";
 import { createSemanticModelHandler } from "./server/ahaSemanticModelEndpoint.js";
 import { buildRuntimeManifest } from "./server/ahaRuntimeManifest.js";
+import { createResearchMapReadHandler } from "./server/ahaResearchMapReadEndpoint.mjs";
 import { classifyOpenAIError } from "./server/ahaOpenAIError.js";
 
 const PORT = Number(process.env.PORT || 3030);
@@ -318,6 +319,12 @@ app.get("/api/aha-agent/health", (_req, res) => {
     runtime: buildRuntimeManifest()
   });
 });
+
+app.get("/api/aha-agent/research-map", createResearchMapReadHandler({
+  filename: process.env.AHA_RESEARCH_MAP_EXPORT_FILE,
+  publicKey: process.env.AHA_RESEARCH_MAP_AUTH_PUBLIC_KEY,
+  operatorId: process.env.AHA_RESEARCH_MAP_OPERATOR_ID
+}));
 
 app.post("/api/aha-agent/embed", async (req, res) => {
   try {

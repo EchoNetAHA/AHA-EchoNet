@@ -1,29 +1,17 @@
+import {types,relations,parseResearchMapExport} from "./research-map-export-contract.mjs";
+import {fetchHostedResearchMap,loadExistingAhaSession} from "./research-map-remote.mjs";
 // Session-only public editorial research-map preview. Imported JSON is not
 // authenticated evidence. All text is rendered inertly, no remote fetch/write.
 const root=document.getElementById("research-map-workspace");
 if(root){
- const $=id=>root.querySelector("#"+id), types={research_hypothesis:"Hypotese",research_article:"Artikkel",research_article_version:"Kildeversjon",research_review:"Faglig vurdering",research_gap:"Forskningsbehov",concept:"Fagområde"};
- const relations={curated_support:"Støtter",curated_counterevidence:"Motbevis",editorial_disagreement:"Uenige vurderinger",version_conflict:"Versjonskonflikt",evidence_not_established:"Belegg uavklart",editorial_domain_assignment:"Fagområde",version_of:"Versjon av",reviews_version:"Vurderer versjon",assessment_for_hypothesis:"Vurdering av hypotese",shared_lineage:"Felles forskningsgrunnlag",shared_risk:"Felles risiko",followup_for:"Oppfølging av"};
- const str=(s,n)=>typeof s==="string"&&s.length>0&&s.length<=n&&s.trim().length>0;
- const sha=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
- const allowed=(obj,keys)=>Object.keys(obj).every(k=>keys.includes(k));
+ const $=id=>root.querySelector("#"+id);
+
+
+
+
  let data=null,selected=null,epoch=0;
  const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  const svg=(tag,attrs)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
- function parse(raw){
-  if(!raw||raw.schema!=="aha_research_map_export_v1"||raw.publicationAllowed!==false||raw.graphWrite!==false||!sha(raw.mapDigest)||!Array.isArray(raw.nodes)||!raw.nodes.length||raw.nodes.length>1024||!Array.isArray(raw.edges)||raw.edges.length>2048)throw Error("invalid");
-  const ids=new Set();
-  const nodes=raw.nodes.map(n=>{
-   if(!n||!allowed(n,["id","nodeType","label","revision"])||!str(n.id,160)||ids.has(n.id)||!Object.hasOwn(types,n.nodeType)||!str(n.label,4000)||!sha(n.revision))throw Error("node");
-   ids.add(n.id);return {id:n.id,nodeType:n.nodeType,label:n.label,revision:n.revision};
-  });
-  const edgeIds=new Set();
-  const edges=raw.edges.map(e=>{
-   if(!e||!allowed(e,["id","from","to","relationType"])||!str(e.id,160)||edgeIds.has(e.id)||!ids.has(e.from)||!ids.has(e.to)||e.from===e.to||!Object.hasOwn(relations,e.relationType))throw Error("edge");
-   edgeIds.add(e.id);return {id:e.id,from:e.from,to:e.to,relationType:e.relationType};
-  });
-  return {nodes,edges};
- }
  function pick(id){selected=id;render();}
  function render(){
   const list=$("research-map-list"),detail=$("research-map-detail"),canvas=$("research-map-network");
@@ -61,12 +49,24 @@ if(root){
   if(!file)return;
   try{
    if(file.size>2000000||!$("research-map-consent").checked)throw Error("approval");
-   const next=parse(JSON.parse(await file.text()));
+   const next=parseResearchMapExport(JSON.parse(await file.text()));
    if(turn!==epoch)return;
    data=next;$("research-map-status").textContent="Lokalt importert forskningskart · avsender og faglig gyldighet er ikke verifisert.";render();
   }catch{if(turn===epoch)$("research-map-status").textContent="Import avvist. Kontroller offentlig godkjenning og gyldig karteksport.";}
   finally{if(turn===epoch)e.target.value="";}
  });
+ $("research-map-hosted").onclick=async()=>{
+  const turn=++epoch;data=null;selected=null;render();
+  try{
+   if(!$("research-map-consent").checked)throw Error("approval");
+   $("research-map-status").textContent="Henter godkjent karteksport …";
+   const next=await fetchHostedResearchMap({sessionProvider:loadExistingAhaSession});
+   if(turn!==epoch||!$("research-map-consent").checked)return;
+   data=next;$("research-map-status").textContent="Autentisert karteksport · faglig gyldighet må fortsatt vurderes.";render();
+  }catch{if(turn===epoch)$("research-map-status").textContent="Serverkart ikke tilgjengelig. Kontroller AHA-innlogging og serverkonfigurasjon.";}
+ };
+ window.addEventListener("aha:auth-ready",e=>{if(!e.detail?.user)$("research-map-clear").click();});
+ window.addEventListener("storage",e=>{if(e.key===null||e.key?.startsWith("sb-")&&e.key?.endsWith("-auth-token"))$("research-map-clear").click();});
  $("research-map-clear").onclick=()=>{epoch++;data=null;selected=null;$("research-map-file").value="";$("research-map-status").textContent="Kart fjernet fra sesjonen.";render();};
  $("research-map-consent").onchange=()=>{if(!$("research-map-consent").checked)$("research-map-clear").click();};
  $("research-map-search").oninput=render;$("research-map-filter").onchange=render;render();
