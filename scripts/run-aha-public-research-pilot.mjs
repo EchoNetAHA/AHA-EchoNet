@@ -5,6 +5,7 @@ import {createRequire} from "node:module";
 import {isAbsolute,join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {DatabaseSync} from "node:sqlite";
+import {exportDiscoveryCheckpoint} from "../server/ahaResearchDiscoveryCheckpoint.js";
 import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
 import {emptyResearchAgenda,enqueueResearch,changeResearch} from "../experiments/insight-reasoning/research-agenda.mjs";
@@ -16,7 +17,7 @@ const require=createRequire(import.meta.url);
 const {validateRegistry}=require("../scripts/knowledge-generator-registry.cjs");
 const query="urban heat vegetation cooling older adults exposure";
 const fail=reason=>{throw Error(reason);};
-async function context(){
+export async function publicPilotContext(){
  const registry=JSON.parse(await readFile(new URL("../data/kunnskapsgenerator/registry.v1.json",import.meta.url),"utf8"));
  const c={...(await prepareHeatCase()).context,curation:heatCase.reference,proposal:{stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce older residents' exposure.",bridge:"The two sources describe cooling and vulnerability.",limitation:"No measured local health outcome.",alternative:"Indoor cooling may be more accessible.",next_check:"Compare exposure and health outcomes for different cooling measures."}};
  const a=enqueueResearch({...c,agenda:emptyResearchAgenda(),now:3});
@@ -37,7 +38,7 @@ async function context(){
 export async function runPublicResearchPilot({directory,fetcher,now=Date.now(),approved=false}={}){
  if(approved!==true||!isAbsolute(directory??"")||typeof fetcher!=="function")fail("explicit_pilot_approval_required");
  await mkdir(directory,{recursive:true,mode:0o700});
- const d=previewResearchSourceDiscovery(await context());
+ const d=previewResearchSourceDiscovery(await publicPilotContext());
  if(d.status!=="awaiting_discovery_approval")fail("discovery_not_ready");
  const discoveryFilename=join(directory,"discovery.sqlite"),cycleFilename=join(directory,"cycle.sqlite"),filename=join(directory,"schedule.sqlite");
  const plan={jobs:[{kind:"discovery",approvalDigest:d.preview.approvalDigest,executionReviewRef:"public-heat-pilot-one-request",filename:discoveryFilename}],maxRequests:1,reviewRef:"public-heat-pilot-budget-v1",editorialApproval:true};
@@ -47,7 +48,7 @@ export async function runPublicResearchPilot({directory,fetcher,now=Date.now(),a
  const s=previewResearchSchedule(schedule);
  if(s.status!=="awaiting_schedule_approval")fail("schedule_not_ready");
  let calls=0;
- const args={filename,schedule,approvalDigest:s.approvalDigest,operatorApproved:true,networkApproved:true,now,readCurrent:async()=>context(),fetcher:async(url,opts)=>{
+ const args={filename,schedule,approvalDigest:s.approvalDigest,operatorApproved:true,networkApproved:true,now,readCurrent:async()=>publicPilotContext(),fetcher:async(url,opts)=>{
   if(++calls>1)fail("pilot_request_cap");
   return fetcher(url,opts);
  }};
@@ -58,8 +59,10 @@ export async function runPublicResearchPilot({directory,fetcher,now=Date.now(),a
   const row=db.prepare("SELECT state,result FROM aha_discovery_v1 WHERE digest=?").get(d.preview.approvalDigest);
   if(row?.state!=="completed")fail("metadata_not_archived");
   const candidates=JSON.parse(row.result);
+  const checkpoint=exportDiscoveryCheckpoint({context:await publicPilotContext(),filename:discoveryFilename,editorialApproval:true});
+  if(checkpoint.schema!=="aha_discovery_checkpoint_v1")fail("checkpoint_unavailable");
   if(!Array.isArray(candidates)||candidates.length>4)fail("metadata_invalid");
-  return {status:candidates.length?"metadata_candidates_ready":"no_candidates_returned",sourceRequests:calls,modelCalls:0,publicationAllowed:false,verifiedObservations:0,resolvedGaps:0,candidateCount:candidates.length,candidateDois:candidates.map(c=>c.doi),operation};
+  return {status:candidates.length?"metadata_candidates_ready":"no_candidates_returned",sourceRequests:calls,modelCalls:0,publicationAllowed:false,verifiedObservations:0,resolvedGaps:0,candidateCount:candidates.length,candidateDois:candidates.map(c=>c.doi),checkpoint,operation};
  }finally{db.close();}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

@@ -1,0 +1,124 @@
+{
+  "schema": "aha_public_pilot_evidence_v1",
+  "runId": 49547748538,
+  "jobId": 152553507068,
+  "headCommit": "b02379bead78f85493cc6bd015577c63ce4ad5d4",
+  "artifactId": 16883032746,
+  "source": "successful GitHub Actions job log",
+  "report": {
+    "status": "metadata_candidates_ready",
+    "sourceRequests": 1,
+    "modelCalls": 0,
+    "publicationAllowed": false,
+    "verifiedObservations": 0,
+    "resolvedGaps": 0,
+    "candidateCount": 4,
+    "candidateDois": [
+      "10.3390/su182111309",
+      "10.1002/essoar.10509414.1",
+      "10.14711/thesis-hdl152282",
+      "10.2139/ssrn.5939438"
+    ],
+    "operation": {
+      "schema": "aha_research_operation_v1",
+      "status": "finished",
+      "observedAt": 1797340252515,
+      "intervalMinutes": 30,
+      "rounds": 1,
+      "nextDue": 1797342052515,
+      "lastStart": 1797340252515,
+      "lastResult": {
+        "cycleStatus": "ready",
+        "processed": 1,
+        "completed": 1,
+        "held": 0,
+        "pending": 0,
+        "budget": {
+          "limit": 1,
+          "charged": 1,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "started": 1797340252515,
+          "state": "finished",
+          "result": {
+            "cycleStatus": "ready",
+            "processed": 1,
+            "completed": 1,
+            "held": 0,
+            "pending": 0,
+            "budget": {
+              "limit": 1,
+              "charged": 1,
+              "reserved": 0,
+              "available": 0
+            }
+          }
+        }
+      ],
+      "publicationAllowed": false
+    }
+  },
+  "replay": {
+    "status": "metadata_candidates_ready",
+    "sourceRequests": 0,
+    "modelCalls": 0,
+    "publicationAllowed": false,
+    "verifiedObservations": 0,
+    "resolvedGaps": 0,
+    "candidateCount": 4,
+    "candidateDois": [
+      "10.3390/su182111309",
+      "10.1002/essoar.10509414.1",
+      "10.14711/thesis-hdl152282",
+      "10.2139/ssrn.5939438"
+    ],
+    "operation": {
+      "schema": "aha_research_operation_v1",
+      "status": "finished",
+      "observedAt": 1797340257532,
+      "intervalMinutes": 30,
+      "rounds": 1,
+      "nextDue": 1797342052515,
+      "lastStart": 1797340252515,
+      "lastResult": {
+        "cycleStatus": "ready",
+        "processed": 1,
+        "completed": 1,
+        "held": 0,
+        "pending": 0,
+        "budget": {
+          "limit": 1,
+          "charged": 1,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "started": 1797340252515,
+          "state": "finished",
+          "result": {
+            "cycleStatus": "ready",
+            "processed": 1,
+            "completed": 1,
+            "held": 0,
+            "pending": 0,
+            "budget": {
+              "limit": 1,
+              "charged": 1,
+              "reserved": 0,
+              "available": 0
+            }
+          }
+        }
+      ],
+      "publicationAllowed": false
+    }
+  }
+}
