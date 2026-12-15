@@ -5276,7 +5276,16 @@
       "alternative": "Si konkret hva du mener og vis grunnlaget.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Det Norske Akademis ordbok – skvær; Sigrid Sollund, Vinn diskusjonen (2024), s. 209",
+          "url": "https://naob.no/ordbok/holdninga",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-15",
+          "evidence_note": "Nær form: «det er skvært å si ting som de er». NAOB gjengir sitatet under betydningen ærlig/rettferdig. Belegger koblingen mellom direkte tale og ærlighet; ikke opphav eller en universell regel."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -10946,7 +10955,16 @@
       "alternative": "Behandle mennesker respektfullt og vurder påstander etter begrunnelse.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Ragnhild Tegle / iTro – Leder 6 millioner unge etiopiere (15.02.2025)",
+          "url": "https://www.itro.no/aktuelt/leder-6-millioner-unge-etiopiere/",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-15",
+          "evidence_note": "Nær form i mellomtittelen «Respekter de eldre». Intervjuet beskriver respekt for eldre, blant annet ved å tilby sitteplass og ved uenighet. Bruksbelegg, ikke normativ godkjenning eller dokumentasjon av opphav."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -11782,7 +11800,16 @@
       "alternative": "Finn den konkrete kilden eller marker opplysningen som usikker.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Virksomme ord – Pål Steigan, Bekjennelse, PDF-side 6, linje 202–204",
+          "url": "https://www.virksommeord.no/talar/bekjennelse.pdf#page=6",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-15",
+          "evidence_note": "Nær form: «så har jeg lest et sted at», brukt som innledning til en tallpåstand uten navngitt kilde. Kontrollert mot PDF-sidebildet. Belegger den uspesifiserte kildehenvisningen, ikke tallpåstanden eller talens ideologiske innhold."
+        }
+      ],
       "status": "utkast"
     },
     {
@@ -12134,7 +12161,24 @@
       "alternative": "Sammenlign innholdet og konsekvensene, ikke bare formen.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "Advokatbladet – Tre råd til fremtidens advokatbransje (29.08.2025)",
+          "url": "https://www.advokatbladet.no/tre-rad-til-fremtidens-advokatbransje/233941",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-15",
+          "evidence_note": "Nær form: «samme sak i ny innpakning», om risikoen for at nye satsinger viderefører gamle mønstre. Dokumenterer metaforisk bruk, ikke opphav."
+        },
+        {
+          "title": "Aftenposten – Høyre jakter på alternative skattefakta",
+          "url": "https://www.aftenposten.no/meninger/debatt/i/aPwdnL/hoeyre-jakter-paa-alternative-skattefakta",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-15",
+          "evidence_note": "Nær form i mellomtittelen «Samme sak, ny innpakning», om påstått videreføring av skattepolitikk med endret argumentasjon. Belegger uttrykksbruk, ikke innleggets politiske påstander."
+        }
+      ],
       "status": "utkast"
     },
     {
