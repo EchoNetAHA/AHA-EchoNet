@@ -170,6 +170,11 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(focus.parents.some(d=>d.id==='kg-v32:'+focus.trail[0].sourceId),false);
  for(const d of focus.parents)assert.equal(projectResearchFocus(collection,{sourceId:d.id}).question.id,focus.question.id);
  assert.equal(JSON.stringify(collection),beforeFocus);
+ const {compareResearchSnapshots}=await import('../js/ahaResearchSnapshotRevisions.mjs');
+ const priorExport={...exported,exportedAt:4};delete priorExport.workStatus;
+ const sameNetwork=compareResearchSnapshots(priorExport,exported);
+ assert.equal(sameNetwork.connections.changed,0);assert.equal(sameNetwork.totals.reviewEventsAdded,0);assert.equal(sameNetwork.totals.reviewStatusChanges,0);
+
 
  assert.ok(!JSON.stringify(exported.workStatus).includes(observation.reviewerReference));
  await assert.rejects(()=>exportV32ResearchSnapshot({...exportArgs,expectedHistoryHead:hash('obsolete')}),/research_export_history_changed/);
@@ -648,4 +653,34 @@ test('cross-topic research network uses exact shared memberships and does not tu
  assert.equal(neighbors[1].sources.length,0);assert.deepEqual(neighbors[1].questions.map(x=>x.id),[q.id]);
  assert.deepEqual(researchNeighbors(network,3),[]);assert.deepEqual(researchNeighbors(network,4),[]);
  assert.deepEqual(projectResearchNetwork(snapshot.collections),network);assert.equal(JSON.stringify(snapshot),before);
+});
+
+
+test('snapshot comparison distinguishes membership change, absence and lineage status without leaking old topic text',async()=>{
+ const {compareResearchSnapshots}=await import('../js/ahaResearchSnapshotRevisions.mjs');
+ const d=n=>({id:'kg-v32:rfc'+n,title:'RFC '+n,url:'https://www.rfc-editor.org/rfc/rfc'+n+'.txt'});
+ const event={id:'b'.repeat(64),sourceId:'rfc6920',at:1,action:'assess',disposition:'contradicts',assessmentStatus:'current'};
+ const q={id:'a'.repeat(64),question:'What is the integrity requirement?',state:'queued',membership:'partial_parent_sources',memberSourceIds:[d(1321).id],trail:[event]};
+ const previous={schema:'aha_research_view_export_v1',exportedAt:2,live:false,publicationAllowed:false,collections:[
+  {concept:'integrity',documents:[d(1321)],questions:[q]},
+  {concept:'hash',documents:[d(1321),d(8259)],questions:[q]},
+  {concept:'old private theme',documents:[d(8259)],questions:[]}
+ ]};
+ const current=structuredClone(previous);current.exportedAt=3;
+ current.collections.pop();
+ current.collections[0].questions[0].state='review';
+ current.collections[0].questions[0].trail=[{...event,id:'c'.repeat(64),assessmentStatus:'withdrawn'},{id:'d'.repeat(64),sourceId:'rfc6920',at:3,action:'withdraw',disposition:null,assessmentStatus:'withdrawn'}];
+ current.collections.push({concept:'new topic',documents:[d(1321)],questions:[]});
+ const oldRaw=JSON.stringify(previous),newRaw=JSON.stringify(current);
+ const x=compareResearchSnapshots(previous,current);
+ assert.deepEqual(x.topics,{added:1,absent:1,current:3});
+ assert.deepEqual(x.connections,{added:2,absent:1,changed:1,current:3});
+ assert.equal(x.totals.questionStateChanges,1);assert.equal(x.totals.reviewEventsAdded,1);assert.equal(x.totals.reviewStatusChanges,1);assert.equal(x.totals.reviewEventsAbsent,0);
+ assert.equal(x.totals.sourceMembershipsAdded,1);assert.equal(x.totals.sourceMembershipsAbsent,1);
+ assert.equal(x.scopeComparable,'not_established');assert.equal(x.publicationAllowed,false);
+ assert.ok(!JSON.stringify(x).includes('old private theme'));
+ assert.equal(JSON.stringify(previous),oldRaw);assert.equal(JSON.stringify(current),newRaw);
+ assert.deepEqual(compareResearchSnapshots(previous,current),x);
+ assert.throws(()=>compareResearchSnapshots(current,previous),/research_comparison_requires_older_snapshot/);
+ assert.throws(()=>compareResearchSnapshots(previous,{...current,live:true}),/invalid_research_snapshot/);
 });
