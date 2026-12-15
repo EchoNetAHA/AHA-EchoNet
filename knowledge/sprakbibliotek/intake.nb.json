@@ -46,7 +46,8 @@
     "ordskatt_34",
     "ordskatt_35",
     "ordskatt_36",
-    "ordskatt_37"
+    "ordskatt_37",
+    "ordskatt_38"
   ],
   "entries": [
     {
@@ -90554,6 +90555,1692 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02180",
+      "headword": "jukse",
+      "original_forms": [
+        "jukse",
+        "juksa"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiskesnøre med lodd og kroker, beregnet på fiske på større dyp.",
+      "sources": [
+        {
+          "title": "NAOB – jukse",
+          "url": "https://naob.no/ordbok/jukse_3",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig en uttalevariant av djupsagn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jukse",
+            "url": "https://naob.no/ordbok/jukse_3",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02181",
+      "headword": "djupsagn",
+      "original_forms": [
+        "djupsagn"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndsnøre med tyngde og fiskekroker.",
+      "sources": [
+        {
+          "title": "NAOB – djupsagn",
+          "url": "https://naob.no/ordbok/djupsagn",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Omdannet fra norrønt djúpshǫfn, med hǫfn i betydningen redskap.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – djupsagn",
+            "url": "https://naob.no/ordbok/djupsagn",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02182",
+      "headword": "kavl",
+      "original_forms": [
+        "kavl"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektord for flottør på fiskegarn.",
+      "sources": [
+        {
+          "title": "NAOB – kavl",
+          "url": "https://naob.no/ordbok/kavl",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "NAOB viser til oppslagsordet kavle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kavl",
+            "url": "https://naob.no/ordbok/kavl",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02183",
+      "headword": "angel",
+      "original_forms": [
+        "angel"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Krok brukt til å fange fisk.",
+      "sources": [
+        {
+          "title": "NAOB – angel",
+          "url": "https://naob.no/ordbok/angel",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fellesgermansk ord, fra norrønt ǫngull; jf. dansk angel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – angel",
+            "url": "https://naob.no/ordbok/angel",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02184",
+      "headword": "snurrevad",
+      "original_forms": [
+        "snurrevad"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Posenot som slepes nær bunnen og trekkes inn med lange tau.",
+      "sources": [
+        {
+          "title": "NAOB – snurrevad",
+          "url": "https://naob.no/ordbok/snurrevad",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er vad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – snurrevad",
+            "url": "https://naob.no/ordbok/snurrevad",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02185",
+      "headword": "kilenot",
+      "original_forms": [
+        "kilenot"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fast fiskeredskap for laks med kileformede garnpartier.",
+      "sources": [
+        {
+          "title": "NAOB – kilenot",
+          "url": "https://naob.no/ordbok/kilenot",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er not.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kilenot",
+            "url": "https://naob.no/ordbok/kilenot",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02186",
+      "headword": "landnot",
+      "original_forms": [
+        "landnot"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Not med den ene enden festet på land.",
+      "sources": [
+        {
+          "title": "NAOB – landnot",
+          "url": "https://naob.no/ordbok/landnot",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02187",
+      "headword": "snurpenot",
+      "original_forms": [
+        "snurpenot"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Not som omslutter en fiskestim og lukkes i bunnen.",
+      "sources": [
+        {
+          "title": "NAOB – snurpenot",
+          "url": "https://naob.no/ordbok/snurpenot",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av snurpe og not.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – snurpenot",
+            "url": "https://naob.no/ordbok/snurpenot",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02188",
+      "headword": "bunntrål",
+      "original_forms": [
+        "bunntrål"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trål beregnet på sleping langs havbunnen.",
+      "sources": [
+        {
+          "title": "NAOB – bunntrål",
+          "url": "https://naob.no/ordbok/bunntr%C3%A5l",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02189",
+      "headword": "garnkavl",
+      "original_forms": [
+        "garnkavl"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flyteinnretning festet til fiskegarn.",
+      "sources": [
+        {
+          "title": "NAOB – garnkavl",
+          "url": "https://naob.no/ordbok/garnkavl",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02190",
+      "headword": "garnsøkke",
+      "original_forms": [
+        "garnsøkke"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tyngde som festes på et fiskegarn.",
+      "sources": [
+        {
+          "title": "NAOB – garnsøkke",
+          "url": "https://naob.no/ordbok/garns%C3%B8kke",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02191",
+      "headword": "flytholt",
+      "original_forms": [
+        "flytholt"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flottør av blant annet tre, kork eller glass til fiskegarn.",
+      "sources": [
+        {
+          "title": "NAOB – flytholt",
+          "url": "https://naob.no/ordbok/flytholt",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av flyte og holt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flytholt",
+            "url": "https://naob.no/ordbok/flytholt",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02192",
+      "headword": "agn",
+      "original_forms": [
+        "agn"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lokkemiddel som festes på fiskekroken; også brukt overført.",
+      "sources": [
+        {
+          "title": "NAOB – agn",
+          "url": "https://naob.no/ordbok/agn_1",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fellesnordisk, fra norrønt agn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – agn",
+            "url": "https://naob.no/ordbok/agn_1",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02193",
+      "headword": "klepp",
+      "original_forms": [
+        "klepp"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I fiskerispråket: stang med metallkrok for å ta fisk om bord.",
+      "sources": [
+        {
+          "title": "NAOB – klepp",
+          "url": "https://naob.no/ordbok/klepp",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kleppr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – klepp",
+            "url": "https://naob.no/ordbok/klepp",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02194",
+      "headword": "fiskerbonde",
+      "original_forms": [
+        "fiskerbonde"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som kombinerer jordbruk og fiske som næringsgrunnlag.",
+      "sources": [
+        {
+          "title": "NAOB – fiskerbonde",
+          "url": "https://naob.no/ordbok/fiskerbonde",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02195",
+      "headword": "utror",
+      "original_forms": [
+        "utror"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avreisen fra land til fiskefeltet, særlig i tradisjonelt fiske.",
+      "sources": [
+        {
+          "title": "NAOB – utror",
+          "url": "https://naob.no/ordbok/utror",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av ut og ror.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – utror",
+            "url": "https://naob.no/ordbok/utror",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02196",
+      "headword": "sjark",
+      "original_forms": [
+        "sjark"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mindre motorisert fiske- og transportbåt, vanligvis med styrehus akterut.",
+      "sources": [
+        {
+          "title": "NAOB – sjark",
+          "url": "https://naob.no/ordbok/sjark",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens av russisk opphav.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sjark",
+            "url": "https://naob.no/ordbok/sjark",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02197",
+      "headword": "notbas",
+      "original_forms": [
+        "notbas"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Arbeidsleder for et lag som driver notfiske.",
+      "sources": [
+        {
+          "title": "NAOB – notbas",
+          "url": "https://naob.no/ordbok/notbas",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er bas.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – notbas",
+            "url": "https://naob.no/ordbok/notbas",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02198",
+      "headword": "notlag",
+      "original_forms": [
+        "notlag"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Arbeidslag som driver fiske med not.",
+      "sources": [
+        {
+          "title": "NAOB – notlag",
+          "url": "https://naob.no/ordbok/notlag",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02199",
+      "headword": "garnlag",
+      "original_forms": [
+        "garnlag"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiskere som samarbeider om garnfiske og fordeler utbyttet.",
+      "sources": [
+        {
+          "title": "NAOB – garnlag",
+          "url": "https://naob.no/ordbok/garnlag",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02200",
+      "headword": "lottfiske",
+      "original_forms": [
+        "lottfiske"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fiske der deltakerne får en andel av fangsten eller utbyttet.",
+      "sources": [
+        {
+          "title": "NAOB – lottfiske",
+          "url": "https://naob.no/ordbok/lottfiske",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er lott.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lottfiske",
+            "url": "https://naob.no/ordbok/lottfiske",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02201",
+      "headword": "lottmann",
+      "original_forms": [
+        "lottmann"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk betegnelse på en deltaker som har del i fangstens avkastning.",
+      "sources": [
+        {
+          "title": "NAOB – lottmann",
+          "url": "https://naob.no/ordbok/lottmann",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er lott.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lottmann",
+            "url": "https://naob.no/ordbok/lottmann",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02202",
+      "headword": "fiskerleie",
+      "original_forms": [
+        "fiskerleie",
+        "fiskeleie"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Litterær betegnelse for en kystbosetning med fiskere.",
+      "sources": [
+        {
+          "title": "NAOB – fiskerleie",
+          "url": "https://naob.no/ordbok/fiskerleie",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02203",
+      "headword": "boknafisk",
+      "original_forms": [
+        "boknafisk"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fisk som tas ned fra tørkestativet før den er ferdig tørket.",
+      "sources": [
+        {
+          "title": "NAOB – boknafisk",
+          "url": "https://naob.no/ordbok/boknafisk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er partisipp av bokne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – boknafisk",
+            "url": "https://naob.no/ordbok/boknafisk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02204",
+      "headword": "klippfisk",
+      "original_forms": [
+        "klippfisk"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fisk som er renset, delt, sterkt saltet og tørket.",
+      "sources": [
+        {
+          "title": "NAOB – klippfisk",
+          "url": "https://naob.no/ordbok/klippfisk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk klippfisch, påvirket av klippe i betydningen berg, etter norsk kleppfisk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – klippfisk",
+            "url": "https://naob.no/ordbok/klippfisk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02205",
+      "headword": "tørrfisk",
+      "original_forms": [
+        "tørrfisk"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fisk, særlig torsk, konservert ved lufttørking uten salting.",
+      "sources": [
+        {
+          "title": "NAOB – tørrfisk",
+          "url": "https://naob.no/ordbok/t%C3%B8rrfisk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02206",
+      "headword": "stokkfisk",
+      "original_forms": [
+        "stokkfisk"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse for tørrfisk; også foreldet om en kjedelig person.",
+      "sources": [
+        {
+          "title": "NAOB – stokkfisk",
+          "url": "https://naob.no/ordbok/stokkfisk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stokkfiskr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stokkfisk",
+            "url": "https://naob.no/ordbok/stokkfisk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02207",
+      "headword": "rundfisk",
+      "original_forms": [
+        "rundfisk"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sløyet fisk som bindes parvis ved halen og henges til tørk.",
+      "sources": [
+        {
+          "title": "NAOB – rundfisk",
+          "url": "https://naob.no/ordbok/rundfisk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er rund.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rundfisk",
+            "url": "https://naob.no/ordbok/rundfisk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02208",
+      "headword": "råskjær",
+      "original_forms": [
+        "råskjær",
+        "rødskjær",
+        "rotskjær"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tørrfisk som er delt på langs, med fiskehalene sammenhengende og mye av ryggraden fjernet.",
+      "sources": [
+        {
+          "title": "NAOB – råskjær",
+          "url": "https://naob.no/ordbok/r%C3%A5skj%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "mat"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ráskerð; førsteleddet er rá.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – råskjær",
+            "url": "https://naob.no/ordbok/r%C3%A5skj%C3%A6r",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02209",
+      "headword": "hjell",
+      "original_forms": [
+        "hjell"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stillas blant annet for lufttørking av fisk.",
+      "sources": [
+        {
+          "title": "NAOB – hjell",
+          "url": "https://naob.no/ordbok/hjell",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hjallr, beslektet med hylle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hjell",
+            "url": "https://naob.no/ordbok/hjell",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02210",
+      "headword": "fiskehjell",
+      "original_forms": [
+        "fiskehjell"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stativ til å tørke fisk utendørs.",
+      "sources": [
+        {
+          "title": "NAOB – fiskehjell",
+          "url": "https://naob.no/ordbok/fiskehjell",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02211",
+      "headword": "salteri",
+      "original_forms": [
+        "salteri"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Lokale eller anlegg for konservering ved salting, blant annet av fisk.",
+      "sources": [
+        {
+          "title": "NAOB – salteri",
+          "url": "https://naob.no/ordbok/salteri",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av salt med endelsen -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – salteri",
+            "url": "https://naob.no/ordbok/salteri",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02212",
+      "headword": "trandamperi",
+      "original_forms": [
+        "trandamperi"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Anlegg som benytter damp til å skille olje fra reststoff i tran.",
+      "sources": [
+        {
+          "title": "NAOB – trandamperi",
+          "url": "https://naob.no/ordbok/trandamperi",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er dannet av dampe med endelsen -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trandamperi",
+            "url": "https://naob.no/ordbok/trandamperi",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02213",
+      "headword": "trankokeri",
+      "original_forms": [
+        "trankokeri"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bedrift som utvinner tran ved koking av lever eller spekk.",
+      "sources": [
+        {
+          "title": "NAOB – trankokeri",
+          "url": "https://naob.no/ordbok/trankokeri",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er kokeri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trankokeri",
+            "url": "https://naob.no/ordbok/trankokeri",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02214",
+      "headword": "grakse",
+      "original_forms": [
+        "grakse"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Reststoff etter utvinning av tran ved koking.",
+      "sources": [
+        {
+          "title": "NAOB – grakse",
+          "url": "https://naob.no/ordbok/grakse",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uvisst opphav; mulig slektskap med grugg og påvirkning fra dialektordet dragse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – grakse",
+            "url": "https://naob.no/ordbok/grakse",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02215",
+      "headword": "levertran",
+      "original_forms": [
+        "levertran"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tran utvunnet av lever, særlig torskelever.",
+      "sources": [
+        {
+          "title": "NAOB – levertran",
+          "url": "https://naob.no/ordbok/levertran",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02216",
+      "headword": "spord",
+      "original_forms": [
+        "spord"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hale på blant annet fisk.",
+      "sources": [
+        {
+          "title": "NAOB – spord",
+          "url": "https://naob.no/ordbok/spord",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sporðr, også brukt om ytterenden av noe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spord",
+            "url": "https://naob.no/ordbok/spord",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02217",
+      "headword": "håkjerring",
+      "original_forms": [
+        "håkjerring"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stor, mørkfarget bruskfisk med artsnavnet Somniosus microcephalus.",
+      "sources": [
+        {
+          "title": "NAOB – håkjerring",
+          "url": "https://naob.no/ordbok/h%C3%A5kjerring",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av hå og kjerring.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – håkjerring",
+            "url": "https://naob.no/ordbok/h%C3%A5kjerring",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02218",
+      "headword": "brugde",
+      "original_forms": [
+        "brugde"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stor hai som lever av plankton, Cetorhinus maximus.",
+      "sources": [
+        {
+          "title": "NAOB – brugde",
+          "url": "https://naob.no/ordbok/brugde",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Knyttet til dialektverbet bregde, fra norrønt bregða.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brugde",
+            "url": "https://naob.no/ordbok/brugde",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02219",
+      "headword": "tobis",
+      "original_forms": [
+        "tobis"
+      ],
+      "batches": [
+        "ordskatt_38"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Betegnelse for fisk i silfamilien.",
+      "sources": [
+        {
+          "title": "NAOB – tobis",
+          "url": "https://naob.no/ordbok/tobis",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "natur_og_geografi"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk tobias, etter bibelfiguren Tobias.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tobis",
+            "url": "https://naob.no/ordbok/tobis",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -90632,7 +92319,8 @@
     "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie",
     "ordskatt_35": "Ordskatten – kirkeliv, klostervesen og middelalderens trosliv",
     "ordskatt_36": "Ordskatten – forsvar, festningsverk og militærhistorie",
-    "ordskatt_37": "Ordskatten – sjøfart, seilskuter, navigasjon og kystkultur"
+    "ordskatt_37": "Ordskatten – sjøfart, seilskuter, navigasjon og kystkultur",
+    "ordskatt_38": "Ordskatten – fiske, fangst, fiskeredskaper og kystens næringsliv"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
