@@ -66,15 +66,38 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
         "https://creativecommons.org/licenses/by/4.0": "CC-BY-4.0",
         "https://creativecommons.org/publicdomain/zero/1.0": "CC0-1.0",
     }
+    # PMC accepts legacy xlink, ALI license_ref and older license-p
+    # ext-link representations. Compare canonical values, not prose.
+    xlink = "{http://www.w3.org/1999/xlink}href"
+    ali = "{http://www.niso.org/schemas/ali/1.0/}"
+    def canonical(value):
+        value = value.strip().rstrip("/")
+        if value.startswith("http://creativecommons.org/"):
+            value = "https://" + value[len("http://"):]
+        if value not in allowed:
+            raise ValueError("unsupported_license")
+        return allowed[value]
     licences = []
     for licence in meta.findall("./permissions/license"):
-        href = licence.get("{http://www.w3.org/1999/xlink}href", "").rstrip("/")
-        # Recognize the historical HTTP spelling of the same CC URI.
-        if href.startswith("http://creativecommons.org/"):
-            href = "https://" + href[len("http://"):]
-        if href not in allowed:
-            raise ValueError("unsupported_license")
-        licences.append(allowed[href])
+        refs = []
+        href = licence.get(xlink)
+        if href is not None and href.strip():
+            refs.append(canonical(href))
+        ali_refs = licence.findall(ali + "license_ref")
+        if len(ali_refs) > 1:
+            raise ValueError("missing_or_conflicting_license")
+        for item in ali_refs:
+            # Time-dependent grants require separate editorial review.
+            if item.attrib or len(item):
+                raise ValueError("unsupported_license")
+            refs.append(canonical(item.text or ""))
+        for item in licence.findall("./license-p//ext-link"):
+            href = item.get(xlink, "").strip()
+            if href.startswith(("https://creativecommons.org/", "http://creativecommons.org/")):
+                refs.append(canonical(href))
+        if len(set(refs)) != 1:
+            raise ValueError("missing_or_conflicting_license")
+        licences.append(refs[0])
     if len(set(licences)) != 1:
         raise ValueError("missing_or_conflicting_license")
     result = {"doi": doi, "pmcid": pmcid, "license": licences[0]}

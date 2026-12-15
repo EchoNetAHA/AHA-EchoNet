@@ -78,7 +78,16 @@ test("explicit NCBI OAI provider archives original envelope and replays without 
  const nsResult=await runPublicFulltextPilot(nsOptions);
  assert.equal(nsResult.status,"fulltext_ready_for_factual_review");assert.equal(nsResult.blockCount,1);assert.deepEqual(nsResult.anchors,a.anchors);
  const nsReplay=await runPublicFulltextPilot(nsOptions);assert.equal(nsReplay.sourceRequests,0);assert.deepEqual(nsReplay.receipt,nsResult.receipt);
- for(const [xml,code] of [[wrap("10865713",nsArticle.replace("https://jats.nlm.nih.gov/ns/archiving/1.2/","https://invalid.example/")),"jats_article_root"],[wrap("10865713",nsArticle.replace("<front>",'<front xmlns="">')),"jats_article_root"],[wrap("12345",article),"jats_oai_envelope"],[wrap("10865713",article.replace("creativecommons.org/licenses/by/4.0/","creativecommons.org/licenses/by-nc/4.0/")),"jats_unsupported_license"]]){
+ // PMC's ALI and legacy license-p URI representations.
+ const oldLicense='<license xlink:href="https://creativecommons.org/licenses/by/4.0/"/>';
+ const modernLicense='<license xmlns:ali="http://www.niso.org/schemas/ali/1.0/"><ali:license_ref>https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p><ext-link xlink:href="https://creativecommons.org/licenses/by/4.0/">License</ext-link></license-p></license>';
+ const legacyLicense='<license><license-p><ext-link xlink:href="http://creativecommons.org/licenses/by/4.0/">License</ext-link></license-p></license>';
+ for(const license of [modernLicense,legacyLicense]){
+  const dir=await mkdtemp(join(tmpdir(),"aha-oai-license-"));t.after(()=>rm(dir,{recursive:true,force:true}));
+  const r=await runPublicFulltextPilot({...options,directory:dir,fetcher:async url=>response(url,wrap("10865713",nsArticle.replace(oldLicense,license)),"text/xml")});
+  assert.equal(r.status,"fulltext_ready_for_factual_review");assert.equal(r.receipt.license,"CC-BY-4.0");assert.equal(r.publicationAllowed,false);
+ }
+ for(const [xml,code] of [[wrap("10865713",nsArticle.replace(oldLicense,modernLicense.replace("<license xmlns:ali=",'<license xlink:href="https://creativecommons.org/publicdomain/zero/1.0/" xmlns:ali='))),"jats_missing_or_conflicting_license"],[wrap("10865713",nsArticle.replace(oldLicense,'<license><license-p>Free to read</license-p></license>')),"jats_missing_or_conflicting_license"],[wrap("10865713",nsArticle.replace(oldLicense,modernLicense.replace("<ali:license_ref>",'<ali:license_ref start_date="2099-01-01">'))),"jats_unsupported_license"],[wrap("10865713",nsArticle.replace("https://jats.nlm.nih.gov/ns/archiving/1.2/","https://invalid.example/")),"jats_article_root"],[wrap("10865713",nsArticle.replace("<front>",'<front xmlns="">')),"jats_article_root"],[wrap("12345",article),"jats_oai_envelope"],[wrap("10865713",article.replace("creativecommons.org/licenses/by/4.0/","creativecommons.org/licenses/by-nc/4.0/")),"jats_unsupported_license"]]){
   const badDir=await mkdtemp(join(tmpdir(),"aha-oai-reject-"));t.after(()=>rm(badDir,{recursive:true,force:true}));
   const r=await runPublicFulltextPilot({...options,directory:badDir,fetcher:async url=>response(url,xml,"text/xml")});
   assert.equal(r.status,"fulltext_held");assert.equal(r.failureCode,code);assert.equal(r.publicationAllowed,false);
