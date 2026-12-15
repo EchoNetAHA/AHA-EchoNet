@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp,rm} from "node:fs/promises";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
+import {runPublicFulltextPilot} from "../scripts/run-aha-public-fulltext-pilot.mjs";
+const doi="10.1186/s12889-024-17973-5",pmcid="PMC10865713";
+const response=(url,body,type)=>{const r=new Response(body,{headers:{"content-type":type}});Object.defineProperty(r,"url",{value:url});return r;};
+test("targeted article acquisition uses actual licensed archive and zero-call replay",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-public-fulltext-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ let calls=0;
+ const fetcher=async(url,opts)=>{
+  calls++;assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");
+  if(calls===1){assert.equal(new URL(url).origin,"https://api.crossref.org");return response(url,JSON.stringify({status:"ok","message-type":"work-list",message:{items:[{DOI:doi,title:["Synthetic metadata"]}]}}),"application/json");}
+  if(calls===2)return response(url,JSON.stringify({resultList:{result:[{doi,pmcid,isOpenAccess:"Y"}]}}),"application/json");
+  assert.ok(url.endsWith("/"+pmcid+"/fullTextXML"));
+  return response(url,'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Only a synthetic paragraph used for this offline test.</p></body></article>',"application/xml");
+ };
+ const a=await runPublicFulltextPilot({directory,fetcher,approved:true});
+ assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.sourceRequests,3);assert.equal(a.blockCount,1);assert.equal(a.receipt.license,"CC-BY-4.0");assert.equal(a.verifiedObservations,0);
+ const b=await runPublicFulltextPilot({directory,fetcher,approved:true});assert.equal(b.sourceRequests,0);assert.equal(calls,3);assert.deepEqual(b.receipt,a.receipt);assert.deepEqual(b.anchors,a.anchors);
+});

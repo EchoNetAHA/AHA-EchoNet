@@ -1,0 +1,57 @@
+name: AHA public fulltext pilot
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/aha-public-fulltext-pilot.yml'
+      - 'scripts/run-aha-public-fulltext-pilot.mjs'
+      - 'tests/aha-cognitive-public-fulltext-pilot.test.mjs'
+  workflow_dispatch:
+    inputs:
+      acknowledgement:
+        required: true
+        type: string
+        description: RUN_ONE_LICENSED_ARTICLE
+permissions:
+  contents: read
+concurrency:
+  group: aha-public-fulltext-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-cognitive-public-fulltext-pilot.test.mjs
+  live:
+    needs: offline
+    if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/public-fulltext-pilot-20261215') || (github.event_name == 'workflow_dispatch' && inputs.acknowledgement == 'RUN_ONE_LICENSED_ARTICLE') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Retrieve exact public article and verify zero-call replay
+        env:
+          AHA_PUBLIC_FULLTEXT_PILOT: RUN_ONE_LICENSED_ARTICLE
+        run: |
+          set -euo pipefail
+          umask 077
+          node scripts/run-aha-public-fulltext-pilot.mjs "$RUNNER_TEMP/aha-oa" | tee "$RUNNER_TEMP/aha-oa-report.json"
+          node scripts/run-aha-public-fulltext-pilot.mjs "$RUNNER_TEMP/aha-oa" | tee "$RUNNER_TEMP/aha-oa-replay.json"
+          node -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));if(a.sourceRequests!==3||b.sourceRequests!==0||a.blockCount<1||a.receipt.sha256!==b.receipt.sha256||JSON.stringify(a.anchors)!==JSON.stringify(b.anchors)||a.verifiedObservations!==0)process.exit(1)' "$RUNNER_TEMP/aha-oa-report.json" "$RUNNER_TEMP/aha-oa-replay.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aha-public-fulltext-report
+          path: |
+            ${{ runner.temp }}/aha-oa-report.json
+            ${{ runner.temp }}/aha-oa-replay.json
+          retention-days: 14
