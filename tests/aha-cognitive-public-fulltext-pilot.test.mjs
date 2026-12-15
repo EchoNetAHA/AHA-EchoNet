@@ -93,3 +93,16 @@ test("explicit NCBI OAI provider archives original envelope and replays without 
   assert.equal(r.status,"fulltext_held");assert.equal(r.failureCode,code);assert.equal(r.publicationAllowed,false);
  }
 });
+
+test("license rejection returns only bounded machine-readable diagnostic and stays held",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-license-diagnostic-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const article='<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by-nc/4.0/"><license-p><ext-link xlink:href="https://example.invalid/private-token?secret=1">private prose</ext-link></license-p></license></permissions></article-meta></front><body><p>Synthetic private prose never in diagnostics.</p></body></article>';
+ let calls=0;
+ const opts={directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>{calls++;return response(url,article,"application/xml");}};
+ const a=await runPublicFulltextPilot(opts);
+ assert.equal(a.status,"fulltext_held");assert.equal(a.failureCode,"jats_unsupported_license");assert.equal(a.publicationAllowed,false);assert.equal(a.licenseDiagnostic.count,1);
+ assert.deepEqual(a.licenseDiagnostic.entries[0].href,{kind:"cc_uri",uri:"https://creativecommons.org/licenses/by-nc/4.0/"});
+ assert.equal(a.licenseDiagnostic.entries[0].links[0].kind,"other");assert.match(a.licenseDiagnostic.entries[0].links[0].sha256,/^[0-9a-f]{64}$/);
+ assert.ok(!JSON.stringify(a.licenseDiagnostic).includes("private"));assert.ok(!JSON.stringify(a.licenseDiagnostic).includes("secret"));
+ const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
+});

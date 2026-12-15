@@ -63,7 +63,19 @@ function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
  const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:["inspect"]),provider],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
  if(p.error||p.status!==0){
   const match=/ValueError: (size|unsafe_xml|oai_envelope|article_root|missing_body|doi_identity|pmc_identity|unsupported_license|missing_or_conflicting_license)\s*$/.exec(p.stderr??"");
-  throw Error(match?"jats_"+match[1]:"xml_identity_or_license_rejected");
+  const error=Error(match?"jats_"+match[1]:"xml_identity_or_license_rejected");
+  if(["jats_unsupported_license","jats_missing_or_conflicting_license"].includes(error.message)){
+   const line=(p.stderr??"").split("\n").find(x=>x.startsWith("AHA_LICENSE_DIAGNOSTIC "));
+   try{
+    const diagnostic=JSON.parse(line?.slice("AHA_LICENSE_DIAGNOSTIC ".length)??"null");
+    const cleanRef=x=>x?.kind==="empty"?{kind:"empty"}:x?.kind==="cc_uri"&&typeof x.uri==="string"&&/^https?:\/\/creativecommons\.org\/[A-Za-z0-9._/-]{1,120}$/.test(x.uri)?{kind:"cc_uri",uri:x.uri}:x?.kind==="other"&&typeof x.sha256==="string"&&/^[0-9a-f]{64}$/.test(x.sha256)?{kind:"other",sha256:x.sha256}:null;
+    if(Number.isInteger(diagnostic?.count)&&diagnostic.count>=0&&diagnostic.count<=9&&Array.isArray(diagnostic.entries)&&diagnostic.entries.length<=8){
+     const entries=diagnostic.entries.map(x=>({href:cleanRef(x.href),ali:Array.isArray(x.ali)?x.ali.slice(0,4).map(cleanRef):[],links:Array.isArray(x.links)?x.links.slice(0,8).map(cleanRef):[]}));
+     if(entries.every(x=>x.href&&x.ali.every(Boolean)&&x.links.every(Boolean)))error.licenseDiagnostic={count:diagnostic.count,entries};
+    }
+   }catch{}
+  }
+  throw error;
  }
  const m=JSON.parse(p.stdout);
  if(m.doi!==doi||m.pmcid!==pmcid||!["CC-BY-4.0","CC0-1.0"].includes(m.license))throw Error("invalid_inspection");
@@ -135,6 +147,6 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
  }catch(e){
   if(db&&reserved)try{db.prepare("UPDATE aha_fulltext_v1 SET state='held',receipt=NULL,raw=NULL WHERE digest=? AND state='reserved'").run(key);}catch{}
   const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_oai_envelope","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
-  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:stage==="oa_metadata"||stage==="xml_transport"?transportFailureCode(e):"unclassified"};
+  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:stage==="oa_metadata"||stage==="xml_transport"?transportFailureCode(e):"unclassified",...(e?.licenseDiagnostic?{licenseDiagnostic:e.licenseDiagnostic}:{})};
  }finally{if(db)db.close();}
 }

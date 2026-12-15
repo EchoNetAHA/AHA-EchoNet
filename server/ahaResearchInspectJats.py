@@ -70,12 +70,34 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
     # ext-link representations. Compare canonical values, not prose.
     xlink = "{http://www.w3.org/1999/xlink}href"
     ali = "{http://www.niso.org/schemas/ali/1.0/}"
+    def describe_ref(value):
+        value = (value or "").strip()
+        if not value:
+            return {"kind": "empty"}
+        # Return only bounded public CC URI tokens, never arbitrary URLs,
+        # article prose, query parameters, or other source-controlled text.
+        if re.fullmatch(r"https?://creativecommons\.org/[A-Za-z0-9._/-]{1,120}", value):
+            return {"kind": "cc_uri", "uri": value}
+        return {"kind": "other", "sha256": hashlib.sha256(value.encode()).hexdigest()}
+    entries = meta.findall("./permissions/license")
+    def license_diagnostic():
+        return {
+            "count": min(len(entries), 9),
+            "entries": [{
+                "href": describe_ref(entry.get(xlink)),
+                "ali": [describe_ref(item.text) for item in entry.findall(ali + "license_ref")[:4]],
+                "links": [describe_ref(item.get(xlink)) for item in entry.findall("./license-p//ext-link")[:8]],
+            } for entry in entries[:8]]
+        }
+    def reject_license(code):
+        print("AHA_LICENSE_DIAGNOSTIC " + json.dumps(license_diagnostic(), separators=(",", ":")), file=sys.stderr)
+        raise ValueError(code)
     def canonical(value):
         value = value.strip().rstrip("/")
         if value.startswith("http://creativecommons.org/"):
             value = "https://" + value[len("http://"):]
         if value not in allowed:
-            raise ValueError("unsupported_license")
+            reject_license("unsupported_license")
         return allowed[value]
     licences = []
     for licence in meta.findall("./permissions/license"):
@@ -85,21 +107,21 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
             refs.append(canonical(href))
         ali_refs = licence.findall(ali + "license_ref")
         if len(ali_refs) > 1:
-            raise ValueError("missing_or_conflicting_license")
+            reject_license("missing_or_conflicting_license")
         for item in ali_refs:
             # Time-dependent grants require separate editorial review.
             if item.attrib or len(item):
-                raise ValueError("unsupported_license")
+                reject_license("unsupported_license")
             refs.append(canonical(item.text or ""))
         for item in licence.findall("./license-p//ext-link"):
             href = item.get(xlink, "").strip()
             if href.startswith(("https://creativecommons.org/", "http://creativecommons.org/")):
                 refs.append(canonical(href))
         if len(set(refs)) != 1:
-            raise ValueError("missing_or_conflicting_license")
+            reject_license("missing_or_conflicting_license")
         licences.append(refs[0])
     if len(set(licences)) != 1:
-        raise ValueError("missing_or_conflicting_license")
+        reject_license("missing_or_conflicting_license")
     result = {"doi": doi, "pmcid": pmcid, "license": licences[0]}
     if extract:
         blocks = []
