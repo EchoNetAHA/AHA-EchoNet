@@ -43,7 +43,8 @@
     "ordskatt_31",
     "ordskatt_32",
     "ordskatt_33",
-    "ordskatt_34"
+    "ordskatt_34",
+    "ordskatt_35"
   ],
   "entries": [
     {
@@ -84744,6 +84745,1877 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02046",
+      "headword": "kannik",
+      "original_forms": [
+        "kannik"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Geistlig som tilhører prestekollegiet ved en domkirke.",
+      "sources": [
+        {
+          "title": "NAOB – kannik",
+          "url": "https://naob.no/ordbok/kannik",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin canonicus, en person som følger en regel (kanon).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kannik",
+            "url": "https://naob.no/ordbok/kannik",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02047",
+      "headword": "domkapittel",
+      "original_forms": [
+        "domkapittel"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Prestekollegium ved en katolsk eller anglikansk domkirke; også møtestedet til kollegiet.",
+      "sources": [
+        {
+          "title": "NAOB – domkapittel",
+          "url": "https://naob.no/ordbok/domkapittel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andre ledd er kapittel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – domkapittel",
+            "url": "https://naob.no/ordbok/domkapittel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02048",
+      "headword": "kapellan",
+      "original_forms": [
+        "kapellan"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Prest ved et kapell; også prest som bistår sognepresten.",
+      "sources": [
+        {
+          "title": "NAOB – kapellan",
+          "url": "https://naob.no/ordbok/kapellan",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kapellánn, gjennom middelalderlatin capellanus, avledet av kapell.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kapellan",
+            "url": "https://naob.no/ordbok/kapellan",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02049",
+      "headword": "abbed",
+      "original_forms": [
+        "abbed"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leder for et munkekloster.",
+      "sources": [
+        {
+          "title": "NAOB – abbed",
+          "url": "https://naob.no/ordbok/abbed",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via norrønt abbati eller ábóti fra latin abbas (abbatis), opprinnelig arameisk abba, far.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – abbed",
+            "url": "https://naob.no/ordbok/abbed",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02050",
+      "headword": "abbedisse",
+      "original_forms": [
+        "abbedisse"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig leder for et nonnekloster.",
+      "sources": [
+        {
+          "title": "NAOB – abbedisse",
+          "url": "https://naob.no/ordbok/abbedisse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt abbadissa, abbadis, via middelnedertysk, fra middelalderlatin abbatissa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – abbedisse",
+            "url": "https://naob.no/ordbok/abbedisse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02051",
+      "headword": "prior",
+      "original_forms": [
+        "prior"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klosterforstander; i større klostre også abbedens underordnede.",
+      "sources": [
+        {
+          "title": "NAOB – prior",
+          "url": "https://naob.no/ordbok/prior",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt príorr og middelalderlatin prior, av latin prior, den fremste av to.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – prior",
+            "url": "https://naob.no/ordbok/prior",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02052",
+      "headword": "novise",
+      "original_forms": [
+        "novise"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som gjennomgår forberedelsestiden før opptak i kloster; også nybegynner.",
+      "sources": [
+        {
+          "title": "NAOB – novise",
+          "url": "https://naob.no/ordbok/novise",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk novice fra latin novicius, ny.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – novise",
+            "url": "https://naob.no/ordbok/novise",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02053",
+      "headword": "konvent",
+      "original_forms": [
+        "konvent"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Forsamling av stemmeberettigede klostermedlemmer; også ordenshus eller større forsamling.",
+      "sources": [
+        {
+          "title": "NAOB – konvent",
+          "url": "https://naob.no/ordbok/konvent",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt konvent, konventa, av latin conventus, til convenire, å møtes.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – konvent",
+            "url": "https://naob.no/ordbok/konvent",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02054",
+      "headword": "klausur",
+      "original_forms": [
+        "klausur"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tilbaketrukket klosterliv; også den delen av klosteret som er stengt for utenforstående.",
+      "sources": [
+        {
+          "title": "NAOB – klausur",
+          "url": "https://naob.no/ordbok/klausur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin clausura, til latin claudere, å lukke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – klausur",
+            "url": "https://naob.no/ordbok/klausur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02055",
+      "headword": "refektorium",
+      "original_forms": [
+        "refektorium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klosterets felles spiserom.",
+      "sources": [
+        {
+          "title": "NAOB – refektorium",
+          "url": "https://naob.no/ordbok/refektorium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin refektorium, avledet av latin reficere, blant annet å forfriske.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – refektorium",
+            "url": "https://naob.no/ordbok/refektorium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02056",
+      "headword": "dormitorium",
+      "original_forms": [
+        "dormitorium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Felles soverom i et kloster.",
+      "sources": [
+        {
+          "title": "NAOB – dormitorium",
+          "url": "https://naob.no/ordbok/dormitorium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin dormitorium, av dormire, å sove.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dormitorium",
+            "url": "https://naob.no/ordbok/dormitorium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02057",
+      "headword": "skriptorium",
+      "original_forms": [
+        "skriptorium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rom for oppbevaring, skriving og avskriving av manuskripter, særlig i middelalderklostre.",
+      "sources": [
+        {
+          "title": "NAOB – skriptorium",
+          "url": "https://naob.no/ordbok/skriptorium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin scriptorium, til latin scribere, å skrive.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skriptorium",
+            "url": "https://naob.no/ordbok/skriptorium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02058",
+      "headword": "sakristi",
+      "original_forms": [
+        "sakristi"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkerom for oppbevaring av liturgisk utstyr og prestens forberedelser.",
+      "sources": [
+        {
+          "title": "NAOB – sakristi",
+          "url": "https://naob.no/ordbok/sakristi",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Gjennom fransk fra middelalderlatin sacristia, til sacrista, kirketjener, og latin sacer, hellig.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sakristi",
+            "url": "https://naob.no/ordbok/sakristi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02059",
+      "headword": "breviarium",
+      "original_forms": [
+        "breviarium",
+        "breviar"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bok med tekstene til de katolske tidebønnene; også kortfattet oversikt.",
+      "sources": [
+        {
+          "title": "NAOB – breviarium",
+          "url": "https://naob.no/ordbok/breviarium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin breviarium, av latin brevis, kort.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – breviarium",
+            "url": "https://naob.no/ordbok/breviarium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02060",
+      "headword": "vesper",
+      "original_forms": [
+        "vesper"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidebønn om kvelden.",
+      "sources": [
+        {
+          "title": "NAOB – vesper",
+          "url": "https://naob.no/ordbok/vesper",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin vesper eller vespera, kveld.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vesper",
+            "url": "https://naob.no/ordbok/vesper",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02061",
+      "headword": "matutin",
+      "original_forms": [
+        "matutin"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Den første av de tradisjonelle klosterbønnene, ofte sunget om natten.",
+      "sources": [
+        {
+          "title": "NAOB – matutin",
+          "url": "https://naob.no/ordbok/matutin",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin matutinae (laudes), til matutinus, som angår morgenen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – matutin",
+            "url": "https://naob.no/ordbok/matutin",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02062",
+      "headword": "laudes",
+      "original_forms": [
+        "laudes"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klosterbønn eller lovsang ved morgentid.",
+      "sources": [
+        {
+          "title": "NAOB – laudes",
+          "url": "https://naob.no/ordbok/laudes",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin laudes, flertall av laus, ros eller lovprisning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – laudes",
+            "url": "https://naob.no/ordbok/laudes",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02063",
+      "headword": "completorium",
+      "original_forms": [
+        "completorium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dagens avsluttende tidebønn.",
+      "sources": [
+        {
+          "title": "NAOB – completorium",
+          "url": "https://naob.no/ordbok/completorium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin completorium, av complere, å fylle eller fullføre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – completorium",
+            "url": "https://naob.no/ordbok/completorium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02064",
+      "headword": "missale",
+      "original_forms": [
+        "missale"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liturgisk bok med tekstene som trengs til en katolsk messe.",
+      "sources": [
+        {
+          "title": "NAOB – missale",
+          "url": "https://naob.no/ordbok/missale",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin missale, av missa, messe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – missale",
+            "url": "https://naob.no/ordbok/missale",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02065",
+      "headword": "monstrans",
+      "original_forms": [
+        "monstrans"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liturgisk gjenstand som viser fram den innviede hostien.",
+      "sources": [
+        {
+          "title": "NAOB – monstrans",
+          "url": "https://naob.no/ordbok/monstrans",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin monstrantia, til latin monstrare, å vise.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – monstrans",
+            "url": "https://naob.no/ordbok/monstrans",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02066",
+      "headword": "ciborium",
+      "original_forms": [
+        "ciborium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beholder for innviet nattverdsbrød; også søylebåret overbygning over et alter.",
+      "sources": [
+        {
+          "title": "NAOB – ciborium",
+          "url": "https://naob.no/ordbok/ciborium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelalderlatin fra gresk kiborion, opprinnelig betegnelsen på et plantefrøhus og senere et beger med lignende form.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ciborium",
+            "url": "https://naob.no/ordbok/ciborium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02067",
+      "headword": "relikvie",
+      "original_forms": [
+        "relikvie"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Levning av en helgen eller gjenstand knyttet til en hellig person; også noe etterlatt.",
+      "sources": [
+        {
+          "title": "NAOB – relikvie",
+          "url": "https://naob.no/ordbok/relikvie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin reliquiae, rester, av relinquere, å etterlate.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – relikvie",
+            "url": "https://naob.no/ordbok/relikvie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02068",
+      "headword": "relikvarium",
+      "original_forms": [
+        "relikvarium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beholder for en eller flere relikvier.",
+      "sources": [
+        {
+          "title": "NAOB – relikvarium",
+          "url": "https://naob.no/ordbok/relikvarium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin reliquarium, til latin reliquiae.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – relikvarium",
+            "url": "https://naob.no/ordbok/relikvarium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02069",
+      "headword": "interdikt",
+      "original_forms": [
+        "interdikt"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk kirkelig straff som forbyr bestemte kirkelige handlinger, ofte innenfor et område.",
+      "sources": [
+        {
+          "title": "NAOB – interdikt",
+          "url": "https://naob.no/ordbok/interdikt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin interdictum, til interdicere, å forby.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – interdikt",
+            "url": "https://naob.no/ordbok/interdikt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02070",
+      "headword": "tonsur",
+      "original_forms": [
+        "tonsur"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rituell klipping eller barbering av håret på geistlige og ordensfolk.",
+      "sources": [
+        {
+          "title": "NAOB – tonsur",
+          "url": "https://naob.no/ordbok/tonsur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin tonsura, av latin tondere, å klippe eller barbere.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tonsur",
+            "url": "https://naob.no/ordbok/tonsur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02071",
+      "headword": "pallium",
+      "original_forms": [
+        "pallium"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ullbånd med kors som fungerer som erkebiskopens kirkelige verdighetstegn.",
+      "sources": [
+        {
+          "title": "NAOB – pallium",
+          "url": "https://naob.no/ordbok/pallium",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin pallium, av latin pallium, opprinnelig en gresk kappe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pallium",
+            "url": "https://naob.no/ordbok/pallium",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02072",
+      "headword": "mitra",
+      "original_forms": [
+        "mitra"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seremonielt hodeplagg for blant annet biskoper.",
+      "sources": [
+        {
+          "title": "NAOB – mitra",
+          "url": "https://naob.no/ordbok/mitra",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk mitra, hodebånd eller annet hodeplagg.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mitra",
+            "url": "https://naob.no/ordbok/mitra",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02073",
+      "headword": "krisma",
+      "original_forms": [
+        "krisma"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vigslet olje brukt ved blant annet dåp og ferming.",
+      "sources": [
+        {
+          "title": "NAOB – krisma",
+          "url": "https://naob.no/ordbok/krisma",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via norrønt krisma og latin chrisma fra gresk khrisma, til khriein, å smøre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – krisma",
+            "url": "https://naob.no/ordbok/krisma",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02074",
+      "headword": "messehagel",
+      "original_forms": [
+        "messehagel"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liturgisk ytterplagg båret av presten ved messe.",
+      "sources": [
+        {
+          "title": "NAOB – messehagel",
+          "url": "https://naob.no/ordbok/messehagel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk form som svarer til norrønt messuhǫkull, sammensatt av messa og hǫkull, kappe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – messehagel",
+            "url": "https://naob.no/ordbok/messehagel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02075",
+      "headword": "stola",
+      "original_forms": [
+        "stola"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langt liturgisk tøystykke som geistlige bærer som del av embetsdrakten.",
+      "sources": [
+        {
+          "title": "NAOB – stola",
+          "url": "https://naob.no/ordbok/stola",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via latin stola fra gresk stole, drakt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stola",
+            "url": "https://naob.no/ordbok/stola",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02076",
+      "headword": "ottesang",
+      "original_forms": [
+        "ottesang"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidlig kirkelig morgensang eller første tidebønn i eldre katolsk tradisjon.",
+      "sources": [
+        {
+          "title": "NAOB – ottesang",
+          "url": "https://naob.no/ordbok/ottesang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt óttusǫngr, trolig etter gammelengelsk ūhtsang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ottesang",
+            "url": "https://naob.no/ordbok/ottesang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02077",
+      "headword": "vigilie",
+      "original_forms": [
+        "vigilie"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nattlig tidebønn, særlig i benediktinsk tradisjon.",
+      "sources": [
+        {
+          "title": "NAOB – vigilie",
+          "url": "https://naob.no/ordbok/vigilie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin vigilia, nattevåk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vigilie",
+            "url": "https://naob.no/ordbok/vigilie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02078",
+      "headword": "abbedi",
+      "original_forms": [
+        "abbedi"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kloster under ledelse av abbed eller abbedisse.",
+      "sources": [
+        {
+          "title": "NAOB – abbedi",
+          "url": "https://naob.no/ordbok/abbedi",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via middelnedertysk abbedie fra middelalderlatin abbatia, avledet av abbas.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – abbedi",
+            "url": "https://naob.no/ordbok/abbedi",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02079",
+      "headword": "olsok",
+      "original_forms": [
+        "olsok"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkelig merkedag 29. juli til minne om Olav den helliges død.",
+      "sources": [
+        {
+          "title": "NAOB – olsok",
+          "url": "https://naob.no/ordbok/olsok",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ólafsvaka, med Olavs navn og leddet -ok.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – olsok",
+            "url": "https://naob.no/ordbok/olsok",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02080",
+      "headword": "mikkelsmesse",
+      "original_forms": [
+        "mikkelsmesse",
+        "mikkelsmess"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkelig merkedag for erkeengelen Mikael, 29. september.",
+      "sources": [
+        {
+          "title": "NAOB – mikkelsmesse",
+          "url": "https://naob.no/ordbok/mikkelsmesse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er Mikkel, norsk form av Mikael; andre ledd er -messe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mikkelsmesse",
+            "url": "https://naob.no/ordbok/mikkelsmesse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02081",
+      "headword": "kyndelsmesse",
+      "original_forms": [
+        "kyndelsmesse",
+        "kyndelsmess"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkelig merkedag 2. februar for Jesu fremstilling i tempelet.",
+      "sources": [
+        {
+          "title": "NAOB – kyndelsmesse",
+          "url": "https://naob.no/ordbok/kyndelsmesse",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensetning av kyndel og -messe etter latin missa candelarum, lysmesse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kyndelsmesse",
+            "url": "https://naob.no/ordbok/kyndelsmesse",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02082",
+      "headword": "relikvieskrin",
+      "original_forms": [
+        "relikvieskrin"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skrin for oppbevaring av helgenrelikvier.",
+      "sources": [
+        {
+          "title": "NAOB – relikvieskrin",
+          "url": "https://naob.no/ordbok/relikvieskrin",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02083",
+      "headword": "domprost",
+      "original_forms": [
+        "domprost"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leder av et domkapittel; også en prost ved en domkirke.",
+      "sources": [
+        {
+          "title": "NAOB – domprost",
+          "url": "https://naob.no/ordbok/domprost",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er dom i betydningen domkirke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – domprost",
+            "url": "https://naob.no/ordbok/domprost",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02084",
+      "headword": "visitas",
+      "original_forms": [
+        "visitas"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkelig tilsynsbesøk i en menighet, utført av en biskop eller tidligere også prost.",
+      "sources": [
+        {
+          "title": "NAOB – visitas",
+          "url": "https://naob.no/ordbok/visitas",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via dansk visitats fra latin visitatio, besøk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – visitas",
+            "url": "https://naob.no/ordbok/visitas",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02085",
+      "headword": "prestegjeld",
+      "original_forms": [
+        "prestegjeld"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk embetsdistrikt for en sogneprest, med hovedsogn og eventuelle annekser.",
+      "sources": [
+        {
+          "title": "NAOB – prestegjeld",
+          "url": "https://naob.no/ordbok/prestegjeld",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02086",
+      "headword": "ferming",
+      "original_forms": [
+        "ferming"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirkelig konfirmasjon, særlig det katolske sakramentet.",
+      "sources": [
+        {
+          "title": "NAOB – ferming",
+          "url": "https://naob.no/ordbok/ferming",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv dannet av ferme og suffikset -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ferming",
+            "url": "https://naob.no/ordbok/ferming",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02087",
+      "headword": "jonsok",
+      "original_forms": [
+        "jonsok"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Midtsommerens merkedag 23. juni, opprinnelig våkenatten før Johannes døperens fest.",
+      "sources": [
+        {
+          "title": "NAOB – jonsok",
+          "url": "https://naob.no/ordbok/jonsok",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt Jónsvaka, av navnet Jón og leddet -ok.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jonsok",
+            "url": "https://naob.no/ordbok/jonsok",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02088",
+      "headword": "kirkebot",
+      "original_forms": [
+        "kirkebot"
+      ],
+      "batches": [
+        "ordskatt_35"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bot som kirken i eldre tid påla en angrende synder.",
+      "sources": [
+        {
+          "title": "NAOB – kirkebot",
+          "url": "https://naob.no/ordbok/kirkebot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -84819,7 +86691,8 @@
     "ordskatt_31": "Ordskatten – folkemedisin, gammel legekunst og sykdomsnavn",
     "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur",
     "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport",
-    "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie"
+    "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie",
+    "ordskatt_35": "Ordskatten – kirkeliv, klostervesen og middelalderens trosliv"
   },
   "collections": {
     "status": "redaksjonelt_utkast",

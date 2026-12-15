@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2015);
+assert.equal(api.stats(entries).checked,2058);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,1399);
+assert.equal(api.stats(entries).etymologies,1439);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,2044);
+assert.equal(entries.length,2087);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2015);
+assert.equal(api.stats(entries).checked,2058);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1463,7 +1463,7 @@ assert.equal(byWord("kromoforbi").status,"kildekontrollert");
 
 // V67 – historisk nærform og direkte kontekstbelegg
 assert.equal(byWord("knott i ost").status,"kildekontrollert");
-assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artikkel/2044-06-26/for-a-si-det-sann");
+assert.equal(byWord("knott i ost").sources[0].url,"https://klassekampen.no/artikkel/2087-06-26/for-a-si-det-sann");
 assert.equal(byWord("ynglingedager").status,"kildekontrollert");
 assert.equal(byWord("ynglingedager").sources[0].url,"https://www.ordnet.dk/ods/ordbog/Rosen");
 assert.equal(byWord("sigrumpa").status,"kildekontrollert");
@@ -1645,7 +1645,7 @@ assert.equal(byWord("kaldvølne").status,"kandidat");
 assert.equal(byWord('misantropologi').status,'kildekontrollert');
 assert.ok(byWord('misantropologi').review_flags.includes('uavklart_form'));
 assert.match(byWord('misantropologi').meaning,/ikke belegg for en etablert vitenskapelig disiplin/);
-assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2015-10-31_Asbjorn_Skou.pdf#page=10'));
+assert.ok(byWord('misantropologi').sources.some(s=>s.url==='https://www.kunsthalnord.dk/UserFiles/Kataloger/2058-10-31_Asbjorn_Skou.pdf#page=10'));
 
 // V87 – ledd- og handelstreff er ikke helfrasebelegg
 {
@@ -1803,7 +1803,7 @@ assert.ok(byWord('køpenickade').review_flags.includes('normalisering_må_kontro
  const row=byWord('holdt non');
  assert.equal(row.status,'kildekontrollert');
  assert.ok(row.review_flags.includes('uavklart_form'));
- assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2015/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
+ assert.ok(["https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/H","https://projetbabel.org/document/norsk_ordbog_aasen.pdf#page=398","https://tidsskriftet.no/2058/03/tidligere-i-tidsskriftet/til-hverdag-og-fest"].every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,/ikke en universell definisjon/);
 }
 
@@ -1882,7 +1882,7 @@ for(const [word,urls,limitation] of [
 
 // V108 – distinguish normal form, idiom variant and referent evidence.
 for(const [word,url,limitation] of [
- ['kromoforbi','https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
+ ['kromoforbi','https://kotemag.squarespace.com/artikler/2058/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
  ['sitter som skudd i ost','https://ordbokene.no/bm/skudd',/Helformen er fortsatt ikke belagt/],
  ['blå som lapis','https://snl.no/edelstener',/ikke et selvstendig litterært formbelegg/]
 ]){
@@ -2431,4 +2431,17 @@ for(const [word,urls,limitation] of [
  assert.match(byWord("jernvinne").lexical.etymology,/jarnvinna/);
  assert.equal(byWord("myrmalm").lexical.etymology,null);
  assert.ok(api.search(entries,{batch:"ordskatt_34",domain:"historie_og_samfunn",query:"sjeide"}).some(e=>e.headword==="sjeide"));
+}
+
+// V151 – church history and monastic vocabulary.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_35"));
+ assert.equal(added.length,43);
+ assert.equal(added.filter(e=>e.lexical.etymology).length,40);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)&&e.lexical.domains.includes("historie_og_samfunn")));
+ assert.match(byWord("abbed").lexical.etymology,/arameisk/);
+ assert.equal(byWord("prestegjeld").lexical.etymology,null);
+ assert.ok(byWord("breviarium").original_forms.includes("breviar"));
+ assert.ok(api.search(entries,{batch:"ordskatt_35",domain:"historie_og_samfunn",query:"breviar"}).some(e=>e.headword==="breviarium"));
 }
