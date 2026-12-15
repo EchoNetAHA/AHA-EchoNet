@@ -31,8 +31,11 @@
         "lesenotater_3"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Sammensetning kan være knyttet til en litterær eller historisk kontekst. Finn forfatter og tekststed. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOB dokumenterer døl som innbygger i et dalføre og moral blant annet som normsett eller leveregler. Artiklene dokumenterer flere andre betydninger av begge ord; leddbeleggene identifiserer derfor ikke dølamoral som et etablert begrep eller en bestemt gruppes normer. Ingen slik generalisering eller påstand om litterært opphav er godkjent.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/d%C3%B8l_1",
+        "https://naob.no/ordbok/moral"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -81,8 +84,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig litterært bilde. Originalsetning nødvendig for å avgrense metaforen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOBs perle_2, betydning 3, dokumenterer litterær bruk om myk, trillende lyd, med uttrykket perlende latter og sitat fra Dag Solstads Professor Andersens natt (1996). NAOBs perlekjede har også et billedlig eksempel om landsbyer som ligger i en rekke (Elsbeth Wessel, Wien, 1999, s. 214). Sammen gir disse to artiklene kontekst for en mulig metafor om en rekke lyse latterlyder. Ikke direkte attestasjon av helfrasen eller identifikasjon av opphav.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/perle_2",
+        "https://naob.no/ordbok/perlekjede"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -166,7 +172,7 @@
         "ordliste_2"
       ],
       "review_status": "mulig_nærform",
-      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert. V93: Nansens Frilufts-liv. Blade av Dagboken (1916), trykt s. 73, Haraldset’n, har i Runebergs ukorrekturleste tekstuttrekk formuleringen kald-vøle arbei’ i en fortelling om å ligge ved en elv om vinteren. Utgaven er identifisert som originalutgaven, digitalisert av Nasjonalbiblioteket; sidebildet kunne ikke åpnes. Hallingminne (2016) gjengir samme avsnitt med linjedelt kald-vøle, ikke et uavhengig litterært belegg. Dialektordlisten Lydsmia har oppslagsformen kaldvåle og forklarer den som kaldvoren, kjølig. Dette gir tydeligere støtte til kuldebetydningen av nærformene, men ikke eksakt notatform kaldvølne eller dens bøyning. Kandidatstatus beholdes.",
+      "reason": "NAOB og Aasens ordbok dokumenterer kaldvoren (noe kald), ikke kaldvølne. Mulig, men ikke sikker, normalisering. Et foruminnlegg fra 8. mars 2010 forklarer odalsformen kældvølin som frysepinn. Dette er et dialektalt nærformbelegg med lav kildeautoritet, ikke sikker identitet med kaldvølne. Ny kontroll: en nettgjengivelse av Fridtjof Nansens Villmarks-liv, kapittel Haraldset'n (dagbok september 1898), dokumenterer formen kaldvøle i en tydelig kuldesammenheng. En nettgjengivelse av læreboka Kontekst 8–10 viser også kaldvøle i Valdresgradestokken ved minus 15 grader. Disse underbygger en mulig dialektal betydning knyttet til kulde, men ikke eksakt notatform eller bøyningsforhold. Originalutgaven er ikke kontrollert. V93: Nansens Frilufts-liv. Blade av Dagboken (1916), trykt s. 73, Haraldset’n, har i Runebergs ukorrekturleste tekstuttrekk formuleringen kald-vøle arbei’ i en fortelling om å ligge ved en elv om vinteren. Utgaven er identifisert som originalutgaven, digitalisert av Nasjonalbiblioteket; sidebildet kunne ikke åpnes. Hallingminne (2016) gjengir samme avsnitt med linjedelt kald-vøle, ikke et uavhengig litterært belegg. Dialektordlisten Lydsmia har oppslagsformen kaldvåle og forklarer den som kaldvoren, kjølig. Dette gir tydeligere støtte til kuldebetydningen av nærformene, men ikke eksakt notatform kaldvølne eller dens bøyning. Kandidatstatus beholdes. V115: Nansens Friluftsliv (Jacob Dybwads Forlag, Oslo 1940), trykt s. 66, digitalt sidebilde 68, er visuelt kontrollert. Bildet viser «eit kaldvøle arbei’», med kaldvøle som ett ord, mens den korrekturleste Wikikilden-avskriften feilaktig har mellomrom. Avsnittet beskriver vinterlig venting ved en islagt elv. Dette er en senere utgave av samme Nansen-tekst, ikke et uavhengig bruksbelegg. Førsteutgaven fra 1916 er fortsatt ikke visuelt kontrollert. Den eksakte notatformen kaldvølne og dens bøyning er fortsatt uavklart; behold kandidat.",
       "evidence_urls": [
         "https://naob.no/ordbok/kaldvoren",
         "https://no.wikisource.org/wiki/Ordbog_over_det_norske_Folkesprog/K",
@@ -175,7 +181,9 @@
         "https://www.lawinsider.com/nb/contracts/9G72piQOo4n",
         "https://runeberg.org/friluftliv/0079.html",
         "https://hallingminne.no/2016/10/29/fridtjof-nansens-dagboker-fra-nes-september-1898/",
-        "https://sites.google.com/site/lydsmia/dialektordliste"
+        "https://sites.google.com/site/lydsmia/dialektordliste",
+        "https://no.wikisource.org/wiki/Side:Nansen,Fridtjof-Friluftsliv-1940.djvu/68",
+        "https://thumb.wikimedia.org/wikisource/no/thumb/f/f5/Nansen%2CFridtjof-Friluftsliv-1940.djvu/page68-1280px-Nansen%2CFridtjof-Friluftsliv-1940.djvu.jpg"
       ],
       "decision": "behold_kandidat"
     },
@@ -189,8 +197,11 @@
         "talemater_1"
       ],
       "review_status": "kontekst_mangler",
-      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis.",
-      "evidence_urls": [],
+      "reason": "Mulig konkret matbeskrivelse eller billedlig språk. Finn setningen. V92: Nytt nettsøk etter uttrykket ga ikke tilstrekkelig direkte form- eller betydningsbelegg i de returnerte resultatene. Originalkontekst gjenstår; fravær av treff er ikke fraværsbevis. V110: NAOBs kladd, betydning 1, dokumenterer muntlig bruk om klatt eller klump, blant annet i en litterær matbeskrivelse hos Kjell Ola Dahl (En liten gyllen ring, 2000). NAOBs kladas beskriver også en fuktig eller klebrig klump, med matrelatert sitat hos Elin Brodin (Madonna med barn, 1996, s. 157). Dette gir kontekst for en hypotese om klumpete konsistens, men ikke belegg for sammensetningen kladdkokt eller helfrasen kladdkokt ris. Ingen normering eller godkjenning.",
+      "evidence_urls": [
+        "https://naob.no/ordbok/kladd",
+        "https://naob.no/ordbok/kladas"
+      ],
       "decision": "behold_kandidat"
     },
     {
@@ -220,10 +231,11 @@
         "ordliste_2"
       ],
       "review_status": "form_uten_betydning",
-      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering.",
+      "reason": "Ordliste og NRK-bildetekst dokumenterer formen. Bildetekst kan være kallenavn; gir ikke generell definisjon. V90: Forumlisten 11.11.2007 oppgir at den er hentet fra Facebook, ikke fra et identifisert ordboksverk. NRKs bildeomtale står som ett navn i en rekke navn/kallenavn; ingen definisjon. Disse to formtreffene gir ikke grunnlag for generalisering. V114: Forumtrådens presentasjon av Radioresepsjonen identifiserer uttrykkelig Linseprinsen som kallenavn for Tore Sagen, også i listen over programledernes kallenavn. Dette styrker tolkningen av NRK-treffet som navnebruk, men er sekundær dokumentasjon, ikke en allmenn orddefinisjon eller belegg for at ordlisten viser til samme person.",
       "evidence_urls": [
         "https://www.diskusjon.no/topic/787317-glemte-ord-og-uttrykk/page/11/",
-        "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/"
+        "https://arkiv.p3.no/radioresepsjonen/author/steinar/page/2/",
+        "https://www.diskusjon.no/topic/606420-radioresepsjonen-diskut%C3%A9r-tidenes-lettbeinte-underholdningsprogram-her/?comment=24609011&do=findComment"
       ],
       "decision": "behold_kandidat"
     },
@@ -471,7 +483,7 @@
         "lesenotater_3"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent. Et ytterligere handelstreff bruker vedklemme om peisredskap. Det kan være maskinoversatt produkttekst, og uavhengigheten av de tidligere handelsoppføringene er ikke etablert. Ingen historisk eller litterær betydning fastslått.",
+      "reason": "Produkttekst bruker vedklemme om redskap for håndtering av ved. Mulig oversatt handelsspråk; notatbetydning ukjent. Et ytterligere handelstreff bruker vedklemme om peisredskap. Det kan være maskinoversatt produkttekst, og uavhengigheten av de tidligere handelsoppføringene er ikke etablert. Ingen historisk eller litterær betydning fastslått. V109: Et indeksert innlegg fra 2009 i Fluefiskesidens tråd Sjøørretfiske i sjøen bruker den eksakte formen vedklemme i en humoristisk omtale av en tang til steinbitfiske. Dette er et mulig eldre norsk brukstreff utenfor handelsspråket. Den direkte åpningen viste en annen del av profilens innlegg enn den indekserte teksten, så originalinnlegget er ikke direkte verifisert; treffet registreres som en kontrollkandidat i vurderingen, ikke som verifisert kilde-URL eller definisjon. Notatets referent fortsatt uavklart. Kontrollspor: https://www.fluefiskesiden.no/forum/index.php?%2Fprofile%2F2645-imago-s%2Fcontent%2Fpage%2F24%2F=&all_activity=1 V111: Søkemotorens indekserte gjengivelse daterer innlegget til 13. februar 2009, i tråden Sjøørretfiske i sjøen. Vedklemme står i anførselstegn i en humoristisk omtale av fiskeutstyr. Direkte sidekontroll mislyktes igjen; fortsatt ikke regnet som verifisert kilde-URL.",
       "evidence_urls": [
         "https://www.elkjop.no/product/hjem-rengjoring-og-kjokkenutstyr/verktoy-og-maskiner/diverse-verktoy/tang-vedstaltang-sammenleggbar-appen-komfyr-brannsikker-vedklemme-peis/1146108",
         "https://cdon.no/hjem-hage/vedfyrte-karminer-apne-peiser/tilbehor-til-vedfyrte-karminer-apne-peiser/verktoy-for-apne-peiser/",
@@ -489,11 +501,13 @@
         "talemater_1"
       ],
       "review_status": "avgrenset_betydning",
-      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr.",
+      "reason": "Tidligere kildekontroll dokumenterer substantivet flaskefôr, ikke hele vendingen. Finn originalsetningen. Johan Risells Rese-beskrifning, datert 29. april 1719, har substantivet flaskefor i vers 27. Lars Burmans kritiske utgave Samlade dikter (Svenska Vitterhetssamfundet, 2024), trykt s. 108, forklarer ordet som skrin for flasker. PDF-tekstuttrekk kontrollert, sidebildet kunne ikke hentes. Svensk historisk substantivbelegg, ikke helfrasebelegg for være flaskefôr. V88: Julia Holme Dammann, samlingsforvalter ved Grimstad bys museer, beskriver flaskefor som en reisekiste med separate rom til flasker og eventuelt glass; fotografert gjenstand G-01342. NAOBs fôr_2 viser til flaskefôr under betydningen hylster/futteral. Dette styrker norsk substantivbelegg, men dokumenterer ikke uttrykket være flaskefôr. V114: Tidvis' historiske vareregister har varepostene 2735–2738 for flaskefor, tomme flaskefor og flaskefor med flasker eller tomme flasker. En artikkel om antikke karafler i Klikk bruker dessuten den aksentuerte formen flaskefôr om transportable skrin. Dette er supplerende substantivbelegg, ikke helfrasebelegg for være flaskefôr. Ingen sikker idiomatisk betydning.",
       "evidence_urls": [
         "https://uu.diva-portal.org/smash/get/diva2%3A1842081/FULLTEXT01.pdf#page=140",
         "https://www.gbm.no/sjofartsmuseet/no/artikler/flaskefor/",
-        "https://naob.no/ordbok/f%C3%B4r_2"
+        "https://naob.no/ordbok/f%C3%B4r_2",
+        "https://databaser.tidvis.no/customs/GoodDescriptions.jsp",
+        "https://www.klikk.no/produkthjemmesider/hjemmet/vakre-antikke-karafler-3098656"
       ],
       "decision": "behold_kandidat"
     }

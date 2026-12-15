@@ -1,0 +1,49 @@
+{
+  "version": 26,
+  "observedAt": "2026-12-14",
+  "mode": "manual-public-metadata-observation",
+  "independent": false,
+  "documents": [
+    {
+      "id": "rfc1321",
+      "sha256": "284a79d148400d9cd2a423211d1103b5cef0fb9256a4cbe6d7ebe5197c3149dd",
+      "status": "updated-historical-security-context",
+      "allowedScope": "historical-description-only",
+      "updatedBy": [
+        "rfc6151"
+      ],
+      "references": [
+        "https://www.rfc-editor.org/info/rfc1321/",
+        "https://www.rfc-editor.org/info/rfc6151/"
+      ],
+      "limitation": "RFC 6151 erstatter sikkerhetsbetraktningene i RFC 1321. MD5-spesifikasjonen er ikke en moderne sikkerhetsanbefaling."
+    },
+    {
+      "id": "rfc8259",
+      "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "status": "json-standard-scope-observed",
+      "allowedScope": "data-format-description-only",
+      "updatedBy": [],
+      "references": [
+        "https://www.rfc-editor.org/info/rfc8259/"
+      ],
+      "limitation": "Beskriver JSON-formatet og erstatter RFC 7159; spesifiserer ikke alene JCS-kanonisering. Errata må vurderes ved konkrete tekniske påstander."
+    },
+    {
+      "id": "rfc3174",
+      "sha256": "aa0ca4ef21609e64897980488c5555109266c29cd814fe97680c916566d29332",
+      "status": "updated-historical-security-context",
+      "allowedScope": "historical-description-only",
+      "updatedBy": [
+        "rfc4634",
+        "rfc6234"
+      ],
+      "references": [
+        "https://www.rfc-editor.org/info/rfc3174/",
+        "https://www.nist.gov/news-events/news/2022/12/nist-transitioning-away-sha-1-all-applications"
+      ],
+      "limitation": "RFC 3174 er oppdatert av RFC 4634 og 6234. NIST har varslet utfasing av SHA-1 for kryptografisk beskyttelse innen utgangen av 2030. Historisk spesifikasjon er ikke moderne sikkerhetsanbefaling."
+    }
+  ],
+  "publicationAllowed": false
+}

@@ -1,0 +1,35 @@
+name: Knowledge generator public source review
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-source-review.yml'
+      - 'scripts/knowledge-generator-source-review.cjs'
+permissions:
+  contents: read
+jobs:
+  source-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build review queue from actual discovered sources
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-review"
+          mkdir -p "$D"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-source-review.cjs "$D/packet.json" "$D/queue.json" > "$D/review.json"
+          node -e 'const x=require(process.argv[1]);if(x.sourceQueueMode!=="live-rfc-source-inspection"||x.documents.length!==3||x.items.length<3||x.acceptedNewPremises!==0||x.publicationAllowed!==false)process.exit(1);console.log(JSON.stringify({documents:x.documents,items:x.items.map(i=>({sourceId:i.sourceId,gapId:i.gapId,excerpts:i.excerpts.length})),reviewDigest:x.reviewDigest},null,2))' "$D/review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-source-review
+          path: ${{ runner.temp }}/kg-review/review.json
+          retention-days: 14

@@ -1,0 +1,5 @@
+# V39 – revidert dossier for faglig vurdering
+
+V38 streng liveprøve 49380314693 besto alle ni forslag fra fire originaldokumenter. V39 sammenstiller V27-baseline og V36/V38-funnene i ett ikke-kanonisk dossier. To eksisterende premisser bevares uendret. Ni avgrensninger grupperes på eksisterende gap-ID-er, med originale kildeversjoner, ankere og kontekst. Hashkontroll, kildeversjonskonflikt og kontekstbinding stopper inkonsistente forslag. Resultatet binder graf, funn, premisshistorikk og manifest.
+
+Kjør node scripts/knowledge-generator-revised-dossier.cjs ABSOLUTE_CYCLE_DIRECTORY etter V32/V33. Gjenbruker V25/V27-grunnlag, skriver kun eksisterende historikk gjennom buildCandidate, ingen endring av aktive premisser. Dossier er ikke signert; lokal integritet er ikke uavhengig faglig godkjenning. Ingen modelltilgang for de nye forslagene. Alle 121 leksikalske grafutdrag er fremdeles ikke individuelt godkjent. Kildeaktualitet, errata og semantisk vurdering må fullføres. Live CI tester sammensetning, gjenopptak og identisk replay. Samme PR #1556 beholdes. Ingen betalt modellkjøring eller publisering.

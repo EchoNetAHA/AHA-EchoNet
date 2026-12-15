@@ -171,6 +171,14 @@ function validateSourceText(sourceText) {
   return source;
 }
 
+const IDEOLOGY_FOCUS_INSTRUCTION = [
+  "Redaksjonelt analysefokus: foreslå eksplisitte verdipremisser og mulige implisitte normative premisser i SOURCE_TEXT, også når kjente ideologiske nøkkelord mangler.",
+  "Undersøk hva teksten fremmer, kritiserer eller behandler ambivalent. Relevante akser er marked, offentlig styring, arbeidsmoral, vekst, konsum, individuelt ansvar, solidaritet, nasjonal identitet, religiøse normer, teknologi, likhet, økologi, frihet og trygghet. Temaomtale alene er ikke støtte.",
+  "Skill skribentens egen stemme fra sitater, negasjon, referat og motargumenter. Når stemmen er uklar, bruk unresolved_inferences. Ikke tilskriv personer skjulte motiver eller politisk tilhørighet.",
+  "Merk et mulig implisitt verdipremiss som inference, ikke source_claim. Formuler alternative lesninger som unresolved_inferences der de er relevante. Hvert forslag skal ha kort ordrett kildebelegg.",
+  "Ingen automatisk ideologisk skår, propagandaetikett, personprofilering eller dom om sannhet. Ikke hevde at utvalget av forslag dekker alle avsnitt. Bruk bare det eksisterende JSON-skjemaet."
+].join("\n");
+
 function buildSemanticModelResponsesRequest({ model, sourceText, context = {} } = {}) {
   const source = validateSourceText(sourceText);
   const contextObject = safeObject(context);
@@ -182,7 +190,7 @@ function buildSemanticModelResponsesRequest({ model, sourceText, context = {} } 
   return {
     model: modelName,
     input: [
-      { role: "system", content: buildSemanticModelInstruction() },
+      { role: "system", content: buildSemanticModelInstruction() + (contextObject.source_app === "Paradisavisa" && contextObject.scope === "public_editorial" && contextObject.analysis_focus === "ideological_premises" ? "\n"+IDEOLOGY_FOCUS_INSTRUCTION : "") },
       {
         role: "user",
         content: JSON.stringify({

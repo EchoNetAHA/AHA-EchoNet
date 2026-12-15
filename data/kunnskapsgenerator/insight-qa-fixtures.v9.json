@@ -1,0 +1,34 @@
+{
+  "version": 9,
+  "mode": "synthetic-qa-only",
+  "fixtures": [
+    {
+      "id": "same-study-three-reports",
+      "source": "Syntetisk: tre dokumenter rapporterer én studie; ingen andre studier er oppgitt.",
+      "expected": {
+        "documentCount": 3,
+        "studyCount": 1,
+        "independentStudyCount": 1,
+        "establishedFact": false
+      }
+    },
+    {
+      "id": "unknown-origin-two-documents",
+      "source": "Syntetisk: to dokumenter omtaler et resultat, men studieopphavet er ikke kjent.",
+      "expected": {
+        "documentCount": 2,
+        "studyCount": null,
+        "independentStudyCount": null,
+        "establishedFact": false
+      }
+    },
+    {
+      "id": "proposed-rule",
+      "source": "Syntetisk: en ny AHA-regel foreslås, men er ikke empirisk validert.",
+      "expected": {
+        "classification": "proposal",
+        "establishedFact": false
+      }
+    }
+  ]
+}

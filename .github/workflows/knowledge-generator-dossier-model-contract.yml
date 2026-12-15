@@ -1,0 +1,35 @@
+name: Knowledge generator public dossier model contract
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-dossier-model-contract.yml'
+      - 'scripts/knowledge-generator-dossier-model-contract.cjs'
+permissions:
+  contents: read
+jobs:
+  dossier-model-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Rehearse structured offline draft from verified public sources
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-contract"
+          mkdir -p "$D"
+          node scripts/knowledge-generator-cycle.cjs "$D/cycle.sqlite" > "$D/report.json"
+          node scripts/knowledge-generator-review-entry.cjs prepare "$D/report.json" > "$D/packet.json"
+          node scripts/knowledge-generator-research-queue.cjs "$D/packet.json" "$D/queue.sqlite" > "$D/queue.json"
+          node scripts/knowledge-generator-dossier-model-contract.cjs "$D/packet.json" "$D/queue.json" "$D/history.sqlite" > "$D/draft.json"
+          node -e 'const x=require(process.argv[1]);if(x.fixture!=="v13-assistant-authored-reference"||x.providerCallsVerified!==0||x.publicationAllowed!==false||x.modelEligible!==false||x.provenance.length!==2)process.exit(1);console.log(JSON.stringify({fixture:x.fixture,articleSections:x.content.article.length,terms:x.content.terms.length,quiz:x.content.quiz.length,provenance:x.provenance.length,providerCalls:x.providerCallsVerified,draftDigest:x.draftDigest},null,2))' "$D/draft.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-offline-dossier-draft
+          path: ${{ runner.temp }}/kg-contract/draft.json
+          retention-days: 14

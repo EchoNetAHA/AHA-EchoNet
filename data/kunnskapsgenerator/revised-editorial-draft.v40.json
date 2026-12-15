@@ -1,0 +1,187 @@
+{
+  "version": 40,
+  "origin": "assistant-authored-editorial-draft",
+  "title": "Fra kontrollsum til etterprøvbart kildearbeid",
+  "article": [
+    {
+      "heading": "En kontrollsum er ikke et bevis på sannhet",
+      "text": "Når bytes endres, kan en kontrollsum avsløre avvik fra en kjent verdi. Det er nyttig ved arkivering, men kontrollsummen sier ikke i seg selv hvem som skapte dokumentet. BagIt beskriver en mekanisme for å oppdage korrupsjon; manifestene er ikke tilstrekkelig beskyttelse mot aktive angrep.",
+      "proposalIds": [
+        "kg-v36:bagit-active-attack-boundary"
+      ]
+    },
+    {
+      "heading": "Autentisitet forutsetter en tillitsmodell",
+      "text": "En sertifikatsti vurderes med utgangspunkt i et tillitsanker. Valget av dette ankeret er et policyvalg, slik at ulike applikasjoner kan ha ulike tillitsgrunnlag. En validert binding mellom navn og offentlig nøkkel er ikke det samme som en verifisert påstand om verden.",
+      "proposalIds": [
+        "kg-v36:pkix-trust-anchor",
+        "kg-v36:pkix-trust-policy"
+      ]
+    },
+    {
+      "heading": "Entydige JSON-objekter",
+      "text": "Et objekt med to egenskaper som har samme navn, kan tolkes forskjellig av ulike JSON-implementasjoner. JCS krever unike egenskapsnavn. Hvis en parser allerede har forkastet en av de dupliserte verdiene, kan man ikke bruke resultatet alene som bevis på at originalen oppfylte kravet.",
+      "proposalIds": [
+        "kg-v36:jcs-unique-keys",
+        "kg-v36:json-duplicate-ambiguity"
+      ]
+    },
+    {
+      "heading": "Kanonisering bevarer meningsbærende rekkefølge",
+      "text": "JCS sorterer egenskapsnavn i objekter rekursivt, men endrer ikke rekkefølgen på elementer i en liste. Et objekt inne i en liste kan derfor få sorterte egenskaper uten at elementet flyttes. Ordinær JSON-serialisering dokumenterer ikke alene JCS-kompatibilitet.",
+      "proposalIds": [
+        "kg-v36:jcs-recursive-sorting",
+        "kg-v36:jcs-array-order"
+      ]
+    },
+    {
+      "heading": "Unicode og tall har egne begrensninger",
+      "text": "JCS bevarer Unicode-strengdata uten å normalisere tegnsekvensene. Tall må kunne uttrykkes i IEEE 754 dobbel presisjon; ved behov for høyere presisjon kan data representeres som strenger etter spesifikasjonens anbefaling. Applikasjonen må da selv definere hvordan strengen skal forstås numerisk.",
+      "proposalIds": [
+        "kg-v36:jcs-preserve-unicode",
+        "kg-v36:jcs-number-domain"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Integritetskontroll",
+      "definition": "Kontroll som kan avdekke avvik i bytes sammenlignet med en kjent verdi, uten i seg selv å etablere autentisitet.",
+      "proposalIds": [
+        "kg-v36:bagit-active-attack-boundary"
+      ]
+    },
+    {
+      "term": "Tillitsanker",
+      "definition": "Utgangspunkt for sertifikatstivalidering som velges gjennom en tillitspolitikk.",
+      "proposalIds": [
+        "kg-v36:pkix-trust-anchor",
+        "kg-v36:pkix-trust-policy"
+      ]
+    },
+    {
+      "term": "Kanonisering",
+      "definition": "Omforming til en regelstyrt representasjon; JCS krever blant annet rekursiv sortering av objekters egenskapsnavn, men bevarer listenes rekkefølge.",
+      "proposalIds": [
+        "kg-v36:jcs-recursive-sorting",
+        "kg-v36:jcs-array-order"
+      ]
+    },
+    {
+      "term": "Duplisert egenskapsnavn",
+      "definition": "Samme navn forekommer flere ganger i et JSON-objekt. Det kan gi ulik fortolkning, og JCS tillater det ikke.",
+      "proposalIds": [
+        "kg-v36:jcs-unique-keys",
+        "kg-v36:json-duplicate-ambiguity"
+      ]
+    },
+    {
+      "term": "Unicode-bevaring",
+      "definition": "Krav om å bevare strengdataenes tegnsekvens fremfor å Unicode-normalisere dem ved JCS-kanonisering.",
+      "proposalIds": [
+        "kg-v36:jcs-preserve-unicode"
+      ]
+    },
+    {
+      "term": "Numerisk representasjon",
+      "definition": "Valg av hvordan tall uttrykkes i data. JCS forutsetter IEEE 754 dobbel presisjon, og høyere presisjon kan representeres som strenger.",
+      "proposalIds": [
+        "kg-v36:jcs-number-domain"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Hva er en viktig begrensning ved et BagIt-manifest?",
+      "options": [
+        "Det erstatter enhver autentiseringsmekanisme.",
+        "Det er ikke tilstrekkelig beskyttelse mot aktive angrep.",
+        "Det kan bare brukes på bilder.",
+        "Det bekrefter at alle dokumentpåstander er sanne."
+      ],
+      "answerIndex": 1,
+      "explanation": "Manifestet bidrar til å oppdage korrupsjon, men etablerer ikke i seg selv avsenderidentitet.",
+      "proposalIds": [
+        "kg-v36:bagit-active-attack-boundary"
+      ]
+    },
+    {
+      "question": "Hva er et tillitsanker i RFC 5280s valideringsmodell?",
+      "options": [
+        "Et tall som angir filstørrelse.",
+        "En garanti for at dokumentinnhold er sant.",
+        "Et valgt utgangspunkt for sertifikatstivalidering.",
+        "En regel som sorterer JSON-egenskaper."
+      ],
+      "answerIndex": 2,
+      "explanation": "Tillitsankeret er en inngangsverdi for valideringen og velges gjennom en tillitspolitikk.",
+      "proposalIds": [
+        "kg-v36:pkix-trust-anchor",
+        "kg-v36:pkix-trust-policy"
+      ]
+    },
+    {
+      "question": "Hva kan skje når et JSON-objekt inneholder dupliserte egenskapsnavn?",
+      "options": [
+        "Implementasjoner kan tolke objektet forskjellig.",
+        "Alle implementasjoner må velge første verdi.",
+        "Alle implementasjoner må velge siste verdi.",
+        "Objektet blir automatisk kanonisk."
+      ],
+      "answerIndex": 0,
+      "explanation": "RFC 8259 beskriver ulik fortolkning som et interoperabilitetsproblem. JCS krever unike navn.",
+      "proposalIds": [
+        "kg-v36:jcs-unique-keys",
+        "kg-v36:json-duplicate-ambiguity"
+      ]
+    },
+    {
+      "question": "Hvordan håndterer JCS objekter inne i en liste?",
+      "options": [
+        "Listen sorteres alfabetisk og objektene beholdes.",
+        "Objektene sorteres etter størrelse.",
+        "Listen og objektene beholdes alltid byteidentiske.",
+        "Objektenes egenskaper sorteres, men listeelementenes rekkefølge bevares."
+      ],
+      "answerIndex": 3,
+      "explanation": "JCS sorterer objekters egenskaper rekursivt uten å flytte listeelementer.",
+      "proposalIds": [
+        "kg-v36:jcs-recursive-sorting",
+        "kg-v36:jcs-array-order"
+      ]
+    },
+    {
+      "question": "Hva gjør JCS med Unicode-strengdata?",
+      "options": [
+        "Normaliserer alltid til NFC.",
+        "Bevarer strengdataenes tegnsekvens.",
+        "Erstatter alle tegn utenfor ASCII.",
+        "Gjør alle bokstaver små."
+      ],
+      "answerIndex": 1,
+      "explanation": "JCS krever bevaring av Unicode-strengdata, ikke Unicode-normalisering av innholdet.",
+      "proposalIds": [
+        "kg-v36:jcs-preserve-unicode"
+      ]
+    },
+    {
+      "question": "Hvordan kan data med behov for høyere tallpresisjon representeres etter JCS-anbefalingen?",
+      "options": [
+        "Som vilkårlig store JSON-tall uten begrensning.",
+        "Som sorterte listeelementer.",
+        "Som JSON-strenger med en definert applikasjonsfortolkning.",
+        "Som dupliserte egenskapsnavn."
+      ],
+      "answerIndex": 2,
+      "explanation": "JCS forutsetter tall som kan uttrykkes i dobbel presisjon. Strenger kan representere høyere presisjon, men er ikke JSON-tallverdier.",
+      "proposalIds": [
+        "kg-v36:jcs-number-domain"
+      ]
+    }
+  ],
+  "limitations": [
+    "Utkast basert på fire RFC-dokumenter; ikke uavhengig faglig godkjent.",
+    "Ingen anbefaling av moderne kryptografiske algoritmer eller komplett TLS-validering.",
+    "Kildeaktualitet og errata må gjennomgås før publisering. Kildehash og entydige ankere dokumenterer sporbarhet, ikke semantisk korrekthet."
+  ]
+}

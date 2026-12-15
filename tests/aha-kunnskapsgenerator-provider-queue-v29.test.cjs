@@ -1,0 +1,48 @@
+"use strict";
+const assert=require("node:assert/strict"),{mkdtempSync,rmSync}=require("node:fs"),{tmpdir}=require("node:os"),{join}=require("node:path");
+const {catalog,acquire}=require("../scripts/knowledge-generator-source-acquisition.cjs");
+const {createReviewPacket}=require("../scripts/knowledge-generator-review-entry.cjs");
+const {fetchCandidate,runQueue}=require("../scripts/knowledge-generator-research-queue.cjs");
+const {buildSourceReview}=require("../scripts/knowledge-generator-source-review.cjs");
+const {revisionAgenda}=require("../scripts/knowledge-generator-premise-revision.cjs");
+const {inspectJob,prepareProviderJob,enqueueJob,executeJob}=require("../scripts/knowledge-generator-provider-queue.cjs");
+const draft=require("../data/kunnskapsgenerator/model-reference-draft.v13.json").content;
+(async()=>{
+ const dir=mkdtempSync(join(tmpdir(),"kg-v29-"));
+ try{
+ const response=(url,body)=>{const r=new Response(body,{headers:{"content-type":"text/plain"}});Object.defineProperty(r,"url",{value:url});return r;};
+ const transport=async url=>{const s=catalog.find(x=>x.url===url);return response(url,s.title+"\n"+s.anchor+"\n"+(s.id==="rfc8493"?"hash security RFC 1321 RFC 3174":"JSON serialization RFC 8259 RFC 7493"));};
+ const acquisition=(id,o)=>acquire(id,{...o,transport});
+ const report={version:16,mode:"fixed-catalog-live",stage:"source-receipts-ready-for-review",sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+ for(const s of catalog)report.sources.push({id:s.id,status:"done",attempts:1,receipt:await acquisition(s.id)});
+ const packet=await createReviewPacket(report,{acquisition}),queue=await runQueue({packet,filename:join(dir,"queue.sqlite"),acquisition:c=>fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic JSON serialization and hash integrity security discussion.\nSynthetic fixture, not actual evidence.")})});
+ const args={packet,queue,filename:join(dir,"history.sqlite")};
+ const blocked=inspectJob(args);assert.ok(blocked.blockers.includes("explicit-premise-decision-required"));assert.equal(blocked.providerCalls,0);
+ assert.throws(()=>prepareProviderJob(args,undefined,{}),/Preflight blocked/);
+ const q=buildSourceReview(packet,queue),review={version:24,reviewDigest:q.reviewDigest,method:"editorial-attestation-not-independently-authenticated",reviewerId:"mock-editor",checks:q.items.map(i=>({itemDigest:i.itemDigest,status:"insufficient",reason:"Synthetic review only",limitation:"Synthetic",excerptDigests:[]}))};
+ const reviewed={...args,review},agenda=revisionAgenda(reviewed);
+ const decision={version:26,agendaDigest:agenda.agendaDigest,method:"editorial-decision-not-independently-authenticated",reviewerId:"mock-decision",items:agenda.items.map(i=>({premiseId:i.premiseId,action:"retain",reason:"Synthetic decision only",dispositions:i.proposals.map(p=>({proposalId:p.proposalId,status:"considered",reason:"Synthetic consideration"}))}))};
+ const p=inspectJob(reviewed,decision);assert.deepEqual(p.blockers,[]);
+ const approval={version:29,preflightDigest:p.preflightDigest,contractDigest:p.contractDigest,reviewPacketDigest:p.reviewPacketDigest,reviewerId:"mock-reviewer",budgetId:"mock-budget-v29",model:"mock-model",factualReview:"reviewed-full-text-and-allowed-premises-for-draft",costApproval:"approved-single-paid-call",projectBudget:"provider-project-budget-confirmed-by-host",maxInputBytes:p.maxInputBytes,maxOutputTokens:p.maxOutputTokens};
+ const modelLedger=join(dir,"model.sqlite"),job={...reviewed,decision,approval,modelLedger};
+ const prepared=prepareProviderJob(reviewed,decision,approval);
+ assert.equal(prepared.req.store,false);assert.equal(prepared.req.max_output_tokens,2400);assert.equal(prepared.req.tools,undefined);assert.equal(prepared.req.model,"mock-model");
+ assert.throws(()=>enqueueJob({...job,approval:{...approval,costApproval:"no"}}),/Explicit bound/);
+ let calls=0;const clientFactory=()=>({responses:{create:async(req,opts)=>{calls++;assert.deepEqual(req,prepared.req);assert.equal(opts.maxRetries,0);return {status:"completed",id:"synthetic-response",model:"mock-model",output_text:JSON.stringify(draft),usage:{input_tokens:1000,output_tokens:800,total_tokens:1800}};}}});
+ await assert.rejects(()=>executeJob({...job,enabled:false,clientFactory}),/Explicit paid execution/);
+ await assert.rejects(()=>executeJob({...job,enabled:true,clientFactory}),/Matching queued job/);
+ assert.equal(calls,0);assert.equal(enqueueJob(job).state,"queued");assert.equal(enqueueJob(job).state,"queued");
+ const race=await Promise.allSettled([executeJob({...job,enabled:true,clientFactory}),executeJob({...job,enabled:true,clientFactory})]);assert.equal(calls,1);assert.ok(race.some(x=>x.status==="fulfilled"));
+ const a=await executeJob({...job,enabled:true,clientFactory});assert.equal(calls,1);assert.equal(a.publicationAllowed,false);assert.deepEqual(a.content,draft);assert.equal(a.execution.usage.totalTokens,1800);assert.equal(enqueueJob(job).state,"completed");
+ assert.throws(()=>enqueueJob({...job,approval:{...approval,budgetId:"other-budget-v29"}}),/binding mismatch/);
+ const failed={...job,modelLedger:join(dir,"failed.sqlite")};enqueueJob(failed);let failureCalls=0;
+ await assert.rejects(()=>executeJob({...failed,enabled:true,clientFactory:()=>({responses:{create:async()=>{failureCalls++;throw Error("ambiguous");}}})}),/ambiguous/);
+ await assert.rejects(()=>executeJob({...failed,enabled:true,clientFactory}),/already reserved/);assert.equal(failureCalls,1);assert.equal(calls,1);
+ const invalid={...job,modelLedger:join(dir,"invalid.sqlite")};enqueueJob(invalid);
+ await assert.rejects(()=>executeJob({...invalid,enabled:true,clientFactory:()=>({responses:{create:async()=>({status:"completed",output_text:JSON.stringify(draft),usage:{input_tokens:1,output_tokens:2401,total_tokens:2402}})}})}),/token accounting/);
+ assert.equal(enqueueJob(invalid).state,"reserved");
+ const more=structuredClone(review);more.checks[0].reason="Different synthetic review";revisionAgenda({...args,review:more});
+ assert.throws(()=>enqueueJob(job),/Complete current/);
+ console.log("Knowledge generator V29: explicit preflight approval, durable single attempt, replay, usage and stale history guards passed (mock client only)");
+ }finally{rmSync(dir,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1;});

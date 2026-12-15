@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,1140);
+assert.equal(api.stats(entries).checked,1391);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,645);
+assert.equal(api.stats(entries).etymologies,861);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,1169);
+assert.equal(entries.length,1420);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,1140);
+assert.equal(api.stats(entries).checked,1391);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1556,7 +1556,8 @@ assert.equal(byWord("hasidisk mundur").sources[1].url,"https://snl.no/ortodoks_j
 assert.match(byWord("hasidisk mundur").meaning,/ikke direkte belagt/);
 
 // V77 – synonymbelegg med uttrykkelig avgrensning
-assert.ok(byWord("autovogn").review_flags.includes("uavklart_form"));
+// V111: exact form attested; historical use and note referent remain uncertain.
+assert.ok(!byWord("autovogn").review_flags.includes("uavklart_form"));
 assert.equal(byWord("autovogn").sources[0].url,"https://kryssord.no/kryssordbok/bil");
 assert.match(byWord("autovogn").meaning,/historisk bruk/);
 assert.equal(byWord("forvisserlig").status,"kandidat");
@@ -1877,4 +1878,269 @@ for(const [word,urls,limitation] of [
  assert.ok(row.review_flags.includes('uavklart_form'));
  assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
  assert.match(row.meaning,limitation);
+}
+
+// V108 – distinguish normal form, idiom variant and referent evidence.
+for(const [word,url,limitation] of [
+ ['kromoforbi','https://kotemag.squarespace.com/artikler/2015/4/15/ny-tilnrming-til-farger-i-arkitektur-og-design',/ikke som uavhengige belegg/],
+ ['sitter som skudd i ost','https://ordbokene.no/bm/skudd',/Helformen er fortsatt ikke belagt/],
+ ['blå som lapis','https://snl.no/edelstener',/ikke et selvstendig litterært formbelegg/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(row.sources.some(s=>s.url===url));
+ assert.match(row.meaning,limitation);
+}
+
+// V109 – place-name evidence and unverified index hits remain distinct.
+{
+ const non=byWord('holdt non');
+ assert.ok(non.sources.some(s=>s.url==='https://www.norskstadnamnleksikon.no/grunnord.aspx'));
+ assert.match(non.meaning,/Nonshaugen/);
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ const ved=review.entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/originalinnlegget er ikke direkte verifisert/);
+ assert.ok(!ved.evidence_urls.some(url=>url.includes('fluefiskesiden.no')));
+ assert.equal(byWord('vedklemme').status,'kandidat');
+}
+
+// V110 – contextual references in the rest register are not approved definitions.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,urls] of [
+ ['sp-00191','et perlekjede av latter',['https://naob.no/ordbok/perle_2','https://naob.no/ordbok/perlekjede']],
+ ['sp-00496','kladdkokt ris',['https://naob.no/ordbok/kladd','https://naob.no/ordbok/kladas']],
+ ['sp-00159','dølamoral',['https://naob.no/ordbok/d%C3%B8l_1','https://naob.no/ordbok/moral']]
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.ok(urls.every(url=>row.evidence_urls.includes(url)));
+  assert.equal(row.decision,'behold_kandidat');
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+}
+
+// V111 – exact spelling does not imply historical provenance or normativity.
+{
+ const row=byWord('autovogn');
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(!row.review_flags.includes('uavklart_form'));
+ assert.match(row.meaning,/ikke historisk bruk, alder, normering/);
+ assert.ok(row.sources.some(s=>s.url==='https://www.diskusjon.no/topic/1065439-gamle-ord-ord-uttrykk/' && s.checked_on==='2026-12-13'));
+ const ved=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json')).entries.find(e=>e.id==='sp-01060');
+ assert.match(ved.reason,/13\. februar 2009/);
+ assert.ok(!ved.evidence_urls.some(u=>u.includes('fluefiskesiden.no')));
+}
+
+// V112 – Nordic noun evidence and secondary historical context do not attest note forms.
+{
+ const pre=byWord('prenosjonelle');
+ assert.ok(pre.review_flags.includes('uavklart_form'));
+ assert.ok(['https://www.saob.se/artikel/?pz=5&unik=P_1633-0267.SiRC','https://kryssord.no/kryssordbok/forestilling','https://kryssord.no/kryssordbok/kunnskap'].every(url=>pre.sources.some(s=>s.url===url)));
+ assert.match(pre.meaning,/samme kilde/);
+ assert.match(pre.meaning,/bekrefter verken den norske adjektivformen/);
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://lokalhistoriewiki.no/index.php?mobileaction=toggle_view_desktop&title=Kjeldearkiv%3AFimbul_nr_22_-_2004'));
+ assert.match(non.meaning,/sekundær gjengivelse av Ryghs navneforklaring/);
+}
+
+// V113 – directly checked dialect evidence is not full-phrase attestation.
+for(const [word,urls,limitation] of [
+ ['holdt non',['https://sykkylven.sogenemnd.no/download/121/andre-publikasjonar/20538/ord-og-uttrykk-i-sykkylven.pdf#page=160','https://ryfylkemuseet.no/meir-om-mat-og-maltid/'],/Trykt side 160 er visuelt kontrollert/],
+ ['ha et geip rund kjeften',['https://ordbokene.no/nno/nn/geip'],/ikke den eksakte notatvendingen/]
+]){
+ const row=byWord(word);
+ assert.equal(row.status,'kildekontrollert');
+ assert.ok(row.review_flags.includes('uavklart_form'));
+ assert.ok(urls.every(url=>row.sources.some(s=>s.url===url)));
+ assert.match(row.meaning,limitation);
+}
+
+// V114–V116 – keep contextual evidence separate from approved meanings and exact forms.
+{
+ const review=JSON.parse(read('knowledge/sprakbibliotek/restreview.nb.json'));
+ for(const [id,word,url] of [
+ ['sp-00581','linseprins','https://www.diskusjon.no/topic/606420-radioresepsjonen-diskut%C3%A9r-tidenes-lettbeinte-underholdningsprogram-her/?comment=24609011&do=findComment'],
+ ['sp-01084','være flaskefôr','https://databaser.tidvis.no/customs/GoodDescriptions.jsp'],
+ ['sp-00472','kaldvølne','https://no.wikisource.org/wiki/Side:Nansen,Fridtjof-Friluftsliv-1940.djvu/68']
+ ]){
+  const row=review.entries.find(e=>e.id===id);
+  assert.equal(row.decision,'behold_kandidat');
+  assert.ok(row.evidence_urls.includes(url));
+  assert.equal(byWord(word).status,'kandidat');
+  assert.equal(byWord(word).meaning,null);
+ }
+ const non=byWord('holdt non');
+ assert.ok(non.review_flags.includes('uavklart_form'));
+ assert.ok(non.sources.some(s=>s.url==='https://www.visarkiv.no/wp-content/uploads/2022/10/dovre-gunnar-rudi.pdf#page=4'));
+ assert.match(non.meaning,/sidebildet var utilgjengelig/);
+ assert.match(non.meaning,/ikke direkte attestasjon av holdt non/);
+}
+
+// V117 – curated additions, not promotion of the old rest register.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_01"));
+ assert.equal(added.length,20);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.sources.some(s=>s.url.startsWith("https://naob.no/ordbok/"))&&e.lexical.etymology&&e.lexical.etymology_sources.length));
+ assert.ok(added.every(e=>entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(entries.filter(e=>e.status==="kandidat").length,29);
+ assert.ok(api.search(entries,{batch:"ordskatt_01",query:"hugnad"}).some(e=>e.headword==="hugnad"));
+}
+
+// V118 – source-specific literary and dialect vocabulary.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_02"));
+ assert.equal(added.length,17);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.lexical.etymology&&e.lexical.etymology_sources.length&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(byWord("ynde").sources.some(s=>s.url==="https://naob.no/ordbok/ynde_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_02",query:"fjåg"}).some(e=>e.headword==="fjåg"));
+}
+
+// V119 – source-checked vocabulary, with distinct concrete and figurative senses.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_03"));
+ assert.equal(added.length,21);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.lexical.etymology&&e.lexical.etymology_sources.length&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(byWord("kveik").sources.some(s=>s.url==="https://naob.no/ordbok/kveik_1"));
+ assert.match(byWord("kveike").meaning,/ild/);
+ assert.match(byWord("avglans").meaning,/minne/);
+ assert.ok(api.search(entries,{batch:"ordskatt_03",query:"vederfarelse"}).some(e=>e.headword==="vederfarelse"));
+}
+
+// V120 – distinguish senses and do not assert unattested etymologies.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_04"));
+ assert.equal(added.length,15);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.deepEqual(Array.from(byWord("blåne").lexical.word_classes),["substantiv","verb"]);
+ assert.equal(byWord("blåne").sources.length,2);
+ assert.equal(byWord("solgang").lexical.etymology,null);
+ assert.equal(byWord("livslede").lexical.etymology,null);
+ assert.ok(api.search(entries,{batch:"ordskatt_04",wordClass:"verb",query:"blåne"}).some(e=>e.headword==="blåne"));
+}
+
+// V121 – new literary, emotional and descriptive vocabulary.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_05"));
+ assert.equal(added.length,18);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,16);
+ assert.equal(byWord("sorgtrett").lexical.etymology,null);
+ assert.equal(byWord("hjertevarme").lexical.etymology,null);
+ assert.ok(api.search(entries,{batch:"ordskatt_05",query:"sjeleve"}).some(e=>e.headword==="sjeleve"));
+ assert.ok(byWord("sjelevånde").sources.some(s=>s.url==="https://naob.no/ordbok/sjelev%C3%A5nde"));
+}
+
+ // V122 – coastal vocabulary, with unsupported origins left open.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_06"));
+ assert.equal(added.length,15);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.sources.some(s=>s.url.startsWith("https://naob.no/ordbok/"))&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,6);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("havdis").lexical.etymology,null);
+ assert.match(byWord("havgule").lexical.etymology,/hafgula/);
+ assert.match(byWord("dønning").lexical.etymology,/nedertysk/);
+ assert.ok(api.search(entries,{batch:"ordskatt_06",query:"båredrag"}).some(e=>e.headword==="båredrag"));
+}
+
+// V123 – literary vocabulary, distinct meanings and attested derivations.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_07"));
+ assert.equal(added.length,22);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.lexical.etymology&&e.lexical.etymology_sources.length&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.match(byWord("ordhag").lexical.etymology,/orðhagr/);
+ assert.match(byWord("høvisk").lexical.etymology,/courteis/);
+ assert.match(byWord("skjelmsk").meaning,/foreldet betydning/);
+ assert.ok(byWord("langmod").lexical.register.includes("foreldet"));
+ assert.ok(api.search(entries,{batch:"ordskatt_07",wordClass:"adjektiv",query:"ordhag"}).some(e=>e.headword==="ordhag"));
+}
+
+// V124 – landscape vocabulary, source distinctions and explicitly open origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_08"));
+ assert.equal(added.length,23);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,17);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("skogsnar").lexical.etymology,null);
+ assert.match(byWord("lon").lexical.etymology,/lón/);
+ assert.match(byWord("gjuv").meaning,/eim/);
+ assert.match(byWord("juv").meaning,/kløft/);
+ assert.ok(byWord("gjel").sources.some(s=>s.url==="https://naob.no/ordbok/gjel_2"));
+ assert.ok(api.search(entries,{batch:"ordskatt_08",query:"rimrose"}).some(e=>e.headword==="rimrose"));
+}
+
+// V125 – sounds, silence and moods: preserve uncertain and undocumented origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_09"));
+ assert.equal(added.length,21);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,17);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.match(byWord("tyst").lexical.etymology,/Uviss/);
+ assert.match(byWord("ljom").lexical.etymology,/hljómr/);
+ assert.equal(byWord("klangbunn").lexical.etymology,null);
+ assert.equal(byWord("sjelefred").lexical.etymology,null);
+ assert.ok(byWord("sildre").sources.some(s=>s.url==="https://naob.no/ordbok/sildre_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_09",query:"fredsæl"}).some(e=>e.headword==="fredsæl"));
+}
+
+// V126 – longing and character; keep absent etymologies open.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_10"));
+ assert.equal(added.length,20);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,14);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("utferdstrang").lexical.etymology,null);
+ assert.equal(byWord("livsmot").lexical.etymology,null);
+ assert.match(byWord("vennesæl").lexical.etymology,/vinsæll/);
+ assert.match(byWord("hugheil").meaning,/Trygg/);
+ assert.ok(api.search(entries,{batch:"ordskatt_10",query:"elskhug"}).some(e=>e.headword==="elskhug"));
+}
+
+// V127 – preserve distinct senses and explicitly open origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_11"));
+ assert.equal(added.length,21);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,19);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("klarsyn").lexical.etymology,null);
+ assert.equal(byWord("munnrapp").lexical.etymology,null);
+ assert.match(byWord("vankelmod").lexical.etymology,/Wankelmut/);
+ assert.match(byWord("underfundig").meaning,/humor/);
+ assert.ok(api.search(entries,{batch:"ordskatt_11",query:"samdrektig"}).some(e=>e.headword==="samdrektig"));
+}
+
+// V128 – traditional craft terms, precise homonyms and absent origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_12"));
+ assert.equal(added.length,19);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,18);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(byWord("fillerye").lexical.etymology,null);
+ assert.match(byWord("vadmel").lexical.etymology,/vaðmál/);
+ assert.match(byWord("kypert").lexical.etymology,/Trolig/);
+ assert.ok(byWord("sikling").sources.some(s=>s.url==="https://naob.no/ordbok/sikling_2"));
+ assert.ok(api.search(entries,{batch:"ordskatt_12",query:"vevnad"}).some(e=>e.headword==="vevnad"));
+}
+
+// V129 – maritime vocabulary; preserve precise meanings and explicitly open origins.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_13"));
+ assert.equal(added.length,19);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.equal(added.filter(e=>e.lexical.etymology).length,16);
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.match(byWord("andøve").lexical.etymology,/usikker/);
+ assert.match(byWord("færing").meaning,/tre årepar/);
+ assert.equal(byWord("råseil").lexical.etymology,null);
+ assert.ok(byWord("keip").sources.some(s=>s.url==="https://naob.no/ordbok/keip_1"));
+ assert.ok(api.search(entries,{batch:"ordskatt_13",query:"andøve"}).some(e=>e.headword==="andøve"));
 }

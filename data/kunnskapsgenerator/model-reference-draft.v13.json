@@ -1,0 +1,125 @@
+{
+  "version": 13,
+  "dossierId": "kg-method-digital-evidence-v13",
+  "origin": "assistant-authored-reference",
+  "status": "editorial-draft",
+  "content": {
+    "title": "Digital kildeintegritet: kontrollsummer, opphav og reproduserbarhet",
+    "article": [
+      {
+        "heading": "Hva en kontrollsum kan dokumentere",
+        "text": "En kontrollsum gir et sammenligningsgrunnlag for en bestemt representasjon av data. Når en senere beregning gir en annen verdi, har representasjonen endret seg, forutsatt at begge beregningene bruker samme metode. BagIt bruker slike kontroller ved lagring og overføring av filer, men beskytter ikke i seg selv mot en aktiv angriper. En matchende kontrollsum må derfor ikke forveksles med en verifisert avsender eller korrekt innhold.",
+        "premiseIds": [
+          "integrity-is-not-authenticity"
+        ]
+      },
+      {
+        "heading": "Hvorfor representasjonen betyr noe",
+        "text": "To JSON-dokumenter kan uttrykke samme data og likevel ha ulik rekkefølge på objektnøkler eller ulikt mellomrom. En kanonisk representasjon gjør hashberegningen repeterbar innenfor det definerte formatet. JCS (RFC 8785) fastsetter blant annet sortering av egenskaper, serialisering av primitive verdier og en avgrenset JSON-datamodell. En vilkårlig JSON-serialisering er ikke nødvendigvis JCS.",
+        "premiseIds": [
+          "canonical-json-reproducibility"
+        ]
+      },
+      {
+        "heading": "Anvendelse i kunnskapsgeneratoren",
+        "text": "Registrer først kildeidentitet, revisjon, lokator og hvilken byte- eller datastruktur kontrollsummen gjelder. Bevar deretter skillet mellom integritetskontroll, dokumentert opphav og faglig vurdering. Dette er et foreslått arbeidsprinsipp for AHA; de to RFC-tekstene dokumenterer ikke at en slik AHA-prosess automatisk gir korrekt kunnskap.",
+        "premiseIds": [
+          "integrity-is-not-authenticity",
+          "canonical-json-reproducibility"
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "Kontrollsum",
+        "definition": "En verdi beregnet fra en bestemt datarepresentasjon, som kan sammenlignes med en tidligere verdi for å undersøke endringer.",
+        "premiseIds": [
+          "integrity-is-not-authenticity"
+        ]
+      },
+      {
+        "term": "Kildeautentisitet",
+        "definition": "Spørsmålet om en kilde har det opphavet den oppgir. En kontrollsum alene etablerer ikke dette.",
+        "premiseIds": [
+          "integrity-is-not-authenticity"
+        ]
+      },
+      {
+        "term": "Kanonisk JSON",
+        "definition": "En representasjon av JSON-data som følger bestemte serialiseringsregler, slik at samme data innenfor skjemaet får en reproduserbar representasjon.",
+        "premiseIds": [
+          "canonical-json-reproducibility"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Hva dokumenterer en matchende kontrollsum alene ikke?",
+        "options": [
+          "At kilden har det oppgitte opphavet",
+          "At to beregnede verdier er like",
+          "Hvilken hashverdi som ble beregnet",
+          "At en sammenligning av kontrollsummer er gjennomført"
+        ],
+        "answerIndex": 0,
+        "explanation": "Lik kontrollsum er ikke i seg selv autentisering av avsender eller sannhetskontroll.",
+        "premiseIds": [
+          "integrity-is-not-authenticity"
+        ]
+      },
+      {
+        "question": "Hvorfor kan en kanonisk JSON-representasjon være nyttig ved hashing?",
+        "options": [
+          "Den gjør alle påstander sanne",
+          "Den gir en fast representasjon innenfor det valgte skjemaet",
+          "Den gjør kildehenvisninger overflødige",
+          "Den bekrefter automatisk utgiveren"
+        ],
+        "answerIndex": 1,
+        "explanation": "En definert kanonisering reduserer variasjon i representasjonen, slik at hashberegningen kan gjentas.",
+        "premiseIds": [
+          "canonical-json-reproducibility"
+        ]
+      }
+    ],
+    "limitations": [
+      "Faglige metodekandidater, ikke en uavhengig faglig godkjenning.",
+      "RFC 8493 og RFC 8785 har informativ status, ikke Internet Standards Track.",
+      "Ingen påstand om at AHA har implementert JCS eller autentisert kildenes opphav."
+    ]
+  },
+  "provenance": [
+    {
+      "id": "integrity-is-not-authenticity",
+      "classification": "method-application",
+      "limitation": "BagIt beskriver integritetskontroll, ikke en full autentiseringsprotokoll.",
+      "sources": [
+        {
+          "id": "rfc8493",
+          "url": "https://www.rfc-editor.org/rfc/rfc8493.txt",
+          "revision": "RFC 8493, October 2018",
+          "locator": "§1.1, Purpose",
+          "rawByteHash": null
+        }
+      ]
+    },
+    {
+      "id": "canonical-json-reproducibility",
+      "classification": "source-supported-description",
+      "limitation": "RFC 8785 har spesifikke krav; vanlig JSON.stringify er ikke nødvendigvis JCS.",
+      "sources": [
+        {
+          "id": "rfc8785",
+          "url": "https://www.rfc-editor.org/rfc/rfc8785.txt",
+          "revision": "RFC 8785, June 2020",
+          "locator": "Abstract",
+          "rawByteHash": null
+        }
+      ]
+    }
+  ],
+  "independentReview": "not-reviewed",
+  "targetDuplicateCheck": "not-performed",
+  "publicationAllowed": false,
+  "writeEnabled": false
+}

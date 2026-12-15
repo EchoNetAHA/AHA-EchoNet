@@ -1,0 +1,228 @@
+{
+  "version": 14,
+  "method": "same-assistant-source-and-target-review",
+  "independent": false,
+  "observedAt": "2026-12-14",
+  "originalRevision": {
+    "commit": "fb8414d7392148f5fb180a72f982d20687b92ae8",
+    "blob": "3dab098d741fcb92dcac6d70fc7f35e699f970ba"
+  },
+  "dossierRevision": {
+    "commit": "fb8414d7392148f5fb180a72f982d20687b92ae8",
+    "blob": "f74ae669f80ca5fb1481d4eb7cb9862edfef8394"
+  },
+  "sources": [
+    {
+      "id": "rfc8493",
+      "url": "https://www.rfc-editor.org/rfc/rfc8493.html",
+      "revision": "October 2018",
+      "locators": [
+        "§1.1",
+        "§2.4",
+        "§5.4",
+        "Status of This Memo"
+      ]
+    },
+    {
+      "id": "rfc8785",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "revision": "June 2020",
+      "locators": [
+        "Abstract",
+        "§1",
+        "§3.2",
+        "Status of This Memo"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "key": "article:0",
+      "status": "revised",
+      "reason": "Presiser deterministisk funksjon, inngangsbytes, kollisjoner og betrodd referanse; skille integritet fra opphav og sannhet.",
+      "refs": [
+        [
+          "rfc8493",
+          "§1.1; §5.4"
+        ]
+      ]
+    },
+    {
+      "key": "article:1",
+      "status": "retained",
+      "reason": "JCS beskriver I-JSON, primitivserialisering, sortering og reproduserbare kryptografiske operasjoner.",
+      "refs": [
+        [
+          "rfc8785",
+          "Abstract; §1; §3.2"
+        ]
+      ]
+    },
+    {
+      "key": "article:2",
+      "status": "retained-proposal",
+      "reason": "Eksplisitt AHA-forslag; RFC-ene validerer ikke AHA-prosessen.",
+      "refs": [
+        [
+          "rfc8493",
+          "§1.1; §5.4"
+        ],
+        [
+          "rfc8785",
+          "Abstract; §1"
+        ]
+      ]
+    },
+    {
+      "key": "terms:0",
+      "status": "retained",
+      "reason": "Avgrenset definisjon for sammenligning av datarepresentasjoner.",
+      "refs": [
+        [
+          "rfc8493",
+          "§1.1; §2.4"
+        ]
+      ]
+    },
+    {
+      "key": "terms:1",
+      "status": "retained",
+      "reason": "Opphav skilles fra integritet; ytterligere autentisering kan kreves.",
+      "refs": [
+        [
+          "rfc8493",
+          "§5.4"
+        ]
+      ]
+    },
+    {
+      "key": "terms:2",
+      "status": "retained",
+      "reason": "Kanonisk representasjon knyttes til definerte serialiseringsregler.",
+      "refs": [
+        [
+          "rfc8785",
+          "Abstract; §3.2"
+        ]
+      ]
+    },
+    {
+      "key": "quiz:0",
+      "status": "revised",
+      "reason": "Konkret hypotetisk avsenderscenario; fasit gjelder autentisering, ikke hashfunksjonens effekt.",
+      "refs": [
+        [
+          "rfc8493",
+          "§5.4"
+        ]
+      ]
+    },
+    {
+      "key": "quiz:1",
+      "status": "retained",
+      "reason": "Fasit er fast representasjon; distraktorer hevder ikke kildebelegg eller sannhet.",
+      "refs": [
+        [
+          "rfc8785",
+          "Abstract; §1"
+        ]
+      ]
+    },
+    {
+      "key": "limitations:0",
+      "status": "revised",
+      "reason": "Presiserer samme-assistent-status.",
+      "refs": []
+    },
+    {
+      "key": "limitations:1",
+      "status": "retained",
+      "reason": "Begge dokumenter er Informational, ikke Standards Track.",
+      "refs": [
+        [
+          "rfc8493",
+          "Status of This Memo"
+        ],
+        [
+          "rfc8785",
+          "Status of This Memo"
+        ]
+      ]
+    },
+    {
+      "key": "limitations:2",
+      "status": "retained",
+      "reason": "Ingen bevis for AHA-implementasjon eller autentisert opphav.",
+      "refs": []
+    }
+  ],
+  "target": {
+    "repository": "Paradispartiet/History-Go",
+    "commit": "0869d44b1a67da9da858f198cab839b10a601bab",
+    "chapter": "vitenskap-fra-observasjon-til-etterprovbar-kunnskap",
+    "scope": "chapter-and-nine-module-text-scan",
+    "chapterBlob": "d68818d1e2ee32b25109acdba8ab6b4382b009ed",
+    "modules": [
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/01-grunnlag.json",
+        "blob": "2e594a672db13b84ac6453e6c27aa12c4943673a"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/02-fordypning.json",
+        "blob": "dd5890340d524007ca4b27748da153a139875501"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/03-anvendelse.json",
+        "blob": "b8a2acec7e437f1db8f06db0c5defaba346de829"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/04-metoder-maling-modeller.json",
+        "blob": "3450559312ac73f9190ba16470607e6421b473b1"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/05-institusjoner-laboratorier-kunnskapssteder.json",
+        "blob": "1c8a3868a2b8e9411488ac379b9e200fbe95d240"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/06-samfunn-makt-etikk.json",
+        "blob": "41836492a07aec4ba278c9100c789dcd385b3b63"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/07-teknologi-data-infrastruktur.json",
+        "blob": "6f516a6ae85ce58d892dad15687087ed40ca34a0"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/08-natur-medisin-miljo.json",
+        "blob": "f4e982cb3ec356e6354b04f81507b7904fbc1cf6"
+      },
+      {
+        "path": "data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/09-paradigmer-teorier-sannhet.json",
+        "blob": "8a0d696417cb096975d35fd2135f2bb60c62fd8b"
+      }
+    ],
+    "finding": "Kapittelet dekker proveniens, reproduserbarhet og etterprøvbarhet. Ingen treff på kontrollsum, hash, kanonisk JSON, autentisitet eller kildeintegritet i den avgrensede tekstskanningen av de ni modulene.",
+    "strategy": "proposed-supplement-to-existing-chapter",
+    "duplicateStatus": "targeted-lexical-scan-not-semantic-clearance",
+    "ownerApproval": false
+  },
+  "academyScan": {
+    "repository": "EchoNetAHA/AHA-EchoNet",
+    "commit": "6e0ed0cd441f1dac3b2e2211c67d69d91b094297",
+    "files": [
+      [
+        "undervisning.md",
+        "f63a8df0bc1f6f3772be69287d6b76389352e4df"
+      ],
+      [
+        "fagbibliotek.md",
+        "a221de3a540408cd42b98c6f21bb42fa90cd9092"
+      ],
+      [
+        "handbok.md",
+        "fd2cad7103e2f678212eced9c91469af069f9409"
+      ]
+    ],
+    "finding": "Undervisning §§3–4 har kilderegister og felles opphavskilde; eventuell undervisning bør supplere eksisterende innhold."
+  },
+  "publicationAllowed": false
+}

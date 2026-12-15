@@ -1,0 +1,183 @@
+{
+  "version": 6,
+  "mode": "dry-run-only",
+  "pilotId": "kg-pilot:source-provenance-v1",
+  "observedTargets": 3,
+  "plans": [
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:fagverk",
+      "targetSurface": "fagverk",
+      "repository": "Paradispartiet/History-Go",
+      "strategy": "resolve-canonical-chapter-before-proposal",
+      "observedSources": [
+        {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/fagverk/by/byliv-offentlige-rom.json",
+          "commit": "e7a592cb56decb93cd9ce5c2605430a6341465c6",
+          "blob": "eb4bdd1ad166e441fcb3f80e7f2f388bcd9db955"
+        },
+        {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/fagverk/by/byliv-offentlige-rom/claims.json",
+          "commit": "e7a592cb56decb93cd9ce5c2605430a6341465c6",
+          "blob": "1f1804966207e72a4b4ad7bafc35ff165a1f23ae"
+        }
+      ],
+      "duplicateStatus": "not-established",
+      "preview": {
+        "title": "Kildeproveniens: fra dokument til kunnskapsgrunnlag",
+        "proposedClaimRecords": [
+          {
+            "candidateClaimId": "provenance-model",
+            "claim": "Kildeproveniens kan beskrives som en kjede mellom informasjonsobjekter, aktiviteter som bruker eller skaper dem, og ansvarlige aktører.",
+            "source_ids": [
+              "w3c-prov-o-2013"
+            ],
+            "classification": "source-supported-description",
+            "status": "unreviewed-candidate",
+            "limitation": "Beskriver en representasjonsmodell, ikke en sannhetsgaranti."
+          },
+          {
+            "candidateClaimId": "reports-versus-studies",
+            "claim": "I Cochrane-oversikter grupperes rapporter fra samme studie, slik at studien, ikke hver rapport, er analyseenheten.",
+            "source_ids": [
+              "cochrane-handbook-ch4"
+            ],
+            "classification": "source-supported-description",
+            "status": "unreviewed-candidate",
+            "limitation": "Gjelder metodikken for systematiske oversikter; ikke en universell regel for alle kildetyper."
+          },
+          {
+            "candidateClaimId": "aha-source-rule",
+            "claim": "AHA bør registrere både dokumentidentitet og kjent opphavsgruppe. Flere dokumenter fra samme undersøkelse kan gi nyttig informasjon uten å gi flere uavhengige undersøkelser.",
+            "source_ids": [
+              "w3c-prov-o-2013",
+              "cochrane-handbook-ch4"
+            ],
+            "classification": "proposed-application",
+            "status": "unreviewed-candidate",
+            "limitation": "Foreslått AHA-regel, ikke en empirisk validert generalisering. Kildeuavhengighet må undersøkes for hver påstand."
+          }
+        ],
+        "subject_id": null,
+        "chapter_id": null,
+        "primary_domain_id": null
+      },
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact",
+        "target-owner-review-required",
+        "no-live-integration-adapter"
+      ],
+      "productionPatch": null,
+      "publicationAllowed": false,
+      "writeEnabled": false
+    },
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:akademi-skrivekunst",
+      "targetSurface": "akademi-skrivekunst",
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "strategy": "review-supplement-to-existing-teaching",
+      "observedSources": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "akademi/skrivekunst/fag/journalistikk/undervisning.md",
+          "commit": "7060e392e18b2412c90a0c76917a55dd770c20d5",
+          "blob": "f63a8df0bc1f6f3772be69287d6b76389352e4df"
+        }
+      ],
+      "duplicateStatus": "related-existing-teaching-found",
+      "preview": {
+        "anchor": "## 4. Faktasjekk og kildebredde",
+        "proposedTitle": "Tre tekster er ikke nødvendigvis tre undersøkelser",
+        "exercise": {
+          "prompt": "Tre artikler refererer til samme forskningsstudie. Hvor mange underliggende studier er dokumentert i eksemplet?",
+          "correct": "Én",
+          "distractors": [
+            "To",
+            "Tre",
+            "Det kan aldri avgjøres"
+          ],
+          "explanation": "Eksemplet forutsetter at alle tre rapporterer samme studie. Tekstene kan fortsatt tilføre ulike opplysninger."
+        },
+        "claimIds": [
+          "reports-versus-studies",
+          "aha-source-rule"
+        ]
+      },
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact",
+        "target-owner-review-required",
+        "no-live-integration-adapter"
+      ],
+      "productionPatch": null,
+      "publicationAllowed": false,
+      "writeEnabled": false
+    },
+    {
+      "candidateId": "kg-pilot:source-provenance-v1:innsiktsmotor",
+      "targetSurface": "innsiktsmotor",
+      "repository": "EchoNetAHA/AHA-EchoNet",
+      "strategy": "qa-reference-only",
+      "observedSources": [
+        {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "docs/AHA_INSIGHT_ENGINE_SEMANTIC_CORE_V1.md",
+          "commit": "7060e392e18b2412c90a0c76917a55dd770c20d5",
+          "blob": "c2f7ba6f92ecc383215ed04c6b2d765103746a8d"
+        }
+      ],
+      "duplicateStatus": "not-established",
+      "preview": {
+        "title": "Skille dokumentantall fra underliggende undersøkelser",
+        "referenceClaims": [
+          {
+            "id": "provenance-model",
+            "text": "Kildeproveniens kan beskrives som en kjede mellom informasjonsobjekter, aktiviteter som bruker eller skaper dem, og ansvarlige aktører.",
+            "type": "source-supported-description",
+            "limitation": "Beskriver en representasjonsmodell, ikke en sannhetsgaranti."
+          },
+          {
+            "id": "reports-versus-studies",
+            "text": "I Cochrane-oversikter grupperes rapporter fra samme studie, slik at studien, ikke hver rapport, er analyseenheten.",
+            "type": "source-supported-description",
+            "limitation": "Gjelder metodikken for systematiske oversikter; ikke en universell regel for alle kildetyper."
+          },
+          {
+            "id": "aha-source-rule",
+            "text": "AHA bør registrere både dokumentidentitet og kjent opphavsgruppe. Flere dokumenter fra samme undersøkelse kan gi nyttig informasjon uten å gi flere uavhengige undersøkelser.",
+            "type": "proposed-application",
+            "limitation": "Foreslått AHA-regel, ikke en empirisk validert generalisering. Kildeuavhengighet må undersøkes for hver påstand."
+          }
+        ],
+        "expectedGuard": "Do not count reports as independent studies without origin evidence.",
+        "runtimeObject": null
+      },
+      "blockers": [
+        "independent-factual-review-required",
+        "target-corpus-duplicate-check-required",
+        "target-schema-review-required",
+        "owner-approval-required",
+        "source-independence-not-established",
+        "proposal-not-established-fact",
+        "target-owner-review-required",
+        "no-live-integration-adapter"
+      ],
+      "productionPatch": null,
+      "publicationAllowed": false,
+      "writeEnabled": false
+    }
+  ],
+  "productionPatches": 0,
+  "published": 0,
+  "writeEnabled": false
+}

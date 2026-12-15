@@ -1,0 +1,5 @@
+# V37 – kildeversjonsavstemming før faglig revisjon
+
+V36-liveprøve 49377296936 stoppet ved bagit-active-attack-boundary, med generell kilde-/omfangsfeil. Tidligere arkiverte hasher er ikke erstattet med antakelser. V37 bevarer alle seks premissforslag og skiller kildeversjonsavvik fra manglende/tvetydig tekstanker. RFC 8493 §5.4 ble kontrollert på nytt: https://www.rfc-editor.org/rfc/rfc8493.txt. Det tidligere ankeret opptrer også i §1.1; nytt anker er spesifikt for manifestpassasjen i §5.4. RFC 8785 §3.1/3.2.3, RFC 8259 §4 og RFC 5280 §6.1 ble også kontrollert i RFC Editors tekstvisninger. Ingen antatt bytehash fra webtekst.
+
+Ny --inspect viser forventet og observert SHA-256, ankerstatus og linjeintervall. Diagnostikken kan bestå selv om kildeversjoner avviker; den innebærer ingen godkjenning. Streng V36-prøve stopper fortsatt ved avvik. Egen CI henter originalbytes, kjører syntetiske kontroller og publiserer diagnostisk rapport. Neste endring av kildehash må bygge på observerte verdier og ny vurdering av den konkrete byteversjonen. Ingen aktive premissendringer, betalte kall eller publisering.

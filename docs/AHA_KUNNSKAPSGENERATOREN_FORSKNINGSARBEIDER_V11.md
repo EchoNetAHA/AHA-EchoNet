@@ -1,0 +1,5 @@
+# V11 – første utførte kildeundersøkelse
+
+Én eksisterende sperret kontrolloppgave er undersøkt lesebasert, ikke aktivert som produksjonsjobb. Eksakt History-Go-revisjon ecd9eccf8d783525280a1a80a2f723967f7c61e5. Fem kildefiler hentet via GitHub, og bokstavelig manifeststi bekreftet 404 ved samme revisjon. Samme inspect-funksjon kjørt på faktiske hentede filer. Vålerenga-rad funnet i runtime-shard 006, mens fallback bruker manifeststien uten data/. Reparasjonskandidat, ikke publisert endring; runtime-/nettlesertest og eieravstemming gjenstår.
+
+Lokal CLI leser bare godkjente stier ved eksakt Git-revisjon i eksisterende checkout, kontrollerer Git blob-identitet og returnerer rapport på stdout. Ingen nettverk, ingen modellkall, ingen endring i History-Go, ingen automatisk køovergang. CLI med lokal Git er ikke kjørt her; 13 direkte JS-kontroller på syntetiske input bestått. Ikke påstått komplett runtime-validering. Neste: eiergodkjent reparasjon med fallback-regresjon og en kildearbeider for faglig innhold, deretter kontrollert nettverksinnhenting.

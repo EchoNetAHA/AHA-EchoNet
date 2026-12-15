@@ -1,0 +1,518 @@
+{
+  "version": 7,
+  "mode": "simulation-only",
+  "events": [
+    {
+      "type": "claim",
+      "now": 1,
+      "result": {
+        "jobId": "kg-review:fagverk:empty:religion",
+        "worker": "fagverk-1",
+        "token": "kg-review:fagverk:empty:religion#1",
+        "until": 21
+      },
+      "active": 1
+    },
+    {
+      "type": "claim",
+      "now": 1,
+      "result": {
+        "jobId": "kg-review:hg-knowledge:emne-review",
+        "worker": "sted-1",
+        "token": "kg-review:hg-knowledge:emne-review#1",
+        "until": 21
+      },
+      "active": 2
+    },
+    {
+      "type": "claim",
+      "now": 1,
+      "result": {
+        "jobId": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+        "worker": "leksikon-1",
+        "token": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json#1",
+        "until": 21
+      },
+      "active": 3
+    },
+    {
+      "type": "claim",
+      "now": 1,
+      "result": null,
+      "active": 3
+    },
+    {
+      "type": "finish",
+      "now": 2,
+      "result": {
+        "jobId": "kg-review:fagverk:empty:religion",
+        "status": "simulated"
+      },
+      "active": 2
+    },
+    {
+      "type": "finish",
+      "now": 2,
+      "result": {
+        "jobId": "kg-review:hg-knowledge:emne-review",
+        "status": "simulated"
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 2,
+      "result": {
+        "jobId": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 3,
+      "result": {
+        "jobId": "kg-review:hg-stories:entity-reference",
+        "worker": "sted-2",
+        "token": "kg-review:hg-stories:entity-reference#1",
+        "until": 23
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 4,
+      "result": {
+        "jobId": "kg-review:hg-stories:entity-reference",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 5,
+      "result": {
+        "jobId": "kg-review:akademi-skrivekunst:import-review",
+        "worker": "akademi-2",
+        "token": "kg-review:akademi-skrivekunst:import-review#1",
+        "until": 25
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 6,
+      "result": {
+        "jobId": "kg-review:akademi-skrivekunst:import-review",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 7,
+      "result": {
+        "jobId": "kg-review:regjeringsbibliotek:measurement-review",
+        "worker": "research-2",
+        "token": "kg-review:regjeringsbibliotek:measurement-review#1",
+        "until": 27
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 8,
+      "result": {
+        "jobId": "kg-review:regjeringsbibliotek:measurement-review",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 9,
+      "result": {
+        "jobId": "kg-review:klisjebibliotek:source-review",
+        "worker": "quality-2",
+        "token": "kg-review:klisjebibliotek:source-review#1",
+        "until": 29
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 10,
+      "result": {
+        "jobId": "kg-review:klisjebibliotek:source-review",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 11,
+      "result": {
+        "jobId": "kg-review:sprakbibliotek:candidates",
+        "worker": "leksikon-2",
+        "token": "kg-review:sprakbibliotek:candidates#1",
+        "until": 31
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 12,
+      "result": {
+        "jobId": "kg-review:sprakbibliotek:candidates",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 13,
+      "result": {
+        "jobId": "kg-review:atlas-dikotomi:editorial-review",
+        "worker": "atlas-2",
+        "token": "kg-review:atlas-dikotomi:editorial-review#1",
+        "until": 33
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 14,
+      "result": {
+        "jobId": "kg-review:atlas-dikotomi:editorial-review",
+        "status": "simulated"
+      },
+      "active": 0
+    },
+    {
+      "type": "claim",
+      "now": 15,
+      "result": {
+        "jobId": "kg-review:klisjebibliotek:draft-review",
+        "worker": "quality-2",
+        "token": "kg-review:klisjebibliotek:draft-review#1",
+        "until": 35
+      },
+      "active": 1
+    },
+    {
+      "type": "finish",
+      "now": 16,
+      "result": {
+        "jobId": "kg-review:klisjebibliotek:draft-review",
+        "status": "simulated"
+      },
+      "active": 0
+    }
+  ],
+  "peakConcurrent": 3,
+  "simulatedJobs": 10,
+  "productionJobs": 0,
+  "finalState": {
+    "version": 7,
+    "mode": "simulation-only",
+    "revision": 21,
+    "lastTime": 16,
+    "maxParallel": 3,
+    "writeEnabled": false,
+    "productionJobs": 0,
+    "jobs": [
+      {
+        "id": "kg-review:fagverk:empty:religion",
+        "role": "fagverk",
+        "priority": 1,
+        "resource": "Paradispartiet/History-Go:data/fagverk/fagverk_registry.json",
+        "evidence": {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/fagverk/fagverk_registry.json",
+          "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+          "blob": "b744586bd8d1abb5a357af706deb43e1195cf65a"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "overlap-found",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "fagverk-1",
+          "token": "kg-review:fagverk:empty:religion#1",
+          "at": 2,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:hg-knowledge:emne-review",
+        "role": "sted",
+        "priority": 1,
+        "resource": "Paradispartiet/History-Go:data/knowledge/knowledge_emne_review_queue.generated.json",
+        "evidence": {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/knowledge/knowledge_emne_review_queue.generated.json",
+          "commit": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+          "blob": "a1ee4bc47fa56a5cbfb9fe4f99991a3b49ca8810"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "overlap-found",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "sted-1",
+          "token": "kg-review:hg-knowledge:emne-review#1",
+          "at": 2,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:hg-stories:entity-reference",
+        "role": "sted",
+        "priority": 1,
+        "resource": "Paradispartiet/History-Go:data/stories/stories_manifest.json",
+        "evidence": {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/stories/stories_manifest.json",
+          "commit": "d3d3cc1d569d4d4f3748c43bfe5aebfdc5fb8842",
+          "blob": "e468bc1bd4ae4d2391be3dbc628d74d9810e81b0"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "unknown",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "sted-2",
+          "token": "kg-review:hg-stories:entity-reference#1",
+          "at": 4,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json",
+        "role": "leksikon",
+        "priority": 1,
+        "resource": "Paradispartiet/History-Go:data/leksikon/manifest.json",
+        "evidence": {
+          "repository": "Paradispartiet/History-Go",
+          "path": "data/leksikon/manifest.json",
+          "commit": "98799260a5e27873bf2a04d27b126d39deec9591",
+          "blob": "d521cd3a51fe057252571777062b332c046cf506"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "unknown",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "leksikon-1",
+          "token": "kg-review:leksikon:path:leksikon/places/oslo/by/leksikon_vaalerenga.json#1",
+          "at": 2,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:akademi-skrivekunst:import-review",
+        "role": "akademi",
+        "priority": 2,
+        "resource": "EchoNetAHA/AHA-EchoNet:akademi/skrivekunst/AHA_IMPORT_MANIFEST.json",
+        "evidence": {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "akademi/skrivekunst/AHA_IMPORT_MANIFEST.json",
+          "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+          "blob": "429451f717fce8eb63a7e0642b7892f1d6e2fcaa"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "unknown",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "akademi-2",
+          "token": "kg-review:akademi-skrivekunst:import-review#1",
+          "at": 6,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:regjeringsbibliotek:measurement-review",
+        "role": "research",
+        "priority": 2,
+        "resource": "Paradispartiet/Paradispartiet:docs/REGJERING-MAALEREGISTER-R091.json",
+        "evidence": {
+          "repository": "Paradispartiet/Paradispartiet",
+          "path": "docs/REGJERING-MAALEREGISTER-R091.json",
+          "commit": "b3bd814fc324c98b579d3e3f9cd999ceeefab4c3",
+          "blob": "9935ac9d21830849573cbed366d8e63a545a9378"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "unknown",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "research-2",
+          "token": "kg-review:regjeringsbibliotek:measurement-review#1",
+          "at": 8,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:klisjebibliotek:source-review",
+        "role": "quality",
+        "priority": 3,
+        "resource": "EchoNetAHA/AHA-EchoNet:knowledge/klisjebibliotek/nb.json",
+        "evidence": {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "knowledge/klisjebibliotek/nb.json",
+          "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+          "blob": "d80c51a86febd137312c92d586a425af1a571df2"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "overlap-found",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "quality-2",
+          "token": "kg-review:klisjebibliotek:source-review#1",
+          "at": 10,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:sprakbibliotek:candidates",
+        "role": "leksikon",
+        "priority": 3,
+        "resource": "EchoNetAHA/AHA-EchoNet:knowledge/sprakbibliotek/intake.nb.json",
+        "evidence": {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "knowledge/sprakbibliotek/intake.nb.json",
+          "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+          "blob": "bf3c651a4c0224e2b1c7e15460f0bb4358194ed1"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "overlap-found",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "leksikon-2",
+          "token": "kg-review:sprakbibliotek:candidates#1",
+          "at": 12,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:atlas-dikotomi:editorial-review",
+        "role": "atlas",
+        "priority": 4,
+        "resource": "EchoNetAHA/AHA-EchoNet:knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+        "evidence": {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+          "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+          "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+        },
+        "dependencies": [],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "unknown",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "atlas-2",
+          "token": "kg-review:atlas-dikotomi:editorial-review#1",
+          "at": 14,
+          "outcome": "simulation-complete"
+        }
+      },
+      {
+        "id": "kg-review:klisjebibliotek:draft-review",
+        "role": "quality",
+        "priority": 4,
+        "resource": "EchoNetAHA/AHA-EchoNet:knowledge/klisjebibliotek/nb.json",
+        "evidence": {
+          "repository": "EchoNetAHA/AHA-EchoNet",
+          "path": "knowledge/klisjebibliotek/nb.json",
+          "commit": "e82d4adcbf43011f61ab1ada45e605b40aa2b956",
+          "blob": "d80c51a86febd137312c92d586a425af1a571df2"
+        },
+        "dependencies": [
+          "kg-review:klisjebibliotek:source-review"
+        ],
+        "productionBlockers": [
+          "manual-review-only",
+          "current-work-reconciliation-required",
+          "dry-run-only"
+        ],
+        "workStatus": "overlap-found",
+        "productionAllowed": false,
+        "status": "simulated",
+        "attempt": 1,
+        "lease": null,
+        "receipt": {
+          "worker": "quality-2",
+          "token": "kg-review:klisjebibliotek:draft-review#1",
+          "at": 16,
+          "outcome": "simulation-complete"
+        }
+      }
+    ]
+  }
+}

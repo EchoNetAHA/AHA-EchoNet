@@ -1,0 +1,39 @@
+name: Knowledge generator public graph analysis
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-graph-analysis.yml'
+      - 'scripts/knowledge-generator-graph-analysis.cjs'
+      - 'scripts/knowledge-generator-knowledge-graph.cjs'
+permissions:
+  contents: read
+jobs:
+  graph-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Analyze verified public research and export review-only work
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-analysis"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
+          node scripts/knowledge-generator-graph-analysis.cjs "$D" > "$RUNNER_TEMP/kg-analysis.json"
+          node scripts/knowledge-generator-graph-analysis.cjs "$D" > "$RUNNER_TEMP/kg-analysis-replay.json"
+          cmp "$RUNNER_TEMP/kg-analysis.json" "$RUNNER_TEMP/kg-analysis-replay.json"
+          node -e 'const {analysis:a,bridge:b}=require(process.argv[1]);if(a.summary.actualSources!==20||a.summary.openGaps!==2||a.summary.reviewTasks<1||a.summary.referencePaths<1||b.analysisDigest!==a.analysisDigest||b.approvedInsights!==0||b.productionJobs!==0||b.writeEnabled!==false||b.trainingAllowed!==false||a.modelCalls!==0||a.publicationAllowed!==false||b.gaps.some(g=>g.independentSourceCount!==null)||b.reviewItems.some(i=>i.runtimeAllowed!==false||i.trainingAllowed!==false))process.exit(1);console.log(JSON.stringify({summary:a.summary,gaps:a.gapProfiles.map(g=>({id:g.gapId,reachableDocuments:g.reachableDocuments,excerptCount:g.excerptCount,independentSourceCount:g.independentSourceCount})),bridgeItems:b.reviewItems.length,bridgeDigest:b.bridgeDigest},null,2))' "$RUNNER_TEMP/kg-analysis.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-graph-analysis
+          path: ${{ runner.temp }}/kg-analysis.json
+          retention-days: 14
