@@ -47,7 +47,10 @@ async function download(url,fetcher,{maxBytes,mime}){
 function inspectXml(raw,doi,pmcid,extract=false){
  const script=fileURLToPath(new URL("./ahaResearchInspectJats.py",import.meta.url));
  const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:[])],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
- if(p.error||p.status!==0)throw Error("xml_identity_or_license_rejected");
+ if(p.error||p.status!==0){
+  const match=/ValueError: (size|unsafe_xml|article_root|missing_body|doi_identity|pmc_identity|unsupported_license|missing_or_conflicting_license)\s*$/.exec(p.stderr??"");
+  throw Error(match?"jats_"+match[1]:"xml_identity_or_license_rejected");
+ }
  const m=JSON.parse(p.stdout);
  if(m.doi!==doi||m.pmcid!==pmcid||!["CC-BY-4.0","CC0-1.0"].includes(m.license))throw Error("invalid_inspection");
  return m;
@@ -111,8 +114,9 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
   const receipt={doi:p.doi,pmcid,url,provider:p.provider,license:m.license,sha256:byteHash(raw),byteCount:raw.length,status:"archived-awaiting-factual-review",independence:"not-established",publicationAllowed:false};
   if(db.prepare("UPDATE aha_fulltext_v1 SET state='completed',receipt=?,raw=? WHERE digest=? AND state='reserved'").run(JSON.stringify(receipt),raw,key).changes!==1)throw Error("reservation_lost");
   reserved=false;return outcome(receipt);
- }catch{
+ }catch(e){
   if(db&&reserved)try{db.prepare("UPDATE aha_fulltext_v1 SET state='held',receipt=NULL,raw=NULL WHERE digest=? AND state='reserved'").run(key);}catch{}
-  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage};
+  const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
+  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:"unclassified"};
  }finally{if(db)db.close();}
 }

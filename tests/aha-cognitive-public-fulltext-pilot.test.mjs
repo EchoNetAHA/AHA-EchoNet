@@ -20,3 +20,16 @@ test("targeted article acquisition uses actual licensed archive and zero-call re
  assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.sourceRequests,3);assert.equal(a.blockCount,1);assert.equal(a.receipt.license,"CC-BY-4.0");assert.equal(a.verifiedObservations,0);
  const b=await runPublicFulltextPilot({directory,fetcher,approved:true});assert.equal(b.sourceRequests,0);assert.equal(calls,3);assert.deepEqual(b.receipt,a.receipt);assert.deepEqual(b.anchors,a.anchors);
 });
+
+test("recovered real metadata skips Crossref and reports a bounded license diagnostic",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-public-fulltext-restored-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ let calls=0;
+ const fetcher=async(url,opts)=>{
+  calls++;assert.equal(new URL(url).origin,"https://www.ebi.ac.uk");assert.equal(opts.redirect,"error");
+  if(calls===1)return response(url,JSON.stringify({resultList:{result:[{doi,pmcid,isOpenAccess:"Y"}]}}),"application/json");
+  return response(url,'<article><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id></article-meta></front><body><p>Synthetic data only, not licensed article text.</p></body></article>',"application/xml");
+ };
+ const a=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true});
+ assert.equal(a.status,"fulltext_held");assert.equal(a.sourceRequests,2);assert.equal(a.failureStage,"xml_identity_license");assert.equal(a.failureCode,"jats_missing_or_conflicting_license");assert.equal(a.checkpoint.candidates.length,4);
+ const b=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true});assert.equal(b.status,"fulltext_held");assert.equal(b.sourceRequests,0);assert.equal(calls,2);
+});
