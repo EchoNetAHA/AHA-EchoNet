@@ -67,6 +67,13 @@ export function selectWork({state,documents,graph,graphApi,limit=6}){
  // FIFO across rounds; higher-priority gaps first within the same round.
  return [...associations,...graphs].sort((a,b)=>a.created_at-b.created_at||b.priority-a.priority||(b.score??0)-(a.score??0)||a.id.localeCompare(b.id)).slice(0,limit);
 }
+// Resume only previously opened graph tasks whose original signal is still
+// observed and whose referenced nodes are still approved and current.
+export function selectResumableGraphWork({state,graph,graphApi}){
+ const q=validateWorkRegister(state),index=graphIndex(graph);
+ const observed=new Set(discoverGraphSignals({graph,api:graphApi,limit:24}).observed_signal_ids);
+ return q.graph_tasks.filter(r=>["curating","review"].includes(r.state)&&observed.has(r.id)&&r.node_refs.every(ref=>{const n=index.get(ref.id);return allowed(n)&&n.revision===ref.revision;}));
+}
 export function changeWorkStatus({state,id,to,now}){
  if(!time(now))fail("invalid_transition_time");
  const q=validateWorkRegister(state);
@@ -85,10 +92,10 @@ export function beginWork({state,id,documents,graph,graphApi,now}){
   return {...result,state:{...q,associations:result.state},work_kind:"source_pair"};
  }
  const task=q.graph_tasks.find(r=>r.id===id);
- if(!task||task.state!=="pending")return {status:"blocked",reason:"task_unavailable",state:q};
+ if(!task||!["pending","curating","review"].includes(task.state))return {status:"blocked",reason:"task_unavailable",state:q};
  const observed=new Set(discoverGraphSignals({graph,api:graphApi,limit:24}).observed_signal_ids);
  if(!observed.has(id)||task.node_refs.some(r=>{const n=index.get(r.id);return !allowed(n)||n.revision!==r.revision;}))return {status:"blocked",reason:"graph_signal_not_current",state:q};
- return {status:"needs_graph_investigation",work_kind:"graph_investigation",state:changeWorkStatus({state:q,id,to:"curating",now}),investigation:{type:task.type,kind:task.kind,node_refs:task.node_refs,truth_status:"not_evaluated",model_handoff_allowed:false}};
+ return {status:task.state==="review"?"needs_graph_review":"needs_graph_investigation",work_kind:"graph_investigation",state:task.state==="pending"?changeWorkStatus({state:q,id,to:"curating",now}):q,investigation:{type:task.type,kind:task.kind,node_refs:task.node_refs,truth_status:"not_evaluated",model_handoff_allowed:false}};
 }
 export function loadWorkRegister(storage){
  if(!storage?.getItem)fail("storage_unavailable");

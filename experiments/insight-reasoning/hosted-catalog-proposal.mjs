@@ -6,7 +6,7 @@ import {proposeInsight,prepareCatalog} from "./catalog-proposal.mjs";
 import {parseAuditReply} from "./hosted-answer-audit.mjs";
 const MODEL="gpt-4.1-mini-2025-04-14";
 const endpoint="https://aha-agent-7a3y.onrender.com/api/aha-agent/chat";
-export async function runCatalogCase(input,{fetcher=fetch}={}){
+export async function runCatalogCase(input,{fetcher=fetch,researchContext}={}){
  const trace=[];
  const client={responses:{create:async request=>{
   if(trace.length)throw Error("catalog_request_limit");
@@ -22,7 +22,7 @@ export async function runCatalogCase(input,{fetcher=fetch}={}){
   return {status:"completed",output_text:JSON.stringify(parseAuditReply(data.reply))};
  }}};
  try{
-  const result=await proposeInsight({input,model:MODEL,client});
+  const result=await proposeInsight({input,model:MODEL,client,researchContext});
   return {id:input.id,status:"completed",result,trace};
  }catch(e){return {id:input.id,status:"experiment_error",error:String(e.message).slice(0,160),trace};}
 }

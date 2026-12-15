@@ -1,0 +1,290 @@
+[
+  {
+    "id": "D07",
+    "domain": "arbeidsmarked",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan en kommune måle udekket arbeidskapasitet utover arbeidsledighetsraten?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/",
+        "section": "Concepts and definitions",
+        "text": "Arbeidsledighetsraten er andelen arbeidsledige av arbeidsstyrken. Arbeidsstyrken omfatter sysselsatte og arbeidsledige.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ilo.org/resource/labour-underutilization",
+        "section": "Labour underutilization",
+        "text": "Tidsrelatert undersysselsetting omfatter sysselsatte som ønsker og er tilgjengelige for flere arbeidstimer og ligger under en angitt arbeidstidsgrense. Potensiell arbeidsstyrke omfatter personer uten sysselsetting som har en viss tilknytning til arbeidsmarkedet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "domain": "arbeidsmarked",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Viser en arbeidsledighetsrate på 4 prosent at nøyaktig 96 prosent av alle voksne arbeider så mye de ønsker?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/",
+        "section": "Concepts and definitions",
+        "text": "Arbeidsledighetsraten er andelen arbeidsledige av arbeidsstyrken. Arbeidsstyrken omfatter sysselsatte og arbeidsledige.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ilo.org/resource/labour-underutilization",
+        "section": "Labour underutilization",
+        "text": "Tidsrelatert undersysselsetting omfatter sysselsatte som ønsker og er tilgjengelige for flere arbeidstimer og ligger under en angitt arbeidstidsgrense. Potensiell arbeidsstyrke omfatter personer uten sysselsetting som har en viss tilknytning til arbeidsmarkedet.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "domain": "personvern",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvilke to typer risikovurdering bør et system for innsamling av personopplysninger gjennomføre?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.nist.gov/cyberframework/faqs",
+        "section": "Cybersecurity Framework FAQs",
+        "text": "Rammeverket gir organisasjoner overordnet hjelp til å identifisere og beskytte viktige ressurser og planlegge oppdagelse, håndtering og gjenoppretting ved cybersikkerhetshendelser.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.nccoe.nist.gov/relationship-between-cybersecurity-and-privacy",
+        "section": "Relationship Between Cybersecurity and Privacy",
+        "text": "Personvernrisiko for individer kan oppstå gjennom behandling av data i hele livsløpet. Sikkerhetstiltak kan redusere risiko for personvernbrudd, men databehandling kan også skape personvernproblemer uten en cybersikkerhetshendelse.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "domain": "personvern",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Kan vi konkludere med at en tjeneste uten registrerte sikkerhetshendelser ikke har noen personvernrisiko?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.nist.gov/cyberframework/faqs",
+        "section": "Cybersecurity Framework FAQs",
+        "text": "Rammeverket gir organisasjoner overordnet hjelp til å identifisere og beskytte viktige ressurser og planlegge oppdagelse, håndtering og gjenoppretting ved cybersikkerhetshendelser.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.nccoe.nist.gov/relationship-between-cybersecurity-and-privacy",
+        "section": "Relationship Between Cybersecurity and Privacy",
+        "text": "Personvernrisiko for individer kan oppstå gjennom behandling av data i hele livsløpet. Sikkerhetstiltak kan redusere risiko for personvernbrudd, men databehandling kan også skape personvernproblemer uten en cybersikkerhetshendelse.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "domain": "geologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør beredskapen skille mellom jordskjelvets størrelse og lokale konsekvenser når to skjelv har ulik magnitude?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/education/how_much_bigger.php",
+        "section": "Magnitude and energy",
+        "text": "En økning på én hel enhet i jordskjelvmagnitude tilsvarer omtrent 32 ganger så stor frigjort energi i den empiriske sammenhengen USGS beskriver.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/faqs/what-difference-between-earthquake-magnitude-and-earthquake-intensity-what-modified-mercalli",
+        "section": "Magnitude and intensity",
+        "text": "Magnitude beskriver størrelsen på et jordskjelv. Intensitet beskriver virkningen eller rystelsene på et bestemt sted og varierer geografisk.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "domain": "geologi",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Gir en økning fra magnitude 5 til 6 nødvendigvis 32 ganger større skade i enhver by?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/education/how_much_bigger.php",
+        "section": "Magnitude and energy",
+        "text": "En økning på én hel enhet i jordskjelvmagnitude tilsvarer omtrent 32 ganger så stor frigjort energi i den empiriske sammenhengen USGS beskriver.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.usgs.gov/faqs/what-difference-between-earthquake-magnitude-and-earthquake-intensity-what-modified-mercalli",
+        "section": "Magnitude and intensity",
+        "text": "Magnitude beskriver størrelsen på et jordskjelv. Intensitet beskriver virkningen eller rystelsene på et bestemt sted og varierer geografisk.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D13",
+    "domain": "vannforsyning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan et vannprosjekt skille mellom utbygging av vannkilder og framgang på indikatoren for sikkert forvaltet drikkevann?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://sdgs.un.org/goals/goal6",
+        "section": "Target 6.1 and indicator 6.1.1",
+        "text": "FNs bærekraftsmål 6.1 tar sikte på universell og likeverdig tilgang til trygt og rimelig drikkevann innen 2030. Indikatoren er andelen som bruker sikkert forvaltede drikkevannstjenester.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4819",
+        "section": "Definition",
+        "text": "Sikkert forvaltet drikkevann innebærer en forbedret vannkilde på egen eiendom, tilgjengelig ved behov og fri for fekal forurensning og prioriterte kjemiske forurensninger.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D14",
+    "domain": "vannforsyning",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Er det nok å installere en forbedret vannkilde for å telle alle brukerne som sikkert forvaltede drikkevannstjenester?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://sdgs.un.org/goals/goal6",
+        "section": "Target 6.1 and indicator 6.1.1",
+        "text": "FNs bærekraftsmål 6.1 tar sikte på universell og likeverdig tilgang til trygt og rimelig drikkevann innen 2030. Indikatoren er andelen som bruker sikkert forvaltede drikkevannstjenester.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4819",
+        "section": "Definition",
+        "text": "Sikkert forvaltet drikkevann innebærer en forbedret vannkilde på egen eiendom, tilgjengelig ved behov og fri for fekal forurensning og prioriterte kjemiske forurensninger.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D15",
+    "domain": "klima",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan bør en kommune bruke en varm uke og en klimatologisk normal i to ulike beslutninger om beredskap og langsiktig planlegging?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.noaa.gov/explainers/what-s-difference-between-climate-and-weather",
+        "section": "Climate and weather",
+        "text": "Vær beskriver kortsiktige atmosfæriske forhold, mens klima beskriver typiske værmønstre på et sted over lengre tid, vanligvis 30 år eller mer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals",
+        "section": "Climatological standard normals",
+        "text": "Klimatologiske standardnormaler beregnes for påfølgende 30-årsperioder, blant annet 1981–2010 og 1991–2020.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D16",
+    "domain": "klima",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser en enkelt kald uke at gjennomsnittstemperaturen i perioden 1991–2020 var lavere enn i 1981–2010?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.noaa.gov/explainers/what-s-difference-between-climate-and-weather",
+        "section": "Climate and weather",
+        "text": "Vær beskriver kortsiktige atmosfæriske forhold, mens klima beskriver typiske værmønstre på et sted over lengre tid, vanligvis 30 år eller mer.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals",
+        "section": "Climatological standard normals",
+        "text": "Klimatologiske standardnormaler beregnes for påfølgende 30-årsperioder, blant annet 1981–2010 og 1991–2020.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D17",
+    "domain": "dataintegritet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Hvordan kan et digitalt arkiv bruke BagIt og kanonisk JSON til komplementære integritetskontroller?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.rfc-editor.org/rfc/inline-errata/rfc8493.html",
+        "section": "Security considerations",
+        "text": "BagIt-manifester gir høy tillit til at utilsiktet datakorrupsjon kan oppdages, men er ikke utformet for å beskytte mot aktive angrep.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+        "section": "Abstract and property sorting",
+        "text": "JSON Canonicalization Scheme definerer en kanonisk JSON-representasjon med blant annet deterministisk sortering av objektegenskaper; rekkefølgen i arrays endres ikke.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "D18",
+    "domain": "dataintegritet",
+    "public_sources": true,
+    "retrieved": "2026-12-14",
+    "source_representation": "Norsk redaksjonell parafrase av offentlig kildetekst; sitatkontroll gjelder forsøksmaterialet, ikke originalens ordlyd",
+    "question": "Beviser identiske JSON-hasher og et gyldig BagIt-manifest alene at materialet stammer fra en bestemt avsender?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.rfc-editor.org/rfc/inline-errata/rfc8493.html",
+        "section": "Security considerations",
+        "text": "BagIt-manifester gir høy tillit til at utilsiktet datakorrupsjon kan oppdages, men er ikke utformet for å beskytte mot aktive angrep.",
+        "verified_on": "2026-12-14"
+      },
+      {
+        "id": "B",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+        "section": "Abstract and property sorting",
+        "text": "JSON Canonicalization Scheme definerer en kanonisk JSON-representasjon med blant annet deterministisk sortering av objektegenskaper; rekkefølgen i arrays endres ikke.",
+        "verified_on": "2026-12-14"
+      }
+    ]
+  }
+]

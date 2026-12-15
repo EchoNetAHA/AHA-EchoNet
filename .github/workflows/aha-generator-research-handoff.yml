@@ -1,0 +1,39 @@
+name: AHA Generator research handoff compatibility
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/insight-reasoning/generator-research-handoff*'
+      - 'experiments/insight-reasoning/generator-review-bridge*'
+      - 'experiments/insight-reasoning/research-worker-*'
+      - '.github/workflows/aha-generator-research-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bd242253c4394c1cd52c73a90ef9e942d9ed85f9
+          path: generator-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test against actual registered knowledge surfaces
+        env:
+          AHA_GENERATOR_REGISTRY_ROOT: generator-reference
+        run: node --test experiments/insight-reasoning/generator-research-handoff.test.mjs experiments/insight-reasoning/generator-review-bridge.test.mjs
+      - name: Run Node host preparation twice against the same journal
+        env:
+          AHA_RESEARCH_WORKER_DRY_RUN: 'yes'
+        run: |
+          node --test experiments/insight-reasoning/research-worker-journal.test.mjs
+          node experiments/insight-reasoning/research-worker-pilot.mjs "$RUNNER_TEMP/aha-research-journal" generator-reference > "$RUNNER_TEMP/first.json"
+          node experiments/insight-reasoning/research-worker-pilot.mjs "$RUNNER_TEMP/aha-research-journal" generator-reference > "$RUNNER_TEMP/second.json"
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const [a,b]=process.argv.slice(1).map(p=>JSON.parse(fs.readFileSync(p,"utf8")));assert.equal(a.report.prepared,1);assert.equal(b.report.prepared,0);assert.equal(b.journal.attempts,1);assert.equal(a.report.model_calls+b.report.model_calls,0);console.log("AHA_NODE_WORKER_RESTART "+JSON.stringify({first:a.report,second:b.report,attempts:b.journal.attempts}));' "$RUNNER_TEMP/first.json" "$RUNNER_TEMP/second.json"

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
 import {emptyResearchAgenda} from "../experiments/insight-reasoning/research-agenda.mjs";
-import {delegateCognitiveResearch,delegateToHostedAha,approveCognitiveResearch} from "../experiments/insight-reasoning/cognitive-cycle.mjs";
+import {delegateCognitiveResearch,delegateToHostedAha,approveCognitiveResearch,prepareCognitiveResearchContext} from "../experiments/insight-reasoning/cognitive-cycle.mjs";
 const proposal={stance:"hypothesis",basis_ids:["premise_1","premise_2"],claim:"Cooling may reduce older residents' heat exposure.",bridge:"The sources identify cooling and vulnerability.",limitation:"No local outcome was measured.",alternative:"Indoor cooling may be more accessible.",next_check:"Compare heat exposure across cooling measures."};
 async function context(){return {...(await prepareHeatCase()).context,curation:heatCase.reference,agenda:emptyResearchAgenda()};}
 const call=(c,patch={})=>delegateCognitiveResearch({readCurrent:async()=>c,delegate:async()=>proposal,publicResearchOptIn:true,now:3,...patch});
@@ -52,4 +52,43 @@ test("generator routing retains manual review and refuses unknown destinations",
  const rejected=approveCognitiveResearch({...args,editorialApproval:true,targets:[{surface_id:"missing",product:"premisser"}]});
  assert.equal(rejected.status,"blocked");assert.equal(rejected.agenda.rows[0].state,"proposed");
  const ok=approveCognitiveResearch({...args,editorialApproval:true});assert.equal(ok.status,"ready_for_generator_review");assert.equal(ok.agenda.rows[0].state,"queued");assert.equal(ok.request.requires_owner_review,true);assert.equal(ok.policy.automatic_publication,false);
+});
+
+test("explicit memory opt-in sends prior research as context, not evidence",async()=>{
+ const c=await context(),r=await call(c),current={...c,agenda:r.agenda};
+ let requests=0;
+ const result=await delegateToHostedAha({readCurrent:async()=>current,publicResearchOptIn:true,researchMemoryOptIn:true,now:4,fetcher:async(url,opts)=>{
+  requests++;const body=JSON.parse(opts.body);
+  assert.match(body.message,/research_context_not_evidence/);
+  assert.match(body.message,/review_context_only_not_evidence/);
+  assert.match(body.message,/ikke et motbevis/);
+  assert.match(body.message,/Compare heat exposure across cooling measures/);
+  assert.equal(body.memory_context,null);
+  return {ok:true,status:200,json:async()=>({ok:true,model:"gpt-4.1-mini-2025-04-14",reply:JSON.stringify(proposal)})};
+ }});
+ assert.equal(requests,1);assert.equal(result.status,"research_review_pending");assert.equal(result.agenda.rows.length,1);
+});
+test("memory is absent by default and cannot introduce a new basis ID",async()=>{
+ const c=await context(),r=await call(c),current={...c,agenda:r.agenda};
+ await call(current,{delegate:async(input,memory)=>{assert.equal(memory,undefined);return proposal;}});
+ const out=await call(current,{researchMemoryOptIn:true,delegate:async(input,memory)=>{
+  assert.equal(memory.previous_work.length,1);
+  return {...proposal,basis_ids:["previous_work"]};
+ }});
+ assert.equal(out.reason,"unavailable_basis");
+});
+test("memory scope excludes other parent tasks and unavailable source revisions",async()=>{
+ const c=await context(),r=await call(c),current={...c,agenda:r.agenda};
+ assert.equal(prepareCognitiveResearchContext(current).previous_work.length,1);
+ assert.equal(prepareCognitiveResearchContext({...current,task_id:"other"}).previous_work.length,0);
+ const documents=current.documents.map((d,i)=>i===0?{...d,revision:"new"}:d);
+ assert.equal(prepareCognitiveResearchContext({...current,documents}).previous_work.length,0);
+});
+test("changed or invalid history during reasoning prevents registration",async()=>{
+ const c=await context();let current=c;
+ const r=await call(c,{researchMemoryOptIn:true,readCurrent:async()=>current,delegate:async(input,memory)=>{
+  assert.equal(memory.previous_hypotheses.length,0);
+  current={...c,hypothesisHistories:[{schema:"broken"}]};return proposal;
+ }});
+ assert.equal(r.reason,"context_changed_during_reasoning");assert.equal(r.delegations,1);
 });

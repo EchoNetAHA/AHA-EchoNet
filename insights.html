@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/aha-chat.css" />
   <link rel="stylesheet" href="css/aha-dashboard.css" />
   <link rel="stylesheet" href="css/aha-insights.css" />
+  <link rel="stylesheet" href="css/aha-research-snapshot.css" />
   <link rel="stylesheet" href="css/aha-global-nav.css" />
 </head>
 <body>
@@ -51,6 +52,17 @@
 
     <section id="insights-list" class="insights-grid"></section>
     <section id="insights-meta" class="aha-panel aha-insights-meta-panel"></section>
+    <section class="aha-panel aha-research-snapshot" data-aha-research-snapshot aria-labelledby="aha-research-title">
+      <h2 id="aha-research-title">Tankekraft · Forskning</h2>
+      <p>Åpne et lokalt øyeblikksbilde av forskningsspørsmål, kildekoblinger og vurderingshistorikk. Forskningsforslag er ikke etablerte innsikter. Filen behandles bare i denne fanen.</p>
+      <div class="aha-research-actions">
+        <label>Forskningsfil <input type="file" accept=".json,application/json" data-research-file /></label>
+        <button type="button" data-research-fetch>Hent siste forskningsbilde</button>
+        <button type="button" data-research-clear disabled>Fjern visning</button>
+      </div>
+      <p role="status" aria-live="polite" data-research-status>Ingen eksport åpnet.</p>
+      <div data-research-output></div>
+    </section>
   </main>
 
   <script src="js/ahaModuleApi.js"></script>
@@ -63,6 +75,11 @@
   <script src="js/ahaSubjectEngine.js"></script>
   <script src="js/ahaPaths.js"></script>
   <script src="js/ahaInsights.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/ahaConfig.js"></script>
+  <script src="js/ahaDb.js"></script>
+  <script src="js/ahaAuth.js"></script>
+  <script type="module" src="js/ahaResearchSnapshotView.mjs"></script>
   <script src="js/ahaProvenanceSurface.js"></script>
 <script src="js/ahaModules.js"></script>
 <script src="js/ahaGlobalNav.js"></script>

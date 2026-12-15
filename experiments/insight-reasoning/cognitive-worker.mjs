@@ -1,12 +1,13 @@
 // Durable, public-editorial-only local cognitive cycle. One trusted operator
 // directory, one process lock, atomic snapshot replacement. No provider calls.
-import {mkdir,open,readFile,rename,unlink} from "node:fs/promises";
-import {join} from "node:path";
+import {mkdir,open,readFile,rename,unlink,stat} from "node:fs/promises";
+import {join,isAbsolute} from "node:path";
 import {createHash,randomUUID} from "node:crypto";
 import {emptyWorkRegister,validateWorkRegister,beginWork} from "./tankekraft-work-register.mjs";
-import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch} from "./research-agenda.mjs";
-import {planCognitiveCycle,approveCognitiveResearch} from "./cognitive-cycle.mjs";
+import {emptyResearchAgenda,validateResearchAgenda,enqueueResearch,changeResearch} from "./research-agenda.mjs";
+import {planCognitiveCycle,approveCognitiveResearch,deriveResearchMemory} from "./cognitive-cycle.mjs";
 import {validateLiving} from "./living-collections.mjs";
+import {prepareAssociationHandoff} from "./association-bridge.mjs";
 import {deriveCognitiveOrganization,validateCognitiveOrganization} from "./cognitive-organization.mjs";
 const SCHEMA="aha_cognitive_worker_v1",MAX_BYTES=4_000_000;
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -33,7 +34,9 @@ function publicSnapshot(snapshot){
   insights=insights.filter(i=>i.organization_source_refs.every(r=>{const d=docIndex.get(r.id);return d&&d.revision===r.revision&&d.url===r.url;}));
  }
  const fingerprints=[...documents.map(d=>({kind:"document",id:d.id,revision:d.revision,hash:hash([d.url,d.text,d.title,d.concepts,d.project])})),...nodes.map(n=>({kind:"graph",id:n.id,revision:n.revision,hash:hash([n.label,n.nodeType,n.project,n.concepts,n.tags,n.entities,n.sourceType,n.source,n.sourceId,n.meta?.curationItemId])})),...insights.map(i=>({kind:"insight",id:i.id,revision:i.revision,hash:hash(i)}))].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));
- return {documents,graph:{nodes,edges},fingerprints,completeSnapshot:true,completeGraph:true,insights,subscriptions,organizationRequested};
+ const hypothesisHistories=snapshot.completeHypothesisHistory===true?snapshot.hypothesisHistories:null;
+ if(snapshot.completeHypothesisHistory===true&&(!Array.isArray(hypothesisHistories)||hypothesisHistories.length>32||JSON.stringify(hypothesisHistories).length>4_000_000))fail("invalid_hypothesis_memory_snapshot");
+ return {documents,graph:{nodes,edges},fingerprints,completeSnapshot:true,completeGraph:true,insights,subscriptions,organizationRequested,hypothesisHistories};
 }
 function validate(s){
  if(s?.schema!==SCHEMA||!time(s.revision)||!time(s.updated_at)||!Array.isArray(s.fingerprints)||s.fingerprints.length>192||s.fingerprints.some(f=>!["document","graph","insight"].includes(f?.kind)||!str(f.id)||!str(f.revision)||! /^[a-f0-9]{64}$/.test(f.hash))||new Set(s.fingerprints.map(f=>JSON.stringify([f.kind,f.id]))).size!==s.fingerprints.length)fail("invalid_cognitive_checkpoint");
@@ -52,6 +55,30 @@ async function persist(directory,path,next){
  // reported, not automatically retried; the commit may already be visible.
  const dir=await open(directory,"r");try{await dir.sync();}finally{await dir.close();}
 }
+// A trusted local host reads the real, atomically persisted agenda rather
+// than accepting a second editable copy. Missing state is not an empty agenda.
+export async function readPersistentResearchAgenda({directory}={}){
+ if(typeof directory!=="string"||!isAbsolute(directory))fail("invalid_cognitive_directory");
+ const info=await stat(directory),path=join(directory,"cognitive.json"),file=await stat(path);
+ if(!info.isDirectory()||(info.mode&0o077)!==0||!file.isFile()||(file.mode&0o077)!==0||file.size>MAX_BYTES)fail("invalid_private_cognitive_checkpoint");
+ const state=await readState(path);
+ if(state.revision<1)fail("missing_cognitive_checkpoint");
+ return {revision:state.revision,updatedAt:state.updated_at,agenda:state.agenda};
+}
+// Read the real current curating task without starting a new discovery round.
+// This read is not a reservation; final registration uses expectedRevision.
+export async function readPersistentCognitiveCase({directory,readSnapshot,taskId,question,curation}={}){
+ if(typeof directory!=="string"||!isAbsolute(directory)||typeof readSnapshot!=="function")fail("invalid_cognitive_directory");
+ const info=await stat(directory),path=join(directory,"cognitive.json"),file=await stat(path);
+ if(!info.isDirectory()||(info.mode&0o077)!==0||!file.isFile()||(file.mode&0o077)!==0||file.size>MAX_BYTES)fail("invalid_private_cognitive_checkpoint");
+ const old=await readState(path),input=publicSnapshot(await readSnapshot());
+ invalidate(old,input);
+ const row=old.state.associations.rows.find(r=>r.id===taskId&&r.state==="curating");
+ if(!row)fail("current_editorial_curation_required");
+ const handoff=prepareAssociationHandoff({task:{type:"semantic_association",status:"needs_premise_curation",refs:row.refs,question},documents:input.documents});
+ if(handoff.status!=="needs_premise_curation")fail("current_source_required");
+ return {revision:old.revision,updatedAt:old.updated_at,context:{state:old.state,agenda:old.agenda,task_id:taskId,documents:input.documents,opened_sources:handoff.sources,question,curation,hypothesisHistories:input.hypothesisHistories}};
+}
 // A full current snapshot is required for each operation. Changed content
 // with an unchanged revision invalidates all dependent work before selection.
 function invalidate(old,current){
@@ -62,7 +89,7 @@ function invalidate(old,current){
  if(changed.size)fail("source_revision_required");
 }
 export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,graphApi,now,expectedRevision,operation="discover",taskId,question,curation,proposal,routing,editorialApproval=false}={}){
- if(!str(directory)||typeof readSnapshot!=="function"||!time(now)||!["discover","begin","register","approve"].includes(operation))fail("invalid_cognitive_operation");
+ if(!str(directory)||typeof readSnapshot!=="function"||!time(now)||!["discover","begin","register","approve","dismiss_proposal"].includes(operation))fail("invalid_cognitive_operation");
  if(operation!=="discover"&&!time(expectedRevision))fail("expected_revision_required");
  await mkdir(directory,{recursive:true,mode:0o700});
  const lockPath=join(directory,"cognitive.lock"),path=join(directory,"cognitive.json");
@@ -81,7 +108,7 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    const opened=beginWork({state,id:taskId,documents:input.documents,graph:input.graph,graphApi,now});
    state=opened.state;
    // Excerpts are returned to the current editor only, never written to disk.
-   result=opened.status==="needs_premise_curation"?{status:opened.status,handoff:opened.handoff}:opened.status==="needs_graph_investigation"?{status:opened.status,investigation:opened.investigation}:{status:opened.status,reason:opened.reason};
+   result=opened.status==="needs_premise_curation"?{status:opened.status,handoff:opened.handoff}:["needs_graph_investigation","needs_graph_review"].includes(opened.status)?{status:opened.status,investigation:opened.investigation}:{status:opened.status,reason:opened.reason};
   }
   if(operation==="register"){
    const row=state.associations.rows.find(r=>r.id===taskId&&r.state==="curating");
@@ -96,13 +123,26 @@ export async function runPersistentCognitiveCycle({directory,readSnapshot,apis,g
    if(approved.status==="ready_for_generator_review")agenda=approved.agenda;
    result={status:approved.status,reason:approved.reason??null,...(approved.request?{request:approved.request}:{})};
   }
+  if(operation==="dismiss_proposal"){
+   if(editorialApproval!==true)fail("explicit_editorial_approval_required");
+   const row=agenda.rows.find(r=>r.id===taskId&&r.state==="proposed");
+   if(!row)fail("current_proposal_required");
+   const dismissed=changeResearch({agenda,documents:input.documents,id:taskId,to:"dismissed",now});
+   if(dismissed.status!=="updated")fail(dismissed.reason);
+   agenda=dismissed.agenda;result={status:"proposal_dismissed",id:taskId,semantic_conclusion:"not_verified"};
+  }
+  const research_memory=deriveResearchMemory({agenda,documents:input.documents,hypothesisHistories:input.hypothesisHistories});
   const organization=input.organizationRequested?deriveCognitiveOrganization({documents:input.documents,insights:input.insights,subscriptions:input.subscriptions,apis,previous:old.organization,pass:plan.associationPass}):null;
-  const next={schema:SCHEMA,revision:old.revision+1,updated_at:now,fingerprints,state,agenda,organization:organization?.checkpoint??old.organization??null};
+  // An unavailable organization snapshot is not a deletion. Retain the last
+  // known insight revision fingerprints until an authoritative full snapshot
+  // can replace them. Never use retained fingerprints to reconstruct a view.
+  const persistedFingerprints=input.organizationRequested?fingerprints:[...fingerprints,...old.fingerprints.filter(f=>f.kind==="insight")];
+  const next={schema:SCHEMA,revision:old.revision+1,updated_at:now,fingerprints:persistedFingerprints,state,agenda,organization:organization?.checkpoint??old.organization??null};
   // Detect a source change during the operation. No async external reasoning
   // happens under the lock. Snapshot authority is the caller's responsibility.
   const latest=publicSnapshot(await readSnapshot());
-  if(hash([latest.fingerprints,latest.graph.edges,latest.organizationRequested,latest.subscriptions])!==hash([fingerprints,input.graph.edges,input.organizationRequested,input.subscriptions]))fail("snapshot_changed_during_cycle");
+  if(hash([latest.fingerprints,latest.graph.edges,latest.organizationRequested,latest.subscriptions,latest.hypothesisHistories])!==hash([fingerprints,input.graph.edges,input.organizationRequested,input.subscriptions,input.hypothesisHistories]))fail("snapshot_changed_during_cycle");
   await persist(directory,path,next);
-  return {...result,revision:next.revision,state,agenda,organization:organization?.view??null,policy:{model_calls:0,canonical_write:false,automatic_publication:false}};
+  return {...result,revision:next.revision,state,agenda,research_memory,organization:organization?.view??null,policy:{model_calls:0,canonical_write:false,automatic_publication:false}};
  }finally{try{await lock.close();}finally{await unlink(lockPath);}}
 }

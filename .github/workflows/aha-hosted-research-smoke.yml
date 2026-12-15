@@ -1,0 +1,32 @@
+name: AHA hosted reasoning compatibility smoke (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  hosted-smoke:
+    if: >-
+      github.event.label.name == 'aha-hosted-catalog-proposal-four' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: aha-hosted-research-smoke-1442
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run isolated tests before any model requests
+        run: node --test experiments/insight-reasoning/*.test.mjs
+      - name: Generate four evidence-catalog proposals, at most four HTTP requests
+        env:
+          AHA_HOSTED_RESEARCH_OPT_IN: 'yes'
+        run: node experiments/insight-reasoning/hosted-catalog-proposal.mjs

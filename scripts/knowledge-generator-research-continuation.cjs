@@ -47,9 +47,14 @@ function report(p,rows){
  const result={version:32,mode:p.mode,checkpointDigest:p.checkpointDigest,planDigest:p.plan.planDigest,binding:p.binding,totalCandidates:rows.length,initialRetrieved:p.queue.retrieved,retrieved:documents.length,continuationRetrieved:documents.filter(d=>d.origin==="continuation").length,pending:rows.filter(r=>r.state==="pending").length,reserved:rows.filter(r=>r.state==="reserved").length,failed:rows.filter(r=>r.state==="failed").length,documents,items,jobs:rows.map(({receipt,...r})=>({...r,sha256:receipt?.sha256||null,byteCount:receipt?.byteCount||0})),reviewedItems:0,acceptedNewPremises:0,modelCalls:0,publicationAllowed:false,productionEnabled:false};
  return {...result,reportDigest:hash(result)};
 }
-async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate}){
+async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=fetchCandidate,candidateIds,expectedPlanDigest,expectedCheckpointDigest}){
  if(!Number.isInteger(maxRequests)||maxRequests<0||maxRequests>MAX_PER_WAVE||typeof acquisition!=="function")throw Error("Wave limit must be 0–3");
- const p=prepare(directory,acquisition),db=new DatabaseSync(join(directory,"continuation.sqlite"));
+ const p=prepare(directory,acquisition);
+ if(expectedPlanDigest!==undefined&&expectedPlanDigest!==p.plan.planDigest)throw Error("Continuation plan changed");
+ if(expectedCheckpointDigest!==undefined&&expectedCheckpointDigest!==p.checkpointDigest)throw Error("Continuation checkpoint changed");
+ if(candidateIds!==undefined&&(!Array.isArray(candidateIds)||candidateIds.length>p.plan.candidates.length||new Set(candidateIds).size!==candidateIds.length||candidateIds.some(id=>!p.plan.candidates.some(c=>c.id===id))||expectedPlanDigest!==p.plan.planDigest||expectedCheckpointDigest!==p.checkpointDigest))throw Error("Invalid targeted continuation selection");
+ const selected=candidateIds===undefined?null:new Set(candidateIds);
+ const db=new DatabaseSync(join(directory,"continuation.sqlite"));
  const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v;}catch(e){db.exec("ROLLBACK");throw e;}};
  try{
  db.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS kg_v32_meta(id INTEGER PRIMARY KEY CHECK(id=1),binding TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kg_v32_jobs(id TEXT PRIMARY KEY,priority INTEGER NOT NULL UNIQUE,state TEXT NOT NULL,origin TEXT NOT NULL,receipt TEXT,receipt_digest TEXT);");
@@ -65,7 +70,7 @@ async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=
  });
  for(let i=0;i<maxRequests;i++){
   const candidate=tx(()=>{
-   const rows=readRows(db,p),next=rows.find(r=>r.state==="pending");
+   const rows=readRows(db,p),next=rows.find(r=>r.state==="pending"&&(!selected||selected.has(r.id)));
    if(!next)return null;
    if(db.prepare("UPDATE kg_v32_jobs SET state='reserved' WHERE id=? AND state='pending'").run(next.id).changes!==1)throw Error("Continuation reservation failed");
    return p.plan.candidates.find(c=>c.id===next.id);
@@ -82,18 +87,22 @@ async function continueResearch({directory,maxRequests=MAX_PER_WAVE,acquisition=
  return tx(()=>report(p,readRows(db,p)));
  }finally{db.close();}
 }
-function readCompletedResearch(directory,acquisition=fetchCandidate){
+function readResearchInventory(directory,acquisition=fetchCandidate){
  const p=prepare(directory,acquisition),db=new DatabaseSync(join(directory,"continuation.sqlite"),{readOnly:true});
  try{
   db.exec("BEGIN");
   if(db.prepare("SELECT binding FROM kg_v32_meta WHERE id=1").get()?.binding!==p.binding)throw Error("Continuation binding mismatch");
   const rows=readRows(db,p),summary=report(p,rows);
-  if(summary.pending||summary.reserved||summary.failed||summary.retrieved!==summary.totalCandidates)throw Error("Complete first-level research required");
   db.exec("COMMIT");
   return {mode:p.mode,packet:p.packet,plan:p.plan,summary,rows};
  }finally{db.close();}
 }
-module.exports={continueResearch,readCompletedResearch};
+function readCompletedResearch(directory,acquisition=fetchCandidate){
+ const result=readResearchInventory(directory,acquisition),summary=result.summary;
+ if(summary.pending||summary.reserved||summary.failed||summary.retrieved!==summary.totalCandidates)throw Error("Complete first-level research required");
+ return result;
+}
+module.exports={continueResearch,readCompletedResearch,readResearchInventory};
 if(require.main===module){
  const [directory,limit]=process.argv.slice(2);
  if(!directory||process.argv.length>4){console.error("Usage: node scripts/knowledge-generator-research-continuation.cjs ABSOLUTE_CYCLE_DIRECTORY [0–3]");process.exitCode=1;}
