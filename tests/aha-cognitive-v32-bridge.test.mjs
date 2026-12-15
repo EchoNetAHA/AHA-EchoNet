@@ -228,7 +228,7 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal(requests,8);
  // Scheduled host uses actual durable worker state, actual registry and both
  // actual SQLite ledgers. No generated or duplicated editable agenda.
- const {runResearchHost,readResearchHostHealth}=await import('../experiments/insight-reasoning/research-host.mjs');
+ const {runResearchHost,readResearchHostHealth,preflightResearchHost}=await import('../experiments/insight-reasoning/research-host.mjs');
  const {readPersistentResearchAgenda}=await import('../experiments/insight-reasoning/cognitive-worker.mjs');
  const {writeFile,stat}=await import('node:fs/promises');
  const hostState=join(dir,'host-state'),configFile=join(dir,'host-config.json');
@@ -237,12 +237,26 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  config.networkHistory={recordingApproved:true,includeInOwnerSnapshot:false};
  const save=()=>writeFile(configFile,JSON.stringify(config),{mode:0o600});await save();
  let ticks=100;const hostArgs={configFile,testAcquisition:acquisition,allowTestReport:true,clock:()=>++ticks};
+ const preflightArgs={...hostArgs,checkout:root};
+ await assert.rejects(()=>preflightResearchHost(preflightArgs),/ENOENT/);
  const initial=await readResearchHostHealth({configFile,now:ticks});assert.equal(initial.health,'not_started');
+ const before=await preflightResearchHost(preflightArgs);
+ assert.equal(before.health,'test_only');assert.equal(before.workerInitialized,false);assert.equal(before.sources.retrieved,8);assert.equal(before.sources.approved,approvals.entries.length);assert.equal(before.sourceRequests,0);assert.equal(before.modelCalls,0);assert.equal(requests,8);
+ await assert.rejects(()=>stat(join(hostState,'host-status.json')),/ENOENT/);
+ const originalBindings=config.conceptBindings;
+ config.conceptBindings=[{...originalBindings[0],editorialApproval:false}];await save();
+ await assert.rejects(()=>preflightResearchHost(preflightArgs),/living_research_binding_invalid/);
+ config.conceptBindings=originalBindings;await save();
+ assert.equal(requests,8);
  const h1=await runResearchHost(hostArgs);assert.equal(h1.health,'test_only');assert.equal(h1.lastResult.workerRevision,1);assert.equal(h1.lastResult.acquisitionWavesInvoked,0);assert.equal(h1.lastResult.graph.pending,2);assert.equal(h1.lastResult.graph.scientificPlanning.selected,1);assert.equal(requests,8);
  assert.equal(h1.lastResult.networkHistory.observations,1);assert.equal(h1.lastResult.networkHistory.latest.baselineReset,true);
  const workerLane=join(hostState,'generator-v32',first.checkpointDigest),actualAgenda=await readPersistentResearchAgenda({directory:workerLane});
+ const statusBefore=await readFile(join(hostState,'host-status.json'),'utf8');
+ const readyForNext=await preflightResearchHost(preflightArgs);assert.equal(readyForNext.workerInitialized,true);assert.equal(readyForNext.hostStatus,'completed');assert.equal(readyForNext.historyEnabled,true);
+ assert.equal(await readFile(join(hostState,'host-status.json'),'utf8'),statusBefore);assert.equal(requests,8);
  assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
+ await assert.rejects(()=>preflightResearchHost(preflightArgs),/host_network_opt_in_required/);
  const denied=await runResearchHost(hostArgs);assert.equal(denied.health,'blocked');assert.equal(denied.reason,'host_network_opt_in_required');assert.equal(requests,8);
  config.workControl={schema:'aha_work_control_v1',acquisitionMode:'approved_targeted_only',mappings:[]};await save();
  const restricted=await runResearchHost({...hostArgs,networkOptIn:true});
@@ -261,6 +275,7 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  assert.equal((await readResearchHostHealth({configFile,now:ticks+46*60_000})).health,'overdue');
  assert.equal((await stat(join(hostState,'host-status.json'))).mode&0o077,0);
  await writeFile(join(hostState,'research-host.lock'),'reserved',{mode:0o600});
+ await assert.rejects(()=>preflightResearchHost({...preflightArgs,networkOptIn:true}),/host_operator_lock_review_required/);
  await assert.rejects(()=>runResearchHost({...hostArgs,networkOptIn:true}),/EEXIST/);
  assert.equal(requests,10);
 });
