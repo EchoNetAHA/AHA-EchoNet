@@ -1,5 +1,6 @@
 """Inspect bounded JATS bytes without network or external entity processing."""
 import json
+from datetime import date, datetime, timezone
 import hashlib
 import re
 import sys
@@ -109,14 +110,43 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
         if len(ali_refs) > 1:
             reject_license("missing_or_conflicting_license")
         for item in ali_refs:
-            # Time-dependent grants require separate editorial review.
-            if item.attrib or len(item):
+            # Allow only an already-effective grant for the article version.
+            if len(item):
                 reject_license("unsupported_license")
+            seen = set()
+            for key, value in item.attrib.items():
+                name = key.removeprefix(ali)
+                if name in seen:
+                    reject_license("unsupported_license")
+                seen.add(name)
+                if name == "start_date":
+                    try:
+                        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) or date.fromisoformat(value) > datetime.now(timezone.utc).date():
+                            reject_license("unsupported_license")
+                    except ValueError:
+                        reject_license("unsupported_license")
+                elif name == "applies_to" and value == "vor":
+                    pass
+                else:
+                    reject_license("unsupported_license")
             refs.append(canonical(item.text or ""))
-        for item in licence.findall("./license-p//ext-link"):
-            href = item.get(xlink, "").strip()
-            if href.startswith(("https://creativecommons.org/", "http://creativecommons.org/")):
-                refs.append(canonical(href))
+        # A structured CC BY grant can coexist with a separate CC0 data
+        # waiver. Only ignore that link when its own clause scopes it to data.
+        structured = set(refs)
+        for paragraph in licence.findall("./license-p"):
+            prose = re.sub(r"\s+", " ", "".join(paragraph.itertext())).strip()
+            for item in paragraph.iter("ext-link"):
+                href = item.get(xlink, "").strip()
+                if not href.startswith(("https://creativecommons.org/", "http://creativecommons.org/")):
+                    continue
+                link_license = canonical(href)
+                if link_license == "CC0-1.0" and structured == {"CC-BY-4.0"}:
+                    # Match the specific data-waiver statement, not an
+                    # arbitrary mention of data elsewhere in the notice.
+                    label = "".join(item.itertext()).strip()
+                    if label and re.search(r"Public Domain Dedication waiver\s*\(\s*" + re.escape(label) + r"\s*\)\s*applies to the data\b", prose, re.I):
+                        continue
+                refs.append(link_license)
         if len(set(refs)) != 1:
             reject_license("missing_or_conflicting_license")
         licences.append(refs[0])

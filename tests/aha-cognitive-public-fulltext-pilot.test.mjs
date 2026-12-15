@@ -106,3 +106,18 @@ test("license rejection returns only bounded machine-readable diagnostic and sta
  assert.ok(!JSON.stringify(a.licenseDiagnostic).includes("private"));assert.ok(!JSON.stringify(a.licenseDiagnostic).includes("secret"));
  const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
 });
+
+test("article CC BY grant and explicitly scoped CC0 data waiver remain distinct",async t=>{
+ const make=(aliAttrs,clause)=>'<article xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ali="http://www.niso.org/schemas/ali/1.0/"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license><ali:license_ref '+aliAttrs+'>https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p><ext-link xlink:href="https://creativecommons.org/licenses/by/4.0/">Article license</ext-link>. '+clause+'</license-p></license></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>';
+ const cc0='<ext-link xlink:href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</ext-link>';
+ const valid='Public Domain Dedication waiver ('+cc0+') applies to the data.';
+ for(const [attrs,clause,expected] of [['start_date="2024-02-01"',valid,null],['ali:start_date="2024-02-01"',valid,null],['applies_to="vor"',valid,null],['',valid,null],['','Another license '+cc0,'jats_missing_or_conflicting_license'],['start_date="2099-01-01"',valid,'jats_unsupported_license'],['applies_to="am"',valid,'jats_unsupported_license'],['end_date="2024-02-01"',valid,'jats_unsupported_license']]){
+  const directory=await mkdtemp(join(tmpdir(),"aha-data-waiver-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+  let calls=0;
+  const opts={directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>{calls++;return response(url,make(attrs,clause),"application/xml");}};
+  const a=await runPublicFulltextPilot(opts);assert.equal(a.publicationAllowed,false);assert.equal(a.sourceRequests,1);
+  if(expected){assert.equal(a.status,"fulltext_held");assert.equal(a.failureCode,expected);}
+  else {assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.receipt.license,"CC-BY-4.0");}
+  const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
+ }
+});
