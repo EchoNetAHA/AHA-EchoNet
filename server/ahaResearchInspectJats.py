@@ -5,7 +5,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-def inspect(raw, doi, pmcid, extract=False):
+def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
     if not 0 < len(raw) <= 4000000:
         raise ValueError("size")
     text = raw.decode("utf-8", errors="strict")
@@ -14,6 +14,24 @@ def inspect(raw, doi, pmcid, extract=False):
     if re.search(r"<!ENTITY|<!DOCTYPE[^>]*\[", text, re.I | re.S):
         raise ValueError("unsafe_xml")
     article = ET.fromstring(text)
+    if provider == "ncbi-pmc-oai":
+        ns = "{http://www.openarchives.org/OAI/2.0/}"
+        if article.tag != ns + "OAI-PMH" or article.findall(ns + "error"):
+            raise ValueError("oai_envelope")
+        records = article.findall(f"./{ns}GetRecord/{ns}record")
+        if len(records) != 1:
+            raise ValueError("oai_envelope")
+        record = records[0]
+        headers = record.findall(ns + "header")
+        if len(headers) != 1 or headers[0].get("status") == "deleted":
+            raise ValueError("oai_envelope")
+        identifiers = headers[0].findall(ns + "identifier")
+        if len(identifiers) != 1 or identifiers[0].text != "oai:pubmedcentral.nih.gov:" + pmcid[3:]:
+            raise ValueError("oai_envelope")
+        metadata = record.findall(ns + "metadata")
+        if len(metadata) != 1 or len(metadata[0]) != 1:
+            raise ValueError("oai_envelope")
+        article = metadata[0][0]
     if article.tag != "article":
         raise ValueError("article_root")
     meta = article.find("./front/article-meta")
@@ -81,4 +99,4 @@ def inspect(raw, doi, pmcid, extract=False):
     return result
 
 if __name__ == "__main__":
-    print(json.dumps(inspect(sys.stdin.buffer.read(4000001), sys.argv[1], sys.argv[2], len(sys.argv) == 4 and sys.argv[3] == "blocks"), ensure_ascii=False))
+    print(json.dumps(inspect(sys.stdin.buffer.read(4000001), sys.argv[1], sys.argv[2], len(sys.argv) >= 4 and sys.argv[3] == "blocks", sys.argv[4] if len(sys.argv) == 5 else "europe-pmc"), ensure_ascii=False))

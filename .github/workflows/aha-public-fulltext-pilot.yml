@@ -45,6 +45,7 @@ jobs:
           AHA_PUBLIC_FULLTEXT_PILOT: RUN_ONE_LICENSED_ARTICLE
           AHA_FULLTEXT_RESTORE_CHECKPOINT: 'yes'
           AHA_FULLTEXT_PINNED_PMCID: 'yes'
+          AHA_FULLTEXT_PROVIDER: ncbi-pmc-oai
         run: |
           set -euo pipefail
           umask 077

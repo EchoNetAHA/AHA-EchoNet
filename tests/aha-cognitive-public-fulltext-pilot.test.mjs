@@ -63,3 +63,18 @@ test("pinned path rejects a mismatched PMC identity",async t=>{
  const fetcher=async url=>response(url,'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">12345</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>',"application/xml");
  const a=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true});assert.equal(a.status,"fulltext_held");assert.equal(a.sourceRequests,1);assert.equal(a.failureCode,"jats_pmc_identity");assert.equal(a.publicationAllowed,false);
 });
+
+test("explicit NCBI OAI provider archives original envelope and replays without a new call",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-oai-fulltext-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ let calls=0;
+ const article='<article xmlns="" xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>';
+ const wrap=(id,xml)=>'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><GetRecord><record><header><identifier>oai:pubmedcentral.nih.gov:'+id+'</identifier></header><metadata>'+xml+'</metadata></record></GetRecord></OAI-PMH>';
+ const options={directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,provider:"ncbi-pmc-oai",fetcher:async(url,opts)=>{calls++;assert.equal(url,"https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:10865713&metadataPrefix=pmc");assert.equal(opts.redirect,"error");return response(url,wrap("10865713",article),"text/xml");}};
+ const a=await runPublicFulltextPilot(options);assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.sourceRequests,1);assert.equal(a.receipt.provider,"ncbi-pmc-oai");assert.equal(a.publicationAllowed,false);
+ const b=await runPublicFulltextPilot(options);assert.equal(b.sourceRequests,0);assert.equal(calls,1);assert.deepEqual(b.receipt,a.receipt);assert.deepEqual(b.anchors,a.anchors);
+ for(const [xml,code] of [[wrap("12345",article),"jats_oai_envelope"],[wrap("10865713",article.replace("creativecommons.org/licenses/by/4.0/","creativecommons.org/licenses/by-nc/4.0/")),"jats_unsupported_license"]]){
+  const badDir=await mkdtemp(join(tmpdir(),"aha-oai-reject-"));t.after(()=>rm(badDir,{recursive:true,force:true}));
+  const r=await runPublicFulltextPilot({...options,directory:badDir,fetcher:async url=>response(url,xml,"text/xml")});
+  assert.equal(r.status,"fulltext_held");assert.equal(r.failureCode,code);assert.equal(r.publicationAllowed,false);
+ }
+});

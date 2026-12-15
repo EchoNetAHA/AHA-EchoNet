@@ -9,11 +9,12 @@ import {previewResearchSourceDiscovery} from "./ahaResearchSourceDiscovery.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const byteHash=x=>createHash("sha256").update(x).digest("hex");
 const root="https://www.ebi.ac.uk/europepmc/webservices/rest/";
+const articleUrl=(provider,pmcid)=>provider==="ncbi-pmc-oai"? "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:"+pmcid.slice(3)+"&metadataPrefix=pmc":root+pmcid+"/fullTextXML";
 const id=x=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=160;
 const doiOk=x=>typeof x==="string"&&x.length<=250&&/^10\.\d{4,9}\/[a-z0-9._;()/:+-]+$/.test(x)&&!x.split("/").some(s=>!s||s==="."||s==="..");
 const pmcOk=x=>typeof x==="string"&&/^PMC[1-9]\d{0,11}$/.test(x);
 const blocked=reason=>({status:"blocked",reason,receipt:null,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false,productionEnabled:false});
-function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,approvedPmcid=null,editorialApproval=false}={}){
+function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,approvedPmcid=null,provider="europe-pmc",editorialApproval=false}={}){
  if(editorialApproval!==true||!id(reviewRef)||!isAbsolute(discoveryFilename??""))return blocked("explicit_source_review_required");
  const p=previewResearchSourceDiscovery(discoveryContext);
  if(p.status!=="awaiting_discovery_approval")return blocked("current_discovery_required");
@@ -28,7 +29,8 @@ function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,appro
   const matches=candidates.filter(c=>c?.id===candidateId),c=matches[0];
   if(matches.length!==1||!doiOk(c?.doi)||c.id!=="doi:"+hash(c.doi)||c.provider!=="crossref"||c.status!=="metadata-candidate-awaiting-review"||c.fullTextRetrieved!==false||c.publicationAllowed!==false)return blocked("unknown_metadata_candidate");
   if(approvedPmcid!==null&&!pmcOk(approvedPmcid))return blocked("invalid_approved_pmcid");
-  const terms={researchId:d.researchId,requestDigest:d.requestDigest,discoveryDigest:d.approvalDigest,candidateId,doi:c.doi,metadataDigest:hash(c),reviewRef,provider:"europe-pmc",maxRequests:approvedPmcid?1:2,...(approvedPmcid?{approvedPmcid}:{}),sourceBudget:d.limit};
+  if(!["europe-pmc","ncbi-pmc-oai"].includes(provider)||(provider==="ncbi-pmc-oai"&&!approvedPmcid))return blocked("invalid_fulltext_provider");
+  const terms={researchId:d.researchId,requestDigest:d.requestDigest,discoveryDigest:d.approvalDigest,candidateId,doi:c.doi,metadataDigest:hash(c),reviewRef,provider,maxRequests:approvedPmcid?1:2,...(approvedPmcid?{approvedPmcid}:{}),sourceBudget:d.limit};
   return {status:"awaiting_fulltext_approval",preview:{...terms,approvalDigest:hash(terms),publicationAllowed:false,productionEnabled:false}};
  }finally{if(db)db.close();}
 }
@@ -56,11 +58,11 @@ async function download(url,fetcher,{maxBytes,mime}){
  catch(e){await reader.cancel().catch(()=>{});throw e;}finally{reader.releaseLock();}
  if(!n)throw Error("empty_response");return Buffer.concat(chunks);
 }
-function inspectXml(raw,doi,pmcid,extract=false){
+function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
  const script=fileURLToPath(new URL("./ahaResearchInspectJats.py",import.meta.url));
- const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:[])],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
+ const p=spawnSync("python3",["-I",script,doi,pmcid,...(extract?["blocks"]:["inspect"]),provider],{input:raw,encoding:"utf8",timeout:8000,maxBuffer:extract?4000000:8192});
  if(p.error||p.status!==0){
-  const match=/ValueError: (size|unsafe_xml|article_root|missing_body|doi_identity|pmc_identity|unsupported_license|missing_or_conflicting_license)\s*$/.exec(p.stderr??"");
+  const match=/ValueError: (size|unsafe_xml|oai_envelope|article_root|missing_body|doi_identity|pmc_identity|unsupported_license|missing_or_conflicting_license)\s*$/.exec(p.stderr??"");
   throw Error(match?"jats_"+match[1]:"xml_identity_or_license_rejected");
  }
  const m=JSON.parse(p.stdout);
@@ -79,8 +81,8 @@ export function readOpenFullTextBlocks({context,approval,filename,editorialAppro
   const row=db.prepare("SELECT * FROM aha_fulltext_v1 WHERE digest=? AND request_digest=? AND doi=?").get(v.approvalDigest,v.requestDigest,v.doi);
   if(row?.state!=="completed"||typeof row.receipt!=="string"||row.receipt.length>8192||!(row.raw instanceof Uint8Array)||row.raw.length>4000000)return blocked("completed_archive_required");
   const receipt=JSON.parse(row.receipt),raw=Buffer.from(row.raw);
-  if(!pmcOk(receipt.pmcid)||(v.approvedPmcid&&receipt.pmcid!==v.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==v.doi||receipt.url!==root+receipt.pmcid+"/fullTextXML"||receipt.provider!==v.provider||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false)return blocked("archive_integrity");
-  const m=inspectXml(raw,v.doi,receipt.pmcid,true);
+  if(!pmcOk(receipt.pmcid)||(v.approvedPmcid&&receipt.pmcid!==v.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==v.doi||receipt.url!==articleUrl(v.provider,receipt.pmcid)||receipt.provider!==v.provider||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false)return blocked("archive_integrity");
+  const m=inspectXml(raw,v.doi,receipt.pmcid,true,v.provider);
   if(receipt.license!==m.license||!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==receipt.pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))return blocked("invalid_archive_blocks");
   return {status:"archive_blocks_ready",researchId:v.researchId,requestDigest:v.requestDigest,archiveDigest:v.approvalDigest,receipt,blocks:m.blocks,omittedParagraphs:m.omittedParagraphs,coverage:m.coverage,publicationAllowed:false,productionEnabled:false};
  }catch{return blocked("archive_read_failed");}
@@ -109,7 +111,7 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
   if(row){
    if(row.digest!==key||row.state!=="completed")return blocked("fulltext_reserved_held_or_approval_changed");
    const receipt=JSON.parse(row.receipt),raw=Buffer.from(row.raw);
-   if(!pmcOk(receipt.pmcid)||(p.approvedPmcid&&receipt.pmcid!==p.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==p.doi||receipt.license!==inspectXml(raw,p.doi,receipt.pmcid).license)throw Error("archive_integrity");
+   if(!pmcOk(receipt.pmcid)||(p.approvedPmcid&&receipt.pmcid!==p.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==p.doi||receipt.provider!==p.provider||receipt.url!==articleUrl(p.provider,receipt.pmcid)||receipt.license!==inspectXml(raw,p.doi,receipt.pmcid,false,p.provider).license)throw Error("archive_integrity");
    await fresh();return outcome(receipt);
   }
   let pmcid=p.approvedPmcid;
@@ -122,17 +124,17 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
   if(ids.length!==1)throw Error("unique_open_access_match_required");
   pmcid=ids[0];
   }
-  const url=root+pmcid+"/fullTextXML";
+  const url=articleUrl(p.provider,pmcid);
   stage="xml_transport";await fresh();requests++;
   const raw=await download(url,fetcher,{maxBytes:4000000,mime:"application/xml,text/xml"});
-  stage="xml_identity_license";const m=inspectXml(raw,p.doi,pmcid);
+  stage="xml_identity_license";const m=inspectXml(raw,p.doi,pmcid,false,p.provider);
   stage="final_context";await fresh();
   const receipt={doi:p.doi,pmcid,url,provider:p.provider,license:m.license,sha256:byteHash(raw),byteCount:raw.length,status:"archived-awaiting-factual-review",independence:"not-established",publicationAllowed:false};
   if(db.prepare("UPDATE aha_fulltext_v1 SET state='completed',receipt=?,raw=? WHERE digest=? AND state='reserved'").run(JSON.stringify(receipt),raw,key).changes!==1)throw Error("reservation_lost");
   reserved=false;return outcome(receipt);
  }catch(e){
   if(db&&reserved)try{db.prepare("UPDATE aha_fulltext_v1 SET state='held',receipt=NULL,raw=NULL WHERE digest=? AND state='reserved'").run(key);}catch{}
-  const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
+  const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_oai_envelope","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
   return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:stage==="oa_metadata"||stage==="xml_transport"?transportFailureCode(e):"unclassified"};
  }finally{if(db)db.close();}
 }
