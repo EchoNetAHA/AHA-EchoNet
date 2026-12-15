@@ -254,6 +254,16 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const statusBefore=await readFile(join(hostState,'host-status.json'),'utf8');
  const readyForNext=await preflightResearchHost(preflightArgs);assert.equal(readyForNext.workerInitialized,true);assert.equal(readyForNext.hostStatus,'completed');assert.equal(readyForNext.historyEnabled,true);
  assert.equal(await readFile(join(hostState,'host-status.json'),'utf8'),statusBefore);assert.equal(requests,8);
+ assert.equal(readyForNext.operatorReviewRequired,false);assert.equal(readyForNext.recursive.pending,2);
+ const interrupted={...JSON.parse(statusBefore),status:'running',attempts:JSON.parse(statusBefore).attempts+1,startedAt:ticks,finishedAt:null,reason:null};
+ await writeFile(join(hostState,'host-status.json'),JSON.stringify(interrupted));
+ const held=await preflightResearchHost(preflightArgs);assert.equal(held.health,'operator_review_required');assert.equal(held.operatorReviewRequired,true);
+ await writeFile(join(hostState,'host-status.json'),statusBefore);
+ const workerLock=join(workerLane,'cognitive.lock');
+ await writeFile(workerLock,'reserved',{mode:0o600});
+ await assert.rejects(()=>preflightResearchHost(preflightArgs),/host_operator_lock_review_required/);
+ await rm(workerLock);assert.equal(requests,8);
+
  assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
  await assert.rejects(()=>preflightResearchHost(preflightArgs),/host_network_opt_in_required/);
