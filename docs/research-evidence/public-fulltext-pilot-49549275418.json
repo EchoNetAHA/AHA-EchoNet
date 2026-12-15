@@ -1,0 +1,104 @@
+{
+  "schema": "aha_fulltext_pilot_evidence_v1",
+  "runId": 49549275418,
+  "jobId": 152558887660,
+  "headCommit": "aba22a287ef97682557e971a40e9640b5d5c8bf7",
+  "report": {
+    "sourceRequests": 3,
+    "modelCalls": 0,
+    "verifiedObservations": 0,
+    "resolvedGaps": 0,
+    "publicationAllowed": false,
+    "status": "fulltext_held",
+    "checkpoint": {
+      "schema": "aha_discovery_checkpoint_v1",
+      "discoveryDigest": "7d66802a01de209aaa9c714ef2ef88e71c244abb8284c3cbffc42d1ebd7a91b9",
+      "requestDigest": "dc97192761f176caa0d3b82604a06b243abe440ef027ac9fb51da3a22e31354d",
+      "provider": "crossref",
+      "candidates": [
+        {
+          "id": "doi:4e7a5df38188e99f78b60ccd104e91e3c87298610528122e078fd1f300a28f73",
+          "doi": "10.1186/s12889-024-17973-5",
+          "url": "https://doi.org/10.1186/s12889-024-17973-5",
+          "title": "How do urban green spaces influence heat-related mortality in elderly? A realist synthesis",
+          "publisher": "Springer Science and Business Media LLC",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:84d4fd17d1124c9134f193dfbee527df16b58d9ab8eb5a40e07e2ceafbcdfd3e",
+          "doi": "10.1021/acs.est.5c12964.s001",
+          "url": "https://doi.org/10.1021/acs.est.5c12964.s001",
+          "title": "Evidence on How the Landscape Configuration of Green-Blue Spaces Modifies Heat-Related Mortality Risk",
+          "publisher": "American Chemical Society (ACS)",
+          "type": "component",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:d37d977dad4389b0e4be28d982450a2b536598ce61d7bb242ddd0b0af425e35c",
+          "doi": "10.5194/egusphere-egu25-14258",
+          "url": "https://doi.org/10.5194/egusphere-egu25-14258",
+          "title": "How Do Urban Green Spaces Influence Land Surface Temperature Dynamics in Urbanizing Areas?",
+          "publisher": "Copernicus GmbH",
+          "type": "posted-content",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:4e59c3dd1cb0824e386adf3cee806fdd52cc882c8a02007c612bfc24b7a5da02",
+          "doi": "10.1136/bmjopen-2023-081632",
+          "url": "https://doi.org/10.1136/bmjopen-2023-081632",
+          "title": "Health impact of urban green spaces: a systematic review of heat-related morbidity and mortality",
+          "publisher": "BMJ",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        }
+      ],
+      "publicationAllowed": false,
+      "checkpointDigest": "52389098a71733d303e4e55899c9a684ada2d35bdc56c8d41583864e0715b461"
+    }
+  },
+  "displayLanguage": "nb-NO",
+  "titleTranslations": [
+    {
+      "doi": "10.1186/s12889-024-17973-5",
+      "originalTitle": "How do urban green spaces influence heat-related mortality in elderly? A realist synthesis",
+      "norwegianTitle": "Hvordan påvirker urbane grøntområder varmerelatert dødelighet blant eldre? En realistisk kunnskapssyntese",
+      "status": "editorial-translation-draft"
+    },
+    {
+      "doi": "10.1021/acs.est.5c12964.s001",
+      "originalTitle": "Evidence on How the Landscape Configuration of Green-Blue Spaces Modifies Heat-Related Mortality Risk",
+      "norwegianTitle": "Dokumentasjon av hvordan landskapsutformingen av grønn- og blåområder påvirker risikoen for varmerelatert dødelighet",
+      "status": "editorial-translation-draft"
+    },
+    {
+      "doi": "10.5194/egusphere-egu25-14258",
+      "originalTitle": "How Do Urban Green Spaces Influence Land Surface Temperature Dynamics in Urbanizing Areas?",
+      "norwegianTitle": "Hvordan påvirker urbane grøntområder overflatetemperaturen i områder under urbanisering?",
+      "status": "editorial-translation-draft"
+    },
+    {
+      "doi": "10.1136/bmjopen-2023-081632",
+      "originalTitle": "Health impact of urban green spaces: a systematic review of heat-related morbidity and mortality",
+      "norwegianTitle": "Helsevirkninger av urbane grøntområder: en systematisk oversikt over varmerelatert sykelighet og dødelighet",
+      "status": "editorial-translation-draft"
+    }
+  ],
+  "publicationAllowed": false
+}

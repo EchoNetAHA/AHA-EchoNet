@@ -29,7 +29,7 @@ export async function runPublicFulltextPilot({directory,fetcher,approved=false}=
  if(f.status!=="awaiting_fulltext_approval")fail("fulltext_context");
  const approval={...f.preview,executionReviewRef:"public-licensed-fulltext-pilot-v1"};
  const acquired=await runOpenFullText({readCurrent,approval,filename,fetcher:bounded,networkApproved:true});
- if(acquired.status!=="awaiting_factual_review")return {...base,sourceRequests:calls,status:"fulltext_held",checkpoint};
+ if(acquired.status!=="awaiting_factual_review")return {...base,sourceRequests:calls,status:"fulltext_held",failureStage:acquired.failureStage??null,checkpoint};
  const blocks=readOpenFullTextBlocks({context:await readCurrent(),approval,filename,editorialApproval:true});
  if(blocks.status!=="archive_blocks_ready"||blocks.receipt.pmcid!==PMCID)fail("archive_identity_or_extraction");
  return {...base,sourceRequests:calls,status:"fulltext_ready_for_factual_review",checkpoint,receipt:blocks.receipt,blockCount:blocks.blocks.length,omittedParagraphs:blocks.omittedParagraphs,coverage:blocks.coverage,anchors:blocks.blocks.map(({id,section,sha256})=>({id,section,sha256}))};

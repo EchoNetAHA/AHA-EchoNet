@@ -73,7 +73,7 @@ export function readOpenFullTextBlocks({context,approval,filename,editorialAppro
 }
 export async function runOpenFullText({readCurrent,approval,filename,fetcher,networkApproved=false}={}){
  if(networkApproved!==true||typeof readCurrent!=="function"||typeof fetcher!=="function"||!isAbsolute(filename??"")||!id(approval?.executionReviewRef))return blocked("explicit_fulltext_execution_required");
- let db,key,reserved=false,requests=0;
+ let db,key,reserved=false,requests=0,stage="approval";
  try{
   key=approval.approvalDigest;
   const fresh=async()=>{const p=previewOpenFullText(await readCurrent());if(p.status!=="awaiting_fulltext_approval"||p.preview.approvalDigest!==key)throw Error("fulltext_context_changed");return p.preview;};
@@ -98,21 +98,21 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
    await fresh();return outcome(receipt);
   }
   const u=new URL(root+"search");u.searchParams.set("query",'DOI:"'+p.doi+'"');u.searchParams.set("format","json");u.searchParams.set("resultType","lite");u.searchParams.set("pageSize","10");
-  await fresh();requests++;
+  stage="oa_metadata";await fresh();requests++;
   const meta=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await download(u.href,fetcher,{maxBytes:512000,mime:"application/json"})));
   if(!Array.isArray(meta?.resultList?.result)||meta.resultList.result.length>10)throw Error("invalid_oa_metadata");
   const ids=[...new Set(meta.resultList.result.filter(x=>typeof x?.doi==="string"&&x.doi.toLowerCase()===p.doi&&x.isOpenAccess==="Y"&&pmcOk(x.pmcid)).map(x=>x.pmcid))];
   if(ids.length!==1)throw Error("unique_open_access_match_required");
   const pmcid=ids[0],url=root+pmcid+"/fullTextXML";
-  await fresh();requests++;
+  stage="xml_transport";await fresh();requests++;
   const raw=await download(url,fetcher,{maxBytes:4000000,mime:"application/xml,text/xml"});
-  const m=inspectXml(raw,p.doi,pmcid);
-  await fresh();
+  stage="xml_identity_license";const m=inspectXml(raw,p.doi,pmcid);
+  stage="final_context";await fresh();
   const receipt={doi:p.doi,pmcid,url,provider:p.provider,license:m.license,sha256:byteHash(raw),byteCount:raw.length,status:"archived-awaiting-factual-review",independence:"not-established",publicationAllowed:false};
   if(db.prepare("UPDATE aha_fulltext_v1 SET state='completed',receipt=?,raw=? WHERE digest=? AND state='reserved'").run(JSON.stringify(receipt),raw,key).changes!==1)throw Error("reservation_lost");
   reserved=false;return outcome(receipt);
  }catch{
   if(db&&reserved)try{db.prepare("UPDATE aha_fulltext_v1 SET state='held',receipt=NULL,raw=NULL WHERE digest=? AND state='reserved'").run(key);}catch{}
-  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests};
+  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage};
  }finally{if(db)db.close();}
 }
