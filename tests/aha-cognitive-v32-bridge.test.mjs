@@ -234,10 +234,12 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const hostState=join(dir,'host-state'),configFile=join(dir,'host-config.json');
  const config={schema:'aha_research_host_v1',stateDirectory:hostState,generatorRoot:root,cycleDirectory:cycle,maxSourceRequests:0,publicAcquisitionApproved:false,sourceBudget:1,approvals,subscriptions,conceptBindings};
  config.scientificPlanning=planning;
+ config.networkHistory={recordingApproved:true,includeInOwnerSnapshot:false};
  const save=()=>writeFile(configFile,JSON.stringify(config),{mode:0o600});await save();
  let ticks=100;const hostArgs={configFile,testAcquisition:acquisition,allowTestReport:true,clock:()=>++ticks};
  const initial=await readResearchHostHealth({configFile,now:ticks});assert.equal(initial.health,'not_started');
  const h1=await runResearchHost(hostArgs);assert.equal(h1.health,'test_only');assert.equal(h1.lastResult.workerRevision,1);assert.equal(h1.lastResult.acquisitionWavesInvoked,0);assert.equal(h1.lastResult.graph.pending,2);assert.equal(h1.lastResult.graph.scientificPlanning.selected,1);assert.equal(requests,8);
+ assert.equal(h1.lastResult.networkHistory.observations,1);assert.equal(h1.lastResult.networkHistory.latest.baselineReset,true);
  const workerLane=join(hostState,'generator-v32',first.checkpointDigest),actualAgenda=await readPersistentResearchAgenda({directory:workerLane});
  assert.equal(actualAgenda.revision,1);assert.deepEqual(actualAgenda.agenda,JSON.parse(await readFile(join(workerLane,'cognitive.json'),'utf8')).agenda);
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
@@ -254,6 +256,8 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  config.maxSourceRequests=2;config.publicAcquisitionApproved=true;await save();
  const h2=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(h2.health,'test_only');assert.equal(h2.lastResult.workerRevision,3);assert.equal(h2.lastResult.acquisitionWavesInvoked,1);assert.equal(h2.lastResult.graph.retrieved,2);assert.equal(h2.lastResult.graph.pending,0);assert.equal(requests,10);
  const replayHost=await runResearchHost({...hostArgs,networkOptIn:true});assert.equal(replayHost.lastResult.workerRevision,4);assert.equal(replayHost.lastResult.acquisitionWavesInvoked,0);assert.equal(replayHost.completed,4);assert.equal(replayHost.blocked,2);assert.equal(requests,10);
+ assert.equal(replayHost.lastResult.networkHistory.observations,4);assert.equal(replayHost.lastResult.networkHistory.latest.baselineReset,false);
+ const recorded=JSON.parse(await readFile(join(hostState,'network-history','history.json'),'utf8'));assert.equal(recorded.observations.length,4);assert.equal(recorded.mode,'injected-test');
  assert.equal((await readResearchHostHealth({configFile,now:ticks+46*60_000})).health,'overdue');
  assert.equal((await stat(join(hostState,'host-status.json'))).mode&0o077,0);
  await writeFile(join(hostState,'research-host.lock'),'reserved',{mode:0o600});
@@ -683,4 +687,36 @@ test('snapshot comparison distinguishes membership change, absence and lineage s
  assert.deepEqual(compareResearchSnapshots(previous,current),x);
  assert.throws(()=>compareResearchSnapshots(current,previous),/research_comparison_requires_older_snapshot/);
  assert.throws(()=>compareResearchSnapshots(previous,{...current,live:true}),/invalid_research_snapshot/);
+});
+
+
+test('private network history replaces identity baseline, retains bounded aggregates and rejects invalid replay',async t=>{
+ const {recordResearchNetworkHistory}=await import('../experiments/insight-reasoning/network-history.mjs');
+ const {mkdtemp,rm,readFile,stat,writeFile}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+ const directory=await mkdtemp(join(tmpdir(),'aha-network-history-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const d={id:'kg-v32:rfc1321',title:'RFC 1321',url:'https://www.rfc-editor.org/rfc/rfc1321.txt'};
+ const event={id:'b'.repeat(64),sourceId:'rfc6920',at:1,action:'assess',disposition:'contradicts',assessmentStatus:'current'};
+ const q={id:'a'.repeat(64),question:'Synthetic private question marker',state:'queued',membership:'all_parent_sources',memberSourceIds:[d.id],trail:[event]};
+ const first={schema:'aha_research_view_export_v1',exportedAt:2,live:false,publicationAllowed:false,collections:[{concept:'synthetic sensitive theme marker',documents:[d],questions:[q]},{concept:'another theme',documents:[d],questions:[]}]};
+ const args={directory,snapshot:first,checkpointDigest:hash('checkpoint'),mode:'injected-test',recordingApproved:true,readCurrent:async()=>{}};
+ await assert.rejects(()=>recordResearchNetworkHistory({...args,recordingApproved:false}),/network_history_invalid/);
+ const a=await recordResearchNetworkHistory(args);assert.equal(a.observations[0].counts.edges,1);assert.equal(a.observations[0].baselineReset,true);
+ assert.deepEqual(await recordResearchNetworkHistory(args),a);
+ const current=structuredClone(first);current.exportedAt=3;current.collections.pop();current.collections[0].questions[0].trail[0].id='c'.repeat(64);current.collections[0].questions[0].trail[0].assessmentStatus='withdrawn';
+ const b=await recordResearchNetworkHistory({...args,snapshot:current});const last=b.observations.at(-1);
+ assert.equal(last.changes.edges.absent,1);assert.equal(last.changes.sources.absent,1);assert.deepEqual(last.changes.reviewEvents,{added:0,absent:0});assert.deepEqual(last.changes.reviewStates,{added:1,absent:1});
+ const file=join(directory,'network-history','history.json'),keyFile=join(directory,'network-history','history.key');
+ const raw=await readFile(file,'utf8');
+ for(const s of [q.question,first.collections[0].concept,d.url,d.id,event.sourceId,event.id])assert.ok(!raw.includes(s));
+ assert.equal((await stat(file)).mode&0o077,0);assert.equal((await stat(keyFile)).size,32);
+ await assert.rejects(()=>recordResearchNetworkHistory({...args,snapshot:{...current,exportedAt:4},readCurrent:async()=>{throw Error('revoked');}}),/revoked/);
+ assert.equal(await readFile(file,'utf8'),raw);
+ await assert.rejects(()=>recordResearchNetworkHistory(args),/network_history_invalid/);
+ await assert.rejects(()=>recordResearchNetworkHistory({...args,snapshot:{...current,exportedAt:4},mode:'public-read-only-continuation'}),/network_history_invalid/);
+ const reset=await recordResearchNetworkHistory({...args,snapshot:{...current,exportedAt:4},checkpointDigest:hash('new checkpoint')});assert.equal(reset.observations.at(-1).baselineReset,true);assert.equal(reset.observations.at(-1).changes,null);
+ let retained;
+ for(let at=5;at<=68;at++)retained=await recordResearchNetworkHistory({...args,snapshot:{...current,exportedAt:at},checkpointDigest:hash('new checkpoint')});
+ assert.equal(retained.observations.length,64);assert.equal(retained.observations[0].at,5);assert.equal(retained.observations.at(-1).at,68);
+ const broken=JSON.parse(await readFile(file,'utf8'));broken.observations[0].counts.topics=0;await writeFile(file,JSON.stringify(broken));
+ await assert.rejects(()=>recordResearchNetworkHistory({...args,snapshot:{...current,exportedAt:69},checkpointDigest:hash('new checkpoint')}),/network_history_invalid/);
 });
