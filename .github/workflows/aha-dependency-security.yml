@@ -56,6 +56,21 @@ jobs:
           # npm owns lockfile generation and registry integrity metadata.
           # Do not run package scripts, use --force, or commit changes.
           npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high --json > "$output/remediation.json" || true
+          # Only the known remaining transitive qs finding is eligible for
+          # this additional isolated compatibility trial. The override is
+          # never applied to the committed manifest by CI.
+          if node --input-type=module - "$output/remediation.json" <<'JS'
+          import {readFileSync} from "node:fs";
+          const x=JSON.parse(readFileSync(process.argv[2],"utf8")).audit;
+          const keys=Object.keys(x?.vulnerabilities??{});
+          const v=x?.metadata?.vulnerabilities;
+          process.exitCode=keys.length===1&&keys[0]==="qs"&&v?.moderate===1&&v.high===0&&v.critical===0?0:1;
+          JS
+          then
+            npm pkg set overrides.qs=6.16.3
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+            printf '%s\n' 'Trial: exact qs 6.16.3 override; requires full compatibility review' > "$output/qs-override-trial.txt"
+          fi
           cp package.json "$output/candidate-package.json"
           cp package-lock.json "$output/candidate-package-lock.json"
           npm ci --ignore-scripts --no-audit --no-fund
