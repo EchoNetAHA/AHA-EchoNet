@@ -40,7 +40,8 @@
     "ordskatt_28",
     "ordskatt_29",
     "ordskatt_30",
-    "ordskatt_31"
+    "ordskatt_31",
+    "ordskatt_32"
   ],
   "entries": [
     {
@@ -79733,6 +79734,1463 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-01925",
+      "headword": "laft",
+      "original_forms": [
+        "laft"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hjørnesammenføyning av vannrette tømmerstokker i et tømmerhus.",
+      "sources": [
+        {
+          "title": "NAOB – laft",
+          "url": "https://naob.no/ordbok/laft",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt laft, lapt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – laft",
+            "url": "https://naob.no/ordbok/laft",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01926",
+      "headword": "nov",
+      "original_forms": [
+        "nov"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sammenføyning av stokker i hushjørne; dialektalt også utvendig hushjørne.",
+      "sources": [
+        {
+          "title": "NAOB – nov",
+          "url": "https://naob.no/ordbok/nov",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt nǫf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – nov",
+            "url": "https://naob.no/ordbok/nov",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01927",
+      "headword": "lafteverk",
+      "original_forms": [
+        "lafteverk"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Veggkonstruksjon bygget av laftede stokker.",
+      "sources": [
+        {
+          "title": "NAOB – lafteverk",
+          "url": "https://naob.no/ordbok/lafteverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lafteverk",
+            "url": "https://naob.no/ordbok/lafteverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01928",
+      "headword": "lafteknute",
+      "original_forms": [
+        "lafteknute"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektal betegnelse på sammenføyningen i et laftet hushjørne.",
+      "sources": [
+        {
+          "title": "NAOB – lafteknute",
+          "url": "https://naob.no/ordbok/lafteknute",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er laft eller lafte; siste ledd er knute.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lafteknute",
+            "url": "https://naob.no/ordbok/lafteknute",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01929",
+      "headword": "svill",
+      "original_forms": [
+        "svill"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nederste veggstokk i tømmerhus; også horisontal bjelke i bindingsverk.",
+      "sources": [
+        {
+          "title": "NAOB – svill",
+          "url": "https://naob.no/ordbok/svill",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt svill, også syll; beslektet med sville.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svill",
+            "url": "https://naob.no/ordbok/svill",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01930",
+      "headword": "grunnsvill",
+      "original_forms": [
+        "grunnsvill"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Nederste veggstokk, grunnstokk.",
+      "sources": [
+        {
+          "title": "NAOB – grunnsvill",
+          "url": "https://naob.no/ordbok/grunnsvill",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01931",
+      "headword": "syllstokk",
+      "original_forms": [
+        "syllstokk"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Svill, særlig i laftet vegg.",
+      "sources": [
+        {
+          "title": "NAOB – syllstokk",
+          "url": "https://naob.no/ordbok/syllstokk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd fra norrønt syll, beslektet med svill; siste ledd stokk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – syllstokk",
+            "url": "https://naob.no/ordbok/syllstokk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01932",
+      "headword": "syllstein",
+      "original_forms": [
+        "syllstein"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektal betegnelse på stein under grunnstokken.",
+      "sources": [
+        {
+          "title": "NAOB – syllstein",
+          "url": "https://naob.no/ordbok/syllstein",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd fra norrønt syll, beslektet med svill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – syllstein",
+            "url": "https://naob.no/ordbok/syllstein",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01933",
+      "headword": "syllmur",
+      "original_forms": [
+        "syllmur"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dialektal betegnelse på svillmur.",
+      "sources": [
+        {
+          "title": "NAOB – syllmur",
+          "url": "https://naob.no/ordbok/syllmur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd fra norrønt syll, beslektet med svill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – syllmur",
+            "url": "https://naob.no/ordbok/syllmur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01934",
+      "headword": "stavverk",
+      "original_forms": [
+        "stavverk"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Konstruksjon der loddrette staver bærer taket; veggplankene er ikke bærende.",
+      "sources": [
+        {
+          "title": "NAOB – stavverk",
+          "url": "https://naob.no/ordbok/stavverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stavverk",
+            "url": "https://naob.no/ordbok/stavverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01935",
+      "headword": "grindverk",
+      "original_forms": [
+        "grindverk"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk vestlandsk byggemåte for uoppvarmede hus med staver og skråband; også spildreverk i grind.",
+      "sources": [
+        {
+          "title": "NAOB – grindverk",
+          "url": "https://naob.no/ordbok/grindverk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – grindverk",
+            "url": "https://naob.no/ordbok/grindverk",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01936",
+      "headword": "stavlegje",
+      "original_forms": [
+        "stavlegje"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsgående bjelke som binder sammen toppen av stavene og bærer taket.",
+      "sources": [
+        {
+          "title": "NAOB – stavlegje",
+          "url": "https://naob.no/ordbok/stavlegje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er dialektalt leggje, noe som er lagt; jf. nedertysk legge, lag.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stavlegje",
+            "url": "https://naob.no/ordbok/stavlegje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01937",
+      "headword": "raftestokk",
+      "original_forms": [
+        "raftestokk"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Øverste stokk i langveggen som takets sperrer hviler på.",
+      "sources": [
+        {
+          "title": "NAOB – raftestokk",
+          "url": "https://naob.no/ordbok/raftestokk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01938",
+      "headword": "mønsås",
+      "original_forms": [
+        "mønsås"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Øverste langbjelke i taket, fra gavl til gavl.",
+      "sources": [
+        {
+          "title": "NAOB – mønsås",
+          "url": "https://naob.no/ordbok/m%C3%B8ns%C3%A5s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av møne og ås.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mønsås",
+            "url": "https://naob.no/ordbok/m%C3%B8ns%C3%A5s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01939",
+      "headword": "takås",
+      "original_forms": [
+        "takås"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsgående bjelke under et tak.",
+      "sources": [
+        {
+          "title": "NAOB – takås",
+          "url": "https://naob.no/ordbok/tak%C3%A5s",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er ås.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – takås",
+            "url": "https://naob.no/ordbok/tak%C3%A5s",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01940",
+      "headword": "åstak",
+      "original_forms": [
+        "åstak"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tak med langsgående horisontale åser som bærer takflatene.",
+      "sources": [
+        {
+          "title": "NAOB – åstak",
+          "url": "https://naob.no/ordbok/%C3%A5stak",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01941",
+      "headword": "sperretak",
+      "original_forms": [
+        "sperretak"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tak der skrå sperrer mellom mønet og langveggene bærer takflatene.",
+      "sources": [
+        {
+          "title": "NAOB – sperretak",
+          "url": "https://naob.no/ordbok/sperretak",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01942",
+      "headword": "beitskie",
+      "original_forms": [
+        "beitskie",
+        "beitski"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Loddrett avstivning felt inn i stokkendene ved dør- og vindusåpninger i tømmerhus.",
+      "sources": [
+        {
+          "title": "NAOB – beitskie",
+          "url": "https://naob.no/ordbok/beitskie",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av beit og skie.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – beitskie",
+            "url": "https://naob.no/ordbok/beitskie",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01943",
+      "headword": "svalgang",
+      "original_forms": [
+        "svalgang"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Smal, gjerne åpen gang langs utsiden av et hus.",
+      "sources": [
+        {
+          "title": "NAOB – svalgang",
+          "url": "https://naob.no/ordbok/svalgang",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Siste ledd er gang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – svalgang",
+            "url": "https://naob.no/ordbok/svalgang",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01944",
+      "headword": "årestue",
+      "original_forms": [
+        "årestue"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stue med ildsted midt på gulvet og røykåpning i taket.",
+      "sources": [
+        {
+          "title": "NAOB – årestue",
+          "url": "https://naob.no/ordbok/%C3%A5restue",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01945",
+      "headword": "røykstue",
+      "original_forms": [
+        "røykstue",
+        "røkstue",
+        "røykstugu",
+        "røkstugu"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre bolig uten skorstein der røyken slippes ut gjennom en ljore.",
+      "sources": [
+        {
+          "title": "NAOB – røykstue",
+          "url": "https://naob.no/ordbok/r%C3%B8ykstue",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01946",
+      "headword": "ljore",
+      "original_forms": [
+        "ljore"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Røyk- og lysåpning i taket i eldre røykstuer.",
+      "sources": [
+        {
+          "title": "NAOB – ljore",
+          "url": "https://naob.no/ordbok/ljore",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ljóri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ljore",
+            "url": "https://naob.no/ordbok/ljore",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01947",
+      "headword": "ljorestue",
+      "original_forms": [
+        "ljorestue"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre stue med ljore.",
+      "sources": [
+        {
+          "title": "NAOB – ljorestue",
+          "url": "https://naob.no/ordbok/ljorestue",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01948",
+      "headword": "rorbu",
+      "original_forms": [
+        "rorbu"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bu eller stue som gir husvære for fiskere og sjøfolk.",
+      "sources": [
+        {
+          "title": "NAOB – rorbu",
+          "url": "https://naob.no/ordbok/rorbu",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er ror.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rorbu",
+            "url": "https://naob.no/ordbok/rorbu",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01949",
+      "headword": "kårstue",
+      "original_forms": [
+        "kårstue"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stue eller rom der kårfolk bor på en gård.",
+      "sources": [
+        {
+          "title": "NAOB – kårstue",
+          "url": "https://naob.no/ordbok/k%C3%A5rstue",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01950",
+      "headword": "våningshus",
+      "original_forms": [
+        "våningshus"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bolighus, særlig på gård.",
+      "sources": [
+        {
+          "title": "NAOB – våningshus",
+          "url": "https://naob.no/ordbok/v%C3%A5ningshus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er våning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – våningshus",
+            "url": "https://naob.no/ordbok/v%C3%A5ningshus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01951",
+      "headword": "løe",
+      "original_forms": [
+        "løe"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mindre lagringshus, ofte i utmark, for høy eller brenntorv.",
+      "sources": [
+        {
+          "title": "NAOB – løe",
+          "url": "https://naob.no/ordbok/l%C3%B8e",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hlǫðu, oblik form av hlaða; jf. dansk lade.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – løe",
+            "url": "https://naob.no/ordbok/l%C3%B8e",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01952",
+      "headword": "tun",
+      "original_forms": [
+        "tun"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plassen der gårdens hus ligger; også åpen plass mellom bygninger.",
+      "sources": [
+        {
+          "title": "NAOB – tun",
+          "url": "https://naob.no/ordbok/tun",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt tún, innhegnet jordstykke eller gårdsplass.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tun",
+            "url": "https://naob.no/ordbok/tun",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01953",
+      "headword": "rekketun",
+      "original_forms": [
+        "rekketun"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre gårdstun med hus i én rekke eller to parallelle rekker.",
+      "sources": [
+        {
+          "title": "NAOB – rekketun",
+          "url": "https://naob.no/ordbok/rekketun",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01954",
+      "headword": "klyngetun",
+      "original_forms": [
+        "klyngetun"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre gårdstun med mindre hus i uregelmessig klynge; også tettbygd grend.",
+      "sources": [
+        {
+          "title": "NAOB – klyngetun",
+          "url": "https://naob.no/ordbok/klyngetun",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av klynge og tun.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – klyngetun",
+            "url": "https://naob.no/ordbok/klyngetun",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01955",
+      "headword": "størhus",
+      "original_forms": [
+        "størhus"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre eller dialektal betegnelse på gårdshus til koking, brygging og vasking.",
+      "sources": [
+        {
+          "title": "NAOB – størhus",
+          "url": "https://naob.no/ordbok/st%C3%B8rhus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt steikarahús, kjøkken eller eldhus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – størhus",
+            "url": "https://naob.no/ordbok/st%C3%B8rhus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01956",
+      "headword": "bryggerhus",
+      "original_forms": [
+        "bryggerhus"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre hus til ølbrygging; også hus eller rom til klesvask.",
+      "sources": [
+        {
+          "title": "NAOB – bryggerhus",
+          "url": "https://naob.no/ordbok/bryggerhus",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er brygger; jf. dansk bryggerhus og bryggers.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bryggerhus",
+            "url": "https://naob.no/ordbok/bryggerhus",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01957",
+      "headword": "stavkirke",
+      "original_forms": [
+        "stavkirke"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kirke, særlig fra middelalderen, oppført i stavverk.",
+      "sources": [
+        {
+          "title": "NAOB – stavkirke",
+          "url": "https://naob.no/ordbok/stavkirke",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01958",
+      "headword": "glugge",
+      "original_forms": [
+        "glugge",
+        "glugg"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten åpning i vegg, tak eller dør, blant annet for lys og luft.",
+      "sources": [
+        {
+          "title": "NAOB – glugge",
+          "url": "https://naob.no/ordbok/glugge",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gluggi, gluggr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glugge",
+            "url": "https://naob.no/ordbok/glugge",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01959",
+      "headword": "dørhelle",
+      "original_forms": [
+        "dørhelle"
+      ],
+      "batches": [
+        "ordskatt_32"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flat steinhelle utenfor ytterdøren.",
+      "sources": [
+        {
+          "title": "NAOB – dørhelle",
+          "url": "https://naob.no/ordbok/d%C3%B8rhelle",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -79805,7 +81263,8 @@
     "ordskatt_28": "Ordskatten – folketro, mytologi og forestillingsverden",
     "ordskatt_29": "Ordskatten – fortellerkunst, kvad, sagaer og muntlig tradisjon",
     "ordskatt_30": "Ordskatten – norsk folkemusikk, instrumenter og dans",
-    "ordskatt_31": "Ordskatten – folkemedisin, gammel legekunst og sykdomsnavn"
+    "ordskatt_31": "Ordskatten – folkemedisin, gammel legekunst og sykdomsnavn",
+    "ordskatt_32": "Ordskatten – byggeskikk, lafting, tun og tradisjonell arkitektur"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
