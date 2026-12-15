@@ -1,0 +1,32 @@
+{
+  "schema": "aha-fagverk-claim-resolution-v1",
+  "registries": [
+    {
+      "subject": "by",
+      "path": "data/fagverk/by/administrasjon-plan-kontroll-beredskap/claims.json",
+      "blob_sha": "d547160664908e4b1f50f8d8d63ca49cc67a24d7"
+    },
+    {
+      "subject": "kunst",
+      "path": "data/fagverk/kunst/estetisk-sprak-og-form/claims.json",
+      "blob_sha": "d551bce5e2660d665fef3ac343cc4f56ec6263d4"
+    },
+    {
+      "subject": "musikk",
+      "path": "data/fagverk/musikk/etnomusikologi-kultur-samfunn/claims.json",
+      "blob_sha": "7a1cfde454b189733fa289dc509316b604d3c982"
+    },
+    {
+      "subject": "naeringsliv",
+      "path": "data/fagverk/naeringsliv/arbeid-produksjon-verdiskaping/claims.json",
+      "blob_sha": "a0a1a5610e0776168ef9d41cca3434406b80fbfb"
+    },
+    {
+      "subject": "politikk",
+      "path": "data/fagverk/politikk/fordeling-velferd-ulikhet/claims.json",
+      "blob_sha": "88af362d097d45289dd8e1d932f1a2f5004e5488"
+    }
+  ],
+  "primary_sources_verified": false,
+  "training_approved": false
+}

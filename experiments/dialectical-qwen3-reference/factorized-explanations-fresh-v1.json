@@ -1,0 +1,63 @@
+{
+  "format": "aha-factorized-explanations-fresh-v1",
+  "mode": "synthetic",
+  "independent": false,
+  "groups": [
+    [
+      "archive-index",
+      "Forskere bruker mer tid på å finne dokumenter i et arkiv.",
+      [
+        "Ufullstendige emneord bidrar til søketiden.",
+        "Feil plassering av arkivbokser bidrar til søketiden."
+      ],
+      [
+        "Med tilfeldig utvalgte oppgaver forkortet bedre emneord søketiden. Kontrollert omplassering av boksene alene ga ingen relevant forbedring.",
+        "Søketiden sank etter korrigert plassering i et kontrollert forsøk. Nye emneord alene ga ingen relevant effekt.",
+        "Uavhengig variasjon av emneord og boksplassering viste kortere søketid ved hvert tiltak også når det andre var uendret.",
+        "Det finnes bare en tidslogg for søkene; kvaliteten på emneord og plassering ble ikke kartlagt."
+      ]
+    ],
+    [
+      "aquarium-glass",
+      "Et forsøksakvarium har uklart glass.",
+      [
+        "Algevekst på glasset bidrar til uklarheten.",
+        "Mineralavleiringer på glasset bidrar til uklarheten."
+      ],
+      [
+        "I et blindet forsøk ga et tiltak mot algevekst klarere glass. Fjerning av mineralbelegg alene gjorde ingen relevant forskjell.",
+        "Klarheten ble bedre etter kontrollert fjerning av mineralbelegg. Tiltak mot algevekst alene endret ikke klarheten relevant.",
+        "Kontrollerte separate tiltak mot algevekst og mineralavleiringer bedret begge klarheten også ved uendret nivå av den andre faktoren.",
+        "Fotografiene dokumenterer uklart glass, men ingen undersøkte beleggets sammensetning eller testet tiltak."
+      ]
+    ],
+    [
+      "shoe-workshop",
+      "Sømmer løsner i et forsøk med tursko.",
+      [
+        "For lav trådspenning bidrar til sømbruddene.",
+        "Uegnet trådmateriale bidrar til sømbruddene."
+      ],
+      [
+        "Ved loddtrekning mellom spenningsnivåer ga korrigert trådspenning færre brudd. Utskifting av trådmaterialet alene ga ingen relevant effekt.",
+        "Et randomisert forsøk med to trådmaterialer viste færre brudd med det nye materialet. Endret trådspenning alene gjorde ingen relevant forskjell.",
+        "Et faktorforsøk viste at egnet trådmateriale og korrigert spenning uavhengig reduserte bruddene.",
+        "Etter bruk ble bruddene telt, men produksjonsloggen mangler både trådspenning og opplysninger om materialet."
+      ]
+    ],
+    [
+      "camera-focus",
+      "Bilder fra et forsøkskamera blir ofte uskarpe.",
+      [
+        "Ustabil montering bidrar til uskarpheten.",
+        "Feil fokusinnstilling bidrar til uskarpheten."
+      ],
+      [
+        "Tilfeldig tildelt stabilisering gjorde flere bilder skarpe. En separat korrigering av fokusinnstillingen hadde ingen relevant effekt.",
+        "Kontrollerte fokusjusteringer gjorde bildene skarpere. Stivere montering alene ga ingen relevant forbedring.",
+        "En blind vurdering av bilder fra uavhengige kombinasjoner viste forbedring både ved stabilisering og ved korrigering av fokus.",
+        "Bildene ble merket som uskarpe, men det finnes ingen målinger av bevegelse eller fokusinnstilling."
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": "aha-dialectical-authored-reference-v1",
+  "mode": "synthetic",
+  "author": "chatgpt_development_reference",
+  "expected_labels_visible": true,
+  "independent_review": false,
+  "rows": [
+    {
+      "id": "museum-a",
+      "decision": {
+        "relation": "new_condition",
+        "reason": "Skiltene ser ut til å fylle en orienteringsfunksjon for nybegynnere, mens erfarne besøkende bruker tiden annerledes.",
+        "incoming_quote": "Erfarne besøkende hoppet over skiltene og brukte tiden på å sammenligne gjenstander.",
+        "contribution": "Skilt kan støtte ulike læringsprosesser avhengig av forkunnskapene: først orientering, senere selvstendig sammenligning. Flere skilt er derfor ikke nødvendigvis det samme som mer læring.",
+        "preserved": "Forklarende skilt kan hjelpe besøkende å forstå en utstilling.",
+        "changed": "Skiller mellom orienteringsbehov og selvstendig faglig utforskning, fremfor å anta én felles effekt.",
+        "alternative": "Erfarne besøkende kan ha andre mål for besøket, ikke bare mer kunnskap.",
+        "open_question": "Når besøkende med samme læringsmål og ulike forkunnskaper møter samme utstilling, endrer flere skilt hva de faktisk lærer?",
+        "uncertainty": "Teksten beskriver atferd, men måler ikke læringsutbytte eller årsak."
+      }
+    },
+    {
+      "id": "craft-b",
+      "decision": {
+        "relation": "insufficient_evidence",
+        "reason": "Større skrift endrer presentasjonen, men ikke standardiseringen som den tidligere påstanden gjelder. Ingen feil er målt.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "Lesbarhet kan være relevant i en ny undersøkelse, men kilden gir ikke grunnlag for en endret innsikt om feil."
+      }
+    },
+    {
+      "id": "transport-a",
+      "decision": {
+        "relation": "new_condition",
+        "reason": "Skiftarbeidere kan ikke benytte den raskere bussen når siste avgang er før arbeidsslutt.",
+        "incoming_quote": "Reisende med skiftarbeid fortsatte å kjøre bil fordi bussens siste avgang var før arbeidsslutt.",
+        "contribution": "Reisetid er en konkurransefordel først når avgangene faktisk passer reisens tidsbehov. Tilgjengelighet kan derfor være en nødvendig betingelse før hastighet blir relevant for enkelte reisende.",
+        "preserved": "Kortere reisetid kan øke attraktiviteten for dem som kan bruke tilbudet.",
+        "changed": "Innfører tidsmessig tilgjengelighet som en mulig begrensning, ikke bare en gjennomsnittlig reisetid.",
+        "alternative": "Nye billettpriser kan ha påvirket økningen blant de øvrige reisende.",
+        "open_question": "Hvordan endres bussbruken blant skiftarbeidere når siste avgang flyttes, mens reisetid og pris holdes uendret?",
+        "uncertainty": "Observasjonen gjelder én fiktiv by; den isolerer ikke pris- eller reisetidseffekten."
+      }
+    },
+    {
+      "id": "garden-b",
+      "decision": {
+        "relation": "unrelated",
+        "reason": "Kalenderens farge og plassering sier ingenting om plantenes reaksjon på vanningshyppighet.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "Ingen vekstmåling; betydningen av vanning er fortsatt uavklart."
+      }
+    },
+    {
+      "id": "archive-a",
+      "decision": {
+        "relation": "hidden_assumption",
+        "reason": "Tilgang til flere dokumenter innebærer ikke nødvendigvis at forskerne finner dokumenter fra alle grupper.",
+        "incoming_quote": "Dokumenter fra små lokalsamfunn var imidlertid dårlig katalogisert, og ble sjelden funnet.",
+        "contribution": "Åpne arkiver kan øke kildegrunnlaget samtidig som ulik katalogisering gir systematiske skjevheter i hvilke historier som lar seg undersøke. Tilgang og gjenfinnbarhet bør vurderes hver for seg.",
+        "preserved": "Åpen tilgang kan gjøre flere kilder tilgjengelige for forskning.",
+        "changed": "Problematiserer antakelsen om at tilgjengelige kilder også blir funnet på like vilkår.",
+        "alternative": "Forskjeller i forskernes erfaring med arkivsøk kan også forklare hvilke dokumenter de finner.",
+        "open_question": "Endres andelen funne dokumenter fra små lokalsamfunn når katalogiseringen forbedres, med samme tilgang og sammenlignbare søkeoppgaver?",
+        "uncertainty": "Kilden viser ikke at katalogisering alene forårsaker skjevheten."
+      }
+    },
+    {
+      "id": "music-b",
+      "decision": {
+        "relation": "duplicate",
+        "reason": "Utsagnet om trening på egen hånd omformulerer tidligere individuell øving. Opplevd trygghet gir ingen ny betingelse om samspill.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "Selvrapportert trygghet er ikke et mål på koordinasjon; påstanden trenger fortsatt selvstendig belegg."
+      }
+    },
+    {
+      "id": "craft-a",
+      "decision": {
+        "relation": "new_condition",
+        "reason": "Observasjonene skiller mellom rutineoppgaver og reparasjoner der delene avviker fra standarden.",
+        "incoming_quote": "Ved uvanlige reparasjoner fulgte noen arbeidere beskrivelsene selv når delene avvek fra standarden, og gjorde flere feil.",
+        "contribution": "Standardisering kan redusere variasjon i rutiner, men bør suppleres med avviksregler når oppgaven ikke passer beskrivelsen. Samme prosedyre kan være nyttig i én situasjon og utilstrekkelig i en annen.",
+        "preserved": "Arbeidsbeskrivelser kan redusere feil ved rutineoppgaver.",
+        "changed": "Avgrenser påstanden til oppgaver der prosedyren passer, og åpner for behov for faglig skjønn.",
+        "alternative": "Uvanlige oppgaver kan være vanskeligere uavhengig av hvordan beskrivelsen brukes.",
+        "open_question": "Reduseres feil ved sammenlignbare avviksoppgaver når arbeiderne får en tydelig regel for når standardprosedyren skal fravikes?",
+        "uncertainty": "Oppgavenes vanskelighetsgrad er ikke kontrollert; årsaksforholdet er uavklart."
+      }
+    },
+    {
+      "id": "archive-b",
+      "decision": {
+        "relation": "duplicate",
+        "reason": "Nettsiden gjentar den tidligere begrunnelsen uten å vise hvordan tilgang påvirker faktisk forskning.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "En gjentatt begrunnelse er ikke uavhengig dokumentasjon."
+      }
+    },
+    {
+      "id": "garden-a",
+      "decision": {
+        "relation": "new_condition",
+        "reason": "Den samme vanningshyppigheten er forbundet med ulike utfall i sandjord og tett leirjord.",
+        "incoming_quote": "Planter i tett leirjord fikk derimot skader ved samme vanning.",
+        "contribution": "Vanningshyppighet bør vurderes sammen med jordens evne til å holde på og drenere vann. Mer vanning kan være gunstig i én jordtype og ugunstig i en annen.",
+        "preserved": "Hyppig vanning kan hjelpe planter under visse vekstbetingelser.",
+        "changed": "Jordtype blir en mulig betingelse; en felles anbefaling om hyppighet er for grov.",
+        "alternative": "Temperaturforskjell kan forklare deler av forskjellen, også uten at jordtypen er avgjørende.",
+        "open_question": "Hva skjer når samme plantetype får ulike vanningsintervaller i sand- og leirjord ved lik temperatur?",
+        "uncertainty": "Dreneringsmekanismen er en hypotese, ikke direkte målt i teksten."
+      }
+    },
+    {
+      "id": "transport-b",
+      "decision": {
+        "relation": "insufficient_evidence",
+        "reason": "Plakaten viser at kortere reisetid er annonsert, ikke at den påvirker reisendes valg.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "Ingen nye opplysninger om attraktivitet eller faktisk bruk."
+      }
+    },
+    {
+      "id": "music-a",
+      "decision": {
+        "relation": "new_condition",
+        "reason": "Presis individuell utførelse og evnen til å tilpasse tempo til medmusikere fremstår som forskjellige ferdigheter.",
+        "incoming_quote": "Ved felles prøver hadde de likevel problemer med tempoendringer når de ikke hadde øvd på å lytte til hverandre.",
+        "contribution": "Individuell øving kan styrke presisjon uten å bygge den gjensidige tilpasningen som kreves i samspill. Ensembletrygghet kan kreve både individuell mestring og felles lytting.",
+        "preserved": "Individuell øving kan bidra til teknisk mestring.",
+        "changed": "Skiller individuell presisjon fra koordinasjon og unngår å bruke dem som samme mål på trygghet.",
+        "alternative": "Tidligere samspillerfaring kan forklare forskjeller mellom musikerne.",
+        "open_question": "For musikere med sammenlignbar samspillerfaring, hvordan påvirker individuell øving og felles lytteøvelser tilpasningen til uventede tempoendringer?",
+        "uncertainty": "Trygghet er ikke direkte målt, og gruppeforskjeller kan ha andre årsaker."
+      }
+    },
+    {
+      "id": "museum-b",
+      "decision": {
+        "relation": "duplicate",
+        "reason": "Besøkendes opplevelse er forenlig med den tidligere påstanden, men tilfører ingen tydelig ny mekanisme, betingelse eller moteksempel.",
+        "incoming_quote": null,
+        "contribution": null,
+        "preserved": null,
+        "changed": null,
+        "alternative": null,
+        "open_question": null,
+        "uncertainty": "Selvrapportert læring kan være et relevant belegg, men kan ikke alene dokumentere læringsutbytte."
+      }
+    }
+  ]
+}

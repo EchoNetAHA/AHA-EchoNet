@@ -1,0 +1,51 @@
+name: AHA dialectical local browser gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dialectical-pilot.html'
+      - 'personal-ai.html'
+      - 'js/ahaDialectical*.js'
+      - 'js/ahaTrainingCorpus.js'
+      - 'js/ahaSources.js'
+      - 'js/ahaNotes.js'
+      - 'js/metaInsightsMemory.js'
+      - 'js/ahaPersonalRetrieval.js'
+      - 'js/ahaInsightRelationClassifierV2.js'
+      - 'css/aha-dialectical-pilot.css'
+      - 'tests/browser/aha-dialectical-local-pilot.spec.cjs'
+      - 'playwright.config.cjs'
+      - '.github/workflows/aha-dialectical-local-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aha-dialectical-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            project: chromium-corpus
+          - engine: webkit
+            project: ipad-webkit
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npx playwright test tests/browser/aha-dialectical-local-pilot.spec.cjs --config=playwright.config.cjs --project=${{ matrix.project }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dialectical-local-${{ matrix.engine }}
+          path: test-results/
+          if-no-files-found: ignore

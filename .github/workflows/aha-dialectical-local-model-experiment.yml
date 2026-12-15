@@ -1,0 +1,62 @@
+name: AHA dialectical local CPU model experiment
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-local-model/**'
+      - 'scripts/run-dialectical-local-model.mjs'
+      - '.github/workflows/aha-dialectical-local-model-experiment.yml'
+  workflow_dispatch:
+    inputs:
+      model_key:
+        type: choice
+        description: Fixed public reference model
+        default: qwen-1.5b
+        options: [qwen-0.5b, qwen-1.5b]
+      prompt_mode:
+        type: choice
+        description: Prompt experiment mode
+        default: fieldwise
+        options: [baseline, staged, fieldwise]
+permissions:
+  contents: read
+concurrency:
+  group: aha-dialectical-local-model-${{ github.ref }}-${{ inputs.prompt_mode || 'fieldwise' }}
+  cancel-in-progress: true
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MODEL_KEY: ${{ inputs.model_key || 'qwen-1.5b' }}
+      PROMPT_MODE: ${{ inputs.prompt_mode || 'fieldwise' }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install CPU inference dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 huggingface-hub==0.30.2 accelerate==1.6.0
+      - name: Download pinned public model weights
+        run: python experiments/dialectical-local-model/download.py "$RUNNER_TEMP/qwen-dialectical" "$MODEL_KEY"
+      - name: Test protocol and probe accounting
+        run: python -m unittest discover -s experiments/dialectical-local-model -p 'test_*.py'
+      - name: Run four synthetic examples on CPU (no model API)
+        run: node scripts/run-dialectical-local-model.mjs "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results" --allow-local-synthetic "$MODEL_KEY" "$PROMPT_MODE"
+      - name: Counterbalanced 12-case local discrimination probe
+        if: env.PROMPT_MODE == 'baseline'
+        run: python experiments/dialectical-local-model/discrimination.py "$RUNNER_TEMP/qwen-dialectical" "$RUNNER_TEMP/dialectical-local-results/discrimination.json" "$MODEL_KEY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dialectical-local-model-results
+          path: ${{ runner.temp }}/dialectical-local-results/
+          if-no-files-found: warn

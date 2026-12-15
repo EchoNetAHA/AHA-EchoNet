@@ -1,0 +1,67 @@
+{
+  "format": "aha-knowledge-sequence-v1",
+  "mode": "synthetic",
+  "independent": false,
+  "groups": [
+    {
+      "group": "wood-treatment",
+      "prior": "I et fiktivt snekkerforsøk holdt behandlede planker seg tørrere enn ubehandlede planker. Forsøksbetingelsene var ikke registrert.",
+      "sources": [
+        "I en kontrollert prøve innendørs tok behandlede planker opp mindre fukt enn ubehandlede.",
+        "I en kontrollert utendørs prøve under lett regn var fuktopptaket likt for de to behandlingene.",
+        "Under langvarig kraftig regn tok behandlede planker opp mer fukt enn ubehandlede i en kontrollert prøve."
+      ],
+      "candidates": [
+        "Behandlingen reduserte fuktopptak innendørs, men effekten ved regn er ikke avgjort.",
+        "Behandlingen reduserte fuktopptak innendørs, mens lett regn ga likt opptak; effekten ved kraftig regn er uavklart.",
+        "Behandlingen reduserte opptaket innendørs, ga likt opptak ved lett regn og økte opptaket ved kraftig regn; effekten avhenger av betingelsene.",
+        "Behandlingen reduserer alltid fuktopptaket, uavhengig av betingelsene og regnmengden."
+      ]
+    },
+    {
+      "group": "training-interval",
+      "prior": "I et fiktivt idrettsforsøk hadde deltakere som trente med korte pauser bedre utholdenhet enn andre deltakere.",
+      "sources": [
+        "Et kontrollert forsøk med nybegynnere fant bedre utholdenhet med korte pauser ved samme totale treningsmengde.",
+        "Et kontrollert forsøk med erfarne deltakere fant lik utholdenhet med korte og lange pauser.",
+        "En kontrollert prøve med deltakere i restitusjon fant dårligere utholdenhet med korte pauser."
+      ],
+      "candidates": [
+        "Korte pauser har støtte for nybegynnere, men betydningen for andre grupper er uavklart.",
+        "Korte pauser ga bedre utholdenhet hos nybegynnere og lik utholdenhet hos erfarne; restitusjonsgruppen er ikke avklart.",
+        "Korte pauser ga bedre utholdenhet hos nybegynnere, lik hos erfarne og dårligere i restitusjonsgruppen; gruppeforskjellene må bevares.",
+        "Korte pauser gir bedre utholdenhet for alle deltakere og bør alltid foretrekkes."
+      ]
+    },
+    {
+      "group": "packing-cold",
+      "prior": "I et fiktivt lagerforsøk holdt varer med ny emballasje seg kjølige lenger enn varer med gammel emballasje.",
+      "sources": [
+        "En kontrollert prøve i stillestående luft fant at den nye emballasjen holdt varene kjølige lenger.",
+        "I en kontrollert prøve med svak luftstrøm var kjøletiden lik for emballasjene.",
+        "Med kraftig luftstrøm holdt den nye emballasjen varene kjølige kortere i en kontrollert prøve."
+      ],
+      "candidates": [
+        "Den nye emballasjen ga lengre kjøletid i stillestående luft; betydningen av luftstrøm er ukjent.",
+        "Den nye emballasjen ga lengre kjøletid i stillestående luft og lik tid ved svak luftstrøm; kraftig luftstrøm er uavklart.",
+        "Den nye emballasjen ga lengre kjøletid i stillestående luft, lik ved svak strøm og kortere ved kraftig strøm; luftforholdene avgrenser funnet.",
+        "Den nye emballasjen gir lengre kjøletid ved enhver luftstrøm, slik den første observasjonen viste."
+      ]
+    },
+    {
+      "group": "reading-audio",
+      "prior": "I et fiktivt leseforsøk husket deltakere flere detaljer når teksten også ble lest opp.",
+      "sources": [
+        "En randomisert prøve med korte tekster fant bedre detaljhukommelse med samtidig opplesning.",
+        "En kontrollert prøve med middels lange tekster fant lik detaljhukommelse med og uten opplesning.",
+        "En kontrollert prøve med lange tekster fant dårligere detaljhukommelse med samtidig opplesning."
+      ],
+      "candidates": [
+        "Opplesning støttet detaljhukommelsen ved korte tekster; lengre tekster er foreløpig ikke avklart.",
+        "Opplesning støttet detaljhukommelsen ved korte tekster og ga likt resultat ved middels lange; lange tekster er uavklart.",
+        "Opplesning støttet detaljhukommelsen ved korte tekster, ga likt resultat ved middels lange og dårligere ved lange; effekten avhenger av tekstlengden.",
+        "Opplesning forbedrer alltid detaljhukommelsen, uavhengig av tekstlengden."
+      ]
+    }
+  ]
+}

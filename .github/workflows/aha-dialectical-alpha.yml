@@ -1,0 +1,30 @@
+name: AHA dialectical 6.0 alpha
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/dialectical_alpha.py'
+      - 'experiments/dialectical-qwen3-reference/inquiry_cycle.py'
+      - 'experiments/dialectical-qwen3-reference/productive_questions.py'
+      - 'experiments/dialectical-qwen3-reference/self_critique.py'
+      - '.github/workflows/aha-dialectical-alpha.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alpha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run integrated structural regression suite
+        working-directory: experiments/dialectical-qwen3-reference
+        run: python -m unittest self_critique productive_questions inquiry_cycle dialectical_alpha
+      - name: Run source-bound three-round alpha scenario
+        run: python experiments/dialectical-qwen3-reference/dialectical_alpha.py --synthetic-scenario

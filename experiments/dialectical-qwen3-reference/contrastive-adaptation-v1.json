@@ -1,0 +1,119 @@
+{
+  "format": "aha-contrastive-adaptation-v1",
+  "mode": "synthetic",
+  "independent": false,
+  "groups": [
+    [
+      "train",
+      "brush",
+      "En ny børste fjerner mer støv enn den gamle i forsøket.",
+      "En ny børste lager færre riper enn den gamle i forsøket.",
+      "Ved kontrollert sammenligning ble mer støv fjernet, men det oppstod flere riper med den nye børsten.",
+      "Et kontrollert forsøk fant mindre fjernet støv og færre riper med den nye børsten."
+    ],
+    [
+      "train",
+      "gasket",
+      "Den nye pakningen reduserte væskelekkasjen i forsøket.",
+      "Den nye pakningen reduserte monteringskraften i forsøket.",
+      "Ved tilfeldig tildeling sank væskelekkasjen, mens monteringskraften steg med ny pakning.",
+      "I en kontrollert prøve steg væskelekkasjen, mens monteringskraften sank med ny pakning."
+    ],
+    [
+      "train",
+      "soup",
+      "Den nye suppemetoden reduserte koketiden i forsøket.",
+      "Den nye suppemetoden reduserte saltinnholdet i forsøket.",
+      "Kontrollerte kjøkkenmålinger viste kortere koketid og høyere saltinnhold med den nye metoden.",
+      "En kontrollert sammenligning viste lengre koketid, men lavere saltinnhold med den nye metoden."
+    ],
+    [
+      "train",
+      "marker",
+      "Den nye tusjen økte lesbarheten i forsøket.",
+      "Den nye tusjen reduserte tørketiden i forsøket.",
+      "I en kontrollert prøve var tekst med den nye tusjen lettere å lese, men tørket langsommere.",
+      "I en kontrollert sammenligning var teksten vanskeligere å lese, men tørket raskere med ny tusj."
+    ],
+    [
+      "train",
+      "cart",
+      "Den nye trallen reduserte trekkraften i forsøket.",
+      "Den nye trallen reduserte svingradiusen i forsøket.",
+      "Kontrollerte målinger viste mindre trekkraft, men større svingradius med den nye trallen.",
+      "I en kontrollert prøve krevde trallen mer trekkraft, men hadde mindre svingradius."
+    ],
+    [
+      "train",
+      "paint",
+      "Den nye malingen økte dekkgraden i forsøket.",
+      "Den nye malingen forkortet tørketiden i forsøket.",
+      "En kontrollert maleprøve viste bedre dekning, men lengre tørketid med den nye malingen.",
+      "Ved kontrollert sammenligning ble dekningen dårligere, men tørketiden kortere."
+    ],
+    [
+      "train",
+      "gate",
+      "Den nye porten reduserte kølengden i forsøket.",
+      "Den nye porten reduserte antall feilpasseringer i forsøket.",
+      "I et randomisert portforsøk ble køene kortere, men feilpasseringene flere.",
+      "I en kontrollert sammenligning ble køene lengre, men feilpasseringene færre."
+    ],
+    [
+      "train",
+      "tray",
+      "Det nye brettet økte antallet uskadde kopper i forsøket.",
+      "Det nye brettet reduserte bæretiden i forsøket.",
+      "I en kontrollert prøve kom flere kopper uskadd fram, men bæringen tok lengre tid.",
+      "Et kontrollert forsøk fant færre uskadde kopper og kortere bæretid."
+    ],
+    [
+      "fresh",
+      "hinge",
+      "Den nye hengselen gjorde døren lettere å åpne i forsøket.",
+      "Den nye hengselen gjorde døren stillere ved åpning i forsøket.",
+      "Med alle andre dørdeler like ble åpningskraften mindre. Støymåleren registrerte derimot høyere lyd.",
+      "I den andre kontrollprøven krevde døren større kraft, men lydnivået ved åpning var lavere."
+    ],
+    [
+      "fresh",
+      "tea",
+      "Den nye tesilen ga mindre bunnfall i koppen i forsøket.",
+      "Den nye tesilen forkortet tiden før koppen var fylt i forsøket.",
+      "I en blind sammenligning inneholdt koppen mindre bunnfall. Det tok imidlertid lengre tid å fylle den.",
+      "Ved en kontrollert gjentakelse var det mer bunnfall, samtidig som koppen ble fylt raskere."
+    ],
+    [
+      "fresh",
+      "notebook",
+      "Det nye notatpapiret reduserte gjennomslag av blekk i forsøket.",
+      "Det nye notatpapiret reduserte vekten per ark i forsøket.",
+      "En kontrollert måling viste at mindre blekk trengte gjennom. Enkeltarkene veide likevel mer.",
+      "I en annen kontrollert prøve trengte mer blekk gjennom, men hvert ark veide mindre."
+    ],
+    [
+      "fresh",
+      "seal",
+      "Den nye forseglingen reduserte lufttapet i forsøket.",
+      "Den nye forseglingen forkortet åpningstiden i forsøket.",
+      "Ved samme trykk målte forskerne mindre lufttap, men det tok lengre tid å åpne lokket.",
+      "En kontrollmåling viste større lufttap. Lokket lot seg imidlertid åpne raskere."
+    ],
+    [
+      "fresh",
+      "floor",
+      "Det nye gulvet reduserte antallet sklihendelser i forsøket.",
+      "Det nye gulvet reduserte tiden brukt på rengjøring i forsøket.",
+      "I to ellers like rom skjedde det færre sklihendelser på det nye gulvet. Rengjøringen tok mer tid.",
+      "I den kontrollerte gjentakelsen skjedde det flere sklihendelser, men rengjøringen gikk raskere."
+    ],
+    [
+      "fresh",
+      "screen",
+      "Den nye skjermen reduserte refleksene i forsøket.",
+      "Den nye skjermen reduserte strømforbruket i forsøket.",
+      "Ved samme lysforhold registrerte målerne mindre refleksjon, men høyere energiforbruk med den nye skjermen.",
+      "Kontrollprøven viste sterkere refleksjoner, mens den nye skjermen brukte mindre strøm."
+    ]
+  ]
+}
