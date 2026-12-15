@@ -25,7 +25,7 @@ export function renderResearchExplorer(collections){
   fragment.append(el("p","Dokumenterte medlemskap og registrerte vurderinger. Ikke et kart over etablerte årsakssammenhenger.","aha-research-meta"));
   const controls=el("div",undefined,"aha-research-explorer-controls");
   function select(label,key,options,value,change){
-   const wrap=el("label",label),s=el("select");s.dataset.researchFocus=key;
+   const wrap=el("label",label),s=el("select");s.dataset.researchFocus=key;s.setAttribute("aria-label",label);
    for(const [v,t] of options)s.append(option(v,t));s.value=value;
    s.addEventListener("change",()=>{change(s.value);render();});wrap.append(s);controls.append(wrap);
   }
