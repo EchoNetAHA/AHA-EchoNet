@@ -1,0 +1,178 @@
+{
+  "input": {
+    "sourceRef": "f083da18d7529e02abaf500cedd846fd71ad5441",
+    "language": {
+      "schema_version": 1,
+      "entries": [
+        {
+          "id": "sp-00147",
+          "headword": "dtille spørsmål rett på klingen",
+          "status": "kandidat",
+          "meaning": null,
+          "sources": [],
+          "related_cliche_ids": [],
+          "lexical": {
+            "etymology": null,
+            "etymology_sources": []
+          }
+        },
+        {
+          "id": "sp-00001",
+          "headword": "a cappella",
+          "status": "kildekontrollert",
+          "meaning": "fixture",
+          "sources": [
+            {
+              "url": "https://ordbokene.no/bm/104",
+              "verification": "verified",
+              "supports": "meaning"
+            }
+          ],
+          "related_cliche_ids": [],
+          "lexical": {
+            "etymology": null,
+            "etymology_sources": []
+          }
+        },
+        {
+          "id": "sp-00003",
+          "headword": "ablegøyer",
+          "status": "kildekontrollert",
+          "meaning": "fixture",
+          "sources": [
+            {
+              "url": "https://naob.no/ordbok/ableg%C3%B8ye",
+              "verification": "verified",
+              "supports": "meaning"
+            }
+          ],
+          "related_cliche_ids": [],
+          "lexical": {
+            "etymology": "fixture",
+            "etymology_sources": [
+              {
+                "url": "https://naob.no/ordbok/ableg%C3%B8ye",
+                "verification": "verified",
+                "supports": "etymology"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sp-00105",
+          "headword": "bære nag",
+          "status": "kildekontrollert",
+          "meaning": "fixture",
+          "sources": [
+            {
+              "url": "https://naob.no/ordbok/nag",
+              "verification": "verified",
+              "supports": "meaning"
+            }
+          ],
+          "related_cliche_ids": [
+            "kl-00683"
+          ],
+          "lexical": {
+            "etymology": null,
+            "etymology_sources": []
+          }
+        }
+      ]
+    },
+    "cliches": {
+      "schema_version": 1,
+      "entries": [
+        {
+          "id": "kl-00119",
+          "expression": "To feil gjør ikke én rett",
+          "status": "utkast",
+          "origin": null,
+          "sources": []
+        },
+        {
+          "id": "kl-00002",
+          "expression": "Alt skjer av en grunn",
+          "status": "utkast",
+          "origin": null,
+          "sources": [
+            {
+              "url": "https://kathrine.blogg.no/?p=791",
+              "verification": "verified",
+              "supports": "usage"
+            }
+          ]
+        },
+        {
+          "id": "kl-00015",
+          "expression": "Tid er penger",
+          "status": "utkast",
+          "origin": "fixture",
+          "sources": [
+            {
+              "url": "https://www.gutenberg.org/files/40236/40236-h/40236-h.htm",
+              "verification": "verified",
+              "supports": "historical_context, comparative_usage"
+            },
+            {
+              "url": "https://naob.no/ordbok/tid",
+              "verification": "verified",
+              "supports": "meaning, usage"
+            }
+          ]
+        },
+        {
+          "id": "kl-00068",
+          "expression": "Rette baker for smed",
+          "status": "utkast",
+          "origin": "fixture",
+          "sources": [
+            {
+              "url": "https://naob.no/ordbok/r%C3%A9tta",
+              "verification": "verified",
+              "supports": "meaning, origin"
+            },
+            {
+              "url": "https://snl.no/rette_baker_for_smed",
+              "verification": "verified",
+              "supports": "meaning, origin"
+            }
+          ]
+        },
+        {
+          "id": "kl-00683",
+          "expression": "Å bære nag",
+          "status": "utkast",
+          "origin": null,
+          "sources": [
+            {
+              "url": "https://naob.no/ordbok/nag",
+              "verification": "verified",
+              "supports": "meaning, usage"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "language": {
+      "entries": 4,
+      "checkedStatus": 3,
+      "meaningEvidence": 3,
+      "etymologyText": 1,
+      "etymologyEvidence": 1,
+      "linkedEntries": 1,
+      "danglingLinks": 0
+    },
+    "cliches": {
+      "entries": 5,
+      "anyVerified": 4,
+      "meaningEvidence": 3,
+      "usageEvidence": 3,
+      "originText": 2,
+      "originEvidence": 1,
+      "drafts": 5
+    }
+  }
+}

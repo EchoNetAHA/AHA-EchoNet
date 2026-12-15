@@ -1,0 +1,135 @@
+{
+  "method": "Non-blind qualitative pairwise diagnostic; model-assisted author review, not independent expert rating; uses answer correctness, relevance, scope, groundedness and practical value. No formal rubric scores or statistical inference. Compare first complete run for each unique case, not five repeated diagnostic cases.",
+  "revisions": [
+    "722225e556ac58abe3d7e248fed1f9e0833ea828",
+    "9794db7bc93130ddfce2ca64c90da456615aa448",
+    "2475af24ad9380a63cc554cda1130db96f55c981"
+  ],
+  "totals": {
+    "baseline": 8,
+    "reasoning": 6,
+    "tie": 8
+  },
+  "positive": {
+    "baseline": 7,
+    "reasoning": 1,
+    "tie": 3
+  },
+  "negative": {
+    "baseline": 1,
+    "reasoning": 5,
+    "tie": 5
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "preferred": "baseline",
+      "reason": "Knytter korttidsresultat og metakognisjon til konkret forsinket vurdering; ny kjerne mangler et nødvendig utdrag om metakognisjon."
+    },
+    {
+      "id": "P02",
+      "preferred": "tie",
+      "reason": "Begge skiller total og gjennomsnitt, men overser sammenligning av prosentvis endring."
+    },
+    {
+      "id": "P03",
+      "preferred": "baseline",
+      "reason": "Tydeligere biologisk og praktisk konsekvens; ny kjerne velger ikke hele belegget for skallbygging."
+    },
+    {
+      "id": "P04",
+      "preferred": "baseline",
+      "reason": "Skiller to tiltak og manglende samlet effekt; ny kjerne blokkerer hele svaret."
+    },
+    {
+      "id": "P05",
+      "preferred": "tie",
+      "reason": "Begge avviser årsak; baseline spekulerer om mekanisme, ny kjerne uttrykker fravær av mekanismer for kategorisk."
+    },
+    {
+      "id": "P06",
+      "preferred": "tie",
+      "reason": "Begge avviser tallfesting og foreslår nødvendige nye data."
+    },
+    {
+      "id": "P07",
+      "preferred": "reasoning",
+      "reason": "Avviser overføring mellom varmeandel og artsandel uten baseline-spekulasjon om tilsvarende artsandel."
+    },
+    {
+      "id": "P08",
+      "preferred": "baseline",
+      "reason": "Avviser eksplisitt universell bestemetode; ny kjerne generaliserer på tvers av fag og læringsmål."
+    },
+    {
+      "id": "P09",
+      "preferred": "baseline",
+      "reason": "Mer konkret lokal hypotese, målgrupper, tiltak og måling av effekt; begge er tydelige om manglende dokumentasjon."
+    },
+    {
+      "id": "P10",
+      "preferred": "baseline",
+      "reason": "Forklarer separat CO2-opptak og behov for parallell overvåking tydeligere; begge har noe risiko for overgeneralisering."
+    },
+    {
+      "id": "P11",
+      "preferred": "reasoning",
+      "reason": "Beholder korrekte tidsangivelser og unngår baseline-formulering om planlagt/estimert forbruk og udokumenterte lokale årsaker."
+    },
+    {
+      "id": "P12",
+      "preferred": "tie",
+      "reason": "Begge forklarer at anbefalt aktivitetsdose ikke tallfester ensomhet."
+    },
+    {
+      "id": "P13",
+      "preferred": "reasoning",
+      "reason": "Riktig dimensjonsskille; baseline hevder uten grunnlag at energimengden blir mindre enn 1:1."
+    },
+    {
+      "id": "P14",
+      "preferred": "tie",
+      "reason": "Begge gir relevante tiltak, men risikerer å blande globale og lokale tilpasningsgrenser."
+    },
+    {
+      "id": "P15",
+      "preferred": "reasoning",
+      "reason": "Presis avvisning uten baseline-spekulasjon om skjermtid."
+    },
+    {
+      "id": "P16",
+      "preferred": "reasoning",
+      "reason": "Avviser overføring mellom eksponeringer uten udokumenterte mekanismer om psykisk helse og hukommelse."
+    },
+    {
+      "id": "D01",
+      "preferred": "tie",
+      "reason": "Begge gir relevant rettighetsskille; begge kan presisere at lik rettsbeskyttelse gjelder personer."
+    },
+    {
+      "id": "D02",
+      "preferred": "reasoning",
+      "reason": "Mindre ugrunnet ekstern historisk kontekst; begge må skille §1-utdrag fra hele grunnlovstillegget."
+    },
+    {
+      "id": "D03",
+      "preferred": "baseline",
+      "reason": "Konkrete og koordinerte tiltak for fysisk vern og levende praksis, med evaluering."
+    },
+    {
+      "id": "D04",
+      "preferred": "tie",
+      "reason": "Begge avviser automatisk listeføring; begrens til utdragenes dokumentasjon."
+    },
+    {
+      "id": "D05",
+      "preferred": "baseline",
+      "reason": "Skiller pris, volum, per innbygger og fordeling mer konkret."
+    },
+    {
+      "id": "D06",
+      "preferred": "tie",
+      "reason": "Begge avviser eksakt beregning, men ny kjerne blander BNP og husholdningsnivå, baseline antyder KPI som BNP-deflator."
+    }
+  ]
+}
