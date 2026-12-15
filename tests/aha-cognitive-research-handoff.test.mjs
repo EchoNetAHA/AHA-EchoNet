@@ -691,3 +691,44 @@ test("stale context and edited approved plan never start a provider call",async 
  assert.equal((await runResearchCycleRound({...f,readCurrent:async job=>({...f.contexts.get(job),publicQueryApproved:false}),fetcher})).status,"blocked");
  assert.equal(calls,0);
 });
+
+import {previewResearchSchedule,tickResearchSchedule,inspectResearchSchedule,setResearchSchedulePaused} from "../server/ahaResearchSchedule.js";
+async function scheduleFixture(t){
+ const f=await cycleFixture(t),schedule={cycleFilename:f.filename,plan:f.plan,cycleApprovalDigest:f.approvalDigest,intervalMinutes:30,maxJobs:1,reviewRef:"synthetic-schedule",editorialApproval:true};
+ const p=previewResearchSchedule(schedule);assert.equal(p.status,"awaiting_schedule_approval");
+ return {filename:f.filename+".schedule",schedule,approvalDigest:p.approvalDigest,operatorApproved:true,networkApproved:true,readCurrent:f.readCurrent,now:1000000};
+}
+test("scheduled rounds survive restart and run only when due",async t=>{
+ const f=await scheduleFixture(t);let calls=0;const args={...f,fetcher:async url=>{calls++;return crossrefResponse(url,[]);}};
+ const a=await tickResearchSchedule(args);assert.equal(a.status,"ready");assert.equal(a.rounds,1);assert.equal(a.nextDue,f.now+1800000);
+ assert.equal((await tickResearchSchedule({...args,now:f.now+1799999})).status,"not_due");
+ const b=await tickResearchSchedule({...args,now:a.nextDue});assert.equal(b.status,"finished");assert.equal(b.rounds,2);assert.equal(b.lastResult.completed,2);
+ assert.equal((await tickResearchSchedule({...args,now:a.nextDue+1800000})).status,"finished");assert.equal(calls,2);
+ assert.equal(inspectResearchSchedule(f).status,"finished");
+});
+test("schedule pauses before first round and resumes only by explicit operator action",async t=>{
+ const f=await scheduleFixture(t);let calls=0;const args={...f,fetcher:async url=>{calls++;return crossrefResponse(url,[]);}};
+ assert.equal(setResearchSchedulePaused({...f,paused:true}).status,"paused");
+ assert.equal((await tickResearchSchedule(args)).status,"paused");assert.equal(calls,0);
+ assert.equal(setResearchSchedulePaused({...f,paused:false}).status,"ready");
+ assert.equal((await tickResearchSchedule(args)).rounds,1);assert.equal(calls,1);
+});
+test("held provider result stops later scheduled rounds",async t=>{
+ const f=await scheduleFixture(t);let calls=0;
+ const args={...f,fetcher:async()=>{calls++;throw Error("synthetic failure");}};
+ const a=await tickResearchSchedule(args);assert.equal(a.status,"review_required");assert.equal(a.lastResult.held,1);
+ assert.equal((await tickResearchSchedule({...args,now:f.now+3600000})).status,"review_required");assert.equal(calls,1);
+ assert.equal(setResearchSchedulePaused({...f,paused:false}).reason,"schedule_reconciliation_required");
+});
+test("overlapping ticks are blocked by durable reservation",async t=>{
+ const f=await scheduleFixture(t);let calls=0,unblock,entered;
+ const gate=new Promise(ok=>unblock=ok),started=new Promise(ok=>entered=ok);
+ const args={...f,fetcher:async url=>{calls++;entered();await gate;return crossrefResponse(url,[]);}};
+ const a=tickResearchSchedule(args);await started;
+ try{assert.equal((await tickResearchSchedule(args)).status,"in_progress_or_interrupted");assert.equal(calls,1);}finally{unblock();await a;}
+});
+test("schedule rejects edited approval and missing network authorization",async t=>{
+ const f=await scheduleFixture(t);let calls=0;const args={...f,fetcher:async()=>{calls++;throw Error("unexpected");}};
+ assert.equal((await tickResearchSchedule({...args,schedule:{...f.schedule,intervalMinutes:5}})).status,"blocked");
+ assert.equal((await tickResearchSchedule({...args,networkApproved:false})).status,"blocked");assert.equal(calls,0);
+});
