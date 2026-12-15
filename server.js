@@ -13,6 +13,7 @@ import net from "node:net";
 import { createSemanticModelHandler } from "./server/ahaSemanticModelEndpoint.js";
 import { buildRuntimeManifest } from "./server/ahaRuntimeManifest.js";
 import { classifyOpenAIError } from "./server/ahaOpenAIError.js";
+import { createResearchMapReadHandler } from "./server/ahaResearchMapReadEndpoint.mjs";
 import { createResearchSnapshotHandler } from "./server/ahaResearchSnapshotEndpoint.js";
 
 const PORT = Number(process.env.PORT || 3030);
@@ -307,6 +308,12 @@ app.use(
 );
 
 app.get("/api/aha-agent/research-snapshot",createResearchSnapshotHandler());
+
+app.get("/api/aha-agent/research-map", createResearchMapReadHandler({
+  filename: process.env.AHA_RESEARCH_MAP_EXPORT_FILE,
+  publicKey: process.env.AHA_RESEARCH_MAP_AUTH_PUBLIC_KEY,
+  operatorId: process.env.AHA_RESEARCH_MAP_OPERATOR_ID
+}));
 
 app.get("/api/aha-agent/health", (_req, res) => {
   res.json({
