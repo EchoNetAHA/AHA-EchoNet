@@ -33,7 +33,7 @@ export function renderResearchExplorer(collections){
   select("Filtrer på foreldrekilde","source",[["","Alle kilder"],...c.documents.map(d=>[d.id,d.title])],sourceId,v=>{sourceId=v;questionId="";eventIndex=0;});
   select("Forskningsspørsmål","question",view.matching.length?view.matching.map(q=>[q.id,q.question]):[["","Ingen tilknyttede spørsmål"]],questionId,v=>{questionId=v;eventIndex=0;});
   fragment.append(controls);
-  const overview=el("details",undefined,"aha-research-network");overview.open=networkOpen;overview.addEventListener("toggle",()=>{networkOpen=overview.open;});
+  const overview=el("details",undefined,"aha-research-network");overview.open=networkOpen;overview.addEventListener("toggle",()=>{if(overview.isConnected)networkOpen=overview.open;});
   overview.append(el("summary","Kunnskapsnettverk · "+network.topics.length+" temaer · "+network.edges.length+" temakoblinger"),el("p","Kun delte kilder og identiske registrerte forskningsspørsmål i dette øyeblikksbildet. Ingen slutninger om faglig likhet eller årsak.","aha-research-meta"));
   const neighbors=researchNeighbors(network,topic);
   overview.append(el("strong",c.concept));
