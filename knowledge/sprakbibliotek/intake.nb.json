@@ -36,7 +36,8 @@
     "ordskatt_24",
     "ordskatt_25",
     "ordskatt_26",
-    "ordskatt_27"
+    "ordskatt_27",
+    "ordskatt_28"
   ],
   "entries": [
     {
@@ -74115,6 +74116,1451 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01793",
+      "headword": "hulder",
+      "original_forms": [
+        "hulder"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig vesen i folketroen som holder til i berg og hauger, ofte fremstilt med kuhale.",
+      "sources": [
+        {
+          "title": "NAOB – hulder",
+          "url": "https://naob.no/ordbok/hulder",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. norrønt Huld, navn på en trollkvinne, av hylja (skjule).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hulder",
+            "url": "https://naob.no/ordbok/hulder",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01794",
+      "headword": "jotun",
+      "original_forms": [
+        "jotun",
+        "jutul"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjempe i norrøn mytologi, gjerne i strid med gudene.",
+      "sources": [
+        {
+          "title": "NAOB – jotun",
+          "url": "https://naob.no/ordbok/jotun",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        },
+        {
+          "title": "NAOB – jutul",
+          "url": "https://naob.no/ordbok/jutul",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt jǫtunn, beslektet med ete.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jotun",
+            "url": "https://naob.no/ordbok/jotun",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          },
+          {
+            "title": "NAOB – jutul",
+            "url": "https://naob.no/ordbok/jutul",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01795",
+      "headword": "gyger",
+      "original_forms": [
+        "gyger"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig jotun eller trollkvinne.",
+      "sources": [
+        {
+          "title": "NAOB – gyger",
+          "url": "https://naob.no/ordbok/gyger",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gýgr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gyger",
+            "url": "https://naob.no/ordbok/gyger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01796",
+      "headword": "draug",
+      "original_forms": [
+        "draug"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjenferd, særlig etter en druknet person; et vesen i folketroen.",
+      "sources": [
+        {
+          "title": "NAOB – draug",
+          "url": "https://naob.no/ordbok/draug",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt draugr; fjernere opphav er uviss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – draug",
+            "url": "https://naob.no/ordbok/draug",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01797",
+      "headword": "vardøger",
+      "original_forms": [
+        "vardøger"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vernende følgeånd; også et forvarsel om at noen kommer.",
+      "sources": [
+        {
+          "title": "NAOB – vardøger",
+          "url": "https://naob.no/ordbok/vard%C3%B8ger",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Jf. rekonstruerte norrøne former varðifli og varðhygli, knyttet til varða (vokte) eller vǫrðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vardøger",
+            "url": "https://naob.no/ordbok/vard%C3%B8ger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01798",
+      "headword": "vette",
+      "original_forms": [
+        "vette"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overnaturlig ånd eller vesen, ofte nær menneskenes bosteder.",
+      "sources": [
+        {
+          "title": "NAOB – vette",
+          "url": "https://naob.no/ordbok/vette",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt vættr, vettr eller véttr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vette",
+            "url": "https://naob.no/ordbok/vette",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01799",
+      "headword": "alv",
+      "original_forms": [
+        "alv"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Overnaturlig vesen i nordisk mytologi og folketro, forbundet blant annet med særskilt kunnskap.",
+      "sources": [
+        {
+          "title": "NAOB – alv",
+          "url": "https://naob.no/ordbok/alv",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt alfr; jf. engelsk elf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – alv",
+            "url": "https://naob.no/ordbok/alv",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01800",
+      "headword": "fossegrim",
+      "original_forms": [
+        "fossegrim"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vesen som ifølge folketroen bor under fosser og er en dyktig spillemann.",
+      "sources": [
+        {
+          "title": "NAOB – fossegrim",
+          "url": "https://naob.no/ordbok/fossegrim",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er samme ord som grime.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fossegrim",
+            "url": "https://naob.no/ordbok/fossegrim",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01801",
+      "headword": "gand",
+      "original_forms": [
+        "gand"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Trolldom i eldre folketro, særlig knyttet til forestillinger om samisk magi.",
+      "sources": [
+        {
+          "title": "NAOB – gand",
+          "url": "https://naob.no/ordbok/gand",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt gandr (kjepp eller tryllestav).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gand",
+            "url": "https://naob.no/ordbok/gand",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01802",
+      "headword": "volve",
+      "original_forms": [
+        "volve"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinne som i norrøn tid ble tillagt evne til å spå og utøve trolldom.",
+      "sources": [
+        {
+          "title": "NAOB – volve",
+          "url": "https://naob.no/ordbok/volve",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt vǫlva, av vǫlr (magisk stav).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – volve",
+            "url": "https://naob.no/ordbok/volve",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01803",
+      "headword": "seid",
+      "original_forms": [
+        "seid"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Norrøn rituell magi, blant annet for å få kjennskap til fremtiden.",
+      "sources": [
+        {
+          "title": "NAOB – seid",
+          "url": "https://naob.no/ordbok/seid",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt seiðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seid",
+            "url": "https://naob.no/ordbok/seid",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01804",
+      "headword": "landvette",
+      "original_forms": [
+        "landvette"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ånd som ifølge folketroen verner et landområde og dets innbyggere.",
+      "sources": [
+        {
+          "title": "NAOB – landvette",
+          "url": "https://naob.no/ordbok/landvette",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt landvættr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landvette",
+            "url": "https://naob.no/ordbok/landvette",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01805",
+      "headword": "fylgje",
+      "original_forms": [
+        "fylgje"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig verneånd som i folketroen følger en person eller slekt.",
+      "sources": [
+        {
+          "title": "NAOB – fylgje",
+          "url": "https://naob.no/ordbok/fylgje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt fylgja, grunnbetydning det å følge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fylgje",
+            "url": "https://naob.no/ordbok/fylgje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01806",
+      "headword": "hamram",
+      "original_forms": [
+        "hamram"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som ifølge norrøne forestillinger kan skifte skikkelse og få overnaturlig styrke.",
+      "sources": [
+        {
+          "title": "NAOB – hamram",
+          "url": "https://naob.no/ordbok/hamram",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hamrammr, av hamr og rammr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hamram",
+            "url": "https://naob.no/ordbok/hamram",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01807",
+      "headword": "hamskifte",
+      "original_forms": [
+        "hamskifte"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skifte av ytre ham; overført en grunnleggende endring av vesen eller karakter.",
+      "sources": [
+        {
+          "title": "NAOB – hamskifte",
+          "url": "https://naob.no/ordbok/hamskifte",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01808",
+      "headword": "bytting",
+      "original_forms": [
+        "bytting"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Barn som ifølge folketroen var satt i stedet for et menneskebarn av de underjordiske.",
+      "sources": [
+        {
+          "title": "NAOB – bytting",
+          "url": "https://naob.no/ordbok/bytting",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av bytte og suffikset -ing; jf. norrønt skiptingr og vixlingr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bytting",
+            "url": "https://naob.no/ordbok/bytting",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01809",
+      "headword": "skrømt",
+      "original_forms": [
+        "skrømt"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spøkeri eller uhyggelige syner og lyder forbundet med overnaturlige forestillinger.",
+      "sources": [
+        {
+          "title": "NAOB – skrømt",
+          "url": "https://naob.no/ordbok/skr%C3%B8mt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv til skrømte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skrømt",
+            "url": "https://naob.no/ordbok/skr%C3%B8mt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01810",
+      "headword": "gjenferd",
+      "original_forms": [
+        "gjenferd"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skikkelse av en avdød som ifølge folketro viser seg igjen.",
+      "sources": [
+        {
+          "title": "NAOB – gjenferd",
+          "url": "https://naob.no/ordbok/gjenferd",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av gjen- og ferd; grunnbetydningen er å ferdes på ny.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjenferd",
+            "url": "https://naob.no/ordbok/gjenferd",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01811",
+      "headword": "norne",
+      "original_forms": [
+        "norne"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig skjebneguddom i norrøn mytologi.",
+      "sources": [
+        {
+          "title": "NAOB – norne",
+          "url": "https://naob.no/ordbok/norne",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt norn, flertall nornir.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – norne",
+            "url": "https://naob.no/ordbok/norne",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01812",
+      "headword": "valkyrje",
+      "original_forms": [
+        "valkyrje"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig mytologisk skikkelse som avgjør hvem som faller i kamp og kommer til Valhall.",
+      "sources": [
+        {
+          "title": "NAOB – valkyrje",
+          "url": "https://naob.no/ordbok/valkyrje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt valkyrja, av valr og et ord beslektet med kåre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – valkyrje",
+            "url": "https://naob.no/ordbok/valkyrje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01813",
+      "headword": "einherje",
+      "original_forms": [
+        "einherje"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fallen kriger som ifølge norrøn mytologi lever videre i Valhall.",
+      "sources": [
+        {
+          "title": "NAOB – einherje",
+          "url": "https://naob.no/ordbok/einherje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt flertall einherjar, opprinnelig om krigere i samme hær.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – einherje",
+            "url": "https://naob.no/ordbok/einherje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01814",
+      "headword": "ragnarok",
+      "original_forms": [
+        "ragnarok"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Verdens undergang etter kampen mellom guder og jotner i norrøn mytologi.",
+      "sources": [
+        {
+          "title": "NAOB – ragnarok",
+          "url": "https://naob.no/ordbok/ragnarok",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt ragnarǫk, av ragna (gudenes) og rǫk (skjebne eller utvikling).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ragnarok",
+            "url": "https://naob.no/ordbok/ragnarok",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01815",
+      "headword": "blot",
+      "original_forms": [
+        "blot"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Religiøs ofring eller offerfest i førkristen nordisk tradisjon.",
+      "sources": [
+        {
+          "title": "NAOB – blot",
+          "url": "https://naob.no/ordbok/blot",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt blót, til blóta.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – blot",
+            "url": "https://naob.no/ordbok/blot",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01816",
+      "headword": "jærtegn",
+      "original_forms": [
+        "jærtegn"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kjennemerke som beviser noe, eller et under eller varsel tillagt overnaturlig betydning.",
+      "sources": [
+        {
+          "title": "NAOB – jærtegn",
+          "url": "https://naob.no/ordbok/j%C3%A6rtegn",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gammeldansk iærtægn, tilsvarende norrønt jarteign, jartegn og jartein.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jærtegn",
+            "url": "https://naob.no/ordbok/j%C3%A6rtegn",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01817",
+      "headword": "hamløper",
+      "original_forms": [
+        "hamløper"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Menneske som ifølge folketro kan anta en annen, gjerne dyrisk, skikkelse.",
+      "sources": [
+        {
+          "title": "NAOB – hamløper",
+          "url": "https://naob.no/ordbok/haml%C3%B8per",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av ham og løper; jf. norrønt hamhleypa.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hamløper",
+            "url": "https://naob.no/ordbok/haml%C3%B8per",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01818",
+      "headword": "huldrefolk",
+      "original_forms": [
+        "huldrefolk",
+        "hulderfolk"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for de underjordiske i norsk folketro.",
+      "sources": [
+        {
+          "title": "NAOB – huldrefolk",
+          "url": "https://naob.no/ordbok/huldrefolk",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01819",
+      "headword": "gjenganger",
+      "original_forms": [
+        "gjenganger"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avdød som etter folketroen går igjen; overført noe som stadig vender tilbake.",
+      "sources": [
+        {
+          "title": "NAOB – gjenganger",
+          "url": "https://naob.no/ordbok/gjenganger",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Av gjen- og ganger.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjenganger",
+            "url": "https://naob.no/ordbok/gjenganger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01820",
+      "headword": "tuss",
+      "original_forms": [
+        "tuss",
+        "tusse"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Jotun i norrøn mytologi eller et medlem av de underjordiske i folketroen.",
+      "sources": [
+        {
+          "title": "NAOB – tuss",
+          "url": "https://naob.no/ordbok/tuss",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þurs eller þuss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tuss",
+            "url": "https://naob.no/ordbok/tuss",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01821",
+      "headword": "galder",
+      "original_forms": [
+        "galder"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sang eller formel tillagt magisk virkning i norrøn tid.",
+      "sources": [
+        {
+          "title": "NAOB – galder",
+          "url": "https://naob.no/ordbok/galder_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt galdr, til gala (gale).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – galder",
+            "url": "https://naob.no/ordbok/galder_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01822",
+      "headword": "hamingje",
+      "original_forms": [
+        "hamingje"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig følgeånd som i norrøn tro styrer skjebnen og bringer lykke.",
+      "sources": [
+        {
+          "title": "NAOB – hamingje",
+          "url": "https://naob.no/ordbok/hamingje",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt hamingja, til hamr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hamingje",
+            "url": "https://naob.no/ordbok/hamingje",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01823",
+      "headword": "dis",
+      "original_forms": [
+        "dis"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvinnelig guddom i norrøn mytologi, blant annet en beskytter av ætten.",
+      "sources": [
+        {
+          "title": "NAOB – dis",
+          "url": "https://naob.no/ordbok/dis_3",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt dís.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dis",
+            "url": "https://naob.no/ordbok/dis_3",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01824",
+      "headword": "nøkk",
+      "original_forms": [
+        "nøkk"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vannvesen som ifølge folketroen holder til i elver og innsjøer.",
+      "sources": [
+        {
+          "title": "NAOB – nøkk",
+          "url": "https://naob.no/ordbok/n%C3%B8kk_2",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt nykr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – nøkk",
+            "url": "https://naob.no/ordbok/n%C3%B8kk_2",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01825",
+      "headword": "bergta",
+      "original_forms": [
+        "bergta"
+      ],
+      "batches": [
+        "ordskatt_28"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I folketro: lokke et menneske inn i berget og holde det fanget; overført fortrylle eller fascinere.",
+      "sources": [
+        {
+          "title": "NAOB – bergta",
+          "url": "https://naob.no/ordbok/bergta",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -74183,7 +75629,8 @@
     "ordskatt_24": "Ordskatten – norsk matkultur og matlaging",
     "ordskatt_25": "Ordskatten – klær, tekstiler, søm og veving",
     "ordskatt_26": "Ordskatten – handel, pengevesen og markedsplasser",
-    "ordskatt_27": "Ordskatten – rettsvesen, tingordninger og samfunnsstyring"
+    "ordskatt_27": "Ordskatten – rettsvesen, tingordninger og samfunnsstyring",
+    "ordskatt_28": "Ordskatten – folketro, mytologi og forestillingsverden"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
