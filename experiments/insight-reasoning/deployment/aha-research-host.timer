@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the bounded AHA research host every 30 minutes
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+Persistent=true
+AccuracySec=1min
+Unit=aha-research-host.service
+
+[Install]
+WantedBy=timers.target

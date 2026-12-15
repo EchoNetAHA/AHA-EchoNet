@@ -1,0 +1,47 @@
+.aha-research-snapshot { min-width: 0; overflow-wrap: anywhere; }
+.aha-research-snapshot h2 { margin-top: 0; }
+.aha-research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.aha-research-actions input { max-width: 100%; min-width: 0; }
+.aha-research-meta { font-size: .88rem; opacity: .8; }
+.aha-research-collection { border-top: 1px solid currentColor; padding: .8rem 0; }
+.aha-research-question { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: .6rem; padding: .7rem; margin: .5rem 0; }
+.aha-research-question summary { cursor: pointer; font-weight: 600; }
+.aha-research-question p, .aha-research-trail { font-size: .9rem; }
+.aha-research-trail li { margin: .35rem 0; }
+.aha-research-sources { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding-left: 1.2rem; }
+
+.aha-research-work { margin-block: .8rem; min-width: 0; }
+.aha-research-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 9rem),1fr)); gap: .5rem; margin-block: .75rem; }
+.aha-research-metrics > div { border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .55rem; padding: .6rem; min-width: 0; }
+.aha-research-metrics dt { font-size: .82rem; line-height: 1.3; }
+.aha-research-metrics dd { font-size: 1.45rem; font-weight: 650; margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+.aha-research-work-details summary { cursor: pointer; font-weight: 600; }
+.aha-research-work-counts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,auto); gap: .35rem .75rem; font-size: .88rem; }
+.aha-research-work-counts dd { margin: 0; text-align: right; }
+
+.aha-research-explorer { margin-block: .8rem; min-width: 0; }
+.aha-research-explorer button { white-space: normal; max-width: 100%; min-height: 2.75rem; }
+.aha-research-explorer-content { padding-block: .65rem; }
+.aha-research-explorer-content[hidden] { display: none; }
+.aha-research-explorer-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .65rem; }
+.aha-research-explorer-controls label { min-width: 0; display: grid; gap: .25rem; font-size: .85rem; }
+.aha-research-explorer-controls select { width: 100%; min-width: 0; max-width: 100%; min-height: 2.75rem; font: inherit; }
+.aha-research-focus-map,.aha-research-focus-path { border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .7rem; padding: .75rem; margin-top: .75rem; min-width: 0; }
+.aha-research-focus-map h4,.aha-research-focus-path h4 { margin-top: 0; }
+.aha-research-focus-question { border: 1px solid currentColor; border-radius: .55rem; padding: .65rem; text-align: center; }
+.aha-research-focus-question p { margin-bottom: 0; }
+.aha-research-focus-parents { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 7rem),1fr)); gap: .5rem; padding-top: .9rem; position: relative; }
+.aha-research-focus-parents::before { content: ""; position: absolute; top: 0; height: .9rem; border-left: 1px solid currentColor; left: 50%; }
+.aha-research-focus-parents button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 700; }
+.aha-research-focus-links,.aha-research-focus-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .65rem; }
+.aha-research-focus-links { font-size: .85rem; }
+.aha-research-focus-nav label { flex: 1 1 100%; display: grid; gap: .3rem; font-size: .85rem; min-width: 0; }
+.aha-research-focus-nav input { width: 100%; min-width: 0; }
+.aha-research-focus-event { border-inline-start: 3px solid currentColor; padding-inline-start: .7rem; }
+
+.aha-research-network { margin-top: .75rem; padding: .7rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .7rem; min-width: 0; }
+.aha-research-network summary { cursor: pointer; font-weight: 600; }
+.aha-research-network-neighbors { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .5rem; margin-top: .65rem; }
+.aha-research-network-neighbor { min-width: 0; padding: .55rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .55rem; }
+.aha-research-network-neighbor > button { width: 100%; text-align: left; }
+.aha-research-network-neighbor ul { font-size: .85rem; padding-inline-start: 1.15rem; }
