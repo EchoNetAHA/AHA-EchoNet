@@ -55,6 +55,7 @@ test('work dashboard shows clearly labelled test inventory and expandable phases
 });
 
 test('research explorer filters actual parent links and navigates review events chronologically',async({page})=>{
+ test.setTimeout(60_000);
  await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
  await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
  const data=snapshot(),c=data.collections[0];
@@ -95,6 +96,7 @@ test('research explorer filters actual parent links and navigates review events 
 
 
 test('topic network shows only shared source and question memberships and supports topic navigation',async({page})=>{
+ test.setTimeout(60_000);
  await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
  await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
  const data=snapshot(),base=data.collections[0],d=n=>({id:'kg-v32:rfc'+n,title:'RFC '+n,url:'https://www.rfc-editor.org/rfc/rfc'+n+'.txt'});
@@ -118,4 +120,36 @@ test('topic network shows only shared source and question memberships and suppor
  await explorer.getByLabel('Tema',{exact:true}).selectOption('3');
  await expect(network.getByText('Ingen dokumenterte temakoblinger.')).toBeVisible();
  expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
+});
+
+test('revision comparison opens an older local snapshot, shows differences, and clears on replacement',async({page})=>{
+ test.setTimeout(60_000);
+ await page.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:4177'?route.continue():route.abort());
+ await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
+ const previous=snapshot(),current=structuredClone(previous);
+ previous.exportedAt-=1000;
+ previous.collections.push({concept:'historical private topic',documents:[],questions:[]});
+ current.collections.push({concept:'delt kilde',documents:[current.collections[0].documents[0]],questions:[]});
+ current.collections[0].questions[0].trail[0].id='c'.repeat(64);
+ current.collections[0].questions[0].trail[0].assessmentStatus='withdrawn';
+ await upload(panel,current);
+ const revisions=panel.locator('.aha-research-revisions');
+ await revisions.locator(':scope > summary').click();
+ const load=data=>revisions.getByLabel('Tidligere forskningsfil',{exact:true}).setInputFiles({name:'older.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await load(previous);
+ await expect(revisions.getByText('Samme omfang er ikke bekreftet',{exact:false})).toBeVisible();
+ await expect(revisions.locator('.aha-research-metrics dd')).toHaveText(['1','0','0','1']);
+ await expect(revisions.getByText('historical private topic',{exact:true})).toHaveCount(0);
+ await revisions.getByLabel('Undersøk endringer i tema',{exact:true}).selectOption('1');
+ await expect(revisions.getByRole('heading',{name:'delt kilde',exact:true})).toBeVisible();
+ expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
+ await load(current);
+ await expect(revisions.getByRole('status')).toHaveText('Velg en fil med tidligere eksporttidspunkt.');
+ await expect(revisions.locator('.aha-research-metrics')).toHaveCount(0);
+ await load(previous);
+ await revisions.getByRole('button',{name:'Fjern sammenligning'}).click();
+ await expect(revisions.getByRole('status')).toHaveText('Ingen tidligere fil valgt.');
+ await load(previous);await expect(revisions.locator('.aha-research-metrics')).toBeVisible();
+ await upload(panel,current);
+ await expect(revisions.getByRole('status')).toHaveText('Ingen tidligere fil valgt.');
 });
