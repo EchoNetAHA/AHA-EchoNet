@@ -1,0 +1,84 @@
+"""Inspect bounded JATS bytes without network or external entity processing."""
+import json
+import hashlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+def inspect(raw, doi, pmcid, extract=False):
+    if not 0 < len(raw) <= 4000000:
+        raise ValueError("size")
+    text = raw.decode("utf-8", errors="strict")
+    # Reject DTD internal subsets and all entity declarations; ElementTree
+    # does not resolve external DTDs. Unsupported entities fail closed.
+    if re.search(r"<!ENTITY|<!DOCTYPE[^>]*\[", text, re.I | re.S):
+        raise ValueError("unsafe_xml")
+    article = ET.fromstring(text)
+    if article.tag != "article":
+        raise ValueError("article_root")
+    meta = article.find("./front/article-meta")
+    body = article.find("./body")
+    if meta is None or body is None or not "".join(body.itertext()).strip():
+        raise ValueError("missing_body")
+    ids = {}
+    for item in meta.findall("./article-id"):
+        kind = item.get("pub-id-type")
+        ids.setdefault(kind, set()).add("".join(item.itertext()).strip().lower())
+    if ids.get("doi") != {doi.lower()}:
+        raise ValueError("doi_identity")
+    pmc_ids = ids.get("pmc", set()) | ids.get("pmcid", set())
+    if not pmc_ids or {v.removeprefix("pmc") for v in pmc_ids} != {pmcid[3:]}:
+        raise ValueError("pmc_identity")
+    allowed = {
+        "https://creativecommons.org/licenses/by/4.0": "CC-BY-4.0",
+        "https://creativecommons.org/publicdomain/zero/1.0": "CC0-1.0",
+    }
+    licences = []
+    for licence in meta.findall("./permissions/license"):
+        href = licence.get("{http://www.w3.org/1999/xlink}href", "").rstrip("/")
+        # Recognize the historical HTTP spelling of the same CC URI.
+        if href.startswith("http://creativecommons.org/"):
+            href = "https://" + href[len("http://"):]
+        if href not in allowed:
+            raise ValueError("unsupported_license")
+        licences.append(allowed[href])
+    if len(set(licences)) != 1:
+        raise ValueError("missing_or_conflicting_license")
+    result = {"doi": doi, "pmcid": pmcid, "license": licences[0]}
+    if extract:
+        blocks = []
+        omitted = 0
+        skipped = {"fig", "table-wrap", "supplementary-material", "ref-list",
+                   "fn-group", "boxed-text", "media", "alternatives", "license"}
+        def walk(node, section=()):
+            nonlocal omitted
+            if node.tag in skipped:
+                return
+            if node.tag == "sec":
+                title = node.find("title")
+                if title is not None:
+                    label = re.sub(r"\s+", " ", "".join(title.itertext())).strip()
+                    if label:
+                        section = (*section, label[:120])[-8:]
+            if node.tag == "p":
+                # Only simple paragraph content; embedded figures, tables,
+                # math or other non-text structures are not flattened.
+                if any(c.tag not in {"italic", "bold", "underline", "sup", "sub", "xref", "ext-link", "named-content", "sc", "monospace"} for c in node.iter() if c is not node):
+                    omitted += 1
+                    return
+                text = re.sub(r"\s+", " ", "".join(node.itertext())).strip()
+                if not 12 <= len(text) <= 2000 or len(blocks) >= 256:
+                    omitted += 1
+                    return
+                index = len(blocks) + 1
+                blocks.append({"id": f"{pmcid}:{index}", "section": list(section),
+                               "text": text, "sha256": hashlib.sha256(text.encode()).hexdigest()})
+                return
+            for child in node:
+                walk(child, section)
+        walk(body)
+        result.update({"blocks": blocks, "omittedParagraphs": omitted, "coverage": "partial-body-paragraphs"})
+    return result
+
+if __name__ == "__main__":
+    print(json.dumps(inspect(sys.stdin.buffer.read(4000001), sys.argv[1], sys.argv[2], len(sys.argv) == 4 and sys.argv[3] == "blocks"), ensure_ascii=False))

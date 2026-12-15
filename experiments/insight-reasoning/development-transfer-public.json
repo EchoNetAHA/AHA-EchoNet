@@ -1,0 +1,140 @@
+[
+  {
+    "id": "D01",
+    "domain": "historie og rettigheter",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Hvorfor er avskaffelse av slaveri og konstitusjonelt statsborgerskap to forskjellige historiske rettighetsendringer?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.archives.gov/milestone-documents/13th-amendment",
+        "text": "Det trettende grunnlovstillegget ble ratifisert i 1865. Det forbød slaveri og ufrivillig tjeneste, med unntak for straff etter rettmessig domfellelse.",
+        "section": "Section 1",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.archives.gov/milestone-documents/14th-amendment",
+        "text": "Det fjortende grunnlovstillegget ble ratifisert i 1868. Det fastsatte statsborgerskap for personer født eller naturalisert i USA og underlagt landets jurisdiksjon. Delstatene ble pålagt å respektere rettssikkerhet og lik rettsbeskyttelse.",
+        "section": "Section 1",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "domain": "historie og rettigheter",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Beviser disse grunnlovstilleggene at alle tidligere slaver hadde uhindret stemmerett i 1868?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.archives.gov/milestone-documents/13th-amendment",
+        "text": "Det trettende grunnlovstillegget ble ratifisert i 1865. Det forbød slaveri og ufrivillig tjeneste, med unntak for straff etter rettmessig domfellelse.",
+        "section": "Section 1",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.archives.gov/milestone-documents/14th-amendment",
+        "text": "Det fjortende grunnlovstillegget ble ratifisert i 1868. Det fastsatte statsborgerskap for personer født eller naturalisert i USA og underlagt landets jurisdiksjon. Delstatene ble pålagt å respektere rettssikkerhet og lik rettsbeskyttelse.",
+        "section": "Section 1",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "domain": "kulturarv",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Hvordan kan et kulturvernprosjekt skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://whc.unesco.org/en/conventiontext",
+        "text": "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi.",
+        "section": "Article 1",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://ich.unesco.org/convention",
+        "text": "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn. Vern omfatter blant annet dokumentasjon, videreføring og revitalisering.",
+        "section": "Article 2",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "domain": "kulturarv",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Kan vi slutte at alle tradisjoner i en bygning på verdensarvlisten automatisk er oppført på en immateriell kulturarvliste?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://whc.unesco.org/en/conventiontext",
+        "text": "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi.",
+        "section": "Article 1",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://ich.unesco.org/convention",
+        "text": "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn. Vern omfatter blant annet dokumentasjon, videreføring og revitalisering.",
+        "section": "Article 2",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "domain": "økonomi og måleforståelse",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Hvorfor kan prisvekst og vekst i nominelt BNP ikke alene dokumentere at befolkningens materielle levestandard har økt?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+        "text": "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester. Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter.",
+        "section": "CPI FAQ",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+        "text": "Nominelt BNP måles med prisene i den aktuelle perioden. Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid.",
+        "section": "Real and nominal GDP",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "domain": "økonomi og måleforståelse",
+    "public_sources": true,
+    "source_representation": "redaksjonell norsk parafrase av offentlig kilde; ordrett kontroll gjelder forsøksmaterialet",
+    "question": "Kan den amerikanske konsumprisindeksen alene brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+        "text": "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester. Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter.",
+        "section": "CPI FAQ",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+        "text": "Nominelt BNP måles med prisene i den aktuelle perioden. Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid.",
+        "section": "Real and nominal GDP",
+        "verified_on": "2026-12-13"
+      }
+    ]
+  }
+]
