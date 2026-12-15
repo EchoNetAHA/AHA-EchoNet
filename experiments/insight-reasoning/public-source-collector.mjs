@@ -2,10 +2,19 @@
 // No user-supplied URLs, redirects, credentials, crawling or HTML execution.
 import {createHash} from "node:crypto";
 import {mkdir,open,readFile} from "node:fs/promises";
+import {readFileSync} from "node:fs";
 import {join} from "node:path";
-const catalog=Object.freeze({
- "epa-adapting-heat":Object.freeze({url:"https://www.epa.gov/heatislands/adapting-heat",publisher:"US Environmental Protection Agency",originGroup:"US EPA",title:"Adapting to Heat"})
-});
+const catalog=Object.freeze(JSON.parse(readFileSync(new URL("./public-source-catalog.json",import.meta.url),"utf8")));
+export function publicSourceEntry(id){
+ return typeof id==="string"&&Object.hasOwn(catalog,id)?structuredClone(catalog[id]):null;
+}
+// Lexical discovery within the reviewed local catalog only. No search-provider
+// call, relevance certification, source independence or automatic execution.
+export function discoverCatalogSources({question,excludedUrls=[],limit=4}={}){
+ if(typeof question!=="string"||!question.trim()||question.length>4000||!Array.isArray(excludedUrls)||excludedUrls.length>64||excludedUrls.some(x=>typeof x!=="string")||!Number.isInteger(limit)||limit<1||limit>12)fail("invalid_catalog_discovery");
+ const words=new Set(question.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+ return Object.entries(catalog).filter(([,s])=>!excludedUrls.includes(s.url)).map(([id,s])=>({id,...structuredClone(s),matchedTopics:s.topics.filter(t=>words.has(t)),status:"candidate-awaiting-editorial-review"})).filter(s=>s.matchedTopics.length).sort((a,b)=>b.matchedTopics.length-a.matchedTopics.length||a.id.localeCompare(b.id)).slice(0,limit);
+}
 const MAX_BYTES=512000;
 const fail=s=>{throw Error(s)};
 export function normalizeSourcePlan(ids,budget){

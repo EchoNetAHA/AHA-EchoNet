@@ -12,7 +12,7 @@ from pathlib import Path
 
 MAX_BYTES = 512000
 PINNED_SOURCE = "epa-adapting-heat"
-PINNED_URL = "https://www.epa.gov/heatislands/adapting-heat"
+CATALOG = json.loads(Path(__file__).with_name("public-source-catalog.json").read_text(encoding="utf-8"))
 
 class ArticleParser(HTMLParser):
     def __init__(self):
@@ -61,20 +61,26 @@ class ArticleParser(HTMLParser):
         self.tag = None
         self.parts = []
 
-def extract(archive_root, journal_id=None):
+def extract(archive_root, journal_id=None, source_id=PINNED_SOURCE):
+    if source_id not in CATALOG:
+        raise ValueError("unsupported_source")
+    entry = CATALOG[source_id]
     root = Path(archive_root)
     journal = json.loads((root / "research.json").read_text(encoding="utf-8"))
     if journal.get("schema") != "aha_research_worker_journal_v1":
         raise ValueError("invalid_journal")
     rows = [r for r in journal.get("rows", []) if r.get("state") == "collected" and (journal_id is None or r.get("id") == journal_id)]
-    if len(rows) != 1 or rows[0].get("sourcePlan") != [PINNED_SOURCE]:
+    if len(rows) != 1:
+        raise ValueError("invalid_collected_plan")
+    plan = rows[0].get("sourcePlan")
+    if not isinstance(plan, list) or not 1 <= len(plan) <= 12 or any(not isinstance(s, str) or s not in CATALOG for s in plan) or plan != sorted(set(plan)) or source_id not in plan:
         raise ValueError("invalid_collected_plan")
     receipts = rows[0].get("receipts", [])
-    if len(receipts) != 1:
+    if not isinstance(receipts, list) or len(receipts) != len(plan) or [r.get("source_id") for r in receipts] != plan:
         raise ValueError("invalid_receipts")
-    receipt = receipts[0]
+    receipt = receipts[plan.index(source_id)]
     sha = receipt.get("sha256", "")
-    if receipt.get("source_id") != PINNED_SOURCE or not re.fullmatch(r"[a-f0-9]{64}", sha) or receipt.get("archive_ref") != sha + ".source":
+    if receipt.get("source_id") != source_id or not re.fullmatch(r"[a-f0-9]{64}", sha) or receipt.get("archive_ref") != sha + ".source":
         raise ValueError("invalid_receipt")
     path = root / "raw-sources" / (sha + ".source")
     with path.open("rb") as f:
@@ -96,18 +102,18 @@ def extract(archive_root, journal_id=None):
         if len(blocks) >= 128:
             raise ValueError("block_budget_exceeded")
         index = len(blocks) + 1
-        blocks.append({"id": f"{PINNED_SOURCE}:{index}", "locator": {"heading": heading, "block_index": index},
+        blocks.append({"id": f"{source_id}:{index}", "locator": {"heading": heading, "block_index": index},
                        "text": text, "text_sha256": hashlib.sha256(text.encode()).hexdigest()})
     return {"schema": "aha_archived_source_blocks_v1", "source": {
-        "id": PINNED_SOURCE, "url": PINNED_URL, "publisher": "US EPA",
+        "id": source_id, "url": entry["url"], "publisher": entry["originGroup"],
         "sha256": sha, "bytes": len(raw), "retrieved_at": receipt["retrieved_at"]},
         "blocks": blocks, "extraction": "main-htmlparser-whitespace-normalized",
         "semantic_status": "not_reviewed", "publication_allowed": False}
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
-        raise SystemExit("usage: extract-archived-source.py archive-directory output.json [journal-id]")
-    result = extract(sys.argv[1], sys.argv[3] if len(sys.argv) == 4 else None)
+    if len(sys.argv) not in (3, 4, 5):
+        raise SystemExit("usage: extract-archived-source.py archive-directory output.json [journal-id] [source-id]")
+    result = extract(sys.argv[1], sys.argv[3] if len(sys.argv) >= 4 else None, sys.argv[4] if len(sys.argv) == 5 else PINNED_SOURCE)
     if sys.argv[2] == "-":
         print(json.dumps(result, ensure_ascii=False))
         raise SystemExit(0)

@@ -335,3 +335,14 @@ test("history replay detects reordered steps and changed archived bytes",async t
  const r=await replayMechanismHistory(options);
  assert.equal(r.status,"blocked");assert.equal(r.verified_count,0);assert.equal(r.catalog,undefined);
 });
+
+test("multiple catalog sources are archived and individually returned; original basis is not new evidence",async t=>{
+ const f=await fixture(t),c={...await context(),sourcePlan:["epa-adapting-heat","cdc-heat-older-adults"],sourceBudget:2};
+ await f.journal.enqueue(c);let calls=0;
+ const result=await runSourceCollectionRound(f.journal,[c],{archiveDirectory:join(f.directory,"raw-sources"),networkApproved:true,fetcher:async()=>{calls++;return new Response("<main><p>"+returnedText+"</p></main>",{headers:{"content-type":"text/html"}});}});
+ assert.equal(result.archived,2);assert.equal(calls,2);
+ const review={question:c.agenda.rows[0].question,reviewer_id:"test-editor",review_id:"test-review",statement:"Synthetic capacity claim.",reason:"Synthetic assessment.",relation:"supports",strength:"observation",scope:{population:"test",setting:"test",outcome:"test",period:"test",condition:"test"},locator:{block_id:"epa-adapting-heat:1",block_sha256:createHash("sha256").update(returnedText).digest("hex"),offset:0,length:returnedText.length,quote:returnedText}};
+ const input={archiveRoot:f.directory,context:c,source_id:"epa-adapting-heat",review,editorialApproval:true};
+ assert.equal((await reviewCollectedSource(input)).status,"editorial_assessment_ready_for_review");
+ assert.equal((await reviewCollectedSource({...input,source_id:"cdc-heat-older-adults",review:{...review,locator:{...review.locator,block_id:"cdc-heat-older-adults:1"}}})).reason,"source_already_in_original_basis");
+});
