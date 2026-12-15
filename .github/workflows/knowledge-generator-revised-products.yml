@@ -1,0 +1,40 @@
+name: Knowledge generator public revised products
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-generator-revised-products.yml'
+      - 'scripts/knowledge-generator-revised-products.cjs'
+      - 'data/kunnskapsgenerator/revised-editorial-draft.v40.json'
+permissions:
+  contents: read
+jobs:
+  revised-products:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Bind authored educational products to actual source evidence
+        run: |
+          set -euo pipefail
+          umask 077
+          node tests/aha-kunnskapsgenerator-revised-products-v40.test.cjs
+          D="$RUNNER_TEMP/kg-products"
+          node scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first-level.json"
+          done
+          node scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second-level.json"
+          node scripts/knowledge-generator-revised-products.cjs "$D" > "$RUNNER_TEMP/kg-products.json"
+          node scripts/knowledge-generator-revised-products.cjs "$D" > "$RUNNER_TEMP/kg-products-replay.json"
+          cmp "$RUNNER_TEMP/kg-products.json" "$RUNNER_TEMP/kg-products-replay.json"
+          node -e 'const x=require(process.argv[1]);if(x.summary.products!==17||x.summary.coveredProposals!==9||x.summary.sourceVersions!==4||x.summary.modelGeneratedProducts!==0||x.modelCalls!==0||x.publicationAllowed!==false||x.products.some(p=>p.status!=="awaiting-independent-review"||p.writeEnabled!==false||p.provenance.some(r=>!r.anchorDigest||!r.contextDigest)))process.exit(1);console.log(JSON.stringify({title:x.title,summary:x.summary,packageDigest:x.packageDigest,productIds:x.products.map(p=>p.id)},null,2))' "$RUNNER_TEMP/kg-products.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-generator-revised-products
+          path: ${{ runner.temp }}/kg-products.json
+          retention-days: 14
