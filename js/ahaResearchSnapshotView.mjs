@@ -1,4 +1,5 @@
 import {validateResearchSnapshot} from "./ahaResearchSnapshotContract.mjs";
+import {renderResearchExplorer} from "./ahaResearchSnapshotExplorer.mjs";
 import {fetchOwnedResearchSnapshot} from "./ahaResearchSnapshotClient.mjs";
 const states={proposed:"Forslag",queued:"I kø",collecting:"Innhenting",review:"Til vurdering"};
 const outcomes={supports:"Støtter",qualifies:"Nyanserer",contradicts:"Motsier",unrelated:"Urelatert",insufficient:"Utilstrekkelig"};
@@ -68,6 +69,7 @@ export function mountResearchSnapshot(root){
  function render(snapshot,fromServer){
    const fragment=document.createDocumentFragment();
    if(snapshot.workStatus)fragment.append(renderWorkStatus(snapshot.workStatus));
+   if(snapshot.collections.length)fragment.append(renderResearchExplorer(snapshot.collections));
    for(const c of snapshot.collections){
     const section=el("section",undefined,"aha-research-collection");
     section.append(el("h3",c.concept),el("p",c.documents.length+" kilder · "+c.questions.length+" forskningsspørsmål","aha-research-meta"));
