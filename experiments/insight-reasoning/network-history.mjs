@@ -13,8 +13,8 @@ const stamp=x=>Number.isSafeInteger(x)&&x>=0&&x<=8_640_000_000_000_000;
 const modeOk=m=>["public-read-only-continuation","injected-test"].includes(m);
 const mac=(key,domain,x)=>createHmac("sha256",key).update(JSON.stringify([domain,x])).digest("hex");
 const sorted=x=>[...x].sort();
-const keys=["topics","sources","questions","edges","questionStates","parentSets","reviewEvents","reviewStates"];
-const limits={topics:64,sources:4096,questions:512,edges:2016,questionStates:512,parentSets:512,reviewEvents:2048,reviewStates:2048};
+const keys=["topics","sources","questions","edges","edgeSets","questionStates","parentSets","reviewEvents","reviewStates"];
+const limits={topics:64,sources:4096,questions:512,edges:2016,edgeSets:2016,questionStates:512,parentSets:512,reviewEvents:2048,reviewStates:2048};
 const MAX=2_000_000;
 async function privateRead(path,max){
  const f=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
@@ -61,6 +61,7 @@ function project(snapshot,key){
   const pair=sorted([network.topics[e.from].concept,network.topics[e.to].concept]);
   // edge identity remains stable when the membership explaining it changes.
   add("edges",pair);
+  add("edgeSets",[pair,sorted(e.sources.map(d=>JSON.stringify([d.id,d.url]))),sorted(e.questions.map(q=>JSON.stringify([q.id,q.question,q.state])))]);
  }
  return Object.fromEntries(keys.map(k=>[k,sorted(result[k])]));
 }
