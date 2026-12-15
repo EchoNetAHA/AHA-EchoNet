@@ -48,7 +48,8 @@
     "ordskatt_36",
     "ordskatt_37",
     "ordskatt_38",
-    "ordskatt_39"
+    "ordskatt_39",
+    "ordskatt_40"
   ],
   "entries": [
     {
@@ -93984,6 +93985,822 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02262",
+      "headword": "kvernkall",
+      "original_forms": [
+        "kvernkall"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vannhjul som overfører kraft til en kvernstein via en aksling.",
+      "sources": [
+        {
+          "title": "NAOB – kvernkall",
+          "url": "https://naob.no/ordbok/kvernkall",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er kall.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kvernkall",
+            "url": "https://naob.no/ordbok/kvernkall",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02263",
+      "headword": "kvernstein",
+      "original_forms": [
+        "kvernstein",
+        "kvernsten"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "En av steinene som maler kornet i en kvern.",
+      "sources": [
+        {
+          "title": "NAOB – kvernstein",
+          "url": "https://naob.no/ordbok/kvernstein",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02264",
+      "headword": "kvernøye",
+      "original_forms": [
+        "kvernøye"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpning midt i den øvre kvernsteinen der kornet føres inn.",
+      "sources": [
+        {
+          "title": "NAOB – kvernøye",
+          "url": "https://naob.no/ordbok/kvern%C3%B8ye",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02265",
+      "headword": "såld",
+      "original_forms": [
+        "såld"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Redskap med perforert bunn til kornrensing; også et eldre kornmål med skiftende størrelse.",
+      "sources": [
+        {
+          "title": "NAOB – såld",
+          "url": "https://naob.no/ordbok/s%C3%A5ld_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        },
+        {
+          "title": "NAOB – såld",
+          "url": "https://naob.no/ordbok/s%C3%A5ld_1",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt sáld.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – såld",
+            "url": "https://naob.no/ordbok/s%C3%A5ld_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02266",
+      "headword": "treske",
+      "original_forms": [
+        "treske"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Frigjøre kornet fra strå og halm.",
+      "sources": [
+        {
+          "title": "NAOB – treske",
+          "url": "https://naob.no/ordbok/treske",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þreskja.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – treske",
+            "url": "https://naob.no/ordbok/treske",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02267",
+      "headword": "drøfte",
+      "original_forms": [
+        "drøfte"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I eldre kornbehandling: riste korn slik at støv og agner skilles fra; også diskutere en sak.",
+      "sources": [
+        {
+          "title": "NAOB – drøfte",
+          "url": "https://naob.no/ordbok/dr%C3%B8fte",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med dryppe, jf. germansk *drupatjan.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – drøfte",
+            "url": "https://naob.no/ordbok/dr%C3%B8fte",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02268",
+      "headword": "sikt",
+      "original_forms": [
+        "sikt"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Redskap med perforert flate eller netting som skiller grovere materiale fra finere.",
+      "sources": [
+        {
+          "title": "NAOB – sikt",
+          "url": "https://naob.no/ordbok/sikt_3",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk sicht, sichte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sikt",
+            "url": "https://naob.no/ordbok/sikt_3",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02269",
+      "headword": "bakstefløy",
+      "original_forms": [
+        "bakstefløy"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tynn, flat trepinne brukt til å snu lefser og flatbrød.",
+      "sources": [
+        {
+          "title": "NAOB – bakstefløy",
+          "url": "https://naob.no/ordbok/bakstefl%C3%B8y",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er fløy.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bakstefløy",
+            "url": "https://naob.no/ordbok/bakstefl%C3%B8y",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02270",
+      "headword": "bakstetakke",
+      "original_forms": [
+        "bakstetakke"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stekeplate til blant annet lefse og flatbrød.",
+      "sources": [
+        {
+          "title": "NAOB – bakstetakke",
+          "url": "https://naob.no/ordbok/bakstetakke",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        },
+        {
+          "title": "NAOB – bakstetakke",
+          "url": "https://naob.no/ordbok/takke_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er bakst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bakstetakke",
+            "url": "https://naob.no/ordbok/bakstetakke",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02271",
+      "headword": "deigtrau",
+      "original_forms": [
+        "deigtrau"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kar eller trau der deig knas.",
+      "sources": [
+        {
+          "title": "NAOB – deigtrau",
+          "url": "https://naob.no/ordbok/deigtrau",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02272",
+      "headword": "kornbånd",
+      "original_forms": [
+        "kornbånd",
+        "kornband"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bunt av sammenbundne, avskårne kornstrå.",
+      "sources": [
+        {
+          "title": "NAOB – kornbånd",
+          "url": "https://naob.no/ordbok/kornb%C3%A5nd",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er bånd, jf. band.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kornbånd",
+            "url": "https://naob.no/ordbok/kornb%C3%A5nd",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02273",
+      "headword": "dernestmel",
+      "original_forms": [
+        "dernestmel"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Restmel fra finsikting, særlig av hvete eller rug, brukt hovedsakelig til fôr.",
+      "sources": [
+        {
+          "title": "NAOB – dernestmel",
+          "url": "https://naob.no/ordbok/dernestmel",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av dernest og mel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dernestmel",
+            "url": "https://naob.no/ordbok/dernestmel",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02274",
+      "headword": "møllestein",
+      "original_forms": [
+        "møllestein",
+        "møllesten"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Malestein i en mølle; det samme som kvernstein.",
+      "sources": [
+        {
+          "title": "NAOB – møllestein",
+          "url": "https://naob.no/ordbok/m%C3%B8llestein",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er mølle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – møllestein",
+            "url": "https://naob.no/ordbok/m%C3%B8llestein",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02275",
+      "headword": "håndkvern",
+      "original_forms": [
+        "håndkvern"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kvern som betjenes med muskelkraft.",
+      "sources": [
+        {
+          "title": "NAOB – håndkvern",
+          "url": "https://naob.no/ordbok/h%C3%A5ndkvern",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02276",
+      "headword": "skjeppe",
+      "original_forms": [
+        "skjeppe"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre rommål på en åttendedels tønne, i Norge 17,372 liter; også målekaret.",
+      "sources": [
+        {
+          "title": "NAOB – skjeppe",
+          "url": "https://naob.no/ordbok/skjeppe",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skeppa, med betydning knyttet til noe uthult.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skjeppe",
+            "url": "https://naob.no/ordbok/skjeppe",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02277",
+      "headword": "kornmål",
+      "original_forms": [
+        "kornmål"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kar med fastsatt volum for måling av korn.",
+      "sources": [
+        {
+          "title": "NAOB – kornmål",
+          "url": "https://naob.no/ordbok/kornm%C3%A5l",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02278",
+      "headword": "bakstespade",
+      "original_forms": [
+        "bakstespade"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flatt treredskap til å snu flatbrød under steking.",
+      "sources": [
+        {
+          "title": "NAOB – bakstespade",
+          "url": "https://naob.no/ordbok/bakstespade",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02279",
+      "headword": "surdeig",
+      "original_forms": [
+        "surdeig"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjæret, syrlig deig som brukes som hevemiddel i ny deig.",
+      "sources": [
+        {
+          "title": "NAOB – surdeig",
+          "url": "https://naob.no/ordbok/surdeig",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02280",
+      "headword": "takke",
+      "original_forms": [
+        "takke"
+      ],
+      "batches": [
+        "ordskatt_40"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Vanligvis rund stekeplate til særlig lefse og flatbrød.",
+      "sources": [
+        {
+          "title": "NAOB – takke",
+          "url": "https://naob.no/ordbok/takke_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Muligens fra nedertysk tacke; den videre opprinnelsen er usikker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – takke",
+            "url": "https://naob.no/ordbok/takke_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -94064,7 +94881,8 @@
     "ordskatt_36": "Ordskatten – forsvar, festningsverk og militærhistorie",
     "ordskatt_37": "Ordskatten – sjøfart, seilskuter, navigasjon og kystkultur",
     "ordskatt_38": "Ordskatten – fiske, fangst, fiskeredskaper og kystens næringsliv",
-    "ordskatt_39": "Ordskatten – skogbruk, tømmerfløting, sagbruk og trelast"
+    "ordskatt_39": "Ordskatten – skogbruk, tømmerfløting, sagbruk og trelast",
+    "ordskatt_40": "Ordskatten – mølledrift, kornbehandling og bakerhåndverk"
   },
   "collections": {
     "status": "redaksjonelt_utkast",

@@ -2501,3 +2501,15 @@ for(const [word,urls,limitation] of [
  assert.ok(byWord("hengsle").sources.some(s=>s.url==="https://naob.no/ordbok/hengsle_2"));
  assert.equal(byWord("tømmersaks").lexical.etymology,null);
 }
+
+// V156 – traditional milling, grain processing and baking.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_40"));
+ assert.equal(added.length,19);
+ assert.equal(added.filter(e=>e.lexical.etymology).length,12);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)&&e.lexical.domains.includes("mat")));
+ assert.equal(api.search(entries,{query:"kornband"})[0].headword,"kornbånd");
+ assert.equal(api.search(entries,{query:"orv"})[0].id,"sp-01428");
+ assert.equal(byWord("kvernøye").lexical.etymology,null);
+}
