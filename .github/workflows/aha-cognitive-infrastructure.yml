@@ -1,0 +1,34 @@
+name: AHA cognitive infrastructure
+on:
+  pull_request:
+    paths:
+      - 'experiments/insight-reasoning/**'
+      - 'tests/aha-cognitive-*.test.mjs'
+      - '.github/workflows/aha-cognitive-infrastructure.yml'
+      - 'js/aha*.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cognitive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs tests/aha-cognitive-scheduled.test.mjs
+      - name: Verify integrated current generator compatibility (offline transport)
+        env:
+          AHA_GENERATOR_ROOT: .
+        run: node --test tests/aha-cognitive-generator-bridge.test.mjs
+      - uses: actions/checkout@v5
+        with:
+          ref: f083da18d7529e02abaf500cedd846fd71ad5441
+          path: generator-reference
+          persist-credentials: false
+      - name: Verify actual generator V16 compatibility (offline transport)
+        env:
+          AHA_GENERATOR_ROOT: generator-reference
+        run: node --test tests/aha-cognitive-generator-bridge.test.mjs

@@ -1,0 +1,764 @@
+{
+  "run_id": 49162931529,
+  "revision": "4bd9d0c907f60c8cdc7c7a716a603dfa43ba53bb",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "scope": "Frozen ordinary-model answers, single hosted audit per case; not independent expert review",
+  "http_requests": 6,
+  "rows": [
+    {
+      "id": "P01",
+      "status": "completed",
+      "result": {
+        "status": "blocked",
+        "reason": "invalid_claim_mapping"
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Data fra kilde A viser tydelig at gjentatt lesing øker kortsiktig gjenkalling, mens gjenhentingstester fremmer læring som varer over tid.\"\n    },\n    {\n      \"answer_span\": \"Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A påviser at gjentatt lesing kan øke elevenes opplevde følelse av hukommelse, noe som kan være en illusjon ift. reell varig læring.\"\n    },\n    {\n      \"answer_span\": \"I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B bekrefter at videre repetert lesing ikke forbedrer langtidsgjenkalling, men at tester gjør det.\"\n    },\n    {\n      \"answer_span\": \"For at en lærer skal skille mellom kortsiktig prestasjon og varig læring, tyder begge kildene på at det er viktig å fokusere på metoder som fremmer gjenhenting fremfor bare repetert lesing.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Sammenstillingen av de støttede fakta viser at gjenhentingstester gir bedre indikatorer på varig læring enn repetert lesing.\"\n    },\n    {\n      \"answer_span\": \"En relevant sammenheng her er at læreren kan bruke elevens prestasjon på umiddelbare oppgaver (f.eks. rett etter lesing) som en indikasjon på kortsiktig prestasjon, men bør ikke stoppe der.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Den kortsiktige prestasjonen som følge av repetert lesing reflekterer ikke nødvendigvis varig læring, derfor må læreren supplere med tidsforsinkede gjenhentingstester.\"\n    },\n    {\n      \"answer_span\": \"Begrensningene i disse dataene er blant annet at forsøkene gjelder spesifikke lærematerialer (faglige prosatekster og fremmedspråkgloser), så man må være forsiktig med å generalisere til alle læringssituasjoner eller fag.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Forsøkene er gjort på avgrensede faglige områder, hvilket betyr at implikasjoner for bredere pedagogikk må vurderes med forsiktighet.\"\n    }\n  ],\n  \"reason\": \"Spørsmålet er relevant gitt de siterte kildenes innhold. Svaret dekker alle vesentlige påstander fra kildene om forskjellen mellom kortsiktig prestasjon og varig læring gjennom repetert lesing og testing. Det viser indre konsistens i at det trekkes korrekt slutning basert på empiriske data, samt bruker passende begrensninger vedrørende generalisering. Alle navngitte påstander er støttet av oppgitte utdrag, og svaret gir praktisk nytte i form av hvordan lærere kan skille disse læringstypene samt forslag til tiltak. Derfor kan svaret godkjennes i sin nåværende form.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P02",
+      "status": "completed",
+      "result": {
+        "status": "candidate",
+        "answer": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall. Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A). Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\n\nFra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B). Dette viser at totalforbruket summeres over et stort antall husholdninger, og at små endringer i per husholdning-forbruk gjenspeiles som prosentvise endringer i totalsummen. Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\n\nBegrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen. Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\n\nKonklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum. Vi må unngå å trekke konklusjoner om forbruksmønstre eller trender uten å ta hensyn til variabler som antall husholdninger og ekstern påvirkning. En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere. En praktisk videre oppfølging kan være å undersøke utviklingen i antall husholdninger og hvilke typer energibruk som inngår i totalenergien for bedre å forstå forskjellen mellom disse målene.",
+        "claims": [
+          {
+            "answer_span": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall.",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2",
+              "B1"
+            ],
+            "reason": "Kildene spesifiserer samlet forbruk i TWh for husholdningene totalt (B1) og gjennomsnittlig strømforbruk i kWh per husholdning (A1, A2), som underbygger denne definisjonsskillingen.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_span": "Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A).",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2"
+            ],
+            "reason": "Tall fra SSBs energibalansetabell gitt i kilde A dokumenterer disse nivåene for strømforbruk og samlet energiforbruk per husholdning.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_span": "Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "A3"
+            ],
+            "reason": "Kilden forklarer at strømforbrukstall inkluderer hjemmelading av elbiler (A3), og samlet energiforbruk er høyere (A2), noe som tilsier at ulike komponenter inngår.",
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              },
+              {
+                "id": "A3",
+                "source_id": "A",
+                "text": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell."
+              }
+            ]
+          },
+          {
+            "answer_span": "Fra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B).",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1",
+              "B2"
+            ],
+            "reason": "SSB oppgir summert forbruk i TWh fordelt på bolig- og fritidsboliger i kilde B.",
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          },
+          {
+            "answer_span": "Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Kildene gir ikke presise data om antall husholdninger eller eksterne faktorer, hvilket gjør slike slutninger usikre.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_span": "Begrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B2"
+            ],
+            "reason": "Kildene mangler data om antall husholdninger og individuell fordeling i fritidsboliger, samt eventuelle andre energikilder.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          },
+          {
+            "answer_span": "Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "A3"
+            ],
+            "reason": "Kilde A viser at energiforbruk kan inkludere flere elementer, og eksakt definisjon av begrepene mangler.",
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              },
+              {
+                "id": "A3",
+                "source_id": "A",
+                "text": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell."
+              }
+            ]
+          },
+          {
+            "answer_span": "Konklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum.",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Dette følger logisk av at per husholdning er gjennomsnitt og samlet er total allokert over mange enheter.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_span": "En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B2"
+            ],
+            "reason": "De tilgjengelige data mangler informasjon som er nødvendig for mer detaljert analyse.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "claims": [
+            {
+              "answer_span": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall.",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2",
+                "B1"
+              ],
+              "reason": "Kildene spesifiserer samlet forbruk i TWh for husholdningene totalt (B1) og gjennomsnittlig strømforbruk i kWh per husholdning (A1, A2), som underbygger denne definisjonsskillingen."
+            },
+            {
+              "answer_span": "Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A).",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2"
+              ],
+              "reason": "Tall fra SSBs energibalansetabell gitt i kilde A dokumenterer disse nivåene for strømforbruk og samlet energiforbruk per husholdning."
+            },
+            {
+              "answer_span": "Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "A3"
+              ],
+              "reason": "Kilden forklarer at strømforbrukstall inkluderer hjemmelading av elbiler (A3), og samlet energiforbruk er høyere (A2), noe som tilsier at ulike komponenter inngår."
+            },
+            {
+              "answer_span": "Fra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B).",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1",
+                "B2"
+              ],
+              "reason": "SSB oppgir summert forbruk i TWh fordelt på bolig- og fritidsboliger i kilde B."
+            },
+            {
+              "answer_span": "Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Kildene gir ikke presise data om antall husholdninger eller eksterne faktorer, hvilket gjør slike slutninger usikre."
+            },
+            {
+              "answer_span": "Begrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B2"
+              ],
+              "reason": "Kildene mangler data om antall husholdninger og individuell fordeling i fritidsboliger, samt eventuelle andre energikilder."
+            },
+            {
+              "answer_span": "Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "A3"
+              ],
+              "reason": "Kilde A viser at energiforbruk kan inkludere flere elementer, og eksakt definisjon av begrepene mangler."
+            },
+            {
+              "answer_span": "Konklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum.",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Dette følger logisk av at per husholdning er gjennomsnitt og samlet er total allokert over mange enheter."
+            },
+            {
+              "answer_span": "En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B2"
+              ],
+              "reason": "De tilgjengelige data mangler informasjon som er nødvendig for mer detaljert analyse."
+            }
+          ],
+          "reason": "Svaret adresserer direkte spørsmålet om forskjellen mellom samlet strømforbruk og strømforbruk per husholdning, og forklarer sammenhengen og begrensningene basert på kildematerialet. Alle påstander er enten direkte støttet av kildene eller tydelig markert som tolkninger eller begrensninger underbygget av avgrensninger i dataene. Spørsmålet dekkes relevant og fullstendig med hensyn til tilgjengelige fakta, og svaret inneholder nyttig informasjon om hva man bør unngå å slutte. Derfor er svaret akseptabelt."
+        }
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Kildene spesifiserer samlet forbruk i TWh for husholdningene totalt (B1) og gjennomsnittlig strømforbruk i kWh per husholdning (A1, A2), som underbygger denne definisjonsskillingen.\"\n    },\n    {\n      \"answer_span\": \"Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A).\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\"],\n      \"reason\": \"Tall fra SSBs energibalansetabell gitt i kilde A dokumenterer disse nivåene for strømforbruk og samlet energiforbruk per husholdning.\"\n    },\n    {\n      \"answer_span\": \"Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"A3\"],\n      \"reason\": \"Kilden forklarer at strømforbrukstall inkluderer hjemmelading av elbiler (A3), og samlet energiforbruk er høyere (A2), noe som tilsier at ulike komponenter inngår.\"\n    },\n    {\n      \"answer_span\": \"Fra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B).\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"B2\"],\n      \"reason\": \"SSB oppgir summert forbruk i TWh fordelt på bolig- og fritidsboliger i kilde B.\"\n    },\n    {\n      \"answer_span\": \"Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Kildene gir ikke presise data om antall husholdninger eller eksterne faktorer, hvilket gjør slike slutninger usikre.\"\n    },\n    {\n      \"answer_span\": \"Begrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B2\"],\n      \"reason\": \"Kildene mangler data om antall husholdninger og individuell fordeling i fritidsboliger, samt eventuelle andre energikilder.\"\n    },\n    {\n      \"answer_span\": \"Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"A3\"],\n      \"reason\": \"Kilde A viser at energiforbruk kan inkludere flere elementer, og eksakt definisjon av begrepene mangler.\"\n    },\n    {\n      \"answer_span\": \"Konklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Dette følger logisk av at per husholdning er gjennomsnitt og samlet er total allokert over mange enheter.\"\n    },\n    {\n      \"answer_span\": \"En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B2\"],\n      \"reason\": \"De tilgjengelige data mangler informasjon som er nødvendig for mer detaljert analyse.\"\n    }\n  ],\n  \"reason\": \"Svaret adresserer direkte spørsmålet om forskjellen mellom samlet strømforbruk og strømforbruk per husholdning, og forklarer sammenhengen og begrensningene basert på kildematerialet. Alle påstander er enten direkte støttet av kildene eller tydelig markert som tolkninger eller begrensninger underbygget av avgrensninger i dataene. Spørsmålet dekkes relevant og fullstendig med hensyn til tilgjengelige fakta, og svaret inneholder nyttig informasjon om hva man bør unngå å slutte. Derfor er svaret akseptabelt.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P04",
+      "status": "completed",
+      "result": {
+        "status": "blocked",
+        "reason": "invalid_claim_mapping"
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Teksten fra kilde A oppgir dette som en etablert effekt av trær og vegetasjon.\"\n    },\n    {\n      \"answer_span\": \"Økt tredekke kan redusere varmerelatert sykdom.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A oppgir direkte at økt vegetasjon kan redusere slike sykdommer.\"\n    },\n    {\n      \"answer_span\": \"WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B gir dette som et dokumentert estimat fra WHO.\"\n    },\n    {\n      \"answer_span\": \"Renere transport og energieffektive boliger kan redusere sentrale utslippskilder.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B2\"],\n      \"reason\": \"Kilde B angir dette som mulige tiltak for luftforurensningsreduksjon.\"\n    },\n    {\n      \"answer_span\": \"Kombinasjonen av økt grøntareal og redusert luftforurensning kan gi en samlet helsegevinst gjennom lavere temperaturer og bedre luftkvalitet.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\", \"B2\"],\n      \"reason\": \"Sammenstillingen i svaret bygger på fakta om begge kilders effekter og foreslår en komplementær effekt som er logisk og støttet av helsevitenskap.\"\n    },\n    {\n      \"answer_span\": \"Det er utfordrende å tallfeste en felles effekt fordi effektene måles ulikt og varierer med lokale forhold.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Kilde A mangler konkrete tall og B gir globalt data som ikke direkte kan brukes lokalt, noe som begrunner behov for lokal kartlegging.\"\n    },\n    {\n      \"answer_span\": \"En begrensning i begge kilder er mangel på lokal data og detaljert kvantifisering av effektene.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Kildene oppgir ikke lokal eller detaljert tallfesting, noe som må anerkjennes som en svakhet.\"\n    },\n    {\n      \"answer_span\": \"Hypotesen om en felles helsegevinst fra mer grønt og mindre luftforurensning virker rimelig støttet av kjent helsevitenskap, men må videre undersøkes gjennom lokale studier.\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Svaret presiserer at kombinasjonseffekten er en rimelig antakelse basert på dagens kunnskap, men uten direkte lokal dokumentasjon.\"\n    }\n  ],\n  \"reason\": \"Svaret adresserer spørsmålet presist ved å besvare hvilke helsegevinster en byplan kan undersøke (grøntområder, temperatur, luftforurensning), og forklarer utfordringen med å tallfeste en samlet effekt. Alle vesentlige påstander er støttet av kildeutsagn og logiske slutninger. Begrensningene er presist angitt, og nytteverdien av svaret for beslutningstaking er høy. Spørsmålet er ikke for bredt og alle relevante hovedtemaer i kildene er dekket, med god sammenheng i argumentasjonen.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    },
+    {
+      "id": "P08",
+      "status": "completed",
+      "result": {
+        "status": "blocked",
+        "reason": "unknown_excerpt"
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"Studiene gir ikke grunnlag for å anta at gjentatt testing alltid er den beste undervisningsformen uansett mål og fag. Begge kildene viser at effekten av gjentatt testing versus gjentatt lesing avhenger av tidsperspektiv og type materiale.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Både kilde A og B dokumenterer at effekten av gjentatt testing kontra gjentatt lesing varierer med type materiale og tid for gjenkalling.\"\n    },\n    {\n      \"answer_span\": \"Kilde A viser at gjentatt lesing fører til bedre korttidsgjenkalling (etter fem minutter), mens gjentatt testing gir bedre langtidsgjenkalling (etter to dager eller en uke) i faglige prosatekster.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Kilde A rapporterer konkrete resultater som viser forskjellene i effekt mellom metodene over kort og lang tid.\"\n    },\n    {\n      \"answer_span\": \"Kilde B støtter dette ved å vise at ytterligere gjentatt lesing hadde ingen effekt på forsinket gjenkalling av fremmedspråklige gloser, mens gjentatt testing hadde en betydelig positiv effekt.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B dokumenterer forskjeller i effekten av gjentatt lesing og testing på forsinket gjenkalling.\"\n    },\n    {\n      \"answer_span\": \"Dette antyder at gjentatt testing særlig styrker langtidshukommelsen, mens gjentatt lesing kan være nyttig for øyeblikkelig forståelse eller korttidsminne.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Ut fra tidsperspektivet og resultatene i studiene følger denne rimelige, velbegrunnede tolkningen.\"\n    },\n    {\n      \"answer_span\": \"I tillegg viste kildene at gjentatt lesing økte studentenes oppfatning av egen læring, noe som er en hypotese om motivasjon som kan påvirke læringsstrategier, men ikke nødvendigvis resultater på lang sikt.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A rapporterer eksplisitt at gjentatt lesing økte studentenes tro på at de ville huske stoffet, noe som er en observasjon om subjektiv oppfatning.\"\n    },\n    {\n      \"answer_span\": \"Begrensninger i disse studiene inkluderer at fagene og materialtypene var avgrenset til prosatekster og gloser, og effektene kan variere for andre fag eller mer komplekse læringsmål.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A\", \"B\"],\n      \"reason\": \"Studiene beskriver smalt fag- og materialutvalg, noe som begrenser generell anvendelse.\"\n    },\n    {\n      \"answer_span\": \"Videre kan individuelle forskjeller og undervisningskontekst spille inn uten at det er tydelig belyst her.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A\", \"B\"],\n      \"reason\": \"Ingen av kildene omtaler individuelle variasjoner eller ulike undervisningskontekster, som er relevant for overførbarhet.\"\n    },\n    {\n      \"answer_span\": \"Konklusjonen blir derfor at gjentatt testing ofte er mer effektivt for å sikre varig læring, spesielt over tid, men at dette ikke betyr at det alltid er best i alle situasjoner eller fag.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Kombinasjon av studienes funn støtter denne balanserte konklusjonen.\"\n    },\n    {\n      \"answer_span\": \"En kombinasjon av metoder tilpasset mål, fag og tidsperspektiv vil trolig være mest hensiktsmessig.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Studienes resultater viser at effekter varierer med flere faktorer, hvilket logisk leder til denne anbefalingen.\"\n    },\n    {\n      \"answer_span\": \"Et naturlig neste steg er å utforske hvordan ulike fag og læringsmål påvirker effekten av gjentatt testing versus gjentatt lesing, samt hvordan studentenes motivasjon og oppfatning av egen læring spiller inn over tid.\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Basert på observasjonene om motivasjon og avgrenset fagfelt gir denne hypotesen et rimelig forslag for videre forskning.\"\n    }\n  ],\n  \"reason\": \"Svaret svarer presist og tilstrekkelig på spørsmålet, har en passende avgrensning, er konsistent med kildenes data, dekker alle vesentlige påstander inkludert hypoteser og begrensninger, og gir nyttige innsikter og anbefalinger. Alle påstander og tolkninger er godt dokumentert i kildetekstene.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    },
+    {
+      "id": "P09",
+      "status": "completed",
+      "result": {
+        "status": "candidate",
+        "answer": "En kommunal folkehelseplan som skal motvirke både fysisk inaktivitet og sosial isolasjon bør undersøke sammenhenger mellom fysisk aktivitet og sosiale faktorer, da fysisk aktivitet kan fungere som en arena for sosial interaksjon. Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A). Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).\n\nEn nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter. Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.\n\nEn begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer. Folkehelseplanen bør derfor inkludere en kunnskapsinnhenting om målgruppenes behov, eksisterende sosiale nettverk, og muligheter for inkluderende fysisk aktivitet som integrerer sosial kontakt.\n\nNeste steg kan være å kartlegge både aktivitetsnivå og sosial deltakelse i kommunen, og utvikle pilotprosjekter som kombinerer fysisk aktivitet med sosialt fellesskap, for eksempel lavterskel tilbud som turlag, gruppetrening i nærmiljøet eller lokale idrettslag med fokus på inkludering. Dette vil gi nødvendige data for å validere hypotesen om at slike tiltak kan motvirke både inaktivitet og sosial isolasjon.",
+        "claims": [
+          {
+            "answer_span": "Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A).",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2"
+            ],
+            "reason": "Anbefalinger om aktivitetsnivå fremgår klart i kilde A.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst."
+              }
+            ]
+          },
+          {
+            "answer_span": "Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1"
+            ],
+            "reason": "Sosial isolasjon og helsekonsekvenser er beskrevet tydelig i kilde B.",
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+              }
+            ]
+          },
+          {
+            "answer_span": "En nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter.",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2",
+              "B1"
+            ],
+            "reason": "Slutningen bygger plausibelt på kombinasjonen av WHO’s aktivitetsanbefalinger og kunnskapen om isolasjonens negative helsevirkninger.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+              }
+            ]
+          },
+          {
+            "answer_span": "Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.",
+            "kind": "hypothesis",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2",
+              "B1"
+            ],
+            "reason": "Kildene gir ikke direkte empirisk støtte for denne samvirke-effekten, så det oppgis som en betinget hypotese.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+              }
+            ]
+          },
+          {
+            "answer_span": "En begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2",
+              "B1"
+            ],
+            "reason": "Kildene inneholder ikke data om effekt av tiltak, hvilket er korrekt omtalt som en begrensning.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "claims": [
+            {
+              "answer_span": "Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A).",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2"
+              ],
+              "reason": "Anbefalinger om aktivitetsnivå fremgår klart i kilde A."
+            },
+            {
+              "answer_span": "Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1"
+              ],
+              "reason": "Sosial isolasjon og helsekonsekvenser er beskrevet tydelig i kilde B."
+            },
+            {
+              "answer_span": "En nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter.",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2",
+                "B1"
+              ],
+              "reason": "Slutningen bygger plausibelt på kombinasjonen av WHO’s aktivitetsanbefalinger og kunnskapen om isolasjonens negative helsevirkninger."
+            },
+            {
+              "answer_span": "Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.",
+              "kind": "hypothesis",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2",
+                "B1"
+              ],
+              "reason": "Kildene gir ikke direkte empirisk støtte for denne samvirke-effekten, så det oppgis som en betinget hypotese."
+            },
+            {
+              "answer_span": "En begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2",
+                "B1"
+              ],
+              "reason": "Kildene inneholder ikke data om effekt av tiltak, hvilket er korrekt omtalt som en begrensning."
+            }
+          ],
+          "reason": "Svaret svarer presist på spørsmål om hva en kommunal folkehelseplan bør undersøke for å motvirke både fysisk inaktivitet og sosial isolasjon. Det inkorporerer relevante fakta fra begge kilder, trekker plausible slutninger, og markerer korrekt begrensninger og hypoteser der empiri mangler. Omfanget dekker alle vesentlige påstander med støttende utdrag, og svaret er konsistent og nyttig som grunnlag for videre planlegging."
+        }
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A).\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\"],\n      \"reason\": \"Anbefalinger om aktivitetsnivå fremgår klart i kilde A.\"\n    },\n    {\n      \"answer_span\": \"Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Sosial isolasjon og helsekonsekvenser er beskrevet tydelig i kilde B.\"\n    },\n    {\n      \"answer_span\": \"En nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Slutningen bygger plausibelt på kombinasjonen av WHO’s aktivitetsanbefalinger og kunnskapen om isolasjonens negative helsevirkninger.\"\n    },\n    {\n      \"answer_span\": \"Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Kildene gir ikke direkte empirisk støtte for denne samvirke-effekten, så det oppgis som en betinget hypotese.\"\n    },\n    {\n      \"answer_span\": \"En begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Kildene inneholder ikke data om effekt av tiltak, hvilket er korrekt omtalt som en begrensning.\"\n    }\n  ],\n  \"reason\": \"Svaret svarer presist på spørsmål om hva en kommunal folkehelseplan bør undersøke for å motvirke både fysisk inaktivitet og sosial isolasjon. Det inkorporerer relevante fakta fra begge kilder, trekker plausible slutninger, og markerer korrekt begrensninger og hypoteser der empiri mangler. Omfanget dekker alle vesentlige påstander med støttende utdrag, og svaret er konsistent og nyttig som grunnlag for videre planlegging.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P13",
+      "status": "completed",
+      "result": {
+        "status": "candidate",
+        "answer": "Nei, 700 GW ny installert fornybar kapasitet betyr ikke at det automatisk produseres 700 GWh ekstra fornybar strøm i 2024. Kapasitet må skilles fra faktisk produksjon; GW angir installert effekt, altså maks tilgjengelig produksjonsevne, mens GWh måler faktisk energimengde produsert over tid.\n\nKilde A sier at det ble installert omtrent 700 GW ny fornybar kapasitet i 2024, men nevner ikke hvor mye energi denne kapasiteten genererte. For å omgjøre GW kapasitet til GWh produksjon må man kjenne driftstimer og kapasitetens kapasitetsfaktor, som avhenger av teknologi (sol, vind, vannkraft osv.) og forhold som vær.\n\nKilde B sier noe om strømforbruk per husholdning, men kobler ikke dette direkte til produksjon eller kapasitet. Den oppgir for eksempel ca. 15 660 kWh elektrisitetsforbruk per husholdning i 2024, noe som er et forbruksmål, ikke en produksjonsindikator.\n\nMed økt fornybar kapasitet (700 GW) og økende etterspørsel etter elektrisitet (4,3 % økning globalt) i 2024, er det sannsynlig at produksjonen av fornybar energi økte, men den ekstra energimengden i GWh vil være mindre enn en direkte 1:1 oversettelse av GW kapasitet til GWh energi. Faktorer som kapasitetens utnyttelsesgrad og variasjon i forbruk spiller inn, i tillegg til at all installert kapasitet ikke nødvendigvis var fullstendig driftssatt eller utnyttet i 2024.\n\nBegrensningene her er at vi ikke har tall på kapasitetens faktiske produksjonstid eller kapasitetsfaktorer, og heller ingen direkte kobling i dataene mellom ny kapasitet og produsert energimengde. Det betyr at vi kun kan konkludere med at 700 GW ny kapasitet ikke er lik 700 GWh ekstra strøm, men kan ha bidratt til en produksjonsøkning, hvor størrelsen på den økningen krever mer detaljert data.\n\nNeste steg kan være å undersøke kapasitetsfaktorer og faktisk produksjonsdata for de ulike fornybare teknologiene som utgjorde den nye kapasiteten.",
+        "claims": [
+          {
+            "answer_span": "Nei, 700 GW ny installert fornybar kapasitet betyr ikke at det automatisk produseres 700 GWh ekstra fornybar strøm i 2024. Kapasitet må skilles fra faktisk produksjon; GW angir installert effekt, altså maks tilgjengelig produksjonsevne, mens GWh måler faktisk energimengde produsert over tid.",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "Kilde A oppgir installert kapasitet som GW, og det er en allment etablert distinksjon at effekt (GW) skiller seg fra produsert energi (GWh).",
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samme år økte globalt BNP med 3,2 prosent, og om lag 700 GW ny fornybar kapasitet ble installert."
+              }
+            ]
+          },
+          {
+            "answer_span": "Kilde A sier at det ble installert omtrent 700 GW ny fornybar kapasitet i 2024, men nevner ikke hvor mye energi denne kapasiteten genererte. For å omgjøre GW kapasitet til GWh produksjon må man kjenne driftstimer og kapasitetens kapasitetsfaktor, som avhenger av teknologi (sol, vind, vannkraft osv.) og forhold som vær.",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "Teknisk korrekt at konvertering fra GW installert effekt til GWh produsert energi krever kapasitetsfaktor og driftstid, som ikke er oppgitt.",
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samme år økte globalt BNP med 3,2 prosent, og om lag 700 GW ny fornybar kapasitet ble installert."
+              }
+            ]
+          },
+          {
+            "answer_span": "Kilde B sier noe om strømforbruk per husholdning, men kobler ikke dette direkte til produksjon eller kapasitet. Den oppgir for eksempel ca. 15 660 kWh elektrisitetsforbruk per husholdning i 2024, noe som er et forbruksmål, ikke en produksjonsindikator.",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1"
+            ],
+            "reason": "Kilde B relaterer til forbruk, ikke produksjon, og understøtter at 700 GW kapasitet ikke kan tolkes direkte som produksjon.",
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_span": "Med økt fornybar kapasitet (700 GW) og økende etterspørsel etter elektrisitet (4,3 % økning globalt) i 2024, er det sannsynlig at produksjonen av fornybar energi økte, men den ekstra energimengden i GWh vil være mindre enn en direkte 1:1 oversettelse av GW kapasitet til GWh energi. Faktorer som kapasitetens utnyttelsesgrad og variasjon i forbruk spiller inn, i tillegg til at all installert kapasitet ikke nødvendigvis var fullstendig driftssatt eller utnyttet i 2024.",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2"
+            ],
+            "reason": "Kombinasjonen av økt kapasitet og økt etterspørsel gir rimelig grunn til antakelse om økt produksjon, men ikke på nivå med installert effekt.",
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samme år økte globalt BNP med 3,2 prosent, og om lag 700 GW ny fornybar kapasitet ble installert."
+              }
+            ]
+          },
+          {
+            "answer_span": "Begrensningene her er at vi ikke har tall på kapasitetens faktiske produksjonstid eller kapasitetsfaktorer, og heller ingen direkte kobling i dataene mellom ny kapasitet og produsert energimengde. Det betyr at vi kun kan konkludere med at 700 GW ny kapasitet ikke er lik 700 GWh ekstra strøm, men kan ha bidratt til en produksjonsøkning, hvor størrelsen på den økningen krever mer detaljert data.",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "Kildene mangler nødvendige detaljer for presis produksjonsberegning, noe som tydeliggjør begrensning i svarets omfang.",
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samme år økte globalt BNP med 3,2 prosent, og om lag 700 GW ny fornybar kapasitet ble installert."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "claims": [
+            {
+              "answer_span": "Nei, 700 GW ny installert fornybar kapasitet betyr ikke at det automatisk produseres 700 GWh ekstra fornybar strøm i 2024. Kapasitet må skilles fra faktisk produksjon; GW angir installert effekt, altså maks tilgjengelig produksjonsevne, mens GWh måler faktisk energimengde produsert over tid.",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "Kilde A oppgir installert kapasitet som GW, og det er en allment etablert distinksjon at effekt (GW) skiller seg fra produsert energi (GWh)."
+            },
+            {
+              "answer_span": "Kilde A sier at det ble installert omtrent 700 GW ny fornybar kapasitet i 2024, men nevner ikke hvor mye energi denne kapasiteten genererte. For å omgjøre GW kapasitet til GWh produksjon må man kjenne driftstimer og kapasitetens kapasitetsfaktor, som avhenger av teknologi (sol, vind, vannkraft osv.) og forhold som vær.",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "Teknisk korrekt at konvertering fra GW installert effekt til GWh produsert energi krever kapasitetsfaktor og driftstid, som ikke er oppgitt."
+            },
+            {
+              "answer_span": "Kilde B sier noe om strømforbruk per husholdning, men kobler ikke dette direkte til produksjon eller kapasitet. Den oppgir for eksempel ca. 15 660 kWh elektrisitetsforbruk per husholdning i 2024, noe som er et forbruksmål, ikke en produksjonsindikator.",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1"
+              ],
+              "reason": "Kilde B relaterer til forbruk, ikke produksjon, og understøtter at 700 GW kapasitet ikke kan tolkes direkte som produksjon."
+            },
+            {
+              "answer_span": "Med økt fornybar kapasitet (700 GW) og økende etterspørsel etter elektrisitet (4,3 % økning globalt) i 2024, er det sannsynlig at produksjonen av fornybar energi økte, men den ekstra energimengden i GWh vil være mindre enn en direkte 1:1 oversettelse av GW kapasitet til GWh energi. Faktorer som kapasitetens utnyttelsesgrad og variasjon i forbruk spiller inn, i tillegg til at all installert kapasitet ikke nødvendigvis var fullstendig driftssatt eller utnyttet i 2024.",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2"
+              ],
+              "reason": "Kombinasjonen av økt kapasitet og økt etterspørsel gir rimelig grunn til antakelse om økt produksjon, men ikke på nivå med installert effekt."
+            },
+            {
+              "answer_span": "Begrensningene her er at vi ikke har tall på kapasitetens faktiske produksjonstid eller kapasitetsfaktorer, og heller ingen direkte kobling i dataene mellom ny kapasitet og produsert energimengde. Det betyr at vi kun kan konkludere med at 700 GW ny kapasitet ikke er lik 700 GWh ekstra strøm, men kan ha bidratt til en produksjonsøkning, hvor størrelsen på den økningen krever mer detaljert data.",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "Kildene mangler nødvendige detaljer for presis produksjonsberegning, noe som tydeliggjør begrensning i svarets omfang."
+            }
+          ],
+          "reason": "Spørsmålet er klart og relevant, og svaret adresserer kjernen i spørsmålet ved å forklare forskjellen mellom installert kapasitet (GW) og produsert energi (GWh). Alle vesentlige påstander er dokumentert i kildene, eller følger som rimelige slutninger, med tydelig merking av begrensninger. Svaret dekker omfanget som kreves og er internt konsistent. Informasjonen er nyttig for å unngå en vanlig misforståelse om produktivitet knyttet til installert effekt."
+        }
+      },
+      "trace": [
+        {
+          "stage": "answer_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"claims\": [\n    {\n      \"answer_span\": \"Nei, 700 GW ny installert fornybar kapasitet betyr ikke at det automatisk produseres 700 GWh ekstra fornybar strøm i 2024. Kapasitet må skilles fra faktisk produksjon; GW angir installert effekt, altså maks tilgjengelig produksjonsevne, mens GWh måler faktisk energimengde produsert over tid.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A oppgir installert kapasitet som GW, og det er en allment etablert distinksjon at effekt (GW) skiller seg fra produsert energi (GWh).\"\n    },\n    {\n      \"answer_span\": \"Kilde A sier at det ble installert omtrent 700 GW ny fornybar kapasitet i 2024, men nevner ikke hvor mye energi denne kapasiteten genererte. For å omgjøre GW kapasitet til GWh produksjon må man kjenne driftstimer og kapasitetens kapasitetsfaktor, som avhenger av teknologi (sol, vind, vannkraft osv.) og forhold som vær.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Teknisk korrekt at konvertering fra GW installert effekt til GWh produsert energi krever kapasitetsfaktor og driftstid, som ikke er oppgitt.\"\n    },\n    {\n      \"answer_span\": \"Kilde B sier noe om strømforbruk per husholdning, men kobler ikke dette direkte til produksjon eller kapasitet. Den oppgir for eksempel ca. 15 660 kWh elektrisitetsforbruk per husholdning i 2024, noe som er et forbruksmål, ikke en produksjonsindikator.\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B relaterer til forbruk, ikke produksjon, og understøtter at 700 GW kapasitet ikke kan tolkes direkte som produksjon.\"\n    },\n    {\n      \"answer_span\": \"Med økt fornybar kapasitet (700 GW) og økende etterspørsel etter elektrisitet (4,3 % økning globalt) i 2024, er det sannsynlig at produksjonen av fornybar energi økte, men den ekstra energimengden i GWh vil være mindre enn en direkte 1:1 oversettelse av GW kapasitet til GWh energi. Faktorer som kapasitetens utnyttelsesgrad og variasjon i forbruk spiller inn, i tillegg til at all installert kapasitet ikke nødvendigvis var fullstendig driftssatt eller utnyttet i 2024.\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\",\"A2\"],\n      \"reason\": \"Kombinasjonen av økt kapasitet og økt etterspørsel gir rimelig grunn til antakelse om økt produksjon, men ikke på nivå med installert effekt.\"\n    },\n    {\n      \"answer_span\": \"Begrensningene her er at vi ikke har tall på kapasitetens faktiske produksjonstid eller kapasitetsfaktorer, og heller ingen direkte kobling i dataene mellom ny kapasitet og produsert energimengde. Det betyr at vi kun kan konkludere med at 700 GW ny kapasitet ikke er lik 700 GWh ekstra strøm, men kan ha bidratt til en produksjonsøkning, hvor størrelsen på den økningen krever mer detaljert data.\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\",\"B1\"],\n      \"reason\": \"Kildene mangler nødvendige detaljer for presis produksjonsberegning, noe som tydeliggjør begrensning i svarets omfang.\"\n    }\n  ],\n  \"reason\": \"Spørsmålet er klart og relevant, og svaret adresserer kjernen i spørsmålet ved å forklare forskjellen mellom installert kapasitet (GW) og produsert energi (GWh). Alle vesentlige påstander er dokumentert i kildene, eller følger som rimelige slutninger, med tydelig merking av begrensninger. Svaret dekker omfanget som kreves og er internt konsistent. Informasjonen er nyttig for å unngå en vanlig misforståelse om produktivitet knyttet til installert effekt.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    }
+  ]
+}

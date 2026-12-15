@@ -1,0 +1,1942 @@
+{
+  "run_id": 49167151769,
+  "revision": "db17ff5cf115e3bd3dacd01e0dd5c043014d5ae3",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "scope": "Frozen baseline answer segment audit; development calibration only",
+  "http_requests": 6,
+  "rows": [
+    {
+      "id": "P01",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "candidate",
+        "answer": "For at en lærer skal skille mellom kortsiktig prestasjon og varig læring, tyder begge kildene på at det er viktig å fokusere på metoder som fremmer gjenhenting fremfor bare repetert lesing. Kilde A viser at gjentatt lesing gir bedre gjenkalling kort tid etter (fem minutter), men gjenhentingstester gir bedre gjenkalling etter flere dager eller en uke, noe som tyder på at gjenhenting styrker varig læring mer effektivt. Kilde B støtter dette ved å vise at videre repetert lesing ikke bedret langtidsgjenkalling av fremmedspråklige gloser, mens testing hadde en tydelig positiv effekt.\n\nEn relevant sammenheng her er at læreren kan bruke elevens prestasjon på umiddelbare oppgaver (f.eks. rett etter lesing) som en indikasjon på kortsiktig prestasjon, men bør ikke stoppe der. For å vurdere varig læring må læreren fokusere på elevens evne til å hente fram kunnskap over tid, for eksempel gjennom regelmessige gjenhentingstester. Samtidig viser kilde A at repeterende lesing kan øke elevenes tro på at de husker stoffet, noe som kan være en illusjon som skiller korttidsinnlæring fra ekte varig hukommelse.\n\nBegrensningene i disse dataene er blant annet at forsøkene gjelder spesifikke lærematerialer (faglige prosatekster og fremmedspråkgloser), så man må være forsiktig med å generalisere til alle læringssituasjoner eller fag. Likevel gir de et solid empirisk grunnlag for å anbefale gjenhentingstest som et bedre verktøy enn repeterende lesing for å vurdere og fremme varig læring.\n\nKort sagt bør lærere ikke equate umiddelbar gjenkalling etter repetert lesing med solid læring. I stedet er det mer pålitelig å måle elevenes evne til å hente fram kunnskap over tid via gjenhentingstester, samtidig som de er oppmerksomme på at elevens egen vurdering av huskekraft kan være misvisende ved bare å lese flere ganger. Dette skillet hjelper læreren med å skille kortsiktig prestasjon fra varig læring. Et nyttig neste steg kan være å implementere flere tester med tidsforsinkelse i undervisningen for å konkret måle varig læring.",
+        "segments": [
+          {
+            "answer_id": "S1",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Begge kildene viser at gjenhentingstester fremmer bedre langtidsgjenkalling enn bare gjentatt lesing.",
+            "segment": {
+              "id": "S1",
+              "start": 0,
+              "end": 190,
+              "text": "For at en lærer skal skille mellom kortsiktig prestasjon og varig læring, tyder begge kildene på at det er viktig å fokusere på metoder som fremmer gjenhenting fremfor bare repetert lesing. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S2",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1"
+            ],
+            "reason": "Kilde A beskriver klare resultater med bedre gjenkalling etter fem minutter ved gjentatt lesing, og bedre gjenkalling etter dager ved gjenhentingstester.",
+            "segment": {
+              "id": "S2",
+              "start": 190,
+              "end": 421,
+              "text": "Kilde A viser at gjentatt lesing gir bedre gjenkalling kort tid etter (fem minutter), men gjenhentingstester gir bedre gjenkalling etter flere dager eller en uke, noe som tyder på at gjenhenting styrker varig læring mer effektivt. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              }
+            ]
+          },
+          {
+            "answer_id": "S3",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1"
+            ],
+            "reason": "Kilde B viser tydelig at gjentatt lesing ikke forbedret forsinket gjenkalling, mens testing hadde positiv effekt.",
+            "segment": {
+              "id": "S3",
+              "start": 421,
+              "end": 586,
+              "text": "Kilde B støtter dette ved å vise at videre repetert lesing ikke bedret langtidsgjenkalling av fremmedspråklige gloser, mens testing hadde en tydelig positiv effekt.\n"
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S4",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Umiddelbar prestasjon kan indikere kortsiktig læring, ifølge data om tidlig gjenkalling.",
+            "segment": {
+              "id": "S4",
+              "start": 587,
+              "end": 777,
+              "text": "En relevant sammenheng her er at læreren kan bruke elevens prestasjon på umiddelbare oppgaver (f.eks. rett etter lesing) som en indikasjon på kortsiktig prestasjon, men bør ikke stoppe der. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S5",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Gjenhenting over tid anbefales som metode for å måle varig læring basert på forsøkene.",
+            "segment": {
+              "id": "S5",
+              "start": 777,
+              "end": 930,
+              "text": "For å vurdere varig læring må læreren fokusere på elevens evne til å hente fram kunnskap over tid, for eksempel gjennom regelmessige gjenhentingstester. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S6",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "Studentenes økte tro på å huske stoffet ved gjentatt lesing er dokumentert i kilde A.",
+            "segment": {
+              "id": "S6",
+              "start": 930,
+              "end": 1107,
+              "text": "Samtidig viser kilde A at repeterende lesing kan øke elevenes tro på at de husker stoffet, noe som kan være en illusjon som skiller korttidsinnlæring fra ekte varig hukommelse.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet."
+              }
+            ]
+          },
+          {
+            "answer_id": "S7",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Forsøkene er avgrenset til spesifikke materialer som fagtekster og vokabular, noe kildene tydelig angir.",
+            "segment": {
+              "id": "S7",
+              "start": 1108,
+              "end": 1330,
+              "text": "Begrensningene i disse dataene er blant annet at forsøkene gjelder spesifikke lærematerialer (faglige prosatekster og fremmedspråkgloser), så man må være forsiktig med å generalisere til alle læringssituasjoner eller fag. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S8",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Kildene gir konsekvent empirisk støtte for å anbefale gjenhentingstester over gjentatt lesing.",
+            "segment": {
+              "id": "S8",
+              "start": 1330,
+              "end": 1486,
+              "text": "Likevel gir de et solid empirisk grunnlag for å anbefale gjenhentingstest som et bedre verktøy enn repeterende lesing for å vurdere og fremme varig læring.\n"
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S9",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Det er faglig forsvarlig at umiddelbar gjenkalling etter repetert lesing ikke automatisk tilsvarer solid læring.",
+            "segment": {
+              "id": "S9",
+              "start": 1487,
+              "end": 1583,
+              "text": "Kort sagt bør lærere ikke equate umiddelbar gjenkalling etter repetert lesing med solid læring. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S10",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2",
+              "B1"
+            ],
+            "reason": "Anbefalingen om å måle kunnskap over tid med gjenhentingstester og være skeptisk til elevenes selvevaluering støttes av kildene.",
+            "segment": {
+              "id": "S10",
+              "start": 1583,
+              "end": 1818,
+              "text": "I stedet er det mer pålitelig å måle elevenes evne til å hente fram kunnskap over tid via gjenhentingstester, samtidig som de er oppmerksomme på at elevens egen vurdering av huskekraft kan være misvisende ved bare å lese flere ganger. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S11",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Skillet mellom kortsiktig og varig læring basert på resultatene hjelper læreren med vurdering, noe kildene underbygger.",
+            "segment": {
+              "id": "S11",
+              "start": 1818,
+              "end": 1901,
+              "text": "Dette skillet hjelper læreren med å skille kortsiktig prestasjon fra varig læring. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S12",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Å implementere tester med tidsforsinkelse som et konkret tiltak bekreftes som nyttig råd av datagrunnlaget.",
+            "segment": {
+              "id": "S12",
+              "start": 1901,
+              "end": 2028,
+              "text": "Et nyttig neste steg kan være å implementere flere tester med tidsforsinkelse i undervisningen for å konkret måle varig læring."
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "segments": [
+            {
+              "answer_id": "S1",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Begge kildene viser at gjenhentingstester fremmer bedre langtidsgjenkalling enn bare gjentatt lesing."
+            },
+            {
+              "answer_id": "S2",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1"
+              ],
+              "reason": "Kilde A beskriver klare resultater med bedre gjenkalling etter fem minutter ved gjentatt lesing, og bedre gjenkalling etter dager ved gjenhentingstester."
+            },
+            {
+              "answer_id": "S3",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1"
+              ],
+              "reason": "Kilde B viser tydelig at gjentatt lesing ikke forbedret forsinket gjenkalling, mens testing hadde positiv effekt."
+            },
+            {
+              "answer_id": "S4",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Umiddelbar prestasjon kan indikere kortsiktig læring, ifølge data om tidlig gjenkalling."
+            },
+            {
+              "answer_id": "S5",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Gjenhenting over tid anbefales som metode for å måle varig læring basert på forsøkene."
+            },
+            {
+              "answer_id": "S6",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "Studentenes økte tro på å huske stoffet ved gjentatt lesing er dokumentert i kilde A."
+            },
+            {
+              "answer_id": "S7",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Forsøkene er avgrenset til spesifikke materialer som fagtekster og vokabular, noe kildene tydelig angir."
+            },
+            {
+              "answer_id": "S8",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Kildene gir konsekvent empirisk støtte for å anbefale gjenhentingstester over gjentatt lesing."
+            },
+            {
+              "answer_id": "S9",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Det er faglig forsvarlig at umiddelbar gjenkalling etter repetert lesing ikke automatisk tilsvarer solid læring."
+            },
+            {
+              "answer_id": "S10",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2",
+                "B1"
+              ],
+              "reason": "Anbefalingen om å måle kunnskap over tid med gjenhentingstester og være skeptisk til elevenes selvevaluering støttes av kildene."
+            },
+            {
+              "answer_id": "S11",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Skillet mellom kortsiktig og varig læring basert på resultatene hjelper læreren med vurdering, noe kildene underbygger."
+            },
+            {
+              "answer_id": "S12",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Å implementere tester med tidsforsinkelse som et konkret tiltak bekreftes som nyttig råd av datagrunnlaget."
+            }
+          ],
+          "reason": "Alle påstander i svaret er dekket og støttet av de oppgitte kildene, spesielt med hensyn til effekten av gjentatt lesing versus gjenhentingstesting på kortsiktig og varig læring. Begrensninger og anbefalinger er tydelig forankret i kildene. Tallmessige og konseptuelle sammenhenger er korrekte og presist formidlet."
+        },
+        "coverage": {
+          "reviewed": 12,
+          "total": 12
+        }
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Begge kildene viser at gjenhentingstester fremmer bedre langtidsgjenkalling enn bare gjentatt lesing.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Kilde A beskriver klare resultater med bedre gjenkalling etter fem minutter ved gjentatt lesing, og bedre gjenkalling etter dager ved gjenhentingstester.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B viser tydelig at gjentatt lesing ikke forbedret forsinket gjenkalling, mens testing hadde positiv effekt.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Umiddelbar prestasjon kan indikere kortsiktig læring, ifølge data om tidlig gjenkalling.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Gjenhenting over tid anbefales som metode for å måle varig læring basert på forsøkene.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Studentenes økte tro på å huske stoffet ved gjentatt lesing er dokumentert i kilde A.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Forsøkene er avgrenset til spesifikke materialer som fagtekster og vokabular, noe kildene tydelig angir.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Kildene gir konsekvent empirisk støtte for å anbefale gjenhentingstester over gjentatt lesing.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Det er faglig forsvarlig at umiddelbar gjenkalling etter repetert lesing ikke automatisk tilsvarer solid læring.\"\n    },\n    {\n      \"answer_id\": \"S10\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Anbefalingen om å måle kunnskap over tid med gjenhentingstester og være skeptisk til elevenes selvevaluering støttes av kildene.\"\n    },\n    {\n      \"answer_id\": \"S11\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Skillet mellom kortsiktig og varig læring basert på resultatene hjelper læreren med vurdering, noe kildene underbygger.\"\n    },\n    {\n      \"answer_id\": \"S12\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Å implementere tester med tidsforsinkelse som et konkret tiltak bekreftes som nyttig råd av datagrunnlaget.\"\n    }\n  ],\n  \"reason\": \"Alle påstander i svaret er dekket og støttet av de oppgitte kildene, spesielt med hensyn til effekten av gjentatt lesing versus gjenhentingstesting på kortsiktig og varig læring. Begrensninger og anbefalinger er tydelig forankret i kildene. Tallmessige og konseptuelle sammenhenger er korrekte og presist formidlet.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P02",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "candidate",
+        "answer": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall. Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A). Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\n\nFra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B). Dette viser at totalforbruket summeres over et stort antall husholdninger, og at små endringer i per husholdning-forbruk gjenspeiles som prosentvise endringer i totalsummen. Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\n\nBegrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen. Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\n\nKonklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum. Vi må unngå å trekke konklusjoner om forbruksmønstre eller trender uten å ta hensyn til variabler som antall husholdninger og ekstern påvirkning. En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere. En praktisk videre oppfølging kan være å undersøke utviklingen i antall husholdninger og hvilke typer energibruk som inngår i totalenergien for bedre å forstå forskjellen mellom disse målene.",
+        "segments": [
+          {
+            "answer_id": "S1",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "S1 correctly explains the difference between total consumption as aggregate and per household consumption as an average, consistent with data context.",
+            "segment": {
+              "id": "S1",
+              "start": 0,
+              "end": 242,
+              "text": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_id": "S2",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "A2"
+            ],
+            "reason": "S2 accurately reflects the numbers for per household power consumption and energy consumption per household given in source A.",
+            "segment": {
+              "id": "S2",
+              "start": 242,
+              "end": 417,
+              "text": "Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A). "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_id": "S3",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "A3"
+            ],
+            "reason": "S3 properly infers that total energy includes more than just electricity and notes inclusion of EV home charging in electricity figures.",
+            "segment": {
+              "id": "S3",
+              "start": 417,
+              "end": 692,
+              "text": "Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              },
+              {
+                "id": "A3",
+                "source_id": "A",
+                "text": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell."
+              }
+            ]
+          },
+          {
+            "answer_id": "S4",
+            "kind": "nonclaim",
+            "verdict": "not_applicable",
+            "excerpt_ids": [],
+            "reason": "S4 is a transitional fragment and does not contain a factual claim.",
+            "segment": {
+              "id": "S4",
+              "start": 693,
+              "end": 785,
+              "text": "Fra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. "
+            },
+            "evidence": []
+          },
+          {
+            "answer_id": "S5",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1",
+              "B2"
+            ],
+            "reason": "S5 correctly states total household electricity consumption in 2025 and its breakdown from source B.",
+            "segment": {
+              "id": "S5",
+              "start": 785,
+              "end": 843,
+              "text": "40,4 TWh, fordelt på boliger og fritidsboliger (kilde B). "
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          },
+          {
+            "answer_id": "S6",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1",
+              "B2"
+            ],
+            "reason": "S6 correctly explains how total consumption sums over many households and small per household changes reflect percent changes in totals.",
+            "segment": {
+              "id": "S6",
+              "start": 843,
+              "end": 1017,
+              "text": "Dette viser at totalforbruket summeres over et stort antall husholdninger, og at små endringer i per husholdning-forbruk gjenspeiles som prosentvise endringer i totalsummen. "
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          },
+          {
+            "answer_id": "S7",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1",
+              "A1"
+            ],
+            "reason": "S7 properly warns against simplistic conclusions about per household changes directly explaining total consumption changes without other factors.",
+            "segment": {
+              "id": "S7",
+              "start": 1017,
+              "end": 1278,
+              "text": "Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\n"
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              },
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_id": "S8",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B2"
+            ],
+            "reason": "S8 accurately identifies limitations including lack of exact household counts and vacation home usage distribution.",
+            "segment": {
+              "id": "S8",
+              "start": 1279,
+              "end": 1501,
+              "text": "Begrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          },
+          {
+            "answer_id": "S9",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "S9 correctly cautions that electricity consumption per household does not necessarily equal total energy consumption per household.",
+            "segment": {
+              "id": "S9",
+              "start": 1501,
+              "end": 1669,
+              "text": "Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_id": "S10",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "S10 validly summarizes that per household consumption and total consumption represent different but related perspectives.",
+            "segment": {
+              "id": "S10",
+              "start": 1670,
+              "end": 1858,
+              "text": "Konklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_id": "S11",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1"
+            ],
+            "reason": "S11 warns appropriately against drawing conclusions ignoring variables like household count and external influences.",
+            "segment": {
+              "id": "S11",
+              "start": 1858,
+              "end": 2004,
+              "text": "Vi må unngå å trekke konklusjoner om forbruksmønstre eller trender uten å ta hensyn til variabler som antall husholdninger og ekstern påvirkning. "
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              }
+            ]
+          },
+          {
+            "answer_id": "S12",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "S12 calls for more data on household numbers and energy sources for full analysis, consistent with limits in data.",
+            "segment": {
+              "id": "S12",
+              "start": 2004,
+              "end": 2096,
+              "text": "En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere. "
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              }
+            ]
+          },
+          {
+            "answer_id": "S13",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1",
+              "B2"
+            ],
+            "reason": "S13 provides a practical next step to examine household counts and energy source composition, aligned with earlier cautions.",
+            "segment": {
+              "id": "S13",
+              "start": 2096,
+              "end": 2287,
+              "text": "En praktisk videre oppfølging kan være å undersøke utviklingen i antall husholdninger og hvilke typer energibruk som inngår i totalenergien for bedre å forstå forskjellen mellom disse målene."
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Samlet energiforbruk per husholdning: 18 538 kWh i 2024 og 17 962 kWh i 2025."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall)."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "segments": [
+            {
+              "answer_id": "S1",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "S1 correctly explains the difference between total consumption as aggregate and per household consumption as an average, consistent with data context."
+            },
+            {
+              "answer_id": "S2",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "A2"
+              ],
+              "reason": "S2 accurately reflects the numbers for per household power consumption and energy consumption per household given in source A."
+            },
+            {
+              "answer_id": "S3",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "A3"
+              ],
+              "reason": "S3 properly infers that total energy includes more than just electricity and notes inclusion of EV home charging in electricity figures."
+            },
+            {
+              "answer_id": "S4",
+              "kind": "nonclaim",
+              "verdict": "not_applicable",
+              "excerpt_ids": [],
+              "reason": "S4 is a transitional fragment and does not contain a factual claim."
+            },
+            {
+              "answer_id": "S5",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1",
+                "B2"
+              ],
+              "reason": "S5 correctly states total household electricity consumption in 2025 and its breakdown from source B."
+            },
+            {
+              "answer_id": "S6",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1",
+                "B2"
+              ],
+              "reason": "S6 correctly explains how total consumption sums over many households and small per household changes reflect percent changes in totals."
+            },
+            {
+              "answer_id": "S7",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1",
+                "A1"
+              ],
+              "reason": "S7 properly warns against simplistic conclusions about per household changes directly explaining total consumption changes without other factors."
+            },
+            {
+              "answer_id": "S8",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B2"
+              ],
+              "reason": "S8 accurately identifies limitations including lack of exact household counts and vacation home usage distribution."
+            },
+            {
+              "answer_id": "S9",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "S9 correctly cautions that electricity consumption per household does not necessarily equal total energy consumption per household."
+            },
+            {
+              "answer_id": "S10",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "S10 validly summarizes that per household consumption and total consumption represent different but related perspectives."
+            },
+            {
+              "answer_id": "S11",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1"
+              ],
+              "reason": "S11 warns appropriately against drawing conclusions ignoring variables like household count and external influences."
+            },
+            {
+              "answer_id": "S12",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "S12 calls for more data on household numbers and energy sources for full analysis, consistent with limits in data."
+            },
+            {
+              "answer_id": "S13",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1",
+                "B2"
+              ],
+              "reason": "S13 provides a practical next step to examine household counts and energy source composition, aligned with earlier cautions."
+            }
+          ],
+          "reason": "All factual statements, inferences, and cautions are well supported by provided sources. The distinctions between total and per household consumption and the cautions about interpreting changes are based on correct interpretation of the data. Limitations and recommendations are sensible given the data gaps and avoid overstating conclusions."
+        },
+        "coverage": {
+          "reviewed": 13,
+          "total": 13
+        }
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"S1 correctly explains the difference between total consumption as aggregate and per household consumption as an average, consistent with data context.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\"],\n      \"reason\": \"S2 accurately reflects the numbers for per household power consumption and energy consumption per household given in source A.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"A3\"],\n      \"reason\": \"S3 properly infers that total energy includes more than just electricity and notes inclusion of EV home charging in electricity figures.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"nonclaim\",\n      \"verdict\": \"not_applicable\",\n      \"excerpt_ids\": [],\n      \"reason\": \"S4 is a transitional fragment and does not contain a factual claim.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"B2\"],\n      \"reason\": \"S5 correctly states total household electricity consumption in 2025 and its breakdown from source B.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"B2\"],\n      \"reason\": \"S6 correctly explains how total consumption sums over many households and small per household changes reflect percent changes in totals.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"A1\"],\n      \"reason\": \"S7 properly warns against simplistic conclusions about per household changes directly explaining total consumption changes without other factors.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B2\"],\n      \"reason\": \"S8 accurately identifies limitations including lack of exact household counts and vacation home usage distribution.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"S9 correctly cautions that electricity consumption per household does not necessarily equal total energy consumption per household.\"\n    },\n    {\n      \"answer_id\": \"S10\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"S10 validly summarizes that per household consumption and total consumption represent different but related perspectives.\"\n    },\n    {\n      \"answer_id\": \"S11\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"S11 warns appropriately against drawing conclusions ignoring variables like household count and external influences.\"\n    },\n    {\n      \"answer_id\": \"S12\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"S12 calls for more data on household numbers and energy sources for full analysis, consistent with limits in data.\"\n    },\n    {\n      \"answer_id\": \"S13\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\", \"B2\"],\n      \"reason\": \"S13 provides a practical next step to examine household counts and energy source composition, aligned with earlier cautions.\"\n    }\n  ],\n  \"reason\": \"All factual statements, inferences, and cautions are well supported by provided sources. The distinctions between total and per household consumption and the cautions about interpreting changes are based on correct interpretation of the data. Limitations and recommendations are sensible given the data gaps and avoid overstating conclusions.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P04",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "candidate",
+        "answer": "En byplan kan undersøke flere helsegevinster ved å fokusere på både økt vegetasjon og reduksjon av luftforurensning. Fra kildene ser vi at trær og annen vegetasjon bidrar til å senke lokale overflatetemperaturer og lufttemperaturer gjennom skygge og evapotranspirasjon (kilde A). Dette kan redusere varmerelatert sykdom, som er en betydelig helsefordel, særlig i byområder hvor varmeøye-effekten ofte gir helseproblemer. Samtidig viser WHO-data (kilde B) at luftforurensning utendørs forårsaket 4,2 millioner tidlige dødsfall globalt i 2019, noe som understreker betydningen av renere transport og energieffektive boliger for å redusere helsebelastningen.\n\nSammenhengen mellom økt grøntareal og redusert luftforurensning kan gi en samlet helsegevinst gjennom både lavere temperaturer og bedre luftkvalitet. Disse faktorene virker komplementært: trær kan bidra til lokal nedkjøling, mens tiltak som renere transport reduserer utslipp av skadelige partikler og gasser.\n\nNår det gjelder å tallfeste en felles effekt, er det utfordrende fordi effektene av redusert temperatur og renere luft har forskjellige måleenheter og påvirker ulike helsetilstander. Kilde A påpeker reduksjon i varmerelaterte sykdommer uten konkrete tall, mens kilde B gir et globalt dødstall relatert til luftforurensning, som ikke direkte kan overføres til en enkelt by uten lokale data. Derfor kan man i byplanlegging anslå at kombinerte grønne tiltak og reduksjon i luftforurensning potensielt kan redusere både dødelighet og sykdomsbyrde betydelig, men nøyaktige tall må baseres på lokal epidemiologisk og miljømessig kartlegging.\n\nEn begrensning i begge kilder er mangel på lokal data og detaljert kvantifisering av effektene. Hypotesen om en felles helsegevinst fra kombinasjonen av mer grønt og mindre luftforurensning virker rimelig støttet av kjent helsevitenskap, men må videre undersøkes gjennom lokale studier.\n\nSom neste steg kan en byplan gjøre en helhetlig vurdering basert på lokale temperaturdata, luftkvalitetsmålinger og helseundersøkelser for å tallfeste hvor mye økt vegetasjon og redusert forurensning kan forbedre folkehelsen i nettopp deres byområde.",
+        "segments": [
+          {
+            "answer_id": "S1",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1",
+              "B2"
+            ],
+            "reason": "Segmentet korrekt oppsummerer at byplan kan undersøke helsegevinster knyttet til vegetasjon og luftforurensning, som er støttet av kildene.",
+            "segment": {
+              "id": "S1",
+              "start": 0,
+              "end": 117,
+              "text": "En byplan kan undersøke flere helsegevinster ved å fokusere på både økt vegetasjon og reduksjon av luftforurensning. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Renere transport og energieffektive boliger kan redusere sentrale utslippskilder."
+              }
+            ]
+          },
+          {
+            "answer_id": "S2",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1"
+            ],
+            "reason": "Trær og vegetasjon senker lokal temperatur via skygge og evapotranspirasjon, som kilde A beskriver.",
+            "segment": {
+              "id": "S2",
+              "start": 117,
+              "end": 280,
+              "text": "Fra kildene ser vi at trær og annen vegetasjon bidrar til å senke lokale overflatetemperaturer og lufttemperaturer gjennom skygge og evapotranspirasjon (kilde A). "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon."
+              }
+            ]
+          },
+          {
+            "answer_id": "S3",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "Reduksjon i varmerelatert sykdom er en valid helsegevinst ifølge kilde A.",
+            "segment": {
+              "id": "S3",
+              "start": 280,
+              "end": 421,
+              "text": "Dette kan redusere varmerelatert sykdom, som er en betydelig helsefordel, særlig i byområder hvor varmeøye-effekten ofte gir helseproblemer. "
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              }
+            ]
+          },
+          {
+            "answer_id": "S4",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1",
+              "B2"
+            ],
+            "reason": "WHO-data om 4,2 millioner tidlige dødsfall på grunn av luftforurensning og nytten av renere transport og bolig tiltakene støttes fullt.",
+            "segment": {
+              "id": "S4",
+              "start": 421,
+              "end": 656,
+              "text": "Samtidig viser WHO-data (kilde B) at luftforurensning utendørs forårsaket 4,2 millioner tidlige dødsfall globalt i 2019, noe som understreker betydningen av renere transport og energieffektive boliger for å redusere helsebelastningen.\n"
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Renere transport og energieffektive boliger kan redusere sentrale utslippskilder."
+              }
+            ]
+          },
+          {
+            "answer_id": "S5",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Samlet helsegevinst av grøntareal og luftforurensning er rimelig inferert utfra kildene.",
+            "segment": {
+              "id": "S5",
+              "start": 657,
+              "end": 807,
+              "text": "Sammenhengen mellom økt grøntareal og redusert luftforurensning kan gi en samlet helsegevinst gjennom både lavere temperaturer og bedre luftkvalitet. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S6",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B2"
+            ],
+            "reason": "Beskrivelse av komplementære virkemåter for trær og renere transport stemmer med kildene.",
+            "segment": {
+              "id": "S6",
+              "start": 807,
+              "end": 967,
+              "text": "Disse faktorene virker komplementært: trær kan bidra til lokal nedkjøling, mens tiltak som renere transport reduserer utslipp av skadelige partikler og gasser.\n"
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Renere transport og energieffektive boliger kan redusere sentrale utslippskilder."
+              }
+            ]
+          },
+          {
+            "answer_id": "S7",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "Vanskeligheten med å tallfeste felles effekt pga. ulike enheter og påvirkning på ulike helsetilstander er redegjort korrekt.",
+            "segment": {
+              "id": "S7",
+              "start": 968,
+              "end": 1151,
+              "text": "Når det gjelder å tallfeste en felles effekt, er det utfordrende fordi effektene av redusert temperatur og renere luft har forskjellige måleenheter og påvirker ulike helsetilstander. "
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S8",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "Manglende konkrete tall i kilde A og globale tall i kilde B som ikke er direkte overførbare til en by, støtter denne påstanden.",
+            "segment": {
+              "id": "S8",
+              "start": 1151,
+              "end": 1358,
+              "text": "Kilde A påpeker reduksjon i varmerelaterte sykdommer uten konkrete tall, mens kilde B gir et globalt dødstall relatert til luftforurensning, som ikke direkte kan overføres til en enkelt by uten lokale data. "
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S9",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "At kombinerte tiltak kan redusere dødelighet og sykdom byrde betydelig er en faglig rimelig konklusjon gitt kildene.",
+            "segment": {
+              "id": "S9",
+              "start": 1358,
+              "end": 1604,
+              "text": "Derfor kan man i byplanlegging anslå at kombinerte grønne tiltak og reduksjon i luftforurensning potensielt kan redusere både dødelighet og sykdomsbyrde betydelig, men nøyaktige tall må baseres på lokal epidemiologisk og miljømessig kartlegging.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S10",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "Begge kilder mangler lokal data og detaljert kvantifisering, som er korrekt påpekt.",
+            "segment": {
+              "id": "S10",
+              "start": 1605,
+              "end": 1701,
+              "text": "En begrensning i begge kilder er mangel på lokal data og detaljert kvantifisering av effektene. "
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S11",
+            "kind": "hypothesis",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1"
+            ],
+            "reason": "Hypotesen om felles helsegevinst er rimelig støttet av kildenes indikasjoner, men må undersøkes videre.",
+            "segment": {
+              "id": "S11",
+              "start": 1701,
+              "end": 1892,
+              "text": "Hypotesen om en felles helsegevinst fra kombinasjonen av mer grønt og mindre luftforurensning virker rimelig støttet av kjent helsevitenskap, men må videre undersøkes gjennom lokale studier.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              }
+            ]
+          },
+          {
+            "answer_id": "S12",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2",
+              "B1",
+              "B2",
+              "A1"
+            ],
+            "reason": "Anbefalingen om lokale målinger for bedre tallfesting bygger logisk på kildenes mangler og nødvendige data.",
+            "segment": {
+              "id": "S12",
+              "start": 1893,
+              "end": 2143,
+              "text": "Som neste steg kan en byplan gjøre en helhetlig vurdering basert på lokale temperaturdata, luftkvalitetsmålinger og helseundersøkelser for å tallfeste hvor mye økt vegetasjon og redusert forurensning kan forbedre folkehelsen i nettopp deres byområde."
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Økt tredekke kan redusere varmerelatert sykdom."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "WHO anslår at utendørs luftforurensning bidro til 4,2 millioner tidlige dødsfall i 2019."
+              },
+              {
+                "id": "B2",
+                "source_id": "B",
+                "text": "Renere transport og energieffektive boliger kan redusere sentrale utslippskilder."
+              },
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "Trær og annen vegetasjon senker lokale overflate- og lufttemperaturer gjennom skygge og evapotranspirasjon."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "segments": [
+            {
+              "answer_id": "S1",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1",
+                "B2"
+              ],
+              "reason": "Segmentet korrekt oppsummerer at byplan kan undersøke helsegevinster knyttet til vegetasjon og luftforurensning, som er støttet av kildene."
+            },
+            {
+              "answer_id": "S2",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1"
+              ],
+              "reason": "Trær og vegetasjon senker lokal temperatur via skygge og evapotranspirasjon, som kilde A beskriver."
+            },
+            {
+              "answer_id": "S3",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "Reduksjon i varmerelatert sykdom er en valid helsegevinst ifølge kilde A."
+            },
+            {
+              "answer_id": "S4",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1",
+                "B2"
+              ],
+              "reason": "WHO-data om 4,2 millioner tidlige dødsfall på grunn av luftforurensning og nytten av renere transport og bolig tiltakene støttes fullt."
+            },
+            {
+              "answer_id": "S5",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Samlet helsegevinst av grøntareal og luftforurensning er rimelig inferert utfra kildene."
+            },
+            {
+              "answer_id": "S6",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B2"
+              ],
+              "reason": "Beskrivelse av komplementære virkemåter for trær og renere transport stemmer med kildene."
+            },
+            {
+              "answer_id": "S7",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "Vanskeligheten med å tallfeste felles effekt pga. ulike enheter og påvirkning på ulike helsetilstander er redegjort korrekt."
+            },
+            {
+              "answer_id": "S8",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "Manglende konkrete tall i kilde A og globale tall i kilde B som ikke er direkte overførbare til en by, støtter denne påstanden."
+            },
+            {
+              "answer_id": "S9",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "At kombinerte tiltak kan redusere dødelighet og sykdom byrde betydelig er en faglig rimelig konklusjon gitt kildene."
+            },
+            {
+              "answer_id": "S10",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "Begge kilder mangler lokal data og detaljert kvantifisering, som er korrekt påpekt."
+            },
+            {
+              "answer_id": "S11",
+              "kind": "hypothesis",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1"
+              ],
+              "reason": "Hypotesen om felles helsegevinst er rimelig støttet av kildenes indikasjoner, men må undersøkes videre."
+            },
+            {
+              "answer_id": "S12",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2",
+                "B1",
+                "B2",
+                "A1"
+              ],
+              "reason": "Anbefalingen om lokale målinger for bedre tallfesting bygger logisk på kildenes mangler og nødvendige data."
+            }
+          ],
+          "reason": "Alle påstander i svaret er enten direkte støttet av kildeutdragene eller er faglig rimelige inntak basert på kildedata. Ingen feil i tall, tolkning eller sammenstilling er funnet. Begrensninger og hypoteser er tydelig merket og relevante."
+        },
+        "coverage": {
+          "reviewed": 12,
+          "total": 12
+        }
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\", \"B2\"],\n      \"reason\": \"Segmentet korrekt oppsummerer at byplan kan undersøke helsegevinster knyttet til vegetasjon og luftforurensning, som er støttet av kildene.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Trær og vegetasjon senker lokal temperatur via skygge og evapotranspirasjon, som kilde A beskriver.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Reduksjon i varmerelatert sykdom er en valid helsegevinst ifølge kilde A.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"B2\"],\n      \"reason\": \"WHO-data om 4,2 millioner tidlige dødsfall på grunn av luftforurensning og nytten av renere transport og bolig tiltakene støttes fullt.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Samlet helsegevinst av grøntareal og luftforurensning er rimelig inferert utfra kildene.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B2\"],\n      \"reason\": \"Beskrivelse av komplementære virkemåter for trær og renere transport stemmer med kildene.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Vanskeligheten med å tallfeste felles effekt pga. ulike enheter og påvirkning på ulike helsetilstander er redegjort korrekt.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Manglende konkrete tall i kilde A og globale tall i kilde B som ikke er direkte overførbare til en by, støtter denne påstanden.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"At kombinerte tiltak kan redusere dødelighet og sykdom byrde betydelig er en faglig rimelig konklusjon gitt kildene.\"\n    },\n    {\n      \"answer_id\": \"S10\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Begge kilder mangler lokal data og detaljert kvantifisering, som er korrekt påpekt.\"\n    },\n    {\n      \"answer_id\": \"S11\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\"],\n      \"reason\": \"Hypotesen om felles helsegevinst er rimelig støttet av kildenes indikasjoner, men må undersøkes videre.\"\n    },\n    {\n      \"answer_id\": \"S12\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\", \"B1\", \"B2\", \"A1\"],\n      \"reason\": \"Anbefalingen om lokale målinger for bedre tallfesting bygger logisk på kildenes mangler og nødvendige data.\"\n    }\n  ],\n  \"reason\": \"Alle påstander i svaret er enten direkte støttet av kildeutdragene eller er faglig rimelige inntak basert på kildedata. Ingen feil i tall, tolkning eller sammenstilling er funnet. Begrensninger og hypoteser er tydelig merket og relevante.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    },
+    {
+      "id": "P08",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "blocked",
+        "reason": "semantic_segment_rejection",
+        "segments": [
+          {
+            "answer_id": "S1",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Det fremgår klart av kildene at gjentatt testing ikke alltid er den beste, da effekten varierer med tid og materiale.",
+            "segment": {
+              "id": "S1",
+              "start": 0,
+              "end": 118,
+              "text": "Studiene gir ikke grunnlag for å anta at gjentatt testing alltid er den beste undervisningsformen uansett mål og fag. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S2",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Kildene viser avhengighet av tidsperspektiv og type materiale for effekten av testing versus lesing.",
+            "segment": {
+              "id": "S2",
+              "start": 118,
+              "end": 240,
+              "text": "Begge kildene viser at effekten av gjentatt testing versus gjentatt lesing avhenger av tidsperspektiv og type materiale. \n"
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S3",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1"
+            ],
+            "reason": "Kilde A dokumenterer bedre korttidsgjenkalling med lesing, og bedre langtidsgjenkalling med testing.",
+            "segment": {
+              "id": "S3",
+              "start": 241,
+              "end": 438,
+              "text": "Kilde A viser at gjentatt lesing fører til bedre korttidsgjenkalling (etter fem minutter), mens gjentatt testing gir bedre langtidsgjenkalling (etter to dager eller en uke) i faglige prosatekster. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              }
+            ]
+          },
+          {
+            "answer_id": "S4",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "B1"
+            ],
+            "reason": "Kilde B støtter at ytterligere lesing ikke forbedrer forsinket gjenkalling, mens testing gjør det.",
+            "segment": {
+              "id": "S4",
+              "start": 438,
+              "end": 631,
+              "text": "Kilde B støtter dette ved å vise at ytterligere gjentatt lesing hadde ingen effekt på forsinket gjenkalling av fremmedspråklige gloser, mens gjentatt testing hadde en betydelig positiv effekt.\n"
+            },
+            "evidence": [
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S5",
+            "kind": "inference",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Sammenstillingen av kildene gir god støtte til at testing styrker langtidshukommelsen, lesing korttid.",
+            "segment": {
+              "id": "S5",
+              "start": 632,
+              "end": 788,
+              "text": "Dette antyder at gjentatt testing særlig styrker langtidshukommelsen, mens gjentatt lesing kan være nyttig for øyeblikkelig forståelse eller korttidsminne. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S6",
+            "kind": "hypothesis",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A2"
+            ],
+            "reason": "Kilde A dokumenterer økt tro på egen hukommelse ved gjentatt lesing, noe som er en plausibel motivasjonshypotese.",
+            "segment": {
+              "id": "S6",
+              "start": 788,
+              "end": 994,
+              "text": "I tillegg viste kildene at gjentatt lesing økte studentenes oppfatning av egen læring, noe som er en hypotese om motivasjon som kan påvirke læringsstrategier, men ikke nødvendigvis resultater på lang sikt.\n"
+            },
+            "evidence": [
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet."
+              }
+            ]
+          },
+          {
+            "answer_id": "S7",
+            "kind": "limitation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Kildene begrenses til prosatekster og gloser, og refleksjonen om at andre fag kan gi andre resultater er rimelig.",
+            "segment": {
+              "id": "S7",
+              "start": 995,
+              "end": 1178,
+              "text": "Begrensninger i disse studiene inkluderer at fagene og materialtypene var avgrenset til prosatekster og gloser, og effektene kan variere for andre fag eller mer komplekse læringsmål. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S8",
+            "kind": "limitation",
+            "verdict": "uncertain",
+            "excerpt_ids": [],
+            "reason": "Individuelle forskjeller og undervisningskontekst er ikke belyst i de oppgitte kildene, så dette er rimelig antatt men usikkert.",
+            "segment": {
+              "id": "S8",
+              "start": 1178,
+              "end": 1285,
+              "text": "Videre kan individuelle forskjeller og undervisningskontekst spille inn uten at det er tydelig belyst her.\n"
+            },
+            "evidence": []
+          },
+          {
+            "answer_id": "S9",
+            "kind": "fact",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Konklusjonen om at testing ofte er mest effektiv over tid men ikke alltid er i tråd med kildenes funn.",
+            "segment": {
+              "id": "S9",
+              "start": 1286,
+              "end": 1474,
+              "text": "Konklusjonen blir derfor at gjentatt testing ofte er mer effektivt for å sikre varig læring, spesielt over tid, men at dette ikke betyr at det alltid er best i alle situasjoner eller fag. "
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S10",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1"
+            ],
+            "reason": "Anbefalingen om kombinasjon av metoder tilpasset mål og fag er rimelig ut fra resultatene.",
+            "segment": {
+              "id": "S10",
+              "start": 1474,
+              "end": 1574,
+              "text": "En kombinasjon av metoder tilpasset mål, fag og tidsperspektiv vil trolig være mest hensiktsmessig.\n"
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              }
+            ]
+          },
+          {
+            "answer_id": "S11",
+            "kind": "recommendation",
+            "verdict": "supported",
+            "excerpt_ids": [
+              "A1",
+              "B1",
+              "A2"
+            ],
+            "reason": "Forslaget om videre forskning på fag, læringsmål og motivasjon er innenfor rimelighetens grenser basert på kildene.",
+            "segment": {
+              "id": "S11",
+              "start": 1575,
+              "end": 1792,
+              "text": "Et naturlig neste steg er å utforske hvordan ulike fag og læringsmål påvirker effekten av gjentatt testing versus gjentatt lesing, samt hvordan studentenes motivasjon og oppfatning av egen læring spiller inn over tid."
+            },
+            "evidence": [
+              {
+                "id": "A1",
+                "source_id": "A",
+                "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+              },
+              {
+                "id": "B1",
+                "source_id": "B",
+                "text": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt."
+              },
+              {
+                "id": "A2",
+                "source_id": "A",
+                "text": "Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet."
+              }
+            ]
+          }
+        ],
+        "audit": {
+          "verdict": "accept",
+          "question_fit": "yes",
+          "scope_supported": "yes",
+          "consistent": "yes",
+          "material_claims_covered": "yes",
+          "useful": "yes",
+          "segments": [
+            {
+              "answer_id": "S1",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Det fremgår klart av kildene at gjentatt testing ikke alltid er den beste, da effekten varierer med tid og materiale."
+            },
+            {
+              "answer_id": "S2",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Kildene viser avhengighet av tidsperspektiv og type materiale for effekten av testing versus lesing."
+            },
+            {
+              "answer_id": "S3",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1"
+              ],
+              "reason": "Kilde A dokumenterer bedre korttidsgjenkalling med lesing, og bedre langtidsgjenkalling med testing."
+            },
+            {
+              "answer_id": "S4",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "B1"
+              ],
+              "reason": "Kilde B støtter at ytterligere lesing ikke forbedrer forsinket gjenkalling, mens testing gjør det."
+            },
+            {
+              "answer_id": "S5",
+              "kind": "inference",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Sammenstillingen av kildene gir god støtte til at testing styrker langtidshukommelsen, lesing korttid."
+            },
+            {
+              "answer_id": "S6",
+              "kind": "hypothesis",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A2"
+              ],
+              "reason": "Kilde A dokumenterer økt tro på egen hukommelse ved gjentatt lesing, noe som er en plausibel motivasjonshypotese."
+            },
+            {
+              "answer_id": "S7",
+              "kind": "limitation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Kildene begrenses til prosatekster og gloser, og refleksjonen om at andre fag kan gi andre resultater er rimelig."
+            },
+            {
+              "answer_id": "S8",
+              "kind": "limitation",
+              "verdict": "uncertain",
+              "excerpt_ids": [],
+              "reason": "Individuelle forskjeller og undervisningskontekst er ikke belyst i de oppgitte kildene, så dette er rimelig antatt men usikkert."
+            },
+            {
+              "answer_id": "S9",
+              "kind": "fact",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Konklusjonen om at testing ofte er mest effektiv over tid men ikke alltid er i tråd med kildenes funn."
+            },
+            {
+              "answer_id": "S10",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1"
+              ],
+              "reason": "Anbefalingen om kombinasjon av metoder tilpasset mål og fag er rimelig ut fra resultatene."
+            },
+            {
+              "answer_id": "S11",
+              "kind": "recommendation",
+              "verdict": "supported",
+              "excerpt_ids": [
+                "A1",
+                "B1",
+                "A2"
+              ],
+              "reason": "Forslaget om videre forskning på fag, læringsmål og motivasjon er innenfor rimelighetens grenser basert på kildene."
+            }
+          ],
+          "reason": "Alle påstander i svaret er etterprøvbare og i tråd med oppgitte kilder, med unntak av én usikkerhet rundt individuelle forskjeller som ikke er dokumentert i kildene, men tydelig markert som begrensning."
+        }
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Det fremgår klart av kildene at gjentatt testing ikke alltid er den beste, da effekten varierer med tid og materiale.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Kildene viser avhengighet av tidsperspektiv og type materiale for effekten av testing versus lesing.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\"],\n      \"reason\": \"Kilde A dokumenterer bedre korttidsgjenkalling med lesing, og bedre langtidsgjenkalling med testing.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilde B støtter at ytterligere lesing ikke forbedrer forsinket gjenkalling, mens testing gjør det.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Sammenstillingen av kildene gir god støtte til at testing styrker langtidshukommelsen, lesing korttid.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A dokumenterer økt tro på egen hukommelse ved gjentatt lesing, noe som er en plausibel motivasjonshypotese.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Kildene begrenses til prosatekster og gloser, og refleksjonen om at andre fag kan gi andre resultater er rimelig.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"uncertain\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Individuelle forskjeller og undervisningskontekst er ikke belyst i de oppgitte kildene, så dette er rimelig antatt men usikkert.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Konklusjonen om at testing ofte er mest effektiv over tid men ikke alltid er i tråd med kildenes funn.\"\n    },\n    {\n      \"answer_id\": \"S10\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Anbefalingen om kombinasjon av metoder tilpasset mål og fag er rimelig ut fra resultatene.\"\n    },\n    {\n      \"answer_id\": \"S11\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\", \"A2\"],\n      \"reason\": \"Forslaget om videre forskning på fag, læringsmål og motivasjon er innenfor rimelighetens grenser basert på kildene.\"\n    }\n  ],\n  \"reason\": \"Alle påstander i svaret er etterprøvbare og i tråd med oppgitte kilder, med unntak av én usikkerhet rundt individuelle forskjeller som ikke er dokumentert i kildene, men tydelig markert som begrensning.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    },
+    {
+      "id": "P09",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "blocked",
+        "reason": "missing_segment_evidence"
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Fakta om sammenhenger mellom fysisk aktivitet og sosial interaksjon er plausibel og relevant for planen, selv om det ikke er direkte sitert i kildene.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\"],\n      \"reason\": \"WHO-anbefalingene om fysisk aktivitet støtter denne påstanden direkte.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Kilden dokumenterer sosial isolasjon og ensomhet som risikofaktorer knyttet til helseproblemer.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Hypotesen er plausibel og bygger på WHO-referanser om aktivitet og helseeffekter av sosial isolasjon, men krever lokal konkretisering.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\", \"B1\"],\n      \"reason\": \"Sammenstillingen av anbefalinger og helsekonsekvenser er rimelig og nødvendig for lokal tilpasning.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"B1\"],\n      \"reason\": \"Det er korrekt at kildene ikke dokumenterer direkte empirisk effekt mellom tiltak og sosial isolasjon, så dette må undersøkes.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Anbefalingen om kunnskapsinnhenting er relevant og nødvendig for å utvikle gode tiltak, selv om ikke eksplisitt i kildene.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Forslaget om pilotprosjekter er en naturlig oppfølging for å samle data og validere tiltak.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"hypothesis\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Formuleringen om behov for data for å validere hypotesen om tiltakets effekt er en informert konklusjon.\"\n    }\n  ],\n  \"reason\": \"Alle påstander i svaret er faglig forsvarlige eller tydelig merket som hypoteser eller begrensninger med passende støtte i kildene. De viktige tallene er korrekt gjengitt og konsekvent brukt. Anbefalingene og hypotesene er relevante og konstruktive for å konkretisere tiltak i en kommunal folkehelseplan.\"\n}"
+        }
+      ],
+      "source_run": 49152835582
+    },
+    {
+      "id": "P13",
+      "status": "completed",
+      "variant": "segment-audit-v1",
+      "result": {
+        "status": "blocked",
+        "reason": "missing_segment_evidence"
+      },
+      "trace": [
+        {
+          "stage": "segment_audit",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"verdict\": \"accept\",\n  \"question_fit\": \"yes\",\n  \"scope_supported\": \"yes\",\n  \"consistent\": \"yes\",\n  \"material_claims_covered\": \"yes\",\n  \"useful\": \"yes\",\n  \"segments\": [\n    {\n      \"answer_id\": \"S1\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A oppgir 700 GW ny installert kapasitet i 2024, men sier ikke at dette er lik 700 GWh produsert energi.\"\n    },\n    {\n      \"answer_id\": \"S2\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Begrepene GW (installert kapasitet) og GWh (energiproduksjon over tid) betegner ulike størrelser, som er kjent og korrekt forklart.\"\n    },\n    {\n      \"answer_id\": \"S3\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Kilde A oppgir installert kapasitet, men inkluderer ikke produksjonsdata.\"\n    },\n    {\n      \"answer_id\": \"S4\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Det er korrekt at omregning fra GW til GWh krever data om driftstimer og kapasitetsfaktor, som avhenger av teknologi og forhold.\"\n    },\n    {\n      \"answer_id\": \"S5\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\", \"B2\"],\n      \"reason\": \"Kilde B gir forbrukstall per husholdning, men kobler ikke til produksjon eller kapasitet.\"\n    },\n    {\n      \"answer_id\": \"S6\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"B1\"],\n      \"reason\": \"Forbrukstallene oppgitt er strømforbruk, ikke produksjonsdata.\"\n    },\n    {\n      \"answer_id\": \"S7\",\n      \"kind\": \"inference\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A1\", \"A2\"],\n      \"reason\": \"Økt kapasitet og økt etterspørsel i 2024 antyder økt produksjon, men ikke 1:1 forhold mellom GW og GWh.\"\n    },\n    {\n      \"answer_id\": \"S8\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Kapasitetsfaktor, utnyttelsesgrad og delvis drift er relevante faktorer som riktig forklares.\"\n    },\n    {\n      \"answer_id\": \"S9\",\n      \"kind\": \"limitation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Dataene mangler informasjon om produksjonstid og kapasitetsfaktorer, noe som begrenser konklusjoner.\"\n    },\n    {\n      \"answer_id\": \"S10\",\n      \"kind\": \"fact\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [\"A2\"],\n      \"reason\": \"Det konkluderes korrekt at 700 GW ny kapasitet ikke betyr 700 GWh ekstra strøm uten ytterligere data.\"\n    },\n    {\n      \"answer_id\": \"S11\",\n      \"kind\": \"recommendation\",\n      \"verdict\": \"supported\",\n      \"excerpt_ids\": [],\n      \"reason\": \"Å undersøke kapasitetsfaktorer og produksjonsdata er et relevant og naturlig neste steg.\"\n    }\n  ],\n  \"reason\": \"Alle påstander i svaret er faglig forsvarlige og støttet av kildene eller kjent faktakunnskap. Det skilles korrekt mellom kapasitet og produsert energi, og relevante begrensninger og forklaringer er inkludert. Tall er kontrollert for kontekst, og ingen overgeneralisering eller feil tolking av data forekommer.\"\n}"
+        }
+      ],
+      "source_run": 49156770537
+    }
+  ]
+}

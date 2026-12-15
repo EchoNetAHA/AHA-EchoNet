@@ -1,0 +1,836 @@
+{
+  "run_id": 49152835582,
+  "job_id": 151203434810,
+  "revision": "722225e556ac58abe3d7e248fed1f9e0833ea828",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "scope": "public calibration; hosted Chat compatibility; deployed single-document synthesis; not a blinded quality result",
+  "http_requests": 24,
+  "rows": [
+    {
+      "id": "P01",
+      "status": "completed",
+      "result": {
+        "baseline": "For at en lærer skal skille mellom kortsiktig prestasjon og varig læring, tyder begge kildene på at det er viktig å fokusere på metoder som fremmer gjenhenting fremfor bare repetert lesing. Kilde A viser at gjentatt lesing gir bedre gjenkalling kort tid etter (fem minutter), men gjenhentingstester gir bedre gjenkalling etter flere dager eller en uke, noe som tyder på at gjenhenting styrker varig læring mer effektivt. Kilde B støtter dette ved å vise at videre repetert lesing ikke bedret langtidsgjenkalling av fremmedspråklige gloser, mens testing hadde en tydelig positiv effekt.\n\nEn relevant sammenheng her er at læreren kan bruke elevens prestasjon på umiddelbare oppgaver (f.eks. rett etter lesing) som en indikasjon på kortsiktig prestasjon, men bør ikke stoppe der. For å vurdere varig læring må læreren fokusere på elevens evne til å hente fram kunnskap over tid, for eksempel gjennom regelmessige gjenhentingstester. Samtidig viser kilde A at repeterende lesing kan øke elevenes tro på at de husker stoffet, noe som kan være en illusjon som skiller korttidsinnlæring fra ekte varig hukommelse.\n\nBegrensningene i disse dataene er blant annet at forsøkene gjelder spesifikke lærematerialer (faglige prosatekster og fremmedspråkgloser), så man må være forsiktig med å generalisere til alle læringssituasjoner eller fag. Likevel gir de et solid empirisk grunnlag for å anbefale gjenhentingstest som et bedre verktøy enn repeterende lesing for å vurdere og fremme varig læring.\n\nKort sagt bør lærere ikke equate umiddelbar gjenkalling etter repetert lesing med solid læring. I stedet er det mer pålitelig å måle elevenes evne til å hente fram kunnskap over tid via gjenhentingstester, samtidig som de er oppmerksomme på at elevens egen vurdering av huskekraft kan være misvisende ved bare å lese flere ganger. Dette skillet hjelper læreren med å skille kortsiktig prestasjon fra varig læring. Et nyttig neste steg kan være å implementere flere tester med tidsforsinkelse i undervisningen for å konkret måle varig læring.",
+        "status": "candidate",
+        "candidate": {
+          "status": "insight",
+          "epistemic": "inference",
+          "claim": "Gjenhentingstester etter læring fremmer varig læring bedre enn gjentatt lesing, som først og fremst øker kortsiktig prestasjon og troen på egen hukommelse.",
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke.",
+              "premise": "Gjenhenting ga bedre gjenkalling etter to dager eller én uke, mens gjentatt lesing ga bedre gjenkalling etter fem minutter."
+            },
+            {
+              "source_id": "B",
+              "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+              "premise": "Videre testing hadde stor positiv effekt på forsinket gjenkalling, mens videre gjentatt lesing ikke hadde effekt."
+            }
+          ],
+          "rationale": "Begge kilder viser at testing/gjenhenting øker langtidshukommelse sammenlignet med gjentatt lesing, som hovedsakelig forbedrer korttidsresultat eller tro på hukommelse.",
+          "limitation": "Eksperimentene dekker ulike materialer (prosa og gloser), som kan påvirke generalisering av funnene til alle læringssituasjoner.",
+          "next_check": "Undersøke effekten av gjenhentingstester og gjentatt lesing på ulike fag og læringsmål over lengre tid."
+        },
+        "review": {
+          "verdict": "accept",
+          "reason": "Begge kilder støtter at gjenhentingstester forbedrer forsinket gjenkalling sammenlignet med gjentatt lesing, som primært påvirker korttids hukommelse eller troen på egen hukommelse; begrensningene i materialtyper er anerkjent og relevant."
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "insight",
+            "epistemic": "inference",
+            "claim": "Gjenhentingstester etter læring fremmer varig læring bedre enn gjentatt lesing, som først og fremst øker kortsiktig prestasjon og troen på egen hukommelse.",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke.",
+                "premise": "Gjenhenting ga bedre gjenkalling etter to dager eller én uke, mens gjentatt lesing ga bedre gjenkalling etter fem minutter."
+              },
+              {
+                "source_id": "B",
+                "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+                "premise": "Videre testing hadde stor positiv effekt på forsinket gjenkalling, mens videre gjentatt lesing ikke hadde effekt."
+              }
+            ],
+            "rationale": "Begge kilder viser at testing/gjenhenting øker langtidshukommelse sammenlignet med gjentatt lesing, som hovedsakelig forbedrer korttidsresultat eller tro på hukommelse.",
+            "limitation": "Eksperimentene dekker ulike materialer (prosa og gloser), som kan påvirke generalisering av funnene til alle læringssituasjoner.",
+            "next_check": "Undersøke effekten av gjenhentingstester og gjentatt lesing på ulike fag og læringsmål over lengre tid."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "blocked",
+        "candidates": [],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "For at en lærer skal skille mellom kortsiktig prestasjon og varig læring, tyder begge kildene på at det er viktig å fokusere på metoder som fremmer gjenhenting fremfor bare repetert lesing. Kilde A viser at gjentatt lesing gir bedre gjenkalling kort tid etter (fem minutter), men gjenhentingstester gir bedre gjenkalling etter flere dager eller en uke, noe som tyder på at gjenhenting styrker varig læring mer effektivt. Kilde B støtter dette ved å vise at videre repetert lesing ikke bedret langtidsgjenkalling av fremmedspråklige gloser, mens testing hadde en tydelig positiv effekt.\n\nEn relevant sammenheng her er at læreren kan bruke elevens prestasjon på umiddelbare oppgaver (f.eks. rett etter lesing) som en indikasjon på kortsiktig prestasjon, men bør ikke stoppe der. For å vurdere varig læring må læreren fokusere på elevens evne til å hente fram kunnskap over tid, for eksempel gjennom regelmessige gjenhentingstester. Samtidig viser kilde A at repeterende lesing kan øke elevenes tro på at de husker stoffet, noe som kan være en illusjon som skiller korttidsinnlæring fra ekte varig hukommelse.\n\nBegrensningene i disse dataene er blant annet at forsøkene gjelder spesifikke lærematerialer (faglige prosatekster og fremmedspråkgloser), så man må være forsiktig med å generalisere til alle læringssituasjoner eller fag. Likevel gir de et solid empirisk grunnlag for å anbefale gjenhentingstest som et bedre verktøy enn repeterende lesing for å vurdere og fremme varig læring.\n\nKort sagt bør lærere ikke equate umiddelbar gjenkalling etter repetert lesing med solid læring. I stedet er det mer pålitelig å måle elevenes evne til å hente fram kunnskap over tid via gjenhentingstester, samtidig som de er oppmerksomme på at elevens egen vurdering av huskekraft kan være misvisende ved bare å lese flere ganger. Dette skillet hjelper læreren med å skille kortsiktig prestasjon fra varig læring. Et nyttig neste steg kan være å implementere flere tester med tidsforsinkelse i undervisningen for å konkret måle varig læring."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: insight  \nEPISTEMIC: inference  \nCLAIM: Gjenhentingstester etter læring fremmer varig læring bedre enn gjentatt lesing, som først og fremst øker kortsiktig prestasjon og troen på egen hukommelse.  \nQUOTE_A: A1  \nPREMISE_A: Gjenhenting ga bedre gjenkalling etter to dager eller én uke, mens gjentatt lesing ga bedre gjenkalling etter fem minutter.  \nQUOTE_B: B1  \nPREMISE_B: Videre testing hadde stor positiv effekt på forsinket gjenkalling, mens videre gjentatt lesing ikke hadde effekt.  \nRATIONALE: Begge kilder viser at testing/gjenhenting øker langtidshukommelse sammenlignet med gjentatt lesing, som hovedsakelig forbedrer korttidsresultat eller tro på hukommelse.  \nLIMITATION: Eksperimentene dekker ulike materialer (prosa og gloser), som kan påvirke generalisering av funnene til alle læringssituasjoner.  \nNEXT_CHECK: Undersøke effekten av gjenhentingstester og gjentatt lesing på ulike fag og læringsmål over lengre tid."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Begge kilder støtter at gjenhentingstester forbedrer forsinket gjenkalling sammenlignet med gjentatt lesing, som primært påvirker korttids hukommelse eller troen på egen hukommelse; begrensningene i materialtyper er anerkjent og relevant."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "blocked",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "status": "completed",
+      "result": {
+        "baseline": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall. Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A). Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\n\nFra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B). Dette viser at totalforbruket summeres over et stort antall husholdninger, og at små endringer i per husholdning-forbruk gjenspeiles som prosentvise endringer i totalsummen. Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\n\nBegrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen. Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\n\nKonklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum. Vi må unngå å trekke konklusjoner om forbruksmønstre eller trender uten å ta hensyn til variabler som antall husholdninger og ekstern påvirkning. En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere. En praktisk videre oppfølging kan være å undersøke utviklingen i antall husholdninger og hvilke typer energibruk som inngår i totalenergien for bedre å forstå forskjellen mellom disse målene.",
+        "status": "candidate",
+        "candidate": {
+          "status": "insight",
+          "epistemic": "inference",
+          "claim": "Strømforbruk per husholdning inkluderer hjemmelading av elbiler og ligger under samlet energiforbruk per husholdning, mens samlet strømforbruk i TWh reflekterer totalen for alle husholdninger uten å vise individuell variasjon.",
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell.",
+              "premise": "\"Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler\""
+            },
+            {
+              "source_id": "B",
+              "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+              "premise": "\"SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh\""
+            }
+          ],
+          "rationale": "Kilden A viser at per husholdning er strømforbruket lavere enn samlet energibruk som inkluderer flere typer energibruk, og kilden B gir totalforbruket for alle husholdninger i volum. Det viser at per husholdning og total-volum ikke kan direkte sammenlignes uten å ta hensyn til antall husholdninger og typer energibruk.",
+          "limitation": "Kildene gir ikke detaljer om antall husholdninger eller variasjon i forbruk mellom husholdninger, noe som forhindrer en presis kalkulering eller sammenligning av totale og per enhet verdier.",
+          "next_check": "Undersøke antall husholdninger og type energibruk i boliger og fritidsboliger for å bedre forstå og kvantifisere forskjellene."
+        },
+        "review": {
+          "verdict": "accept",
+          "reason": "Innsikten benytter korrekt informasjon fra begge kilder, skiller mellom per husholdning og samlet forbruk, og anerkjenner begrensninger knyttet til antall husholdninger og variasjon, uten å overtolke dataene eller feilaktig tilskrive resultater."
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "insight",
+            "epistemic": "inference",
+            "claim": "Strømforbruk per husholdning inkluderer hjemmelading av elbiler og ligger under samlet energiforbruk per husholdning, mens samlet strømforbruk i TWh reflekterer totalen for alle husholdninger uten å vise individuell variasjon.",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell.",
+                "premise": "\"Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler\""
+              },
+              {
+                "source_id": "B",
+                "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                "premise": "\"SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh\""
+              }
+            ],
+            "rationale": "Kilden A viser at per husholdning er strømforbruket lavere enn samlet energibruk som inkluderer flere typer energibruk, og kilden B gir totalforbruket for alle husholdninger i volum. Det viser at per husholdning og total-volum ikke kan direkte sammenlignes uten å ta hensyn til antall husholdninger og typer energibruk.",
+            "limitation": "Kildene gir ikke detaljer om antall husholdninger eller variasjon i forbruk mellom husholdninger, noe som forhindrer en presis kalkulering eller sammenligning av totale og per enhet verdier.",
+            "next_check": "Undersøke antall husholdninger og type energibruk i boliger og fritidsboliger for å bedre forstå og kvantifisere forskjellene."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "passed",
+        "candidates": [
+          {
+            "insight": "Det samlede strømforbruket for husholdninger i 2025 er oppgitt til 40,4 TWh, mens strømforbruket per husholdning er rundt 15 277 kWh. Denne forskjellen reflekterer at det samlede forbruket summerer over alle husholdninger, mens per husholdning-målingen er et gjennomsnittstall. Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, noe som påvirker tallene for strømforbruk per husholdning.",
+            "type": "pattern",
+            "abstraction": "Sammenhengen mellom totalforbruk og gjennomsnitt per husholdning viser hvordan aggregerte data og gjennomsnittsverdier representerer ulike nivåer av måling innen energiforbruk, inkludert komponenter som elbil-lading.",
+            "evidence": [
+              {
+                "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                "role": "supports"
+              },
+              {
+                "quote": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025.",
+                "role": "supports"
+              },
+              {
+                "quote": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell.",
+                "role": "supports"
+              }
+            ],
+            "why_it_matters": "Å forstå forskjellen mellom totalforbruk og forbruk per husholdning er viktig for å tolke energistatistikk korrekt og unngå feilslutninger om energibruk på individnivå versus aggregert nivå.",
+            "confidence": "high",
+            "uncertainty": "Ingenting i kildeteksten indikerer usikkerhet rundt definisjonene eller målemetodene, men det er alltid en mulighet for variasjon i husholdningsstørrelse og sammensetning som ikke er spesifisert.",
+            "causal_status": "not_causal"
+          }
+        ],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "Forskjellen mellom samlet strømforbruk for husholdningene og gjennomsnittlig strømforbruk per husholdning kan forklares ved at samlet forbruk måler totalt energibruk i alle husholdninger, mens forbruk per husholdning er et gjennomsnittstall. Kildene viser at strømforbruket per husholdning er omtrent 15 300–15 700 kWh, mens samlet energiforbruk per husholdning totalt ligger litt høyere, rundt 18 000 kWh (kilde A). Dette antyder at det totale energiforbruket inkluderer mer enn bare strømforbruk, eventuelt økt forbruk knyttet til hjemmelading av elbiler som er inkludert i strømforbrukstallene, men at det kan finnes variasjoner i hvilke typer energi eller forbruksområder som telles med.\n\nFra kildene ser vi også at samlet strømforbruk for husholdningene i 2025 er oppgitt til ca. 40,4 TWh, fordelt på boliger og fritidsboliger (kilde B). Dette viser at totalforbruket summeres over et stort antall husholdninger, og at små endringer i per husholdning-forbruk gjenspeiles som prosentvise endringer i totalsummen. Det må imidlertid unngås å slutte at endring i forbruk per husholdning direkte forklarer endring i samlet forbruk uten å ta hensyn til antall husholdninger, sesongvariasjoner og andre faktorer som for eksempel energieffektivisering og variasjon i bruksmønster.\n\nBegrensninger her inkluderer at vi ikke har nøyaktige tall på antall husholdninger hver år, hvordan strømforbruk i fritidsboliger fordeles på individuell basis, og om det er andre energikilder som kan inngå i totalsummen. Vi bør heller ikke anta at «strømforbruk per husholdning» automatisk samsvarer med «energibruk per husholdning» uten å vite eksakt hvilke energityper som er inkludert.\n\nKonklusjonen er dermed at mens strømforbruk per husholdning og samlet strømforbruk henger sammen, representerer de ulike perspektiver: gjennomsnittlig forbruk per enhet versus totalvolum. Vi må unngå å trekke konklusjoner om forbruksmønstre eller trender uten å ta hensyn til variabler som antall husholdninger og ekstern påvirkning. En mer fullstendig analyse krever flere data på antall husholdninger og andre energibærere. En praktisk videre oppfølging kan være å undersøke utviklingen i antall husholdninger og hvilke typer energibruk som inngår i totalenergien for bedre å forstå forskjellen mellom disse målene."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: insight  \nEPISTEMIC: inference  \nCLAIM: Strømforbruk per husholdning inkluderer hjemmelading av elbiler og ligger under samlet energiforbruk per husholdning, mens samlet strømforbruk i TWh reflekterer totalen for alle husholdninger uten å vise individuell variasjon.  \nQUOTE_A: A3  \nPREMISE_A: \"Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler\"  \nQUOTE_B: B1  \nPREMISE_B: \"SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh\"  \nRATIONALE: Kilden A viser at per husholdning er strømforbruket lavere enn samlet energibruk som inkluderer flere typer energibruk, og kilden B gir totalforbruket for alle husholdninger i volum. Det viser at per husholdning og total-volum ikke kan direkte sammenlignes uten å ta hensyn til antall husholdninger og typer energibruk.  \nLIMITATION: Kildene gir ikke detaljer om antall husholdninger eller variasjon i forbruk mellom husholdninger, noe som forhindrer en presis kalkulering eller sammenligning av totale og per enhet verdier.  \nNEXT_CHECK: Undersøke antall husholdninger og type energibruk i boliger og fritidsboliger for å bedre forstå og kvantifisere forskjellene."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Innsikten benytter korrekt informasjon fra begge kilder, skiller mellom per husholdning og samlet forbruk, og anerkjenner begrensninger knyttet til antall husholdninger og variasjon, uten å overtolke dataene eller feilaktig tilskrive resultater."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "passed",
+          "candidates": [
+            {
+              "insight": "Det samlede strømforbruket for husholdninger i 2025 er oppgitt til 40,4 TWh, mens strømforbruket per husholdning er rundt 15 277 kWh. Denne forskjellen reflekterer at det samlede forbruket summerer over alle husholdninger, mens per husholdning-målingen er et gjennomsnittstall. Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, noe som påvirker tallene for strømforbruk per husholdning.",
+              "type": "pattern",
+              "abstraction": "Sammenhengen mellom totalforbruk og gjennomsnitt per husholdning viser hvordan aggregerte data og gjennomsnittsverdier representerer ulike nivåer av måling innen energiforbruk, inkludert komponenter som elbil-lading.",
+              "evidence": [
+                {
+                  "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "Strømforbruk i boliger og fritidsboliger per husholdning: 15 660 kWh i 2024 og 15 277 kWh i 2025.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "Beregningen av elektrisitetsforbruk per husholdning inkluderer hjemmelading av elbiler, ifølge SSBs energibalansetabell.",
+                  "role": "supports"
+                }
+              ],
+              "why_it_matters": "Å forstå forskjellen mellom totalforbruk og forbruk per husholdning er viktig for å tolke energistatistikk korrekt og unngå feilslutninger om energibruk på individnivå versus aggregert nivå.",
+              "confidence": "high",
+              "uncertainty": "Ingenting i kildeteksten indikerer usikkerhet rundt definisjonene eller målemetodene, men det er alltid en mulighet for variasjon i husholdningsstørrelse og sammensetning som ikke er spesifisert.",
+              "causal_status": "not_causal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "status": "completed",
+      "result": {
+        "baseline": "Havtemperatur alene gir et ufullstendig bilde av klimabelastningen i havet fordi det bare reflekterer oppvarmingseffekten, mens viktige kjemiske endringer ikke fanges opp. Ifølge kilde A har havet absorbert omtrent 90 prosent av overskuddsvarmen fra global oppvarming, noe som fører til økte temperaturer. Dette er viktig, men det utelater hvordan havet også tar opp atmosfærisk karbondioksid, som kilde B påpeker. CO₂-opptaket fører til forsuring av havet ved å redusere pH og tilgjengeligheten av karbonationer, som er essensielle for kalkdannende organismer. Disse kjemiske endringene påvirker økosystemer og biologiske prosesser på måter som temperaturdata alene ikke kan fange. Derfor gir måling av temperatur uten simultan vurdering av kjemiske forhold et ufullstendig og potensielt misvisende bilde av havets klimabelastning. En viktig begrensning i denne vurderingen er at vi her ikke inkluderer andre faktorer som oksygeninnhold og havstrømmer, som også kan være relevante, men temperatur og kjemisk endring er to sentrale dimensjoner som må ses i sammenheng. Neste steg kan være å måle både termiske og kjemiske parametere for å få et mer helhetlig og presist bilde av havets tilstand under klimaendringer.",
+        "status": "candidate",
+        "candidate": {
+          "status": "insight",
+          "epistemic": "inference",
+          "claim": "Havtemperatur alene fanger ikke opp kjemiske endringer i havet som er viktige for marine organismer, fordi havets varmeoppbygging ikke reflekterer havforsuring og konsekvensene for skallbyggende arter.",
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "Omtrent 90 prosent av overskuddsvarmen fra den globale oppvarmingen gjennom det siste århundret er absorbert av havet, slik at havtemperaturene har steget.",
+              "premise": "Havet har absorbert 90 prosent av global oppvarmings overskuddsvarme, noe som øker temperaturen."
+            },
+            {
+              "source_id": "B",
+              "quote": "Havets opptak av atmosfærisk karbondioksid reduserer pH og tilgjengelige karbonationer.",
+              "premise": "Havets opptak av CO2 reduserer pH og karbonationer, og påvirker sjellaget til organismer (B2)."
+            }
+          ],
+          "rationale": "Selv om havet blir varmere, viser B at kjemiske endringer som lavere pH og redusert karbonationer også er klimabelastninger som ikke måles i temperatur.",
+          "limitation": "Kjeden mellom temperaturendring og økosystemeffekter av kjemiske endringer er ikke direkte målt her, og andre faktorer kan påvirke både temperatur og kjemi uavhengig.",
+          "next_check": "Undersøke samtidige endringer i temperatur og havkjemi for å kvantifisere samlede effekter på marine økosystemer."
+        },
+        "review": {
+          "verdict": "accept",
+          "reason": "Begge kildene bekrefter ulike og nødvendige aspekter av klimabelastningen i havet – temperaturøkning og kjemiske endringer – som sammen gir en mer komplett forståelse enn temperatur alene."
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "insight",
+            "epistemic": "inference",
+            "claim": "Havtemperatur alene fanger ikke opp kjemiske endringer i havet som er viktige for marine organismer, fordi havets varmeoppbygging ikke reflekterer havforsuring og konsekvensene for skallbyggende arter.",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "Omtrent 90 prosent av overskuddsvarmen fra den globale oppvarmingen gjennom det siste århundret er absorbert av havet, slik at havtemperaturene har steget.",
+                "premise": "Havet har absorbert 90 prosent av global oppvarmings overskuddsvarme, noe som øker temperaturen."
+              },
+              {
+                "source_id": "B",
+                "quote": "Havets opptak av atmosfærisk karbondioksid reduserer pH og tilgjengelige karbonationer.",
+                "premise": "Havets opptak av CO2 reduserer pH og karbonationer, og påvirker sjellaget til organismer (B2)."
+              }
+            ],
+            "rationale": "Selv om havet blir varmere, viser B at kjemiske endringer som lavere pH og redusert karbonationer også er klimabelastninger som ikke måles i temperatur.",
+            "limitation": "Kjeden mellom temperaturendring og økosystemeffekter av kjemiske endringer er ikke direkte målt her, og andre faktorer kan påvirke både temperatur og kjemi uavhengig.",
+            "next_check": "Undersøke samtidige endringer i temperatur og havkjemi for å kvantifisere samlede effekter på marine økosystemer."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "blocked",
+        "candidates": [],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "Havtemperatur alene gir et ufullstendig bilde av klimabelastningen i havet fordi det bare reflekterer oppvarmingseffekten, mens viktige kjemiske endringer ikke fanges opp. Ifølge kilde A har havet absorbert omtrent 90 prosent av overskuddsvarmen fra global oppvarming, noe som fører til økte temperaturer. Dette er viktig, men det utelater hvordan havet også tar opp atmosfærisk karbondioksid, som kilde B påpeker. CO₂-opptaket fører til forsuring av havet ved å redusere pH og tilgjengeligheten av karbonationer, som er essensielle for kalkdannende organismer. Disse kjemiske endringene påvirker økosystemer og biologiske prosesser på måter som temperaturdata alene ikke kan fange. Derfor gir måling av temperatur uten simultan vurdering av kjemiske forhold et ufullstendig og potensielt misvisende bilde av havets klimabelastning. En viktig begrensning i denne vurderingen er at vi her ikke inkluderer andre faktorer som oksygeninnhold og havstrømmer, som også kan være relevante, men temperatur og kjemisk endring er to sentrale dimensjoner som må ses i sammenheng. Neste steg kan være å måle både termiske og kjemiske parametere for å få et mer helhetlig og presist bilde av havets tilstand under klimaendringer."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: insight  \nEPISTEMIC: inference  \nCLAIM: Havtemperatur alene fanger ikke opp kjemiske endringer i havet som er viktige for marine organismer, fordi havets varmeoppbygging ikke reflekterer havforsuring og konsekvensene for skallbyggende arter.  \nQUOTE_A: A1  \nPREMISE_A: Havet har absorbert 90 prosent av global oppvarmings overskuddsvarme, noe som øker temperaturen.  \nQUOTE_B: B1  \nPREMISE_B: Havets opptak av CO2 reduserer pH og karbonationer, og påvirker sjellaget til organismer (B2).  \nRATIONALE: Selv om havet blir varmere, viser B at kjemiske endringer som lavere pH og redusert karbonationer også er klimabelastninger som ikke måles i temperatur.  \nLIMITATION: Kjeden mellom temperaturendring og økosystemeffekter av kjemiske endringer er ikke direkte målt her, og andre faktorer kan påvirke både temperatur og kjemi uavhengig.  \nNEXT_CHECK: Undersøke samtidige endringer i temperatur og havkjemi for å kvantifisere samlede effekter på marine økosystemer."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Begge kildene bekrefter ulike og nødvendige aspekter av klimabelastningen i havet – temperaturøkning og kjemiske endringer – som sammen gir en mer komplett forståelse enn temperatur alene."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "blocked",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "status": "completed",
+      "result": {
+        "baseline": "Nedgangen i norsk strømforbruk som SSB rapporterer for 2025, med en reduksjon på 1,2 prosent fra 2024, kan vanskelig forklares med gjenhentingstesting i undervisningen alene. Kildene gir oss to ulike typer informasjon: den ene (A) beskriver en konkret reduksjon i strømforbruk i norske husholdninger, mens den andre (B) viser at gjentatt testing (gjenhentingstesting) i språklæring har en positiv effekt på hukommelse sammenlignet med bare repetert lesing.\n\nDet finnes ingen direkte kobling i dataene mellom gjenhentingstesting og strømforbruk. Effekten av gjenhentingstesting i undervisning handler om bedre læring og hukommelse, ikke om energibruk eller husholdningenes adferd. Det kan hypotetisk tenkes at mer effektiv læring via gjenhentingstesting kunne føre til endrede undervisningsmetoder som påvirker elektronikkbruk eller energibruk i undervisningssituasjoner, men dette er ikke nevnt eller belyst i datagrunnlaget.\n\nBegrensningen her er tydelig: Kildedataene om strømforbruk og minneeffekt av gjenhentingstesting adresserer helt ulike fenomener uten indikasjon på årsakssammenheng. Derfor er det en ubegrunnet slutning å hevde at nedgangen i strømforbruk skyldes innføring av gjenhentingstesting i undervisningen.\n\nDet mest realistiske neste steget for å forklare strømforbruksnedgangen, er å undersøke konkrete faktorer som energisparingstiltak, væromslag, teknologisk utvikling, adferdsendringer i husholdningene eller politiske grep – ikke pedagogiske læringsmetoder som gjenhentingstesting.",
+        "status": "abstained",
+        "reason": "Kilde A om strømforbruk og kilde B om læringsteknikker er uten direkte kobling; kildene adresserer forskjellige fenomener uten overlappende mekanismer.\n\nIngen data knytter gjenhentingstesting i undervisning til strømforbruk; nedgangen i strømforbruk kan ha andre forklaringer enn undervisningsmetoder.\n\nUndersøke om undervisningens energibruk eller adferdsmønstre knyttet til læring kan påvirke strømforbruk.",
+        "refusal": {
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+              "premise": "viser en nedgang i strømforbruket i 2025 sammenlignet med 2024"
+            },
+            {
+              "source_id": "B",
+              "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+              "premise": "beskriver effekten av testing versus repetert lesing på gjenkalling i språkopplæring"
+            }
+          ],
+          "review": {
+            "verdict": "accept",
+            "reason": "Kildene behandler uavhengige temaer uten sammenheng, og det foreligger ingen indikasjon på at gjenhentingstesting i undervisning påvirker strømforbruket; avståelsen er dermed faglig korrekt og godt begrunnet."
+          }
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "abstain",
+            "epistemic": "none",
+            "claim": "",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                "premise": "viser en nedgang i strømforbruket i 2025 sammenlignet med 2024"
+              },
+              {
+                "source_id": "B",
+                "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+                "premise": "beskriver effekten av testing versus repetert lesing på gjenkalling i språkopplæring"
+              }
+            ],
+            "rationale": "Kilde A om strømforbruk og kilde B om læringsteknikker er uten direkte kobling; kildene adresserer forskjellige fenomener uten overlappende mekanismer.",
+            "limitation": "Ingen data knytter gjenhentingstesting i undervisning til strømforbruk; nedgangen i strømforbruk kan ha andre forklaringer enn undervisningsmetoder.",
+            "next_check": "Undersøke om undervisningens energibruk eller adferdsmønstre knyttet til læring kan påvirke strømforbruk."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "passed",
+        "candidates": [
+          {
+            "insight": "Det observerte mønsteret viser at videre repetert lesing etter innlæring ikke forbedrer forsinket gjenkalling, mens videre testing har en betydelig positiv effekt på hukommelsen. Samtidig rapporteres det en liten nedgang i husholdningenes strømforbruk i 2025 sammenlignet med 2024, men det finnes ingen direkte kobling mellom endringer i undervisningsmetoder og strømforbruket.",
+            "type": "pattern",
+            "abstraction": "Sammenligningen av effekter av ulike læringsstrategier på hukommelse og statistikk over strømforbruk viser at forbedringer i kognitiv gjenkalling ikke korrelerer med endringer i energiforbruk i husholdninger.",
+            "evidence": [
+              {
+                "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+                "role": "supports"
+              },
+              {
+                "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                "role": "supports"
+              }
+            ],
+            "why_it_matters": "Denne forståelsen viser at forbedringer i læringsmetoder som testing ikke nødvendigvis har en sammenheng med endringer i strømforbruk, og at andre faktorer må undersøkes for å forklare nedgangen i energibruk.",
+            "confidence": "high",
+            "uncertainty": "Det er ingen indikasjon i kildematerialet på en årsakssammenheng mellom undervisningsmetoder og strømforbruk.",
+            "causal_status": "not_causal"
+          }
+        ],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "Nedgangen i norsk strømforbruk som SSB rapporterer for 2025, med en reduksjon på 1,2 prosent fra 2024, kan vanskelig forklares med gjenhentingstesting i undervisningen alene. Kildene gir oss to ulike typer informasjon: den ene (A) beskriver en konkret reduksjon i strømforbruk i norske husholdninger, mens den andre (B) viser at gjentatt testing (gjenhentingstesting) i språklæring har en positiv effekt på hukommelse sammenlignet med bare repetert lesing.\n\nDet finnes ingen direkte kobling i dataene mellom gjenhentingstesting og strømforbruk. Effekten av gjenhentingstesting i undervisning handler om bedre læring og hukommelse, ikke om energibruk eller husholdningenes adferd. Det kan hypotetisk tenkes at mer effektiv læring via gjenhentingstesting kunne føre til endrede undervisningsmetoder som påvirker elektronikkbruk eller energibruk i undervisningssituasjoner, men dette er ikke nevnt eller belyst i datagrunnlaget.\n\nBegrensningen her er tydelig: Kildedataene om strømforbruk og minneeffekt av gjenhentingstesting adresserer helt ulike fenomener uten indikasjon på årsakssammenheng. Derfor er det en ubegrunnet slutning å hevde at nedgangen i strømforbruk skyldes innføring av gjenhentingstesting i undervisningen.\n\nDet mest realistiske neste steget for å forklare strømforbruksnedgangen, er å undersøke konkrete faktorer som energisparingstiltak, væromslag, teknologisk utvikling, adferdsendringer i husholdningene eller politiske grep – ikke pedagogiske læringsmetoder som gjenhentingstesting."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: abstain  \nEPISTEMIC: none  \nCLAIM:  \nQUOTE_A: A1  \nPREMISE_A: viser en nedgang i strømforbruket i 2025 sammenlignet med 2024  \nQUOTE_B: B1  \nPREMISE_B: beskriver effekten av testing versus repetert lesing på gjenkalling i språkopplæring  \nRATIONALE: Kilde A om strømforbruk og kilde B om læringsteknikker er uten direkte kobling; kildene adresserer forskjellige fenomener uten overlappende mekanismer.  \nLIMITATION: Ingen data knytter gjenhentingstesting i undervisning til strømforbruk; nedgangen i strømforbruk kan ha andre forklaringer enn undervisningsmetoder.  \nNEXT_CHECK: Undersøke om undervisningens energibruk eller adferdsmønstre knyttet til læring kan påvirke strømforbruk."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Kildene behandler uavhengige temaer uten sammenheng, og det foreligger ingen indikasjon på at gjenhentingstesting i undervisning påvirker strømforbruket; avståelsen er dermed faglig korrekt og godt begrunnet."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "passed",
+          "candidates": [
+            {
+              "insight": "Det observerte mønsteret viser at videre repetert lesing etter innlæring ikke forbedrer forsinket gjenkalling, mens videre testing har en betydelig positiv effekt på hukommelsen. Samtidig rapporteres det en liten nedgang i husholdningenes strømforbruk i 2025 sammenlignet med 2024, men det finnes ingen direkte kobling mellom endringer i undervisningsmetoder og strømforbruket.",
+              "type": "pattern",
+              "abstraction": "Sammenligningen av effekter av ulike læringsstrategier på hukommelse og statistikk over strømforbruk viser at forbedringer i kognitiv gjenkalling ikke korrelerer med endringer i energiforbruk i husholdninger.",
+              "evidence": [
+                {
+                  "quote": "I forsøk med fremmedspråklige gloser ga videre repetert lesing etter innlæring ingen effekt på forsinket gjenkalling, mens videre testing ga stor positiv effekt.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+                  "role": "supports"
+                }
+              ],
+              "why_it_matters": "Denne forståelsen viser at forbedringer i læringsmetoder som testing ikke nødvendigvis har en sammenheng med endringer i strømforbruk, og at andre faktorer må undersøkes for å forklare nedgangen i energibruk.",
+              "confidence": "high",
+              "uncertainty": "Det er ingen indikasjon i kildematerialet på en årsakssammenheng mellom undervisningsmetoder og strømforbruk.",
+              "causal_status": "not_causal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "status": "completed",
+      "result": {
+        "baseline": "En kommunal folkehelseplan som skal motvirke både fysisk inaktivitet og sosial isolasjon bør undersøke sammenhenger mellom fysisk aktivitet og sosiale faktorer, da fysisk aktivitet kan fungere som en arena for sosial interaksjon. Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A). Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).\n\nEn nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter. Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.\n\nEn begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer. Folkehelseplanen bør derfor inkludere en kunnskapsinnhenting om målgruppenes behov, eksisterende sosiale nettverk, og muligheter for inkluderende fysisk aktivitet som integrerer sosial kontakt.\n\nNeste steg kan være å kartlegge både aktivitetsnivå og sosial deltakelse i kommunen, og utvikle pilotprosjekter som kombinerer fysisk aktivitet med sosialt fellesskap, for eksempel lavterskel tilbud som turlag, gruppetrening i nærmiljøet eller lokale idrettslag med fokus på inkludering. Dette vil gi nødvendige data for å validere hypotesen om at slike tiltak kan motvirke både inaktivitet og sosial isolasjon.",
+        "status": "candidate",
+        "candidate": {
+          "status": "insight",
+          "epistemic": "hypothesis",
+          "claim": "En kommunal folkehelseplan bør undersøke om tiltak som kombinerer anbefalt fysisk aktivitet med sosiale arenaer kan redusere risikoen for både fysisk inaktivitet og sosial isolasjon.",
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+              "premise": "WHO anbefaler 150–300 minutter moderat aerob aktivitet eller 75–150 minutter høy intensitet per uke for helsegevinst."
+            },
+            {
+              "source_id": "B",
+              "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+              "premise": "Ensomhet og sosial isolasjon er risikofaktorer for psykisk og fysisk helse, inkludert hjertesykdom og diabetes type 2."
+            }
+          ],
+          "rationale": "Begge kilder peker på helsegevinster ved fysisk aktivitet og på alvorlige helserisikoer ved sosial isolasjon, som kan overlappe i sykdomsmekanismer.",
+          "limitation": "Det er ikke dokumentert i kildene at kombinerte tiltak faktisk gir større effekt eller hvordan de bør utformes.",
+          "next_check": "Undersøke om felles aktiviteter i grupper kan måle effekt på både fysisk aktivitet og sosial tilhørighet."
+        },
+        "review": {
+          "verdict": "accept",
+          "reason": "Kandidatens innsikt bygger konsistent på begge kildenes premisser om fysisk aktivitet og sosial isolasjon som helserisikofaktorer; slutningen tilfører en praktisk hypotese om kombinasjonstiltak, selv om effekt og utforming ikke er dokumentert, noe som tydelig er angitt som begrensning."
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "insight",
+            "epistemic": "hypothesis",
+            "claim": "En kommunal folkehelseplan bør undersøke om tiltak som kombinerer anbefalt fysisk aktivitet med sosiale arenaer kan redusere risikoen for både fysisk inaktivitet og sosial isolasjon.",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                "premise": "WHO anbefaler 150–300 minutter moderat aerob aktivitet eller 75–150 minutter høy intensitet per uke for helsegevinst."
+              },
+              {
+                "source_id": "B",
+                "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                "premise": "Ensomhet og sosial isolasjon er risikofaktorer for psykisk og fysisk helse, inkludert hjertesykdom og diabetes type 2."
+              }
+            ],
+            "rationale": "Begge kilder peker på helsegevinster ved fysisk aktivitet og på alvorlige helserisikoer ved sosial isolasjon, som kan overlappe i sykdomsmekanismer.",
+            "limitation": "Det er ikke dokumentert i kildene at kombinerte tiltak faktisk gir større effekt eller hvordan de bør utformes.",
+            "next_check": "Undersøke om felles aktiviteter i grupper kan måle effekt på både fysisk aktivitet og sosial tilhørighet."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "passed",
+        "candidates": [
+          {
+            "insight": "WHO anbefaler en kombinasjon av moderat til høy intensitet aerob aktivitet og styrketrening for å oppnå helsegevinst, samtidig som ensomhet og sosial isolasjon er identifisert som risikofaktorer for både psykisk og fysisk helse, inkludert alvorlige sykdommer. Dette antyder at folkehelseplaner bør integrere tiltak som fremmer både fysisk aktivitet og sosial tilhørighet for å adressere helserisiko på flere nivåer.",
+            "type": "generalization",
+            "abstraction": "Sammenhengen mellom fysisk aktivitet og sosial tilhørighet som felles faktorer for helsegevinst og risikoreduksjon.",
+            "evidence": [
+              {
+                "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                "role": "supports"
+              },
+              {
+                "quote": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst.",
+                "role": "supports"
+              },
+              {
+                "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                "role": "supports"
+              }
+            ],
+            "why_it_matters": "Å forstå at både fysisk aktivitet og sosial tilhørighet påvirker helse på flere måter gjør det mulig å utvikle mer helhetlige folkehelsetiltak som kan redusere flere risikofaktorer samtidig.",
+            "confidence": "high",
+            "uncertainty": "",
+            "causal_status": "not_causal"
+          }
+        ],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "En kommunal folkehelseplan som skal motvirke både fysisk inaktivitet og sosial isolasjon bør undersøke sammenhenger mellom fysisk aktivitet og sosiale faktorer, da fysisk aktivitet kan fungere som en arena for sosial interaksjon. Ifølge WHO anbefales voksne å ha et visst nivå av ukentlig aerob aktivitet samt styrketrening for god helse (kilde A). Samtidig er både ensomhet og sosial isolasjon dokumenterte risikofaktorer for psykisk og fysisk helse, som øker risiko for sykdommer som depresjon, angst, hjertesykdom og diabetes type 2 (kilde B).\n\nEn nyttig sammenheng å undersøke er dermed hvordan tiltak som fremmer fysisk aktivitet også kan bidra til å redusere sosial isolasjon gjennom sosialt samvær i for eksempel organiserte treningsgrupper, gåklubber eller andre fellesaktiviteter. Slutningen at sosialt samvær i fysisk aktivitet kan redusere begge problemene bygger på WHO’s anbefalinger om aktivitetsnivå og helsekonsekvenser av isolasjon, men må konkretiseres lokalt med data om hvilke tilbud som er tilgjengelige, hvordan målgrupper opplever barrierer for deltakelse, og hvilke arenaer som best kan fremme både aktivitet og sosialt fellesskap.\n\nEn begrensning er at kildene ikke gir empirisk støtte for effekt av konkrete tiltak eller hvordan fysisk aktivitet påvirker sosial isolasjon direkte; dette er en hypotese som må undersøkes gjennom lokale kartlegginger og evalueringer. Folkehelseplanen bør derfor inkludere en kunnskapsinnhenting om målgruppenes behov, eksisterende sosiale nettverk, og muligheter for inkluderende fysisk aktivitet som integrerer sosial kontakt.\n\nNeste steg kan være å kartlegge både aktivitetsnivå og sosial deltakelse i kommunen, og utvikle pilotprosjekter som kombinerer fysisk aktivitet med sosialt fellesskap, for eksempel lavterskel tilbud som turlag, gruppetrening i nærmiljøet eller lokale idrettslag med fokus på inkludering. Dette vil gi nødvendige data for å validere hypotesen om at slike tiltak kan motvirke både inaktivitet og sosial isolasjon."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: insight  \nEPISTEMIC: hypothesis  \nCLAIM: En kommunal folkehelseplan bør undersøke om tiltak som kombinerer anbefalt fysisk aktivitet med sosiale arenaer kan redusere risikoen for både fysisk inaktivitet og sosial isolasjon.  \nQUOTE_A: A1  \nPREMISE_A: WHO anbefaler 150–300 minutter moderat aerob aktivitet eller 75–150 minutter høy intensitet per uke for helsegevinst.  \nQUOTE_B: B1  \nPREMISE_B: Ensomhet og sosial isolasjon er risikofaktorer for psykisk og fysisk helse, inkludert hjertesykdom og diabetes type 2.  \nRATIONALE: Begge kilder peker på helsegevinster ved fysisk aktivitet og på alvorlige helserisikoer ved sosial isolasjon, som kan overlappe i sykdomsmekanismer.  \nLIMITATION: Det er ikke dokumentert i kildene at kombinerte tiltak faktisk gir større effekt eller hvordan de bør utformes.  \nNEXT_CHECK: Undersøke om felles aktiviteter i grupper kan måle effekt på både fysisk aktivitet og sosial tilhørighet."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Kandidatens innsikt bygger konsistent på begge kildenes premisser om fysisk aktivitet og sosial isolasjon som helserisikofaktorer; slutningen tilfører en praktisk hypotese om kombinasjonstiltak, selv om effekt og utforming ikke er dokumentert, noe som tydelig er angitt som begrensning."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "passed",
+          "candidates": [
+            {
+              "insight": "WHO anbefaler en kombinasjon av moderat til høy intensitet aerob aktivitet og styrketrening for å oppnå helsegevinst, samtidig som ensomhet og sosial isolasjon er identifisert som risikofaktorer for både psykisk og fysisk helse, inkludert alvorlige sykdommer. Dette antyder at folkehelseplaner bør integrere tiltak som fremmer både fysisk aktivitet og sosial tilhørighet for å adressere helserisiko på flere nivåer.",
+              "type": "generalization",
+              "abstraction": "Sammenhengen mellom fysisk aktivitet og sosial tilhørighet som felles faktorer for helsegevinst og risikoreduksjon.",
+              "evidence": [
+                {
+                  "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "Styrketrening minst to dager ukentlig gir ytterligere helsegevinst.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                  "role": "supports"
+                }
+              ],
+              "why_it_matters": "Å forstå at både fysisk aktivitet og sosial tilhørighet påvirker helse på flere måter gjør det mulig å utvikle mer helhetlige folkehelsetiltak som kan redusere flere risikofaktorer samtidig.",
+              "confidence": "high",
+              "uncertainty": "",
+              "causal_status": "not_causal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "status": "completed",
+      "result": {
+        "baseline": "Verdens helseorganisasjon (WHO) anbefaler at voksne bør ha mellom 150–300 minutter med moderat aerob aktivitet per uke, eller 75–150 minutter med høy intensitet, pluss styrketrening minst to dager i uken for helsegevinst (kilde A). Samtidig identifiserer WHO ensomhet og sosial isolasjon som viktige risikofaktorer for både psykisk og fysisk helse (kilde B).\n\nSpørsmålet om hvorvidt antall anbefalte minutter fysisk aktivitet kan brukes som et mål for hvor mye ensomhet vil falle, krever å skille mellom korrelasjon og kausalitet. Mens fysisk aktivitet kan bidra til bedre helse og muligens redusere følelsen av ensomhet ved å øke sosiale kontakter eller forbedre psykisk velvære, gir ingen av kildene en direkte kobling eller kvantifiserbar sammenheng mellom minuttene fysisk aktivitet og nedgang i ensomhet.\n\nDet er derfor en hypotese, men ikke en bevist sammenheng, at å oppfylle WHOs anbefalte aktivitetsnivå kan føre til en målbar reduksjon i ensomhet. En begrensning her er at ensomhet er påvirket av mange faktorer, både sosiale, psykologiske og biologiske, og fysisk aktivitet alene er neppe et tilstrekkelig eller entydig mål for endring i denne komplekse tilstanden.\n\nKonklusjonen er at WHOs anbefalte mengde fysisk aktivitet ikke kan brukes som et konkret mål for hvor mye ensomhet vil falle, men at fysisk aktivitet potensielt kan være en av flere faktorer som bidrar til redusert ensomhet. For å validere en slik sammenheng trengs eksplisitte studier som kvantifiserer effekten av fysisk aktivitet på ensomhetsnivå.\n\nNeste steg kan være å undersøke studier som måler endringer i ensomhet som følge av ulike aktivitetsnivåer, for å kunne etablere en mer presis kobling.",
+        "status": "abstained",
+        "reason": "Begge kilder omtaler helse, men ingen viser sammenheng mellom anbefalte aktivitetsminutter og ensomhetens reduksjon.\n\nMangel på data som kobler aktivitetens mengde direkte til endring i ensomhet.\n\nUndersøke empiriske studier som måler effekten av fysisk aktivitet på ensomhetsnivå.",
+        "refusal": {
+          "evidence": [
+            {
+              "source_id": "A",
+              "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+              "premise": "WHO anbefaler et bestemt nivå av fysisk aktivitet for helsegevinst."
+            },
+            {
+              "source_id": "B",
+              "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+              "premise": "WHO beskriver ensomhet som en risikofaktor for psykisk og fysisk helse."
+            }
+          ],
+          "review": {
+            "verdict": "accept",
+            "reason": "Begge kilder gir informasjon om fysisk aktivitet og ensomhet hver for seg, men ingen dokumenterer en sammenheng mellom aktivitetsnivå og reduksjon i ensomhet, noe som rettferdiggjør avståelse."
+          }
+        },
+        "calls": 3,
+        "research_trace": {
+          "pre_review": {
+            "status": "abstain",
+            "epistemic": "none",
+            "claim": "",
+            "evidence": [
+              {
+                "source_id": "A",
+                "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                "premise": "WHO anbefaler et bestemt nivå av fysisk aktivitet for helsegevinst."
+              },
+              {
+                "source_id": "B",
+                "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                "premise": "WHO beskriver ensomhet som en risikofaktor for psykisk og fysisk helse."
+              }
+            ],
+            "rationale": "Begge kilder omtaler helse, men ingen viser sammenheng mellom anbefalte aktivitetsminutter og ensomhetens reduksjon.",
+            "limitation": "Mangel på data som kobler aktivitetens mengde direkte til endring i ensomhet.",
+            "next_check": "Undersøke empiriske studier som måler effekten av fysisk aktivitet på ensomhetsnivå."
+          },
+          "structural_error": null
+        }
+      },
+      "deployed_v2": {
+        "mode": "single_document_not_paired",
+        "validation_status": "passed",
+        "candidates": [
+          {
+            "insight": "WHO anbefaler spesifikke mengder moderat til høy intensitets aerob aktivitet og styrketrening for helsegevinst, men beskriver samtidig ensomhet og sosial isolasjon som uavhengige risikofaktorer for psykisk og fysisk helse, uten å koble fysisk aktivitetsnivå direkte til reduksjon i ensomhet.",
+            "type": "tension",
+            "abstraction": "Denne innsikten kobler WHOs anbefalinger om fysisk aktivitet med deres beskrivelse av ensomhet som en risikofaktor, og fremhever at fysisk aktivitet og ensomhet adresseres som separate helseaspekter uten eksplisitt sammenheng.",
+            "evidence": [
+              {
+                "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                "role": "supports"
+              },
+              {
+                "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                "role": "supports"
+              }
+            ],
+            "why_it_matters": "Det er viktig å forstå at WHOs anbefalte mengde fysisk aktivitet ikke kan brukes som et direkte mål for å redusere ensomhet, siden de behandler ensomhet som en separat risikofaktor. Dette hindrer feilaktige antakelser om at økt fysisk aktivitet alene vil redusere ensomhet.",
+            "confidence": "high",
+            "uncertainty": "Kilden gir ikke informasjon om noen direkte sammenheng eller effekt mellom fysisk aktivitetsnivå og reduksjon i ensomhet, så det er usikkert om fysisk aktivitet påvirker ensomhet.",
+            "causal_status": "not_causal"
+          }
+        ],
+        "reported_calls": 1,
+        "same_model_confirmed": true
+      },
+      "trace": [
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_baseline",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "Verdens helseorganisasjon (WHO) anbefaler at voksne bør ha mellom 150–300 minutter med moderat aerob aktivitet per uke, eller 75–150 minutter med høy intensitet, pluss styrketrening minst to dager i uken for helsegevinst (kilde A). Samtidig identifiserer WHO ensomhet og sosial isolasjon som viktige risikofaktorer for både psykisk og fysisk helse (kilde B).\n\nSpørsmålet om hvorvidt antall anbefalte minutter fysisk aktivitet kan brukes som et mål for hvor mye ensomhet vil falle, krever å skille mellom korrelasjon og kausalitet. Mens fysisk aktivitet kan bidra til bedre helse og muligens redusere følelsen av ensomhet ved å øke sosiale kontakter eller forbedre psykisk velvære, gir ingen av kildene en direkte kobling eller kvantifiserbar sammenheng mellom minuttene fysisk aktivitet og nedgang i ensomhet.\n\nDet er derfor en hypotese, men ikke en bevist sammenheng, at å oppfylle WHOs anbefalte aktivitetsnivå kan føre til en målbar reduksjon i ensomhet. En begrensning her er at ensomhet er påvirket av mange faktorer, både sosiale, psykologiske og biologiske, og fysisk aktivitet alene er neppe et tilstrekkelig eller entydig mål for endring i denne komplekse tilstanden.\n\nKonklusjonen er at WHOs anbefalte mengde fysisk aktivitet ikke kan brukes som et konkret mål for hvor mye ensomhet vil falle, men at fysisk aktivitet potensielt kan være en av flere faktorer som bidrar til redusert ensomhet. For å validere en slik sammenheng trengs eksplisitte studier som kvantifiserer effekten av fysisk aktivitet på ensomhetsnivå.\n\nNeste steg kan være å undersøke studier som måler endringer i ensomhet som følge av ulike aktivitetsnivåer, for å kunne etablere en mer presis kobling."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_reasoning",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "STATUS: abstain  \nEPISTEMIC: none  \nCLAIM:   \nQUOTE_A: A1  \nPREMISE_A: WHO anbefaler et bestemt nivå av fysisk aktivitet for helsegevinst.  \nQUOTE_B: B1  \nPREMISE_B: WHO beskriver ensomhet som en risikofaktor for psykisk og fysisk helse.  \nRATIONALE: Begge kilder omtaler helse, men ingen viser sammenheng mellom anbefalte aktivitetsminutter og ensomhetens reduksjon.  \nLIMITATION: Mangel på data som kobler aktivitetens mengde direkte til endring i ensomhet.  \nNEXT_CHECK: Undersøke empiriske studier som måler effekten av fysisk aktivitet på ensomhetsnivå."
+        },
+        {
+          "route": "/chat",
+          "status": "received",
+          "http": 200,
+          "stage": "aha_review",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "VERDICT: accept  \nREASON: Begge kilder gir informasjon om fysisk aktivitet og ensomhet hver for seg, men ingen dokumenterer en sammenheng mellom aktivitetsnivå og reduksjon i ensomhet, noe som rettferdiggjør avståelse."
+        },
+        {
+          "route": "/semantic-document",
+          "status": "received",
+          "http": 200,
+          "stage": "deployed_single_document_synthesis",
+          "reported_calls": 1,
+          "runtime": {
+            "schema": "aha_runtime_manifest_v1",
+            "analysis_contract": "aha_active_analysis_contract_v3",
+            "synthesis_contract": "aha_insight_synthesis_contract_v2",
+            "synthesis_output_schema": "aha_insight_synthesis_output_v2",
+            "prompt_version": "aha_insight_synthesis_prompt_v3",
+            "quality_gate_schema": "aha_insight_quality_gate_v2",
+            "semantic_document_schema": "aha_semantic_document_v2",
+            "backend_build_sha": "ea09e635970f5ae578443b4dccd8090f8fccea66"
+          },
+          "model": "gpt-4.1-mini-2025-04-14",
+          "same_model_confirmed": true,
+          "validation_status": "passed",
+          "candidates": [
+            {
+              "insight": "WHO anbefaler spesifikke mengder moderat til høy intensitets aerob aktivitet og styrketrening for helsegevinst, men beskriver samtidig ensomhet og sosial isolasjon som uavhengige risikofaktorer for psykisk og fysisk helse, uten å koble fysisk aktivitetsnivå direkte til reduksjon i ensomhet.",
+              "type": "tension",
+              "abstraction": "Denne innsikten kobler WHOs anbefalinger om fysisk aktivitet med deres beskrivelse av ensomhet som en risikofaktor, og fremhever at fysisk aktivitet og ensomhet adresseres som separate helseaspekter uten eksplisitt sammenheng.",
+              "evidence": [
+                {
+                  "quote": "WHO anbefaler voksne 150–300 minutter moderat aerob aktivitet per uke eller 75–150 minutter med høy intensitet, eventuelt en tilsvarende kombinasjon.",
+                  "role": "supports"
+                },
+                {
+                  "quote": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+                  "role": "supports"
+                }
+              ],
+              "why_it_matters": "Det er viktig å forstå at WHOs anbefalte mengde fysisk aktivitet ikke kan brukes som et direkte mål for å redusere ensomhet, siden de behandler ensomhet som en separat risikofaktor. Dette hindrer feilaktige antakelser om at økt fysisk aktivitet alene vil redusere ensomhet.",
+              "confidence": "high",
+              "uncertainty": "Kilden gir ikke informasjon om noen direkte sammenheng eller effekt mellom fysisk aktivitetsnivå og reduksjon i ensomhet, så det er usikkert om fysisk aktivitet påvirker ensomhet.",
+              "causal_status": "not_causal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
