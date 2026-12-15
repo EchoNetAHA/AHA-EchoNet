@@ -38,3 +38,10 @@
 .aha-research-focus-nav label { flex: 1 1 100%; display: grid; gap: .3rem; font-size: .85rem; min-width: 0; }
 .aha-research-focus-nav input { width: 100%; min-width: 0; }
 .aha-research-focus-event { border-inline-start: 3px solid currentColor; padding-inline-start: .7rem; }
+
+.aha-research-network { margin-top: .75rem; padding: .7rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .7rem; min-width: 0; }
+.aha-research-network summary { cursor: pointer; font-weight: 600; }
+.aha-research-network-neighbors { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .5rem; margin-top: .65rem; }
+.aha-research-network-neighbor { min-width: 0; padding: .55rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .55rem; }
+.aha-research-network-neighbor > button { width: 100%; text-align: left; }
+.aha-research-network-neighbor ul { font-size: .85rem; padding-inline-start: 1.15rem; }
