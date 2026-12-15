@@ -627,3 +627,25 @@ test('work control prioritizes only valid editorial mappings and deduplicates pe
  assert.throws(()=>validateWorkControl({...policy,mappings:[{...f.mapping,editorialApproval:false}]}),/work_control_invalid/);
  assert.throws(()=>validateWorkControl({...policy,acquisitionMode:'ordinary'}),/work_control_invalid/);
 });
+
+
+test('cross-topic research network uses exact shared memberships and does not turn review history into evidence links',async()=>{
+ const {projectResearchNetwork,researchNeighbors}=await import('../js/ahaResearchSnapshotFocus.mjs');
+ const d=n=>({id:'kg-v32:rfc'+n,title:'RFC '+n,url:'https://www.rfc-editor.org/rfc/rfc'+n+'.txt'});
+ const q={id:'a'.repeat(64),question:'What is the integrity requirement?',state:'queued',membership:'partial_parent_sources',memberSourceIds:[d(1321).id],trail:[{id:'b'.repeat(64),sourceId:'rfc6920',at:1,action:'assess',disposition:'contradicts',assessmentStatus:'current'}]};
+ const snapshot=validateResearchSnapshot({schema:'aha_research_view_export_v1',exportedAt:2,live:false,publicationAllowed:false,collections:[
+  {concept:'integrity',documents:[d(1321)],questions:[q]},
+  {concept:'hash',documents:[d(1321),d(8259)],questions:[]},
+  {concept:'standards',documents:[d(8259)],questions:[{...q,memberSourceIds:[d(8259).id]}]},
+  {concept:'review source',documents:[d(6920)],questions:[]},
+  {concept:'different wording',documents:[d(8785)],questions:[{...q,question:'Different research question?',memberSourceIds:[d(8785).id]}]}
+ ]});
+ const before=JSON.stringify(snapshot),network=projectResearchNetwork(snapshot.collections);
+ assert.equal(network.relation,'shared_snapshot_membership_only');
+ assert.equal(network.topics.length,5);assert.equal(network.edges.length,3);
+ const neighbors=researchNeighbors(network,0);assert.deepEqual(neighbors.map(n=>n.index),[1,2]);
+ assert.deepEqual(neighbors[0].sources.map(s=>s.id),[d(1321).id]);assert.equal(neighbors[0].questions.length,0);
+ assert.equal(neighbors[1].sources.length,0);assert.deepEqual(neighbors[1].questions.map(x=>x.id),[q.id]);
+ assert.deepEqual(researchNeighbors(network,3),[]);assert.deepEqual(researchNeighbors(network,4),[]);
+ assert.deepEqual(projectResearchNetwork(snapshot.collections),network);assert.equal(JSON.stringify(snapshot),before);
+});
