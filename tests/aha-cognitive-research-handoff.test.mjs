@@ -348,3 +348,53 @@ test("revocation during transport suppresses return without deleting archive",as
  }});
  assert.equal(result.status,"blocked");assert.equal(result.sourceRequests,1);assert.deepEqual(result.receipts,[]);
 });
+
+import {previewResearchSourceDiscovery,runResearchSourceDiscovery} from "../server/ahaResearchSourceDiscovery.js";
+async function discoveryFixture(t){
+ const context=await planFixture(),p=planCognitiveResearchPortfolio(context),dir=await mkdtemp(join(tmpdir(),"aha-discovery-"));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const input={context,researchId:p.bindings[0].researchId,optionId:p.portfolio.plan.selected[0].id,query:"urban heat cooling older adults",limit:4,queryReviewRef:"synthetic-public-query",publicQueryApproved:true};
+ const preview=previewResearchSourceDiscovery(input);
+ assert.equal(preview.status,"awaiting_discovery_approval");
+ return {input,filename:join(dir,"discovery.sqlite"),approval:{...preview.preview,executionReviewRef:"synthetic-execution"}};
+}
+const crossrefResponse=(url,items)=>{const r=new Response(JSON.stringify({status:"ok","message-type":"work-list",message:{items}}),{headers:{"content-type":"application/json"}});Object.defineProperty(r,"url",{value:url});return r;};
+test("Crossref metadata discovery is bounded, deduplicated, and durable across replay",async t=>{
+ const f=await discoveryFixture(t);let calls=0;
+ const args={...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async(url,opts)=>{
+  calls++;const u=new URL(url);assert.equal(u.origin,"https://api.crossref.org");assert.equal(u.pathname,"/works");
+  assert.equal(u.searchParams.get("query.bibliographic"),f.input.query);assert.equal(u.searchParams.get("rows"),"4");assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");assert.equal(opts.body,undefined);
+  return crossrefResponse(url,[{DOI:"10.1234/ABC",title:["Synthetic article"],publisher:"Synthetic publisher",type:"journal-article"},{DOI:"10.1234/abc",title:["Duplicate"]},{DOI:"https://example.org",title:["Invalid"]},{DOI:"10.1234/def",title:["Another synthetic article"]}]);
+ }};
+ const a=await runResearchSourceDiscovery(args),b=await runResearchSourceDiscovery(args);
+ assert.equal(a.status,"awaiting_source_review");assert.equal(a.candidates.length,2);assert.equal(a.sourceRequests,1);assert.equal(b.sourceRequests,0);assert.equal(calls,1);assert.deepEqual(a.candidates,b.candidates);
+ assert.equal(a.candidates[0].url,"https://doi.org/10.1234/abc");assert.ok(a.candidates.every(c=>!c.fullTextRetrieved&&!c.publicationAllowed));assert.equal(a.verifiedObservations,0);
+ assert.ok(a.catalogCandidates.every(c=>!f.input.context.documents.some(d=>d.url===c.url)));
+});
+test("unapproved query, changed selection or excess budget cannot initiate search",async t=>{
+ const f=await discoveryFixture(t);
+ for(const patch of [{publicQueryApproved:false},{optionId:"missing"},{limit:5},{query:""}])assert.equal(previewResearchSourceDiscovery({...f.input,...patch}).status,"blocked");
+ let calls=0;const a=await runResearchSourceDiscovery({...f,networkApproved:true,readCurrent:async()=>({...f.input,query:"changed"}),fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(a.status,"blocked");assert.equal(calls,0);
+});
+test("revoked context before transport consumes no network request",async t=>{
+ const f=await discoveryFixture(t);let reads=0,calls=0;
+ const a=await runResearchSourceDiscovery({...f,networkApproved:true,readCurrent:async()=>++reads===1?f.input:{...f.input,publicQueryApproved:false},fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(a.status,"blocked");assert.equal(calls,0);assert.equal(a.sourceRequests,0);
+});
+test("revocation during transport holds reservation and prevents replay",async t=>{
+ const f=await discoveryFixture(t);let c=f.input,calls=0;
+ const args={...f,networkApproved:true,readCurrent:async()=>c,fetcher:async url=>{calls++;c={...f.input,publicQueryApproved:false};return crossrefResponse(url,[{DOI:"10.1234/abc",title:["Synthetic"]}]);}};
+ const a=await runResearchSourceDiscovery(args);assert.equal(a.status,"blocked");assert.deepEqual(a.candidates,[]);
+ c=f.input;assert.equal((await runResearchSourceDiscovery(args)).reason,"discovery_reserved_or_held");assert.equal(calls,1);
+});
+test("invalid or oversized metadata is not silently retried",async t=>{
+ const f=await discoveryFixture(t);let calls=0;
+ const args={...f,networkApproved:true,readCurrent:async()=>f.input,fetcher:async url=>{calls++;const r=new Response("x".repeat(512001),{headers:{"content-type":"application/json"}});Object.defineProperty(r,"url",{value:url});return r;}};
+ assert.equal((await runResearchSourceDiscovery(args)).status,"blocked");assert.equal((await runResearchSourceDiscovery(args)).reason,"discovery_reserved_or_held");assert.equal(calls,1);
+});
+test("missing network approval and transport never invoke provider",async t=>{
+ const f=await discoveryFixture(t);let calls=0;
+ const a=await runResearchSourceDiscovery({...f,readCurrent:async()=>f.input,fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(a.status,"blocked");assert.equal(calls,0);
+});
