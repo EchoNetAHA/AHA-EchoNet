@@ -1,0 +1,49 @@
+{
+  "schema": "atlas_editorial_direct_source_recheck_v1",
+  "date": "2026-12-15",
+  "status": "direct_text_verified_visual_unavailable_activation_pending",
+  "article_id": "general:globale_effekter_lokale_konsekvenser",
+  "baseline_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+  "previous_source": {
+    "title": "IPCC AR6 SYR, Adopted Longer Report (2023)",
+    "url": "https://digitallibrary.un.org/record/4008074/files/IPCC_AR6_SYR_LongerReport.pdf#page=76",
+    "section": "§4.6, printed pp. 75–76; adopted text subject to copyedit; text retrieved, screenshot unavailable",
+    "evidence": "retrieved_page_passage",
+    "accessed": "2026-12-13",
+    "role": "conceptual_framework"
+  },
+  "additional_source": {
+    "title": "IPCC AR6 Synthesis Report: Climate Change 2023, Longer Report",
+    "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf",
+    "section": "§4.6 Co-Benefits of Adaptation and Mitigation for Sustainable Development Goals; printed pp. 108–109; direct PDF text retrieved; page image unavailable",
+    "evidence": "retrieved_page_passage",
+    "accessed": "2026-12-15",
+    "role": "conceptual_framework"
+  },
+  "adopted_report": {
+    "url": "https://digitallibrary.un.org/record/4008074/files/IPCC_AR6_SYR_LongerReport.pdf#page=77",
+    "section": "§4.6, printed p.75 and Figure 4.5 p.77",
+    "retrieval": "direct PDF text",
+    "result": "supports context and scale dependence of synergies and trade-offs"
+  },
+  "published_report": {
+    "retrieval_url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf?trk=public_post_comment-text#page=74",
+    "section": "§4.6, printed p.108–109",
+    "retrieval": "direct PDF text",
+    "result": "supports existing editorial wording; no change to meaning or nuance"
+  },
+  "visual_verification": {
+    "attempted": true,
+    "adopted_pdf_page_index": 75,
+    "published_pdf_page_index": 72,
+    "result": "both screenshot requests failed with inaccessible URL; no visual verification claimed"
+  },
+  "scope": "IPCC supports context-dependent benefits and trade-offs. The geographic analytical distinction and hypothetical example remain editorial synthesis, not an IPCC definition.",
+  "changes": {
+    "article_text": 0,
+    "quiz": 0,
+    "source_additions": 1,
+    "activation": false
+  },
+  "remaining": "Human editorial signoff and separate activation PR, followed by full CI and production verification."
+}
