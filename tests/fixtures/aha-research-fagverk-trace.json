@@ -1,0 +1,1149 @@
+[
+  {
+    "input": {
+      "sourceRef": "0e693a0c489580288446c00deb6a076b12c14eb5",
+      "subject": "by",
+      "chapter": {
+        "schema": "history_go_fagverk_chapter_v1",
+        "subject": "by",
+        "id": "byliv-offentlige-rom",
+        "claimTraceRequired": true,
+        "moduleFiles": [
+          "data/fagverk/by/byliv-offentlige-rom/01-grunnlag.json",
+          "data/fagverk/by/byliv-offentlige-rom/02-fordypning.json",
+          "data/fagverk/by/byliv-offentlige-rom/03-anvendelse.json"
+        ]
+      },
+      "modules": {
+        "data/fagverk/by/byliv-offentlige-rom/01-grunnlag.json": {
+          "sections": [
+            {
+              "id": "byliv-grunnlag-1",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-01",
+                  "byl-12"
+                ],
+                [
+                  "byl-02",
+                  "byl-18"
+                ],
+                [
+                  "byl-13",
+                  "byl-01"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-01",
+                  "byl-12"
+                ],
+                [
+                  "byl-02",
+                  "byl-18"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-grunnlag-2",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-03"
+                ],
+                [
+                  "byl-03",
+                  "byl-04"
+                ],
+                [
+                  "byl-03",
+                  "byl-04"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-03"
+                ],
+                [
+                  "byl-03",
+                  "byl-04"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-grunnlag-3",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-05",
+                  "byl-06"
+                ],
+                [
+                  "byl-11",
+                  "byl-05"
+                ],
+                [
+                  "byl-12",
+                  "byl-02"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-05",
+                  "byl-11"
+                ],
+                [
+                  "byl-12",
+                  "byl-02"
+                ]
+              ]
+            }
+          ]
+        },
+        "data/fagverk/by/byliv-offentlige-rom/02-fordypning.json": {
+          "sections": [
+            {
+              "id": "byliv-fordypning-1",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-07",
+                  "byl-08"
+                ],
+                [
+                  "byl-07",
+                  "byl-03"
+                ],
+                [
+                  "byl-05",
+                  "byl-06"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-07",
+                  "byl-08"
+                ],
+                [
+                  "byl-03",
+                  "byl-06"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-fordypning-2",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-09"
+                ],
+                [
+                  "byl-09",
+                  "byl-10"
+                ],
+                [
+                  "byl-09",
+                  "byl-02"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-09"
+                ],
+                [
+                  "byl-09",
+                  "byl-10"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-fordypning-3",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-14"
+                ],
+                [
+                  "byl-15",
+                  "byl-17"
+                ],
+                [
+                  "byl-16",
+                  "byl-17"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-14",
+                  "byl-15"
+                ],
+                [
+                  "byl-17"
+                ]
+              ]
+            }
+          ]
+        },
+        "data/fagverk/by/byliv-offentlige-rom/03-anvendelse.json": {
+          "sections": [
+            {
+              "id": "byliv-anvendelse-1",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-09",
+                  "byl-10"
+                ],
+                [
+                  "byl-03",
+                  "byl-02"
+                ],
+                [
+                  "byl-09",
+                  "byl-03"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-09",
+                  "byl-10",
+                  "byl-03"
+                ],
+                [
+                  "byl-02",
+                  "byl-03"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-anvendelse-2",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-18",
+                  "byl-02"
+                ],
+                [
+                  "byl-14",
+                  "byl-17"
+                ],
+                [
+                  "byl-16",
+                  "byl-15"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-02",
+                  "byl-18"
+                ],
+                [
+                  "byl-17",
+                  "byl-14"
+                ]
+              ]
+            },
+            {
+              "id": "byliv-anvendelse-3",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "byl-13",
+                  "byl-03"
+                ],
+                [
+                  "byl-12",
+                  "byl-05",
+                  "byl-11"
+                ],
+                [
+                  "byl-02",
+                  "byl-15",
+                  "byl-17"
+                ]
+              ],
+              "keyPoints": [
+                "fixture key point",
+                "fixture key point"
+              ],
+              "keyPointClaimIds": [
+                [
+                  "byl-03",
+                  "byl-13",
+                  "byl-12"
+                ],
+                [
+                  "byl-02",
+                  "byl-15",
+                  "byl-17"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "claimsRegistry": {
+        "schema": "history_go_fagverk_claim_registry_v1",
+        "subject_id": "by",
+        "chapter_id": "byliv-offentlige-rom",
+        "claims": [
+          {
+            "id": "byl-01",
+            "status": "verified",
+            "source_ids": [
+              "byl07-unhabitat-citywide-assessment",
+              "byl09-unhabitat-strategies"
+            ]
+          },
+          {
+            "id": "byl-02",
+            "status": "verified",
+            "source_ids": [
+              "byl07-unhabitat-citywide-assessment",
+              "byl08-unhabitat-site-assessment"
+            ]
+          },
+          {
+            "id": "byl-03",
+            "status": "verified",
+            "source_ids": [
+              "byl01-levende-oslo"
+            ]
+          },
+          {
+            "id": "byl-04",
+            "status": "verified",
+            "source_ids": [
+              "byl02-bylivsundersokelsen-2024"
+            ]
+          },
+          {
+            "id": "byl-05",
+            "status": "verified",
+            "source_ids": [
+              "byl03-handlingsprogram-byliv"
+            ]
+          },
+          {
+            "id": "byl-06",
+            "status": "verified",
+            "source_ids": [
+              "byl03-handlingsprogram-byliv"
+            ]
+          },
+          {
+            "id": "byl-07",
+            "status": "verified",
+            "source_ids": [
+              "byl04-bilfritt-byliv"
+            ]
+          },
+          {
+            "id": "byl-08",
+            "status": "verified",
+            "source_ids": [
+              "byl04-bilfritt-byliv"
+            ]
+          },
+          {
+            "id": "byl-09",
+            "status": "verified",
+            "source_ids": [
+              "byl05-youngstorget"
+            ]
+          },
+          {
+            "id": "byl-10",
+            "status": "verified",
+            "source_ids": [
+              "byl05-youngstorget"
+            ]
+          },
+          {
+            "id": "byl-11",
+            "status": "verified",
+            "source_ids": [
+              "byl06-gaastrategi"
+            ]
+          },
+          {
+            "id": "byl-12",
+            "status": "verified",
+            "source_ids": [
+              "byl09-unhabitat-strategies"
+            ]
+          },
+          {
+            "id": "byl-13",
+            "status": "verified",
+            "source_ids": [
+              "byl08-unhabitat-site-assessment"
+            ]
+          },
+          {
+            "id": "byl-14",
+            "status": "verified",
+            "source_ids": [
+              "byl10-who-green-health"
+            ]
+          },
+          {
+            "id": "byl-15",
+            "status": "verified",
+            "source_ids": [
+              "byl11-who-green-interventions"
+            ]
+          },
+          {
+            "id": "byl-16",
+            "status": "verified",
+            "source_ids": [
+              "byl11-who-green-interventions"
+            ]
+          },
+          {
+            "id": "byl-17",
+            "status": "verified",
+            "source_ids": [
+              "byl12-who-green-mental-health"
+            ]
+          },
+          {
+            "id": "byl-18",
+            "status": "verified",
+            "source_ids": [
+              "byl08-unhabitat-site-assessment",
+              "byl09-unhabitat-strategies"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "byl01-levende-oslo"
+          },
+          {
+            "id": "byl02-bylivsundersokelsen-2024"
+          },
+          {
+            "id": "byl03-handlingsprogram-byliv"
+          },
+          {
+            "id": "byl04-bilfritt-byliv"
+          },
+          {
+            "id": "byl05-youngstorget"
+          },
+          {
+            "id": "byl06-gaastrategi"
+          },
+          {
+            "id": "byl07-unhabitat-citywide-assessment"
+          },
+          {
+            "id": "byl08-unhabitat-site-assessment"
+          },
+          {
+            "id": "byl09-unhabitat-strategies"
+          },
+          {
+            "id": "byl10-who-green-health"
+          },
+          {
+            "id": "byl11-who-green-interventions"
+          },
+          {
+            "id": "byl12-who-green-mental-health"
+          }
+        ]
+      },
+      "sourcesRegistry": null
+    },
+    "expected": {
+      "modulesExpected": 3,
+      "modulesInspected": 3,
+      "paragraphs": 27,
+      "paragraphsLinked": 27,
+      "claimRefs": 89,
+      "sourceRefs": 107,
+      "keyPoints": 18,
+      "keyPointsLinked": 18,
+      "distinctClaims": 18,
+      "distinctSources": 12
+    },
+    "issues": []
+  },
+  {
+    "input": {
+      "sourceRef": "0e693a0c489580288446c00deb6a076b12c14eb5",
+      "subject": "historie",
+      "chapter": {
+        "schema": "history_go_fagverk_chapter_v1",
+        "subject": "historie",
+        "id": "1814_statsdannelse",
+        "moduleFiles": [
+          "data/fagverk/historie/1814_statsdannelse/01-grunnlov-representasjon-og-embetsstat.json",
+          "data/fagverk/historie/1814_statsdannelse/02-lokalstyre-stemmerett-og-offentlighet.json",
+          "data/fagverk/historie/1814_statsdannelse/03-nasjon-minoritetsgrenser-og-1905.json"
+        ]
+      },
+      "modules": {
+        "data/fagverk/historie/1814_statsdannelse/01-grunnlov-representasjon-og-embetsstat.json": {
+          "sections": [
+            {
+              "id": "grunnlov-som-rom-og-regel",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_eidsvollsbygningen_constitution_1814"
+                ],
+                [
+                  "claim_his_eidsvollsbygningen_limited_franchise_1814"
+                ],
+                [
+                  "claim_his_eidsvollsbygningen_representative_composition_1814"
+                ]
+              ]
+            },
+            {
+              "id": "embetsstat-og-representativ-endring",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_first_parliament_official_majority_1814"
+                ],
+                [
+                  "claim_his_stortinget_bondestorting_shift_1833"
+                ],
+                [
+                  "claim_his_stortinget_parliamentarism_breakthrough_1884"
+                ]
+              ]
+            },
+            {
+              "id": "institusjonsbygg-og-nasjonalt-minne",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_building_first_used_1866"
+                ],
+                [
+                  "claim_his_eidsvollsbygningen_national_monument_1837"
+                ],
+                [
+                  "claim_his_22_juli_center_documents_attacks_and_democracy"
+                ]
+              ]
+            },
+            {
+              "id": "metode-fra-tekst-til-praksis",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_eidsvollsbygningen_constitution_1814",
+                  "claim_his_eidsvollsbygningen_limited_franchise_1814"
+                ],
+                [
+                  "claim_his_eidsvollsbygningen_representative_composition_1814",
+                  "claim_his_stortinget_first_parliament_official_majority_1814",
+                  "claim_his_stortinget_bondestorting_shift_1833"
+                ],
+                [
+                  "claim_his_eidsvollsbygningen_national_monument_1837",
+                  "claim_his_22_juli_center_documents_attacks_and_democracy"
+                ]
+              ]
+            }
+          ]
+        },
+        "data/fagverk/historie/1814_statsdannelse/02-lokalstyre-stemmerett-og-offentlighet.json": {
+          "sections": [
+            {
+              "id": "formannskapslover-og-delt-myndighet",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_formannskapslaws_representative_compromise_1833_1837"
+                ],
+                [
+                  "claim_his_stortinget_formannskapslaws_state_approval_1836_1837"
+                ],
+                [
+                  "claim_his_oslo_radhus_seat_bystyre_byrad"
+                ]
+              ]
+            },
+            {
+              "id": "radhus-byrom-og-representasjon",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_oslo_radhus_opened_1950_05_15"
+                ],
+                [
+                  "claim_his_oslo_radhus_pipervika_transformation"
+                ],
+                [
+                  "claim_his_oslo_radhus_seat_bystyre_byrad",
+                  "claim_his_oslo_radhus_pipervika_transformation"
+                ]
+              ]
+            },
+            {
+              "id": "stemmerettsutvidelser-og-motmobilisering",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_universal_male_suffrage_1898"
+                ],
+                [
+                  "claim_his_stortinget_womens_petition_1905"
+                ],
+                [
+                  "claim_his_stortinget_women_suffrage_1913_06_11"
+                ]
+              ]
+            },
+            {
+              "id": "offentlighet-og-institusjonell-anvendelse",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_eidsvolls_plass_demonstration_arena_postwar"
+                ],
+                [
+                  "claim_his_stortinget_universal_male_suffrage_1898",
+                  "claim_his_stortinget_womens_petition_1905",
+                  "claim_his_stortinget_women_suffrage_1913_06_11"
+                ],
+                [
+                  "claim_his_stortinget_formannskapslaws_representative_compromise_1833_1837",
+                  "claim_his_stortinget_formannskapslaws_state_approval_1836_1837",
+                  "claim_his_oslo_radhus_seat_bystyre_byrad"
+                ]
+              ]
+            }
+          ]
+        },
+        "data/fagverk/historie/1814_statsdannelse/03-nasjon-minoritetsgrenser-og-1905.json": {
+          "sections": [
+            {
+              "id": "sprak-skole-og-medlemskapsgrenser",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_finnefond_language_school_policy_1848_1853"
+                ],
+                [
+                  "claim_his_stortinget_land_sales_citizenship_language_rule_1902"
+                ],
+                [
+                  "claim_his_beaivvas_sami_theatre_institution_1981_1993"
+                ]
+              ]
+            },
+            {
+              "id": "alta-institusjoner-og-gransking",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_coarvematta_shared_sami_school_theatre_2024"
+                ],
+                [
+                  "claim_his_eidsvolls_plass_sami_hunger_strike_1979"
+                ],
+                [
+                  "claim_his_stortinget_truth_commission_2018_2023"
+                ]
+              ]
+            },
+            {
+              "id": "anerkjennelse-beklagelse-og-revitalisering",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_eidsvolls_plass_truth_reconciliation_lavvo_2024"
+                ],
+                [
+                  "claim_his_stortinget_apology_norwegianization_2024"
+                ],
+                [
+                  "claim_his_stortinget_kven_language_recognition_institutions_1999_2008"
+                ]
+              ]
+            },
+            {
+              "id": "fra-union-til-ny-statsordning",
+              "paragraphs": [
+                "fixture paragraph",
+                "fixture paragraph",
+                "fixture paragraph"
+              ],
+              "paragraphClaimIds": [
+                [
+                  "claim_his_stortinget_interparliamentary_peace_conference_1899"
+                ],
+                [
+                  "claim_his_stortinget_consular_conflict_foreign_service_1905",
+                  "claim_his_stortinget_union_dissolved_1905_06_07"
+                ],
+                [
+                  "claim_his_stortinget_union_referendum_1905_08_13",
+                  "claim_his_stortinget_haakon_elected_1905_11_18",
+                  "claim_his_eidsvolls_plass_haakon_oath_crowds_1905_11_27"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "claimsRegistry": {
+        "subject_id": "historie",
+        "registry_id": "claims_historie_canonical_v1",
+        "claims": [
+          {
+            "claim_id": "claim_his_22_juli_center_documents_attacks_and_democracy",
+            "source_ids": [
+              "src_his_22_juli_senteret_official"
+            ]
+          },
+          {
+            "claim_id": "claim_his_beaivvas_sami_theatre_institution_1981_1993",
+            "source_ids": [
+              "src_his_sceneweb_beaivvas_institution_history"
+            ]
+          },
+          {
+            "claim_id": "claim_his_coarvematta_shared_sami_school_theatre_2024",
+            "source_ids": [
+              "src_his_statsbygg_coarvematta_sami_theatre_school"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvolls_plass_demonstration_arena_postwar",
+            "source_ids": [
+              "src_his_storting_eidsvolls_plass"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvolls_plass_haakon_oath_crowds_1905_11_27",
+            "source_ids": [
+              "src_his_storting_republican_monarchy"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvolls_plass_sami_hunger_strike_1979",
+            "source_ids": [
+              "src_his_national_library_alta_actions",
+              "src_his_sametinget_alta_art_and_rights"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvolls_plass_truth_reconciliation_lavvo_2024",
+            "source_ids": [
+              "src_his_storting_truth_reconciliation_lavvo_2024"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvollsbygningen_constitution_1814",
+            "source_ids": [
+              "src_his_eidsvoll1814_eidsvollsbygningen"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvollsbygningen_limited_franchise_1814",
+            "source_ids": [
+              "src_his_storting_democratic_milestones",
+              "src_his_snl_stemmerett_history"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvollsbygningen_national_monument_1837",
+            "source_ids": [
+              "src_his_eidsvoll1814_eidsvollsbygningen",
+              "src_his_riksantikvaren_eidsvollsbygningen"
+            ]
+          },
+          {
+            "claim_id": "claim_his_eidsvollsbygningen_representative_composition_1814",
+            "source_ids": [
+              "src_his_storting_eidsvoll_representation_1814"
+            ]
+          },
+          {
+            "claim_id": "claim_his_oslo_radhus_opened_1950_05_15",
+            "source_ids": [
+              "src_his_oslo_radhus_75_years",
+              "src_his_snl_oslo_radhus"
+            ]
+          },
+          {
+            "claim_id": "claim_his_oslo_radhus_pipervika_transformation",
+            "source_ids": [
+              "src_his_oslo_byleksikon_radhuset",
+              "src_his_snl_oslo_radhus"
+            ]
+          },
+          {
+            "claim_id": "claim_his_oslo_radhus_seat_bystyre_byrad",
+            "source_ids": [
+              "src_his_oslo_radhus_official"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_apology_norwegianization_2024",
+            "source_ids": [
+              "src_his_storting_truth_reconciliation_decision_2024"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_bondestorting_shift_1833",
+            "source_ids": [
+              "src_his_storting_democratic_milestones"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_building_first_used_1866",
+            "source_ids": [
+              "src_his_storting_building_history"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_consular_conflict_foreign_service_1905",
+            "source_ids": [
+              "src_his_storting_union_out",
+              "src_his_snl_norway_1905_1939"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_finnefond_language_school_policy_1848_1853",
+            "source_ids": [
+              "src_his_storting_language_norwegianization_school"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_first_parliament_official_majority_1814",
+            "source_ids": [
+              "src_his_storting_first_parliament_1814"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_formannskapslaws_representative_compromise_1833_1837",
+            "source_ids": [
+              "src_his_storting_formannskapslovene_1837"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_formannskapslaws_state_approval_1836_1837",
+            "source_ids": [
+              "src_his_storting_formannskapslovene_1837"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_haakon_elected_1905_11_18",
+            "source_ids": [
+              "src_his_storting_republican_monarchy",
+              "src_his_storting_union_out"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_interparliamentary_peace_conference_1899",
+            "source_ids": [
+              "src_his_storting_union_out"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_kven_language_recognition_institutions_1999_2008",
+            "source_ids": [
+              "src_his_kven_institute_language_organs",
+              "src_his_storting_truth_reconciliation_innstilling_2024"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_land_sales_citizenship_language_rule_1902",
+            "source_ids": [
+              "src_his_storting_truth_reconciliation_innstilling_2024",
+              "src_his_storting_truth_commission_mandate_2018"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_parliamentarism_breakthrough_1884",
+            "source_ids": [
+              "src_his_storting_parliamentarism_history",
+              "src_his_snl_parliamentarism"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_truth_commission_2018_2023",
+            "source_ids": [
+              "src_his_storting_truth_commission_handover_2023",
+              "src_his_storting_truth_commission_mandate_2018"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_union_dissolved_1905_06_07",
+            "source_ids": [
+              "src_his_storting_union_out",
+              "src_his_snl_norway_1905_1939"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_union_referendum_1905_08_13",
+            "source_ids": [
+              "src_his_storting_union_out",
+              "src_his_storting_womens_petition_1905"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_universal_male_suffrage_1898",
+            "source_ids": [
+              "src_his_storting_democratic_milestones",
+              "src_his_snl_stemmerett_history"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_women_suffrage_1913_06_11",
+            "source_ids": [
+              "src_his_storting_suffrage_history",
+              "src_his_snl_stemmerett_history"
+            ]
+          },
+          {
+            "claim_id": "claim_his_stortinget_womens_petition_1905",
+            "source_ids": [
+              "src_his_storting_womens_petition_1905",
+              "src_his_storting_suffrage_history"
+            ]
+          }
+        ]
+      },
+      "sourcesRegistry": {
+        "subject_id": "historie",
+        "registry_id": "sources_historie_canonical_v1",
+        "sources": [
+          {
+            "source_id": "src_his_22_juli_senteret_official"
+          },
+          {
+            "source_id": "src_his_eidsvoll1814_eidsvollsbygningen"
+          },
+          {
+            "source_id": "src_his_kven_institute_language_organs"
+          },
+          {
+            "source_id": "src_his_national_library_alta_actions"
+          },
+          {
+            "source_id": "src_his_oslo_byleksikon_radhuset"
+          },
+          {
+            "source_id": "src_his_oslo_radhus_75_years"
+          },
+          {
+            "source_id": "src_his_oslo_radhus_official"
+          },
+          {
+            "source_id": "src_his_riksantikvaren_eidsvollsbygningen"
+          },
+          {
+            "source_id": "src_his_sametinget_alta_art_and_rights"
+          },
+          {
+            "source_id": "src_his_sceneweb_beaivvas_institution_history"
+          },
+          {
+            "source_id": "src_his_snl_norway_1905_1939"
+          },
+          {
+            "source_id": "src_his_snl_oslo_radhus"
+          },
+          {
+            "source_id": "src_his_snl_parliamentarism"
+          },
+          {
+            "source_id": "src_his_snl_stemmerett_history"
+          },
+          {
+            "source_id": "src_his_statsbygg_coarvematta_sami_theatre_school"
+          },
+          {
+            "source_id": "src_his_storting_building_history"
+          },
+          {
+            "source_id": "src_his_storting_democratic_milestones"
+          },
+          {
+            "source_id": "src_his_storting_eidsvoll_representation_1814"
+          },
+          {
+            "source_id": "src_his_storting_eidsvolls_plass"
+          },
+          {
+            "source_id": "src_his_storting_first_parliament_1814"
+          },
+          {
+            "source_id": "src_his_storting_formannskapslovene_1837"
+          },
+          {
+            "source_id": "src_his_storting_language_norwegianization_school"
+          },
+          {
+            "source_id": "src_his_storting_parliamentarism_history"
+          },
+          {
+            "source_id": "src_his_storting_republican_monarchy"
+          },
+          {
+            "source_id": "src_his_storting_suffrage_history"
+          },
+          {
+            "source_id": "src_his_storting_truth_commission_handover_2023"
+          },
+          {
+            "source_id": "src_his_storting_truth_commission_mandate_2018"
+          },
+          {
+            "source_id": "src_his_storting_truth_reconciliation_decision_2024"
+          },
+          {
+            "source_id": "src_his_storting_truth_reconciliation_innstilling_2024"
+          },
+          {
+            "source_id": "src_his_storting_truth_reconciliation_lavvo_2024"
+          },
+          {
+            "source_id": "src_his_storting_union_out"
+          },
+          {
+            "source_id": "src_his_storting_womens_petition_1905"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "modulesExpected": 3,
+      "modulesInspected": 3,
+      "paragraphs": 36,
+      "paragraphsLinked": 36,
+      "claimRefs": 48,
+      "sourceRefs": 70,
+      "keyPoints": 0,
+      "keyPointsLinked": 0,
+      "distinctClaims": 33,
+      "distinctSources": 32
+    },
+    "issues": []
+  }
+]
