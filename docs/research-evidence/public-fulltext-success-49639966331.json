@@ -1,0 +1,1609 @@
+{
+  "schema": "aha_fulltext_pilot_evidence_v1",
+  "runId": 49639966331,
+  "jobId": 152884076049,
+  "commit": "13314d1e195204ca1c3090470f8eb8014d081b04",
+  "artifactId": 16927336173,
+  "source": "https://github.com/EchoNetAHA/AHA-EchoNet/actions/runs/49639966331",
+  "archiveBytesIncluded": false,
+  "report": {
+    "sourceRequests": 1,
+    "modelCalls": 0,
+    "verifiedObservations": 0,
+    "resolvedGaps": 0,
+    "publicationAllowed": false,
+    "status": "fulltext_ready_for_factual_review",
+    "checkpoint": {
+      "schema": "aha_discovery_checkpoint_v1",
+      "discoveryDigest": "7d66802a01de209aaa9c714ef2ef88e71c244abb8284c3cbffc42d1ebd7a91b9",
+      "requestDigest": "dc97192761f176caa0d3b82604a06b243abe440ef027ac9fb51da3a22e31354d",
+      "provider": "crossref",
+      "candidates": [
+        {
+          "id": "doi:4e7a5df38188e99f78b60ccd104e91e3c87298610528122e078fd1f300a28f73",
+          "doi": "10.1186/s12889-024-17973-5",
+          "url": "https://doi.org/10.1186/s12889-024-17973-5",
+          "title": "How do urban green spaces influence heat-related mortality in elderly? A realist synthesis",
+          "publisher": "Springer Science and Business Media LLC",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:84d4fd17d1124c9134f193dfbee527df16b58d9ab8eb5a40e07e2ceafbcdfd3e",
+          "doi": "10.1021/acs.est.5c12964.s001",
+          "url": "https://doi.org/10.1021/acs.est.5c12964.s001",
+          "title": "Evidence on How the Landscape Configuration of Green-Blue Spaces Modifies Heat-Related Mortality Risk",
+          "publisher": "American Chemical Society (ACS)",
+          "type": "component",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:d37d977dad4389b0e4be28d982450a2b536598ce61d7bb242ddd0b0af425e35c",
+          "doi": "10.5194/egusphere-egu25-14258",
+          "url": "https://doi.org/10.5194/egusphere-egu25-14258",
+          "title": "How Do Urban Green Spaces Influence Land Surface Temperature Dynamics in Urbanizing Areas?",
+          "publisher": "Copernicus GmbH",
+          "type": "posted-content",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:4e59c3dd1cb0824e386adf3cee806fdd52cc882c8a02007c612bfc24b7a5da02",
+          "doi": "10.1136/bmjopen-2023-081632",
+          "url": "https://doi.org/10.1136/bmjopen-2023-081632",
+          "title": "Health impact of urban green spaces: a systematic review of heat-related morbidity and mortality",
+          "publisher": "BMJ",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        }
+      ],
+      "publicationAllowed": false,
+      "checkpointDigest": "52389098a71733d303e4e55899c9a684ada2d35bdc56c8d41583864e0715b461"
+    },
+    "receipt": {
+      "doi": "10.1186/s12889-024-17973-5",
+      "pmcid": "PMC10865713",
+      "url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:10865713&metadataPrefix=pmc",
+      "provider": "ncbi-pmc-oai",
+      "license": "CC-BY-4.0",
+      "sha256": "582bcab58973853e57f29276a57c8512202526090a597cb3ee979e8c888c3b30",
+      "byteCount": 124240,
+      "status": "archived-awaiting-factual-review",
+      "independence": "not-established",
+      "publicationAllowed": false
+    },
+    "blockCount": 79,
+    "omittedParagraphs": 10,
+    "coverage": "partial-body-paragraphs",
+    "anchors": [
+      {
+        "id": "PMC10865713:1",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "1053d3479b460b30b58d78cb996b5ef82691a6c8225b1fa804996fbb0967fd90"
+      },
+      {
+        "id": "PMC10865713:2",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "f99c606cdd3cd8242c5c0054c30457f025663604c9949a75a928102e56b71f6f"
+      },
+      {
+        "id": "PMC10865713:3",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "86542f326ffabe5b83bfe58d9473eb775d9c5ef0a6163dba643647be13efeac7"
+      },
+      {
+        "id": "PMC10865713:4",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "79e3e6ad15a557776e005de67c2ed6d4002df35e307704af87949297a4938326"
+      },
+      {
+        "id": "PMC10865713:5",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "f625b5d8bc7275415a4afea1701df71298678862cae95536927c5d962cadf25d"
+      },
+      {
+        "id": "PMC10865713:6",
+        "section": [
+          "Methodology"
+        ],
+        "sha256": "c1b41166e183892d82ae839dd00000026142ba39e4c3c25a9869f4f761e927bf"
+      },
+      {
+        "id": "PMC10865713:7",
+        "section": [
+          "Methodology"
+        ],
+        "sha256": "8535c24342ea316f9b37adad04d3e7d19bf200e2d5f7cc98b884e52398eaa887"
+      },
+      {
+        "id": "PMC10865713:8",
+        "section": [
+          "Methodology",
+          "Define the scope of the review"
+        ],
+        "sha256": "2c48531f5d4866ff110a7919c072edb1a8ead4ffde319308f0c33a6ee7c5c733"
+      },
+      {
+        "id": "PMC10865713:9",
+        "section": [
+          "Methodology",
+          "Search for and appraise evidence"
+        ],
+        "sha256": "1503499d9e27cf3bb121d7b0e03d9206645aade3534e55f09376164c11e3871c"
+      },
+      {
+        "id": "PMC10865713:10",
+        "section": [
+          "Methodology",
+          "Extract and synthetise findings"
+        ],
+        "sha256": "677ffc0477336b32c1ab1b027b787127f66e95f1741fe90e14dfc75357bcfb5f"
+      },
+      {
+        "id": "PMC10865713:11",
+        "section": [
+          "Methodology",
+          "Extract and synthetise findings"
+        ],
+        "sha256": "b4655231523d8db81e83810be11919590e2881535cd67d9e2d5feec30ac8fc63"
+      },
+      {
+        "id": "PMC10865713:12",
+        "section": [
+          "Methodology",
+          "Draw conclusions and make recommendations"
+        ],
+        "sha256": "fbc9d288d9cf832feba40e82bbdd42cb8c7c2532a581e494735cc27bf8fa786d"
+      },
+      {
+        "id": "PMC10865713:13",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "d1d511412e85bd1aa0e48c77b4cf9c8fa5c987e94ab4ac36d2c8a1f8360b7ddc"
+      },
+      {
+        "id": "PMC10865713:14",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "1180a99b23a7955ad901701ee5c39e8ff08c09c086a8e656d9e7c5e8fcfd948d"
+      },
+      {
+        "id": "PMC10865713:15",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "ba9a3b25a644b65241afb16630e7173e55ea4703969fea0cfca37fc14d6605ab"
+      },
+      {
+        "id": "PMC10865713:16",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "79de2480d94d14934c3ebc241e5caa451828216c183afc3d3ba3b062b168ca2f"
+      },
+      {
+        "id": "PMC10865713:17",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory"
+        ],
+        "sha256": "bd41e2adbd6913f996d5cb446d8bf2516f8ea2134202ef27661f64c3eee95afb"
+      },
+      {
+        "id": "PMC10865713:18",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "76b5104a0aa2e40b495a92f47bda1bc31f6c278cae03d0f1984f898504946fe3"
+      },
+      {
+        "id": "PMC10865713:19",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "c6b0d01725cb62509dc04605c5c3684d6440a050bce8feff7bdc9c9a75d6613f"
+      },
+      {
+        "id": "PMC10865713:20",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "f3dfc2354af6b3354a8c3b7aca62127b132cead583a1e5c67d464e171f914a35"
+      },
+      {
+        "id": "PMC10865713:21",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "7d4b19a6ac21ba490450530b693fd7b1eda9d27a2d09bb9d0dab9c16d6097881"
+      },
+      {
+        "id": "PMC10865713:22",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "8b3c3dfb56e9ce64b452f9ab373374229006d5ada83101c4b3550b0e36abf7bc"
+      },
+      {
+        "id": "PMC10865713:23",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "504d07d55ca7b2ee6843d9b32e3c01b47a6cb3c9a5f917589fefbf8e551c1093"
+      },
+      {
+        "id": "PMC10865713:24",
+        "section": [
+          "Results",
+          "Searching for and appraising the evidence"
+        ],
+        "sha256": "738c09c7eb20145898922731ce179d30a2c3fe112eda6ea6e953d3b2825f7834"
+      },
+      {
+        "id": "PMC10865713:25",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings"
+        ],
+        "sha256": "80048c86b1b0648663d440e3d38c4c2911560ad3d9c44f68307887db4f381803"
+      },
+      {
+        "id": "PMC10865713:26",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings"
+        ],
+        "sha256": "95e2d0f4dc78beff4911320a5e15a5f837ebb45b555301d0f16d4f02f5aa23a4"
+      },
+      {
+        "id": "PMC10865713:27",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital"
+        ],
+        "sha256": "2bdbd1c9fa86304fbb790cf1d73748ab87246563a15eda4e1e7c729c53a700be"
+      },
+      {
+        "id": "PMC10865713:28",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "9372613cab0d1161f89a7a0eb8bb566a2b88ce0f2084cef18869b07ebe5c92d6"
+      },
+      {
+        "id": "PMC10865713:29",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "5c9723e41ed86c7bb6b824d76a0ef93f25edb08d7954f503440df623fb982aba"
+      },
+      {
+        "id": "PMC10865713:30",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "296bf3e0ddb6a1ccb04c6b3e4c57763b95baba2a9cf61d4dfbcc31646a553806"
+      },
+      {
+        "id": "PMC10865713:31",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "9041d331234e10589da03c7ebb7121c3c32ce1c2ed91f39b5a1751af5a7adfb6"
+      },
+      {
+        "id": "PMC10865713:32",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "b9f419ca5f4aaa0e6918a4da7cd4cead19591437026ddf3586f1ee39ffc20b7c"
+      },
+      {
+        "id": "PMC10865713:33",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "d132e663f9a86758c29dc117a815143e3e91b007711cf58f4dbf981006276654"
+      },
+      {
+        "id": "PMC10865713:34",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "767201eb16239e68ef2023bc32eba5fe52b6f3f1c5e8a59fffbdbb47b06045e1"
+      },
+      {
+        "id": "PMC10865713:35",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "ca75359681c597d9cac35eba3aa8752ddb76c82aaba74da2a068d9ce07a07b3f"
+      },
+      {
+        "id": "PMC10865713:36",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "2d3dd836913442247ce25865751c0f86898c00e9a563d08eb1abc712109bd228"
+      },
+      {
+        "id": "PMC10865713:37",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "44caf04a01024e54f774eaf6d9afc33cd41c245164623ff1ab5fd4b0455039ca"
+      },
+      {
+        "id": "PMC10865713:38",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "77d288c42b2941b57c088569a9e81d8231b0177976339ce45690005cb9a2b990"
+      },
+      {
+        "id": "PMC10865713:39",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "6108b751f035a2dc515fa97ed2316c3b9ab0a7e19151bace6b76f3d0afb984c4"
+      },
+      {
+        "id": "PMC10865713:40",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "0cba82f08db5a2879382b72e82799e481a85a0345484bd5ce64f3e425d10ba18"
+      },
+      {
+        "id": "PMC10865713:41",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "e27aee8b4494e9f6a8492879fb0b67c9f83ac1dbf58e86212d059f383f105de3"
+      },
+      {
+        "id": "PMC10865713:42",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "fb029a2c27f9b155d2da922c4ed03ba34fa7d8325f87f82fb6aad7815ee995e4"
+      },
+      {
+        "id": "PMC10865713:43",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "522efdf5b8867ab2ae037cf18e517d1d4227e8b0b7590948f6c4f270a28dd4c1"
+      },
+      {
+        "id": "PMC10865713:44",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "1de6f1776740a5a8e14d54100e908ea4f8b7b8e46c2a8e32a167e71f3fa01d51"
+      },
+      {
+        "id": "PMC10865713:45",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "a65db67da843323c7be43183ba88671535f063fb064923861d9db24c4059b130"
+      },
+      {
+        "id": "PMC10865713:46",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "dea2bf2126340f3e57b8d1a29bd290ee3dfd54d158c02e17f9b0317d24321b0a"
+      },
+      {
+        "id": "PMC10865713:47",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "a6ffbe6e07f4d823c04ecffc1974f9f1faba0615c0af61ae0e749f095fea46ac"
+      },
+      {
+        "id": "PMC10865713:48",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "4343caf4ab7a9276a42515f802694c5e2dbcf54cfaf9c427cb868109abb3fd9d"
+      },
+      {
+        "id": "PMC10865713:49",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality"
+        ],
+        "sha256": "df1ada9fb06587c7a0782706610b9d3b564be2f8bc2cc6d607601923dfdcb857"
+      },
+      {
+        "id": "PMC10865713:50",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "de7bd907e04635541decc24c920aa7d81f442c2c9ae130b25418137c5cfda066"
+      },
+      {
+        "id": "PMC10865713:51",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "e73cca18569c09e02a4aa5b93e7aa719f1719f6d4d287f46b252d330dc26d2d8"
+      },
+      {
+        "id": "PMC10865713:52",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "29756420f8c7c6200b05f51af3483028e845623bd2e91851b9acd3800f2fdc41"
+      },
+      {
+        "id": "PMC10865713:53",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "8111c8b80c07a0946db54162aa6de1a441f1b322085c9a192379d77e8b6b71d2"
+      },
+      {
+        "id": "PMC10865713:54",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "2a859806b051dd3288eb678afb232f028b849a5f574db7652df2139e97c4d5c5"
+      },
+      {
+        "id": "PMC10865713:55",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "e2b1f5485e06db0b8ffabe3f9ddaee5107f2804976d231e1328a1ab83446c01c"
+      },
+      {
+        "id": "PMC10865713:56",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "b7a62e79245073df5a18203fa4b72d2690c97906ef5de1cb1fa30ac1aebf86bb"
+      },
+      {
+        "id": "PMC10865713:57",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "8496d9c82ce78297836635b056f8553ed03ac21cbf38c4c9d52644a53092a3ae"
+      },
+      {
+        "id": "PMC10865713:58",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "87dc117f7c33f87e3677526ded5662a5ca10036aed6a5b9f0427518edcdfc8d0"
+      },
+      {
+        "id": "PMC10865713:59",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "355630acc624d2431309dc9f20065b2d0a23379d3241f89c47c9dd28565743d4"
+      },
+      {
+        "id": "PMC10865713:60",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "5988b5e48c46b7dad668d375fe2e95a28e828f775eef86d1a70cceb509ca9d44"
+      },
+      {
+        "id": "PMC10865713:61",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "20e56ef14665e4955a622b070edbce031dfb3c94760acf0374a39a2359291cb4"
+      },
+      {
+        "id": "PMC10865713:62",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "67924d9f165ad623b479efdac3ecaad9d2905c4671c9e470544fc7972c599143"
+      },
+      {
+        "id": "PMC10865713:63",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "10a446970b1a5c51ac03757641bffd45f51ffeff5a11657145f188e5d26c7a78"
+      },
+      {
+        "id": "PMC10865713:64",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "dc6874a69f2181495d62dca4d42dd86b243fc4083070ade30efeb0327b4eeee8"
+      },
+      {
+        "id": "PMC10865713:65",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "f0eb2443c9f11ac89654f7bdc2ea5358056aa3e5cdf7b70fb15479e6a2a8298e"
+      },
+      {
+        "id": "PMC10865713:66",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "f1f7cb7754b4e22a670e43d14c0a95fb9550290cf647e5b5c78b17982157a131"
+      },
+      {
+        "id": "PMC10865713:67",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "93ff534a18e3c0b0db2989fd101009320d1cc3cda8f13d9584b5220f89c66024"
+      },
+      {
+        "id": "PMC10865713:68",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "5dac3fbe68be2372854b6b4a8cffd6726fef7644cb4369ca05403f3a076b7f70"
+      },
+      {
+        "id": "PMC10865713:69",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b78b31f373715d7fb7876c0332cb83f20ef2f81f515655b9dcb8edfdb7cf58c1"
+      },
+      {
+        "id": "PMC10865713:70",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "2ac99f064c74bbb69134ed2518737680566a7b234a627f97b4e37a265920fd2b"
+      },
+      {
+        "id": "PMC10865713:71",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "9a4cb79666d5d74485066feb466f6105a6eed5d37b85eb5a37e1c53115b6502b"
+      },
+      {
+        "id": "PMC10865713:72",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "88ca4f6c4cb22cbe9b7ed4fa4bebb41f1efae7ea12306caa1d3de1c98696a786"
+      },
+      {
+        "id": "PMC10865713:73",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "ea91efc006c83b1770b818d0b8c3e07ccec8965314aa856b1ae315dba5f1edc5"
+      },
+      {
+        "id": "PMC10865713:74",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b91c0b3189b6a45659d662242f74335936e42e819f9ce4904ad6f4738bc78826"
+      },
+      {
+        "id": "PMC10865713:75",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "ebc3566966aca507628e184303ca61239214e841f2c77f32f130276c05fd5ce8"
+      },
+      {
+        "id": "PMC10865713:76",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b7151e0932f57c3500d9fd3965577cc01b56489db47bcc4e72cce6aef26aff94"
+      },
+      {
+        "id": "PMC10865713:77",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "52455179011e6b13f0d42347d07469e5438e0743bb470a048e3a7db72fc537ad"
+      },
+      {
+        "id": "PMC10865713:78",
+        "section": [
+          "Conclusion"
+        ],
+        "sha256": "36661c8c1f3170fe9b582beb3c1824f67b7508f35fbdd1188ff15269d6bc2451"
+      },
+      {
+        "id": "PMC10865713:79",
+        "section": [
+          "Electronic supplementary material"
+        ],
+        "sha256": "a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605"
+      }
+    ]
+  },
+  "replay": {
+    "sourceRequests": 0,
+    "modelCalls": 0,
+    "verifiedObservations": 0,
+    "resolvedGaps": 0,
+    "publicationAllowed": false,
+    "status": "fulltext_ready_for_factual_review",
+    "checkpoint": {
+      "schema": "aha_discovery_checkpoint_v1",
+      "discoveryDigest": "7d66802a01de209aaa9c714ef2ef88e71c244abb8284c3cbffc42d1ebd7a91b9",
+      "requestDigest": "dc97192761f176caa0d3b82604a06b243abe440ef027ac9fb51da3a22e31354d",
+      "provider": "crossref",
+      "candidates": [
+        {
+          "id": "doi:4e7a5df38188e99f78b60ccd104e91e3c87298610528122e078fd1f300a28f73",
+          "doi": "10.1186/s12889-024-17973-5",
+          "url": "https://doi.org/10.1186/s12889-024-17973-5",
+          "title": "How do urban green spaces influence heat-related mortality in elderly? A realist synthesis",
+          "publisher": "Springer Science and Business Media LLC",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:84d4fd17d1124c9134f193dfbee527df16b58d9ab8eb5a40e07e2ceafbcdfd3e",
+          "doi": "10.1021/acs.est.5c12964.s001",
+          "url": "https://doi.org/10.1021/acs.est.5c12964.s001",
+          "title": "Evidence on How the Landscape Configuration of Green-Blue Spaces Modifies Heat-Related Mortality Risk",
+          "publisher": "American Chemical Society (ACS)",
+          "type": "component",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:d37d977dad4389b0e4be28d982450a2b536598ce61d7bb242ddd0b0af425e35c",
+          "doi": "10.5194/egusphere-egu25-14258",
+          "url": "https://doi.org/10.5194/egusphere-egu25-14258",
+          "title": "How Do Urban Green Spaces Influence Land Surface Temperature Dynamics in Urbanizing Areas?",
+          "publisher": "Copernicus GmbH",
+          "type": "posted-content",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        },
+        {
+          "id": "doi:4e59c3dd1cb0824e386adf3cee806fdd52cc882c8a02007c612bfc24b7a5da02",
+          "doi": "10.1136/bmjopen-2023-081632",
+          "url": "https://doi.org/10.1136/bmjopen-2023-081632",
+          "title": "Health impact of urban green spaces: a systematic review of heat-related morbidity and mortality",
+          "publisher": "BMJ",
+          "type": "journal-article",
+          "provider": "crossref",
+          "status": "metadata-candidate-awaiting-review",
+          "fullTextRetrieved": false,
+          "independence": "not-established",
+          "publicationAllowed": false
+        }
+      ],
+      "publicationAllowed": false,
+      "checkpointDigest": "52389098a71733d303e4e55899c9a684ada2d35bdc56c8d41583864e0715b461"
+    },
+    "receipt": {
+      "doi": "10.1186/s12889-024-17973-5",
+      "pmcid": "PMC10865713",
+      "url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:10865713&metadataPrefix=pmc",
+      "provider": "ncbi-pmc-oai",
+      "license": "CC-BY-4.0",
+      "sha256": "582bcab58973853e57f29276a57c8512202526090a597cb3ee979e8c888c3b30",
+      "byteCount": 124240,
+      "status": "archived-awaiting-factual-review",
+      "independence": "not-established",
+      "publicationAllowed": false
+    },
+    "blockCount": 79,
+    "omittedParagraphs": 10,
+    "coverage": "partial-body-paragraphs",
+    "anchors": [
+      {
+        "id": "PMC10865713:1",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "1053d3479b460b30b58d78cb996b5ef82691a6c8225b1fa804996fbb0967fd90"
+      },
+      {
+        "id": "PMC10865713:2",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "f99c606cdd3cd8242c5c0054c30457f025663604c9949a75a928102e56b71f6f"
+      },
+      {
+        "id": "PMC10865713:3",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "86542f326ffabe5b83bfe58d9473eb775d9c5ef0a6163dba643647be13efeac7"
+      },
+      {
+        "id": "PMC10865713:4",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "79e3e6ad15a557776e005de67c2ed6d4002df35e307704af87949297a4938326"
+      },
+      {
+        "id": "PMC10865713:5",
+        "section": [
+          "Introduction"
+        ],
+        "sha256": "f625b5d8bc7275415a4afea1701df71298678862cae95536927c5d962cadf25d"
+      },
+      {
+        "id": "PMC10865713:6",
+        "section": [
+          "Methodology"
+        ],
+        "sha256": "c1b41166e183892d82ae839dd00000026142ba39e4c3c25a9869f4f761e927bf"
+      },
+      {
+        "id": "PMC10865713:7",
+        "section": [
+          "Methodology"
+        ],
+        "sha256": "8535c24342ea316f9b37adad04d3e7d19bf200e2d5f7cc98b884e52398eaa887"
+      },
+      {
+        "id": "PMC10865713:8",
+        "section": [
+          "Methodology",
+          "Define the scope of the review"
+        ],
+        "sha256": "2c48531f5d4866ff110a7919c072edb1a8ead4ffde319308f0c33a6ee7c5c733"
+      },
+      {
+        "id": "PMC10865713:9",
+        "section": [
+          "Methodology",
+          "Search for and appraise evidence"
+        ],
+        "sha256": "1503499d9e27cf3bb121d7b0e03d9206645aade3534e55f09376164c11e3871c"
+      },
+      {
+        "id": "PMC10865713:10",
+        "section": [
+          "Methodology",
+          "Extract and synthetise findings"
+        ],
+        "sha256": "677ffc0477336b32c1ab1b027b787127f66e95f1741fe90e14dfc75357bcfb5f"
+      },
+      {
+        "id": "PMC10865713:11",
+        "section": [
+          "Methodology",
+          "Extract and synthetise findings"
+        ],
+        "sha256": "b4655231523d8db81e83810be11919590e2881535cd67d9e2d5feec30ac8fc63"
+      },
+      {
+        "id": "PMC10865713:12",
+        "section": [
+          "Methodology",
+          "Draw conclusions and make recommendations"
+        ],
+        "sha256": "fbc9d288d9cf832feba40e82bbdd42cb8c7c2532a581e494735cc27bf8fa786d"
+      },
+      {
+        "id": "PMC10865713:13",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "d1d511412e85bd1aa0e48c77b4cf9c8fa5c987e94ab4ac36d2c8a1f8360b7ddc"
+      },
+      {
+        "id": "PMC10865713:14",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "1180a99b23a7955ad901701ee5c39e8ff08c09c086a8e656d9e7c5e8fcfd948d"
+      },
+      {
+        "id": "PMC10865713:15",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "ba9a3b25a644b65241afb16630e7173e55ea4703969fea0cfca37fc14d6605ab"
+      },
+      {
+        "id": "PMC10865713:16",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Using a causal loop diagram as a way to integrate the findings of the review"
+        ],
+        "sha256": "79de2480d94d14934c3ebc241e5caa451828216c183afc3d3ba3b062b168ca2f"
+      },
+      {
+        "id": "PMC10865713:17",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory"
+        ],
+        "sha256": "bd41e2adbd6913f996d5cb446d8bf2516f8ea2134202ef27661f64c3eee95afb"
+      },
+      {
+        "id": "PMC10865713:18",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "76b5104a0aa2e40b495a92f47bda1bc31f6c278cae03d0f1984f898504946fe3"
+      },
+      {
+        "id": "PMC10865713:19",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "c6b0d01725cb62509dc04605c5c3684d6440a050bce8feff7bdc9c9a75d6613f"
+      },
+      {
+        "id": "PMC10865713:20",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Social capital as a central concept"
+        ],
+        "sha256": "f3dfc2354af6b3354a8c3b7aca62127b132cead583a1e5c67d464e171f914a35"
+      },
+      {
+        "id": "PMC10865713:21",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "7d4b19a6ac21ba490450530b693fd7b1eda9d27a2d09bb9d0dab9c16d6097881"
+      },
+      {
+        "id": "PMC10865713:22",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "8b3c3dfb56e9ce64b452f9ab373374229006d5ada83101c4b3550b0e36abf7bc"
+      },
+      {
+        "id": "PMC10865713:23",
+        "section": [
+          "Results",
+          "Defining the scope of the review",
+          "Choosing a programme theory",
+          "Construction of the CLD for IPT 5"
+        ],
+        "sha256": "504d07d55ca7b2ee6843d9b32e3c01b47a6cb3c9a5f917589fefbf8e551c1093"
+      },
+      {
+        "id": "PMC10865713:24",
+        "section": [
+          "Results",
+          "Searching for and appraising the evidence"
+        ],
+        "sha256": "738c09c7eb20145898922731ce179d30a2c3fe112eda6ea6e953d3b2825f7834"
+      },
+      {
+        "id": "PMC10865713:25",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings"
+        ],
+        "sha256": "80048c86b1b0648663d440e3d38c4c2911560ad3d9c44f68307887db4f381803"
+      },
+      {
+        "id": "PMC10865713:26",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings"
+        ],
+        "sha256": "95e2d0f4dc78beff4911320a5e15a5f837ebb45b555301d0f16d4f02f5aa23a4"
+      },
+      {
+        "id": "PMC10865713:27",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital"
+        ],
+        "sha256": "2bdbd1c9fa86304fbb790cf1d73748ab87246563a15eda4e1e7c729c53a700be"
+      },
+      {
+        "id": "PMC10865713:28",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "9372613cab0d1161f89a7a0eb8bb566a2b88ce0f2084cef18869b07ebe5c92d6"
+      },
+      {
+        "id": "PMC10865713:29",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "5c9723e41ed86c7bb6b824d76a0ef93f25edb08d7954f503440df623fb982aba"
+      },
+      {
+        "id": "PMC10865713:30",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "296bf3e0ddb6a1ccb04c6b3e4c57763b95baba2a9cf61d4dfbcc31646a553806"
+      },
+      {
+        "id": "PMC10865713:31",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "9041d331234e10589da03c7ebb7121c3c32ce1c2ed91f39b5a1751af5a7adfb6"
+      },
+      {
+        "id": "PMC10865713:32",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "b9f419ca5f4aaa0e6918a4da7cd4cead19591437026ddf3586f1ee39ffc20b7c"
+      },
+      {
+        "id": "PMC10865713:33",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 1. Capability"
+        ],
+        "sha256": "d132e663f9a86758c29dc117a815143e3e91b007711cf58f4dbf981006276654"
+      },
+      {
+        "id": "PMC10865713:34",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "767201eb16239e68ef2023bc32eba5fe52b6f3f1c5e8a59fffbdbb47b06045e1"
+      },
+      {
+        "id": "PMC10865713:35",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "ca75359681c597d9cac35eba3aa8752ddb76c82aaba74da2a068d9ce07a07b3f"
+      },
+      {
+        "id": "PMC10865713:36",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 2. Usefulness"
+        ],
+        "sha256": "2d3dd836913442247ce25865751c0f86898c00e9a563d08eb1abc712109bd228"
+      },
+      {
+        "id": "PMC10865713:37",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "44caf04a01024e54f774eaf6d9afc33cd41c245164623ff1ab5fd4b0455039ca"
+      },
+      {
+        "id": "PMC10865713:38",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "77d288c42b2941b57c088569a9e81d8231b0177976339ce45690005cb9a2b990"
+      },
+      {
+        "id": "PMC10865713:39",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "6108b751f035a2dc515fa97ed2316c3b9ab0a7e19151bace6b76f3d0afb984c4"
+      },
+      {
+        "id": "PMC10865713:40",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "0cba82f08db5a2879382b72e82799e481a85a0345484bd5ce64f3e425d10ba18"
+      },
+      {
+        "id": "PMC10865713:41",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "e27aee8b4494e9f6a8492879fb0b67c9f83ac1dbf58e86212d059f383f105de3"
+      },
+      {
+        "id": "PMC10865713:42",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 3. Social interaction"
+        ],
+        "sha256": "fb029a2c27f9b155d2da922c4ed03ba34fa7d8325f87f82fb6aad7815ee995e4"
+      },
+      {
+        "id": "PMC10865713:43",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "522efdf5b8867ab2ae037cf18e517d1d4227e8b0b7590948f6c4f270a28dd4c1"
+      },
+      {
+        "id": "PMC10865713:44",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "1de6f1776740a5a8e14d54100e908ea4f8b7b8e46c2a8e32a167e71f3fa01d51"
+      },
+      {
+        "id": "PMC10865713:45",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "a65db67da843323c7be43183ba88671535f063fb064923861d9db24c4059b130"
+      },
+      {
+        "id": "PMC10865713:46",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "dea2bf2126340f3e57b8d1a29bd290ee3dfd54d158c02e17f9b0317d24321b0a"
+      },
+      {
+        "id": "PMC10865713:47",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "a6ffbe6e07f4d823c04ecffc1974f9f1faba0615c0af61ae0e749f095fea46ac"
+      },
+      {
+        "id": "PMC10865713:48",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From urban green spaces to social capital",
+          "CMOC 4. Feeling at home"
+        ],
+        "sha256": "4343caf4ab7a9276a42515f802694c5e2dbcf54cfaf9c427cb868109abb3fd9d"
+      },
+      {
+        "id": "PMC10865713:49",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality"
+        ],
+        "sha256": "df1ada9fb06587c7a0782706610b9d3b564be2f8bc2cc6d607601923dfdcb857"
+      },
+      {
+        "id": "PMC10865713:50",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "de7bd907e04635541decc24c920aa7d81f442c2c9ae130b25418137c5cfda066"
+      },
+      {
+        "id": "PMC10865713:51",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "e73cca18569c09e02a4aa5b93e7aa719f1719f6d4d287f46b252d330dc26d2d8"
+      },
+      {
+        "id": "PMC10865713:52",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "29756420f8c7c6200b05f51af3483028e845623bd2e91851b9acd3800f2fdc41"
+      },
+      {
+        "id": "PMC10865713:53",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "8111c8b80c07a0946db54162aa6de1a441f1b322085c9a192379d77e8b6b71d2"
+      },
+      {
+        "id": "PMC10865713:54",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 5. Selfish support"
+        ],
+        "sha256": "2a859806b051dd3288eb678afb232f028b849a5f574db7652df2139e97c4d5c5"
+      },
+      {
+        "id": "PMC10865713:55",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "e2b1f5485e06db0b8ffabe3f9ddaee5107f2804976d231e1328a1ab83446c01c"
+      },
+      {
+        "id": "PMC10865713:56",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "b7a62e79245073df5a18203fa4b72d2690c97906ef5de1cb1fa30ac1aebf86bb"
+      },
+      {
+        "id": "PMC10865713:57",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 6. Selfless support"
+        ],
+        "sha256": "8496d9c82ce78297836635b056f8553ed03ac21cbf38c4c9d52644a53092a3ae"
+      },
+      {
+        "id": "PMC10865713:58",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "87dc117f7c33f87e3677526ded5662a5ca10036aed6a5b9f0427518edcdfc8d0"
+      },
+      {
+        "id": "PMC10865713:59",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "355630acc624d2431309dc9f20065b2d0a23379d3241f89c47c9dd28565743d4"
+      },
+      {
+        "id": "PMC10865713:60",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "5988b5e48c46b7dad668d375fe2e95a28e828f775eef86d1a70cceb509ca9d44"
+      },
+      {
+        "id": "PMC10865713:61",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "20e56ef14665e4955a622b070edbce031dfb3c94760acf0374a39a2359291cb4"
+      },
+      {
+        "id": "PMC10865713:62",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "67924d9f165ad623b479efdac3ecaad9d2905c4671c9e470544fc7972c599143"
+      },
+      {
+        "id": "PMC10865713:63",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 7. Heat-coping"
+        ],
+        "sha256": "10a446970b1a5c51ac03757641bffd45f51ffeff5a11657145f188e5d26c7a78"
+      },
+      {
+        "id": "PMC10865713:64",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "dc6874a69f2181495d62dca4d42dd86b243fc4083070ade30efeb0327b4eeee8"
+      },
+      {
+        "id": "PMC10865713:65",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "f0eb2443c9f11ac89654f7bdc2ea5358056aa3e5cdf7b70fb15479e6a2a8298e"
+      },
+      {
+        "id": "PMC10865713:66",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "f1f7cb7754b4e22a670e43d14c0a95fb9550290cf647e5b5c78b17982157a131"
+      },
+      {
+        "id": "PMC10865713:67",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "93ff534a18e3c0b0db2989fd101009320d1cc3cda8f13d9584b5220f89c66024"
+      },
+      {
+        "id": "PMC10865713:68",
+        "section": [
+          "Results",
+          "Extraction and synthesis of the findings",
+          "From social capital to heat-related mortality",
+          "CMOC 8. Collective lobbying"
+        ],
+        "sha256": "5dac3fbe68be2372854b6b4a8cffd6726fef7644cb4369ca05403f3a076b7f70"
+      },
+      {
+        "id": "PMC10865713:69",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b78b31f373715d7fb7876c0332cb83f20ef2f81f515655b9dcb8edfdb7cf58c1"
+      },
+      {
+        "id": "PMC10865713:70",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "2ac99f064c74bbb69134ed2518737680566a7b234a627f97b4e37a265920fd2b"
+      },
+      {
+        "id": "PMC10865713:71",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "9a4cb79666d5d74485066feb466f6105a6eed5d37b85eb5a37e1c53115b6502b"
+      },
+      {
+        "id": "PMC10865713:72",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "88ca4f6c4cb22cbe9b7ed4fa4bebb41f1efae7ea12306caa1d3de1c98696a786"
+      },
+      {
+        "id": "PMC10865713:73",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "ea91efc006c83b1770b818d0b8c3e07ccec8965314aa856b1ae315dba5f1edc5"
+      },
+      {
+        "id": "PMC10865713:74",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b91c0b3189b6a45659d662242f74335936e42e819f9ce4904ad6f4738bc78826"
+      },
+      {
+        "id": "PMC10865713:75",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "ebc3566966aca507628e184303ca61239214e841f2c77f32f130276c05fd5ce8"
+      },
+      {
+        "id": "PMC10865713:76",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "b7151e0932f57c3500d9fd3965577cc01b56489db47bcc4e72cce6aef26aff94"
+      },
+      {
+        "id": "PMC10865713:77",
+        "section": [
+          "Discussion"
+        ],
+        "sha256": "52455179011e6b13f0d42347d07469e5438e0743bb470a048e3a7db72fc537ad"
+      },
+      {
+        "id": "PMC10865713:78",
+        "section": [
+          "Conclusion"
+        ],
+        "sha256": "36661c8c1f3170fe9b582beb3c1824f67b7508f35fbdd1188ff15269d6bc2451"
+      },
+      {
+        "id": "PMC10865713:79",
+        "section": [
+          "Electronic supplementary material"
+        ],
+        "sha256": "a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605"
+      }
+    ]
+  }
+}
