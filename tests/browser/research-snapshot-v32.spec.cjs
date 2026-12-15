@@ -105,7 +105,7 @@ test('topic network shows only shared source and question memberships and suppor
  const network=explorer.locator('.aha-research-network');
  await expect(network.locator(':scope > summary')).toHaveText('Kunnskapsnettverk · 4 temaer · 2 temakoblinger');
  await network.locator(':scope > summary').click();
- const shared=network.locator('.aha-research-network-neighbor').filter({has:network.getByRole('button',{name:'delt kilde',exact:true})});
+ const shared=network.locator('.aha-research-network-neighbor').filter({has:page.getByRole('button',{name:'delt kilde',exact:true})});
  await expect(shared.getByText('1 delte kilder · 0 delte spørsmål')).toBeVisible();
  await shared.getByText('Se forbindelsene',{exact:true}).click();
  await expect(shared.getByText('RFC 1321',{exact:true})).toBeVisible();
