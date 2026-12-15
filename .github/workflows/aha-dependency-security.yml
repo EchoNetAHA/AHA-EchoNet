@@ -1,0 +1,99 @@
+name: AHA dependency security
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/aha-dependency-security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Audit the exact committed lockfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aha-security"
+          audit() {
+            local file="$1"; shift
+            local rc=0
+            npm audit --json --audit-level=high "$@" > "$RUNNER_TEMP/aha-security/$file.json" || rc=$?
+            node --input-type=module - "$RUNNER_TEMP/aha-security/$file.json" "$rc" <<'JS'
+          import {readFileSync} from "node:fs";
+          const [path,exit]=process.argv.slice(2);
+          const x=JSON.parse(readFileSync(path,"utf8"));
+          const v=x.metadata?.vulnerabilities;
+          if(x.error||!v||!["info","low","moderate","high","critical","total"].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0)||v.total!==v.info+v.low+v.moderate+v.high+v.critical||Number(exit)!==Number(v.high+v.critical>0))throw Error("npm audit result unavailable or inconsistent");
+          console.log(path.split("/").pop(),JSON.stringify(v));
+          for(const [name,row] of Object.entries(x.vulnerabilities??{}))console.log(name,row.severity,JSON.stringify(row.nodes),JSON.stringify(row.via.map(v=>typeof v==="string"?v:{title:v.title,url:v.url,range:v.range})));
+          JS
+          }
+          audit committed-production --omit=dev
+          audit committed-all
+      - name: Prepare compatible remediation candidate in isolated directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/aha-security"
+          node --input-type=module - "$output" <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          const p=process.argv[2],a=JSON.parse(readFileSync(p+"/committed-all.json")),b=JSON.parse(readFileSync(p+"/committed-production.json"));
+          writeFileSync(p+"/baseline-summary.json",JSON.stringify({commit:process.env.GITHUB_SHA,production:b.metadata.vulnerabilities,all:a.metadata.vulnerabilities},null,2));
+          JS
+          candidate="$(mktemp -d)"
+          cp package.json package-lock.json "$candidate/"
+          cd "$candidate"
+          # npm owns lockfile generation and registry integrity metadata.
+          # Do not run package scripts, use --force, or commit changes.
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high --json > "$output/remediation.json" || true
+          cp package.json "$output/candidate-package.json"
+          cp package-lock.json "$output/candidate-package-lock.json"
+          npm ci --ignore-scripts --no-audit --no-fund
+          for scope in production all; do
+            flags=()
+            if [[ "$scope" == production ]]; then flags+=(--omit=dev); fi
+            rc=0
+            npm audit --json --audit-level=high "${flags[@]}" > "$output/candidate-$scope.json" || rc=$?
+            node --input-type=module - "$output/candidate-$scope.json" "$rc" <<'JS'
+          import {readFileSync} from "node:fs";
+          const [path,exit]=process.argv.slice(2);
+          const x=JSON.parse(readFileSync(path,"utf8")),v=x.metadata?.vulnerabilities;
+          if(x.error||!v||!["info","low","moderate","high","critical","total"].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0)||v.total!==v.info+v.low+v.moderate+v.high+v.critical||Number(exit)!==Number(v.high+v.critical>0))throw Error("candidate audit unavailable or inconsistent");
+          console.log(path.split("/").pop(),JSON.stringify(v));
+          JS
+          done
+          node --input-type=module - "$output" <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          const p=process.argv[2],read=name=>JSON.parse(readFileSync(p+"/"+name+".json","utf8"));
+          const a=read("candidate-all"),b=read("candidate-production");
+          writeFileSync(p+"/candidate-summary.json",JSON.stringify({commit:process.env.GITHUB_SHA,production:b.metadata.vulnerabilities,all:a.metadata.vulnerabilities,compatibility:"npm-ci-ignore-scripts-passed",published:false},null,2));
+          JS
+      - name: Preserve audit and candidate for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aha-dependency-security-${{ github.sha }}
+          path: ${{ runner.temp }}/aha-security/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Enforce the committed dependency gate
+        shell: bash
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/aha-security" <<'JS'
+          import {readFileSync} from "node:fs";
+          const p=process.argv[2],read=name=>JSON.parse(readFileSync(p+"/"+name+".json","utf8"));
+          for(const scope of ["production","all"]){
+            const report=read("committed-"+scope),v=report.metadata?.vulnerabilities;
+            if(report.error||!v||v.high+v.critical>0)throw Error("Committed "+scope+" dependencies require security review");
+          }
+          JS
