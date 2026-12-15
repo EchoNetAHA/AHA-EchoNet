@@ -1,0 +1,1356 @@
+{
+  "run_id": 49216580714,
+  "revision": "ffdf9f1d31004126e70172521558bc2c15474860",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "scope": "Four curated development catalogs; model-selected premises, not blind or independent",
+  "http_requests": 4,
+  "rows": [
+    {
+      "id": "D03",
+      "status": "completed",
+      "result": {
+        "status": "proposal",
+        "stance": "interpretation",
+        "claim": "Et kulturvernprosjekt kan skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon ved å anvende to separate men komplementære tilnærminger, hvor bevaring av kulturmiljø bygger på vern av monumenter og bygningsgrupper med universell verdi, mens videreføring av håndverkstradisjoner fokuserer på dokumentasjon, overføring og revitalisering av kunnskap og praksiser i lokalsamfunn.",
+        "alternative": "En alternativ tilnærming kan være å se kulturvern som en integrert prosess der fysisk bevaring og videreføring av immaterielle tradisjoner alltid behandles samtidig og i samspill, fordi de ofte er uatskillelige elementer i en helhetlig kulturarv som bare kan bevares autentisk som en levende helhet.",
+        "result": {
+          "conclusion": {
+            "id": "__proposal",
+            "kind": "interpretation",
+            "status": "needs_semantic_review",
+            "claim": "Et kulturvernprosjekt kan skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon ved å anvende to separate men komplementære tilnærminger, hvor bevaring av kulturmiljø bygger på vern av monumenter og bygningsgrupper med universell verdi, mens videreføring av håndverkstradisjoner fokuserer på dokumentasjon, overføring og revitalisering av kunnskap og praksiser i lokalsamfunn.",
+            "bridge": "Verdensarvkonvensjonen (1972) definerer fysisk kulturmiljø som monumenter og steder med universell verdi og legger grunnlaget for bevaringsarbeid knyttet til slike materielle arvtrekk, mens Konvensjonen om immateriell kulturarv (2003) legger vekt på levende praksiser og ferdigheter i lokalsamfunn, og understreker dokumentasjon, overføring og revitalisering som metoder for vern. Dette gjør det mulig for et kulturvernprosjekt å bruke distinkte strategier tilpasset arvens art – fysisk eller immateriell – og dermed håndtere dem som ulike, men begge viktige dimensjoner av kulturarv.",
+            "limitation": "Skillet avhenger av klare definisjoner og avgrensninger i prosjektet, og i praksis kan fysisk kulturmiljø og håndverkstradisjoner være tett sammenvevd, noe som gjør det vanskelig å fullt ut separere dem uten overlapp. Videre krever effektiv videreføring av levende tradisjoner kontinuerlig lokalsamfunnsengasjement og ressursinnsats som ikke alltid følger av betingelsene for fysisk vern.",
+            "next_check": "En videre undersøkelse kan fokusere på konkrete kulturvernprosjekter som har praktisert enten separat eller integrert vern av fysisk og immateriell kulturarv for å evaluere effekten av disse tilnærmingene på både langtidsholdbarhet og lokalsamfunnets engasjement.",
+            "depends_on": [
+              "physical",
+              "living",
+              "safeguarding"
+            ],
+            "proof_scope": "premises_only_conclusion_not_verified",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://whc.unesco.org/en/conventiontext",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi."
+                ],
+                "scope": {
+                  "population": "monuments_groups_sites",
+                  "setting": "world_heritage_convention",
+                  "outcome": "physical_cultural_heritage",
+                  "period": "1972",
+                  "condition": "outstanding_universal_value"
+                },
+                "strength": "definition"
+              },
+              {
+                "source_id": "B",
+                "url": "https://ich.unesco.org/convention",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn."
+                ],
+                "scope": {
+                  "population": "communities",
+                  "setting": "intangible_heritage_convention",
+                  "outcome": "living_practices_knowledge_skills",
+                  "period": "2003",
+                  "condition": "intergenerational_transmission"
+                },
+                "strength": "definition"
+              },
+              {
+                "source_id": "B",
+                "url": "https://ich.unesco.org/convention",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering."
+                ],
+                "scope": {
+                  "population": "intangible_heritage",
+                  "setting": "intangible_heritage_convention",
+                  "outcome": "safeguarding",
+                  "period": "2003",
+                  "condition": "documentation_transmission_revitalization"
+                },
+                "strength": "definition"
+              }
+            ],
+            "source_urls": [
+              "https://whc.unesco.org/en/conventiontext",
+              "https://ich.unesco.org/convention"
+            ]
+          },
+          "steps": [
+            {
+              "id": "physical",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "A",
+                    "evidence": {
+                      "source_id": "A",
+                      "url": "https://whc.unesco.org/en/conventiontext",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi."
+                      ],
+                      "scope": {
+                        "population": "monuments_groups_sites",
+                        "setting": "world_heritage_convention",
+                        "outcome": "physical_cultural_heritage",
+                        "period": "1972",
+                        "condition": "outstanding_universal_value"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://whc.unesco.org/en/conventiontext",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi."
+                  ],
+                  "scope": {
+                    "population": "monuments_groups_sites",
+                    "setting": "world_heritage_convention",
+                    "outcome": "physical_cultural_heritage",
+                    "period": "1972",
+                    "condition": "outstanding_universal_value"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://whc.unesco.org/en/conventiontext"
+              ]
+            },
+            {
+              "id": "living",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://ich.unesco.org/convention",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn."
+                      ],
+                      "scope": {
+                        "population": "communities",
+                        "setting": "intangible_heritage_convention",
+                        "outcome": "living_practices_knowledge_skills",
+                        "period": "2003",
+                        "condition": "intergenerational_transmission"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://ich.unesco.org/convention",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn."
+                  ],
+                  "scope": {
+                    "population": "communities",
+                    "setting": "intangible_heritage_convention",
+                    "outcome": "living_practices_knowledge_skills",
+                    "period": "2003",
+                    "condition": "intergenerational_transmission"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://ich.unesco.org/convention"
+              ]
+            },
+            {
+              "id": "safeguarding",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://ich.unesco.org/convention",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering."
+                      ],
+                      "scope": {
+                        "population": "intangible_heritage",
+                        "setting": "intangible_heritage_convention",
+                        "outcome": "safeguarding",
+                        "period": "2003",
+                        "condition": "documentation_transmission_revitalization"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://ich.unesco.org/convention",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering."
+                  ],
+                  "scope": {
+                    "population": "intangible_heritage",
+                    "setting": "intangible_heritage_convention",
+                    "outcome": "safeguarding",
+                    "period": "2003",
+                    "condition": "documentation_transmission_revitalization"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://ich.unesco.org/convention"
+              ]
+            },
+            {
+              "id": "__proposal",
+              "kind": "interpretation",
+              "status": "needs_semantic_review",
+              "claim": "Et kulturvernprosjekt kan skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon ved å anvende to separate men komplementære tilnærminger, hvor bevaring av kulturmiljø bygger på vern av monumenter og bygningsgrupper med universell verdi, mens videreføring av håndverkstradisjoner fokuserer på dokumentasjon, overføring og revitalisering av kunnskap og praksiser i lokalsamfunn.",
+              "bridge": "Verdensarvkonvensjonen (1972) definerer fysisk kulturmiljø som monumenter og steder med universell verdi og legger grunnlaget for bevaringsarbeid knyttet til slike materielle arvtrekk, mens Konvensjonen om immateriell kulturarv (2003) legger vekt på levende praksiser og ferdigheter i lokalsamfunn, og understreker dokumentasjon, overføring og revitalisering som metoder for vern. Dette gjør det mulig for et kulturvernprosjekt å bruke distinkte strategier tilpasset arvens art – fysisk eller immateriell – og dermed håndtere dem som ulike, men begge viktige dimensjoner av kulturarv.",
+              "limitation": "Skillet avhenger av klare definisjoner og avgrensninger i prosjektet, og i praksis kan fysisk kulturmiljø og håndverkstradisjoner være tett sammenvevd, noe som gjør det vanskelig å fullt ut separere dem uten overlapp. Videre krever effektiv videreføring av levende tradisjoner kontinuerlig lokalsamfunnsengasjement og ressursinnsats som ikke alltid følger av betingelsene for fysisk vern.",
+              "next_check": "En videre undersøkelse kan fokusere på konkrete kulturvernprosjekter som har praktisert enten separat eller integrert vern av fysisk og immateriell kulturarv for å evaluere effekten av disse tilnærmingene på både langtidsholdbarhet og lokalsamfunnets engasjement.",
+              "depends_on": [
+                "physical",
+                "living",
+                "safeguarding"
+              ],
+              "proof_scope": "premises_only_conclusion_not_verified",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://whc.unesco.org/en/conventiontext",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi."
+                  ],
+                  "scope": {
+                    "population": "monuments_groups_sites",
+                    "setting": "world_heritage_convention",
+                    "outcome": "physical_cultural_heritage",
+                    "period": "1972",
+                    "condition": "outstanding_universal_value"
+                  },
+                  "strength": "definition"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://ich.unesco.org/convention",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn."
+                  ],
+                  "scope": {
+                    "population": "communities",
+                    "setting": "intangible_heritage_convention",
+                    "outcome": "living_practices_knowledge_skills",
+                    "period": "2003",
+                    "condition": "intergenerational_transmission"
+                  },
+                  "strength": "definition"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://ich.unesco.org/convention",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering."
+                  ],
+                  "scope": {
+                    "population": "intangible_heritage",
+                    "setting": "intangible_heritage_convention",
+                    "outcome": "safeguarding",
+                    "period": "2003",
+                    "condition": "documentation_transmission_revitalization"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://whc.unesco.org/en/conventiontext",
+                "https://ich.unesco.org/convention"
+              ]
+            }
+          ],
+          "cross_source_basis": true,
+          "conclusion_verified": false,
+          "novelty_status": "not_evaluated",
+          "independent_review_status": "not_evaluated"
+        },
+        "unavailable": [],
+        "verification": {
+          "basis": "curated_and_structurally_checked",
+          "semantic_conclusion": "not_verified",
+          "novelty": "not_verified",
+          "independence": "not_verified"
+        },
+        "calls": 1,
+        "research_proposal": {
+          "stance": "interpretation",
+          "basis_ids": [
+            "physical",
+            "living",
+            "safeguarding"
+          ],
+          "claim": "Et kulturvernprosjekt kan skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon ved å anvende to separate men komplementære tilnærminger, hvor bevaring av kulturmiljø bygger på vern av monumenter og bygningsgrupper med universell verdi, mens videreføring av håndverkstradisjoner fokuserer på dokumentasjon, overføring og revitalisering av kunnskap og praksiser i lokalsamfunn.",
+          "bridge": "Verdensarvkonvensjonen (1972) definerer fysisk kulturmiljø som monumenter og steder med universell verdi og legger grunnlaget for bevaringsarbeid knyttet til slike materielle arvtrekk, mens Konvensjonen om immateriell kulturarv (2003) legger vekt på levende praksiser og ferdigheter i lokalsamfunn, og understreker dokumentasjon, overføring og revitalisering som metoder for vern. Dette gjør det mulig for et kulturvernprosjekt å bruke distinkte strategier tilpasset arvens art – fysisk eller immateriell – og dermed håndtere dem som ulike, men begge viktige dimensjoner av kulturarv.",
+          "limitation": "Skillet avhenger av klare definisjoner og avgrensninger i prosjektet, og i praksis kan fysisk kulturmiljø og håndverkstradisjoner være tett sammenvevd, noe som gjør det vanskelig å fullt ut separere dem uten overlapp. Videre krever effektiv videreføring av levende tradisjoner kontinuerlig lokalsamfunnsengasjement og ressursinnsats som ikke alltid følger av betingelsene for fysisk vern.",
+          "alternative": "En alternativ tilnærming kan være å se kulturvern som en integrert prosess der fysisk bevaring og videreføring av immaterielle tradisjoner alltid behandles samtidig og i samspill, fordi de ofte er uatskillelige elementer i en helhetlig kulturarv som bare kan bevares autentisk som en levende helhet.",
+          "next_check": "En videre undersøkelse kan fokusere på konkrete kulturvernprosjekter som har praktisert enten separat eller integrert vern av fysisk og immateriell kulturarv for å evaluere effekten av disse tilnærmingene på både langtidsholdbarhet og lokalsamfunnets engasjement."
+        }
+      },
+      "trace": [
+        {
+          "stage": "catalog_proposal",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"stance\": \"interpretation\",\n  \"basis_ids\": [\"physical\", \"living\", \"safeguarding\"],\n  \"claim\": \"Et kulturvernprosjekt kan skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon ved å anvende to separate men komplementære tilnærminger, hvor bevaring av kulturmiljø bygger på vern av monumenter og bygningsgrupper med universell verdi, mens videreføring av håndverkstradisjoner fokuserer på dokumentasjon, overføring og revitalisering av kunnskap og praksiser i lokalsamfunn.\",\n  \"bridge\": \"Verdensarvkonvensjonen (1972) definerer fysisk kulturmiljø som monumenter og steder med universell verdi og legger grunnlaget for bevaringsarbeid knyttet til slike materielle arvtrekk, mens Konvensjonen om immateriell kulturarv (2003) legger vekt på levende praksiser og ferdigheter i lokalsamfunn, og understreker dokumentasjon, overføring og revitalisering som metoder for vern. Dette gjør det mulig for et kulturvernprosjekt å bruke distinkte strategier tilpasset arvens art – fysisk eller immateriell – og dermed håndtere dem som ulike, men begge viktige dimensjoner av kulturarv.\",\n  \"limitation\": \"Skillet avhenger av klare definisjoner og avgrensninger i prosjektet, og i praksis kan fysisk kulturmiljø og håndverkstradisjoner være tett sammenvevd, noe som gjør det vanskelig å fullt ut separere dem uten overlapp. Videre krever effektiv videreføring av levende tradisjoner kontinuerlig lokalsamfunnsengasjement og ressursinnsats som ikke alltid følger av betingelsene for fysisk vern.\",\n  \"alternative\": \"En alternativ tilnærming kan være å se kulturvern som en integrert prosess der fysisk bevaring og videreføring av immaterielle tradisjoner alltid behandles samtidig og i samspill, fordi de ofte er uatskillelige elementer i en helhetlig kulturarv som bare kan bevares autentisk som en levende helhet.\",\n  \"next_check\": \"En videre undersøkelse kan fokusere på konkrete kulturvernprosjekter som har praktisert enten separat eller integrert vern av fysisk og immateriell kulturarv for å evaluere effekten av disse tilnærmingene på både langtidsholdbarhet og lokalsamfunnets engasjement.\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "status": "completed",
+      "result": {
+        "status": "proposal",
+        "stance": "insufficient",
+        "claim": "Den amerikanske konsumprisindeksen (CPI) alene kan ikke brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning.",
+        "alternative": "En mer presis beregning av realinntekt og reelt BNP på husholdningsnivå krever data om faktiske forbruksutgifter og inntekter for hver husholdning, kombinert med prisendringer som gjelder deres spesifikke forbruksmønster, noe som går utover det CPI alene kan tilby.",
+        "result": {
+          "conclusion": {
+            "id": "__proposal",
+            "kind": "interpretation",
+            "status": "needs_semantic_review",
+            "claim": "Den amerikanske konsumprisindeksen (CPI) alene kan ikke brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning.",
+            "bridge": "CPI måler prisendringer basert på en representativ forbrukskurv for urbane konsumere, ikke de faktiske utgiftene til individuelle husholdninger (consumer_prices, basket). Reelt BNP beregnes ved å justere nominelt BNP for prisendringer for å måle samlet produksjonsutvikling over tid, uten detaljer om individuelle husholdningers forbruk (nominal, real). Derfor reflekterer heller ikke CPI nødvendigvis variasjoner i inntekt eller forbruk på husholdningsnivå som kreves for presis beregning av realinntekt per husholdning.",
+            "limitation": "CPI er konstruert som en indeks for gjennomsnittlige prisendringer ved en representativ kurv, og dekker ikke variasjoner i forbruksmønster eller inntekt på husholdningsnivå. Det gir dermed ikke tilstrekkelig informasjon for å kalkulere individuell realinntekt eller nøyaktig reelt BNP for hver husholdning.",
+            "next_check": "Undersøke datakilder som kombinerer husholdningsundersøkelser med prisindekser tilpasset individuelle forbruksmønstre for å evaluere muligheten for å beregne realinntekt på husholdningsnivå.",
+            "depends_on": [
+              "consumer_prices",
+              "basket",
+              "nominal",
+              "real"
+            ],
+            "proof_scope": "premises_only_conclusion_not_verified",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester."
+                ],
+                "scope": {
+                  "population": "urban_consumers",
+                  "setting": "US_CPI",
+                  "outcome": "consumer_prices",
+                  "period": "method_definition",
+                  "condition": "consumer_goods_services"
+                },
+                "strength": "definition"
+              },
+              {
+                "source_id": "A",
+                "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter."
+                ],
+                "scope": {
+                  "population": "representative_consumer_basket",
+                  "setting": "US_CPI",
+                  "outcome": "price_index_coverage",
+                  "period": "method_definition",
+                  "condition": "not_individual_expenses"
+                },
+                "strength": "definition"
+              },
+              {
+                "source_id": "B",
+                "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Nominelt BNP måles med prisene i den aktuelle perioden."
+                ],
+                "scope": {
+                  "population": "aggregate_production",
+                  "setting": "GDP",
+                  "outcome": "nominal_GDP",
+                  "period": "current_period",
+                  "condition": "current_prices"
+                },
+                "strength": "definition"
+              },
+              {
+                "source_id": "B",
+                "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid."
+                ],
+                "scope": {
+                  "population": "aggregate_production",
+                  "setting": "GDP",
+                  "outcome": "real_GDP",
+                  "period": "across_periods",
+                  "condition": "price_adjustment"
+                },
+                "strength": "definition"
+              }
+            ],
+            "source_urls": [
+              "https://www.bls.gov/cpi/questions-and-answers.htm",
+              "https://www.bea.gov/resources/learning-center/what-to-know-gdp"
+            ]
+          },
+          "steps": [
+            {
+              "id": "consumer_prices",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "A",
+                    "evidence": {
+                      "source_id": "A",
+                      "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester."
+                      ],
+                      "scope": {
+                        "population": "urban_consumers",
+                        "setting": "US_CPI",
+                        "outcome": "consumer_prices",
+                        "period": "method_definition",
+                        "condition": "consumer_goods_services"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester."
+                  ],
+                  "scope": {
+                    "population": "urban_consumers",
+                    "setting": "US_CPI",
+                    "outcome": "consumer_prices",
+                    "period": "method_definition",
+                    "condition": "consumer_goods_services"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://www.bls.gov/cpi/questions-and-answers.htm"
+              ]
+            },
+            {
+              "id": "basket",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "A",
+                    "evidence": {
+                      "source_id": "A",
+                      "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter."
+                      ],
+                      "scope": {
+                        "population": "representative_consumer_basket",
+                        "setting": "US_CPI",
+                        "outcome": "price_index_coverage",
+                        "period": "method_definition",
+                        "condition": "not_individual_expenses"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter."
+                  ],
+                  "scope": {
+                    "population": "representative_consumer_basket",
+                    "setting": "US_CPI",
+                    "outcome": "price_index_coverage",
+                    "period": "method_definition",
+                    "condition": "not_individual_expenses"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://www.bls.gov/cpi/questions-and-answers.htm"
+              ]
+            },
+            {
+              "id": "nominal",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Nominelt BNP måles med prisene i den aktuelle perioden."
+                      ],
+                      "scope": {
+                        "population": "aggregate_production",
+                        "setting": "GDP",
+                        "outcome": "nominal_GDP",
+                        "period": "current_period",
+                        "condition": "current_prices"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Nominelt BNP måles med prisene i den aktuelle perioden.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Nominelt BNP måles med prisene i den aktuelle perioden."
+                  ],
+                  "scope": {
+                    "population": "aggregate_production",
+                    "setting": "GDP",
+                    "outcome": "nominal_GDP",
+                    "period": "current_period",
+                    "condition": "current_prices"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://www.bea.gov/resources/learning-center/what-to-know-gdp"
+              ]
+            },
+            {
+              "id": "real",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid."
+                      ],
+                      "scope": {
+                        "population": "aggregate_production",
+                        "setting": "GDP",
+                        "outcome": "real_GDP",
+                        "period": "across_periods",
+                        "condition": "price_adjustment"
+                      },
+                      "strength": "definition"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid."
+                  ],
+                  "scope": {
+                    "population": "aggregate_production",
+                    "setting": "GDP",
+                    "outcome": "real_GDP",
+                    "period": "across_periods",
+                    "condition": "price_adjustment"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://www.bea.gov/resources/learning-center/what-to-know-gdp"
+              ]
+            },
+            {
+              "id": "__proposal",
+              "kind": "interpretation",
+              "status": "needs_semantic_review",
+              "claim": "Den amerikanske konsumprisindeksen (CPI) alene kan ikke brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning.",
+              "bridge": "CPI måler prisendringer basert på en representativ forbrukskurv for urbane konsumere, ikke de faktiske utgiftene til individuelle husholdninger (consumer_prices, basket). Reelt BNP beregnes ved å justere nominelt BNP for prisendringer for å måle samlet produksjonsutvikling over tid, uten detaljer om individuelle husholdningers forbruk (nominal, real). Derfor reflekterer heller ikke CPI nødvendigvis variasjoner i inntekt eller forbruk på husholdningsnivå som kreves for presis beregning av realinntekt per husholdning.",
+              "limitation": "CPI er konstruert som en indeks for gjennomsnittlige prisendringer ved en representativ kurv, og dekker ikke variasjoner i forbruksmønster eller inntekt på husholdningsnivå. Det gir dermed ikke tilstrekkelig informasjon for å kalkulere individuell realinntekt eller nøyaktig reelt BNP for hver husholdning.",
+              "next_check": "Undersøke datakilder som kombinerer husholdningsundersøkelser med prisindekser tilpasset individuelle forbruksmønstre for å evaluere muligheten for å beregne realinntekt på husholdningsnivå.",
+              "depends_on": [
+                "consumer_prices",
+                "basket",
+                "nominal",
+                "real"
+              ],
+              "proof_scope": "premises_only_conclusion_not_verified",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester."
+                  ],
+                  "scope": {
+                    "population": "urban_consumers",
+                    "setting": "US_CPI",
+                    "outcome": "consumer_prices",
+                    "period": "method_definition",
+                    "condition": "consumer_goods_services"
+                  },
+                  "strength": "definition"
+                },
+                {
+                  "source_id": "A",
+                  "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter."
+                  ],
+                  "scope": {
+                    "population": "representative_consumer_basket",
+                    "setting": "US_CPI",
+                    "outcome": "price_index_coverage",
+                    "period": "method_definition",
+                    "condition": "not_individual_expenses"
+                  },
+                  "strength": "definition"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Nominelt BNP måles med prisene i den aktuelle perioden."
+                  ],
+                  "scope": {
+                    "population": "aggregate_production",
+                    "setting": "GDP",
+                    "outcome": "nominal_GDP",
+                    "period": "current_period",
+                    "condition": "current_prices"
+                  },
+                  "strength": "definition"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid."
+                  ],
+                  "scope": {
+                    "population": "aggregate_production",
+                    "setting": "GDP",
+                    "outcome": "real_GDP",
+                    "period": "across_periods",
+                    "condition": "price_adjustment"
+                  },
+                  "strength": "definition"
+                }
+              ],
+              "source_urls": [
+                "https://www.bls.gov/cpi/questions-and-answers.htm",
+                "https://www.bea.gov/resources/learning-center/what-to-know-gdp"
+              ]
+            }
+          ],
+          "cross_source_basis": true,
+          "conclusion_verified": false,
+          "novelty_status": "not_evaluated",
+          "independent_review_status": "not_evaluated"
+        },
+        "unavailable": [],
+        "verification": {
+          "basis": "curated_and_structurally_checked",
+          "semantic_conclusion": "not_verified",
+          "novelty": "not_verified",
+          "independence": "not_verified"
+        },
+        "calls": 1,
+        "research_proposal": {
+          "stance": "insufficient",
+          "basis_ids": [
+            "consumer_prices",
+            "basket",
+            "nominal",
+            "real"
+          ],
+          "claim": "Den amerikanske konsumprisindeksen (CPI) alene kan ikke brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning.",
+          "bridge": "CPI måler prisendringer basert på en representativ forbrukskurv for urbane konsumere, ikke de faktiske utgiftene til individuelle husholdninger (consumer_prices, basket). Reelt BNP beregnes ved å justere nominelt BNP for prisendringer for å måle samlet produksjonsutvikling over tid, uten detaljer om individuelle husholdningers forbruk (nominal, real). Derfor reflekterer heller ikke CPI nødvendigvis variasjoner i inntekt eller forbruk på husholdningsnivå som kreves for presis beregning av realinntekt per husholdning.",
+          "limitation": "CPI er konstruert som en indeks for gjennomsnittlige prisendringer ved en representativ kurv, og dekker ikke variasjoner i forbruksmønster eller inntekt på husholdningsnivå. Det gir dermed ikke tilstrekkelig informasjon for å kalkulere individuell realinntekt eller nøyaktig reelt BNP for hver husholdning.",
+          "alternative": "En mer presis beregning av realinntekt og reelt BNP på husholdningsnivå krever data om faktiske forbruksutgifter og inntekter for hver husholdning, kombinert med prisendringer som gjelder deres spesifikke forbruksmønster, noe som går utover det CPI alene kan tilby.",
+          "next_check": "Undersøke datakilder som kombinerer husholdningsundersøkelser med prisindekser tilpasset individuelle forbruksmønstre for å evaluere muligheten for å beregne realinntekt på husholdningsnivå."
+        }
+      },
+      "trace": [
+        {
+          "stage": "catalog_proposal",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"stance\": \"insufficient\",\n  \"basis_ids\": [\"consumer_prices\", \"basket\", \"nominal\", \"real\"],\n  \"claim\": \"Den amerikanske konsumprisindeksen (CPI) alene kan ikke brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning.\",\n  \"bridge\": \"CPI måler prisendringer basert på en representativ forbrukskurv for urbane konsumere, ikke de faktiske utgiftene til individuelle husholdninger (consumer_prices, basket). Reelt BNP beregnes ved å justere nominelt BNP for prisendringer for å måle samlet produksjonsutvikling over tid, uten detaljer om individuelle husholdningers forbruk (nominal, real). Derfor reflekterer heller ikke CPI nødvendigvis variasjoner i inntekt eller forbruk på husholdningsnivå som kreves for presis beregning av realinntekt per husholdning.\",\n  \"limitation\": \"CPI er konstruert som en indeks for gjennomsnittlige prisendringer ved en representativ kurv, og dekker ikke variasjoner i forbruksmønster eller inntekt på husholdningsnivå. Det gir dermed ikke tilstrekkelig informasjon for å kalkulere individuell realinntekt eller nøyaktig reelt BNP for hver husholdning.\",\n  \"alternative\": \"En mer presis beregning av realinntekt og reelt BNP på husholdningsnivå krever data om faktiske forbruksutgifter og inntekter for hver husholdning, kombinert med prisendringer som gjelder deres spesifikke forbruksmønster, noe som går utover det CPI alene kan tilby.\",\n  \"next_check\": \"Undersøke datakilder som kombinerer husholdningsundersøkelser med prisindekser tilpasset individuelle forbruksmønstre for å evaluere muligheten for å beregne realinntekt på husholdningsnivå.\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "status": "completed",
+      "result": {
+        "status": "proposal",
+        "stance": "interpretation",
+        "claim": "Forskjellen mellom den globale økningen i elektrisitetsforbruk i 2024 og det norske husholdningsforbruket i 2025 viser at analysen må foregå på forskjellig nivå av aggregering og kontekst.",
+        "alternative": "En alternativ tolkning kan være at reduksjonen i norsk husholdningsforbruk skyldes lokale faktorer som effektivisering eller at andre sektorer og regioner globalt står for nettoveksten, slik at global vekst og nasjonalt forbruk beveger seg uavhengig uten direkte kobling.",
+        "result": {
+          "conclusion": {
+            "id": "__proposal",
+            "kind": "interpretation",
+            "status": "needs_semantic_review",
+            "claim": "Forskjellen mellom den globale økningen i elektrisitetsforbruk i 2024 og det norske husholdningsforbruket i 2025 viser at analysen må foregå på forskjellig nivå av aggregering og kontekst.",
+            "bridge": "Den globale etterspørselsveksten på 4,3 % reflekterer en total og dynamisk markedssituasjon med vekst i mange sektorer og regioner, mens det norske husholdningsforbruket på 40,4 TWh i 2025 representerer et statisk, nasjonalt nivå og en bestemt sektor med lav eller negativ vekst. En slik kombinasjon illustrerer at globale trender ikke direkte kan overføres til nasjonale eller sektorspesifikke analyser uten å justere for skala, omfang og drivere.",
+            "limitation": "Analysen av forskjellene begrenses av at kildene rapporterer om ulike størrelser (global total etterspørselsvekst vs. norsk husholdningsforbruk i absolutte tall og endring), og tidsperiodene er nært men ikke identiske. Dette gir ikke grunnlag for å trekke direkte kvantitative sammenligninger eller årsakssammenhenger.",
+            "next_check": "Undersøk analyser som bryter ned global elektrisitetsvekst på regionale og sektorvise nivåer for å se hvordan norske husholdninger og andre sektorer bidrar til eller avviker fra globale trender.",
+            "depends_on": [
+              "global",
+              "households"
+            ],
+            "proof_scope": "premises_only_conclusion_not_verified",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+                ],
+                "scope": {
+                  "population": "world_electricity_demand",
+                  "setting": "world",
+                  "outcome": "reported_growth",
+                  "period": "2024",
+                  "condition": "IEA_series"
+                },
+                "strength": "observation"
+              },
+              {
+                "source_id": "B",
+                "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+                ],
+                "scope": {
+                  "population": "Norwegian_households",
+                  "setting": "Norway",
+                  "outcome": "reported_consumption_and_change",
+                  "period": "2024_to_2025",
+                  "condition": "SSB_series"
+                },
+                "strength": "observation"
+              }
+            ],
+            "source_urls": [
+              "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+              "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026"
+            ]
+          },
+          "steps": [
+            {
+              "id": "global",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "A",
+                    "evidence": {
+                      "source_id": "A",
+                      "url": "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+                      ],
+                      "scope": {
+                        "population": "world_electricity_demand",
+                        "setting": "world",
+                        "outcome": "reported_growth",
+                        "period": "2024",
+                        "condition": "IEA_series"
+                      },
+                      "strength": "observation"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+                  ],
+                  "scope": {
+                    "population": "world_electricity_demand",
+                    "setting": "world",
+                    "outcome": "reported_growth",
+                    "period": "2024",
+                    "condition": "IEA_series"
+                  },
+                  "strength": "observation"
+                }
+              ],
+              "source_urls": [
+                "https://www.iea.org/reports/global-energy-review-2025/key-findings"
+              ]
+            },
+            {
+              "id": "households",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+                      ],
+                      "scope": {
+                        "population": "Norwegian_households",
+                        "setting": "Norway",
+                        "outcome": "reported_consumption_and_change",
+                        "period": "2024_to_2025",
+                        "condition": "SSB_series"
+                      },
+                      "strength": "observation"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+                  ],
+                  "scope": {
+                    "population": "Norwegian_households",
+                    "setting": "Norway",
+                    "outcome": "reported_consumption_and_change",
+                    "period": "2024_to_2025",
+                    "condition": "SSB_series"
+                  },
+                  "strength": "observation"
+                }
+              ],
+              "source_urls": [
+                "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026"
+              ]
+            },
+            {
+              "id": "__proposal",
+              "kind": "interpretation",
+              "status": "needs_semantic_review",
+              "claim": "Forskjellen mellom den globale økningen i elektrisitetsforbruk i 2024 og det norske husholdningsforbruket i 2025 viser at analysen må foregå på forskjellig nivå av aggregering og kontekst.",
+              "bridge": "Den globale etterspørselsveksten på 4,3 % reflekterer en total og dynamisk markedssituasjon med vekst i mange sektorer og regioner, mens det norske husholdningsforbruket på 40,4 TWh i 2025 representerer et statisk, nasjonalt nivå og en bestemt sektor med lav eller negativ vekst. En slik kombinasjon illustrerer at globale trender ikke direkte kan overføres til nasjonale eller sektorspesifikke analyser uten å justere for skala, omfang og drivere.",
+              "limitation": "Analysen av forskjellene begrenses av at kildene rapporterer om ulike størrelser (global total etterspørselsvekst vs. norsk husholdningsforbruk i absolutte tall og endring), og tidsperiodene er nært men ikke identiske. Dette gir ikke grunnlag for å trekke direkte kvantitative sammenligninger eller årsakssammenhenger.",
+              "next_check": "Undersøk analyser som bryter ned global elektrisitetsvekst på regionale og sektorvise nivåer for å se hvordan norske husholdninger og andre sektorer bidrar til eller avviker fra globale trender.",
+              "depends_on": [
+                "global",
+                "households"
+              ],
+              "proof_scope": "premises_only_conclusion_not_verified",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+                  ],
+                  "scope": {
+                    "population": "world_electricity_demand",
+                    "setting": "world",
+                    "outcome": "reported_growth",
+                    "period": "2024",
+                    "condition": "IEA_series"
+                  },
+                  "strength": "observation"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+                  ],
+                  "scope": {
+                    "population": "Norwegian_households",
+                    "setting": "Norway",
+                    "outcome": "reported_consumption_and_change",
+                    "period": "2024_to_2025",
+                    "condition": "SSB_series"
+                  },
+                  "strength": "observation"
+                }
+              ],
+              "source_urls": [
+                "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+                "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026"
+              ]
+            }
+          ],
+          "cross_source_basis": true,
+          "conclusion_verified": false,
+          "novelty_status": "not_evaluated",
+          "independent_review_status": "not_evaluated"
+        },
+        "unavailable": [],
+        "verification": {
+          "basis": "curated_and_structurally_checked",
+          "semantic_conclusion": "not_verified",
+          "novelty": "not_verified",
+          "independence": "not_verified"
+        },
+        "calls": 1,
+        "research_proposal": {
+          "stance": "interpretation",
+          "basis_ids": [
+            "global",
+            "households"
+          ],
+          "claim": "Forskjellen mellom den globale økningen i elektrisitetsforbruk i 2024 og det norske husholdningsforbruket i 2025 viser at analysen må foregå på forskjellig nivå av aggregering og kontekst.",
+          "bridge": "Den globale etterspørselsveksten på 4,3 % reflekterer en total og dynamisk markedssituasjon med vekst i mange sektorer og regioner, mens det norske husholdningsforbruket på 40,4 TWh i 2025 representerer et statisk, nasjonalt nivå og en bestemt sektor med lav eller negativ vekst. En slik kombinasjon illustrerer at globale trender ikke direkte kan overføres til nasjonale eller sektorspesifikke analyser uten å justere for skala, omfang og drivere.",
+          "limitation": "Analysen av forskjellene begrenses av at kildene rapporterer om ulike størrelser (global total etterspørselsvekst vs. norsk husholdningsforbruk i absolutte tall og endring), og tidsperiodene er nært men ikke identiske. Dette gir ikke grunnlag for å trekke direkte kvantitative sammenligninger eller årsakssammenhenger.",
+          "alternative": "En alternativ tolkning kan være at reduksjonen i norsk husholdningsforbruk skyldes lokale faktorer som effektivisering eller at andre sektorer og regioner globalt står for nettoveksten, slik at global vekst og nasjonalt forbruk beveger seg uavhengig uten direkte kobling.",
+          "next_check": "Undersøk analyser som bryter ned global elektrisitetsvekst på regionale og sektorvise nivåer for å se hvordan norske husholdninger og andre sektorer bidrar til eller avviker fra globale trender."
+        }
+      },
+      "trace": [
+        {
+          "stage": "catalog_proposal",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"stance\": \"interpretation\",\n  \"basis_ids\": [\"global\", \"households\"],\n  \"claim\": \"Forskjellen mellom den globale økningen i elektrisitetsforbruk i 2024 og det norske husholdningsforbruket i 2025 viser at analysen må foregå på forskjellig nivå av aggregering og kontekst.\",\n  \"bridge\": \"Den globale etterspørselsveksten på 4,3 % reflekterer en total og dynamisk markedssituasjon med vekst i mange sektorer og regioner, mens det norske husholdningsforbruket på 40,4 TWh i 2025 representerer et statisk, nasjonalt nivå og en bestemt sektor med lav eller negativ vekst. En slik kombinasjon illustrerer at globale trender ikke direkte kan overføres til nasjonale eller sektorspesifikke analyser uten å justere for skala, omfang og drivere.\",\n  \"limitation\": \"Analysen av forskjellene begrenses av at kildene rapporterer om ulike størrelser (global total etterspørselsvekst vs. norsk husholdningsforbruk i absolutte tall og endring), og tidsperiodene er nært men ikke identiske. Dette gir ikke grunnlag for å trekke direkte kvantitative sammenligninger eller årsakssammenhenger.\",\n  \"alternative\": \"En alternativ tolkning kan være at reduksjonen i norsk husholdningsforbruk skyldes lokale faktorer som effektivisering eller at andre sektorer og regioner globalt står for nettoveksten, slik at global vekst og nasjonalt forbruk beveger seg uavhengig uten direkte kobling.\",\n  \"next_check\": \"Undersøk analyser som bryter ned global elektrisitetsvekst på regionale og sektorvise nivåer for å se hvordan norske husholdninger og andre sektorer bidrar til eller avviker fra globale trender.\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "status": "completed",
+      "result": {
+        "status": "proposal",
+        "stance": "insufficient",
+        "claim": "Det finnes ikke tilstrekkelig grunnlag for å overføre læringseffekten av gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse.",
+        "alternative": "Sosial kontakt kan ha indirekte positive effekter på hukommelse gjennom reduksjon av stress, depresjon eller som følge av bedre psykisk helse, men dette er ikke dokumentert i de tilgjengelige kildene her.",
+        "result": {
+          "conclusion": {
+            "id": "__proposal",
+            "kind": "interpretation",
+            "status": "needs_semantic_review",
+            "claim": "Det finnes ikke tilstrekkelig grunnlag for å overføre læringseffekten av gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse.",
+            "bridge": "Kilden A dokumenterer at gjenhentingstester forbedrer langtidshukommelse sammenlignet med gjentatt lesing i læringssituasjoner, men studien omhandler ikke sosial kontakt. Kilden B beskriver at sosial isolasjon påvirker psykisk og fysisk helse negativt, men gir ingen direkte evidens for at sosial kontakt fremmer hukommelse eller læringsevne. Derfor er koblingen mellom effekten av gjenhentingstester og positive effekter av sosial kontakt på hukommelse ikke påvist.",
+            "limitation": "Påstandens relevans begrenses av at dokumentasjonen for gjenhentingstester gjelder spesifikke eksperimentelle læringsforhold uten sosial faktor, mens dokumentasjonen for sosial kontakt gjelder helseutfall uten direkte måling av hukommelse eller læringseffekt.",
+            "next_check": "Utføre empiriske studier som direkte undersøker hvordan sosial kontakt påvirker hukommelsesfunksjoner og om denne effekten kan sammenlignes med eller forsterker læringseffektene fra gjenhentingstester.",
+            "depends_on": [
+              "retrieval",
+              "isolation"
+            ],
+            "proof_scope": "premises_only_conclusion_not_verified",
+            "evidence": [
+              {
+                "source_id": "A",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+                ],
+                "scope": {
+                  "population": "study_A_participants",
+                  "setting": "prose_learning",
+                  "outcome": "recall",
+                  "period": "study_period",
+                  "condition": "retrieval_vs_reading"
+                },
+                "strength": "observation"
+              },
+              {
+                "source_id": "B",
+                "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+                "relation": "supports",
+                "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                "quotes": [
+                  "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+                ],
+                "scope": {
+                  "population": "people_exposed_to_loneliness_isolation",
+                  "setting": "WHO_summary",
+                  "outcome": "mental_physical_health_risk",
+                  "period": "summary_period",
+                  "condition": "loneliness_social_isolation"
+                },
+                "strength": "association"
+              }
+            ],
+            "source_urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+              "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+            ]
+          },
+          "steps": [
+            {
+              "id": "retrieval",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "A",
+                    "evidence": {
+                      "source_id": "A",
+                      "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+                      ],
+                      "scope": {
+                        "population": "study_A_participants",
+                        "setting": "prose_learning",
+                        "outcome": "recall",
+                        "period": "study_period",
+                        "condition": "retrieval_vs_reading"
+                      },
+                      "strength": "observation"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+                  ],
+                  "scope": {
+                    "population": "study_A_participants",
+                    "setting": "prose_learning",
+                    "outcome": "recall",
+                    "period": "study_period",
+                    "condition": "retrieval_vs_reading"
+                  },
+                  "strength": "observation"
+                }
+              ],
+              "source_urls": [
+                "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+              ]
+            },
+            {
+              "id": "isolation",
+              "kind": "premise",
+              "status": "premise_supported",
+              "check": {
+                "status": "supported",
+                "checks": [
+                  {
+                    "source_id": "B",
+                    "evidence": {
+                      "source_id": "B",
+                      "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+                      "relation": "supports",
+                      "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                      "quotes": [
+                        "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+                      ],
+                      "scope": {
+                        "population": "people_exposed_to_loneliness_isolation",
+                        "setting": "WHO_summary",
+                        "outcome": "mental_physical_health_risk",
+                        "period": "summary_period",
+                        "condition": "loneliness_social_isolation"
+                      },
+                      "strength": "association"
+                    },
+                    "status": "supported"
+                  }
+                ],
+                "basis": "curated_per_source_assessments_not_automatic_entailment"
+              },
+              "proposition": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+              "proof_scope": "curated_source_assessments",
+              "evidence": [
+                {
+                  "source_id": "B",
+                  "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+                  ],
+                  "scope": {
+                    "population": "people_exposed_to_loneliness_isolation",
+                    "setting": "WHO_summary",
+                    "outcome": "mental_physical_health_risk",
+                    "period": "summary_period",
+                    "condition": "loneliness_social_isolation"
+                  },
+                  "strength": "association"
+                }
+              ],
+              "source_urls": [
+                "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+              ]
+            },
+            {
+              "id": "__proposal",
+              "kind": "interpretation",
+              "status": "needs_semantic_review",
+              "claim": "Det finnes ikke tilstrekkelig grunnlag for å overføre læringseffekten av gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse.",
+              "bridge": "Kilden A dokumenterer at gjenhentingstester forbedrer langtidshukommelse sammenlignet med gjentatt lesing i læringssituasjoner, men studien omhandler ikke sosial kontakt. Kilden B beskriver at sosial isolasjon påvirker psykisk og fysisk helse negativt, men gir ingen direkte evidens for at sosial kontakt fremmer hukommelse eller læringsevne. Derfor er koblingen mellom effekten av gjenhentingstester og positive effekter av sosial kontakt på hukommelse ikke påvist.",
+              "limitation": "Påstandens relevans begrenses av at dokumentasjonen for gjenhentingstester gjelder spesifikke eksperimentelle læringsforhold uten sosial faktor, mens dokumentasjonen for sosial kontakt gjelder helseutfall uten direkte måling av hukommelse eller læringseffekt.",
+              "next_check": "Utføre empiriske studier som direkte undersøker hvordan sosial kontakt påvirker hukommelsesfunksjoner og om denne effekten kan sammenlignes med eller forsterker læringseffektene fra gjenhentingstester.",
+              "depends_on": [
+                "retrieval",
+                "isolation"
+              ],
+              "proof_scope": "premises_only_conclusion_not_verified",
+              "evidence": [
+                {
+                  "source_id": "A",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+                  ],
+                  "scope": {
+                    "population": "study_A_participants",
+                    "setting": "prose_learning",
+                    "outcome": "recall",
+                    "period": "study_period",
+                    "condition": "retrieval_vs_reading"
+                  },
+                  "strength": "observation"
+                },
+                {
+                  "source_id": "B",
+                  "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+                  "relation": "supports",
+                  "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+                  "quotes": [
+                    "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+                  ],
+                  "scope": {
+                    "population": "people_exposed_to_loneliness_isolation",
+                    "setting": "WHO_summary",
+                    "outcome": "mental_physical_health_risk",
+                    "period": "summary_period",
+                    "condition": "loneliness_social_isolation"
+                  },
+                  "strength": "association"
+                }
+              ],
+              "source_urls": [
+                "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+                "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+              ]
+            }
+          ],
+          "cross_source_basis": true,
+          "conclusion_verified": false,
+          "novelty_status": "not_evaluated",
+          "independent_review_status": "not_evaluated"
+        },
+        "unavailable": [],
+        "verification": {
+          "basis": "curated_and_structurally_checked",
+          "semantic_conclusion": "not_verified",
+          "novelty": "not_verified",
+          "independence": "not_verified"
+        },
+        "calls": 1,
+        "research_proposal": {
+          "stance": "insufficient",
+          "basis_ids": [
+            "retrieval",
+            "isolation"
+          ],
+          "claim": "Det finnes ikke tilstrekkelig grunnlag for å overføre læringseffekten av gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse.",
+          "bridge": "Kilden A dokumenterer at gjenhentingstester forbedrer langtidshukommelse sammenlignet med gjentatt lesing i læringssituasjoner, men studien omhandler ikke sosial kontakt. Kilden B beskriver at sosial isolasjon påvirker psykisk og fysisk helse negativt, men gir ingen direkte evidens for at sosial kontakt fremmer hukommelse eller læringsevne. Derfor er koblingen mellom effekten av gjenhentingstester og positive effekter av sosial kontakt på hukommelse ikke påvist.",
+          "limitation": "Påstandens relevans begrenses av at dokumentasjonen for gjenhentingstester gjelder spesifikke eksperimentelle læringsforhold uten sosial faktor, mens dokumentasjonen for sosial kontakt gjelder helseutfall uten direkte måling av hukommelse eller læringseffekt.",
+          "alternative": "Sosial kontakt kan ha indirekte positive effekter på hukommelse gjennom reduksjon av stress, depresjon eller som følge av bedre psykisk helse, men dette er ikke dokumentert i de tilgjengelige kildene her.",
+          "next_check": "Utføre empiriske studier som direkte undersøker hvordan sosial kontakt påvirker hukommelsesfunksjoner og om denne effekten kan sammenlignes med eller forsterker læringseffektene fra gjenhentingstester."
+        }
+      },
+      "trace": [
+        {
+          "stage": "catalog_proposal",
+          "status": "received",
+          "http": 200,
+          "model": "gpt-4.1-mini-2025-04-14",
+          "reply": "{\n  \"stance\": \"insufficient\",\n  \"basis_ids\": [\"retrieval\", \"isolation\"],\n  \"claim\": \"Det finnes ikke tilstrekkelig grunnlag for å overføre læringseffekten av gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse.\",\n  \"bridge\": \"Kilden A dokumenterer at gjenhentingstester forbedrer langtidshukommelse sammenlignet med gjentatt lesing i læringssituasjoner, men studien omhandler ikke sosial kontakt. Kilden B beskriver at sosial isolasjon påvirker psykisk og fysisk helse negativt, men gir ingen direkte evidens for at sosial kontakt fremmer hukommelse eller læringsevne. Derfor er koblingen mellom effekten av gjenhentingstester og positive effekter av sosial kontakt på hukommelse ikke påvist.\",\n  \"limitation\": \"Påstandens relevans begrenses av at dokumentasjonen for gjenhentingstester gjelder spesifikke eksperimentelle læringsforhold uten sosial faktor, mens dokumentasjonen for sosial kontakt gjelder helseutfall uten direkte måling av hukommelse eller læringseffekt.\",\n  \"alternative\": \"Sosial kontakt kan ha indirekte positive effekter på hukommelse gjennom reduksjon av stress, depresjon eller som følge av bedre psykisk helse, men dette er ikke dokumentert i de tilgjengelige kildene her.\",\n  \"next_check\": \"Utføre empiriske studier som direkte undersøker hvordan sosial kontakt påvirker hukommelsesfunksjoner og om denne effekten kan sammenlignes med eller forsterker læringseffektene fra gjenhentingstester.\"\n}"
+        }
+      ]
+    }
+  ]
+}

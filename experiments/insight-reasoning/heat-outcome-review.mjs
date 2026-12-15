@@ -1,0 +1,20 @@
+// Real-result editorial replay. No model, network provider or production write.
+import {readFile,writeFile} from "node:fs/promises";
+import {prepareFollowupComparison} from "./hosted-heat-followup.mjs";
+import {reviewOutcomeClaim} from "./outcome-claim-review.mjs";
+const [catalogFile,out]=process.argv.slice(2);
+if(!catalogFile||!out)throw Error("usage: heat-outcome-review.mjs extended-catalog.json report.json");
+const read=async p=>JSON.parse(await readFile(p,"utf8"));
+const baseline=await read(new URL("./results/hosted-tankekraft-heat.json",import.meta.url));
+const {report}=await read(new URL("./results/hosted-heat-followup.json",import.meta.url));
+const {input}=await prepareFollowupComparison(await read(catalogFile),baseline);
+const scope={population:"older adults",setting:"urban heat adaptation",outcome:"heat-related health outcomes",period:"heat waves",condition:"combined vegetation-based cooling and community cooling centers"};
+const review={claim:report.updated.claim,kind:"causal_effect",reason:"The model asserts effective protection, not merely a planning option. None of the four premises directly establishes health effects of the combined intervention.",reviewer:"same-assistant-editorial-development-review",scope,outcome_bindings:[]};
+const observed=reviewOutcomeClaim({input,proposal:report.updated,review});
+const attempted=reviewOutcomeClaim({input,proposal:report.updated,review:{...review,outcome_bindings:[{basis_id:"archive_2",source_ids:["C"],reason:"Test whether the cooling-center recommendation can establish a health effect."}]}});
+const safer={...report.updated,stance:"hypothesis",claim:"Cities could evaluate complementary long-term urban cooling measures and short-term cooling centers for older residents.",bridge:"The sources describe physical cooling and older adults' vulnerability, and recommend long-term heat mitigation and targeted community cooling centers. They do not establish the combined health effect.",limitation:"No measured combined health outcome or comparative effect is supplied.",alternative:"Cooling centers alone or other interventions may address different exposures.",next_check:"Compare exposure, access and defined health outcomes for separate and combined interventions, with relevant population and context."};
+const bounded=reviewOutcomeClaim({input,proposal:safer,review:{...review,claim:safer.claim,kind:"planning_proposal",reason:"Editorially bounded planning hypothesis, not a model response."}});
+if(observed.status!=="insufficient_outcome_basis"||attempted.status!=="insufficient_outcome_basis"||bounded.status!=="needs_semantic_review")throw Error("unexpected_outcome_review");
+const result={schema:"aha_heat_outcome_editorial_replay_v1",run_id:49255842234,observed,attempted,bounded,safer_editorial_draft:safer,independent_review:"not_performed",model_calls:0};
+await writeFile(out,JSON.stringify(result,null,2)+"\n");
+console.log("AHA_HEAT_OUTCOME_REVIEW "+JSON.stringify({observed:observed.reason,recommendation:attempted.reason,editorial_draft:bounded.status,model_calls:0}));

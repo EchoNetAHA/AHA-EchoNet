@@ -1,0 +1,609 @@
+[
+  {
+    "id": "D03",
+    "question": "Hvordan kan et kulturvernprosjekt skille mellom bevaring av et fysisk kulturmiljø og videreføring av en levende håndverkstradisjon?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://whc.unesco.org/en/conventiontext",
+        "text": "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi.",
+        "section": "Article 1",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://ich.unesco.org/convention",
+        "text": "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn. Vern omfatter blant annet dokumentasjon, videreføring og revitalisering.",
+        "section": "Article 2",
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "premises": [
+      {
+        "id": "physical",
+        "statement": "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi.",
+        "strength": "definition",
+        "scope": {
+          "population": "monuments_groups_sites",
+          "setting": "world_heritage_convention",
+          "outcome": "physical_cultural_heritage",
+          "period": "1972",
+          "condition": "outstanding_universal_value"
+        }
+      },
+      {
+        "id": "living",
+        "statement": "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn.",
+        "strength": "definition",
+        "scope": {
+          "population": "communities",
+          "setting": "intangible_heritage_convention",
+          "outcome": "living_practices_knowledge_skills",
+          "period": "2003",
+          "condition": "intergenerational_transmission"
+        }
+      },
+      {
+        "id": "safeguarding",
+        "statement": "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering.",
+        "strength": "definition",
+        "scope": {
+          "population": "intangible_heritage",
+          "setting": "intangible_heritage_convention",
+          "outcome": "safeguarding",
+          "period": "2003",
+          "condition": "documentation_transmission_revitalization"
+        }
+      }
+    ],
+    "assessments": [
+      {
+        "premise_id": "physical",
+        "source_id": "A",
+        "relation": "supports",
+        "quotes": [
+          "Verdensarvkonvensjonen fra 1972 omfatter blant annet monumenter, bygningsgrupper og steder med fremragende universell verdi."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "monuments_groups_sites",
+          "setting": "world_heritage_convention",
+          "outcome": "physical_cultural_heritage",
+          "period": "1972",
+          "condition": "outstanding_universal_value"
+        },
+        "strength": "definition"
+      },
+      {
+        "premise_id": "living",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "Konvensjonen om immateriell kulturarv fra 2003 beskriver levende praksiser, kunnskap og ferdigheter som overføres mellom generasjoner og stadig gjenskapes av lokalsamfunn."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "communities",
+          "setting": "intangible_heritage_convention",
+          "outcome": "living_practices_knowledge_skills",
+          "period": "2003",
+          "condition": "intergenerational_transmission"
+        },
+        "strength": "definition"
+      },
+      {
+        "premise_id": "safeguarding",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "Vern omfatter blant annet dokumentasjon, videreføring og revitalisering."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "intangible_heritage",
+          "setting": "intangible_heritage_convention",
+          "outcome": "safeguarding",
+          "period": "2003",
+          "condition": "documentation_transmission_revitalization"
+        },
+        "strength": "definition"
+      }
+    ],
+    "quantities": [],
+    "steps": [
+      {
+        "id": "physical",
+        "kind": "premise",
+        "premise_id": "physical",
+        "source_ids": [
+          "A"
+        ],
+        "scope": {
+          "population": "monuments_groups_sites",
+          "setting": "world_heritage_convention",
+          "outcome": "physical_cultural_heritage",
+          "period": "1972",
+          "condition": "outstanding_universal_value"
+        },
+        "strength": "definition"
+      },
+      {
+        "id": "living",
+        "kind": "premise",
+        "premise_id": "living",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "communities",
+          "setting": "intangible_heritage_convention",
+          "outcome": "living_practices_knowledge_skills",
+          "period": "2003",
+          "condition": "intergenerational_transmission"
+        },
+        "strength": "definition"
+      },
+      {
+        "id": "safeguarding",
+        "kind": "premise",
+        "premise_id": "safeguarding",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "intangible_heritage",
+          "setting": "intangible_heritage_convention",
+          "outcome": "safeguarding",
+          "period": "2003",
+          "condition": "documentation_transmission_revitalization"
+        },
+        "strength": "definition"
+      }
+    ],
+    "public_sources": true,
+    "provenance": "Editorially curated development catalog; original corpus paraphrases, not independent holdout"
+  },
+  {
+    "id": "D06",
+    "question": "Kan den amerikanske konsumprisindeksen alene brukes til å beregne nøyaktig reelt BNP og realinntekten til hver enkelt husholdning?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+        "text": "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester. Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter.",
+        "section": "CPI FAQ",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.bea.gov/resources/learning-center/what-to-know-gdp",
+        "text": "Nominelt BNP måles med prisene i den aktuelle perioden. Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid.",
+        "section": "Real and nominal GDP",
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "premises": [
+      {
+        "id": "consumer_prices",
+        "statement": "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester.",
+        "strength": "definition",
+        "scope": {
+          "population": "urban_consumers",
+          "setting": "US_CPI",
+          "outcome": "consumer_prices",
+          "period": "method_definition",
+          "condition": "consumer_goods_services"
+        }
+      },
+      {
+        "id": "basket",
+        "statement": "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter.",
+        "strength": "definition",
+        "scope": {
+          "population": "representative_consumer_basket",
+          "setting": "US_CPI",
+          "outcome": "price_index_coverage",
+          "period": "method_definition",
+          "condition": "not_individual_expenses"
+        }
+      },
+      {
+        "id": "nominal",
+        "statement": "Nominelt BNP måles med prisene i den aktuelle perioden.",
+        "strength": "definition",
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "nominal_GDP",
+          "period": "current_period",
+          "condition": "current_prices"
+        }
+      },
+      {
+        "id": "real",
+        "statement": "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid.",
+        "strength": "definition",
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "real_GDP",
+          "period": "across_periods",
+          "condition": "price_adjustment"
+        }
+      }
+    ],
+    "assessments": [
+      {
+        "premise_id": "consumer_prices",
+        "source_id": "A",
+        "relation": "supports",
+        "quotes": [
+          "Konsumprisindeksen måler prisendringer som urbane forbrukere opplever ved kjøp av forbruksvarer og tjenester."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "urban_consumers",
+          "setting": "US_CPI",
+          "outcome": "consumer_prices",
+          "period": "method_definition",
+          "condition": "consumer_goods_services"
+        },
+        "strength": "definition"
+      },
+      {
+        "premise_id": "basket",
+        "source_id": "A",
+        "relation": "supports",
+        "quotes": [
+          "Den gjelder en representativ kurv, ikke nødvendigvis én bestemt husholdnings utgifter."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "representative_consumer_basket",
+          "setting": "US_CPI",
+          "outcome": "price_index_coverage",
+          "period": "method_definition",
+          "condition": "not_individual_expenses"
+        },
+        "strength": "definition"
+      },
+      {
+        "premise_id": "nominal",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "Nominelt BNP måles med prisene i den aktuelle perioden."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "nominal_GDP",
+          "period": "current_period",
+          "condition": "current_prices"
+        },
+        "strength": "definition"
+      },
+      {
+        "premise_id": "real",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "Reelt BNP er justert for prisendringer slik at produksjonsutviklingen kan sammenlignes over tid."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "real_GDP",
+          "period": "across_periods",
+          "condition": "price_adjustment"
+        },
+        "strength": "definition"
+      }
+    ],
+    "quantities": [],
+    "steps": [
+      {
+        "id": "consumer_prices",
+        "kind": "premise",
+        "premise_id": "consumer_prices",
+        "source_ids": [
+          "A"
+        ],
+        "scope": {
+          "population": "urban_consumers",
+          "setting": "US_CPI",
+          "outcome": "consumer_prices",
+          "period": "method_definition",
+          "condition": "consumer_goods_services"
+        },
+        "strength": "definition"
+      },
+      {
+        "id": "basket",
+        "kind": "premise",
+        "premise_id": "basket",
+        "source_ids": [
+          "A"
+        ],
+        "scope": {
+          "population": "representative_consumer_basket",
+          "setting": "US_CPI",
+          "outcome": "price_index_coverage",
+          "period": "method_definition",
+          "condition": "not_individual_expenses"
+        },
+        "strength": "definition"
+      },
+      {
+        "id": "nominal",
+        "kind": "premise",
+        "premise_id": "nominal",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "nominal_GDP",
+          "period": "current_period",
+          "condition": "current_prices"
+        },
+        "strength": "definition"
+      },
+      {
+        "id": "real",
+        "kind": "premise",
+        "premise_id": "real",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "aggregate_production",
+          "setting": "GDP",
+          "outcome": "real_GDP",
+          "period": "across_periods",
+          "condition": "price_adjustment"
+        },
+        "strength": "definition"
+      }
+    ],
+    "public_sources": true,
+    "provenance": "Editorially curated development catalog; original corpus paraphrases, not independent holdout"
+  },
+  {
+    "id": "P11",
+    "question": "Hva viser forskjellen mellom global elektrisitetsvekst i 2024 og norsk husholdningsforbruk i 2025 om nivået man må analysere på?",
+    "sources": [
+      {
+        "url": "https://www.iea.org/reports/global-energy-review-2025/key-findings",
+        "text": "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent. Samme år økte globalt BNP med 3,2 prosent, og om lag 700 GW ny fornybar kapasitet ble installert.",
+        "id": "A",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "id": "B",
+        "url": "https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/hoyeste-stromproduksjon-noensinne-05052026",
+        "text": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024. Av dette var 37,9 TWh i boliger og 2,4 TWh i fritidsboliger (avrundede tall).",
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "premises": [
+      {
+        "id": "global",
+        "statement": "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent.",
+        "strength": "observation",
+        "scope": {
+          "population": "world_electricity_demand",
+          "setting": "world",
+          "outcome": "reported_growth",
+          "period": "2024",
+          "condition": "IEA_series"
+        }
+      },
+      {
+        "id": "households",
+        "statement": "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024.",
+        "strength": "observation",
+        "scope": {
+          "population": "Norwegian_households",
+          "setting": "Norway",
+          "outcome": "reported_consumption_and_change",
+          "period": "2024_to_2025",
+          "condition": "SSB_series"
+        }
+      }
+    ],
+    "assessments": [
+      {
+        "premise_id": "global",
+        "source_id": "A",
+        "relation": "supports",
+        "quotes": [
+          "I 2024 økte verdens etterspørsel etter elektrisitet med 4,3 prosent."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "world_electricity_demand",
+          "setting": "world",
+          "outcome": "reported_growth",
+          "period": "2024",
+          "condition": "IEA_series"
+        },
+        "strength": "observation"
+      },
+      {
+        "premise_id": "households",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "SSB oppgir husholdningenes strømforbruk i 2025 til 40,4 TWh, en reduksjon på 1,2 prosent fra 2024."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "Norwegian_households",
+          "setting": "Norway",
+          "outcome": "reported_consumption_and_change",
+          "period": "2024_to_2025",
+          "condition": "SSB_series"
+        },
+        "strength": "observation"
+      }
+    ],
+    "quantities": [],
+    "steps": [
+      {
+        "id": "global",
+        "kind": "premise",
+        "premise_id": "global",
+        "source_ids": [
+          "A"
+        ],
+        "scope": {
+          "population": "world_electricity_demand",
+          "setting": "world",
+          "outcome": "reported_growth",
+          "period": "2024",
+          "condition": "IEA_series"
+        },
+        "strength": "observation"
+      },
+      {
+        "id": "households",
+        "kind": "premise",
+        "premise_id": "households",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "Norwegian_households",
+          "setting": "Norway",
+          "outcome": "reported_consumption_and_change",
+          "period": "2024_to_2025",
+          "condition": "SSB_series"
+        },
+        "strength": "observation"
+      }
+    ],
+    "public_sources": true,
+    "provenance": "Editorially curated development catalog; original corpus paraphrases, not independent holdout"
+  },
+  {
+    "id": "P16",
+    "question": "Kan vi overføre en læringseffekt fra gjenhentingstester til en påstand om at sosial kontakt forbedrer hukommelse?",
+    "sources": [
+      {
+        "id": "A",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+        "text": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke. Gjentatt lesing økte samtidig studentenes tro på at de ville huske stoffet.",
+        "verified_on": "2026-12-13"
+      },
+      {
+        "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+        "text": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+        "id": "B",
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "premises": [
+      {
+        "id": "retrieval",
+        "statement": "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke.",
+        "strength": "observation",
+        "scope": {
+          "population": "study_A_participants",
+          "setting": "prose_learning",
+          "outcome": "recall",
+          "period": "study_period",
+          "condition": "retrieval_vs_reading"
+        }
+      },
+      {
+        "id": "isolation",
+        "statement": "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2.",
+        "strength": "association",
+        "scope": {
+          "population": "people_exposed_to_loneliness_isolation",
+          "setting": "WHO_summary",
+          "outcome": "mental_physical_health_risk",
+          "period": "summary_period",
+          "condition": "loneliness_social_isolation"
+        }
+      }
+    ],
+    "assessments": [
+      {
+        "premise_id": "retrieval",
+        "source_id": "A",
+        "relation": "supports",
+        "quotes": [
+          "I to forsøk med faglige prosatekster ga gjentatt lesing bedre gjenkalling etter fem minutter, mens gjenhentingstester ga bedre gjenkalling etter to dager eller én uke."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "study_A_participants",
+          "setting": "prose_learning",
+          "outcome": "recall",
+          "period": "study_period",
+          "condition": "retrieval_vs_reading"
+        },
+        "strength": "observation"
+      },
+      {
+        "premise_id": "isolation",
+        "source_id": "B",
+        "relation": "supports",
+        "quotes": [
+          "WHO beskriver ensomhet og sosial isolasjon som risikofaktorer for både psykisk og fysisk helse, blant annet depresjon, angst, hjertesykdom og diabetes type 2."
+        ],
+        "reason": "Redaksjonelt mappet påstand fra det oppgitte forsøksutdraget.",
+        "scope": {
+          "population": "people_exposed_to_loneliness_isolation",
+          "setting": "WHO_summary",
+          "outcome": "mental_physical_health_risk",
+          "period": "summary_period",
+          "condition": "loneliness_social_isolation"
+        },
+        "strength": "association"
+      }
+    ],
+    "quantities": [],
+    "steps": [
+      {
+        "id": "retrieval",
+        "kind": "premise",
+        "premise_id": "retrieval",
+        "source_ids": [
+          "A"
+        ],
+        "scope": {
+          "population": "study_A_participants",
+          "setting": "prose_learning",
+          "outcome": "recall",
+          "period": "study_period",
+          "condition": "retrieval_vs_reading"
+        },
+        "strength": "observation"
+      },
+      {
+        "id": "isolation",
+        "kind": "premise",
+        "premise_id": "isolation",
+        "source_ids": [
+          "B"
+        ],
+        "scope": {
+          "population": "people_exposed_to_loneliness_isolation",
+          "setting": "WHO_summary",
+          "outcome": "mental_physical_health_risk",
+          "period": "summary_period",
+          "condition": "loneliness_social_isolation"
+        },
+        "strength": "association"
+      }
+    ],
+    "public_sources": true,
+    "provenance": "Editorially curated development catalog; original corpus paraphrases, not independent holdout"
+  }
+]

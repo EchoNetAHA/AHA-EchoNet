@@ -1,0 +1,52 @@
+name: AHA research provider connectivity (no model calls)
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  check-provider:
+    if: >-
+      github.event.label.name == 'aha-research-provider-preflight' &&
+      github.event.pull_request.number == 1442 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'experiment/insight-reasoning-core-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check GitHub model-key availability without revealing it
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "github_model_key_available=true" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "github_model_key_available=false" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Read existing AHA Render health only
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$(mktemp)"
+          trap 'rm -f "$file"' EXIT
+          code="$(curl --silent --show-error --max-time 75 --output "$file" --write-out '%{http_code}' https://aha-agent-7a3y.onrender.com/api/aha-agent/health)" || {
+            echo "::error::Existing AHA server health request failed."
+            exit 1
+          }
+          echo "render_health_http=$code" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != 200 ]; then
+            echo "::error::Existing AHA server did not return HTTP 200."
+            exit 1
+          fi
+          node --input-type=module - "$file" <<'NODE'
+          import fs from "node:fs";
+          const health=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+          if(health.ok!==true||health.service!=="aha-agent"||typeof health.has_openai_key!=="boolean"){
+            throw new Error("Unexpected health contract.");
+          }
+          const out=["render_health_ok=true","render_model_key_available="+health.has_openai_key,
+            "render_reported_model="+(typeof health.openai_model==="string"&&/^[a-zA-Z0-9._-]{1,80}$/.test(health.openai_model)?health.openai_model:"unknown"),
+            "model_calls=0"];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,out.join("\n")+"\n");
+          console.log(out.join("\n"));
+          NODE

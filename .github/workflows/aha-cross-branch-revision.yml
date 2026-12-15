@@ -1,0 +1,29 @@
+name: AHA cross-branch knowledge revision compatibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/insight-reasoning/hypothesis-impact-preview*'
+      - 'experiments/insight-reasoning/hypothesis-history*'
+      - '.github/workflows/aha-cross-branch-revision.yml'
+permissions:
+  contents: read
+jobs:
+  revision-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 92a1a4f687b47cc0c05aafd0c851d17dea9bc0c9
+          path: research-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test shared revision engine, not a duplicate implementation
+        env:
+          AHA_RESEARCH_REVISION_ROOT: research-reference
+        run: node --test experiments/insight-reasoning/hypothesis-impact-preview.test.mjs
