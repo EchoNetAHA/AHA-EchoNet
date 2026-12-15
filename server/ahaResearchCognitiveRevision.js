@@ -1,12 +1,13 @@
 // Review-first bridge to the existing versioned knowledge ledger.
 // No canonical writes, automatic withdrawal or inference from missing evidence.
 import {reviewCognitiveReceipts} from "./ahaResearchCognitiveReview.js";
+import {reviewOpenFullText} from "./ahaResearchFullTextReview.js";
 import {replayResearchKnowledge} from "./ahaResearchKnowledgeRevision.js";
 const str=(x,n=160)=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=n;
 const blocked=reason=>({status:"blocked",reason,notices:[],reopened:[],canonicalWrite:false,publicationAllowed:false});
 export async function previewCognitiveKnowledgeRevision({receiptContext,events,subscriptions=[],binding,decision,editorialApproval=false}={}){
  try{
-  const review=await reviewCognitiveReceipts(receiptContext);
+  const review=receiptContext?.kind==="open-fulltext"?reviewOpenFullText(receiptContext):await reviewCognitiveReceipts(receiptContext);
   if(review.status!=="reviewed_pending_independent_decision")return blocked("current_receipt_review_required");
   const ledger=replayResearchKnowledge(events,subscriptions);
   if(!ledger)return blocked("invalid_knowledge_ledger");

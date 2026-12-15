@@ -448,3 +448,49 @@ test("revocation after lookup prevents XML request",async t=>{
  const a=await runOpenFullText({...f,readCurrent:async()=>c,networkApproved:true,fetcher:async url=>{calls++;c={...f.input,editorialApproval:false};return epmcResponse(url,oaMetadata,"application/json");}});
  assert.equal(a.status,"blocked");assert.equal(calls,1);
 });
+
+import {readOpenFullTextBlocks} from "../server/ahaResearchOpenFullText.js";
+import {reviewOpenFullText} from "../server/ahaResearchFullTextReview.js";
+import {DatabaseSync} from "node:sqlite";
+async function fulltextReviewFixture(t){
+ const f=await fulltextFixture(t);let calls=0;
+ const xml=jats().replace("<p>Synthetic article body only.</p>","<sec><title>Results</title><p>Synthetic article body only.</p><fig><caption><p>Excluded figure caption evidence.</p></caption></fig></sec>");
+ const a=await runOpenFullText({...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async url=>++calls===1?epmcResponse(url,oaMetadata,"application/json"):epmcResponse(url,xml,"application/xml")});
+ assert.equal(a.status,"awaiting_factual_review");
+ const archiveContext={context:f.input,approval:f.approval,filename:f.filename},b=readOpenFullTextBlocks({...archiveContext,editorialApproval:true});
+ assert.equal(b.status,"archive_blocks_ready");
+ const scope={population:"older residents",setting:"urban heat",outcome:"exposure",period:"heat waves",condition:"cooling measures"};
+ const block=b.blocks[0];
+ const review={claim:proposal.claim,requestDigest:b.requestDigest,archiveDigest:b.archiveDigest,sourceSha256:b.receipt.sha256,scope,minimumStrength:"causal",reviewerRef:"synthetic-editor",assessment:{relation:"contradicts",reason:"Synthetic classification only.",scope,strength:"causal",locators:[{blockId:block.id,blockSha256:block.sha256,offset:0,length:block.text.length,quote:block.text}]}};
+ return {kind:"open-fulltext",archiveContext,review,editorialApproval:true,blocks:b.blocks,filename:f.filename};
+}
+test("JATS review returns exact body anchors through existing premise register",async t=>{
+ const f=await fulltextReviewFixture(t),r=reviewOpenFullText(f);
+ assert.equal(f.blocks.length,1);assert.deepEqual(f.blocks[0].section,["Results"]);
+ assert.equal(r.status,"reviewed_pending_independent_decision");assert.equal(r.disposition,"counterevidence_requires_review");
+ assert.equal(r.matrix[0].locators[0].quote,"Synthetic article body only.");assert.equal(r.verifiedObservations,0);assert.equal(r.publicationAllowed,false);
+ assert.deepEqual(reviewOpenFullText(f),r);
+});
+test("weak counterevidence, unknown scope and noncoverage do not imply contradiction",async t=>{
+ const f=await fulltextReviewFixture(t);
+ for(const assessment of [{...f.review.assessment,strength:"observation"},{...f.review.assessment,scope:{...f.review.scope,period:null}},{...f.review.assessment,relation:"not_addressed",locators:[],strength:null}]){
+  const r=reviewOpenFullText({...f,review:{...f.review,assessment}});assert.equal(r.disposition,"evidence_not_established");
+ }
+});
+test("fabricated quote and changed approval or bytes cannot produce review",async t=>{
+ const f=await fulltextReviewFixture(t);
+ const locators=f.review.assessment.locators.map(l=>({...l,quote:"Invented text."}));
+ assert.equal(reviewOpenFullText({...f,review:{...f.review,assessment:{...f.review.assessment,locators}}}).status,"blocked");
+ assert.equal(reviewOpenFullText({...f,editorialApproval:false}).status,"blocked");
+ const db=new DatabaseSync(f.filename);try{db.prepare("UPDATE aha_fulltext_v1 SET raw=?").run(Buffer.from("tampered"));}finally{db.close();}
+ assert.equal(reviewOpenFullText(f).status,"blocked");
+});
+test("fulltext counterevidence previews existing knowledge revision with separate review",async t=>{
+ const receiptContext=await fulltextReviewFixture(t),r=reviewOpenFullText(receiptContext);
+ const events=[{id:"oa-v1",claim:"oa-claim",scope:"heat",action:"register",expected:null,statement:r.claim,dependsOn:[],evidenceRef:"original",reviewRef:"original-review",reason:"fixture"}];
+ const binding={claim:"oa-claim",version:"oa-v1",scope:"heat",reviewDigest:r.reviewDigest};
+ const decision={id:"oa-v2",action:"contest",reviewDigest:r.reviewDigest,reviewRef:"synthetic-independent",reviewerRef:"another-reviewer",reason:"Synthetic counterevidence requires review"};
+ const out=await previewCognitiveKnowledgeRevision({receiptContext,events,binding,decision,editorialApproval:true});
+ assert.equal(out.status,"revision_preview");assert.equal(out.changes[0].to.status,"contested");assert.equal(out.canonicalWrite,false);
+ assert.equal(events.length,1);
+});

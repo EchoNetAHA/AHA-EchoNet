@@ -1,10 +1,11 @@
 """Inspect bounded JATS bytes without network or external entity processing."""
 import json
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
 
-def inspect(raw, doi, pmcid):
+def inspect(raw, doi, pmcid, extract=False):
     if not 0 < len(raw) <= 4000000:
         raise ValueError("size")
     text = raw.decode("utf-8", errors="strict")
@@ -43,7 +44,41 @@ def inspect(raw, doi, pmcid):
         licences.append(allowed[href])
     if len(set(licences)) != 1:
         raise ValueError("missing_or_conflicting_license")
-    return {"doi": doi, "pmcid": pmcid, "license": licences[0]}
+    result = {"doi": doi, "pmcid": pmcid, "license": licences[0]}
+    if extract:
+        blocks = []
+        omitted = 0
+        skipped = {"fig", "table-wrap", "supplementary-material", "ref-list",
+                   "fn-group", "boxed-text", "media", "alternatives", "license"}
+        def walk(node, section=()):
+            nonlocal omitted
+            if node.tag in skipped:
+                return
+            if node.tag == "sec":
+                title = node.find("title")
+                if title is not None:
+                    label = re.sub(r"\s+", " ", "".join(title.itertext())).strip()
+                    if label:
+                        section = (*section, label[:120])[-8:]
+            if node.tag == "p":
+                # Only simple paragraph content; embedded figures, tables,
+                # math or other non-text structures are not flattened.
+                if any(c.tag not in {"italic", "bold", "underline", "sup", "sub", "xref", "ext-link", "named-content", "sc", "monospace"} for c in node.iter() if c is not node):
+                    omitted += 1
+                    return
+                text = re.sub(r"\s+", " ", "".join(node.itertext())).strip()
+                if not 12 <= len(text) <= 2000 or len(blocks) >= 256:
+                    omitted += 1
+                    return
+                index = len(blocks) + 1
+                blocks.append({"id": f"{pmcid}:{index}", "section": list(section),
+                               "text": text, "sha256": hashlib.sha256(text.encode()).hexdigest()})
+                return
+            for child in node:
+                walk(child, section)
+        walk(body)
+        result.update({"blocks": blocks, "omittedParagraphs": omitted, "coverage": "partial-body-paragraphs"})
+    return result
 
 if __name__ == "__main__":
-    print(json.dumps(inspect(sys.stdin.buffer.read(4000001), sys.argv[1], sys.argv[2])))
+    print(json.dumps(inspect(sys.stdin.buffer.read(4000001), sys.argv[1], sys.argv[2], len(sys.argv) == 4 and sys.argv[3] == "blocks"), ensure_ascii=False))
