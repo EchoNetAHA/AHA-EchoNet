@@ -5,7 +5,7 @@ import {readFile} from "node:fs/promises";
 import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
 import {emptyResearchAgenda,enqueueResearch,changeResearch} from "../experiments/insight-reasoning/research-agenda.mjs";
-import {previewCognitiveResearchQueue} from "../server/ahaResearchCognitiveHandoff.js";
+import {previewCognitiveResearchQueue,planCognitiveResearchPortfolio} from "../server/ahaResearchCognitiveHandoff.js";
 const require=createRequire(import.meta.url);
 const {validateRegistry}=require("../scripts/knowledge-generator-registry.cjs");
 const registry=JSON.parse(await readFile(new URL("../data/kunnskapsgenerator/registry.v1.json",import.meta.url),"utf8"));
@@ -53,4 +53,51 @@ test("unknown destination, repeated or unknown task and invalid date fail closed
  for(const patch of [{selections:[{...c.selections[0],targets:[{surface_id:"missing",product:"premisser"}]}]},{selections:[...c.selections,...c.selections]},{selections:[{...c.selections[0],id:"unknown"}]},{asOf:"bad"}]){
   const r=previewCognitiveResearchQueue({...c,...patch});assert.equal(r.status,"blocked");assert.equal(r.queue,null);assert.deepEqual(r.bindings,[]);
  }
+});
+
+const resources={cost:2,time:3,effort:1};
+const units={cost:"credits",time:"minutes",effort:"points"};
+async function planFixture(){
+ const c=await fixture(),p=previewCognitiveResearchQueue(c),{gapId,requestDigest}=p.bindings[0];
+ const refs={gapId,requestDigest};
+ return {...c,assessments:[{...refs,consequence:4,knowledgeValue:3,sourceReadiness:2,resources,evidenceRef:"explicit-estimate",reviewerRef:"synthetic-editor"}],investigations:[{id:"pilot",covers:[refs],resources,evidenceRef:"estimated-option",reviewerRef:"synthetic-editor"}],budgets:resources,units};
+}
+test("reviewed cognitive request uses existing assessed queue and portfolio planner",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio(c);
+ assert.equal(r.status,"awaiting_execution_review");assert.equal(r.queue.assessed.length,1);assert.equal(r.portfolio.plan.selected.length,1);
+ assert.equal(r.portfolio.plan.coveredGapIds[0],r.bindings[0].gapId);
+ assert.deepEqual(r.portfolio.plan.remaining,{cost:0,time:0,effort:0});
+ assert.equal(r.options[0].id,r.portfolio.plan.selected[0].id);
+ assert.equal(r.verifiedObservations,0);assert.equal(r.resolvedGaps,0);assert.equal(r.sourceRequests,0);assert.equal(r.writeEnabled,false);
+});
+test("no invented assessments and no options for unassessed gaps",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio({...c,assessments:[],investigations:[]});
+ assert.equal(r.queue.unassessed.length,1);assert.equal(r.portfolio.plan.selected.length,0);
+ assert.equal(planCognitiveResearchPortfolio({...c,assessments:[]}).reason,"invalid_or_stale_investigation");
+});
+test("changed request invalidates prior assessment and coverage binding",async()=>{
+ const c=await planFixture(),changed={...c,selections:[{...c.selections[0],sourceBudget:5}]};
+ assert.equal(planCognitiveResearchPortfolio(changed).reason,"invalid_or_stale_assessment");
+ const fresh=previewCognitiveResearchQueue(changed).bindings[0];
+ assert.equal(planCognitiveResearchPortfolio({...changed,assessments:[{...c.assessments[0],requestDigest:fresh.requestDigest}]}).reason,"invalid_or_stale_investigation");
+});
+test("budget caps prevent selection and invalid values fail closed",async()=>{
+ const c=await planFixture(),r=planCognitiveResearchPortfolio({...c,budgets:{cost:1,time:3,effort:1}});
+ assert.equal(r.portfolio.plan.selected.length,0);
+ assert.equal(planCognitiveResearchPortfolio({...c,budgets:{cost:-1,time:3,effort:1}}).status,"blocked");
+ assert.equal(planCognitiveResearchPortfolio({...c,assessments:[{...c.assessments[0],consequence:5}]}).status,"blocked");
+});
+test("existing running reservation prevents duplicate work and preserves budget",async()=>{
+ const c=await planFixture(),a=planCognitiveResearchPortfolio(c),option=a.portfolio.plan.selected[0];
+ const events=[{id:"e1",action:"start",runId:"run1",reviewRef:"synthetic-approval",option}];
+ const b=planCognitiveResearchPortfolio({...c,events,previousSelectedIds:[option.id]});
+ assert.equal(b.portfolio.plan.selected.length,0);assert.deepEqual(b.portfolio.ledger.reserved,resources);
+ assert.deepEqual(b.portfolio.deferredGapIds,[a.bindings[0].gapId]);assert.deepEqual(b.portfolio.changes.startedSincePrevious,[option.id]);
+});
+test("changed option terms have distinct identity; replay remains deterministic",async()=>{
+ const c=await planFixture(),a=planCognitiveResearchPortfolio(c);
+ assert.deepEqual(planCognitiveResearchPortfolio(c),a);
+ const b=planCognitiveResearchPortfolio({...c,investigations:[{...c.investigations[0],resources:{...resources,cost:1}}]});
+ assert.notEqual(a.options[0].id,b.options[0].id);
+ assert.equal(planCognitiveResearchPortfolio({...c,investigations:[...c.investigations,...c.investigations]}).status,"blocked");
 });
