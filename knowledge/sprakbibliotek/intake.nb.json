@@ -34,7 +34,8 @@
     "ordskatt_22",
     "ordskatt_23",
     "ordskatt_24",
-    "ordskatt_25"
+    "ordskatt_25",
+    "ordskatt_26"
   ],
   "entries": [
     {
@@ -70484,7 +70485,7 @@
       "sources": [
         {
           "title": "NAOB – kyse",
-          "url": "https://naob.no/ordbok/kyse_2",
+          "url": "https://naob.no/ordbok/kyse_1",
           "supports": "meaning, word_class",
           "verification": "verified",
           "checked_on": "2026-12-15"
@@ -70505,7 +70506,7 @@
         "etymology_sources": [
           {
             "title": "NAOB – kyse",
-            "url": "https://naob.no/ordbok/kyse_2",
+            "url": "https://naob.no/ordbok/kyse_1",
             "supports": "etymology",
             "verification": "verified",
             "checked_on": "2026-12-15"
@@ -71039,8 +71040,8 @@
       "meaning": "Trådene som ligger i vevens lengderetning.",
       "sources": [
         {
-          "title": "NAOB – renning",
-          "url": "https://naob.no/ordbok/renning_1",
+          "title": "Bokmålsordboka – renning (2 II)",
+          "url": "https://ordbokene.no/nob/bm/48120",
           "supports": "meaning, word_class",
           "verification": "verified",
           "checked_on": "2026-12-15"
@@ -71057,11 +71058,11 @@
         ],
         "register": [],
         "classification_status": "ordklasse_kildekontrollert",
-        "etymology": "Verbalsubstantiv til renne med endelsen -ing.",
+        "etymology": "Av verbet renne i betydningen å legge opp tråder til veving.",
         "etymology_sources": [
           {
-            "title": "NAOB – renning",
-            "url": "https://naob.no/ordbok/renning_1",
+            "title": "Bokmålsordboka – renning (2 II)",
+            "url": "https://ordbokene.no/nob/bm/48120",
             "supports": "etymology",
             "verification": "verified",
             "checked_on": "2026-12-15"
@@ -71632,6 +71633,1129 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-01736",
+      "headword": "krambod",
+      "original_forms": [
+        "krambod",
+        "krambu"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk liten butikk med et bredt vareutvalg.",
+      "sources": [
+        {
+          "title": "NAOB – krambod",
+          "url": "https://naob.no/ordbok/krambod",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er kram (handelsvare).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – krambod",
+            "url": "https://naob.no/ordbok/krambod",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01737",
+      "headword": "kremmer",
+      "original_forms": [
+        "kremmer"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Småhandler eller omreisende handelsmann, særlig i eldre tid.",
+      "sources": [
+        {
+          "title": "NAOB – kremmer",
+          "url": "https://naob.no/ordbok/kremmer",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk krēmer eller krāmer, beslektet med kram.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kremmer",
+            "url": "https://naob.no/ordbok/kremmer",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01738",
+      "headword": "landhandel",
+      "original_forms": [
+        "landhandel"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Handel på bygdene; også en mindre dagligvarebutikk i et landdistrikt.",
+      "sources": [
+        {
+          "title": "NAOB – landhandel",
+          "url": "https://naob.no/ordbok/landhandel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01739",
+      "headword": "kjøpstad",
+      "original_forms": [
+        "kjøpstad"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "By med særskilte kjøpstadsrettigheter; eldre også et sted for handel.",
+      "sources": [
+        {
+          "title": "NAOB – kjøpstad",
+          "url": "https://naob.no/ordbok/kj%C3%B8pstad",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter norrønt kaupstaðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjøpstad",
+            "url": "https://naob.no/ordbok/kj%C3%B8pstad",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01740",
+      "headword": "ladested",
+      "original_forms": [
+        "ladested"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidligere kysttettsted med begrenset bystatus.",
+      "sources": [
+        {
+          "title": "NAOB – ladested",
+          "url": "https://naob.no/ordbok/ladested",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er lade (laste).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ladested",
+            "url": "https://naob.no/ordbok/ladested",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01741",
+      "headword": "handelssted",
+      "original_forms": [
+        "handelssted"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sted med handelsvirksomhet og utsalg.",
+      "sources": [
+        {
+          "title": "NAOB – handelssted",
+          "url": "https://naob.no/ordbok/handelssted",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01742",
+      "headword": "skyld",
+      "original_forms": [
+        "skyld"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I eldre økonomisk språk: avgift eller skatt, særlig knyttet til eiendom.",
+      "sources": [
+        {
+          "title": "NAOB – skyld",
+          "url": "https://naob.no/ordbok/skyld",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skyld, skuld.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skyld",
+            "url": "https://naob.no/ordbok/skyld",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01743",
+      "headword": "skilling",
+      "original_forms": [
+        "skilling"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre myntenhet; i Norge tilsvarte 120 skilling én spesidaler.",
+      "sources": [
+        {
+          "title": "NAOB – skilling",
+          "url": "https://naob.no/ordbok/skilling",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skillingr, trolig lånt fra middelnedertysk schilling eller gammelengelsk scilling; beslektet med skjold.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skilling",
+            "url": "https://naob.no/ordbok/skilling",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01744",
+      "headword": "daler",
+      "original_forms": [
+        "daler"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidligere skandinavisk myntenhet, erstattet av kronen i Norge i 1875.",
+      "sources": [
+        {
+          "title": "NAOB – daler",
+          "url": "https://naob.no/ordbok/daler",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk daler, via tysk Taler, en forkortelse av Joachimstaler, oppkalt etter Joachimstal i Bøhmen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – daler",
+            "url": "https://naob.no/ordbok/daler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01745",
+      "headword": "spesidaler",
+      "original_forms": [
+        "spesidaler",
+        "spesiedaler",
+        "speciedaler"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Norsk myntenhet i perioden 1816–1874, verdt 120 skilling.",
+      "sources": [
+        {
+          "title": "NAOB – spesidaler",
+          "url": "https://naob.no/ordbok/spesidaler",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra uttrykket daler in specie, om en daler i ett myntstykke i motsetning til daler i småmynt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spesidaler",
+            "url": "https://naob.no/ordbok/spesidaler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01746",
+      "headword": "riksdaler",
+      "original_forms": [
+        "riksdaler"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk dansk-norsk sølvmynt som ble etterfulgt av riksbankdaleren.",
+      "sources": [
+        {
+          "title": "NAOB – riksdaler",
+          "url": "https://naob.no/ordbok/riksdaler",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av riks- og daler.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – riksdaler",
+            "url": "https://naob.no/ordbok/riksdaler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01747",
+      "headword": "kramkar",
+      "original_forms": [
+        "kramkar"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omreisende selger som bar med seg varene sine mellom bygder og gårder.",
+      "sources": [
+        {
+          "title": "NAOB – kramkar",
+          "url": "https://naob.no/ordbok/kramkar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av kram og kar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kramkar",
+            "url": "https://naob.no/ordbok/kramkar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01748",
+      "headword": "høker",
+      "original_forms": [
+        "høker"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse for småhandler, særlig en som solgte husholdningsvarer.",
+      "sources": [
+        {
+          "title": "NAOB – høker",
+          "url": "https://naob.no/ordbok/h%C3%B8ker",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk hoker; jf. nedertysk höker og engelsk hawker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – høker",
+            "url": "https://naob.no/ordbok/h%C3%B8ker",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01749",
+      "headword": "manufaktur",
+      "original_forms": [
+        "manufaktur"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk håndbasert industrivirksomhet utenfor laugene, særlig tekstilproduksjon.",
+      "sources": [
+        {
+          "title": "NAOB – manufaktur",
+          "url": "https://naob.no/ordbok/manufaktur",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelalderlatin manufactura, dannet av latin manus (hånd) og facere (lage).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – manufaktur",
+            "url": "https://naob.no/ordbok/manufaktur",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01750",
+      "headword": "veksel",
+      "original_forms": [
+        "veksel"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omsettelig gjeldsdokument med forpliktelse eller anmodning om betaling av en bestemt sum til fastsatt tid.",
+      "sources": [
+        {
+          "title": "NAOB – veksel",
+          "url": "https://naob.no/ordbok/veksel",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Wechsel; den økonomiske betydningen er dannet etter italiensk (lettera di) cambio.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – veksel",
+            "url": "https://naob.no/ordbok/veksel",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01751",
+      "headword": "kreditt",
+      "original_forms": [
+        "kreditt"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Økonomisk tillit som muliggjør lån eller kjøp med utsatt betaling; også selve betalingsutsettelsen.",
+      "sources": [
+        {
+          "title": "NAOB – kreditt",
+          "url": "https://naob.no/ordbok/kreditt",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk credito, til latin credere (tro eller betro).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kreditt",
+            "url": "https://naob.no/ordbok/kreditt",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01752",
+      "headword": "åger",
+      "original_forms": [
+        "åger"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Urimelig høy rente eller vederlag som står i sterkt misforhold til ytelsen; tidligere også rente generelt.",
+      "sources": [
+        {
+          "title": "NAOB – åger",
+          "url": "https://naob.no/ordbok/%C3%A5ger",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk form via gammeldansk ogher, tilsvarende norrønt okr, opprinnelig tilvekst eller avkastning; beslektet med vokse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åger",
+            "url": "https://naob.no/ordbok/%C3%A5ger",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01753",
+      "headword": "pant",
+      "original_forms": [
+        "pant"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eiendel eller verdi stilt som sikkerhet for en forpliktelse.",
+      "sources": [
+        {
+          "title": "NAOB – pant",
+          "url": "https://naob.no/ordbok/pant_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt pantr, lånt fra gammelsaksisk eller middelnedertysk pant; fjernere opphav er uviss.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pant",
+            "url": "https://naob.no/ordbok/pant_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01754",
+      "headword": "oppbud",
+      "original_forms": [
+        "oppbud"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "I juridisk sammenheng: skyldnerens egen begjæring om konkurs.",
+      "sources": [
+        {
+          "title": "NAOB – oppbud",
+          "url": "https://naob.no/ordbok/oppbud",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt uppboð; verbalsubstantiv til oppby, jf. tysk Aufgebot.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – oppbud",
+            "url": "https://naob.no/ordbok/oppbud",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01755",
+      "headword": "auksjon",
+      "original_forms": [
+        "auksjon"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Salg ved budgivning der høyeste bud normalt vinner.",
+      "sources": [
+        {
+          "title": "NAOB – auksjon",
+          "url": "https://naob.no/ordbok/auksjon",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin auctio, avledet av augere (øke).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – auksjon",
+            "url": "https://naob.no/ordbok/auksjon",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01756",
+      "headword": "kommisjonær",
+      "original_forms": [
+        "kommisjonær"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person eller foretak med fullmakt til å handle, for eksempel kjøpe eller selge, for en annen.",
+      "sources": [
+        {
+          "title": "NAOB – kommisjonær",
+          "url": "https://naob.no/ordbok/kommisjon%C3%A6r",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk commissionaire, av middelalderlatin commissionarius.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kommisjonær",
+            "url": "https://naob.no/ordbok/kommisjon%C3%A6r",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01757",
+      "headword": "riksbankdaler",
+      "original_forms": [
+        "riksbankdaler"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tidligere dansk-norsk myntenhet, opprinnelig en halv spesidaler.",
+      "sources": [
+        {
+          "title": "NAOB – riksbankdaler",
+          "url": "https://naob.no/ordbok/riksbankdaler",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av riksbank og daler.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – riksbankdaler",
+            "url": "https://naob.no/ordbok/riksbankdaler",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01758",
+      "headword": "skreppekar",
+      "original_forms": [
+        "skreppekar"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omreisende handelsmann som førte med seg varer, også kalt kramkar.",
+      "sources": [
+        {
+          "title": "NAOB – skreppekar",
+          "url": "https://naob.no/ordbok/skreppekar",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er kar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skreppekar",
+            "url": "https://naob.no/ordbok/skreppekar",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01759",
+      "headword": "handelsbrev",
+      "original_forms": [
+        "handelsbrev"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk offentlig dokument som gav innehaveren tillatelse til å drive handel på et sted; også forretningsbrev.",
+      "sources": [
+        {
+          "title": "NAOB – handelsbrev",
+          "url": "https://naob.no/ordbok/handelsbrev",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-01760",
+      "headword": "landhandleri",
+      "original_forms": [
+        "landhandleri"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre betegnelse for handelsvirksomhet på landsbygda.",
+      "sources": [
+        {
+          "title": "NAOB – landhandleri",
+          "url": "https://naob.no/ordbok/landhandleri",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Andreleddet er avledet av handle med endelsen -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landhandleri",
+            "url": "https://naob.no/ordbok/landhandleri",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-01761",
+      "headword": "isenkram",
+      "original_forms": [
+        "isenkram"
+      ],
+      "batches": [
+        "ordskatt_26"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for jernvarer.",
+      "sources": [
+        {
+          "title": "NAOB – isenkram",
+          "url": "https://naob.no/ordbok/isenkram_1",
+          "supports": "meaning, word_class",
+          "verification": "verified",
+          "checked_on": "2026-12-15"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "juss_og_økonomi",
+          "historie_og_samfunn"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk īsenkram, dannet av īsen (jern) og kram.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – isenkram",
+            "url": "https://naob.no/ordbok/isenkram_1",
+            "supports": "etymology",
+            "verification": "verified",
+            "checked_on": "2026-12-15"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -71698,7 +72822,8 @@
     "ordskatt_22": "Ordskatten – dyreliv, fugler og dyrelyder",
     "ordskatt_23": "Ordskatten – fiske, sjøliv og fangsttradisjoner",
     "ordskatt_24": "Ordskatten – norsk matkultur og matlaging",
-    "ordskatt_25": "Ordskatten – klær, tekstiler, søm og veving"
+    "ordskatt_25": "Ordskatten – klær, tekstiler, søm og veving",
+    "ordskatt_26": "Ordskatten – handel, pengevesen og markedsplasser"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
