@@ -72,7 +72,13 @@ test("explicit NCBI OAI provider archives original envelope and replays without 
  const options={directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,provider:"ncbi-pmc-oai",fetcher:async(url,opts)=>{calls++;assert.equal(url,"https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:10865713&metadataPrefix=pmc");assert.equal(opts.redirect,"error");return response(url,wrap("10865713",article),"text/xml");}};
  const a=await runPublicFulltextPilot(options);assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.sourceRequests,1);assert.equal(a.receipt.provider,"ncbi-pmc-oai");assert.equal(a.publicationAllowed,false);
  const b=await runPublicFulltextPilot(options);assert.equal(b.sourceRequests,0);assert.equal(calls,1);assert.deepEqual(b.receipt,a.receipt);assert.deepEqual(b.anchors,a.anchors);
- for(const [xml,code] of [[wrap("12345",article),"jats_oai_envelope"],[wrap("10865713",article.replace("creativecommons.org/licenses/by/4.0/","creativecommons.org/licenses/by-nc/4.0/")),"jats_unsupported_license"]]){
+ const nsDir=await mkdtemp(join(tmpdir(),"aha-oai-ns-"));t.after(()=>rm(nsDir,{recursive:true,force:true}));
+ const nsArticle=article.replace('xmlns=""','xmlns="https://jats.nlm.nih.gov/ns/archiving/1.2/"');
+ const nsOptions={...options,directory:nsDir,fetcher:async url=>response(url,wrap("10865713",nsArticle),"text/xml")};
+ const nsResult=await runPublicFulltextPilot(nsOptions);
+ assert.equal(nsResult.status,"fulltext_ready_for_factual_review");assert.equal(nsResult.blockCount,1);assert.deepEqual(nsResult.anchors,a.anchors);
+ const nsReplay=await runPublicFulltextPilot(nsOptions);assert.equal(nsReplay.sourceRequests,0);assert.deepEqual(nsReplay.receipt,nsResult.receipt);
+ for(const [xml,code] of [[wrap("10865713",nsArticle.replace("https://jats.nlm.nih.gov/ns/archiving/1.2/","https://invalid.example/")),"jats_article_root"],[wrap("10865713",nsArticle.replace("<front>",'<front xmlns="">')),"jats_article_root"],[wrap("12345",article),"jats_oai_envelope"],[wrap("10865713",article.replace("creativecommons.org/licenses/by/4.0/","creativecommons.org/licenses/by-nc/4.0/")),"jats_unsupported_license"]]){
   const badDir=await mkdtemp(join(tmpdir(),"aha-oai-reject-"));t.after(()=>rm(badDir,{recursive:true,force:true}));
   const r=await runPublicFulltextPilot({...options,directory:badDir,fetcher:async url=>response(url,xml,"text/xml")});
   assert.equal(r.status,"fulltext_held");assert.equal(r.failureCode,code);assert.equal(r.publicationAllowed,false);

@@ -32,6 +32,21 @@ def inspect(raw, doi, pmcid, extract=False, provider="europe-pmc"):
         if len(metadata) != 1 or len(metadata[0]) != 1:
             raise ValueError("oai_envelope")
         article = metadata[0][0]
+        # PMC OAI wraps JATS in a versioned archiving namespace. Normalize
+        # only that namespace, never arbitrary foreign XML element names.
+        allowed_ns = {
+            "{https://jats.nlm.nih.gov/ns/archiving/1.2/}",
+            "{https://jats.nlm.nih.gov/ns/archiving/1.3/}",
+            "{https://jats.nlm.nih.gov/ns/archiving/1.4/}",
+        }
+        article_ns = next((prefix for prefix in allowed_ns
+                           if article.tag == prefix + "article"), None)
+        if article_ns:
+            for node in article.iter():
+                if not node.tag.startswith("{"):
+                    raise ValueError("article_root")
+                if node.tag.startswith(article_ns):
+                    node.tag = node.tag[len(article_ns):]
     if article.tag != "article":
         raise ValueError("article_root")
     meta = article.find("./front/article-meta")
