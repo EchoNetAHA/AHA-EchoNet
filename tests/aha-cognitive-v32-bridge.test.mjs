@@ -162,6 +162,15 @@ test('actual V31/V32 SQLite ledger supplies approved excerpts to actual persiste
  const exportArgs={directory:dir,readCurrent:async()=>currentContext,subscriptions,conceptBindings,now:5,exportApproved:true,workStatus,expectedHistoryHead:actualHistory.head};
  const exported=await exportV32ResearchSnapshot(exportArgs);
  assert.deepEqual(exported.workStatus,workStatus);assert.deepEqual(validateResearchSnapshot(exported),exported);
+ const {projectResearchFocus}=await import('../js/ahaResearchSnapshotFocus.mjs');
+ const collection=exported.collections[0],beforeFocus=JSON.stringify(collection);
+ const focus=projectResearchFocus(collection);
+ assert.equal(focus.question.id,collection.questions[0].id);
+ assert.equal(focus.parents.length,2);assert.equal(focus.trail[0].disposition,'contradicts');
+ assert.equal(focus.parents.some(d=>d.id==='kg-v32:'+focus.trail[0].sourceId),false);
+ for(const d of focus.parents)assert.equal(projectResearchFocus(collection,{sourceId:d.id}).question.id,focus.question.id);
+ assert.equal(JSON.stringify(collection),beforeFocus);
+
  assert.ok(!JSON.stringify(exported.workStatus).includes(observation.reviewerReference));
  await assert.rejects(()=>exportV32ResearchSnapshot({...exportArgs,expectedHistoryHead:hash('obsolete')}),/research_export_history_changed/);
  assert.throws(()=>validateResearchSnapshot({...exported,workStatus:{...workStatus,observedAt:6}}),/invalid_research_snapshot/);
