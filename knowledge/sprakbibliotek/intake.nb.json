@@ -45,7 +45,8 @@
     "ordskatt_33",
     "ordskatt_34",
     "ordskatt_35",
-    "ordskatt_36"
+    "ordskatt_36",
+    "ordskatt_37"
   ],
   "entries": [
     {
@@ -88180,6 +88181,2379 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-02125",
+      "headword": "akterstavn",
+      "original_forms": [
+        "akterstavn"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stavnen bakerst i et fartøy, eller den bakre enden av fartøyet.",
+      "sources": [
+        {
+          "title": "NAOB – akterstavn",
+          "url": "https://naob.no/ordbok/akterstavn",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02126",
+      "headword": "forstavn",
+      "original_forms": [
+        "forstavn"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bjelken som fortsetter kjølen oppover i baugen.",
+      "sources": [
+        {
+          "title": "NAOB – forstavn",
+          "url": "https://naob.no/ordbok/forstavn",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av for- og stavn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – forstavn",
+            "url": "https://naob.no/ordbok/forstavn",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02127",
+      "headword": "baug",
+      "original_forms": [
+        "baug"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremre, avsmalnende del av et fartøy.",
+      "sources": [
+        {
+          "title": "NAOB – baug",
+          "url": "https://naob.no/ordbok/baug_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Variant av bog, fra norrønt bógr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – baug",
+            "url": "https://naob.no/ordbok/baug_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02128",
+      "headword": "kjøl",
+      "original_forms": [
+        "kjøl"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsgående konstruksjonsdel midt under fartøyet.",
+      "sources": [
+        {
+          "title": "NAOB – kjøl",
+          "url": "https://naob.no/ordbok/kj%C3%B8l_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt kjǫlr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kjøl",
+            "url": "https://naob.no/ordbok/kj%C3%B8l_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02129",
+      "headword": "spant",
+      "original_forms": [
+        "spant"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Buet avstivning på innsiden av skroget som bærer kledningen.",
+      "sources": [
+        {
+          "title": "NAOB – spant",
+          "url": "https://naob.no/ordbok/spant",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk eller nederlandsk spant, trolig i slekt med spenne.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spant",
+            "url": "https://naob.no/ordbok/spant",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02130",
+      "headword": "bordgang",
+      "original_forms": [
+        "bordgang"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Langsgående rad av bord i et båtskrog.",
+      "sources": [
+        {
+          "title": "NAOB – bordgang",
+          "url": "https://naob.no/ordbok/bordgang",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er gang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bordgang",
+            "url": "https://naob.no/ordbok/bordgang",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02131",
+      "headword": "reling",
+      "original_forms": [
+        "reling"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rekkverk eller øvre kant langs skipssiden.",
+      "sources": [
+        {
+          "title": "NAOB – reling",
+          "url": "https://naob.no/ordbok/reling",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk eller nederlandsk, med opphav i middelnedertysk regel, tverrstang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – reling",
+            "url": "https://naob.no/ordbok/reling",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02132",
+      "headword": "dørk",
+      "original_forms": [
+        "dørk"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gulvet i et rom om bord.",
+      "sources": [
+        {
+          "title": "NAOB – dørk",
+          "url": "https://naob.no/ordbok/d%C3%B8rk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk dork eller nederlandsk durk, dork; videre opphav uvisst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dørk",
+            "url": "https://naob.no/ordbok/d%C3%B8rk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02133",
+      "headword": "kahytt",
+      "original_forms": [
+        "kahytt"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rom for opphold eller søvn på et fartøy, blant annet for offiserer.",
+      "sources": [
+        {
+          "title": "NAOB – kahytt",
+          "url": "https://naob.no/ordbok/kahytt",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk cahute, hytte; jf. middelnedertysk kajute, med uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kahytt",
+            "url": "https://naob.no/ordbok/kahytt",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02134",
+      "headword": "lugar",
+      "original_forms": [
+        "lugar"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mindre oppholdsrom og soverom på et fartøy.",
+      "sources": [
+        {
+          "title": "NAOB – lugar",
+          "url": "https://naob.no/ordbok/lugar",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra spansk lugar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – lugar",
+            "url": "https://naob.no/ordbok/lugar",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02135",
+      "headword": "banjer",
+      "original_forms": [
+        "banjer"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Mannskapets oppholdsrom under hoveddekket, særlig på orlogs- og skoleskip.",
+      "sources": [
+        {
+          "title": "NAOB – banjer",
+          "url": "https://naob.no/ordbok/banjer",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk bagnes, flertall av bagne, straffeanstalt for galeislaver; fra italiensk bagno, bad.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – banjer",
+            "url": "https://naob.no/ordbok/banjer",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02136",
+      "headword": "mers",
+      "original_forms": [
+        "mers"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Plattform rundt øvre del av en seilskipsmast.",
+      "sources": [
+        {
+          "title": "NAOB – mers",
+          "url": "https://naob.no/ordbok/mers",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk merse, via latin merces, av merx, vare.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mers",
+            "url": "https://naob.no/ordbok/mers",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02137",
+      "headword": "baugspryd",
+      "original_forms": [
+        "baugspryd"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kraftig rundholt som stikker frem fra baugen og bærer deler av riggen.",
+      "sources": [
+        {
+          "title": "NAOB – baugspryd",
+          "url": "https://naob.no/ordbok/baugspryd",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk bōchsprēt eller nederlandsk boegspriet; sisteleddet betyr stang.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – baugspryd",
+            "url": "https://naob.no/ordbok/baugspryd",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02138",
+      "headword": "mesan",
+      "original_forms": [
+        "mesan"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seil på bakerste mast på et skip med flere master.",
+      "sources": [
+        {
+          "title": "NAOB – mesan",
+          "url": "https://naob.no/ordbok/mesan",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra spansk mesana via italiensk mezzana; opprinnelig knyttet til plasseringen i midten.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mesan",
+            "url": "https://naob.no/ordbok/mesan",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02139",
+      "headword": "bramseil",
+      "original_forms": [
+        "bramseil"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Råseil som føres høyt i stormasten.",
+      "sources": [
+        {
+          "title": "NAOB – bramseil",
+          "url": "https://naob.no/ordbok/bramseil",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk bramzeil; førsteleddets opphav er uvisst.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bramseil",
+            "url": "https://naob.no/ordbok/bramseil",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02140",
+      "headword": "gaffelseil",
+      "original_forms": [
+        "gaffelseil"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Firkantet seil med overkanten festet langs en gaffel.",
+      "sources": [
+        {
+          "title": "NAOB – gaffelseil",
+          "url": "https://naob.no/ordbok/gaffelseil",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02141",
+      "headword": "stagfokk",
+      "original_forms": [
+        "stagfokk"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sneiseil som føres på fokkestaget.",
+      "sources": [
+        {
+          "title": "NAOB – stagfokk",
+          "url": "https://naob.no/ordbok/stagfokk",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av stag og fokk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stagfokk",
+            "url": "https://naob.no/ordbok/stagfokk",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02142",
+      "headword": "bardun",
+      "original_forms": [
+        "bardun"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tau eller wire som støtter en mast eller stang mot sideveis og fremoverrettet belastning.",
+      "sources": [
+        {
+          "title": "NAOB – bardun",
+          "url": "https://naob.no/ordbok/bardun",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Pardun eller Pardune, trolig fra italiensk bardone.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bardun",
+            "url": "https://naob.no/ordbok/bardun",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02143",
+      "headword": "bras",
+      "original_forms": [
+        "bras"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tau eller talje til å dreie en rå etter vindretningen.",
+      "sources": [
+        {
+          "title": "NAOB – bras",
+          "url": "https://naob.no/ordbok/bras_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via nederlandsk bras fra fransk bras, arm, av latin bracchium.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bras",
+            "url": "https://naob.no/ordbok/bras_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02144",
+      "headword": "talje",
+      "original_forms": [
+        "talje"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Heiseinnretning med tau eller kjetting over trinser for å flytte tung last.",
+      "sources": [
+        {
+          "title": "NAOB – talje",
+          "url": "https://naob.no/ordbok/talje_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via nedertysk og nederlandsk talje fra italiensk taglia, til latin taliare, skjære.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – talje",
+            "url": "https://naob.no/ordbok/talje_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02145",
+      "headword": "spleis",
+      "original_forms": [
+        "spleis"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sammenføyning der tauender er spleiset sammen.",
+      "sources": [
+        {
+          "title": "NAOB – spleis",
+          "url": "https://naob.no/ordbok/spleis",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Substantiv dannet av spleise; jf. engelsk splice.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spleis",
+            "url": "https://naob.no/ordbok/spleis",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02146",
+      "headword": "bendsel",
+      "original_forms": [
+        "bendsel"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Surring av tauverk med garn eller tynn line.",
+      "sources": [
+        {
+          "title": "NAOB – bendsel",
+          "url": "https://naob.no/ordbok/bendsel",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Bindsel, av binden, binde.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bendsel",
+            "url": "https://naob.no/ordbok/bendsel",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02147",
+      "headword": "tamp",
+      "original_forms": [
+        "tamp"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ende av et tau, en trosse eller en kjetting.",
+      "sources": [
+        {
+          "title": "NAOB – tamp",
+          "url": "https://naob.no/ordbok/tamp",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk eller middelnedertysk tamp, med uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tamp",
+            "url": "https://naob.no/ordbok/tamp",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02148",
+      "headword": "trosse",
+      "original_forms": [
+        "trosse"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Grovt tau til blant annet fortøyning.",
+      "sources": [
+        {
+          "title": "NAOB – trosse",
+          "url": "https://naob.no/ordbok/trosse_2",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk trosse, knyttet til fransk trousse, bylt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – trosse",
+            "url": "https://naob.no/ordbok/trosse_2",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02149",
+      "headword": "pullert",
+      "original_forms": [
+        "pullert"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kort feste på kai eller dekk for en fortøyningstrosse.",
+      "sources": [
+        {
+          "title": "NAOB – pullert",
+          "url": "https://naob.no/ordbok/pullert",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter nedertysk puller, poller, med endelsen -ert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pullert",
+            "url": "https://naob.no/ordbok/pullert",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02150",
+      "headword": "gangspill",
+      "original_forms": [
+        "gangspill"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spill med loddrett valse som dreies med spaker av folk som går rundt den.",
+      "sources": [
+        {
+          "title": "NAOB – gangspill",
+          "url": "https://naob.no/ordbok/gangspill",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk eller nedertysk gangspil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gangspill",
+            "url": "https://naob.no/ordbok/gangspill",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02151",
+      "headword": "loddline",
+      "original_forms": [
+        "loddline"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Oppmerket line med lodd til måling av vanndybde.",
+      "sources": [
+        {
+          "title": "NAOB – loddline",
+          "url": "https://naob.no/ordbok/loddline",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er lodd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – loddline",
+            "url": "https://naob.no/ordbok/loddline",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02152",
+      "headword": "kompassrose",
+      "original_forms": [
+        "kompassrose"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Figur på kart eller kompass som viser himmelretningene.",
+      "sources": [
+        {
+          "title": "NAOB – kompassrose",
+          "url": "https://naob.no/ordbok/kompassrose",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet rose viser til figurens blomsterlignende form.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kompassrose",
+            "url": "https://naob.no/ordbok/kompassrose",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02153",
+      "headword": "båke",
+      "original_forms": [
+        "båke"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fast sjømerke reist på for eksempel et skjær eller en odde.",
+      "sources": [
+        {
+          "title": "NAOB – båke",
+          "url": "https://naob.no/ordbok/b%C3%A5ke",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk bāke, via gammelfrisisk bāken; samme ord som baun.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – båke",
+            "url": "https://naob.no/ordbok/b%C3%A5ke",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02154",
+      "headword": "fyrskip",
+      "original_forms": [
+        "fyrskip"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Forankret fartøy som fungerer som fyr der et fyrtårn ikke kan bygges.",
+      "sources": [
+        {
+          "title": "NAOB – fyrskip",
+          "url": "https://naob.no/ordbok/fyrskip",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02155",
+      "headword": "losoldermann",
+      "original_forms": [
+        "losoldermann"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person med tilsynsansvar for loser og losvirksomhet i en eller flere loskretser.",
+      "sources": [
+        {
+          "title": "NAOB – losoldermann",
+          "url": "https://naob.no/ordbok/losoldermann",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er oldermann.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – losoldermann",
+            "url": "https://naob.no/ordbok/losoldermann",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02156",
+      "headword": "losbåt",
+      "original_forms": [
+        "losbåt"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Båt som loser benytter i tjenesten.",
+      "sources": [
+        {
+          "title": "NAOB – losbåt",
+          "url": "https://naob.no/ordbok/losb%C3%A5t",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02157",
+      "headword": "skipper",
+      "original_forms": [
+        "skipper"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fører av et fartøy, særlig et mindre handelsfartøy.",
+      "sources": [
+        {
+          "title": "NAOB – skipper",
+          "url": "https://naob.no/ordbok/skipper",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk schipper eller schippere, eier og fører av skip.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skipper",
+            "url": "https://naob.no/ordbok/skipper",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02158",
+      "headword": "styrmann",
+      "original_forms": [
+        "styrmann"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dekksoffiser som assisterer skipsføreren.",
+      "sources": [
+        {
+          "title": "NAOB – styrmann",
+          "url": "https://naob.no/ordbok/styrmann",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt stýrimaðr eller stýrismaðr; jf. middelnedertysk stūrman.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – styrmann",
+            "url": "https://naob.no/ordbok/styrmann",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02159",
+      "headword": "båtsmann",
+      "original_forms": [
+        "båtsmann"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Erfaren matros som leder vanlig dekksarbeid og fører tilsyn med utstyr.",
+      "sources": [
+        {
+          "title": "NAOB – båtsmann",
+          "url": "https://naob.no/ordbok/b%C3%A5tsmann",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk bootsman, opprinnelig matros med tilsyn med båtene.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – båtsmann",
+            "url": "https://naob.no/ordbok/b%C3%A5tsmann",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02160",
+      "headword": "matros",
+      "original_forms": [
+        "matros"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ferdig utdannet menig sjømann.",
+      "sources": [
+        {
+          "title": "NAOB – matros",
+          "url": "https://naob.no/ordbok/matros",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nederlandsk matroos via fransk; eldre opphav kan sikte til matfellesskap eller delt soveplass.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – matros",
+            "url": "https://naob.no/ordbok/matros",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02161",
+      "headword": "jungmann",
+      "original_forms": [
+        "jungmann"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk sjømannsgrad mellom dekksgutt og lettmatros.",
+      "sources": [
+        {
+          "title": "NAOB – jungmann",
+          "url": "https://naob.no/ordbok/jungmann",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk jungmann eller tysk Jungmann, ung mann.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jungmann",
+            "url": "https://naob.no/ordbok/jungmann",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02162",
+      "headword": "stuert",
+      "original_forms": [
+        "stuert"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person med ansvar for proviant eller servering om bord.",
+      "sources": [
+        {
+          "title": "NAOB – stuert",
+          "url": "https://naob.no/ordbok/stuert",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Samme ord som steward.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stuert",
+            "url": "https://naob.no/ordbok/stuert",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02163",
+      "headword": "konnossement",
+      "original_forms": [
+        "konnossement"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dokument som bekrefter at en transportør har overtatt gods for frakt til mottakeren.",
+      "sources": [
+        {
+          "title": "NAOB – konnossement",
+          "url": "https://naob.no/ordbok/konnossement",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Låneord beslektet med fransk connaissement og italiensk conoscimento, til latin cognoscere.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – konnossement",
+            "url": "https://naob.no/ordbok/konnossement",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02164",
+      "headword": "certeparti",
+      "original_forms": [
+        "certeparti"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fraktavtale for et skip i trampfart.",
+      "sources": [
+        {
+          "title": "NAOB – certeparti",
+          "url": "https://naob.no/ordbok/certeparti",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk charte-partie fra middelalderlatin charta partita, delt dokument.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – certeparti",
+            "url": "https://naob.no/ordbok/certeparti",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02165",
+      "headword": "kogge",
+      "original_forms": [
+        "kogge",
+        "kogg"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bredt, høybordet handels- og krigsskip fra middelalderen.",
+      "sources": [
+        {
+          "title": "NAOB – kogge",
+          "url": "https://naob.no/ordbok/kogge",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk; jf. norrønt kuggr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kogge",
+            "url": "https://naob.no/ordbok/kogge",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02166",
+      "headword": "kreiert",
+      "original_forms": [
+        "kreiert"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre lite tremastet handelsskip, særlig i Østersjøen.",
+      "sources": [
+        {
+          "title": "NAOB – kreiert",
+          "url": "https://naob.no/ordbok/kreiert",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig via dansk krejert fra middelnedertysk kreier eller nederlandsk kraaier.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kreiert",
+            "url": "https://naob.no/ordbok/kreiert",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02167",
+      "headword": "galeas",
+      "original_forms": [
+        "galeas"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tomastet seilfartøy med stormasten fremst og gaffel- og toppseil på begge master.",
+      "sources": [
+        {
+          "title": "NAOB – galeas",
+          "url": "https://naob.no/ordbok/galeas",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk galéace og italiensk galeazza, opprinnelig stor galei.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – galeas",
+            "url": "https://naob.no/ordbok/galeas",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02168",
+      "headword": "skonnert",
+      "original_forms": [
+        "skonnert"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seilskip med to eller flere master, med gaffelseil eller en kombinasjon av gaffel- og råseil.",
+      "sources": [
+        {
+          "title": "NAOB – skonnert",
+          "url": "https://naob.no/ordbok/skonnert",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk og nederlandsk fra engelsk schooner; videre opphav usikkert.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skonnert",
+            "url": "https://naob.no/ordbok/skonnert",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02169",
+      "headword": "brigg",
+      "original_forms": [
+        "brigg"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seilskip med to fullriggede master.",
+      "sources": [
+        {
+          "title": "NAOB – brigg",
+          "url": "https://naob.no/ordbok/brigg",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk brig, forkortet fra brigantine.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brigg",
+            "url": "https://naob.no/ordbok/brigg",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02170",
+      "headword": "fullrigger",
+      "original_forms": [
+        "fullrigger"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Seilskip med minst tre master, alle fullrigget.",
+      "sources": [
+        {
+          "title": "NAOB – fullrigger",
+          "url": "https://naob.no/ordbok/fullrigger",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er dannet av rigge med endelsen -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fullrigger",
+            "url": "https://naob.no/ordbok/fullrigger",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02171",
+      "headword": "fregatt",
+      "original_forms": [
+        "fregatt"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk lettere tremastet fullrigget krigsskip; senere også en type hurtiggående eskortefartøy.",
+      "sources": [
+        {
+          "title": "NAOB – fregatt",
+          "url": "https://naob.no/ordbok/fregatt",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk frégate fra italiensk fregata, med uviss opprinnelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fregatt",
+            "url": "https://naob.no/ordbok/fregatt",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02172",
+      "headword": "jekt",
+      "original_forms": [
+        "jekt"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonelt halvdekket enmastet fraktefartøy fra norsk kystfart.",
+      "sources": [
+        {
+          "title": "NAOB – jekt",
+          "url": "https://naob.no/ordbok/jekt",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Samme ord som jakt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – jekt",
+            "url": "https://naob.no/ordbok/jekt",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02173",
+      "headword": "fembøring",
+      "original_forms": [
+        "fembøring"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell nordlandsbåt med tolv årer og fem rom når masten er reist.",
+      "sources": [
+        {
+          "title": "NAOB – fembøring",
+          "url": "https://naob.no/ordbok/femb%C3%B8ring",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet har opphav i norrønt byrðingr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fembøring",
+            "url": "https://naob.no/ordbok/femb%C3%B8ring",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02174",
+      "headword": "åttring",
+      "original_forms": [
+        "åttring"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell kyst- eller havbåt med fire eller fem årepar.",
+      "sources": [
+        {
+          "title": "NAOB – åttring",
+          "url": "https://naob.no/ordbok/%C3%A5ttring",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammentrukket form av åttæring.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – åttring",
+            "url": "https://naob.no/ordbok/%C3%A5ttring",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02175",
+      "headword": "seksring",
+      "original_forms": [
+        "seksring"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Åpen nordlandsbåt med tre årepar.",
+      "sources": [
+        {
+          "title": "NAOB – seksring",
+          "url": "https://naob.no/ordbok/seksring",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammentrukket form av seksæring.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – seksring",
+            "url": "https://naob.no/ordbok/seksring",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02176",
+      "headword": "oselver",
+      "original_forms": [
+        "oselver"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klinkbygd ro- og seilbåt fra Hordaland.",
+      "sources": [
+        {
+          "title": "NAOB – oselver",
+          "url": "https://naob.no/ordbok/oselver",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Danner navn av stedsnavnet Oselv med endelsen -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – oselver",
+            "url": "https://naob.no/ordbok/oselver",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02177",
+      "headword": "landlov",
+      "original_forms": [
+        "landlov"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tillatelse for sjøfolk til å forlate fartøyet midlertidig når det ligger i havn.",
+      "sources": [
+        {
+          "title": "NAOB – landlov",
+          "url": "https://naob.no/ordbok/landlov",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er lov.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – landlov",
+            "url": "https://naob.no/ordbok/landlov",
+            "verification": "verified",
+            "checked_on": "2026-12-15",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02178",
+      "headword": "lettmatros",
+      "original_forms": [
+        "lettmatros"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sjømann med lavere grad enn matros, historisk over jungmann.",
+      "sources": [
+        {
+          "title": "NAOB – lettmatros",
+          "url": "https://naob.no/ordbok/lettmatros",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02179",
+      "headword": "dekksgutt",
+      "original_forms": [
+        "dekksgutt"
+      ],
+      "batches": [
+        "ordskatt_37"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk laveste stilling blant dekksmannskapet.",
+      "sources": [
+        {
+          "title": "NAOB – dekksgutt",
+          "url": "https://naob.no/ordbok/dekksgutt",
+          "verification": "verified",
+          "checked_on": "2026-12-15",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -88257,7 +90631,8 @@
     "ordskatt_33": "Ordskatten – ferdsel, skyssvesen, hester og historisk transport",
     "ordskatt_34": "Ordskatten – bergverk, gruvedrift, metallhåndverk og industrihistorie",
     "ordskatt_35": "Ordskatten – kirkeliv, klostervesen og middelalderens trosliv",
-    "ordskatt_36": "Ordskatten – forsvar, festningsverk og militærhistorie"
+    "ordskatt_36": "Ordskatten – forsvar, festningsverk og militærhistorie",
+    "ordskatt_37": "Ordskatten – sjøfart, seilskuter, navigasjon og kystkultur"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
