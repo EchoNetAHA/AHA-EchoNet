@@ -42,3 +42,7 @@ jobs:
         run: node --test experiments/insight-reasoning/hypothesis-impact-preview.test.mjs
       - name: Verify cognitive handoff into shared scientific queue
         run: node --test tests/aha-cognitive-research-handoff.test.mjs
+      - name: Verify multi-source public collection and exact archive return
+        run: |
+          node --test experiments/insight-reasoning/public-source-collector.test.mjs experiments/insight-reasoning/archived-source-candidates.test.mjs experiments/insight-reasoning/research-worker-journal.test.mjs
+          python3 experiments/insight-reasoning/test-extract-archived-source.py

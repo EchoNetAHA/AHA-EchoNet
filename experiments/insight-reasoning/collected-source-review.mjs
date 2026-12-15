@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {execFile} from "node:child_process";
 import {promisify} from "node:util";
 import {createHash} from "node:crypto";
+import {publicSourceEntry} from "./public-source-collector.mjs";
 import {verifyCollectedResearch} from "./research-worker-journal.mjs";
 import {buildPremiseRegister,checkAttribution} from "./premise-register.mjs";
 const exec=promisify(execFile);
@@ -17,7 +18,7 @@ const strengths=["observation","association","causal","definition"];
 const blocked=reason=>({status:"blocked",reason,model_calls:0,source_requests:0,canonical_write:false});
 export async function reviewCollectedSource({archiveRoot,context,source_id,review,editorialApproval=false}={}){
  if(editorialApproval!==true)return blocked("explicit_editorial_review_required");
- if(!str(archiveRoot,4096)||source_id!=="epa-adapting-heat")return blocked("unsupported_review_source");
+ if(!str(archiveRoot,4096)||!publicSourceEntry(source_id))return blocked("unsupported_review_source");
  try{
   const journalPath=join(archiveRoot,"research.json");
   const rawJournal=await readFile(journalPath,"utf8");
@@ -27,10 +28,10 @@ export async function reviewCollectedSource({archiveRoot,context,source_id,revie
   const q=verified.request;
   if(!review||review.question!==q.question||!str(review.reviewer_id,120)||!str(review.review_id,120)||!str(review.reason)||!str(review.statement)||!["supports","contradicts","not_addressed","uncertain"].includes(review.relation)||!strengths.includes(review.strength)||!review.scope||!fields.every(k=>review.scope[k]===null||str(review.scope[k],300)))return blocked("invalid_editorial_assessment");
   const script=fileURLToPath(new URL("./extract-archived-source.py",import.meta.url));
-  const {stdout}=await exec("python3",[script,archiveRoot,"-",verified.journal_id],{timeout:15000,maxBuffer:2000000});
+  const {stdout}=await exec("python3",[script,archiveRoot,"-",verified.journal_id,source_id],{timeout:15000,maxBuffer:2000000});
   if(await readFile(journalPath,"utf8")!==rawJournal)return blocked("journal_changed_during_review");
   const packet=JSON.parse(stdout);
-  if(packet.source?.id!==source_id||packet.source.sha256!==verified.receipt.sha256||packet.source.bytes!==verified.receipt.bytes||packet.source.retrieved_at!==verified.receipt.retrieved_at)return blocked("archive_receipt_mismatch");
+  if(packet.source?.id!==source_id||packet.source.url!==publicSourceEntry(source_id).url||packet.source.sha256!==verified.receipt.sha256||packet.source.bytes!==verified.receipt.bytes||packet.source.retrieved_at!==verified.receipt.retrieved_at)return blocked("archive_receipt_mismatch");
   const positive=["supports","contradicts"].includes(review.relation);
   let block=null,quote=null;
   if(review.locator!==null){
