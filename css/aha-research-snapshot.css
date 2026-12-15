@@ -45,3 +45,9 @@
 .aha-research-network-neighbor { min-width: 0; padding: .55rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .55rem; }
 .aha-research-network-neighbor > button { width: 100%; text-align: left; }
 .aha-research-network-neighbor ul { font-size: .85rem; padding-inline-start: 1.15rem; }
+
+.aha-research-revisions { margin-block: .75rem; padding: .7rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .7rem; min-width: 0; }
+.aha-research-revisions summary { cursor: pointer; font-weight: 600; }
+.aha-research-revisions label { display: grid; gap: .35rem; font-size: .85rem; margin-block: .65rem; min-width: 0; }
+.aha-research-revisions input,.aha-research-revisions select { max-width: 100%; min-width: 0; font: inherit; }
+.aha-research-revisions button,.aha-research-revisions select { min-height: 2.75rem; }
