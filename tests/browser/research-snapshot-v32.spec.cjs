@@ -37,7 +37,16 @@ test('work dashboard shows clearly labelled test inventory and expandable phases
  await page.goto('/insights.html');const panel=page.locator('[data-aha-research-snapshot]');
  const data=snapshot();
  data.workStatus={schema:'aha_research_work_view_v1',observedAt:data.exportedAt,mode:'injected-test',acquisitionMode:'approved_targeted_only',localDiscovery:'completed',approvedSources:2,firstLevel:{retrieved:8,pending:0,reserved:0,failed:0},continuation:{resume_curation:1,review_hypothesis:2},work:{sourceReviewProposals:1,targetedAcquisitionProposals:0,hypothesisReassessments:1,unmatchedResearch:0,deferredResearch:0,approvedMappings:0,staleMappings:0,approvedPendingSources:0,operatorReviewSources:0,currentReviews:1,queuedResearch:2},graph:{status:'graph_review_inventory_ready',retrieved:0,pending:2,reserved:0,failed:0,reviewItems:3,scientificReviewQueue:{assessed:1,unassessed:2,conflicted:0}},automaticModelCalls:0,publicationAllowed:false};
+ const inventory={topics:1,sources:1,questions:1,edges:0,edgeSets:0,questionStates:1,parentSets:1,reviewEvents:1,reviewStates:1};
+ const unchanged=Object.fromEntries(Object.keys(inventory).map(k=>[k,{added:0,absent:0}]));
+ data.networkHistory={schema:'aha_network_history_view_v1',mode:'injected-test',observations:[{at:data.exportedAt-1000,baselineReset:true,counts:inventory,changes:null},{at:data.exportedAt,baselineReset:false,counts:inventory,changes:unchanged}],publicationAllowed:false};
  await upload(panel,data);
+ const history=panel.locator('details[aria-label="Registrert nettverksutvikling"]');
+ await history.locator(':scope > summary').click();
+ await expect(history.getByText('Testdata ·',{exact:false})).toBeVisible();
+ await expect(history.getByText('Viser de siste 2 registreringene.',{exact:false})).toBeVisible();
+ await expect(history.getByText('Nytt sammenligningsgrunnlag.')).toBeVisible();
+ await expect(history.getByText('Temakoblinger: 0 nye, 0 ikke lenger synlige.',{exact:false})).toBeVisible();
  const work=panel.getByRole('region',{name:'Arbeidsoversikt'});
  await expect(work.getByText('Testdata ·',{exact:false})).toBeVisible();
  await expect(work.getByText('Innhentede kilder (nivå 1)',{exact:true})).toBeVisible();
@@ -47,7 +56,7 @@ test('work dashboard shows clearly labelled test inventory and expandable phases
  await expect(work.getByText('Fortsett kuratering: 1')).toBeVisible();
  await expect(work.getByText('Vitenskapelige vurderingsforslag')).toBeVisible();
  expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+2)).toBe(true);
- await upload(panel,snapshot());await expect(work).toHaveCount(0);
+ await upload(panel,snapshot());await expect(work).toHaveCount(0);await expect(history).toHaveCount(0);
  await expect(panel.getByRole('heading',{name:'integritet'})).toBeVisible();
  data.workStatus.automaticModelCalls=1;await upload(panel,data);
  await expect(panel.locator('[data-research-status]')).toContainText('Kunne ikke åpne forskningsfilen');

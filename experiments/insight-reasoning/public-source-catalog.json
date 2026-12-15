@@ -1,0 +1,42 @@
+{
+  "epa-adapting-heat": {
+    "url": "https://www.epa.gov/heatislands/adapting-heat",
+    "publisher": "US Environmental Protection Agency",
+    "originGroup": "US EPA",
+    "title": "Adapting to Heat",
+    "topics": [
+      "heat",
+      "adaptation",
+      "cooling",
+      "cities",
+      "exposure"
+    ]
+  },
+  "epa-trees-vegetation": {
+    "url": "https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
+    "publisher": "US Environmental Protection Agency",
+    "originGroup": "US EPA",
+    "title": "Benefits of Trees and Vegetation",
+    "topics": [
+      "heat",
+      "trees",
+      "vegetation",
+      "shade",
+      "cooling"
+    ]
+  },
+  "cdc-heat-older-adults": {
+    "url": "https://www.cdc.gov/heat-health/risk-factors/heat-and-older-adults-aged-65.html",
+    "publisher": "US Centers for Disease Control and Prevention",
+    "originGroup": "US CDC",
+    "title": "Heat and Older Adults (Aged 65+)",
+    "topics": [
+      "heat",
+      "health",
+      "older",
+      "adults",
+      "risk",
+      "exposure"
+    ]
+  }
+}

@@ -8,6 +8,7 @@ Type=oneshot
 User=aha-research
 Group=aha-research
 WorkingDirectory=/opt/aha
+ExecStartPre=/usr/bin/node /opt/aha/experiments/insight-reasoning/research-host.mjs preflight /etc/aha-research/host.json
 ExecStart=/usr/bin/node /opt/aha/experiments/insight-reasoning/research-host.mjs run /etc/aha-research/host.json
 Environment=AHA_PUBLIC_ACQUISITION_OPT_IN=no
 EnvironmentFile=-/etc/aha-research/host.env

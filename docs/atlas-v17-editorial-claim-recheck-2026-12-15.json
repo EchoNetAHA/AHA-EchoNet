@@ -1,0 +1,132 @@
+{
+  "schema": "atlas_v17_claim_review_2026_12_15",
+  "status": "partial_independent_passage_recheck",
+  "baseline_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+  "reviewed_patch_head": "7e9258bad44c2c79cbd5c1c329c8e011214e7935",
+  "records": [
+    {
+      "id": "general:modell_virkelighet",
+      "url": "https://plato.stanford.edu/entries/models-science/",
+      "section": "§1, introduction",
+      "note": "Representations and idealization support distinction; purpose-specific evaluation is editorial interpretation.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:objektivitet_situert_kunnskap",
+      "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/",
+      "section": "§3.1",
+      "note": "Harding argues for reflexivity and inquiry from oppressed positions; not a general guarantee.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:objektivitet_perspektiv",
+      "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+      "section": "§5.2",
+      "note": "Longino's conditions include critical venues, shared standards, response and intellectual authority.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:evidens_hypotese",
+      "url": "https://plato.stanford.edu/entries/evidence/",
+      "section": "discussion of probative force and theory-ladenness, §5",
+      "note": "Background assumptions and divergent assessments qualify evidence.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:metodekritikk_vitenskapelig_autoritet",
+      "url": "https://plato.stanford.edu/entries/scientific-method/",
+      "section": "intro; companion Scientific Objectivity §5.2",
+      "note": "Methods and justifications are distinct; critical evaluation is supported; authority alone is a normative editorial inference.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:konsensus_kontrovers",
+      "url": "https://plato.stanford.edu/entries/evidence/",
+      "section": "discussion of convergence",
+      "note": "Convergence is contested; shared evidence need not eliminate disagreement.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:finansiering_forskning",
+      "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+      "section": "§2 and discussion of funding and reward structures",
+      "note": "Funding raises questions of independence and incentive structures; no claim of automatic invalidity.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:makt_sannhet",
+      "url": "https://plato.stanford.edu/entries/feminist-social-epistemology/",
+      "section": "intro and §3.1",
+      "note": "Social position and normative assessment of knowledge practices are distinct; validity statement is editorial reasoning.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:data_modell",
+      "url": "https://plato.stanford.edu/entries/models-science/",
+      "section": "§1, models of data",
+      "note": "Data reduction and curve fitting require methodological choices; distinction from raw data supported.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:institusjon_praksis",
+      "url": "https://plato.stanford.edu/entries/social-institutions/",
+      "section": "intro",
+      "note": "Roles, norms and recurring practices supported; discretion/legitimacy nuance remains an editorial inference, not direct source claim.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:ansvar_innovasjon",
+      "url": "https://www.oecd.org/en/publications/oecd-science-technology-and-innovation-outlook-2023_0b55736e-en/full-report/component-10.html",
+      "section": "Design criteria",
+      "note": "Anticipation, inclusive stakeholder engagement and adaptive governance supported.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "url": "https://www.ilo.org/resource/news/ai-driven-intrusive-surveillance-and-loss-autonomy-work-linked-psychosocial",
+      "section": "ILO News 30 April 2026",
+      "note": "News summary supports possible efficiency benefits and surveillance/autonomy risks; not a direct working-paper audit.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:tapere_vinnere",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "section": "chapter 7",
+      "note": "Distribution of benefits, costs and risks among groups supported.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:fremskritt_kostnader",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "section": "chapters 6–7",
+      "note": "Tradeoffs, uncertainty and distribution supported; progress is editorial definition.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    },
+    {
+      "id": "general:digital_infrastruktur_fysisk_infrastruktur",
+      "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+      "section": "Data centres account for a small share of global electricity consumption today, but their local impacts are far more pronounced",
+      "note": "Local concentration and global share distinction supported.",
+      "checked_on": "2026-12-15",
+      "result": "passage_support_bounded_not_full_signoff"
+    }
+  ],
+  "limitations": [
+    "15 of 25 previously source-less articles rechecked in this round; other 10 and the separate quiz/meta/semantic edits are not independently rechecked here.",
+    "No source originals altered. No runtime change. No activation."
+  ]
+}

@@ -6,19 +6,24 @@ on:
       - 'tests/aha-cognitive-*.test.mjs'
       - '.github/workflows/aha-cognitive-infrastructure.yml'
       - 'js/aha*.js'
+      - 'js/aha*.mjs'
+      - 'server/ahaResearchKnowledgeRevision.js'
+      - 'server/ahaResearchCognitiveHandoff.js'
+      - 'scripts/knowledge-generator-*.cjs'
+      - 'tests/aha-research-reasoning.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   cognitive:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/aha-cognitive-authenticated-snapshot.test.mjs tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs tests/aha-cognitive-scheduled.test.mjs tests/aha-cognitive-corpus.test.mjs tests/aha-cognitive-evaluation-preflight.test.mjs tests/aha-cognitive-memory-comparison.test.mjs tests/aha-cognitive-memory-review.test.mjs tests/aha-cognitive-registered-trial.test.mjs
+      - run: node --test tests/aha-cognitive-authenticated-snapshot.test.mjs tests/aha-cognitive-cycle.test.mjs tests/aha-cognitive-worker.test.mjs tests/aha-cognitive-scheduled.test.mjs tests/aha-cognitive-corpus.test.mjs tests/aha-cognitive-evaluation-preflight.test.mjs tests/aha-cognitive-holdout-closeout.test.mjs tests/aha-cognitive-memory-comparison.test.mjs tests/aha-cognitive-memory-review.test.mjs tests/aha-cognitive-registered-trial.test.mjs
       - name: Verify integrated current generator compatibility (offline transport)
         env:
           AHA_GENERATOR_ROOT: .
@@ -38,3 +43,15 @@ jobs:
         env:
           AHA_GENERATOR_ROOT: generator-reference
         run: node --test tests/aha-cognitive-generator-bridge.test.mjs
+      - name: Verify hypothesis revision against integrated research ledger
+        env:
+          AHA_RESEARCH_REVISION_ROOT: ${{ github.workspace }}
+        run: node --test experiments/insight-reasoning/hypothesis-impact-preview.test.mjs
+      - name: Verify cognitive handoff into shared scientific queue
+        run: node --test tests/aha-cognitive-research-handoff.test.mjs
+      - name: Verify multi-source public collection and exact archive return
+        run: |
+          node --test experiments/insight-reasoning/public-source-collector.test.mjs experiments/insight-reasoning/archived-source-candidates.test.mjs experiments/insight-reasoning/research-worker-journal.test.mjs
+          python3 experiments/insight-reasoning/test-extract-archived-source.py
+      - name: Verify authenticated research-map read boundary
+        run: node --test tests/aha-research-map-remote.test.mjs

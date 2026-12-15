@@ -1,0 +1,72 @@
+{
+  "status": "targeted_source_passages_verified_not_global_signoff",
+  "previous_tested_head": "70a68f8977977c1698238865b3df188a269ca53d",
+  "records": [
+    {
+      "id": "general:ekspertmakt_offentlighet",
+      "source": {
+        "title": "OECD (2015), Scientific Advice for Policy Making",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/04/scientific-advice-for-policy-making_g17a262a/5js33l1jcpwb-en.pdf",
+        "section": "printed pp. 5, 20; advisory roles and managing uncertainties (page images checked)",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13",
+        "role": "conceptual_framework"
+      },
+      "scope": "Expert advice informs decisions alongside other considerations; uncertainty and disagreement should be communicated."
+    },
+    {
+      "id": "general:globale_effekter_lokale_konsekvenser",
+      "source": {
+        "title": "IPCC AR6 SYR, Adopted Longer Report (2023)",
+        "url": "https://digitallibrary.un.org/record/4008074/files/IPCC_AR6_SYR_LongerReport.pdf#page=76",
+        "section": "§4.6, printed pp. 75–76; adopted text subject to copyedit; text retrieved, screenshot unavailable",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13",
+        "role": "conceptual_framework"
+      },
+      "scope": "Trade-offs vary with context and scale. UN text retrieved; image request failed."
+    },
+    {
+      "id": "general:kunstig_lys_naturlig",
+      "source": {
+        "title": "US Department of Energy, Lighting & Daylighting",
+        "url": "https://www.energy.gov/cmei/buildings/zeb-technologies-lighting-daylighting",
+        "section": "2022 HTML, paragraphs on integrated daylighting and glare/heat",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13",
+        "role": "conceptual_framework"
+      },
+      "scope": "Integrated daylight and electric lighting; limit glare and heat."
+    },
+    {
+      "id": "general:offentlig_ansvar_privat_leveranse",
+      "source": {
+        "title": "UK Cabinet Office, Risk Allocation and Pricing Approaches",
+        "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/risk-allocation-and-pricing-approaches-guidance-note-html",
+        "section": "§4.1.7–8, retained risk and reputational accountability",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13",
+        "role": "conceptual_framework"
+      },
+      "scope": "Contract risk and accountability in public perception distinct; no Norwegian legal determination."
+    },
+    {
+      "id": "soc108-q10",
+      "source": {
+        "title": "Peter L. Berger og Thomas Luckmann (1966), The Social Construction of Reality",
+        "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+        "section": "University of Minnesota Duluth excerpt, pp. 51–55, 59–61, Origins of Institutionalization",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-13",
+        "role": "conceptual_framework"
+      },
+      "scope": "Repeated conduct may become individual routine; institutionalization requires shared reciprocal typifications."
+    }
+  ],
+  "remaining": [
+    "Independent claim-level signoff across all revised articles and questions remains pending.",
+    "IPCC adopted report text read directly from UN archive; page-image retrieval failed, not visually verified.",
+    "Original secondary evidence labels on other entries remain as recorded; no blanket full-text verification.",
+    "No live activation; preserve V17 snapshot and source originals."
+  ]
+}

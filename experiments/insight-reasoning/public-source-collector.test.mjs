@@ -26,3 +26,13 @@ test("declared and actual oversized response are rejected",async t=>{
  const o=await opts(t);
  for(const response of [new Response(html,{headers:{"content-type":"text/html","content-length":"999999"}}),new Response("x".repeat(512001),{headers:{"content-type":"text/html"}})])await assert.rejects(()=>collectPublicSource({...o,fetcher:async()=>response}),/source_size_limit/);
 });
+
+import {discoverCatalogSources,publicSourceEntry} from "./public-source-collector.mjs";
+test("catalog discovery ranks only approved local sources and excludes original basis",()=>{
+ const rows=discoverCatalogSources({question:"heat cooling older adults",excludedUrls:[publicSourceEntry("cdc-heat-older-adults").url]});
+ assert.equal(rows.length,2);assert.ok(rows.every(x=>x.status==="candidate-awaiting-editorial-review"));
+ assert.equal(discoverCatalogSources({question:"medieval manuscripts"}).length,0);
+ assert.equal(publicSourceEntry("__proto__"),null);
+ assert.throws(()=>normalizeSourcePlan(["epa-adapting-heat","cdc-heat-older-adults"],1),/unapproved_source_plan/);
+ assert.deepEqual(normalizeSourcePlan(["epa-adapting-heat","cdc-heat-older-adults"],2),["cdc-heat-older-adults","epa-adapting-heat"]);
+});

@@ -1,6 +1,6 @@
 import {open,readFile,rename,unlink} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-import {randomUUID} from "node:crypto";
+import {randomUUID,createHash} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
 import {runResearchWorkflow} from "./ahaResearchWorkflow.js";
 import {replayResearchKnowledge} from "./ahaResearchKnowledgeRevision.js";
@@ -101,6 +101,28 @@ export function createResearchRegister(file){
    s.events.push(e);reopen(s,p);return changed({status:"appended",event:e});
   });
  }
+ // Trusted operator: append a reviewed contest and register all missing
+ // affected follow-ups in the SAME revision-checked transaction.
+ async function appendReviewedContestWithFollowups(event,followups,expectedRevision){
+  let e,rows;try{e=clone(event);rows=clone(followups);}catch{return {status:"invalid"};}
+  if(e?.action!=="contest"||!Array.isArray(rows)||rows.length>1000||rows.some(g=>!id(g?.claim)||!id(g.scope)||!text(g.question)||!Array.isArray(g.products)||!g.products.length||g.products.length>32||g.products.some(p=>!id(p))||new Set(g.products).size!==g.products.length)||new Set(rows.map(g=>JSON.stringify([g.claim,g.scope]))).size!==rows.length)return {status:"invalid"};
+  return transact(s=>{
+   if(s.revision!==expectedRevision)return unchanged({status:"conflict"});
+   const p=replayResearchKnowledge([...s.events,e],s.subscriptions);
+   if(!p)return unchanged({status:"invalid"});
+   const affected=p.journal.at(-1).changes.filter(x=>["contested","stale","withdrawn"].includes(x.to.status)).map(x=>p.heads.find(h=>h.claim===x.claim));
+   const existing=affected.filter(h=>s.gaps.some(g=>g.claim===h.claim&&g.scope===h.scope));
+   const missing=affected.filter(h=>!existing.includes(h));
+   if(rows.length!==missing.length||rows.some(g=>!missing.some(h=>h.claim===g.claim&&h.scope===g.scope)))return unchanged({status:"followup_coverage_mismatch"});
+   if(s.gaps.length+rows.length>1000)return unchanged({status:"capacity"});
+   const additions=rows.map(g=>({id:"gap-"+createHash("sha256").update(JSON.stringify([g.claim,g.scope])).digest("hex"),claim:g.claim,scope:g.scope,question:g.question,products:[...g.products].sort(),status:"open",runId:null,resolvedVersion:null,reason:"knowledge-version-invalidated"}));
+   if(additions.some(g=>s.gaps.some(x=>x.id===g.id)))return unchanged({status:"conflict"});
+   s.events.push(e);reopen(s,p);
+   s.gaps.push(...additions);
+   const affectedGaps=s.gaps.filter(g=>affected.some(h=>h.claim===g.claim&&h.scope===g.scope));
+   return changed({status:"appended",event:e,registered:additions.map(g=>g.id),affectedGaps,notices:p.outbox.filter(n=>n.event===e.id)});
+  });
+ }
  async function beginGap(gapId,runId){
   if(!id(gapId)||!id(runId))return {status:"invalid"};
   return transact(s=>{
@@ -158,5 +180,5 @@ export function createResearchRegister(file){
    return changed({status:"reopened",gap:g});
   });
  }
- return {snapshot,registerGap,setSubscriptions,appendReviewedEvent,runGap,reopenInterrupted};
+ return {snapshot,registerGap,setSubscriptions,appendReviewedEvent,appendReviewedContestWithFollowups,runGap,reopenInterrupted};
 }

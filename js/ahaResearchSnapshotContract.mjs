@@ -31,7 +31,13 @@ export function validateResearchSnapshot(input){
   return {concept:c.concept,documents,questions:qs};
  });
  if(questions>512||events>2048)fail();
- return {schema:input.schema,exportedAt:input.exportedAt,live:false,publicationAllowed:false,collections,...(input.workStatus===undefined?{}:{workStatus:validateResearchWorkStatus(input.workStatus,input.exportedAt)})};
+ const workStatus=input.workStatus===undefined?undefined:validateResearchWorkStatus(input.workStatus,input.exportedAt);
+ const networkHistory=input.networkHistory===undefined?undefined:validateNetworkHistory(input.networkHistory,input.exportedAt);
+ if(networkHistory){
+  const latest=networkHistory.observations.at(-1);
+  if(!workStatus||networkHistory.mode!==workStatus.mode||latest.at!==workStatus.observedAt||latest.counts.topics!==collections.length||latest.counts.sources!==collections.reduce((n,c)=>n+c.documents.length,0)||latest.counts.questions!==questions||latest.counts.reviewEvents!==events)fail();
+ }
+ return {schema:input.schema,exportedAt:input.exportedAt,live:false,publicationAllowed:false,collections,...(workStatus===undefined?{}:{workStatus}),...(networkHistory===undefined?{}:{networkHistory})};
 }
 
 const count=x=>Number.isSafeInteger(x)&&x>=0&&x<=1_000_000;
@@ -62,4 +68,31 @@ export function validateResearchWorkStatus(s,exportedAt){
   }
  }else fail();
  return {schema:s.schema,observedAt:s.observedAt,mode:s.mode,acquisitionMode:s.acquisitionMode,localDiscovery:s.localDiscovery,approvedSources:s.approvedSources,firstLevel,continuation:Object.fromEntries(phases.filter(k=>Object.hasOwn(continuation,k)).map(k=>[k,continuation[k]])),work,graph,automaticModelCalls:0,publicationAllowed:false};
+}
+
+
+const historyKeys=["topics","sources","questions","edges","edgeSets","questionStates","parentSets","reviewEvents","reviewStates"];
+const historyLimits={topics:64,sources:4096,questions:512,edges:2016,edgeSets:2016,questionStates:512,parentSets:512,reviewEvents:2048,reviewStates:2048};
+// A bounded aggregate observation series, not an authenticated event ledger.
+export function validateNetworkHistory(h,exportedAt){
+ if(h?.schema!=="aha_network_history_view_v1"||!["public-read-only-continuation","injected-test"].includes(h.mode)||h.publicationAllowed!==false||!time(exportedAt)||!Array.isArray(h.observations)||h.observations.length<1||h.observations.length>64)fail();
+ let previous=null;
+ const observations=h.observations.map(o=>{
+  if(!time(o?.at)||o.at>exportedAt||previous&&o.at<=previous.at||typeof o.baselineReset!=="boolean")fail();
+  const c=counts(o.counts,historyKeys);
+  if(historyKeys.some(k=>c[k]>historyLimits[k])||c.edges!==c.edgeSets||c.questions!==c.questionStates||c.questions!==c.parentSets||c.reviewEvents!==c.reviewStates||c.edges>c.topics*(c.topics-1)/2)fail();
+  let changes=null;
+  if(o.baselineReset){if(o.changes!==null)fail();}
+  else{
+   if(!o.changes)fail();
+   changes=Object.fromEntries(historyKeys.map(k=>{
+    const d=counts(o.changes[k],["added","absent"]);
+    if(d.added>c[k]||d.absent>historyLimits[k]||previous&&(d.absent>previous.counts[k]||previous.counts[k]+d.added-d.absent!==c[k]))fail();
+    return [k,d];
+   }));
+  }
+  const row={at:o.at,baselineReset:o.baselineReset,counts:c,changes};
+  previous=row;return row;
+ });
+ return {schema:h.schema,mode:h.mode,observations,publicationAllowed:false};
 }

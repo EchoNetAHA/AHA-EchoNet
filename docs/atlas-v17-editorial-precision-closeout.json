@@ -1,0 +1,65 @@
+{
+  "status": "inactive_review_candidate_pending_ci_and_activation_approval",
+  "checked_on": "2026-12-15",
+  "prior_ci_head": "393114f1d4df5e6919cda34dc96a2c31c36b4166",
+  "prior_ci": "5/5 success",
+  "baseline_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+  "precision_changes": [
+    {
+      "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "prior": {
+        "id": "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+        "meaning": "Innovasjonsdistrikter kan samle forskningsinstitusjoner, bedrifter og nye virksomheter. Gentrifisering angår sosial og økonomisk omforming av nabolag, blant annet med risiko for fortrengning.",
+        "nuance": "En investering er ikke i seg selv bevis for fortrengning. Undersøk boligpriser, bosettingsendringer og hvem som har tilgang til nye muligheter. Betegnelsene er redaksjonelle sammenstillinger."
+      },
+      "revised": {
+        "meaning": "Kunnskapsdrevet byutvikling kan samle forskningsmiljøer og næringsliv. Gentrifisering beskriver her en nabolagsendring der et tidligere lavinntektsområde får økte investeringer og tilflytting av personer med høyere inntekt.",
+        "nuance": "Investeringer fører ikke nødvendigvis til gentrifisering, og gentrifisering innebærer ikke at fortrengning allerede har skjedd. Undersøk beboersammensetning, boligkostnader og muligheten for å bli boende. De to polene er redaksjonelle sammenstillinger, ikke nødvendigvis motsetninger."
+      },
+      "source": {
+        "title": "Farah Khan (2026), How a neighborhood changes: A framework for measuring investment, equity, and risk",
+        "url": "https://www.brookings.edu/articles/measuring-neighborhood-change-investment-equity-risk/",
+        "section": "I. Introduction – Understanding neighborhood change; Gentrification and Displacement",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-15",
+        "role": "conceptual_framework"
+      },
+      "evidence_scope": "Source defines gentrification in US urban research; does not establish inevitable displacement."
+    },
+    {
+      "id": "general:overvaking_tillit",
+      "prior": {
+        "id": "general:overvaking_tillit",
+        "meaning": "Overvåking er systematisk observasjon eller registrering; tillit gjelder forventninger om andres handlinger.",
+        "nuance": "Datatilsynet understreker at kameraovervåking krever informasjon om blant annet formål og behandlingsansvarlig. Informasjon alene gjør ikke overvåking lovlig og dokumenterer ikke økt tillit."
+      },
+      "revised": {
+        "meaning": "Overvåking er systematisk observasjon eller registrering; tillit gjelder forventninger om andres handlinger.",
+        "nuance": "Når en virksomhet kameraovervåker og behandler personopplysninger, skal de berørte informeres om blant annet formålet og behandlingsansvarlig. Datatilsynet skiller dette fra rent privat overvåking av eget hjem og egen hage, der skilting ikke er påkrevd. Informasjon alene gjør ikke overvåkingen lovlig og viser ikke at tilliten øker."
+      },
+      "source": {
+        "title": "Datatilsynet, Kameraovervåking – informasjon og sletting",
+        "url": "https://www.datatilsynet.no/personvern-pa-ulike-omrader/overvaking-og-sporing/kameraovervaking/informasjon-og-sletting/",
+        "section": "Informasjon; skilting, særlig berørte personer og unntaket for eget hjem og hage (sist endret 19.01.2026)",
+        "evidence": "retrieved_page_passage",
+        "accessed": "2026-12-15",
+        "role": "conceptual_framework"
+      },
+      "evidence_scope": "Guidance distinguishes organizational processing and private home/garden signage exception; no trust effect inferred."
+    }
+  ],
+  "integrity": {
+    "article_ids": 1434,
+    "quiz_ids": 1299,
+    "candidates": 3302,
+    "article_edits": 37,
+    "quiz_edits": 3,
+    "source_missing": 0,
+    "metadata_missing": 0
+  },
+  "limitations": [
+    "No human editorial signoff or approval for runtime activation. All 25 source-less articles reviewed in two recorded passes; one IPCC recheck was excerpt-only.",
+    "IPCC adopted report text previously retrieved; fresh direct retrieval and page-image verification not completed.",
+    "Source labels describe limited evidence, not blanket full-text verification. No live activation; preserve V17 snapshot and source originals."
+  ]
+}

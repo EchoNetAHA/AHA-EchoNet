@@ -1,0 +1,209 @@
+{
+  "status": "editorial_review_draft_not_runtime",
+  "baseline": {
+    "commit": "72a5c2fbb26ca27d5f154949876053cc1daee7a6",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+    "articles": 1434,
+    "questions": 1299,
+    "candidates": 3302
+  },
+  "method": "Direct analysis of active AHA V17 JSON; compare History Go report originals by ID and exact serialized object equality. No external source verification.",
+  "structure": {
+    "unique_article_ids": 1434,
+    "unique_quiz_ids": 1299,
+    "unique_candidate_ids": 3302,
+    "answer_distribution": [
+      433,
+      433,
+      433
+    ],
+    "exact_normalized_unordered_pair_groups": [
+      {
+        "key": "kvalitet | tempo",
+        "ids": [
+          "conflict:tempo_vs_kvalitet",
+          "meta:kvalitet_vs_tempo"
+        ]
+      }
+    ]
+  },
+  "missing_explicit_source": [
+    "general:modell_virkelighet",
+    "general:objektivitet_situert_kunnskap",
+    "general:objektivitet_perspektiv",
+    "general:evidens_hypotese",
+    "general:metodekritikk_vitenskapelig_autoritet",
+    "general:konsensus_kontrovers",
+    "general:finansiering_forskning",
+    "general:makt_sannhet",
+    "general:data_modell",
+    "general:ekspertmakt_offentlighet",
+    "general:institusjon_praksis",
+    "general:ansvar_innovasjon",
+    "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+    "general:tapere_vinnere",
+    "general:fremskritt_kostnader",
+    "general:digital_infrastruktur_fysisk_infrastruktur",
+    "general:globale_effekter_lokale_konsekvenser",
+    "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+    "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+    "general:distribuert_robusthet_sentralisert",
+    "general:overvaking_tillit",
+    "general:kunstig_lys_naturlig",
+    "general:offentlig_ansvar_privat_leveranse",
+    "general:beredskapsmargin_effektivisering",
+    "general:lov_sosial_toleranse"
+  ],
+  "missing_relation_or_analysis_question": [
+    {
+      "id": "meta:ideal_vs_drift",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:faglig_integritet_vs_systempress",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:synlighet_vs_substans",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:autonomi_vs_lojalitet",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:menneske_vs_organisasjon",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:mening_vs_reproduksjon",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    },
+    {
+      "id": "meta:utvikling_vs_stabilitet",
+      "missing": [
+        "relation_type",
+        "analysis_question"
+      ]
+    }
+  ],
+  "semantic_report": {
+    "source_commit": "0e0fa499b6e1b5b9b1caf3293f6e67ae9496a15a",
+    "source_blob": "fe2ae066c1da87417a6251c6f3e0d2ac069ecc81",
+    "decisions": [
+      {
+        "ids": [
+          "conflict:tempo_vs_kvalitet",
+          "meta:kvalitet_vs_tempo"
+        ],
+        "active": [
+          true,
+          true
+        ],
+        "identical_original": [
+          true,
+          true
+        ],
+        "disposition": "review_candidate_not_approved"
+      },
+      {
+        "ids": [
+          "general:foersteordens_andreordens_konstruksjoner_schutz",
+          "general:forsteordens_andreordens_konstruksjon"
+        ],
+        "active": [
+          true,
+          true
+        ],
+        "identical_original": [
+          true,
+          true
+        ],
+        "disposition": "review_candidate_not_approved"
+      },
+      {
+        "ids": [
+          "general:vanedannelse_typifisering",
+          "general:berger_luckmann_vanedannelse_typifisering"
+        ],
+        "active": [
+          true,
+          false
+        ],
+        "identical_original": [
+          true,
+          false
+        ],
+        "disposition": "not_applicable_as_pair_in_V17"
+      }
+    ],
+    "quiz_comparison": [
+      {
+        "id": "soc108-q5",
+        "present": true,
+        "identical": true
+      },
+      {
+        "id": "soc108-q10",
+        "present": true,
+        "identical": true
+      },
+      {
+        "id": "soc113-q08",
+        "present": true,
+        "identical": true
+      },
+      {
+        "id": "soc117-q07",
+        "present": true,
+        "identical": false,
+        "actual_if_different": {
+          "id": "soc117-q07",
+          "prompt": "Prøving innenfor en verdsettingsorden – Kompromiss mellom verdsettingsordener: Hva betegner en løsning som forener ulike vurderingshensyn uten å redusere dem til én målestokk?",
+          "options": [
+            "Kompromiss mellom verdsettingsordener",
+            "Prøving innenfor én orden",
+            "Fravær av samordning"
+          ],
+          "correct_index": 0,
+          "explanation": "Kompromiss mellom verdsettingsordener. Kompromisser kan være ustabile, og prøving forutsetter at kriteriene har en viss felles legitimitet."
+        }
+      }
+    ]
+  },
+  "priorities": [
+    "Verify explicit sources for 25 source-less articles, claim by claim.",
+    "Review two active semantic pair candidates preserving IDs/provenance. Do not approve proposed aliases without editorial review.",
+    "Review eight meta records against consumer requirements; provenance is not original full text.",
+    "Do not apply phase 125 soc117-q07 decision to V17: source ID may refer to a different question. No import or activation."
+  ],
+  "limitations": [
+    "No full-text audit, no content corrections, no CI needed for isolated review draft, no runtime change."
+  ]
+}
