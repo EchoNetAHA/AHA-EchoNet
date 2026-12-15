@@ -188,3 +188,22 @@ test("public research checkpoint resumes interrupted collection after reload and
  await page.locator("#research-restore").click();await expect(page.locator("#notice")).toContainText("checkpoint_content_changed");
  await expect(agenda).not.toContainText("Hvordan påvirker valgfrie felt kvaliteten?");
 });
+
+
+test("research workspace imports an inert graph, navigates, filters and clears without persistence",async({page})=>{
+ const remote=[];await page.route("**/*",route=>{if(!route.request().url().startsWith("http://127.0.0.1:4177/")){remote.push(route.request().url());return route.abort();}return route.continue();});
+ await page.goto("/tankekraft-research.html");
+ const panel=page.locator("#research-map-workspace"),before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ const x={schema:"aha_research_map_export_v1",mapDigest:"a".repeat(64),publicationAllowed:false,graphWrite:false,nodes:[{id:"a",nodeType:"research_hypothesis",label:"Syntetisk hypotese <img src=x>",revision:"b".repeat(64)},{id:"b",nodeType:"research_article",label:"10.1234/fixture",revision:"c".repeat(64)}],edges:[{id:"edge",from:"b",to:"a",relationType:"curated_counterevidence"}]};
+ const load=async raw=>panel.locator("#research-map-file").setInputFiles({name:"map.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(raw))});
+ await load(x);await expect(panel.locator("#research-map-status")).toContainText("Import avvist");
+ await panel.locator("#research-map-consent").check();await load(x);
+ await expect(panel.locator("#research-map-counts")).toContainText("2 noder");await expect(panel.locator("#research-map-detail")).toContainText("Syntetisk hypotese");await expect(panel.locator("#research-map-detail img")).toHaveCount(0);
+ await panel.locator("#research-map-detail").getByRole("button",{name:/10.1234\/fixture/}).click();await expect(panel.locator("#research-map-detail h3")).toHaveText("10.1234/fixture");
+ await panel.locator("#research-map-filter").selectOption("research_hypothesis");await expect(panel.locator("#research-map-counts")).toContainText("1 treff");
+ await panel.locator("#research-map-search").fill("no match");await expect(panel.locator("#research-map-detail")).toHaveText("Ingen treff.");
+ await load({...x,edges:[{...x.edges[0],to:"unknown"}]});await expect(panel.locator("#research-map-status")).toContainText("Import avvist");
+ await panel.locator("#research-map-search").fill("");await panel.locator("#research-map-filter").selectOption("all");await load(x);await expect(panel.locator("#research-map-counts")).toContainText("2 noder");
+ await panel.locator("#research-map-consent").uncheck();await expect(panel.locator("#research-map-counts")).toContainText("Ingen forskningskart åpnet");
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);expect(remote).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
