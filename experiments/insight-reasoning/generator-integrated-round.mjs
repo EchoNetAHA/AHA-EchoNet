@@ -7,7 +7,8 @@ import {snapshotFromV32} from "./generator-v32-bridge.mjs";
 import {readV32LivingResearch} from "./generator-v32-living-research.mjs";
 import {runV32ReviewHistory} from "./generator-v32-review-history.mjs";
 import {writeOwnerResearchSnapshot} from "./generator-v32-owner-delivery.mjs";
-import {validateResearchWorkStatus} from "../../js/ahaResearchSnapshotContract.mjs";
+import {recordResearchNetworkHistory} from "./network-history.mjs";
+import {validateResearchWorkStatus,validateResearchSnapshot} from "../../js/ahaResearchSnapshotContract.mjs";
 import {selectApprovedWork,summarizeWorkControl} from "./work-control.mjs";
 import {adaptGeneratorGraphReview} from "../../server/ahaResearchGraphAdapter.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -32,7 +33,7 @@ export async function runIntegratedResearchRound({directory,generatorRoot,cycleD
   const approvedSnapshot=snapshotFromV32(context);
   // Revalidate both the generator report and caller's current approved inputs.
   // The registry validation function remains supplied by trusted host code.
-  const identity=x=>hash([x.approvals,x.agenda,x.routing?.registry,x.routing?.targets,x.routing?.sourceBudget,x.subscriptions,x.conceptBindings,x.scientificPlanning,x.workControl,x.continuation]);
+  const identity=x=>hash([x.approvals,x.agenda,x.routing?.registry,x.routing?.targets,x.routing?.sourceBudget,x.subscriptions,x.conceptBindings,x.scientificPlanning,x.workControl,x.continuation,x.networkHistory]);
   const expected=identity(local);
   const stable=async()=>{
    const next=await readCurrent(),report=await continueResearch({directory:cycleDirectory,maxRequests:0,...injected});
@@ -56,15 +57,24 @@ export async function runIntegratedResearchRound({directory,generatorRoot,cycleD
   const policy=local.workControl??{schema:"aha_work_control_v1",acquisitionMode:"ordinary",mappings:[]};
   const approvedWork=selectApprovedWork({...context,policy});
   const workControl=summarizeWorkControl({continuation:local.continuation,history,graph,firstLevel:first,policy,approvedWork});
-  let delivered=false;
+  let delivered=false,networkHistory;
+  const record=local.networkHistory;
+  if(record!==undefined&&(record.recordingApproved!==true||typeof record.includeInOwnerSnapshot!=="boolean"))fail("network_history_invalid");
+  const observedAt=delivery!==undefined||record!==undefined?clock():null;
+  if(record!==undefined){
+   const snapshot=validateResearchSnapshot({schema:"aha_research_view_export_v1",exportedAt:observedAt,live:false,publicationAllowed:false,collections:view.collections.map(c=>({concept:c.concept,documents:c.documents,questions:c.research.questions}))});
+   networkHistory=await recordResearchNetworkHistory({directory,snapshot,checkpointDigest:first.checkpointDigest,mode:first.mode,recordingApproved:true,readCurrent:async()=>{
+    const current=await runV32ReviewHistory({directory,readCurrent:stable});if(current.head!==history.head)fail("integrated_review_history_changed");await stable();
+   }});
+  }
   if(delivery!==undefined){
    if(first.mode!=="public-read-only-continuation")fail("integrated_test_delivery_forbidden");
-   const now=clock();if(!Number.isSafeInteger(now)||now<0)fail("integrated_clock_invalid");
+   const now=observedAt;if(!Number.isSafeInteger(now)||now<0)fail("integrated_clock_invalid");
    const workStatus=buildResearchWorkStatus({first,graph,workControl,history,approvedSources:approvedSnapshot.documents.length,now});
-   await writeOwnerResearchSnapshot({...delivery,directory,readCurrent:stable,subscriptions:local.subscriptions,conceptBindings:local.conceptBindings,now,workStatus,expectedHistoryHead:history.head});
+   await writeOwnerResearchSnapshot({...delivery,directory,readCurrent:stable,subscriptions:local.subscriptions,conceptBindings:local.conceptBindings,now,workStatus,expectedHistoryHead:history.head,...(record?.includeInOwnerSnapshot?{networkHistory}:{})});
    delivered=true;
   }
-  return {status:"integrated_round_completed",workControl,mode:first.mode,firstLevel:{retrieved:first.retrieved,pending:first.pending,reserved:first.reserved,failed:first.failed},graph,currentReviews:history.currentReviews,queuedResearch:history.plan.unresolvedResearch,collections:view.collections.length,ownerSnapshotWritten:delivered,sourceFreshness:"not_assessed",sourceRequests:0,modelCalls:0,canonicalWrite:false,publicationAllowed:false};
+  return {status:"integrated_round_completed",...(networkHistory?{networkHistory:{observations:networkHistory.observations.length,latest:networkHistory.observations.at(-1)}}:{}),workControl,mode:first.mode,firstLevel:{retrieved:first.retrieved,pending:first.pending,reserved:first.reserved,failed:first.failed},graph,currentReviews:history.currentReviews,queuedResearch:history.plan.unresolvedResearch,collections:view.collections.length,ownerSnapshotWritten:delivered,sourceFreshness:"not_assessed",sourceRequests:0,modelCalls:0,canonicalWrite:false,publicationAllowed:false};
  }finally{try{await lock.close();}finally{await unlink(lockPath);}}
 }
 
