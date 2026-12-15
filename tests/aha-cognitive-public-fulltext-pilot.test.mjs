@@ -33,3 +33,16 @@ test("recovered real metadata skips Crossref and reports a bounded license diagn
  assert.equal(a.status,"fulltext_held");assert.equal(a.sourceRequests,2);assert.equal(a.failureStage,"xml_identity_license");assert.equal(a.failureCode,"jats_missing_or_conflicting_license");assert.equal(a.checkpoint.candidates.length,4);
  const b=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true});assert.equal(b.status,"fulltext_held");assert.equal(b.sourceRequests,0);assert.equal(calls,2);
 });
+
+test("transport diagnostics classify timeout and DNS without exposing raw errors or retrying held records",async t=>{
+ for(const [error,expected] of [[new DOMException("private timeout details","TimeoutError"),"network_timeout"],[new TypeError("private transport details",{cause:{code:"EAI_AGAIN"}}),"network_dns"]]){
+  const directory=await mkdtemp(join(tmpdir(),"aha-fulltext-transport-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+  let calls=0;
+  const fetcher=async()=>{calls++;throw error;};
+  const a=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true});
+  assert.equal(a.status,"fulltext_held");assert.equal(a.sourceRequests,1);assert.equal(a.failureStage,"oa_metadata");assert.equal(a.failureCode,expected);assert.equal(a.publicationAllowed,false);assert.equal(a.modelCalls,0);
+  assert.ok(!JSON.stringify(a).includes("private"));
+  const b=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true});
+  assert.equal(b.status,"fulltext_held");assert.equal(b.sourceRequests,0);assert.equal(calls,1);
+ }
+});

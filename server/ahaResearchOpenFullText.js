@@ -34,6 +34,17 @@ function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,edito
 export function previewOpenFullText(args){
  try{return prepare(args);}catch{return blocked("invalid_fulltext_context");}
 }
+// Never emit raw transport errors (URLs or request details).
+function transportFailureCode(e){
+ const code=e?.cause?.code??e?.code;
+ if(e?.name==="TimeoutError"||["ETIMEDOUT","UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"].includes(code))return "network_timeout";
+ if(e?.name==="AbortError"||code==="ABORT_ERR")return "network_aborted";
+ if(["ENOTFOUND","EAI_AGAIN"].includes(code))return "network_dns";
+ if(["ECONNRESET","ECONNREFUSED","EHOSTUNREACH","ENETUNREACH","UND_ERR_SOCKET"].includes(code))return "network_connection";
+ if(["CERT_HAS_EXPIRED","DEPTH_ZERO_SELF_SIGNED_CERT","SELF_SIGNED_CERT_IN_CHAIN","UNABLE_TO_VERIFY_LEAF_SIGNATURE","UNABLE_TO_GET_ISSUER_CERT_LOCALLY","ERR_TLS_CERT_ALTNAME_INVALID"].includes(code))return "network_tls";
+ if(e instanceof SyntaxError)return "invalid_oa_json";
+ return "unclassified";
+}
 async function download(url,fetcher,{maxBytes,mime}){
  const signal=AbortSignal.timeout(20000),r=await fetcher(url,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:mime,"User-Agent":"AHA-public-research-fulltext/1.0"},signal});
  if(r?.status!==200||r.redirected||r.url!==url||!r.body||!mime.split(",").some(m=>(r.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()===m)){await r?.body?.cancel();throw Error("response_rejected");}
@@ -117,6 +128,6 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
  }catch(e){
   if(db&&reserved)try{db.prepare("UPDATE aha_fulltext_v1 SET state='held',receipt=NULL,raw=NULL WHERE digest=? AND state='reserved'").run(key);}catch{}
   const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
-  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:"unclassified"};
+  return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:stage==="oa_metadata"||stage==="xml_transport"?transportFailureCode(e):"unclassified"};
  }finally{if(db)db.close();}
 }
