@@ -398,3 +398,53 @@ test("missing network approval and transport never invoke provider",async t=>{
  const a=await runResearchSourceDiscovery({...f,readCurrent:async()=>f.input,fetcher:async()=>{calls++;throw Error("unexpected");}});
  assert.equal(a.status,"blocked");assert.equal(calls,0);
 });
+
+import {previewOpenFullText,runOpenFullText} from "../server/ahaResearchOpenFullText.js";
+async function fulltextFixture(t){
+ const d=await discoveryFixture(t);
+ const discovered=await runResearchSourceDiscovery({...d,readCurrent:async()=>d.input,networkApproved:true,fetcher:async url=>crossrefResponse(url,[{DOI:"10.1234/abc",title:["Synthetic OA article"]}])});
+ assert.equal(discovered.status,"awaiting_source_review");
+ const input={discoveryContext:d.input,discoveryFilename:d.filename,candidateId:discovered.candidates[0].id,reviewRef:"synthetic-source-approval",editorialApproval:true};
+ const p=previewOpenFullText(input);assert.equal(p.status,"awaiting_fulltext_approval");
+ return {input,filename:d.filename+".fulltext",approval:{...p.preview,executionReviewRef:"synthetic-archive-approval"}};
+}
+const epmcResponse=(url,body,type)=>{const r=new Response(body,{headers:{"content-type":type}});Object.defineProperty(r,"url",{value:url});return r;};
+const oaMetadata=JSON.stringify({resultList:{result:[{doi:"10.1234/abc",pmcid:"PMC123",isOpenAccess:"Y"}]}});
+const jats=(license="https://creativecommons.org/licenses/by/4.0/",doi="10.1234/abc",pmc="123")=>'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">'+pmc+'</article-id><permissions><license xlink:href="'+license+'"/></permissions></article-meta></front><body><p>Synthetic article body only.</p></body></article>';
+test("open access lookup and XML archive replay without refetch or publication",async t=>{
+ const f=await fulltextFixture(t);let calls=0;
+ const args={...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async(url,opts)=>{
+  calls++;const u=new URL(url);assert.equal(u.origin,"https://www.ebi.ac.uk");assert.equal(opts.redirect,"error");assert.equal(opts.credentials,"omit");
+  if(calls===1){assert.equal(u.searchParams.get("query"),'DOI:"10.1234/abc"');return epmcResponse(url,oaMetadata,"application/json");}
+  assert.equal(u.pathname,"/europepmc/webservices/rest/PMC123/fullTextXML");return epmcResponse(url,jats(),"application/xml");
+ }};
+ const a=await runOpenFullText(args),b=await runOpenFullText(args);
+ assert.equal(a.status,"awaiting_factual_review");assert.equal(a.receipt.license,"CC-BY-4.0");assert.equal(a.sourceRequests,2);assert.equal(b.sourceRequests,0);assert.equal(calls,2);
+ assert.deepEqual(a.receipt,b.receipt);assert.equal(a.verifiedObservations,0);assert.equal(a.publicationAllowed,false);
+});
+test("unapproved candidate cannot initiate fulltext retrieval",async t=>{
+ const f=await fulltextFixture(t);
+ assert.equal(previewOpenFullText({...f.input,candidateId:"missing"}).status,"blocked");
+ assert.equal(previewOpenFullText({...f.input,editorialApproval:false}).status,"blocked");
+ let calls=0;const a=await runOpenFullText({...f,readCurrent:async()=>f.input,fetcher:async()=>{calls++;throw Error("unexpected");}});
+ assert.equal(a.status,"blocked");assert.equal(calls,0);
+});
+test("closed or ambiguous access prevents XML request",async t=>{
+ const f=await fulltextFixture(t);let calls=0;
+ const a=await runOpenFullText({...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async url=>{
+  calls++;return epmcResponse(url,JSON.stringify({resultList:{result:[{doi:"10.1234/abc",pmcid:"PMC123",isOpenAccess:"N"}]}}),"application/json");
+ }});
+ assert.equal(a.status,"blocked");assert.equal(calls,1);assert.equal(a.receipt,null);
+});
+test("mismatched article identity, restricted license and unsafe XML are refused",async t=>{
+ for(const xml of [jats("https://creativecommons.org/licenses/by-nc/4.0/"),jats(undefined,"10.1234/other"),jats(undefined,undefined,"999"),'<!DOCTYPE article [<!ENTITY a "bad">]>'+jats()]){
+  const f=await fulltextFixture(t);let calls=0;
+  const args={...f,readCurrent:async()=>f.input,networkApproved:true,fetcher:async url=>++calls===1?epmcResponse(url,oaMetadata,"application/json"):epmcResponse(url,xml,"text/xml")};
+  assert.equal((await runOpenFullText(args)).status,"blocked");assert.equal((await runOpenFullText(args)).reason,"fulltext_reserved_held_or_approval_changed");assert.equal(calls,2);
+ }
+});
+test("revocation after lookup prevents XML request",async t=>{
+ const f=await fulltextFixture(t);let c=f.input,calls=0;
+ const a=await runOpenFullText({...f,readCurrent:async()=>c,networkApproved:true,fetcher:async url=>{calls++;c={...f.input,editorialApproval:false};return epmcResponse(url,oaMetadata,"application/json");}});
+ assert.equal(a.status,"blocked");assert.equal(calls,1);
+});
