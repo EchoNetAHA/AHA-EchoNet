@@ -43,7 +43,7 @@ Registry descriptions must be boundary-safe. They must not imply backend, EchoNe
 
 Current intentional non-ready statuses:
 
-- `meet`: shell
+- `meet`: ready (private local-only meeting journal)
 - `sync-hub`: planned/no-op
 
 All other active modules should be treated according to their documented local-only/read-only/manual-review boundaries.
@@ -60,13 +60,13 @@ AHA Profile must not call AHAIngest, write source events, write to the insight c
 
 The only allowed write from AHA Profile is `aha_pending_chat_prompt_v1`, and only after an explicit user action that opens Chat with a prepared local prompt. This pending prompt is not ingest, sync or backend persistence.
 
-## AHA Meet shell contract
+## AHA Meet local-only contract
 
-`AHA Meet` er foreløpig bare en shell og kontraktside for et senere personlig møtearkiv. Rollen er personlig refleksjon, møtenotater, innsikter og etterarbeid rundt møter, personer, steder og temaer; den er ikke sosial koordinering.
+`AHA Meet` er et lokalt, privat møtearkiv med oppretting, redigering, sletting, søk og JSON-eksport. Rollen er personlig refleksjon, møtenotater, innsikter og etterarbeid rundt møter, personer, steder og temaer; den er ikke sosial koordinering.
 
 History Go er arenaen for steder, ruter og aktiviteter ute i verden. AHA Meet kan senere lese eller importere slike signaler som personlig refleksjonsmateriale, men skal ikke skrive tilbake til History Go-storage eller History Go-runtime.
 
-AHA Meet har ingen invitasjoner, ingen kalenderintegrasjon, ingen EchoNet-deling, ingen Sync Hub-aktivering og ingen backend. Meet skal holdes som shell til en eksplisitt local-only datamodell, referansevalidering og separat delings-/backend-kontrakt finnes.
+AHA Meet har ingen invitasjoner, ingen kalenderintegrasjon, ingen EchoNet-deling, ingen Sync Hub-aktivering og ingen backend. Sosial koordinering og deling skal forbli deaktivert inntil en separat delings-/backend-kontrakt med personvern- og sikkerhetskontroller er godkjent. Lokal funksjonalitet er ikke i seg selv en godkjenning for offentlig lansering.
 
 ## AHA Local Insight Home V1
 
