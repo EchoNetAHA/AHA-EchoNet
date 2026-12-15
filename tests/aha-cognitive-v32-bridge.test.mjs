@@ -666,7 +666,7 @@ test('snapshot comparison distinguishes membership change, absence and lineage s
   {concept:'hash',documents:[d(1321),d(8259)],questions:[q]},
   {concept:'old private theme',documents:[d(8259)],questions:[]}
  ]};
- const current=structuredClone(previous);current.exportedAt=3;
+ const current=JSON.parse(JSON.stringify(previous));current.exportedAt=3;
  current.collections.pop();
  current.collections[0].questions[0].state='review';
  current.collections[0].questions[0].trail=[{...event,id:'c'.repeat(64),assessmentStatus:'withdrawn'},{id:'d'.repeat(64),sourceId:'rfc6920',at:3,action:'withdraw',disposition:null,assessmentStatus:'withdrawn'}];
