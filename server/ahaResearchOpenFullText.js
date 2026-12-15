@@ -13,7 +13,7 @@ const id=x=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=160;
 const doiOk=x=>typeof x==="string"&&x.length<=250&&/^10\.\d{4,9}\/[a-z0-9._;()/:+-]+$/.test(x)&&!x.split("/").some(s=>!s||s==="."||s==="..");
 const pmcOk=x=>typeof x==="string"&&/^PMC[1-9]\d{0,11}$/.test(x);
 const blocked=reason=>({status:"blocked",reason,receipt:null,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false,productionEnabled:false});
-function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,editorialApproval=false}={}){
+function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,approvedPmcid=null,editorialApproval=false}={}){
  if(editorialApproval!==true||!id(reviewRef)||!isAbsolute(discoveryFilename??""))return blocked("explicit_source_review_required");
  const p=previewResearchSourceDiscovery(discoveryContext);
  if(p.status!=="awaiting_discovery_approval")return blocked("current_discovery_required");
@@ -27,7 +27,8 @@ function prepare({discoveryContext,discoveryFilename,candidateId,reviewRef,edito
   if(!Array.isArray(candidates)||candidates.length>d.limit)return blocked("invalid_discovery_record");
   const matches=candidates.filter(c=>c?.id===candidateId),c=matches[0];
   if(matches.length!==1||!doiOk(c?.doi)||c.id!=="doi:"+hash(c.doi)||c.provider!=="crossref"||c.status!=="metadata-candidate-awaiting-review"||c.fullTextRetrieved!==false||c.publicationAllowed!==false)return blocked("unknown_metadata_candidate");
-  const terms={researchId:d.researchId,requestDigest:d.requestDigest,discoveryDigest:d.approvalDigest,candidateId,doi:c.doi,metadataDigest:hash(c),reviewRef,provider:"europe-pmc",maxRequests:2,sourceBudget:d.limit};
+  if(approvedPmcid!==null&&!pmcOk(approvedPmcid))return blocked("invalid_approved_pmcid");
+  const terms={researchId:d.researchId,requestDigest:d.requestDigest,discoveryDigest:d.approvalDigest,candidateId,doi:c.doi,metadataDigest:hash(c),reviewRef,provider:"europe-pmc",maxRequests:approvedPmcid?1:2,...(approvedPmcid?{approvedPmcid}:{}),sourceBudget:d.limit};
   return {status:"awaiting_fulltext_approval",preview:{...terms,approvalDigest:hash(terms),publicationAllowed:false,productionEnabled:false}};
  }finally{if(db)db.close();}
 }
@@ -46,7 +47,7 @@ function transportFailureCode(e){
  return "unclassified";
 }
 async function download(url,fetcher,{maxBytes,mime}){
- const signal=AbortSignal.timeout(20000),r=await fetcher(url,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:mime,"User-Agent":"AHA-public-research-fulltext/1.0"},signal});
+ const signal=AbortSignal.timeout(60000),r=await fetcher(url,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:mime,"User-Agent":"AHA-public-research-fulltext/1.0"},signal});
  if(r?.status!==200||r.redirected||r.url!==url||!r.body||!mime.split(",").some(m=>(r.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()===m)){await r?.body?.cancel();throw Error("response_rejected");}
  const len=r.headers.get("content-length");
  if(len!==null&&(!/^\d+$/.test(len)||Number(len)>maxBytes)){await r.body.cancel();throw Error("response_size");}
@@ -78,7 +79,7 @@ export function readOpenFullTextBlocks({context,approval,filename,editorialAppro
   const row=db.prepare("SELECT * FROM aha_fulltext_v1 WHERE digest=? AND request_digest=? AND doi=?").get(v.approvalDigest,v.requestDigest,v.doi);
   if(row?.state!=="completed"||typeof row.receipt!=="string"||row.receipt.length>8192||!(row.raw instanceof Uint8Array)||row.raw.length>4000000)return blocked("completed_archive_required");
   const receipt=JSON.parse(row.receipt),raw=Buffer.from(row.raw);
-  if(!pmcOk(receipt.pmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==v.doi||receipt.url!==root+receipt.pmcid+"/fullTextXML"||receipt.provider!==v.provider||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false)return blocked("archive_integrity");
+  if(!pmcOk(receipt.pmcid)||(v.approvedPmcid&&receipt.pmcid!==v.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==v.doi||receipt.url!==root+receipt.pmcid+"/fullTextXML"||receipt.provider!==v.provider||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false)return blocked("archive_integrity");
   const m=inspectXml(raw,v.doi,receipt.pmcid,true);
   if(receipt.license!==m.license||!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==receipt.pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))return blocked("invalid_archive_blocks");
   return {status:"archive_blocks_ready",researchId:v.researchId,requestDigest:v.requestDigest,archiveDigest:v.approvalDigest,receipt,blocks:m.blocks,omittedParagraphs:m.omittedParagraphs,coverage:m.coverage,publicationAllowed:false,productionEnabled:false};
@@ -108,16 +109,20 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
   if(row){
    if(row.digest!==key||row.state!=="completed")return blocked("fulltext_reserved_held_or_approval_changed");
    const receipt=JSON.parse(row.receipt),raw=Buffer.from(row.raw);
-   if(!pmcOk(receipt.pmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==p.doi||receipt.license!==inspectXml(raw,p.doi,receipt.pmcid).license)throw Error("archive_integrity");
+   if(!pmcOk(receipt.pmcid)||(p.approvedPmcid&&receipt.pmcid!==p.approvedPmcid)||receipt.sha256!==byteHash(raw)||receipt.byteCount!==raw.length||receipt.doi!==p.doi||receipt.license!==inspectXml(raw,p.doi,receipt.pmcid).license)throw Error("archive_integrity");
    await fresh();return outcome(receipt);
   }
+  let pmcid=p.approvedPmcid;
+  if(!pmcid){
   const u=new URL(root+"search");u.searchParams.set("query",'DOI:"'+p.doi+'"');u.searchParams.set("format","json");u.searchParams.set("resultType","lite");u.searchParams.set("pageSize","10");
   stage="oa_metadata";await fresh();requests++;
   const meta=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await download(u.href,fetcher,{maxBytes:512000,mime:"application/json"})));
   if(!Array.isArray(meta?.resultList?.result)||meta.resultList.result.length>10)throw Error("invalid_oa_metadata");
   const ids=[...new Set(meta.resultList.result.filter(x=>typeof x?.doi==="string"&&x.doi.toLowerCase()===p.doi&&x.isOpenAccess==="Y"&&pmcOk(x.pmcid)).map(x=>x.pmcid))];
   if(ids.length!==1)throw Error("unique_open_access_match_required");
-  const pmcid=ids[0],url=root+pmcid+"/fullTextXML";
+  pmcid=ids[0];
+  }
+  const url=root+pmcid+"/fullTextXML";
   stage="xml_transport";await fresh();requests++;
   const raw=await download(url,fetcher,{maxBytes:4000000,mime:"application/xml,text/xml"});
   stage="xml_identity_license";const m=inspectXml(raw,p.doi,pmcid);

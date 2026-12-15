@@ -46,3 +46,20 @@ test("transport diagnostics classify timeout and DNS without exposing raw errors
   assert.equal(b.status,"fulltext_held");assert.equal(b.sourceRequests,0);assert.equal(calls,1);
  }
 });
+
+test("pinned reviewed PMC identity needs one XML request, preserves license and zero-call replay",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-pinned-fulltext-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ let calls=0;
+ const fetcher=async(url,opts)=>{
+  calls++;assert.equal(url,"https://www.ebi.ac.uk/europepmc/webservices/rest/"+pmcid+"/fullTextXML");assert.equal(opts.redirect,"error");
+  return response(url,'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>',"application/xml");
+ };
+ const options={directory,fetcher,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true};
+ const a=await runPublicFulltextPilot(options);assert.equal(a.status,"fulltext_ready_for_factual_review");assert.equal(a.sourceRequests,1);assert.equal(a.receipt.pmcid,pmcid);assert.equal(a.publicationAllowed,false);
+ const b=await runPublicFulltextPilot(options);assert.equal(b.sourceRequests,0);assert.equal(calls,1);assert.deepEqual(a.anchors,b.anchors);
+});
+test("pinned path rejects a mismatched PMC identity",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-pinned-wrong-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const fetcher=async url=>response(url,'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">12345</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>',"application/xml");
+ const a=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true});assert.equal(a.status,"fulltext_held");assert.equal(a.sourceRequests,1);assert.equal(a.failureCode,"jats_pmc_identity");assert.equal(a.publicationAllowed,false);
+});

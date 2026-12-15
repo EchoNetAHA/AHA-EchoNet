@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/aha-public-fulltext-pilot.yml'
       - 'scripts/run-aha-public-fulltext-pilot.mjs'
+      - 'server/ahaResearchOpenFullText.js'
+      - 'server/ahaResearchInspectJats.py'
       - 'tests/aha-cognitive-public-fulltext-pilot.test.mjs'
   workflow_dispatch:
     inputs:
@@ -42,12 +44,13 @@ jobs:
         env:
           AHA_PUBLIC_FULLTEXT_PILOT: RUN_ONE_LICENSED_ARTICLE
           AHA_FULLTEXT_RESTORE_CHECKPOINT: 'yes'
+          AHA_FULLTEXT_PINNED_PMCID: 'yes'
         run: |
           set -euo pipefail
           umask 077
           node scripts/run-aha-public-fulltext-pilot.mjs "$RUNNER_TEMP/aha-oa" | tee "$RUNNER_TEMP/aha-oa-report.json"
           node scripts/run-aha-public-fulltext-pilot.mjs "$RUNNER_TEMP/aha-oa" | tee "$RUNNER_TEMP/aha-oa-replay.json"
-          node -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));if(a.sourceRequests!==2||b.sourceRequests!==0||a.blockCount<1||a.receipt.sha256!==b.receipt.sha256||JSON.stringify(a.anchors)!==JSON.stringify(b.anchors)||a.verifiedObservations!==0)process.exit(1)' "$RUNNER_TEMP/aha-oa-report.json" "$RUNNER_TEMP/aha-oa-replay.json"
+          node -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=JSON.parse(fs.readFileSync(process.argv[2]));if(a.sourceRequests!==1||b.sourceRequests!==0||a.blockCount<1||a.receipt.sha256!==b.receipt.sha256||JSON.stringify(a.anchors)!==JSON.stringify(b.anchors)||a.verifiedObservations!==0)process.exit(1)' "$RUNNER_TEMP/aha-oa-report.json" "$RUNNER_TEMP/aha-oa-replay.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
