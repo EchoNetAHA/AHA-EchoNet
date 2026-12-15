@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {previewCognitiveAcquisition,runCognitiveAcquisition} from "../server/ahaResearchCognitiveAcquisition.js";
 import {prepareHeatCase} from "../experiments/insight-reasoning/hosted-tankekraft-heat.mjs";
 import {heatCase} from "../experiments/insight-reasoning/public-heat-case.mjs";
 import {emptyResearchAgenda,enqueueResearch,changeResearch} from "../experiments/insight-reasoning/research-agenda.mjs";
@@ -100,4 +103,65 @@ test("changed option terms have distinct identity; replay remains deterministic"
  const b=planCognitiveResearchPortfolio({...c,investigations:[{...c.investigations[0],resources:{...resources,cost:1}}]});
  assert.notEqual(a.options[0].id,b.options[0].id);
  assert.equal(planCognitiveResearchPortfolio({...c,investigations:[...c.investigations,...c.investigations]}).status,"blocked");
+});
+
+test("source text change under unchanged revision invalidates the resource assessment",async()=>{
+ const c=await planFixture(),changed={...c,documents:c.documents.map((d,i)=>i?d:{...d,text:d.text+" Changed."})};
+ assert.equal(planCognitiveResearchPortfolio(changed).reason,"invalid_or_stale_assessment");
+});
+
+const worker=require("../scripts/knowledge-generator-research-queue.cjs");
+const {catalog,acquire}=require("../scripts/knowledge-generator-source-acquisition.cjs");
+const {createReviewPacket}=require("../scripts/knowledge-generator-review-entry.cjs");
+const response=(url,body)=>{const r=new Response(body,{headers:{"content-type":"text/plain"}});Object.defineProperty(r,"url",{value:url});return r;};
+async function acquisitionFixture(){
+ const context=await planFixture(),p=planCognitiveResearchPortfolio(context),b=p.bindings[0],o=p.portfolio.plan.selected[0];
+ // Synthetic mapping exercises plumbing only; not a claim that RFCs answer the heat hypothesis.
+ const transport=async url=>{const s=catalog.find(x=>x.url===url);return response(url,s.title+"\n"+s.anchor+"\nRFC 2119\n\n\n\n"+(s.id==="rfc8493"?"SHA hash integrity RFC 6234 and RFC 3174":"JSON canonicalization RFC 8259 and RFC 7493"));};
+ const acquisition=(id,options)=>acquire(id,{...options,transport});
+ const report={version:16,mode:"fixed-catalog-live",stage:"source-receipts-ready-for-review",sourceJobs:2,completedSources:2,newModelCalls:0,publicationAllowed:false,productionEnabled:false,sources:[]};
+ for(const s of catalog)report.sources.push({id:s.id,status:"done",attempts:1,receipt:await acquisition(s.id)});
+ const packet=await createReviewPacket(report,{acquisition});
+ const mappings=worker.planQueue(packet).candidates.slice(0,3).map(c=>({candidateId:c.id,generatorGapId:c.gapIds[0],researchGapId:b.gapId,requestDigest:b.requestDigest,optionId:o.id,evidenceRef:"synthetic-mapping",reviewerRef:"synthetic-editor"}));
+ return {context,packet,mappings,workerRef:"ef71f4a236c988005480c85afddf9744f54b1221"};
+}
+test("actual V23 worker returns three review items and replays without refetch",async()=>{
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f);
+ assert.equal(p.status,"awaiting_execution_review");assert.equal(p.preview.maxRequests,3);
+ const dir=await mkdtemp(join(tmpdir(),"aha-cognitive-acq-"));let calls=0;
+ const acquisition=async c=>{calls++;return worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic test only.")});};
+ const args={...f,readCurrent:async()=>f.context,approval:{...p.preview,reviewRef:"synthetic-execution"},filename:join(dir,"queue.sqlite"),acquisition};
+ try{
+  assert.equal((await runCognitiveAcquisition({...args,approval:{...args.approval,approvalDigest:"0".repeat(64)}})).status,"blocked");assert.equal(calls,0);
+  const a=await runCognitiveAcquisition(args);
+  assert.equal(a.status,"awaiting-factual-review");assert.equal(a.reviewItems.length,3);assert.equal(calls,3);
+  assert.ok(a.reviewItems.every(i=>i.researchId===f.context.selections[0].id&&i.status==="retrieved-awaiting-factual-review"&&i.independence==="not-established"));
+  assert.equal(a.verifiedObservations,0);assert.equal(a.resolvedGaps,0);assert.equal(a.publicationAllowed,false);
+  assert.deepEqual(await runCognitiveAcquisition(args),a);assert.equal(calls,3);
+  assert.equal((await runCognitiveAcquisition({...args,acquisition:undefined})).reason,"explicit_injected_execution_required");
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test("stale mapping, missing candidate, unselected option and duplicate linkage are rejected",async()=>{
+ const f=await acquisitionFixture();
+ for(const mappings of [f.mappings.slice(0,2),[...f.mappings,f.mappings[0]],f.mappings.map(m=>({...m,requestDigest:"0".repeat(64)})),f.mappings.map(m=>({...m,optionId:"missing"}))]){
+  assert.equal((await previewCognitiveAcquisition({...f,mappings})).status,"blocked");
+ }
+});
+test("source budget is enforced even when the worker allows more requests",async()=>{
+ const f=await acquisitionFixture(),context={...f.context,selections:[{...f.context.selections[0],sourceBudget:2}]};
+ const b=previewCognitiveResearchQueue(context).bindings[0];
+ context.assessments=context.assessments.map(a=>({...a,requestDigest:b.requestDigest}));
+ context.investigations=context.investigations.map(i=>({...i,covers:i.covers.map(c=>({...c,requestDigest:b.requestDigest}))}));
+ const p=planCognitiveResearchPortfolio(context),mappings=f.mappings.map(m=>({...m,requestDigest:b.requestDigest,optionId:p.portfolio.plan.selected[0].id}));
+ assert.equal((await previewCognitiveAcquisition({...f,context,mappings})).reason,"research_source_budget_exceeded");
+});
+test("revocation during acquisition suppresses return to the cognitive agenda",async()=>{
+ const f=await acquisitionFixture(),p=await previewCognitiveAcquisition(f),dir=await mkdtemp(join(tmpdir(),"aha-cognitive-revoke-"));let context=f.context;
+ try{
+  const r=await runCognitiveAcquisition({...f,readCurrent:async()=>context,approval:{...p.preview,reviewRef:"synthetic"},filename:join(dir,"queue.sqlite"),acquisition:async c=>{
+   context={...f.context,documents:f.context.documents.map(d=>({...d,public_research_approved:false}))};
+   return worker.fetchCandidate(c,{transport:async url=>response(url,"Request for Comments: "+c.rfcNumber+"\nSynthetic test.")});
+  }});
+  assert.equal(r.reason,"context_changed_during_acquisition");assert.deepEqual(r.receipts,[]);assert.equal(r.resolvedGaps,0);
+ }finally{await rm(dir,{recursive:true,force:true});}
 });

@@ -17,7 +17,12 @@ function projectCognitiveResearchQueue({agenda,documents,registry,validateRegist
    const result=prepareGeneratorRequest({agenda,documents,registry,validateRegistry,id:s.id,targets:s.targets,sourceBudget:s.sourceBudget,editorialApproval:true});
    if(result.status!=="ready_for_generator_review")return blocked(result.reason??"handoff_unavailable");
    const request=result.request;
-   const identity=hash(request.parent_research_id),snapshot=hash(request);
+   const sourceHashes=request.source_refs.map(ref=>{
+    const doc=documents.find(d=>d.id===ref.record_id);
+    if(typeof doc?.text!=="string"||!doc.text.length||doc.text.length>8000)throw Error("invalid_source_text");
+    return {id:ref.record_id,hash:hash(doc.text)};
+   });
+   const identity=hash(request.parent_research_id),snapshot=hash([request,sourceHashes]);
    const claim="cognitive:"+identity,scope="public-cognitive-research";
    const products=[...new Set(request.routes.map(r=>r.owner_repository+":"+r.product))].sort();
    batches.push({batchId:"cognitive:"+identity,adapter:"cognitive-agenda",sourceRef:"sha256:"+snapshot,items:[{
