@@ -10,7 +10,7 @@ test('local research view imports, displays and clears a bounded snapshot',async
  await upload(panel,snapshot());
  await expect(panel.locator('[data-research-status]')).toContainText('Ikke live eller uavhengig verifisert');
  await expect(panel.getByRole('link',{name:'RFC 1321'})).toHaveAttribute('href','https://www.rfc-editor.org/rfc/rfc1321.txt');
- await panel.locator('summary').click();
+ await panel.locator('.aha-research-question > summary').click();
  await expect(panel.getByText('I kø · Ikke etablert kunnskap')).toBeVisible();
  await expect(panel.getByText('Motsier',{exact:false})).toBeVisible();
  expect(await page.evaluate(()=>window.injected)).toBeUndefined();
@@ -151,5 +151,5 @@ test('revision comparison opens an older local snapshot, shows differences, and 
  await expect(revisions.getByRole('status')).toHaveText('Ingen tidligere fil valgt.');
  await load(previous);await expect(revisions.locator('.aha-research-metrics')).toBeVisible();
  await upload(panel,current);
- await expect(revisions.getByRole('status')).toHaveText('Ingen tidligere fil valgt.');
+ await expect(revisions.locator('[role="status"]')).toHaveText('Ingen tidligere fil valgt.');
 });
