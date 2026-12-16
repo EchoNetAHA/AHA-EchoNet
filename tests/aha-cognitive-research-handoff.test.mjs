@@ -820,6 +820,21 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,decision:{...decisionImpact,reviewerRef:scientific.reviewerRef}})).status,"blocked");
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,expectedScientificReviewDigest:"0".repeat(64)})).status,"blocked");
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,binding:{...impact.binding,version:"missing"}})).status,"blocked");
+ const journalImpact={...impact,decision:decisionImpact};
+ const journalPlan=await previewImpactJournal({impact:journalImpact,editorialApproval:true});assert.equal(journalPlan.status,"awaiting_local_journal_commit");
+ const journalFile=join(dir,"impact-journal.sqlite");
+ const jc={filename:journalFile,readCurrent:async()=>journalImpact,approvalDigest:journalPlan.approvalDigest,localCommitApproved:true};
+ assert.equal((await commitImpactJournal({...jc,localCommitApproved:false})).status,"blocked");
+ let reads=0;assert.equal((await commitImpactJournal({...jc,readCurrent:async()=>++reads===1?journalImpact:{...journalImpact,subscriptions:[]}})).status,"blocked");
+ const stored=await commitImpactJournal(jc);assert.equal(stored.status,"journaled");assert.equal(stored.affectedClaims,2);assert.equal(stored.pendingNotices,2);assert.equal(stored.canonicalWrite,false);
+ assert.equal((await commitImpactJournal(jc)).status,"already_journaled");
+ const jr={filename:journalFile,recordDigest:stored.recordDigest,localReadApproved:true};
+ const reopened=readImpactJournal(jr);assert.equal(reopened.status,"historical_impact_record");assert.equal(reopened.noticeDelivery,"not-delivered");assert.equal(reopened.record.reopened.length,2);
+ assert.equal(readImpactJournal({...jr,recordDigest:"0".repeat(64)}).status,"blocked");
+ const journalDb=new DatabaseSync(journalFile);try{journalDb.exec("UPDATE aha_impact_journal_v1 SET body='{}'");}finally{journalDb.close();}
+ assert.equal(readImpactJournal(jr).status,"blocked");
+ assert.equal(events.length,2);
+
 
 
  assert.equal(searchNorwegianResearch({...search,archiveBindings:[{...binding,recordDigest:"0".repeat(64)}]}).status,"blocked");
@@ -834,3 +849,5 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
 import {registerNorwegianReview,searchNorwegianResearch} from "../server/ahaResearchNorwegianLibrary.js";
 
 import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowledgeImpact} from "../server/ahaResearchNorwegianEvidence.js";
+
+import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../server/ahaResearchImpactJournal.js";
