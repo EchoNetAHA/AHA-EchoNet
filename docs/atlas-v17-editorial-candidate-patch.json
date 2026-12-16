@@ -562,6 +562,14 @@
             "evidence": "retrieved_page_passage",
             "accessed": "2026-12-13",
             "role": "conceptual_framework"
+          },
+          {
+            "title": "IPCC AR6 Synthesis Report: Climate Change 2023, Longer Report",
+            "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport.pdf",
+            "section": "§4.6 Co-Benefits of Adaptation and Mitigation for Sustainable Development Goals; printed pp. 108–109; direct PDF text retrieved; page image unavailable",
+            "evidence": "retrieved_page_passage",
+            "accessed": "2026-12-15",
+            "role": "conceptual_framework"
           }
         ]
       }
@@ -1134,8 +1142,8 @@
     }
   ],
   "hold_for_review": [
-    "No human editorial signoff or approval for runtime activation. All 25 source-less articles reviewed in two recorded passes; one IPCC recheck was excerpt-only.",
-    "IPCC adopted report text previously retrieved; fresh direct retrieval and page-image verification not completed.",
+    "No human editorial signoff or approval for runtime activation. All 25 source-less articles reviewed in two recorded passes; the IPCC passage has now been directly re-retrieved from both adopted and published reports.",
+    "IPCC page-image requests failed again; direct PDF text verified, visual verification remains unavailable. See docs/atlas-v17-ipcc-direct-recheck-2026-12-15.json.",
     "Source labels describe limited evidence, not blanket full-text verification. No live activation; preserve V17 snapshot and source originals."
   ],
   "protected_quiz_id": "soc117-q07"
