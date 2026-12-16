@@ -155,3 +155,17 @@ test("observed PMC text-mining annotations require corroborated CC BY and scoped
   const b=await runPublicFulltextPilot(opts);assert.equal(b.sourceRequests,0);assert.equal(calls,1);
  }
 });
+
+test("private SQLite archive export verifies exact replay and refuses mismatched evidence",async t=>{
+ const {exportPublicFulltextArchive}=await import("../scripts/export-aha-public-fulltext-archive.mjs");
+ const directory=await mkdtemp(join(tmpdir(),"aha-export-source-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const privateParent=await mkdtemp(join(tmpdir(),"aha-export-dest-"));t.after(()=>rm(privateParent,{recursive:true,force:true}));
+ let calls=0;
+ const fetcher=async url=>{calls++;return response(url,'<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">'+doi+'</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><p>Synthetic paragraph used only for regression testing.</p></body></article>',"application/xml");};
+ const report=await runPublicFulltextPilot({directory,fetcher,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true});
+ assert.equal(report.status,"fulltext_ready_for_factual_review");
+ const opts={sourceDirectory:directory,privateParent,expectedReport:report,operatorApproved:true};
+ const exported=await exportPublicFulltextArchive(opts);assert.equal(exported.status,"private_archive_exported");assert.equal(exported.sourceRequests,0);assert.equal(exported.sha256,report.receipt.sha256);assert.equal(calls,1);
+ await assert.rejects(exportPublicFulltextArchive({...opts,operatorApproved:false}),/explicit_archive_export_required/);
+ await assert.rejects(exportPublicFulltextArchive({...opts,expectedReport:{...report,receipt:{...report.receipt,sha256:"0".repeat(64)}}}),/archive_export_verification_failed/);
+});
