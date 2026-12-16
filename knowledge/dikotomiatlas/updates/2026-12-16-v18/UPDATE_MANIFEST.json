@@ -30,7 +30,25 @@
   },
   "limitations": [
     "No explicit editorial approval yet; no runtime activation or merge of this candidate before approval.",
-    "IPCC direct text recheck documented; page image verification unavailable.",
+    "Final published IPCC full-volume section 4.6, printed p.108, now verified by direct text and page image; the earlier adopted-report PDF image remains unavailable. Prior source records preserve their historical verification status.",
     "Source fields and metadata coverage do not establish blanket factual verification."
-  ]
+  ],
+  "source_recheck": {
+    "checked_on": "2026-12-16",
+    "article_id": "general:globale_effekter_lokale_konsekvenser",
+    "status": "published_report_text_and_page_image_verified",
+    "title": "IPCC, Climate Change 2023: Synthesis Report, Full Volume",
+    "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_FullVolume.pdf#page=124",
+    "section": "4.6 Co-Benefits of Adaptation and Mitigation for Sustainable Development Goals",
+    "printed_page": 108,
+    "pdf_page": 124,
+    "pdf_page_index": 123,
+    "evidence": [
+      "direct_report_text",
+      "visually_inspected_page_image"
+    ],
+    "scope": "Mitigation and adaptation may yield benefits or trade-offs with other sustainable development goals; both depend on context and implementation scale. This supports the existing editorial nuance, not a claim that the IPCC defines this dichotomy.",
+    "historical_records": "The pinned patch and V18 candidate remain byte-identical. The earlier PDF-image limitation in those historical records is superseded for the final published report by this manifest entry.",
+    "editorial_approval": false
+  }
 }
