@@ -1,0 +1,3 @@
+# V49 – separat språkrevisjon
+
+Original og maskinutkast vises side ved side for autorisert redaksjonell gjennomgang. Hvert utkast kan aksepteres, korrigeres eller holdes tilbake. Beslutningen bindes til originalhash, maskinutkastets hash, samlet utkastdigest og separat kontrollreferanse. Endret utkast eller ufullstendig kontroll avvises. Tilbakeholdte avsnitt vises i originalspråk, ikke som godkjent norsk tekst. Revisjonen gir en separat eksportbar kontrollpost; den skriver ikke til original eller maskinutkast og foretar ingen faktagodkjenning. Ingen autentisering av kontrollør i denne lokale modulen, ingen automatisk semantisk godkjenning, ingen offentlig publisering. Testene benytter syntetiske avsnitt.
