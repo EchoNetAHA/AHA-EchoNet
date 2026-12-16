@@ -69,3 +69,30 @@ test("private archive initialization retains a verified archive and never reacqu
  assert.equal((await initializePrivateResearchArchive({...opts,expectedReport:{...expectedReport,anchors:expectedReport.anchors.slice(0,1)}})).status,"blocked");assert.equal(calls,1);
  }finally{process.umask(prev);}
 });
+
+import {encryptedResearchBackup} from "../scripts/aha-encrypted-research-backup.mjs";
+import {readFile,lstat} from "node:fs/promises";
+test("encrypted complete archive restores exact drafts with no new calls and rejects tampering",async t=>{
+ const root=await mkdtemp(join(tmpdir(),"aha-encrypted-backup-"));t.after(()=>rm(root,{recursive:true,force:true}));
+ const directory=join(root,"source"),restored=join(root,"restored"),backupFile=join(root,"archive.aha");
+ await mkdir(directory,{mode:0o700});
+ const prev=process.umask(0o077);
+ try{
+ let calls=0;
+ const report=await runPublicFulltextPilot({directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>{const r=new Response(xml,{headers:{"content-type":"application/xml"}});Object.defineProperty(r,"url",{value:url});return r;}});
+ await writeFile(join(directory,"verified-report.json"),JSON.stringify(report),{mode:0o600});
+ const imageId="sha256:"+"b".repeat(64),args={directory,imageId,operatorApproved:true,adapterFactory:()=>async b=>{calls++;return {norwegianText:"Syntetisk norsk tekst.",norwegianSection:b.originalSection.map(()=>"Resultater")};}};
+ const plan=await runPersistentTranslation({...args,action:"plan"});assert.equal(plan.status,"awaiting_translation_approval");
+ assert.equal((await runPersistentTranslation({...args,action:"round",approvalDigest:plan.approvalDigest})).status,"drafts_ready");
+ const d=await runPersistentTranslation({...args,action:"export",approvalDigest:plan.approvalDigest});
+ const opts={directory,backupFile,imageId,keyHex:"a".repeat(64),operatorApproved:true};
+ const saved=await encryptedResearchBackup({...opts,action:"save"});assert.equal(saved.status,"encrypted_backup_saved");assert.equal(saved.draftDigest,d.draftDigest);
+ const raw=await readFile(backupFile);assert.ok(!raw.includes(Buffer.from("Syntetisk norsk tekst.")));assert.equal((await lstat(backupFile)).mode&0o077,0);
+ assert.equal((await encryptedResearchBackup({...opts,action:"restore",directory:restored,keyHex:"b".repeat(64)})).status,"blocked");
+ const restoredResult=await encryptedResearchBackup({...opts,action:"restore",directory:restored});assert.equal(restoredResult.status,"encrypted_backup_restored");assert.equal(restoredResult.draftDigest,saved.draftDigest);assert.equal(restoredResult.sourceSha256,saved.sourceSha256);
+ const replay=await runPersistentTranslation({...args,directory:restored,action:"round",approvalDigest:plan.approvalDigest});assert.equal(replay.processed,0);assert.equal(calls,2);
+ assert.equal((await encryptedResearchBackup({...opts,action:"restore",directory:restored})).status,"blocked");
+ const corrupt=join(root,"corrupt.aha");raw[raw.length-1]^=1;await writeFile(corrupt,raw,{mode:0o600});
+ assert.equal((await encryptedResearchBackup({...opts,action:"restore",backupFile:corrupt,directory:join(root,"bad")})).status,"blocked");
+ }finally{process.umask(prev);}
+});
