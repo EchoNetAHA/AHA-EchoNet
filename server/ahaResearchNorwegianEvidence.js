@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {searchNorwegianResearch} from "./ahaResearchNorwegianLibrary.js";
 import {readOpenFullTextBlocks} from "./ahaResearchOpenFullText.js";
 import {reviewOpenFullText} from "./ahaResearchFullTextReview.js";
+import {previewCognitiveKnowledgeRevision} from "./ahaResearchCognitiveRevision.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const blocked=reason=>({status:"blocked",reason,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false});
 export function previewNorwegianEvidence({search,editorialApproval=false}={}){
@@ -44,4 +45,19 @@ export function reviewNavigatedEvidence({search,navigationDigest,reviewDigest,re
   if(r.status!=="reviewed_pending_independent_decision")return blocked("scientific_review_rejected");
   return {status:"scientific_review_candidate",navigationDigest,languageReviewDigest:reviewDigest,scientificReview:r,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false};
  }catch{return blocked("scientific_review_failed");}
+}
+
+// An original-based review may propose a change to an exact current knowledge version.
+// This remains a preview; a Norwegian search hit cannot authorize a canonical write.
+export async function previewNavigatedKnowledgeImpact({assessment,expectedScientificReviewDigest,events,subscriptions=[],binding,decision,editorialApproval=false}={}){
+ if(editorialApproval!==true||!assessment||typeof expectedScientificReviewDigest!=="string"||! /^[a-f0-9]{64}$/.test(expectedScientificReviewDigest))return blocked("explicit_knowledge_impact_review_required");
+ try{
+  const reviewed=reviewNavigatedEvidence({...assessment,editorialApproval:true});
+  if(reviewed.status!=="scientific_review_candidate"||reviewed.scientificReview.reviewDigest!==expectedScientificReviewDigest||binding?.reviewDigest!==expectedScientificReviewDigest)return blocked("scientific_review_changed");
+  const selected=assessment.search.archiveBindings.find(b=>b.reviewDigest===assessment.reviewDigest);
+  if(!selected)return blocked("selected_archive_required");
+  const result=await previewCognitiveKnowledgeRevision({receiptContext:{kind:"open-fulltext",archiveContext:selected.current.input.archiveContext,review:assessment.review,editorialApproval:true},events,subscriptions,binding,decision,editorialApproval:true});
+  if(!["review_required","revision_preview"].includes(result.status))return blocked(result.reason??"knowledge_impact_rejected");
+  return {...result,navigationDigest:reviewed.navigationDigest,languageReviewDigest:reviewed.languageReviewDigest,scientificReviewDigest:expectedScientificReviewDigest,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+ }catch{return blocked("knowledge_impact_failed");}
 }
