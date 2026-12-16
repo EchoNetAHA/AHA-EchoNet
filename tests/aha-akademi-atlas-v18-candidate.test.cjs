@@ -19,6 +19,6 @@ assert.deepEqual([0,1,2].map(i=>candidate.quiz.questions.filter(q=>q.correct_ind
 assert.equal(candidate.articles.filter(a=>!a.external_sources?.length&&!a.source_refs?.length&&!a.provenance).length,0);
 assert.equal(candidate.articles.filter(a=>!a.relation_type||!a.analysis_question).length,0);
 const js=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
-assert.ok(js.includes('new URL("../'+m.baseline.path+'",import.meta.url)'));
-assert.ok(!js.includes(m.candidate.path));
-console.log("V18 candidate matches exact patch and preserves V17; runtime unchanged.");
+assert.ok(!js.includes('new URL("../'+m.baseline.path+'",import.meta.url)'));
+assert.ok(js.includes('new URL("../'+m.candidate.path+'",import.meta.url)'));
+console.log("V18 candidate matches exact patch and preserves V17; proposed activation pointer verified.");
