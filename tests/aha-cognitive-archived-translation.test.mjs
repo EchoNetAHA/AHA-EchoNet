@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {runPublicFulltextPilot} from "../scripts/run-aha-public-fulltext-pilot.mjs";
+import {previewArchivedTranslation,runArchivedTranslationRound,exportArchivedTranslationDrafts} from "../scripts/run-aha-archived-translation-round.mjs";
+const xml='<article xmlns:xlink="http://www.w3.org/1999/xlink"><front><article-meta><article-id pub-id-type="doi">10.1186/s12889-024-17973-5</article-id><article-id pub-id-type="pmc">10865713</article-id><permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions></article-meta></front><body><sec><title>Results</title><p>First synthetic paragraph for a local translation test.</p><p>Second synthetic paragraph for a local translation test.</p></sec></body></article>';
+test("archived translation reopens a pinned pilot, resumes across rounds and rejects altered receipt",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-archived-translation-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ let sourceCalls=0,translationCalls=0;
+ const report=await runPublicFulltextPilot({directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>{sourceCalls++;const r=new Response(xml,{headers:{"content-type":"application/xml"}});Object.defineProperty(r,"url",{value:url});return r;}});
+ assert.equal(report.status,"fulltext_ready_for_factual_review");assert.equal(report.blockCount,2);
+ const archiveOptions={directory,expectedReport:report,translatorRef:"synthetic-local-adapter",reviewRef:"synthetic-plan",operatorApproved:true};
+ const p=await previewArchivedTranslation(archiveOptions);assert.equal(p.status,"awaiting_archived_translation_approval");assert.equal(p.sourceRequests,0);
+ const args={archiveOptions,approvalDigest:p.approvalDigest,draftFilename:join(directory,"drafts.sqlite"),operatorApproved:true,localAdapterApproved:true,maxBlocks:1,translateLocal:async b=>{translationCalls++;return {norwegianText:"Syntetisk utkast "+translationCalls+".",norwegianSection:b.originalSection.map(()=>"Resultater")};}};
+ assert.equal((await runArchivedTranslationRound(args)).status,"pending");
+ assert.equal((await runArchivedTranslationRound(args)).status,"drafts_ready");
+ assert.equal((await runArchivedTranslationRound(args)).processed,0);
+ assert.equal(translationCalls,2);assert.equal(sourceCalls,1);
+ const d=await exportArchivedTranslationDrafts(args);assert.equal(d.status,"drafts_awaiting_review");assert.equal(d.completed,2);assert.equal(d.publicationAllowed,false);
+ assert.equal((await runArchivedTranslationRound({...args,archiveOptions:{...archiveOptions,expectedReport:{...report,receipt:{...report.receipt,sha256:"0".repeat(64)}}}})).status,"blocked");
+ assert.equal(translationCalls,2);
+});
