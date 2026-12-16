@@ -1,0 +1,49 @@
+{
+  "schema": "aha_atlas_pulse_release_candidate_v1",
+  "revision": "V19",
+  "status": "editorial_preview_not_active",
+  "baseline": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+  },
+  "pulse": {
+    "path": "knowledge/dikotomiatlas/aha-production/pulje-124.json",
+    "blob": "ec8ec0426ee6c24c3204e36f3fbc100fa3975388"
+  },
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "5ea42a17946b4080cf2cd636656259986f544343"
+  },
+  "counts": {
+    "articles": 1446,
+    "questions": 1311,
+    "candidates": 3302,
+    "new_articles": 12,
+    "new_questions": 12,
+    "answer_positions": [
+      437,
+      437,
+      437
+    ]
+  },
+  "archive_comparison": {
+    "revision": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+    "batches": [
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "articles": 78,
+    "exact_id_and_normalized_pair_collisions": 0,
+    "question_id_collisions": 0
+  },
+  "limitations": [
+    "Source passages support the specified methodological distinctions; constructed examples are not empirical claims.",
+    "Exact matching does not exclude conceptual overlap.",
+    "V18 remains active; V19 is an editorial preview."
+  ]
+}
