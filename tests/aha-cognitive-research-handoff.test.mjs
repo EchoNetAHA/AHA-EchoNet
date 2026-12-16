@@ -802,6 +802,26 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const search={libraryFilename,archiveBindings:[binding],query:"RETTET",localReadApproved:true};
  const found=searchNorwegianResearch(search);assert.equal(found.status,"reviewed_norwegian_matches");assert.equal(found.matches.length,1);assert.equal(found.matches[0].quoteAuthority,"original-only");assert.equal(found.verifiedObservations,0);
  assert.equal(searchNorwegianResearch({...search,query:"Maskinens"}).matches.length,0);
+ const nav=previewNorwegianEvidence({search,editorialApproval:true});assert.equal(nav.status,"evidence_candidates_ready");assert.equal(nav.record.candidates.length,1);assert.equal(nav.record.candidates[0].originalText,f.blocks[0].text);assert.equal(nav.verifiedObservations,0);
+ const candidate=nav.record.candidates[0];
+ const scientific={...f.review,reviewerRef:"synthetic-scientific-reviewer",assessment:{...f.review.assessment,locators:[{blockId:candidate.blockId,blockSha256:candidate.blockSha256,offset:0,length:candidate.originalText.length,quote:candidate.originalText}]}};
+ const assess={search,navigationDigest:nav.navigationDigest,reviewDigest:corrected.reviewDigest,review:scientific,editorialApproval:true};
+ const assessed=reviewNavigatedEvidence(assess);assert.equal(assessed.status,"scientific_review_candidate");assert.equal(assessed.verifiedObservations,0);assert.equal(assessed.publicationAllowed,false);
+ assert.equal(reviewNavigatedEvidence({...assess,navigationDigest:"0".repeat(64)}).status,"blocked");
+ assert.equal(reviewNavigatedEvidence({...assess,review:{...scientific,assessment:{...scientific.assessment,locators:[{...scientific.assessment.locators[0],quote:candidate.norwegianText}]}}}).status,"blocked");
+ assert.equal(previewNorwegianEvidence({search,editorialApproval:false}).status,"blocked");
+ const rd=assessed.scientificReview.reviewDigest;
+ const events=[{id:"nav-v1",claim:"nav-claim",scope:"heat",action:"register",expected:null,statement:scientific.claim,dependsOn:[],evidenceRef:"initial",reviewRef:"initial-review",reason:"synthetic fixture"},{id:"nav-derived-v1",claim:"nav-derived",scope:"heat",action:"register",expected:null,statement:"Synthetic derived conclusion.",dependsOn:["nav-v1"],evidenceRef:"initial",reviewRef:"initial-review",reason:"synthetic dependency"}];
+ const subscriptions=[{claim:"nav-claim",product:"AHA",item:"source"},{claim:"nav-derived",product:"AHA",item:"derived"}];
+ const impact={assessment:assess,expectedScientificReviewDigest:rd,events,subscriptions,binding:{claim:"nav-claim",version:"nav-v1",scope:"heat",reviewDigest:rd},editorialApproval:true};
+ const awaiting=await previewNavigatedKnowledgeImpact(impact);assert.equal(awaiting.status,"review_required");assert.equal(awaiting.canonicalWrite,false);
+ const decisionImpact={id:"nav-v2",action:"contest",reviewDigest:rd,reviewRef:"independent-impact-review",reviewerRef:"synthetic-independent",reason:"Synthetic counterevidence review."};
+ const change=await previewNavigatedKnowledgeImpact({...impact,decision:decisionImpact});assert.equal(change.status,"revision_preview");assert.equal(change.changes.find(x=>x.claim==="nav-claim").to.status,"contested");assert.equal(change.changes.find(x=>x.claim==="nav-derived").to.status,"stale");assert.equal(change.notices.length,2);assert.equal(change.reopened.length,2);assert.equal(change.canonicalWrite,false);assert.equal(events.length,2);
+ assert.equal((await previewNavigatedKnowledgeImpact({...impact,decision:{...decisionImpact,reviewerRef:scientific.reviewerRef}})).status,"blocked");
+ assert.equal((await previewNavigatedKnowledgeImpact({...impact,expectedScientificReviewDigest:"0".repeat(64)})).status,"blocked");
+ assert.equal((await previewNavigatedKnowledgeImpact({...impact,binding:{...impact.binding,version:"missing"}})).status,"blocked");
+
+
  assert.equal(searchNorwegianResearch({...search,archiveBindings:[{...binding,recordDigest:"0".repeat(64)}]}).status,"blocked");
  const {norwegianText,norwegianSection,...anchor}=decision;
  const held=previewCorrectedTranslation({...review,decisions:[{...anchor,action:"hold"}]});assert.equal(held.status,"language_review_partial");assert.equal(held.counts.held,1);assert.equal(held.display.display[0].displayStatus,"original-untranslated");
@@ -812,3 +832,5 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
 });
 
 import {registerNorwegianReview,searchNorwegianResearch} from "../server/ahaResearchNorwegianLibrary.js";
+
+import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowledgeImpact} from "../server/ahaResearchNorwegianEvidence.js";
