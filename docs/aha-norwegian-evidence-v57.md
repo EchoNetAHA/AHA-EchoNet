@@ -1,0 +1,3 @@
+# V57 – fra norsk forskningssøk til originalbasert vitenskapelig vurdering
+
+Norske språkreviderte søketreff gjenåpner eksakte originalavsnitt og bindes til en egen navigasjonsdigest, kildehash, arkivdigest og avsnittsanker. Ingen vitenskapelige påstander genereres av søket. En separat eksplisitt vurdering kan bare bruke nøyaktige originale tekstutdrag fra de valgte treffene, og sendes gjennom eksisterende fulltekstkontroll for forskningsspørsmål, scope, evidensstyrke og kildebelegg. Endret søk, norsk tekst som sitat eller feil kilde avvises. Resultatet er en kandidat for uavhengig vurdering, ikke et godkjent funn. Ingen nye kilde- eller modellkall. Syntetiske regresjoner; ikke aktivert i produksjon. Bygger på V56.
