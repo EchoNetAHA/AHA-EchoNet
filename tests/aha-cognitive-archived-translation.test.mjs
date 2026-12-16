@@ -22,3 +22,25 @@ test("archived translation reopens a pinned pilot, resumes across rounds and rej
  assert.equal((await runArchivedTranslationRound({...args,archiveOptions:{...archiveOptions,expectedReport:{...report,receipt:{...report.receipt,sha256:"0".repeat(64)}}}})).status,"blocked");
  assert.equal(translationCalls,2);
 });
+
+import {runPersistentTranslation} from "../scripts/run-aha-persistent-translation.mjs";
+import {writeFile,chmod} from "node:fs/promises";
+test("persistent private translation CLI retains drafts and rejects changed plan",async t=>{
+ const directory=await mkdtemp(join(tmpdir(),"aha-persistent-translation-"));t.after(()=>rm(directory,{recursive:true,force:true}));
+ const report=await runPublicFulltextPilot({directory,approved:true,restoreVerifiedPilot:true,usePinnedPmcid:true,fetcher:async url=>{const r=new Response(xml,{headers:{"content-type":"application/xml"}});Object.defineProperty(r,"url",{value:url});return r;}});
+ await writeFile(join(directory,"verified-report.json"),JSON.stringify(report),{mode:0o600});
+ for(const name of ["targeted-discovery.sqlite","fulltext.sqlite"])await chmod(join(directory,name),0o600);
+ const imageId="sha256:"+"a".repeat(64);let calls=0;
+ const args={directory,imageId,operatorApproved:true,maxBlocks:1,adapterFactory:()=>async b=>{calls++;return {norwegianText:"Syntetisk norsk utkast.",norwegianSection:b.originalSection.map(()=>"Resultater")};}};
+ const p=await runPersistentTranslation({...args,action:"plan"});assert.equal(p.status,"awaiting_translation_approval");
+ const opts={...args,approvalDigest:p.approvalDigest};
+ const prev=process.umask(0o077);
+ try{
+ assert.equal((await runPersistentTranslation({...opts,action:"round",approvalDigest:"0".repeat(64)})).status,"blocked");
+ assert.equal((await runPersistentTranslation({...opts,action:"round"})).status,"pending");
+ assert.equal((await runPersistentTranslation({...opts,action:"round"})).status,"drafts_ready");
+ assert.equal((await runPersistentTranslation({...opts,action:"round"})).processed,0);
+ const a=await runPersistentTranslation({...opts,action:"export"}),b=await runPersistentTranslation({...opts,action:"export"});
+ assert.equal(a.status,"private_drafts_exported");assert.deepEqual(a,b);assert.equal(calls,2);
+ }finally{process.umask(prev);}
+});
