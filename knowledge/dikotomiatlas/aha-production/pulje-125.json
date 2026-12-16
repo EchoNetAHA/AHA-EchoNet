@@ -1,0 +1,570 @@
+{
+  "schema": "aha_atlas_pulse_v1",
+  "batch": 125,
+  "theme": "Målekvalitet, måleinvarians og undersøkelsesfeil",
+  "status": "editorial_draft",
+  "origin": "AHA original production",
+  "source_evidence": [
+    {
+      "title": "Christensen og Guillemin, COSMIN Terminology from a European Rheumatology Perspective",
+      "url": "https://oml.eular.org/glossary/",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "National Academies (2025), Measuring Meaningful Outcomes for Adult Hearing Health Interventions, kap. 6",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK616589/?report=printable",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Measurement Invariance Testing Works (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331746/",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "AAPOR, Standard Definitions",
+      "url": "https://aapor.org/standards-and-ethics/standard-definitions/",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "articles": [
+    {
+      "id": "general:reliabilitet_validitet",
+      "kind": "general",
+      "poles": [
+        "Reliabilitet",
+        "Validitet"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Reliabilitet gjelder hvor pålitelig en måling er; validitet gjelder om tolkningen av måleresultatet er egnet for det aktuelle formålet.",
+      "example": "En vekt gir samme verdi hver gang, men viser systematisk for mye.",
+      "example_origin": "constructed",
+      "nuance": "Stabilitet alene viser ikke at en måling er gyldig.",
+      "analysis_question": "Hva viser de gjentatte like verdiene først og fremst?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "National Academies (2025), Measuring Meaningful Outcomes for Adult Hearing Health Interventions, kap. 6",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK616589/?report=printable",
+          "section": "Scientific acceptability, Table 6-1",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:test_retest_bedommersamsvar",
+      "kind": "general",
+      "poles": [
+        "Test–retest-reliabilitet",
+        "Bedømmerreliabilitet"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Den første gjelder stabilitet ved gjentatt måling av en uendret egenskap, den andre samsvar mellom bedømmere.",
+      "example": "To lærere vurderer samme tekst uavhengig.",
+      "example_origin": "constructed",
+      "nuance": "Enighet mellom lærere sier ikke alene om vurderingen ville vært stabil neste uke.",
+      "analysis_question": "Hva undersøkes når lærerne vurderer samme tekst?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "National Academies (2025), Measuring Meaningful Outcomes for Adult Hearing Health Interventions, kap. 6",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK616589/?report=printable",
+          "section": "Scientific acceptability",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:innholdsvaliditet_strukturvaliditet",
+      "kind": "general",
+      "poles": [
+        "Innholdsvaliditet",
+        "Strukturvaliditet"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Innholdsvaliditet angår hvilke sider av begrepet spørsmålene dekker; strukturvaliditet angår om måleskåren avspeiler begrepets dimensjoner.",
+      "example": "En trivselsskala utelater sosial tilhørighet, selv om faktorstrukturen ser ryddig ut.",
+      "example_origin": "constructed",
+      "nuance": "En god faktorstruktur erstatter ikke faglig vurdering av hva instrumentet dekker.",
+      "analysis_question": "Hva er særlig truet når tilhørighet mangler?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "National Academies (2025), Measuring Meaningful Outcomes for Adult Hearing Health Interventions, kap. 6",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK616589/?report=printable",
+          "section": "Table 6-1",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:reflektiv_formativ_maalemodell",
+      "kind": "general",
+      "poles": [
+        "Reflektiv målemodell",
+        "Formativ målemodell"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "I en reflektiv modell behandles indikatorer som utslag av en underliggende egenskap; i en formativ modell bidrar indikatorene til å definere samlemålet.",
+      "example": "En indeks for levekår settes sammen av bolig, inntekt og utdanning.",
+      "example_origin": "constructed",
+      "nuance": "Indikatorer i en formativ modell trenger ikke samvariere sterkt.",
+      "analysis_question": "Hvilken modell passer til den beskrevne konstruksjonen av levekårsindeksen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Christensen og Guillemin, COSMIN Terminology from a European Rheumatology Perspective",
+          "url": "https://oml.eular.org/glossary/",
+          "section": "Internal consistency",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:endimensjonalitet_intern_konsistens",
+      "kind": "general",
+      "poles": [
+        "Endimensjonalitet",
+        "Intern konsistens"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Endimensjonalitet gjelder om indikatorene kan forstås langs én underliggende dimensjon. Intern konsistens gjelder deres statistiske sammenheng.",
+      "example": "Et spørreskjema blander motivasjon og trivsel, og spørsmålene samvarierer likevel.",
+      "example_origin": "constructed",
+      "nuance": "Sterk intern konsistens er ikke alene belegg for én dimensjon.",
+      "analysis_question": "Hva kan ikke sluttes bare fra høy intern konsistens?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Christensen og Guillemin, COSMIN Terminology from a European Rheumatology Perspective",
+          "url": "https://oml.eular.org/glossary/",
+          "section": "Internal consistency",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:endringssensitivitet_endringstolkning",
+      "kind": "general",
+      "poles": [
+        "Endringssensitivitet",
+        "Tolkning av endring"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Endringssensitivitet gjelder målets evne til å fange opp en endring i egenskapen. Tolkning gjelder hva endringens størrelse betyr i praksis.",
+      "example": "En skala registrerer bedre leseferdighet, men læreren må avgjøre om forbedringen er pedagogisk viktig.",
+      "example_origin": "constructed",
+      "nuance": "En påvist endring er ikke automatisk praktisk viktig.",
+      "analysis_question": "Hva undersøker læreren når forbedringens betydning vurderes?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Christensen og Guillemin, COSMIN Terminology from a European Rheumatology Perspective",
+          "url": "https://oml.eular.org/glossary/",
+          "section": "Responsiveness",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:minste_paavisbare_betydningsfulle_endring",
+      "kind": "general",
+      "poles": [
+        "Minste påvisbare endring",
+        "Minste betydningsfulle endring"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Påvisbar endring knyttes til måleusikkerheten; betydningsfull endring knyttes til et relevant praktisk kriterium.",
+      "example": "En skåre øker mer enn måleusikkerheten, men endringen er for liten til å påvirke elevens hverdag.",
+      "example_origin": "constructed",
+      "nuance": "Tersklene besvarer forskjellige spørsmål og kan være ulike.",
+      "analysis_question": "Hvilken terskel tar utgangspunkt i måleusikkerheten?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "National Academies (2025), Measuring Meaningful Outcomes for Adult Hearing Health Interventions, kap. 6",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK616589/?report=printable",
+          "section": "Evaluating a measure’s responsiveness, distribution-based methods",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:konfigural_metrisk_invarians",
+      "kind": "general",
+      "poles": [
+        "Konfigural invarians",
+        "Metrisk invarians"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Ved konfigural invarians brukes samme faktormønster i gruppene; metrisk invarians krever i tillegg like faktorladninger i den aktuelle modellen.",
+      "example": "To grupper knytter spørsmålene til samme faktor, men ett spørsmål har ulik faktorladning.",
+      "example_origin": "constructed",
+      "nuance": "Lik modellstruktur er ikke det samme som like målerelasjoner.",
+      "analysis_question": "Hvilken ytterligere betingelse undersøker metrisk invarians?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Measurement Invariance Testing Works (2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331746/",
+          "section": "Introduction, Table 1",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:metrisk_skalar_invarians",
+      "kind": "general",
+      "poles": [
+        "Metrisk invarians",
+        "Skalar invarians"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Metrisk invarians begrenser faktorladningene til å være like; skalar invarians legger i en modell for kontinuerlige indikatorer til like intercept.",
+      "example": "To grupper har like faktorladninger, men ett spørsmål har ulikt intercept ved samme faktornivå.",
+      "example_origin": "constructed",
+      "nuance": "Sammenligning av latente gjennomsnitt krever ytterligere modellbetingelser utover metrisk invarians.",
+      "analysis_question": "Hva er den ekstra betingelsen i denne modellen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Measurement Invariance Testing Works (2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331746/",
+          "section": "Introduction, Table 1",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:skalar_streng_invarians",
+      "kind": "general",
+      "poles": [
+        "Skalar invarians",
+        "Streng invarians"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Streng invarians legger til likhet i residualvarianser i modellen for kontinuerlige indikatorer.",
+      "example": "To gruppers faktorladninger og intercept er like, men målenes residualvarianser er forskjellige.",
+      "example_origin": "constructed",
+      "nuance": "Skalar invarians alene innebærer ikke nødvendigvis lik målepresisjon.",
+      "analysis_question": "Hva undersøkes i tillegg ved streng invarians?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Measurement Invariance Testing Works (2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331746/",
+          "section": "Introduction, Table 1",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:dekningsfeil_frafallsfeil",
+      "kind": "general",
+      "poles": [
+        "Dekningsfeil",
+        "Frafallsfeil"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Dekningsfeil kan oppstå når utvalgsrammen ikke når deler av målgruppen. Frafallsfeil kan oppstå når svarere og ikke-svarere i utvalget skiller seg på relevante måter.",
+      "example": "En undersøkelse mangler noen adresser i registeret; flere av de inviterte svarer heller ikke.",
+      "example_origin": "constructed",
+      "nuance": "Begge feilkildene kan påvirke konklusjonen, men oppstår på ulike trinn.",
+      "analysis_question": "Hvilken feilkilde gjelder manglende adresser i registeret?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "AAPOR, Standard Definitions",
+          "url": "https://aapor.org/standards-and-ethics/standard-definitions/",
+          "section": "Background",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    },
+    {
+      "id": "general:svarprosent_frafallsskjevhet",
+      "kind": "general",
+      "poles": [
+        "Svarprosent",
+        "Frafallsskjevhet"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Svarprosent oppsummerer deltakelsen etter en definert beregningsregel. Frafallsskjevhet angår avvik som følger av relevant forskjell mellom svarere og ikke-svarere.",
+      "example": "To undersøkelser har samme svarprosent, men bare den ene mangler mange personer fra en særlig relevant gruppe.",
+      "example_origin": "constructed",
+      "nuance": "Svarprosent alene avgjør ikke hvor stor frafallsskjevheten er.",
+      "analysis_question": "Hva kan ikke bestemmes ut fra svarprosent alene?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "AAPOR, Standard Definitions",
+          "url": "https://aapor.org/standards-and-ethics/standard-definitions/",
+          "section": "Background",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-125.json"
+    }
+  ],
+  "questions": [
+    {
+      "id": "soc125-q01",
+      "prompt": "Reliabilitet – Validitet: Hva viser de gjentatte like verdiene først og fremst?",
+      "options": [
+        "Repeterbarhet",
+        "At målet er uten systematisk feil",
+        "At alle mulige tolkninger er gyldige"
+      ],
+      "correct_index": 0,
+      "explanation": "Repeterbarhet. Stabilitet alene viser ikke at en måling er gyldig."
+    },
+    {
+      "id": "soc125-q02",
+      "prompt": "Test–retest-reliabilitet – Bedømmerreliabilitet: Hva undersøkes når lærerne vurderer samme tekst?",
+      "options": [
+        "Test–retest-reliabilitet",
+        "Bedømmerreliabilitet",
+        "Målpopulasjonens størrelse"
+      ],
+      "correct_index": 1,
+      "explanation": "Bedømmerreliabilitet. Enighet mellom lærere sier ikke alene om vurderingen ville vært stabil neste uke."
+    },
+    {
+      "id": "soc125-q03",
+      "prompt": "Innholdsvaliditet – Strukturvaliditet: Hva er særlig truet når tilhørighet mangler?",
+      "options": [
+        "Bedømmerreliabilitet",
+        "Utvalgsrammens størrelse",
+        "Innholdsvaliditet"
+      ],
+      "correct_index": 2,
+      "explanation": "Innholdsvaliditet. En god faktorstruktur erstatter ikke faglig vurdering av hva instrumentet dekker."
+    },
+    {
+      "id": "soc125-q04",
+      "prompt": "Reflektiv målemodell – Formativ målemodell: Hvilken modell passer til den beskrevne konstruksjonen av levekårsindeksen?",
+      "options": [
+        "Formativ målemodell",
+        "Reflektiv modell per definisjon",
+        "Test–retest-måling"
+      ],
+      "correct_index": 0,
+      "explanation": "Formativ målemodell. Indikatorer i en formativ modell trenger ikke samvariere sterkt."
+    },
+    {
+      "id": "soc125-q05",
+      "prompt": "Endimensjonalitet – Intern konsistens: Hva kan ikke sluttes bare fra høy intern konsistens?",
+      "options": [
+        "At indikatorene samvarierer",
+        "At skalaen har én dimensjon",
+        "At statistiske sammenhenger kan beregnes"
+      ],
+      "correct_index": 1,
+      "explanation": "At skalaen har én dimensjon. Sterk intern konsistens er ikke alene belegg for én dimensjon."
+    },
+    {
+      "id": "soc125-q06",
+      "prompt": "Endringssensitivitet – Tolkning av endring: Hva undersøker læreren når forbedringens betydning vurderes?",
+      "options": [
+        "Kun målets tekniske sensitivitet",
+        "Om eleven var med i utvalgsrammen",
+        "Tolkning av endring"
+      ],
+      "correct_index": 2,
+      "explanation": "Tolkning av endring. En påvist endring er ikke automatisk praktisk viktig."
+    },
+    {
+      "id": "soc125-q07",
+      "prompt": "Minste påvisbare endring – Minste betydningsfulle endring: Hvilken terskel tar utgangspunkt i måleusikkerheten?",
+      "options": [
+        "Minste påvisbare endring",
+        "Minste betydningsfulle endring",
+        "Svarprosenten"
+      ],
+      "correct_index": 0,
+      "explanation": "Minste påvisbare endring. Tersklene besvarer forskjellige spørsmål og kan være ulike."
+    },
+    {
+      "id": "soc125-q08",
+      "prompt": "Konfigural invarians – Metrisk invarians: Hvilken ytterligere betingelse undersøker metrisk invarians?",
+      "options": [
+        "Bare likt antall deltakere",
+        "Like faktorladninger",
+        "Identiske individuelle svar"
+      ],
+      "correct_index": 1,
+      "explanation": "Like faktorladninger. Lik modellstruktur er ikke det samme som like målerelasjoner."
+    },
+    {
+      "id": "soc125-q09",
+      "prompt": "Metrisk invarians – Skalar invarians: Hva er den ekstra betingelsen i denne modellen?",
+      "options": [
+        "Samme gruppestørrelse",
+        "Like latente gjennomsnitt",
+        "Like intercept"
+      ],
+      "correct_index": 2,
+      "explanation": "Like intercept. Sammenligning av latente gjennomsnitt krever ytterligere modellbetingelser utover metrisk invarians."
+    },
+    {
+      "id": "soc125-q10",
+      "prompt": "Skalar invarians – Streng invarians: Hva undersøkes i tillegg ved streng invarians?",
+      "options": [
+        "Likhet i residualvarianser",
+        "Om spørsmålene har samme språk alene",
+        "Om gruppenes gjennomsnitt er identiske"
+      ],
+      "correct_index": 0,
+      "explanation": "Likhet i residualvarianser. Skalar invarians alene innebærer ikke nødvendigvis lik målepresisjon."
+    },
+    {
+      "id": "soc125-q11",
+      "prompt": "Dekningsfeil – Frafallsfeil: Hvilken feilkilde gjelder manglende adresser i registeret?",
+      "options": [
+        "Frafallsfeil blant inviterte",
+        "Dekningsfeil",
+        "Bedømmerreliabilitet"
+      ],
+      "correct_index": 1,
+      "explanation": "Dekningsfeil. Begge feilkildene kan påvirke konklusjonen, men oppstår på ulike trinn."
+    },
+    {
+      "id": "soc125-q12",
+      "prompt": "Svarprosent – Frafallsskjevhet: Hva kan ikke bestemmes ut fra svarprosent alene?",
+      "options": [
+        "At en deltakelsesindikator kan beregnes",
+        "At svarprosent kan rapporteres",
+        "Størrelsen på frafallsskjevheten"
+      ],
+      "correct_index": 2,
+      "explanation": "Størrelsen på frafallsskjevheten. Svarprosent alene avgjør ikke hvor stor frafallsskjevheten er."
+    }
+  ],
+  "checks": {
+    "active_and_preview_articles_compared": 1446,
+    "archived_articles_compared": 78,
+    "exact_normalized_pair_duplicates": 0,
+    "id_collisions": 0,
+    "answer_positions": [
+      4,
+      4,
+      4
+    ]
+  },
+  "limitations": [
+    "Faglige rammeverk fra helsemåling brukes som metodiske analogier; eksemplene er konstruerte, ikke empirisk dokumenterte.",
+    "Måleinvarians gjelder angitt kontinuerlig faktormodell, ikke universelle vilkår for alle målemodeller.",
+    "Eksakt samsvarskontroll utelukker ikke tematisk overlapping.",
+    "V20 er ikke aktivert."
+  ]
+}
