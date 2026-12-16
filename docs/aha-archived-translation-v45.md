@@ -1,0 +1,5 @@
+# V45 – gjenåpnet originalarkiv til norsk utkastkø
+
+Broen gjenåpner de to eksisterende SQLite-journalene uten kildeinnhenting eller checkpoint-import. Den krever den aktuelle fulltekstkvitteringen og identiske avsnittsankre, verifiserer den pinnede kildesøkrapporten og bygger en eksplisitt godkjenningsdigest for oversettelseskøen. Maks åtte avsnitt per runde; avbrudd og utkast behandles av V41. Ingen originaltekst logges eller publiseres. Bruker må selv velge privat journalplassering og betrodd lokal adapter, samt gjennomgå utkast separat. Ingen modell er installert gjennom denne broen. Syntetisk test verifiserer to runder, null nye kildeforespørsler og blokkering ved endret kvittering. V45 bygger på #1639; V40-arkiveksport og V44-Argos er separate pakker.
+
+V46: CI 49763633110 viste 79/79 i handoff-testpakken, men den nye arkivbrotesten var ikke eksplisitt kjørt. Legger inn et eget CI-steg og relevante endringstriggere. Godkjenning krever grønt resultat for dette steget, ikke bare grønn overordnet arbeidsflyt. Ingen endring i kildedata eller oversettelsesvilkår.

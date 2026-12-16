@@ -755,3 +755,47 @@ test("Norwegian display preserves original archive anchors and keeps translation
  assert.equal(previewNorwegianResearchText({...args,translation:{...translation,blocks:[{...translation.blocks[0],blockSha256:"0".repeat(64)}]}}).status,"blocked");
  assert.equal(reopenNorwegianResearchText({archiveContext:f.archiveContext,record:{...p.record,blocks:[{...p.record.blocks[0],norwegianText:"Endret"}]},expectedDigest:p.translationDigest,editorialApproval:true}).status,"blocked");
 });
+
+import {previewTranslationQueue,runTranslationRound,exportTranslationDrafts,reviewTranslationDrafts} from "../server/ahaResearchTranslationQueue.js";
+test("local translation drafts survive restart and require separate exact review",async t=>{
+ const f=await fulltextReviewFixture(t),dir=await mkdtemp(join(tmpdir(),"aha-translation-queue-"));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const input={archiveContext:f.archiveContext,blockIds:f.blocks.map(b=>b.id),translatorRef:"synthetic-local-translator",reviewRef:"synthetic-plan",editorialApproval:true};
+ const p=previewTranslationQueue(input);assert.equal(p.status,"awaiting_translation_approval");
+ let calls=0;const args={readCurrent:async()=>input,approvalDigest:p.approvalDigest,filename:join(dir,"drafts.sqlite"),operatorApproved:true,localAdapterApproved:true,translateLocal:async b=>{calls++;return {norwegianText:"Syntetisk oversettelse.",norwegianSection:b.originalSection.map(()=>"Resultater")};}};
+ assert.equal((await runTranslationRound({...args,localAdapterApproved:false})).status,"blocked");assert.equal(calls,0);
+ const a=await runTranslationRound(args);assert.equal(a.status,"drafts_ready");assert.equal(a.processed,f.blocks.length);
+ const b=await runTranslationRound(args);assert.equal(b.processed,0);assert.equal(calls,f.blocks.length);
+ const d=exportTranslationDrafts({input,approvalDigest:p.approvalDigest,filename:args.filename,operatorApproved:true});assert.equal(d.status,"drafts_awaiting_review");assert.equal(d.record.blocks[0].blockSha256,f.blocks[0].sha256);assert.equal(d.publicationAllowed,false);
+ const review={input,approvalDigest:p.approvalDigest,filename:args.filename,expectedDraftDigest:d.draftDigest,reviewerRef:"synthetic-reviewer",editorialApproval:true};
+ assert.equal(reviewTranslationDrafts({...review,reviewerRef:input.translatorRef}).status,"blocked");
+ assert.equal(reviewTranslationDrafts({...review,expectedDraftDigest:"0".repeat(64)}).status,"blocked");
+ const approved=reviewTranslationDrafts(review);assert.equal(approved.status,"norwegian_display_ready");assert.equal(approved.display[0].originalText,f.blocks[0].text);assert.equal(approved.publicationAllowed,false);
+});
+test("failed local translation reservation is held and never blindly retried",async t=>{
+ const f=await fulltextReviewFixture(t),dir=await mkdtemp(join(tmpdir(),"aha-translation-held-"));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const input={archiveContext:f.archiveContext,blockIds:f.blocks.map(b=>b.id),translatorRef:"synthetic-local",reviewRef:"synthetic-plan",editorialApproval:true};
+ const p=previewTranslationQueue(input);let calls=0;
+ const args={readCurrent:async()=>input,approvalDigest:p.approvalDigest,filename:join(dir,"drafts.sqlite"),operatorApproved:true,localAdapterApproved:true,translateLocal:async()=>{calls++;throw Error("synthetic failure");}};
+ assert.equal((await runTranslationRound(args)).status,"review_required");
+ assert.equal((await runTranslationRound(args)).status,"review_required");assert.equal(calls,1);
+ assert.equal((await runTranslationRound({...args,readCurrent:async()=>({...input,translatorRef:"changed"})})).status,"blocked");assert.equal(calls,1);
+});
+
+import {previewLanguageReview,previewCorrectedTranslation} from "../server/ahaResearchLanguageReview.js";
+test("language reviewer can correct or hold anchored machine drafts without rewriting originals",async t=>{
+ const f=await fulltextReviewFixture(t),dir=await mkdtemp(join(tmpdir(),"aha-language-review-"));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const input={archiveContext:f.archiveContext,blockIds:f.blocks.map(b=>b.id),translatorRef:"synthetic-machine",reviewRef:"synthetic-plan",editorialApproval:true};
+ const p=previewTranslationQueue(input),filename=join(dir,"drafts.sqlite");
+ const args={input,approvalDigest:p.approvalDigest,filename,operatorApproved:true};
+ assert.equal((await runTranslationRound({...args,readCurrent:async()=>input,localAdapterApproved:true,translateLocal:async b=>({norwegianText:"Maskinens utkast.",norwegianSection:b.originalSection.map(()=>"Resultater")})})).status,"drafts_ready");
+ const draft=exportTranslationDrafts(args),reviewArgs={...args,expectedDraftDigest:draft.draftDigest,editorialApproval:true};
+ const preview=previewLanguageReview(reviewArgs);assert.equal(preview.status,"language_review_ready");assert.equal(preview.blocks[0].originalText,f.blocks[0].text);
+ const b=preview.blocks[0],decision={blockId:b.blockId,blockSha256:b.blockSha256,machineDraftSha256:b.machineDraftSha256,action:"correct",reason:"Syntetisk språkrettelse.",norwegianText:"Redaksjonelt rettet tekst.",norwegianSection:b.originalSection.map(()=>"Resultater")};
+ const review={...reviewArgs,reviewerRef:"synthetic-editor",decisions:[decision]};
+ const corrected=previewCorrectedTranslation(review);assert.equal(corrected.status,"language_review_complete");assert.equal(corrected.counts.corrected,1);assert.equal(corrected.display.display[0].displayText,"Redaksjonelt rettet tekst.");assert.equal(corrected.display.display[0].originalText,f.blocks[0].text);assert.equal(corrected.publicationAllowed,false);
+ assert.equal(exportTranslationDrafts(args).draftDigest,draft.draftDigest);
+ const {norwegianText,norwegianSection,...anchor}=decision;
+ const held=previewCorrectedTranslation({...review,decisions:[{...anchor,action:"hold"}]});assert.equal(held.status,"language_review_partial");assert.equal(held.counts.held,1);assert.equal(held.display.display[0].displayStatus,"original-untranslated");
+ const accepted=previewCorrectedTranslation({...review,decisions:[{...anchor,action:"accept"}]});assert.equal(accepted.counts.accepted,1);assert.equal(accepted.display.display[0].displayText,"Maskinens utkast.");
+ for(const change of [{reviewerRef:input.translatorRef},{expectedDraftDigest:"0".repeat(64)},{decisions:[]},{decisions:[{...decision,machineDraftSha256:"0".repeat(64)}]},{decisions:[{...decision,norwegianText:"Maskinens utkast."}]},{editorialApproval:false}])assert.equal(previewCorrectedTranslation({...review,...change}).status,"blocked");
+});

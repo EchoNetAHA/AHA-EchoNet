@@ -35,5 +35,8 @@ const manifest=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-
 assert.equal(manifest.patch.blob,blob);
 assert.equal(manifest.baseline.blob,patch.baseline.blob);
 assert.ok(fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8").includes('new URL("../'+manifest.candidate.path+'",import.meta.url)'));
-assert.equal(manifest.status,"inactive_pending_editorial_approval");
+assert.equal(manifest.status,"editorial_approved_for_activation");
+assert.equal(manifest.editorial_approval.approved,true);
+assert.equal(manifest.editorial_approval.patch_blob,manifest.patch.blob);
+assert.equal(manifest.editorial_approval.candidate_blob,manifest.candidate.blob);
 console.log("Editorial review packet matches exact patch; V17 preserved; V18 proposed activation pointer verified.");

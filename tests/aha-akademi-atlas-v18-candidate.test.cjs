@@ -3,7 +3,10 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require(
 const {applyCandidate}=require("../scripts/apply-atlas-v17-editorial-candidate.cjs");
 const m=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-16-v18/UPDATE_MANIFEST.json","utf8"));
 const read=x=>{const bytes=fs.readFileSync(x.path);assert.equal(crypto.createHash("sha1").update(Buffer.from("blob "+bytes.length+"\0")).update(bytes).digest("hex"),x.blob);return bytes;};
-assert.equal(m.status,"inactive_pending_editorial_approval");
+assert.equal(m.status,"editorial_approved_for_activation");
+assert.equal(m.editorial_approval.approved,true);
+assert.equal(m.editorial_approval.patch_blob,m.patch.blob);
+assert.equal(m.editorial_approval.candidate_blob,m.candidate.blob);
 const base=JSON.parse(read(m.baseline)),patch=JSON.parse(read(m.patch)),candidateBytes=read(m.candidate),candidate=JSON.parse(candidateBytes);
 assert.equal(patch.status,"draft_not_approved_for_activation");
 assert.equal(candidateBytes.toString("utf8"),JSON.stringify(applyCandidate(base,patch))+"\n");

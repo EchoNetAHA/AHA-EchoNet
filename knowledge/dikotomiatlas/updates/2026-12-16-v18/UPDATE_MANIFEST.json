@@ -1,7 +1,7 @@
 {
   "schema": "aha_atlas_editorial_release_candidate_v1",
   "revision": "V18",
-  "status": "inactive_pending_editorial_approval",
+  "status": "editorial_approved_for_activation",
   "baseline": {
     "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
     "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
@@ -29,7 +29,7 @@
     "missing_analysis_metadata": 0
   },
   "limitations": [
-    "No explicit editorial approval yet; no runtime activation or merge of this candidate before approval.",
+    "User explicitly approved activation with documented source limitations on 2026-12-16; public release requires successful CI, merge, deploy and live verification.",
     "Final published IPCC full-volume section 4.6, printed p.108, now verified by direct text and page image; the earlier adopted-report PDF image remains unavailable. Prior source records preserve their historical verification status.",
     "Source fields and metadata coverage do not establish blanket factual verification."
   ],
@@ -49,6 +49,14 @@
     ],
     "scope": "Mitigation and adaptation may yield benefits or trade-offs with other sustainable development goals; both depend on context and implementation scale. This supports the existing editorial nuance, not a claim that the IPCC defines this dichotomy.",
     "historical_records": "The pinned patch and V18 candidate remain byte-identical. The earlier PDF-image limitation in those historical records is superseded for the final published report by this manifest entry.",
-    "editorial_approval": false
+    "editorial_approval": true
+  },
+  "editorial_approval": {
+    "approved": true,
+    "date": "2026-12-16",
+    "scope": "37 article edits and 3 quiz edits in V18, with documented source limitations and V17 preserved",
+    "user_statement": "Jeg godkjenner V18 med de dokumenterte kildebegrensningene. Integrer, publiser og verifiser produksjonen.",
+    "patch_blob": "e4f3d495e5076840ea832aca6758a7cd205360f0",
+    "candidate_blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
   }
 }
