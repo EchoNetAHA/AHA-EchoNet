@@ -1,0 +1,50 @@
+{
+  "schema": "aha_atlas_pulse_release_candidate_v1",
+  "revision": "V20",
+  "status": "editorial_preview_not_active",
+  "baseline": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "5ea42a17946b4080cf2cd636656259986f544343"
+  },
+  "pulse": {
+    "path": "knowledge/dikotomiatlas/aha-production/pulje-125.json",
+    "blob": "921aeb6a3ffdfbee0ab7755ec1bf301c6335ccbd"
+  },
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v20/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "b08a777400ab1274d400202e6c1af229ef69c3b1"
+  },
+  "counts": {
+    "articles": 1458,
+    "questions": 1323,
+    "candidates": 3302,
+    "new_articles": 12,
+    "new_questions": 12,
+    "answer_positions": [
+      441,
+      441,
+      441
+    ]
+  },
+  "archive_comparison": {
+    "revision": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+    "batches": [
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "articles": 78,
+    "exact_id_and_normalized_pair_collisions": 0,
+    "question_id_collisions": 0
+  },
+  "limitations": [
+    "Faglige rammeverk fra helsemåling brukes som metodiske analogier; eksemplene er konstruerte, ikke empirisk dokumenterte.",
+    "Måleinvarians gjelder angitt kontinuerlig faktormodell, ikke universelle vilkår for alle målemodeller.",
+    "Eksakt samsvarskontroll utelukker ikke tematisk overlapping.",
+    "V20 er ikke aktivert."
+  ]
+}
