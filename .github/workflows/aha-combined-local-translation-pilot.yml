@@ -1,0 +1,50 @@
+name: AHA combined original archive and local translation pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/run-aha-combined-translation-pilot.mjs'
+      - '.github/workflows/aha-combined-local-translation-pilot.yml'
+  workflow_dispatch:
+    inputs:
+      acknowledgement:
+        required: true
+        type: string
+        description: RUN_ONE_ARCHIVED_ARTICLE
+permissions:
+  contents: read
+concurrency:
+  group: aha-combined-translation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/combined-local-translation-v48-20261216') || (github.event_name == 'workflow_dispatch' && inputs.acknowledgement == 'RUN_ONE_ARCHIVED_ARTICLE') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Verify archive bridge and local adapter contract
+        run: node --test tests/aha-cognitive-archived-translation.test.mjs tests/aha-cognitive-argos-adapter.test.mjs tests/aha-cognitive-public-fulltext-pilot.test.mjs
+      - name: Prepare exact public model using pinned model checksum
+        run: docker build -t aha-argos-combined:local tools/aha-argos
+      - name: Retrieve one approved article and translate all anchored paragraphs
+        env:
+          AHA_COMBINED_TRANSLATION_PILOT: RUN_ONE_ARCHIVED_ARTICLE
+        run: |
+          set -euo pipefail
+          umask 077
+          export AHA_ARGOS_IMAGE="$(docker image inspect --format '{{.Id}}' aha-argos-combined:local)"
+          node scripts/run-aha-combined-translation-pilot.mjs "$RUNNER_TEMP/aha-combined-private"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: aha-combined-translation-summary
+          path: ${{ runner.temp }}/aha-combined-private/combined-summary.json
+          retention-days: 14
+      - name: Remove private runner journals
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/aha-combined-private"
