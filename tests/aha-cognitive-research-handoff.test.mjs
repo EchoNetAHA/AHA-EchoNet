@@ -742,3 +742,16 @@ test("status export contains actual durable round history and bounded budget onl
  assert.ok(!JSON.stringify(x).includes(f.filename));assert.ok(!JSON.stringify(x).includes("synthetic-schedule"));
  assert.equal(exportResearchOperation({...f,operatorApproved:false}).status,"blocked");
 });
+
+import {previewNorwegianResearchText,reopenNorwegianResearchText} from "../server/ahaResearchNorwegianTranslation.js";
+test("Norwegian display preserves original archive anchors and keeps translation separate",async t=>{
+ const f=await fulltextReviewFixture(t),b=f.blocks[0],translation={language:"nb-NO",sourceSha256:f.review.sourceSha256,archiveDigest:f.review.archiveDigest,translatorRef:"synthetic-translator",reviewerRef:"synthetic-language-review",reviewed:true,blocks:[{blockId:b.id,blockSha256:b.sha256,norwegianText:"Kun syntetisk artikkeltekst.",norwegianSection:["Resultater"]}]};
+ const args={archiveContext:f.archiveContext,translation,editorialApproval:true},p=previewNorwegianResearchText(args);
+ assert.equal(p.status,"norwegian_display_ready");assert.equal(p.display[0].displayText,"Kun syntetisk artikkeltekst.");assert.equal(p.display[0].originalText,b.text);assert.equal(p.display[0].quoteAuthority,"original-only");assert.equal(p.coverage.untranslated,0);assert.equal(p.verifiedObservations,0);
+ assert.deepEqual(reopenNorwegianResearchText({archiveContext:f.archiveContext,record:p.record,expectedDigest:p.translationDigest,editorialApproval:true}),p);
+ const fallback=previewNorwegianResearchText({...args,translation:{...translation,blocks:[]}});
+ assert.equal(fallback.display[0].displayStatus,"original-untranslated");assert.equal(fallback.display[0].displayText,b.text);assert.equal(fallback.coverage.untranslated,1);
+ assert.equal(previewNorwegianResearchText({...args,translation:{...translation,reviewerRef:translation.translatorRef}}).status,"blocked");
+ assert.equal(previewNorwegianResearchText({...args,translation:{...translation,blocks:[{...translation.blocks[0],blockSha256:"0".repeat(64)}]}}).status,"blocked");
+ assert.equal(reopenNorwegianResearchText({archiveContext:f.archiveContext,record:{...p.record,blocks:[{...p.record.blocks[0],norwegianText:"Endret"}]},expectedDigest:p.translationDigest,editorialApproval:true}).status,"blocked");
+});
