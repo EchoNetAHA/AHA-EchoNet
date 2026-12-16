@@ -51,7 +51,8 @@
     "ordskatt_39",
     "ordskatt_40",
     "ordskatt_41",
-    "ordskatt_42"
+    "ordskatt_42",
+    "ordskatt_43"
   ],
   "entries": [
     {
@@ -96672,6 +96673,1007 @@
           }
         ]
       }
+    },
+    {
+      "id": "sp-02325",
+      "headword": "roste",
+      "original_forms": [
+        "roste"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Ved eldre brygging: silingskar, halmfilter i karet eller maltmassen som vørteren trekkes ut av.",
+      "sources": [
+        {
+          "title": "NAOB – roste",
+          "url": "https://naob.no/ordbok/roste_2",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Norrønt hrosti, beslektet med rist.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – roste",
+            "url": "https://naob.no/ordbok/roste_2",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02326",
+      "headword": "rostekar",
+      "original_forms": [
+        "rostekar"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bryggeredskap der vørter ble filtrert gjennom halm.",
+      "sources": [
+        {
+          "title": "NAOB – rostekar",
+          "url": "https://naob.no/ordbok/rostekar",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet er substantivet roste.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rostekar",
+            "url": "https://naob.no/ordbok/rostekar",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02327",
+      "headword": "mask",
+      "original_forms": [
+        "mask"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fast maltrest etter utskilling av vørter, ofte brukt som husdyrfôr.",
+      "sources": [
+        {
+          "title": "NAOB – mask",
+          "url": "https://naob.no/ordbok/mask_1",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra østfrisisk mask.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mask",
+            "url": "https://naob.no/ordbok/mask_1",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02328",
+      "headword": "mesk",
+      "original_forms": [
+        "mesk"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Betegnelse for mask i bryggerfaget.",
+      "sources": [
+        {
+          "title": "NAOB – mesk",
+          "url": "https://naob.no/ordbok/mesk",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk mēsch, meisch, om ugjæret maltsaft.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mesk",
+            "url": "https://naob.no/ordbok/mesk",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02329",
+      "headword": "mungåt",
+      "original_forms": [
+        "mungåt",
+        "mungått"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk betegnelse for innenlandsk, hjemmebrygget øl i norrøn tid.",
+      "sources": [
+        {
+          "title": "NAOB – mungåt",
+          "url": "https://naob.no/ordbok/mung%C3%A5t",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eller etter norrønt mungát, dannet av munr og gát.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mungåt",
+            "url": "https://naob.no/ordbok/mung%C3%A5t",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02330",
+      "headword": "mjød",
+      "original_forms": [
+        "mjød"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drikk fremstilt av honning og vann gjennom gjæring.",
+      "sources": [
+        {
+          "title": "NAOB – mjød",
+          "url": "https://naob.no/ordbok/mj%C3%B8d",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Norrønt mjǫðr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – mjød",
+            "url": "https://naob.no/ordbok/mj%C3%B8d",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02331",
+      "headword": "einerlåg",
+      "original_forms": [
+        "einerlåg"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avkok av einer, også kalt briskelåg.",
+      "sources": [
+        {
+          "title": "NAOB – einerlåg",
+          "url": "https://naob.no/ordbok/einerl%C3%A5g",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02332",
+      "headword": "humlelåg",
+      "original_forms": [
+        "humlelåg"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Avkok av humle.",
+      "sources": [
+        {
+          "title": "NAOB – humlelåg",
+          "url": "https://naob.no/ordbok/humlel%C3%A5g",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02333",
+      "headword": "ølbolle",
+      "original_forms": [
+        "ølbolle"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell trebolle til servering av øl, ofte dekorert.",
+      "sources": [
+        {
+          "title": "NAOB – ølbolle",
+          "url": "https://naob.no/ordbok/%C3%B8lbolle",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02334",
+      "headword": "ølhøne",
+      "original_forms": [
+        "ølhøne"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Høneformet trekar som fløt i ølbollen og fungerte som øse eller drikkekar.",
+      "sources": [
+        {
+          "title": "NAOB – ølhøne",
+          "url": "https://naob.no/ordbok/%C3%B8lh%C3%B8ne",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02335",
+      "headword": "bryggekar",
+      "original_forms": [
+        "bryggekar"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk, stort kar, gjerne av tre, brukt til ølgjæring.",
+      "sources": [
+        {
+          "title": "NAOB – bryggekar",
+          "url": "https://naob.no/ordbok/bryggekar",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02336",
+      "headword": "maltøl",
+      "original_forms": [
+        "maltøl"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Øl med malt som eneste karbohydratkilde.",
+      "sources": [
+        {
+          "title": "NAOB – maltøl",
+          "url": "https://naob.no/ordbok/malt%C3%B8l",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02337",
+      "headword": "lettøl",
+      "original_forms": [
+        "lettøl"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Øl med lavt alkoholinnhold.",
+      "sources": [
+        {
+          "title": "NAOB – lettøl",
+          "url": "https://naob.no/ordbok/lett%C3%B8l",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02338",
+      "headword": "ølgjær",
+      "original_forms": [
+        "ølgjær"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for gjærsopper brukt i ølproduksjon.",
+      "sources": [
+        {
+          "title": "NAOB – ølgjær",
+          "url": "https://naob.no/ordbok/%C3%B8lgj%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02339",
+      "headword": "overgjær",
+      "original_forms": [
+        "overgjær"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bryggergjær som stiger til overflaten ved avsluttet gjæring.",
+      "sources": [
+        {
+          "title": "NAOB – overgjær",
+          "url": "https://naob.no/ordbok/overgj%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02340",
+      "headword": "undergjær",
+      "original_forms": [
+        "undergjær"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bryggergjær som legger seg på bunnen etter gjæring.",
+      "sources": [
+        {
+          "title": "NAOB – undergjær",
+          "url": "https://naob.no/ordbok/undergj%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av under- og gjær.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – undergjær",
+            "url": "https://naob.no/ordbok/undergj%C3%A6r",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02341",
+      "headword": "ølgang",
+      "original_forms": [
+        "ølgang"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Gjæring eller gang som oppstår under ølbryggingen.",
+      "sources": [
+        {
+          "title": "NAOB – ølgang",
+          "url": "https://naob.no/ordbok/%C3%B8lgang",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02342",
+      "headword": "drank",
+      "original_forms": [
+        "drank"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Restprodukt fra brennevinsproduksjon, brukt som fôr; også sjelden om drikk.",
+      "sources": [
+        {
+          "title": "NAOB – drank",
+          "url": "https://naob.no/ordbok/drank",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra nedertysk drank, opprinnelig drikk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – drank",
+            "url": "https://naob.no/ordbok/drank",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02343",
+      "headword": "gjær",
+      "original_forms": [
+        "gjær"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stoff med gjærsopper som omdanner sukker til blant annet karbondioksid og alkohol.",
+      "sources": [
+        {
+          "title": "NAOB – gjær",
+          "url": "https://naob.no/ordbok/gj%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Norrønt gerð, påvirket av nedertysk gere og tysk Gäre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gjær",
+            "url": "https://naob.no/ordbok/gj%C3%A6r",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02344",
+      "headword": "brygg",
+      "original_forms": [
+        "brygg"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drikk under brygging eller det ferdige bryggede produktet.",
+      "sources": [
+        {
+          "title": "NAOB – brygg",
+          "url": "https://naob.no/ordbok/brygg_1",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til verbet brygge.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brygg",
+            "url": "https://naob.no/ordbok/brygg_1",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02345",
+      "headword": "brygge",
+      "original_forms": [
+        "brygge"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremstille øl eller mjød ved brygging.",
+      "sources": [
+        {
+          "title": "NAOB – brygge",
+          "url": "https://naob.no/ordbok/brygge_1",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fellesgermansk verb; sammenlign norrønt brugginn, mellomnorsk bryggja og engelsk brew.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brygge",
+            "url": "https://naob.no/ordbok/brygge_1",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02346",
+      "headword": "brygger",
+      "original_forms": [
+        "brygger"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som brygger øl, eller driver et bryggeri.",
+      "sources": [
+        {
+          "title": "NAOB – brygger",
+          "url": "https://naob.no/ordbok/brygger",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av brygge med -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – brygger",
+            "url": "https://naob.no/ordbok/brygger",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02347",
+      "headword": "bryggeri",
+      "original_forms": [
+        "bryggeri"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Virksomhet eller fabrikk for ølproduksjon.",
+      "sources": [
+        {
+          "title": "NAOB – bryggeri",
+          "url": "https://naob.no/ordbok/bryggeri",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av brygge med -eri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bryggeri",
+            "url": "https://naob.no/ordbok/bryggeri",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02348",
+      "headword": "humle",
+      "original_forms": [
+        "humle"
+      ],
+      "batches": [
+        "ordskatt_43"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tilsette humle under ølbrygging.",
+      "sources": [
+        {
+          "title": "NAOB – humle",
+          "url": "https://naob.no/ordbok/humle_3",
+          "verification": "verified",
+          "checked_on": "2026-12-16",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "mat",
+          "historie_og_samfunn",
+          "arkitektur_og_håndverk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Til substantivet humle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – humle",
+            "url": "https://naob.no/ordbok/humle_3",
+            "verification": "verified",
+            "checked_on": "2026-12-16",
+            "supports": "etymology"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
@@ -96755,7 +97757,8 @@
     "ordskatt_39": "Ordskatten – skogbruk, tømmerfløting, sagbruk og trelast",
     "ordskatt_40": "Ordskatten – mølledrift, kornbehandling og bakerhåndverk",
     "ordskatt_41": "Ordskatten – seterdrift, ysting og smørproduksjon",
-    "ordskatt_42": "Ordskatten – slakting, speking, salting, røyking og matkonservering"
+    "ordskatt_42": "Ordskatten – slakting, speking, salting, røyking og matkonservering",
+    "ordskatt_43": "Ordskatten – ølbrygging, maltproduksjon, gjæring og tradisjonelle drikker"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
