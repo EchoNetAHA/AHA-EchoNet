@@ -43,6 +43,6 @@ try{
  assert.deepEqual(fs.readFileSync(patch.baseline.path),bytes);
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
 const runtime=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
-assert.ok(runtime.includes(`new URL("../${patch.baseline.path}",import.meta.url)`),"V17 remains active");
+assert.ok(runtime.includes(`new URL("../knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",import.meta.url)`),"V18 proposed activation pointer");
 assert.ok(!runtime.includes("editorial-candidate-patch"),"draft must not enter runtime");
-console.log("V17 editorial candidate: 37 article edits, 3 quiz edits, all IDs preserved, 7 malformed patches and 3 unsafe CLI operations rejected; V17 remains active.");
+console.log("V17 editorial candidate: 37 article edits, 3 quiz edits, all IDs preserved, 7 malformed patches and 3 unsafe CLI operations rejected; V17 preserved.");
