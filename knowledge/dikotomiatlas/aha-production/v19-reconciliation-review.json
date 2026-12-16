@@ -1,0 +1,413 @@
+{
+  "schema": "aha_atlas_v19_reconciliation_review_v1",
+  "revision": "V19",
+  "date": "2026-12-16",
+  "status": "editorial_draft",
+  "activation": "not_activated",
+  "base": {
+    "commit": "d241d151bbf23a9e41ed5c7296da0f8c6ea854a8",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+  },
+  "historical": {
+    "pr": 1439,
+    "head": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+    "path": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json",
+    "blob": "cc43b5a998949df65d4d18d4f67ab85ba70cd8ba",
+    "phase_125b": {
+      "path": "knowledge/dikotomiatlas/aha-production/semantic-review-phase-125b.json",
+      "blob": "6bad02c137c00156227120ae3c474429375a83e4"
+    },
+    "phase_125c": {
+      "path": "knowledge/dikotomiatlas/aha-production/archive-reconciliation-phase-125c.json",
+      "blob": "e819b25503e1ab050ab3eb933da595f66b2aa1e2"
+    }
+  },
+  "protected": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+    },
+    {
+      "path": "docs/atlas-v17-editorial-candidate-patch.json",
+      "blob": "e4f3d495e5076840ea832aca6758a7cd205360f0"
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+    }
+  ],
+  "source_archives": [
+    {
+      "pulse": 117,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-117.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 118,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-118.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 119,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-119.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 120,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-120.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 121,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-121.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 122,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-122.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 123,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-123.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "articles": 6,
+      "questions": 6
+    }
+  ],
+  "article_reviews": [
+    {
+      "id": "general:mannheim_immanent_ekspressiv_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:mannheim_immanent_dokumentarisk_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:mannheim_ekspressiv_dokumentarisk_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:schuetz_hverdag_drom",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta."
+    },
+    {
+      "id": "general:schuetz_hverdag_fantasi",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta."
+    },
+    {
+      "id": "general:schuetz_drom_fantasi",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta.",
+      "changes": {
+        "analysis_question": {
+          "before": "Hvilken provins illustreres av våken forestilling i eksemplet?",
+          "after": "Hvilken meningsprovins gjelder våken forestilling, til forskjell fra drøm under søvn?"
+        }
+      }
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_typifisering",
+      "source_additions": [
+        {
+          "title": "Berger & Luckmann, The Social Construction of Reality – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "1966-utdrag, s. 51–55, 59–61; Society as a Human Product",
+          "checked_on": "2026-12-16",
+          "claim": "Gjentakelse kan bli vane også individuelt; gjensidige typifiseringer av vanepregede handlinger og aktørtyper kjennetegner institusjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte tekstutdrag knytter gjensidig typifisering til vanedannelse; den individuelle vanen er ikke alene en institusjon."
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_institusjonalisering",
+      "source_additions": [
+        {
+          "title": "Berger & Luckmann, The Social Construction of Reality – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "1966-utdrag, s. 51–55, 59–61; Society as a Human Product",
+          "checked_on": "2026-12-16",
+          "claim": "Gjentakelse kan bli vane også individuelt; gjensidige typifiseringer av vanepregede handlinger og aktørtyper kjennetegner institusjoner."
+        },
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2.1–2.2",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller institusjonalisering og legitimering; forfatterne argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Nyere teori avgrenses til artikkelens egen tese om legitimering og institusjonalisering; ikke en generell påstand om makt.",
+      "changes": {
+        "nuance": {
+          "before": "Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår.",
+          "after": "En nyere teoretisk videreutvikling skiller legitimering fra institusjonalisering og argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering. Dette er en videreutvikling av Berger og Luckmann, ikke deres opprinnelige definisjon."
+        }
+      }
+    },
+    {
+      "id": "general:berger_luckmann_typifisering_legitimering",
+      "source_additions": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2.1–2.2",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller institusjonalisering og legitimering; forfatterne argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Definisjon og korrekt svar støttes av drøftingen av Berger og Luckmann; ikke en normativ garanti."
+    },
+    {
+      "id": "general:schuetz_ekspert_velinformert_borger",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_ekspert_hverdagsaktor",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_velinformert_borger_hverdagsaktor",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_fremmed_hjemvendt",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte sekundærtekst med henvisning til Schütz' essays; fortolkningskrise er et redaksjonelt uttrykk."
+    },
+    {
+      "id": "general:schuetz_vant_tenkning_fortolkningskrise",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte sekundærtekst med henvisning til Schütz' essays; fortolkningskrise er et redaksjonelt uttrykk."
+    },
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Konsistens, subjektiv fortolkning og adekvans er tre krav, ikke en uttømmende todeling."
+    }
+  ],
+  "quiz_edits": [
+    {
+      "id": "hg-archive-soc117-q06",
+      "changes": {
+        "prompt": {
+          "before": "Drømmeverden (Schütz) – Fantasiens verden (Schütz): Hvilken provins illustreres av våken forestilling i eksemplet?",
+          "after": "Drømmeverden (Schütz) – Fantasiens verden (Schütz): Hvilken meningsprovins gjelder våken forestilling, til forskjell fra drøm under søvn?"
+        }
+      }
+    },
+    {
+      "id": "hg-archive-soc117-q08",
+      "changes": {
+        "explanation": {
+          "before": "Institusjonalisering (Berger og Luckmann). Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår.",
+          "after": "Institusjonalisering (Berger og Luckmann). Gjensidige typifiseringer av innarbeidet handling og aktørtyper danner grunnlaget; nyere teori skiller dette fra legitimering."
+        }
+      }
+    }
+  ],
+  "counts": {
+    "base_articles": 1434,
+    "base_questions": 1299,
+    "new_articles": 80,
+    "new_questions": 80,
+    "archive_articles": 78,
+    "aha_candidates": 2,
+    "combined_articles": 1514,
+    "combined_questions": 1379,
+    "provisional_axes": 1512,
+    "answer_positions": [
+      460,
+      460,
+      459
+    ],
+    "fresh_passage_review": 15,
+    "prior_passage_only": 1,
+    "excerpt_only_remaining": 64,
+    "remapped_archive_questions": 12
+  },
+  "limitations": [
+    "New V19 review covers specific passages and corresponding conceptual claims/quiz answers, not full original works or all 80 entries.",
+    "64 remaining archive entries still rely only on retrieved search excerpts; the Goodhart candidate has prior passage evidence, not freshly rechecked.",
+    "The historical phase 125D semantic overlay is provisional, not activated; do not claim 1512 definitive axes.",
+    "V18 remains active; separate editorial approval and all required checks are necessary for any V19 runtime activation.",
+    "Original source archives and historical evidence records remain byte-identical; no new History Go production or synchronization."
+  ],
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v19-candidate/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "21677be583859fc0ac8994c8f05338676d0261d1",
+    "sha256": "2fa04675e0a0eb4579b0591a9b5699579cc4337b666c76f1d8d4ad3010a77dd6"
+  }
+}

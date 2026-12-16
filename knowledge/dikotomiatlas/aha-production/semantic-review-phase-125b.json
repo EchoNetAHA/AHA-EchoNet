@@ -1,0 +1,412 @@
+{
+  "schema": "aha_atlas_semantic_reconciliation_v1",
+  "phase": "125B",
+  "status": "editorial_review_pending_activation",
+  "baseline": {
+    "active": "AHA V17",
+    "active_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+    "history_commit": "0e0fa499b6e1b5b9b1caf3293f6e67ae9496a15a",
+    "history_blob": "91702a5cf4962f0b758c565186d9f593d8ceb0f2",
+    "phase125_report_blob": "fe2ae066c1da87417a6251c6f3e0d2ac069ecc81",
+    "active_articles": 1434,
+    "active_questions": 1299,
+    "history_articles": 1500,
+    "history_questions": 1365
+  },
+  "reconciliation": {
+    "common": 1422,
+    "identical": 1410,
+    "common_differences": [
+      {
+        "id": "general:moralsk_disiplin_moralsk_autonomi_durkheim",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralsk_disiplin_gruppetilknytning_durkheim",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralsk_gruppetilknytning_autonomi_durkheim",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralsk_regelfolging_personlig_ansvar_bauman",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralsk_vurdering_adiaphorisering",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:intern_ekstern_kritikk_verdsettingsorden",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:verdsettingsprove_kompromiss",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:marked_industriell_verdsettingsorden",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:sivil_domestisk_verdsettingsorden",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:inspirasjon_berommelse_verdsettingsorden",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralske_kulturelle_grenser_lamont",
+        "fields": [
+          "editorial_source"
+        ]
+      },
+      {
+        "id": "general:moralske_sosiookonomiske_grenser_lamont",
+        "fields": [
+          "editorial_source"
+        ]
+      }
+    ],
+    "active_only": [
+      "general:sterke_svake_band_granovetter",
+      "general:bandstyrke_brofunksjon",
+      "general:nettverksmessig_rekkevidde_faktisk_formidling",
+      "general:meglerposisjon_nettverkslukning_burt",
+      "general:strukturelt_hull_meglerrolle",
+      "general:informasjonsfordel_samordningsfordel",
+      "general:homofili_heterofili_nettverk",
+      "general:likhet_kontaktmulighet_homofili",
+      "general:relasjonsdannelse_relasjonsopplosning_homofili",
+      "general:sosial_kapital_humankapital_coleman",
+      "general:forpliktelser_informasjonskanaler_coleman",
+      "general:nettverkslukning_sosiale_normer_coleman"
+    ],
+    "history_only": [
+      "general:mannheim_immanent_ekspressiv_mening",
+      "general:mannheim_immanent_dokumentarisk_mening",
+      "general:mannheim_ekspressiv_dokumentarisk_mening",
+      "general:schuetz_hverdag_drom",
+      "general:schuetz_hverdag_fantasi",
+      "general:schuetz_drom_fantasi",
+      "general:berger_luckmann_vanedannelse_typifisering",
+      "general:berger_luckmann_vanedannelse_institusjonalisering",
+      "general:berger_luckmann_typifisering_legitimering",
+      "general:merton_vitenskapelig_felleseie_hemmelighold",
+      "general:merton_enkeltoppdagelse_flere_oppdagelser",
+      "general:merton_bidrag_omdomme_anerkjennelse",
+      "general:rosa_teknologisk_sosial_endringsakselerasjon",
+      "general:rosa_teknologisk_akselerasjon_livstempo",
+      "general:rosa_sosial_endring_livstempo",
+      "general:rosa_synkronisering_desynkronisering",
+      "general:thompson_oppgaveorientert_klokkeregulert_arbeid",
+      "general:thompson_sammenvevd_adskilt_arbeid_sosialt_liv",
+      "general:elias_naturprosesser_sosiale_tidsreferanser",
+      "general:elias_sosial_individuell_tidsorientering",
+      "general:adam_tidspunkt_varighet",
+      "general:adam_tempo_varighet",
+      "general:adam_rekkefolge_tidspunkt",
+      "general:adam_tidsramme_tempo",
+      "general:lefebvre_romlig_praksis_romrepresentasjoner",
+      "general:lefebvre_romrepresentasjoner_representasjonsrom",
+      "general:lefebvre_romlig_praksis_representasjonsrom",
+      "general:simmel_romlig_naerhet_sosial_avstand",
+      "general:simmel_romlig_adskillelse_forbindelse",
+      "general:simmel_romlig_lukking_aapning",
+      "general:massey_avgrenset_relasjonell_stedsforstaaelse",
+      "general:massey_mobilitet_kontroll_strommer",
+      "general:massey_igangsetting_mottak_strommer",
+      "general:soja_romlig_dualisme_tredjerom",
+      "general:soja_romlig_urettferdighet_utfall_prosess",
+      "general:soja_tjenestefordeling_faktisk_tilgang",
+      "general:abbott_diagnose_slutning",
+      "general:abbott_diagnose_behandling",
+      "general:abbott_slutning_behandling",
+      "general:abbott_jurisdiksjonskrav_oppgavedeling",
+      "general:abbott_eksklusiv_delt_jurisdiksjon",
+      "general:freidson_kunnskapsgrunnlag_kvalifikasjonsbevis",
+      "general:freidson_profesjonsutdanning_arbeidsdeling",
+      "general:freidson_arbeidsmarked_karrierelop",
+      "general:larson_markedsskjerming_statusheving",
+      "general:larson_utdanningsstandardisering_markedskontroll",
+      "general:larson_ekspertise_markedsskjerming",
+      "general:larson_markedsprofesjon_byrakratisk_profesjon",
+      "general:beck_velstandsfordeling_risikofordeling",
+      "general:beck_moderniseringsgevinst_bivirkning",
+      "general:beck_ulik_eksponering_bumerangeffekt",
+      "general:douglas_faremangfold_risikoseleksjon",
+      "general:douglas_risikoseleksjon_skyldplassering",
+      "general:douglas_teknisk_estimat_kulturell_fortolkning",
+      "general:giddens_ekstern_produsert_risiko",
+      "general:giddens_risikoreduksjon_ny_usikkerhet",
+      "general:giddens_tillit_abstrakt_system_direkte_kjennskap",
+      "general:luhmann_beslutningstaker_berort",
+      "general:luhmann_risikobeslutning_realisert_skade",
+      "general:luhmann_risikoobservasjon_observasjon_av_observator",
+      "general:mannheim_gruppebundet_tenkning_frittsvevende_intelligentsia",
+      "general:mannheim_delperspektiv_relasjonell_syntese",
+      "general:mannheim_eksistensiell_bundethet_gruppetilknytning",
+      "general:berger_luckmann_sedimentering_tradisjon",
+      "general:berger_luckmann_objektiv_subjektiv_virkelighet",
+      "general:berger_luckmann_vedlikehold_transformasjon_subjektiv",
+      "general:berger_luckmann_identitet_kroppslig_organisme",
+      "general:schuetz_ekspert_velinformert_borger",
+      "general:schuetz_ekspert_hverdagsaktor",
+      "general:schuetz_velinformert_borger_hverdagsaktor",
+      "general:schuetz_fremmed_hjemvendt",
+      "general:schuetz_vant_tenkning_fortolkningskrise",
+      "general:kramer_gruppeinformasjon_motsetningsslutning",
+      "general:kramer_oppfattet_gruppeseparasjon_intergruppekonflikt",
+      "general:turner_komparativ_normativ_tilpasning",
+      "general:haslam_naturgitthet_entitativitet",
+      "general:levendusky_faktisk_opplevd_polarisering",
+      "general:gaertner_fellesgruppe_dobbelidentitet"
+    ],
+    "union_ids": 1512,
+    "warning": "ID-union er ikke antall selvstendige eller publiserte artikler. Arkivet må avstemmes separat."
+  },
+  "decisions": [
+    {
+      "ids": [
+        "conflict:tempo_vs_kvalitet",
+        "meta:kvalitet_vs_tempo"
+      ],
+      "decision": "shared_axis_distinct_provenance",
+      "canonical_id": "conflict:tempo_vs_kvalitet",
+      "legacy_context_id": "meta:kvalitet_vs_tempo",
+      "rationale": "Begge beskriver avveiningen mellom arbeidshastighet og resultatets egenskaper. Metateksten har eget redaksjonelt opphav, men ingen selvstendig teoretisk distinksjon i gjeldende ordlyd. Vis én felles akse med konflikt- og metakontekst; behold separate kildehistorikker. Ikke påstå at opprinnelige samtaler er identiske.",
+      "canonical_text": "Arbeidshastighet og resultatkvalitet kan stå i en praktisk spenning når tid og ressurser er begrenset. Bedre arbeidsflyt kan samtidig forbedre begge. Skillet er ikke en nødvendig motsetning.",
+      "contexts": [
+        "Civication: praktiske arbeidsvilkår og avveininger.",
+        "Metateori: hvilke kriterier organisasjoner prioriterer når arbeid bedømmes."
+      ],
+      "active_ids": [
+        "conflict:tempo_vs_kvalitet",
+        "meta:kvalitet_vs_tempo"
+      ],
+      "archive_only_ids": []
+    },
+    {
+      "ids": [
+        "general:foersteordens_andreordens_konstruksjoner_schutz",
+        "general:forsteordens_andreordens_konstruksjon"
+      ],
+      "decision": "canonical_alias",
+      "canonical_id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "legacy_id": "general:forsteordens_andreordens_konstruksjon",
+      "rationale": "Samme distinksjon hos Schütz; begge eksempler og kilder beholdes. Tidligere ID fra pulje 108 velges som kanonisk. De to eksisterende spørsmålene må beholdes som historikk; senere pedagogisk revisjon kan gjøre det andre til en anvendelsesoppgave.",
+      "canonical_text": "Førsteordenskonstruksjoner betegner aktørenes meningsdannelse i hverdagen. Andreordenskonstruksjoner er samfunnsforskerens analytiske konstruksjoner av denne meningsverdenen. Forskeren skal både ta aktørenes forståelse på alvor og opprettholde et selvstendig vitenskapelig analyseperspektiv.",
+      "verified_sources": [
+        "https://plato.stanford.edu/entries/schutz/",
+        "https://iep.utm.edu/schutz/"
+      ],
+      "quiz_ids": [
+        "soc108-q5",
+        "soc113-q08"
+      ],
+      "quiz_revision_candidate": {
+        "id": "soc113-q08",
+        "prompt": "Beboere beskriver en gate som utrygg. En forsker analyserer hvordan denne forståelsen dannes. Hvilken av de to konstruksjonene er forskerens analyse?",
+        "options": [
+          "Beboernes førsteordenskonstruksjon",
+          "Forskerens andreordenskonstruksjon",
+          "En ufortolket fysisk observasjon"
+        ],
+        "correct_index": 1,
+        "explanation": "Andreordenskonstruksjonen er forskerens begrepslige analyse av aktørenes egne fortolkninger."
+      },
+      "active_ids": [
+        "general:foersteordens_andreordens_konstruksjoner_schutz",
+        "general:forsteordens_andreordens_konstruksjon"
+      ],
+      "archive_only_ids": []
+    },
+    {
+      "ids": [
+        "general:vanedannelse_typifisering",
+        "general:berger_luckmann_vanedannelse_typifisering"
+      ],
+      "decision": "retain_both_cross_reference",
+      "rationale": "Generell typifisering kategoriserer erfaring; gjensidig typifisering innebærer at aktører deler typifiseringer av handlinger og aktører. En individuell vane kan eksistere uten slik gjensidighet.",
+      "scope": [
+        {
+          "id": "general:vanedannelse_typifisering",
+          "focus": "Rutinedannelse versus kategorisering av erfaring."
+        },
+        {
+          "id": "general:berger_luckmann_vanedannelse_typifisering",
+          "focus": "Individuell rutinedannelse versus intersubjektiv gjensidighet og institusjonell ordning."
+        }
+      ],
+      "verified_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/"
+      ],
+      "quiz_ids": [
+        "soc108-q10",
+        "soc117-q07"
+      ],
+      "active_ids": [
+        "general:vanedannelse_typifisering"
+      ],
+      "archive_only_ids": [
+        "general:berger_luckmann_vanedannelse_typifisering"
+      ]
+    }
+  ],
+  "new_candidates": [
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "poles": [
+        "Logisk konsistens (Schütz)",
+        "Adekvansepostulatet (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "filosofi"
+      ],
+      "meaning": "Logisk konsistens gjelder den vitenskapelige modellens indre sammenheng. Adekvansepostulatet gjelder om modellen av handling kan forstås i sammenheng med aktørenes hverdagslige meningsverden.",
+      "example": "En forsker kan formulere en sammenhengende modell av pendleres valg som likevel overser deres egne grunner.",
+      "example_origin": "constructed",
+      "nuance": "Kravene utfyller hverandre; de er ikke logiske motsetninger. Redaksjonell sammenstilling av metodologiske krav.",
+      "analysis_question": "Hvilket krav gjelder modellens forståelighet i lys av aktørenes meningsverden?",
+      "status": "candidate_not_integrated",
+      "external_sources": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage"
+        },
+        {
+          "title": "The Methodological Concept of Adequacy from a Historical Perspective",
+          "url": "https://link.springer.com/article/10.1007/s10746-025-09804-2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage"
+        }
+      ],
+      "quiz": {
+        "id": "phase125-q01",
+        "prompt": "En logisk sammenhengende modell overser hvordan aktørene selv forstår handlingen. Hvilket metodologisk krav er særlig relevant?",
+        "options": [
+          "Adekvansepostulatet",
+          "Kravet om rent numeriske data",
+          "Kravet om logisk konsistens alene"
+        ],
+        "correct_index": 0,
+        "explanation": "Adekvansepostulatet knytter forskerens modell til aktørenes meningsverden."
+      },
+      "kind": "general",
+      "second_example": "En konsistent modell av kunders valg kan overse hva et kjøp betyr for kunden. Konstruert undervisningseksempel."
+    },
+    {
+      "id": "general:indikator_som_maling_indikator_som_styringsmal",
+      "kind": "general",
+      "poles": [
+        "Indikator som måling",
+        "Indikator som styringsmål"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "En indikator kan brukes til å beskrive en prosess eller som kriterium for belønning og styring. Når en indikator blir et mål, kan tilpasninger til målet svekke dens verdi som beskrivelse av den underliggende prosessen.",
+      "example": "Et sykehus bruker ventetid til å oppdage flaskehalser; dersom belønning knyttes ensidig til registrert ventetid, kan måten registreringen gjøres på bli endret uten at pasientforløpet bedres.",
+      "example_origin": "constructed",
+      "second_example": "Et universitet belønner publikasjonsantall; forskere kan prioritere flere korte artikler fremfor en grundig undersøkelse. Konstruert undervisningseksempel.",
+      "nuance": "Goodharts og Campbells prinsipper peker på risiko for målforskyvning og indikatorforvrengning, ikke at alle kvantitative mål er ugyldige. Det er nødvendig å undersøke faktiske insentiver, atferdsendringer og sammenhengen med det underliggende fenomenet.",
+      "analysis_question": "Når kan en indikator miste sin verdi som beskrivelse?",
+      "status": "candidate_not_integrated",
+      "external_sources": [
+        {
+          "title": "When a Measure Becomes a Target, It Ceases to be a Good Measure",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901608/",
+          "evidence": "retrieved_page_passage",
+          "role": "conceptual_framework",
+          "claim": "Indikatorbruk som mål kan endre atferd og svekke indikatorens gyldighet; eksempler fra medisinsk utdanning."
+        }
+      ],
+      "quiz": {
+        "id": "phase125-q02",
+        "prompt": "En virksomhet når måltallet ved å endre registreringen, uten å forbedre tjenesten. Hvilket problem illustrerer dette?",
+        "options": [
+          "At målingen automatisk er mer presis",
+          "At styringsmålet kan forvrenge måleindikatoren",
+          "At alle indikatorer er verdiløse"
+        ],
+        "correct_index": 1,
+        "explanation": "Når et mål påvirker rapporteringsatferden, kan indikatoren bli mindre egnet til å beskrive tjenesten."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "id_collision": false,
+      "pair_collision": false,
+      "quiz_id_collision": false
+    },
+    {
+      "id": "general:indikator_som_maling_indikator_som_styringsmal",
+      "id_collision": false,
+      "pair_collision": false,
+      "quiz_id_collision": false
+    }
+  ],
+  "missing_source_queue": [
+    "general:modell_virkelighet",
+    "general:objektivitet_situert_kunnskap",
+    "general:objektivitet_perspektiv",
+    "general:evidens_hypotese",
+    "general:metodekritikk_vitenskapelig_autoritet",
+    "general:konsensus_kontrovers",
+    "general:finansiering_forskning",
+    "general:makt_sannhet",
+    "general:data_modell",
+    "general:ekspertmakt_offentlighet",
+    "general:institusjon_praksis",
+    "general:ansvar_innovasjon",
+    "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+    "general:tapere_vinnere",
+    "general:fremskritt_kostnader",
+    "general:digital_infrastruktur_fysisk_infrastruktur",
+    "general:globale_effekter_lokale_konsekvenser",
+    "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+    "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+    "general:distribuert_robusthet_sentralisert",
+    "general:overvaking_tillit",
+    "general:kunstig_lys_naturlig",
+    "general:offentlig_ansvar_privat_leveranse",
+    "general:beredskapsmargin_effektivisering",
+    "general:lov_sosial_toleranse"
+  ],
+  "limitations": [
+    "Kun redaksjonell revisjon og dokumentasjon. Ingen endring av V17, historiske blobber, runtime eller quiz.",
+    "Kildepassasjer lest for to kandidater; ikke fulltekstkontroll av hele registeret.",
+    "Eksakt ID- og polkollisjon kontrollert; utvidet semantisk kontroll gjenstår.",
+    "To nye kandidater er ikke tilstrekkelig til å oppnå 1500 aktive faglig selvstendige artikler uten videre avstemming av arkivet."
+  ]
+}
