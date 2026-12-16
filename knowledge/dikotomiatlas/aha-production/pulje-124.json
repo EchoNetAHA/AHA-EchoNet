@@ -1,0 +1,563 @@
+{
+  "schema": "aha_atlas_pulse_v1",
+  "batch": 124,
+  "theme": "Kausal analyse og samfunnsvitenskapelig metode",
+  "status": "editorial_draft",
+  "origin": "AHA original production; 118–123 reserved to preserved History Go archives",
+  "source_evidence": [
+    {
+      "title": "Bulbulia (2024), Methods in causal inference. Part 1: causal diagrams and confounding",
+      "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-1-causal-diagrams-and-confounding/E734F72109F1BE99836E268DF3AA0359",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Igelström mfl. (2022), Causal inference and effect estimation using observational data",
+      "url": "https://jech.bmj.com/content/76/11/960",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bulbulia (2024), Methods in causal inference. Part 3: measurement error and external validity threats",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11588564/",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bulbulia (2024), Methods in causal inference. Part 4: confounding in experiments",
+      "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-4-confounding-in-experiments/570D60A5FCCA007B55427384818C368E",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Causal inference concepts applied to three observational studies in the context of vaccine development (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7882866/",
+      "evidence": "retrieved_page_passage",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "articles": [
+    {
+      "id": "general:observert_kontrafaktisk_utfall",
+      "kind": "general",
+      "poles": [
+        "Observert utfall",
+        "Kontrafaktisk utfall"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Et registrert resultat kan sammenholdes med det resultatet som ville oppstått under et alternativt tiltak.",
+      "example": "En elev får veiledning og leverer en tekst. Hva eleven ville levert uten veiledning, er ikke observert i samme situasjon.",
+      "example_origin": "constructed",
+      "nuance": "Et alternativt utfall er en analytisk størrelse, ikke et ekstra datapunkt.",
+      "analysis_question": "Hvilket utfall mangler i eksemplet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 1: causal diagrams and confounding",
+          "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-1-causal-diagrams-and-confounding/E734F72109F1BE99836E268DF3AA0359",
+          "section": "Part 1, The fundamental problem of causal inference",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:individuell_gjennomsnittlig_kausal_effekt",
+      "kind": "general",
+      "poles": [
+        "Individuell kausal effekt",
+        "Gjennomsnittlig kausal effekt"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Et individuelt virkningsmål gjelder én enhet; et gjennomsnitt gjelder en avgrenset gruppe.",
+      "example": "Et kurs kan hjelpe noen elever mer enn andre selv om den samlede virkningen er positiv.",
+      "example_origin": "constructed",
+      "nuance": "Gjennomsnittet forteller ikke hvem som hadde nytte.",
+      "analysis_question": "Hva kan et positivt gjennomsnitt ikke fastslå?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 1: causal diagrams and confounding",
+          "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-1-causal-diagrams-and-confounding/E734F72109F1BE99836E268DF3AA0359",
+          "section": "Part 1, Identifying causal effects using randomised experiments",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:felles_aarsak_felles_virkning",
+      "kind": "general",
+      "poles": [
+        "Felles årsak",
+        "Felles virkning (kollider)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "En felles årsak ligger oppstrøms for to variabler. En kollider mottar påvirkning fra begge.",
+      "example": "To uavhengige ferdigheter kan begge bidra til opptak. Blant de opptatte kan ferdighetene fremstå som negativt forbundet.",
+      "example_origin": "constructed",
+      "nuance": "Utvalg på en kollider kan skape en sammenheng som ikke fantes i utgangspunktet.",
+      "analysis_question": "Hva er opptak i den beskrevne modellen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 1: causal diagrams and confounding",
+          "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-1-causal-diagrams-and-confounding/E734F72109F1BE99836E268DF3AA0359",
+          "section": "Part 3, Example 4: collider bias",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:total_kontrollert_direkte_effekt",
+      "kind": "general",
+      "poles": [
+        "Total kausal effekt",
+        "Kontrollert direkte effekt"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Totalvirkningen omfatter alle virkningsveier; et kontrollert direkte mål sammenligner tiltak ved fastsatt mediator.",
+      "example": "Et skrivekurs kan påvirke resultatet gjennom øving og andre mekanismer. Forskeren spør også hva kurset betyr ved samme fastsatte øvingsmengde.",
+      "example_origin": "constructed",
+      "nuance": "Vanlig statistisk kontroll er ikke nødvendigvis nok til å identifisere den direkte effekten.",
+      "analysis_question": "Hvilket mål undersøker spørsmålet ved fastsatt øving?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Igelström mfl. (2022), Causal inference and effect estimation using observational data",
+          "url": "https://jech.bmj.com/content/76/11/960",
+          "section": "Mediation",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:effektmodifikasjon_kausal_interaksjon",
+      "kind": "general",
+      "poles": [
+        "Effektmodifikasjon",
+        "Kausal interaksjon"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Effektmodifikasjon gjelder forskjeller mellom undergrupper. Kausal interaksjon gjelder samvirket mellom to eksponeringer.",
+      "example": "En studie sammenligner kursvirkning etter alder; en annen undersøker kombinasjonen av kurs og veiledning.",
+      "example_origin": "constructed",
+      "nuance": "Valg av additiv eller multiplikativ skala har betydning.",
+      "analysis_question": "Hva undersøker sammenligningen av kursvirkning etter alder?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Igelström mfl. (2022), Causal inference and effect estimation using observational data",
+          "url": "https://jech.bmj.com/content/76/11/960",
+          "section": "Effect measure modification",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:egen_eksponering_spillover",
+      "kind": "general",
+      "poles": [
+        "Virkning av egen eksponering",
+        "Spillovervirkning"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "En spillover oppstår når andre enheters eksponering får følger for en enhets utfall.",
+      "example": "En elev uten kurs får hjelp fra en medelev som tok kurset.",
+      "example_origin": "constructed",
+      "nuance": "Ved slike forbindelser må studiedesignet håndtere mulig interferens mellom enhetene.",
+      "analysis_question": "Hva illustrerer hjelpen fra medeleven?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Igelström mfl. (2022), Causal inference and effect estimation using observational data",
+          "url": "https://jech.bmj.com/content/76/11/960",
+          "section": "Identification assumptions, non-interference",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:registrert_tilstand_faktisk_tilstand",
+      "kind": "general",
+      "poles": [
+        "Registrert tilstand",
+        "Faktisk tilstand"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Et mål er en representasjon av en egenskap og kan avvike fra den egenskapen som undersøkes.",
+      "example": "To arkiv registrerer ulike fødselsdatoer for samme person.",
+      "example_origin": "constructed",
+      "nuance": "Målefeil kan påvirke konklusjonen; retningen på skjevheten er ikke gitt.",
+      "analysis_question": "Hva er de motstridende datoene et mulig tegn på?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 3: measurement error and external validity threats",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11588564/",
+          "section": "Terminology; Part 1 measurement error bias",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:uavhengige_korrelerte_maalefeil",
+      "kind": "general",
+      "poles": [
+        "Uavhengige målefeil",
+        "Korrelerte målefeil"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Feil i to registreringer kan opptre uavhengig eller variere sammen.",
+      "example": "Samme defekte klokke gir avvik i både start- og sluttregistreringen.",
+      "example_origin": "constructed",
+      "nuance": "Et felles feilgrunnlag kan skape misvisende statistiske forbindelser.",
+      "analysis_question": "Hvilken type feil er særlig plausibel i klokkeeksemplet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 3: measurement error and external validity threats",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11588564/",
+          "section": "Part 1, Table 3 and Example 3",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:maalpopulasjon_analytisk_utvalg",
+      "kind": "general",
+      "poles": [
+        "Målpopulasjon",
+        "Analytisk utvalg"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Målpopulasjonen avgrenser hvem konklusjonen gjelder; analyseutvalget er enhetene som faktisk inngår i beregningen.",
+      "example": "En kommune ønsker kunnskap om alle elever, men analyserer bare dem som besvarte undersøkelsen.",
+      "example_origin": "constructed",
+      "nuance": "Frafall og ulik virkning mellom grupper kan begrense overførbarheten.",
+      "analysis_question": "Hva er de elevene som faktisk inngår i analysen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 3: measurement error and external validity threats",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11588564/",
+          "section": "Terminology; Part 2, target population restriction bias",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:tildelingseffekt_protokolleffekt",
+      "kind": "general",
+      "poles": [
+        "Tildelingseffekt (ITT)",
+        "Protokolleffekt"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "ITT gjelder virkningen av tildeling. Protokolleffekten gjelder å følge den angitte tiltaksstrategien.",
+      "example": "Et kurs tildeles ved loddtrekning, men enkelte møter ikke opp.",
+      "example_origin": "constructed",
+      "nuance": "Det er ikke nok å sammenligne bare dem som fulgte opplegget for å få et gyldig protokollestimat.",
+      "analysis_question": "Hvilken effekt gjelder opprinnelig tildeling?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 4: confounding in experiments",
+          "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-4-confounding-in-experiments/570D60A5FCCA007B55427384818C368E",
+          "section": "Terminology and conclusion",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:randomisering_utvalg_etter_tildeling",
+      "kind": "general",
+      "poles": [
+        "Tilfeldig tildeling",
+        "Utvalg etter tildeling"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Loddtrekning bestemmer tiltaksgruppe før oppstart. Senere utvalg kan endre sammensetningen av gruppene.",
+      "example": "Forskeren utelater deltakere som ikke fullførte kurset, etter at gruppene ble trukket.",
+      "example_origin": "constructed",
+      "nuance": "Et slikt utvalg kan ødelegge sammenlignbarheten randomiseringen skulle sikre.",
+      "analysis_question": "Hva kan utelatelsen etter oppstart medføre?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Bulbulia (2024), Methods in causal inference. Part 4: confounding in experiments",
+          "url": "https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/methods-in-causal-inference-part-4-confounding-in-experiments/570D60A5FCCA007B55427384818C368E",
+          "section": "Examples of post-treatment selection and conclusion",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    },
+    {
+      "id": "general:positivitet_manglende_overlapp",
+      "kind": "general",
+      "poles": [
+        "Positivitet",
+        "Manglende overlapp"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "vitenskap",
+        "sosiologi"
+      ],
+      "meaning": "Positivitet krever mulighet for begge sammenlignede tiltak ved relevante kovariatverdier. Ved manglende overlapp er en av mulighetene fraværende.",
+      "example": "Alle elever i én bestemt gruppe får samme tiltak; ingen sammenlignbare elever i gruppen får alternativet.",
+      "example_origin": "constructed",
+      "nuance": "En kontrast i denne gruppen krever mer grunnlag eller ekstra modellantakelser.",
+      "analysis_question": "Hvilket identifikasjonsvilkår er truet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Causal inference concepts applied to three observational studies in the context of vaccine development (2021)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7882866/",
+          "section": "Counterfactual reasoning, positivity",
+          "evidence": "retrieved_page_passage",
+          "accessed": "2026-12-16",
+          "role": "conceptual_framework"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/pulje-124.json"
+    }
+  ],
+  "questions": [
+    {
+      "id": "soc124-q01",
+      "prompt": "Observert utfall – Kontrafaktisk utfall: Hvilket utfall mangler i eksemplet?",
+      "options": [
+        "Teksten eleven ville levert uten veiledning",
+        "Den innleverte teksten",
+        "Tidspunktet for innleveringen"
+      ],
+      "correct_index": 0,
+      "explanation": "Teksten eleven ville levert uten veiledning. Et alternativt utfall er en analytisk størrelse, ikke et ekstra datapunkt."
+    },
+    {
+      "id": "soc124-q02",
+      "prompt": "Individuell kausal effekt – Gjennomsnittlig kausal effekt: Hva kan et positivt gjennomsnitt ikke fastslå?",
+      "options": [
+        "At målgruppen kan defineres",
+        "At hver enkelt elev fikk gevinst",
+        "At et gjennomsnitt er et gruppemål"
+      ],
+      "correct_index": 1,
+      "explanation": "At hver enkelt elev fikk gevinst. Gjennomsnittet forteller ikke hvem som hadde nytte."
+    },
+    {
+      "id": "soc124-q03",
+      "prompt": "Felles årsak – Felles virkning (kollider): Hva er opptak i den beskrevne modellen?",
+      "options": [
+        "En felles årsak til ferdighetene",
+        "Et tilfeldig måleavvik",
+        "En felles virkning"
+      ],
+      "correct_index": 2,
+      "explanation": "En felles virkning. Utvalg på en kollider kan skape en sammenheng som ikke fantes i utgangspunktet."
+    },
+    {
+      "id": "soc124-q04",
+      "prompt": "Total kausal effekt – Kontrollert direkte effekt: Hvilket mål undersøker spørsmålet ved fastsatt øving?",
+      "options": [
+        "Kontrollert direkte effekt",
+        "Total effekt uten mediatorbegrensning",
+        "Observert variasjon i øving"
+      ],
+      "correct_index": 0,
+      "explanation": "Kontrollert direkte effekt. Vanlig statistisk kontroll er ikke nødvendigvis nok til å identifisere den direkte effekten."
+    },
+    {
+      "id": "soc124-q05",
+      "prompt": "Effektmodifikasjon – Kausal interaksjon: Hva undersøker sammenligningen av kursvirkning etter alder?",
+      "options": [
+        "En felles årsak per definisjon",
+        "Effektmodifikasjon",
+        "Samvirket av to tildelte tiltak"
+      ],
+      "correct_index": 1,
+      "explanation": "Effektmodifikasjon. Valg av additiv eller multiplikativ skala har betydning."
+    },
+    {
+      "id": "soc124-q06",
+      "prompt": "Virkning av egen eksponering – Spillovervirkning: Hva illustrerer hjelpen fra medeleven?",
+      "options": [
+        "Egen kursdeltakelse",
+        "En målefeil i registrert alder",
+        "Spillovervirkning"
+      ],
+      "correct_index": 2,
+      "explanation": "Spillovervirkning. Ved slike forbindelser må studiedesignet håndtere mulig interferens mellom enhetene."
+    },
+    {
+      "id": "soc124-q07",
+      "prompt": "Registrert tilstand – Faktisk tilstand: Hva er de motstridende datoene et mulig tegn på?",
+      "options": [
+        "Målefeil",
+        "Sikker kausal effekt",
+        "Tilfeldig tildeling"
+      ],
+      "correct_index": 0,
+      "explanation": "Målefeil. Målefeil kan påvirke konklusjonen; retningen på skjevheten er ikke gitt."
+    },
+    {
+      "id": "soc124-q08",
+      "prompt": "Uavhengige målefeil – Korrelerte målefeil: Hvilken type feil er særlig plausibel i klokkeeksemplet?",
+      "options": [
+        "Uavhengige feil som definisjon",
+        "Korrelerte målefeil",
+        "Ingen registreringsfeil"
+      ],
+      "correct_index": 1,
+      "explanation": "Korrelerte målefeil. Et felles feilgrunnlag kan skape misvisende statistiske forbindelser."
+    },
+    {
+      "id": "soc124-q09",
+      "prompt": "Målpopulasjon – Analytisk utvalg: Hva er de elevene som faktisk inngår i analysen?",
+      "options": [
+        "Hele målpopulasjonen per definisjon",
+        "Den kontrafaktiske gruppen",
+        "Det analytiske utvalget"
+      ],
+      "correct_index": 2,
+      "explanation": "Det analytiske utvalget. Frafall og ulik virkning mellom grupper kan begrense overførbarheten."
+    },
+    {
+      "id": "soc124-q10",
+      "prompt": "Tildelingseffekt (ITT) – Protokolleffekt: Hvilken effekt gjelder opprinnelig tildeling?",
+      "options": [
+        "ITT-effekten",
+        "Protokolleffekten per definisjon",
+        "Målefeilens størrelse"
+      ],
+      "correct_index": 0,
+      "explanation": "ITT-effekten. Det er ikke nok å sammenligne bare dem som fulgte opplegget for å få et gyldig protokollestimat."
+    },
+    {
+      "id": "soc124-q11",
+      "prompt": "Tilfeldig tildeling – Utvalg etter tildeling: Hva kan utelatelsen etter oppstart medføre?",
+      "options": [
+        "Garantert bedre randomisering",
+        "Seleksjonsskjevhet",
+        "Fullstendig fravær av skjevhet"
+      ],
+      "correct_index": 1,
+      "explanation": "Seleksjonsskjevhet. Et slikt utvalg kan ødelegge sammenlignbarheten randomiseringen skulle sikre."
+    },
+    {
+      "id": "soc124-q12",
+      "prompt": "Positivitet – Manglende overlapp: Hvilket identifikasjonsvilkår er truet?",
+      "options": [
+        "At utfallet har en måleenhet",
+        "At spørsmålet er grammatisk korrekt",
+        "Positivitet"
+      ],
+      "correct_index": 2,
+      "explanation": "Positivitet. En kontrast i denne gruppen krever mer grunnlag eller ekstra modellantakelser."
+    }
+  ],
+  "checks": {
+    "active_articles_compared": 1434,
+    "archived_articles_compared": 78,
+    "exact_normalized_pair_duplicates": 0,
+    "id_collisions": 0,
+    "answer_positions": [
+      4,
+      4,
+      4
+    ]
+  },
+  "limitations": [
+    "Original Norwegian editorial synthesis and hypothetical examples; source passages support specific methodological distinctions, not all possible uses of the terms.",
+    "Exact ID and normalized pair checks do not exclude all conceptual overlap.",
+    "Not activated in production."
+  ]
+}
