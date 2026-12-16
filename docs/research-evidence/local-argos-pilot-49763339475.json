@@ -1,0 +1,26 @@
+{
+  "schema": "aha_local_translation_pilot_evidence_v1",
+  "runId": 49763339475,
+  "jobId": 153303557139,
+  "commit": "b08f838d40c02c0d81e9657b78ea8912ba848ba1",
+  "package": {
+    "model": "argos-en-nb-1.9",
+    "source": "https://data.argosopentech.com/argospm/v1/translate-en_nb-1_9.argosmodel",
+    "sha256": "57968230195e64e07ed44f3becc9222b9c7f23e88b6cebaeba3d4b56d3d140fc",
+    "bytes": 66218935,
+    "checksumPinned": false
+  },
+  "result": {
+    "model": "argos-en-nb-1.9",
+    "imageId": "sha256:03160d01d06e6de6e264a8ff32b9fcceb58bed8ceac0c9fb3285c7fcd1494c87",
+    "source": "Research is important. Evidence must be checked.",
+    "norwegianText": "Forskning er viktig. Bevis må kontrolleres.",
+    "norwegianSection": [
+      "Introduksjon"
+    ],
+    "network": "disabled",
+    "paidModelCalls": 0,
+    "reviewed": false,
+    "publicationAllowed": false
+  }
+}

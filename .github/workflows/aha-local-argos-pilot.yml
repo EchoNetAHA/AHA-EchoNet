@@ -1,0 +1,47 @@
+name: AHA local Argos translation pilot
+on:
+  pull_request:
+    paths:
+      - 'tools/aha-argos/**'
+      - 'server/ahaResearchArgosAdapter.js'
+      - 'tests/aha-cognitive-argos-adapter.test.mjs'
+      - '.github/workflows/aha-local-argos-pilot.yml'
+  workflow_dispatch:
+    inputs:
+      acknowledgement:
+        required: true
+        type: string
+        description: RUN_SYNTHETIC_LOCAL_TRANSLATION
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test tests/aha-cognitive-argos-adapter.test.mjs
+  synthetic-model:
+    needs: offline-contract
+    if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/local-argos-adapter-v42-20261216') || (github.event_name == 'workflow_dispatch' && inputs.acknowledgement == 'RUN_SYNTHETIC_LOCAL_TRANSLATION') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Prepare public model with synthetic warmup only
+        run: docker build -t aha-argos-pilot:local tools/aha-argos
+      - name: Real local model with runtime network disabled
+        run: |
+          set -euo pipefail
+          export AHA_ARGOS_IMAGE="$(docker image inspect --format '{{.Id}}' aha-argos-pilot:local)"
+          node --input-type=module -e 'import assert from "node:assert/strict";import {createArgosTranslationAdapter} from "./server/ahaResearchArgosAdapter.js";const translate=createArgosTranslationAdapter({imageId:process.env.AHA_ARGOS_IMAGE,operatorApproved:true});const originalText="Research is important. Evidence must be checked.";const out=await translate({language:"nb-NO",originalText,originalSection:["Introduction"]});assert.notEqual(out.norwegianText,originalText);assert.equal(out.norwegianSection.length,1);console.log(JSON.stringify({model:"argos-en-nb-1.9",imageId:process.env.AHA_ARGOS_IMAGE,source:originalText,...out,network:"disabled",paidModelCalls:0,reviewed:false,publicationAllowed:false}));'
