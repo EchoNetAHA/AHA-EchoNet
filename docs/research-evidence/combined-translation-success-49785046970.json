@@ -1,0 +1,138 @@
+{
+  "schema": "aha_combined_translation_ci_evidence_v1",
+  "runId": 49785046970,
+  "jobId": 153377801677,
+  "commit": "70ceaf1afe64e0a8d897a302262e393ac95a8011",
+  "artifactId": 16994870545,
+  "rounds": [
+    {
+      "round": 1,
+      "status": "pending",
+      "processed": 8,
+      "completed": 8,
+      "total": 79,
+      "localCalls": 8,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 2,
+      "status": "pending",
+      "processed": 8,
+      "completed": 16,
+      "total": 79,
+      "localCalls": 16,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 3,
+      "status": "pending",
+      "processed": 8,
+      "completed": 24,
+      "total": 79,
+      "localCalls": 24,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 4,
+      "status": "pending",
+      "processed": 8,
+      "completed": 32,
+      "total": 79,
+      "localCalls": 32,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 5,
+      "status": "pending",
+      "processed": 8,
+      "completed": 40,
+      "total": 79,
+      "localCalls": 40,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 6,
+      "status": "pending",
+      "processed": 8,
+      "completed": 48,
+      "total": 79,
+      "localCalls": 48,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 7,
+      "status": "pending",
+      "processed": 8,
+      "completed": 56,
+      "total": 79,
+      "localCalls": 56,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 8,
+      "status": "pending",
+      "processed": 8,
+      "completed": 64,
+      "total": 79,
+      "localCalls": 64,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 9,
+      "status": "pending",
+      "processed": 8,
+      "completed": 72,
+      "total": 79,
+      "localCalls": 72,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    },
+    {
+      "round": 10,
+      "status": "drafts_ready",
+      "processed": 7,
+      "completed": 79,
+      "total": 79,
+      "localCalls": 79,
+      "sourceRequests": 1,
+      "publicationAllowed": false
+    }
+  ],
+  "summary": {
+    "schema": "aha_combined_local_translation_pilot_v1",
+    "status": "all_drafts_awaiting_language_review",
+    "doi": "10.1186/s12889-024-17973-5",
+    "pmcid": "PMC10865713",
+    "license": "CC-BY-4.0",
+    "originalSha256": "35f47efbb876c44376d2ed3d2c8cd8d4c4ca5a1662fb58ebc64f634f35abd3ad",
+    "originalByteCount": 124240,
+    "previousOriginalSha256": "582bcab58973853e57f29276a57c8512202526090a597cb3ee979e8c888c3b30",
+    "sourceAnchorsMatch": true,
+    "blockCount": 79,
+    "omittedParagraphs": 10,
+    "coverage": "partial-body-paragraphs",
+    "sourceRequests": 1,
+    "archiveReplayRequests": 0,
+    "rounds": 10,
+    "localModelCalls": 79,
+    "replayModelCalls": 0,
+    "paidModelCalls": 0,
+    "modelImageId": "sha256:b31acb11a9847c3cd23a4614c4b8f04f2e84ffa7d5a380705410302e25217ded",
+    "draftDigest": "cc9855572568f7b558c06f2aef6cd4eb9e790ae794527f86582f3fd31ed8dbd6",
+    "translatedDrafts": 79,
+    "languageReviewed": false,
+    "verifiedObservations": 0,
+    "publicationAllowed": false,
+    "rawArchiveUploaded": false,
+    "draftsUploaded": false,
+    "permanentPrivateStorage": false
+  }
+}
