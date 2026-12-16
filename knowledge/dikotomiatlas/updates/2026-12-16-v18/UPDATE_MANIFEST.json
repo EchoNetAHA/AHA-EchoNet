@@ -1,0 +1,36 @@
+{
+  "schema": "aha_atlas_editorial_release_candidate_v1",
+  "revision": "V18",
+  "status": "inactive_pending_editorial_approval",
+  "baseline": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+  },
+  "patch": {
+    "path": "docs/atlas-v17-editorial-candidate-patch.json",
+    "blob": "e4f3d495e5076840ea832aca6758a7cd205360f0"
+  },
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+  },
+  "counts": {
+    "articles": 1434,
+    "questions": 1299,
+    "candidates": 3302,
+    "edited_articles": 37,
+    "edited_questions": 3,
+    "answer_positions": [
+      433,
+      433,
+      433
+    ],
+    "missing_source_fields": 0,
+    "missing_analysis_metadata": 0
+  },
+  "limitations": [
+    "No explicit editorial approval yet; no runtime activation or merge of this candidate before approval.",
+    "IPCC direct text recheck documented; page image verification unavailable.",
+    "Source fields and metadata coverage do not establish blanket factual verification."
+  ]
+}
