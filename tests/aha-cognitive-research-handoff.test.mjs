@@ -794,8 +794,21 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const review={...reviewArgs,reviewerRef:"synthetic-editor",decisions:[decision]};
  const corrected=previewCorrectedTranslation(review);assert.equal(corrected.status,"language_review_complete");assert.equal(corrected.counts.corrected,1);assert.equal(corrected.display.display[0].displayText,"Redaksjonelt rettet tekst.");assert.equal(corrected.display.display[0].originalText,f.blocks[0].text);assert.equal(corrected.publicationAllowed,false);
  assert.equal(exportTranslationDrafts(args).draftDigest,draft.draftDigest);
+ const libraryFilename=join(dir,"norwegian-library.sqlite");
+ const reg={libraryFilename,review,expectedReviewDigest:corrected.reviewDigest,localCommitApproved:true};
+ const registered=registerNorwegianReview(reg);assert.equal(registered.status,"registered");
+ assert.equal(registerNorwegianReview(reg).status,"already_registered");
+ const binding={reviewDigest:corrected.reviewDigest,recordDigest:registered.recordDigest,current:reviewArgs};
+ const search={libraryFilename,archiveBindings:[binding],query:"RETTET",localReadApproved:true};
+ const found=searchNorwegianResearch(search);assert.equal(found.status,"reviewed_norwegian_matches");assert.equal(found.matches.length,1);assert.equal(found.matches[0].quoteAuthority,"original-only");assert.equal(found.verifiedObservations,0);
+ assert.equal(searchNorwegianResearch({...search,query:"Maskinens"}).matches.length,0);
+ assert.equal(searchNorwegianResearch({...search,archiveBindings:[{...binding,recordDigest:"0".repeat(64)}]}).status,"blocked");
  const {norwegianText,norwegianSection,...anchor}=decision;
  const held=previewCorrectedTranslation({...review,decisions:[{...anchor,action:"hold"}]});assert.equal(held.status,"language_review_partial");assert.equal(held.counts.held,1);assert.equal(held.display.display[0].displayStatus,"original-untranslated");
+ const h=registerNorwegianReview({...reg,review:{...review,decisions:[{...anchor,action:"hold"}]},expectedReviewDigest:held.reviewDigest});assert.equal(h.status,"registered");
+ assert.equal(searchNorwegianResearch({...search,query:"syntetisk",archiveBindings:[{...binding,reviewDigest:held.reviewDigest,recordDigest:h.recordDigest}]}).matches.length,0);
  const accepted=previewCorrectedTranslation({...review,decisions:[{...anchor,action:"accept"}]});assert.equal(accepted.counts.accepted,1);assert.equal(accepted.display.display[0].displayText,"Maskinens utkast.");
  for(const change of [{reviewerRef:input.translatorRef},{expectedDraftDigest:"0".repeat(64)},{decisions:[]},{decisions:[{...decision,machineDraftSha256:"0".repeat(64)}]},{decisions:[{...decision,norwegianText:"Maskinens utkast."}]},{editorialApproval:false}])assert.equal(previewCorrectedTranslation({...review,...change}).status,"blocked");
 });
+
+import {registerNorwegianReview,searchNorwegianResearch} from "../server/ahaResearchNorwegianLibrary.js";
