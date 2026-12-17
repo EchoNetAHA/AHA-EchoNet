@@ -1,0 +1,3 @@
+# V63 – ressursprioritering i revisjonsdrevet forskning
+
+Gjenvalider V62-køen før ressursplanlegging. Eksplisitte vurderinger av konsekvens, kunnskapsverdi, kildetilgjengelighet, kostnad, tid og innsats bindes til køens digest. Bruk eksisterende eksakte porteføljeplanlegger med ressursgrenser og reservasjoner for arbeid i gang; ingen ny automatisk vurdering eller kjøring. Endret kø, foreldet vurdering, ugyldige budsjetter eller valg uten vurdering avvises. Syntetisk regresjon kontrollerer prioritert oppgave under begrenset budsjett, reservasjon, determinisme og avvisning av endret grunnlag. Planlagt dekning er ikke vitenskapelig resultat. Ingen nettverk, betalte modellkall eller produksjonsaktivering.
