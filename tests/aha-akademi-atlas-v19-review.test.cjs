@@ -20,6 +20,14 @@ const newA=next.articles.slice(c.base_articles),newQ=next.quiz.questions.slice(c
 assert.equal(newA.length,c.new_articles);assert.equal(newQ.length,c.new_questions);
 const reviewed=new Set(m.article_reviews.map(a=>a.id));
 assert.equal(reviewed.size,c.fresh_passage_review);
+assert.equal(m.review_rounds.reduce((sum,r)=>sum+r.entries,0),reviewed.size);
+for(const r of m.review_rounds)assert.equal(m.article_reviews.filter(e=>e.source_additions.every(s=>s.checked_on===r.date)).length,r.entries);
+const isAbstract=s=>s.locator.includes("originalt publisert sammendrag");
+assert.equal(m.article_reviews.filter(e=>e.source_additions.some(isAbstract)).length,c.published_abstract_included);
+assert.equal(m.article_reviews.filter(e=>e.source_additions.every(isAbstract)).length,c.published_abstract_only);
+assert.equal(c.fresh_passage_review,c.new_articles);
+assert.equal(c.excerpt_only_remaining,0);
+assert.equal(c.prior_passage_only,0);
 assert.equal(newA.filter(a=>!a.external_sources.some(s=>s.evidence==="retrieved_page_passage")).length,c.excerpt_only_remaining);
 assert.equal(newA.filter(a=>!reviewed.has(a.id)&&a.external_sources.some(s=>s.evidence==="retrieved_page_passage")).length,c.prior_passage_only);
 for(let i=0;i<newA.length;i++){
@@ -71,6 +79,8 @@ assert.throws(()=>applyReviews(next,pulse,m),/Duplicate ID/);
 for(const mutate of [
  x=>{x.article_reviews[0].id="missing";},
  x=>{x.article_reviews[0].source_additions[0].evidence="retrieved_search_excerpt";},
+ x=>{x.article_reviews[0].source_additions[0].checked_on="2026-12-18";},
+ x=>{x.article_reviews[0].source_additions[0].checked_on="2026-12-15";},
  x=>{x.quiz_edits[0].changes.prompt.before="stale";},
  x=>{x.quiz_edits[0].changes.id={before:x.quiz_edits[0].id,after:"changed"};},
  x=>{x.article_reviews.push(x.article_reviews[0]);}
@@ -83,4 +93,4 @@ assert.ok(!runtime.includes(m.candidate.path),"candidate must remain inactive");
 // Existing V18 activation gate independently verifies the pinned V17 original and editorial patch.
 const v18=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-16-v18/UPDATE_MANIFEST.json","utf8"));
 assert.deepEqual(m.protected,[v18.baseline,v18.patch,v18.candidate]);
-console.log("V19 draft: 1514 records, 1379 quiz questions, 15 new passage reviews, 64 excerpt-only; V18 stays active.");
+console.log("V19 draft: 1514 records, 1379 quiz questions, 80 passage reviews (15 + 65), 0 excerpt-only, 8 include published abstracts; V18 stays active.");

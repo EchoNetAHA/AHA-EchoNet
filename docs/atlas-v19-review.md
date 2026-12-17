@@ -1,4 +1,4 @@
-# Dikotomiatlas V19 – avstemming og kildekontroll, 16.12.2026
+# Dikotomiatlas V19 – avstemming og kildekontroll, 17.12.2026
 
 **Kun redaksjonell kandidat. V18 er fortsatt aktiv.** Ingen ny alminnelig History Go-import; de sju kildeoriginalene fra den avsluttede kildesløyfen er bevart byteidentisk som arkivgrunnlag. Ingen endring i runtime, andre akademier eller tidligere V17/V18-filer.
 
@@ -18,19 +18,22 @@
 | Unike artikkel-ID-er / spørsmåls-ID-er | 1 514 / 1 379 |
 | Quizfasitposisjoner | 460 / 460 / 459 |
 | Eksisterende V18-oppføringer endret | 0 |
-| Nye direkte tekstpassasjekontroller | 15 |
-| Tidligere direkte tekstbelegg, ikke ny kontroll | 1 |
-| Arkivposter med bare søkeutdrag, fortsatt i kø | 64 |
+| Avgrensede artikkel- og fasitkontroller mot direkte passasjer | 80 (15 + 65) |
+| Direkte publisert abstract inngår / bare abstract | 8 / 7 |
+| Tidligere direkte tekstbelegg, ikke ny kontroll | 0 |
+| Arkivposter med bare søkeutdrag, fortsatt i kø | 0 |
 
-To nye quizspørsmål i selve kandidaten er redaksjonelt justert uten å endre ID, fasit eller alternativer: henvisningen til et utilgjengelig eksempel i Schütz-spørsmålet og forklaringen av institusjonalisering. Artikkelspørsmålet og nyansen er justert tilsvarende. Kildejournalen inneholder avgrensede kildepassasjer og kontrollomfang. Det er ikke gjort en samlet fulltekstkontroll av alle verkene.
+Fire quizspørsmål er redaksjonelt justert uten å endre ID, fasit eller alternativer: de to tidligere Schütz/Berger–Luckmann-presiseringene er bevart, Masseys flytteeksempel er gjort selvstendig forståelig, og Mannheims eksistensielle bundethet er presisert som en begrensning av gyldighetskrav i den dokumenterte faglige fortolkningen. Tilhørende artikkelfelt er justert med eksakt før/etter-journal.
+
+De 65 nye etterkontrollene dekker alle 64 tidligere søkeutdragsposter og den tidligere direkte etterkontrollerte indikatorposten. Kontrollerte momenter og fasiter støttes av avgrensede passasjer; åtte oppføringer bruker publiserte sammendrag (syv bare sammendrag, én også sekundær fagtekst). Andre bruker direkte primærtekst, tilgjengelige kapittelutdrag eller sekundær faglig fremstilling. Både eldre søkeutdrag og datoer fra første gjennomgang er bevart. Det er ikke gjort fulltekstkontroll av alle verk eller alle enkeltpåstander.
 
 ## Reproduksjon
 
 `node scripts/build-aha-atlas-v19-review.cjs NY_FIL.json` (nekter overskriving).
-`node tests/aha-akademi-atlas-v19-review.test.cjs` verifiserer kandidat, arkivblobber, remapping, ID-er, tidligere innhold, gamle og nye kildebelegg og deaktivert runtime. SHA256 for kandidatfil: `2fa04675e0a0eb4579b0591a9b5699579cc4337b666c76f1d8d4ad3010a77dd6`.
+`node tests/aha-akademi-atlas-v19-review.test.cjs` verifiserer kandidat, arkivblobber, remapping, ID-er, tidligere innhold, gamle og nye kildebelegg og deaktivert runtime. Kandidatblob: `68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d`. SHA256 for kandidatfil: `a323c1af4a885b68f4267cbed9aa3d0985c550dd77788952acaed4fe57fd0299`.
 
 ## Neste arbeid
 
-Direkte tekstgrunnlag for de 64 resterende arkivpostene, særlig Mannheim (eksistensiell bundethet / gruppetilknytning), Masseys maktgeometri og de treleddede teoriene hos Rosa, Lefebvre og Abbott. Den foreløpige semantiske grupperingen fra 125D er bevart som redaksjonelt grunnlag, ikke aktivert eller presentert som endelig antall akser.
+Den avgrensede tekst- og fasitkontrollen av alle 80 tillegg er registrert. Neste steg er samlet redaksjonell vurdering av den eksakte nye kandidatblobben, inkludert de åtte sammendragskontrollene og de øvrige kildebegrensningene; ingen blanket godkjenning av fullverk eller fullstendig faglig dekning. Den foreløpige semantiske grupperingen fra 125D er bevart som redaksjonelt grunnlag, ikke aktivert eller presentert som endelig antall akser.
 
 Aktivering krever ny eksplisitt redaksjonell godkjenning av eksakt kandidat med dokumenterte begrensninger, alle fem CI-kontroller, sikker integrering og separat offentlig SHA256-verifisering. #1439 beholdes åpen og uendret inntil dens arbeid er fullstendig avstemt.

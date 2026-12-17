@@ -31,7 +31,8 @@ function applyReviews(base,pulse,review){
   assert.ok(e.source_additions.length);
   for(const s of e.source_additions){
    assert.equal(s.evidence,"retrieved_page_passage");assert.equal(new URL(s.url).protocol,"https:");
-   assert.ok(s.locator&&s.claim&&s.checked_on===review.date);
+   assert.ok(s.locator&&s.claim&&/^\d{4}-\d{2}-\d{2}$/.test(s.checked_on)&&s.checked_on<=review.date);
+   assert.ok(review.review_rounds.some(r=>r.date===s.checked_on),"Source review date missing from review rounds");
   }
   return {...patch(a,e,["meaning","nuance","analysis_question"]),external_sources:[...a.external_sources,...e.source_additions]};
  });
